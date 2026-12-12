@@ -49,6 +49,7 @@ public final class MonarchInputClient {
         cancel();mc.setScreen(new RangedSettingsScreen(session));
     }
     static Optional<RangedPreferences> settings(UUID session){return current()&&state.session().equals(session)?Optional.of(preferences):Optional.empty();}
+    static boolean hudSession(UUID nonce,UUID owner){return current()&&state.session().equals(nonce)&&state.owner().equals(owner);}
     static boolean edit(UUID session,int field,long value){
         if(!current()||!state.session().equals(session)||!channel(MonarchControlPacket.Choice.TYPE.id())||!channel(MonarchControlPacket.Input.TYPE.id()))return false;
         final Action action;

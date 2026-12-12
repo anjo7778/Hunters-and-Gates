@@ -13,5 +13,6 @@ public final class MonarchControlClientRegistration {
     private MonarchControlClientRegistration(){}
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent event){
         MonarchKeyBindings.register(event);MonarchControlStatePacket.installClient(MonarchInputClient::receive);MonarchSettingsOpenPacket.installClient(MonarchInputClient::openSettings);
+        com.huntersandgates.monarch.input.RangedHudPacket.installClient(RangedCombatHud::receive);
     }
 }

@@ -232,7 +232,7 @@ class OriginalDodgeSettingControls(unittest.TestCase):
         before=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,
                     learned='.Gaster,Emergency,',quantity=0,revision=21,blasterType='AUTO',automaticDodge=enabled)
         after=copy.deepcopy(before);after.update(automaticDodge=True,revision=21+(0 if enabled else 1))
-        data=dict(automatic_dodge_setting_edit=dict(actual_before=before,actual_after=after,actual_native_ui_clicks=0 if enabled else 1))
+        data=dict(automatic_dodge_choice_preflight=copy.deepcopy(before),automatic_dodge_setting_edit=dict(actual_before=before,actual_after=after,actual_native_ui_clicks=0 if enabled else 1,no_setting_edit=enabled))
         for name in ('before_settings','after_settings','after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline','reopened'):
             data[name]=copy.deepcopy(after)
         if titan:
@@ -257,5 +257,56 @@ class OriginalDodgeSettingControls(unittest.TestCase):
     def test_unrelated_type_edit_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(blasterType='TITAN'))
     def test_stale_pre_quantity_baseline_is_rejected(self):self.reject(lambda d:d['before_settings'].update(revision=21))
     def test_native_reopen_must_preserve_enabled_choice(self):self.reject(lambda d:d['reopened'].update(automaticDodge=False))
+    def test_native_no_edit_formatter_change_is_not_an_actual_setting_transaction(self):
+        data=self.fixture(True);data['automatic_dodge_choice_preflight']['learned']='Gaster,Emergency,'
+        self.assertTrue(rendered.verify_dodge_setting(data))
+    def test_real_edit_cannot_hide_raw_formatter_changes(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_before'].update(learned='Gaster,Emergency,'))
+    def test_no_edit_cannot_hide_a_skill_grant(self):
+        data=self.fixture(True);data['automatic_dodge_choice_preflight']['learned']='.Other,'
+        with self.assertRaises(ValueError):rendered.verify_dodge_setting(data)
+    def test_no_edit_cannot_hide_a_points_grant(self):
+        data=self.fixture(True);data['automatic_dodge_choice_preflight']['points']=99
+        with self.assertRaises(ValueError):rendered.verify_dodge_setting(data)
+
+class OriginalHudObservationControls(unittest.TestCase):
+    """Synthetic display schema only; no actual GUI, native input or pixels."""
+    owner='00000000-0000-0000-0000-000000000001'
+    def fixture(self,titan=False):
+        before=dict(enabled=False,autoHide=True,x=1,y=.4,scale=1,opacity=.8);after=dict(before,enabled=True,x=.8,y=.5)
+        custody=dict(owner=self.owner,body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Original,',revision=13,quantity=0,blasterType='AUTO',automaticDodge=True)
+        source='00000000-0000-0000-0000-000000000002';nonce='00000000-0000-0000-0000-000000000003';fresh='00000000-0000-0000-0000-000000000004';sha='0'*64
+        return dict(visual_variant='titan' if titan else 'standard',first_nonce=nonce,reopened_nonce=fresh,
+                    hud_layout_edit=dict(before=before,after=after,saved_sha256=sha,actual_native_drag=True),hud_reopened_layout=copy.deepcopy(after),hud_reopened_sha256=sha,
+                    hud_native_custody_before=custody,hud_native_custody_after=copy.deepcopy(custody),hud_idle_auto_hidden=True,
+                    hud_idle_original_packet=dict(owner=self.owner,session=nonce,snapshot=dict(activity=False)),hud_reopened_original_packet=dict(owner=self.owner,session=fresh),
+                    captures={'hud-editor':dict(actual_local_layout=copy.deepcopy(after),saved_sha256=sha),'gaster-firing':dict(actual_source_uuid=source),
+                              'hud-combat':dict(native_screen='none',actual_paid_source=source,actual_original_frame=dict(nodes=[dict(kind='TITAN' if titan else 'STANDARD')]),
+                                  actual_hud_draw=dict(owner=self.owner,session=nonce,nativeTick=100,blasters=3 if titan else 1,blasterLimit=3 if titan else 1,bones=0,boneLimit=16 if titan else 4,
+                                                       x=350,y=130,width=188,height=100,scale=1,opacity=.8,autoHide=True,activity=True))})
+    def reject(self,change):
+        data=self.fixture();change(data)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_hud(data,self.owner)
+    def draw(self,d):return d['captures']['hud-combat']['actual_hud_draw']
+    def test_standard_synthetic_display_schema_is_only_a_parser_control(self):self.assertTrue(rendered.verify_hud(self.fixture(),self.owner))
+    def test_titan_must_display_its_three_actual_points(self):self.assertTrue(rendered.verify_hud(self.fixture(True),self.owner))
+    def test_missing_real_drag_is_rejected(self):self.reject(lambda d:d['hud_layout_edit'].update(actual_native_drag=False))
+    def test_nonfinite_layout_is_rejected(self):self.reject(lambda d:d['hud_layout_edit']['after'].update(x=float('nan')))
+    def test_boolean_cannot_be_a_layout_coordinate(self):self.reject(lambda d:d['hud_layout_edit']['after'].update(x=False))
+    def test_disabled_display_cannot_qualify(self):self.reject(lambda d:d['hud_layout_edit']['after'].update(enabled=False))
+    def test_layout_cannot_grant_native_mana(self):self.reject(lambda d:d['hud_native_custody_after'].update(mana=12000))
+    def test_layout_cannot_grant_native_points(self):self.reject(lambda d:d['hud_native_custody_after'].update(points=99))
+    def test_layout_cannot_change_native_settings_revision(self):self.reject(lambda d:d['hud_native_custody_after'].update(revision=14))
+    def test_changed_saved_layout_is_rejected(self):self.reject(lambda d:d['hud_reopened_layout'].update(x=.6))
+    def test_changed_saved_file_is_rejected(self):self.reject(lambda d:d.update(hud_reopened_sha256='1'*64))
+    def test_borrowed_owner_display_is_rejected(self):self.reject(lambda d:self.draw(d).update(owner='other'))
+    def test_old_native_input_epoch_is_rejected_on_reopen(self):self.reject(lambda d:d['hud_reopened_original_packet'].update(session=d['first_nonce']))
+    def test_hidden_combat_display_is_rejected(self):self.reject(lambda d:self.draw(d).update(activity=False))
+    def test_missing_idle_auto_hide_is_rejected(self):self.reject(lambda d:d.update(hud_idle_auto_hidden=False))
+    def test_wrong_weighted_capacity_is_rejected(self):self.reject(lambda d:self.draw(d).update(blasters=3))
+    def test_offscreen_display_is_rejected(self):self.reject(lambda d:self.draw(d).update(x=600))
+    def test_oversized_display_is_rejected(self):self.reject(lambda d:self.draw(d).update(width=10000))
+    def test_other_paid_source_cannot_impersonate_the_display_source(self):self.reject(lambda d:d['captures']['hud-combat'].update(actual_paid_source='other'))
+    def test_wrong_actual_frame_type_is_rejected(self):self.reject(lambda d:d['captures']['hud-combat']['actual_original_frame']['nodes'][0].update(kind='TITAN'))
+    def test_missing_editor_image_cannot_be_replaced_by_saved_data(self):self.reject(lambda d:d['captures'].pop('hud-editor'))
 
 if __name__=='__main__':unittest.main()

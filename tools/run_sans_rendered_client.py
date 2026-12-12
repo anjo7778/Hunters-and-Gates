@@ -5,7 +5,7 @@ import prepare_sans_rendered_client as prepare
 import run_sans_native_journey as native
 
 ROOT=Path(__file__).resolve().parents[1]
-CAPTURES={'settings-gaster','settings-bones','settings-gravity','settings-resources','settings-saved','gaster-charging','gaster-firing','aerial-dodge','settings-reopened'}
+CAPTURES={'settings-gaster','settings-bones','settings-gravity','settings-resources','settings-saved','gaster-charging','gaster-firing','aerial-dodge','settings-reopened','hud-editor','hud-combat'}
 
 def require(value,reason):native.require(value,reason)
 
@@ -89,7 +89,7 @@ def verify_aerial(result,owner):
 
 def verify_capture_io(result):
     require(result['pending_original_pngs']==[],'Every original framebuffer image must finish writing before success')
-    captures=result['captures'];require(set(captures)==CAPTURES,'All nine original images remain mandatory with asynchronous file encoding')
+    captures=result['captures'];require(set(captures)==CAPTURES,'All nine original and both HUD images remain mandatory with asynchronous file encoding')
     for row in captures.values():
         require(row['capture_io']=='BOUNDED_ASYNC_PNG','Original framebuffer readback must remain separate from bounded file encoding')
         require(all(type(row[k]) is int and 0<=row[k]<90_000_000_000 for k in ('framebuffer_readback_nanos','png_write_nanos')),
@@ -101,6 +101,16 @@ def verify_dodge_setting(result):
     edit=result['automatic_dodge_setting_edit'];before,after=edit['actual_before'],edit['actual_after']
     require(type(before['automaticDodge']) is bool and after['automaticDodge'] is True,'Actual native saved dodge choice required')
     clicks=edit['actual_native_ui_clicks']
+    preflight=result['automatic_dodge_choice_preflight']
+    require(type(preflight['automaticDodge']) is bool and clicks==(0 if preflight['automaticDodge'] else 1)
+            and edit['no_setting_edit'] is (clicks==0),'Original no-edit observation must be distinguished from an actual settings transaction')
+    if clicks==0:
+        require(before==after,'A no-edit receipt is one actual current sample, never a fabricated transition between different raw snapshots')
+        for field in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
+            require(preflight[field]==before[field],'Untouched preference preflight changed native custody: '+field)
+        require(preflight['learned']==before['learned'] or preflight['learned']=='.'+before['learned'] or before['learned']=='.'+preflight['learned'],
+                'Only native leading-sentinel formatting may differ between separate no-edit observations; no learned grant/removal')
+    else:require(before==preflight,'A real setting edit must retain its exact original pre-edit sample')
     require(type(clicks) is int and clicks==(0 if before['automaticDodge'] else 1)
             and after['revision']==before['revision']+clicks,'Only one acknowledged original UI toggle when disabled is permitted')
     for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','blasterType'):
@@ -112,11 +122,43 @@ def verify_dodge_setting(result):
         require(baseline[field]==after[field],'The actual pre-type/quantity baseline changed after the acknowledged dodge choice: '+field)
     return True
 
+def verify_hud(result,owner):
+    edit=result['hud_layout_edit'];before,after=edit['before'],edit['after']
+    for layout in (before,after):
+        require(set(layout)=={'enabled','autoHide','x','y','scale','opacity'} and type(layout['enabled']) is bool and type(layout['autoHide']) is bool
+                and all(type(layout[k]) in (int,float) and math.isfinite(layout[k]) for k in ('x','y','scale','opacity')),'Closed finite original local display layout required')
+    require(edit['actual_native_drag'] is True and after['enabled'] is True and before['autoHide']==after['autoHide'] is True
+            and 0<=after['x']<before['x']<=1 and 0<=before['y']<after['y']<=1
+            and .65<=after['scale']==before['scale']<=1.5 and .25<=after['opacity']==before['opacity']<=1,'Real native HUD drag may change only local position and explicit display enable')
+    require(re.fullmatch('[a-f0-9]{64}',edit['saved_sha256']) is not None and result['hud_reopened_layout']==after
+            and result['hud_reopened_sha256']==edit['saved_sha256'],'Exact original local display file must survive real save/reopen')
+    first,last=result['hud_native_custody_before'],result['hud_native_custody_after']
+    for key in ('owner','body','mana','maximum','sources','level','job','points','learned','revision','quantity','blasterType','automaticDodge'):
+        require(first[key]==last[key],'Local display changed native custody: '+key)
+    idle,reopened=result['hud_idle_original_packet'],result['hud_reopened_original_packet']
+    require(result['hud_idle_auto_hidden'] is True and idle['owner']==reopened['owner']==owner
+            and idle['session']==result['first_nonce'] and reopened['session']==result['reopened_nonce']!=idle['session']
+            and idle['snapshot']['activity'] is False,'HUD must really auto-hide at idle and accept only the actual new native owner epoch')
+    frame=result['captures']['hud-combat'];draw=frame['actual_hud_draw'];points=3 if result['visual_variant']=='titan' else 1
+    require(frame['native_screen']=='none' and draw['owner']==owner and draw['session']==result['first_nonce']
+            and draw['blasters']==points and draw['activity'] is True and draw['autoHide'] is True
+            and draw['scale']==after['scale'] and draw['opacity']==after['opacity'],'Actual unobstructed paid combat HUD must draw this same original owner and settings')
+    require(all(type(draw[k]) is int for k in ('nativeTick','x','y','width','height','blasters','blasterLimit','bones','boneLimit'))
+            and draw['nativeTick']>=0 and draw['blasterLimit']>=points and 0<=draw['bones']<=draw['boneLimit']<=384
+            and 0<=draw['x']<draw['x']+draw['width']<=640 and 0<=draw['y']<draw['y']+draw['height']<=360,
+            'Actual HUD must fit GUI2 with original earned capacities')
+    require(frame['actual_paid_source']==result['captures']['gaster-firing']['actual_source_uuid']
+            and len(frame['actual_original_frame']['nodes'])==1 and frame['actual_original_frame']['nodes'][0]['kind']==('TITAN' if points==3 else 'STANDARD'),
+            'The combat display must accompany the same original paid Standard/Titan source')
+    editor=result['captures']['hud-editor'];require(editor['actual_local_layout']==after and editor['saved_sha256']==edit['saved_sha256'],'Actual original HUD editor image must match the saved native-input layout')
+    return True
+
 def verify(directory,source,marker):
     result=native.read_json(directory/'sans-ranged-client-evidence/result.json')
     require(result['status']=='passed' and result['source']==source and result['owner']==marker['owner'],'Original exact-source client must actually pass')
     require(result['input']==marker and result['gui_scale']==2 and result['framebuffer']==[1280,720] and result['scaled']==[640,360],'Original input and GUI2 profile changed')
     verify_dodge_setting(result)
+    verify_hud(result,marker['owner'])
     require(result['first_nonce']!=result['reopened_nonce'],'Actual READY nonce must change after normal disconnect/reopen')
     require(result['input_release_client_tick']-result['input_press_client_tick']>=2,'Physical key must span actual client polls')
     require(result.get('input_press_native_screen')=='none','Actual native gameplay must be unobstructed before physical casting; menus cannot be bypassed')

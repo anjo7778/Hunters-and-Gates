@@ -494,7 +494,7 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "bb7955a9afe0874a066949489b25bc0f20ed3c73b81deb5213cd322eaf483fb9",
+      "sha256": "5d7817e1636480487bbd368ed6d3047512dc530d1819d520cc43bc2567a87168",
       "modifications": [
         "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
         "Combined project-original Phase 2 appearance and immersion localization; both license notices retained.",
@@ -503,7 +503,8 @@
         "Combined original food item labels with every accepted Phase 6 and Sans localization key and value.",
         "Added the 12 ordinary Monarch binding labels, category and wheel release hint; every original key/value and original notice is preserved. Closed Sans control key catalog is independently hashed.",
         "Added 35 project-authored ranged settings labels and instructions. Every prior translation, original license/notice and exact closed-catalog validator is preserved.",
-        "Added six first-party Sans mastery/capacity help tooltips; every existing translation, native unlock rule and original license notice is preserved."
+        "Added six first-party Sans mastery/capacity help tooltips; every existing translation, native unlock rule and original license notice is preserved.",
+        "Added twenty-one first-party optional Sans HUD labels; original translations, licenses and native HUD ownership remain preserved."
       ],
       "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance, immersion and food localization; all original notices and existing translations are preserved."
     },

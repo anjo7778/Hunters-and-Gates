@@ -15,6 +15,7 @@ final class SansNativeClientInput implements AutoCloseable {
     private final Minecraft mc;
     private final String window;
     private final Set<String> held=new LinkedHashSet<>();
+    private boolean mouseHeld;
     SansNativeClientInput(Minecraft mc){
         if(!"true".equals(System.getenv("CI"))||!Boolean.getBoolean("huntersgates.sansRangedClient")
                 ||!System.getProperty("os.name","").toLowerCase(Locale.ROOT).contains("linux")
@@ -41,19 +42,23 @@ final class SansNativeClientInput implements AutoCloseable {
     void focus(){command("windowfocus","--sync",window);}
     void down(String value){key(value);if(held.add(value)){focus();command("keydown",value);}}
     void up(String value){key(value);if(held.remove(value))command("keyup",value);}
-    void click(double guiX,double guiY){
+    void move(double guiX,double guiY){
         double scale=mc.getWindow().getGuiScale();
         int x=(int)Math.round(guiX*scale),y=(int)Math.round(guiY*scale);
         if(!Double.isFinite(guiX)||!Double.isFinite(guiY)||x<0||y<0||x>=mc.getWindow().getWidth()||y>=mc.getWindow().getHeight())
             throw new IllegalArgumentException("Actual in-window native widget coordinates required");
-        focus();command("mousemove","--window",window,Integer.toString(x),Integer.toString(y));command("click","1");
+        focus();command("mousemove","--window",window,Integer.toString(x),Integer.toString(y));
     }
+    void click(double guiX,double guiY){if(mouseHeld)throw new IllegalStateException("Finish original drag before a click");move(guiX,guiY);command("click","1");}
+    void mouseDown(){if(mouseHeld)throw new IllegalStateException("One bounded native drag only");focus();mouseHeld=true;command("mousedown","1");}
+    void mouseUp(){if(mouseHeld){command("mouseup","1");mouseHeld=false;}}
     void number(String value){
         if(value==null||value.length()>32||!value.matches("-?[0-9]+(?:\\.[0-9]+)?"))throw new IllegalArgumentException("Bounded numeric native edit text required");
         focus();command("type","--clearmodifiers","--delay","1","--",value);
     }
     @Override public void close(){
         RuntimeException first=null;
+        try{mouseUp();}catch(RuntimeException failure){first=failure;}
         for(var value:List.copyOf(held))try{up(value);}catch(RuntimeException failure){if(first==null)first=failure;else first.addSuppressed(failure);}
         if(first!=null)throw first;
     }

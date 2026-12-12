@@ -30,7 +30,7 @@ public final class MonarchInputHost {
         },(p,choice)->{
             var host=ACTIVE.get(p);if(host!=null&&host.connection==p.connection)host.input.receiveChoice(choice.command(),p.server.getTickCount(),host::choice);
         });
-        bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);bus.addListener(MonarchSettingsOpenPacket::register);
+        bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);bus.addListener(MonarchSettingsOpenPacket::register);bus.addListener(RangedHudPacket::register);
     }
     public static boolean openSettings(ServerPlayer p){
         if(p==null||!p.server.isSameThread())return false;
@@ -96,6 +96,8 @@ public final class MonarchInputHost {
             int mask=0;for(var field:RangedWheelFields.values())if(RangedPlayerControls.editable(field))mask|=1<<field.ordinal();
             var state=new MonarchControlStatePacket.State(nonce,owner.getUUID(),"sans",status,mask,settings==null?"":settings.encode().toString(),reason);
             if(!state.equals(last)&&connection.hasChannel(MonarchControlStatePacket.State.TYPE.id())){PacketDistributor.sendToPlayer(owner,state);last=state;}
+            if(status==MonarchControlStatePacket.Status.READY&&connection.hasChannel(RangedHudPacket.TYPE.id()))
+                RangedCombatRuntime.current(owner).flatMap(RangedCombatRuntime::hud).ifPresent(snapshot->PacketDistributor.sendToPlayer(owner,new RangedHudPacket(nonce,owner.getUUID(),snapshot)));
         }
         void close(){if(closed)return;closed=true;input.retire();if(owner.connection==connection)publish(true);}
     }

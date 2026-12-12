@@ -35,6 +35,7 @@ public final class RangedSettingsScreen extends Screen {
             case GENERAL->{manual(RangedManualFields.SPENDING);manual(RangedManualFields.RESERVE);manual(RangedManualFields.AUTOMATIC_DODGE);}
         }
         button(Component.translatable("gui.done"),left+panel-92,top+258,84,this::onClose);
+        button(RangedCombatHud.text("editor"),left+panel-116,top,108,()->minecraft.setScreen(new RangedHudScreen(this)));
     }
     private Button button(Component label,int x,int y,int w,Runnable action){return addRenderableWidget(Button.builder(label,b->action.run()).bounds(x,y,w,20).build());}
     private int row(Component label){int i=labels.size();labels.add(label);return top+70+i*23;}

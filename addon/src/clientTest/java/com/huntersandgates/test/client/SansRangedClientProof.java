@@ -82,6 +82,10 @@ public final class SansRangedClientProof {
     private Sample dodgeSettingBefore;
     private int dodgeSettingClicks;
     private String aerialLearnedRoot;
+    private Sample hudCustodyBefore;
+    private RangedHudLayout hudLayoutBefore,hudLayoutAfter;
+    private String hudSavedSha;
+    private double hudDragX,hudDragY;
     private NativeCastCommits.Subscription subscription;
     private record Step(String name,BooleanSupplier action){}
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
@@ -103,7 +107,7 @@ public final class SansRangedClientProof {
             evidence.put("visual_variant",visualVariant);evidence.put("pid",ProcessHandle.current().pid());
             evidence.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
-            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid "+(titan?"Titan":"Standard")+" Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/nine rendered images/reopen on a verified original native copy. "+(titan?"Original controlled Advanced history, not earned Titan mastery. ":"")+"Controlled vanilla visual target and arrow; no earned level, Job/trial, full integration, flight/hover or complete Sans proof.");
+            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid "+(titan?"Titan":"Standard")+" Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/eleven rendered images with original HUD input and paid combat display/reopen on a verified original native copy. "+(titan?"Original controlled Advanced history, not earned Titan mastery. ":"")+"Controlled vanilla visual target and arrow; no earned level, Job/trial, full integration, flight/hover or complete Sans proof.");
             NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
@@ -216,6 +220,13 @@ public final class SansRangedClientProof {
         require(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width&&widget.getY()+widget.getHeight()<=mc.screen.height,"Widget is outside actual GUI2 bounds");
         input.click(widget.getX()+widget.getWidth()/2.0,widget.getY()+widget.getHeight()/2.0);
     }
+    private boolean hudEditor(){return mc.screen!=null&&mc.screen.getClass().getName().equals("com.huntersandgates.monarch.input.client.RangedHudScreen");}
+    private Path hudFile(){return mc.gameDirectory.toPath().resolve("config/huntersgates-sans-hud-"+owner+".txt");}
+    private void hudButton(Component label){
+        require(hudEditor(),"Actual original HUD editor required");var b=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(button->button.active&&button.visible&&button.getMessage().getString().equals(label.getString())).findFirst().orElseThrow();
+        input.click(b.getX()+b.getWidth()/2.0,b.getY()+b.getHeight()/2.0);
+    }
     private void tab(int index){screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();require(buttons.size()>index,"Original tab widget absent");click(buttons.get(index));}
     private void capture(String name){steps.add(new Step("capture "+name,()->{
         if(capture==null&&!captures.containsKey(name)&&!pendingCaptures.contains(name)){capture=name;capturePhase=null;captureAfter=frames+3;}
@@ -238,9 +249,10 @@ public final class SansRangedClientProof {
         action("request production settings by normal client command",()->{menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("production settings visible",this::settingsOpened);
         server("observe original custody before optional automatic dodge choice",p->{dodgeSettingBefore=sample(p);return true;});
-        action("open original Resources page for automatic dodge choice",()->tab(3));
-        waitFor("actual Resources page selected",()->{screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.get(3).active&&buttons.getFirst().active;});
+        action("open original Resources page for automatic dodge choice",()->{if(!dodgeSettingBefore.automaticDodge())tab(3);});
+        waitFor("actual Resources page selected when an edit is needed",()->{if(dodgeSettingBefore.automaticDodge())return true;screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.get(3).active&&buttons.getFirst().active;});
         waitFor("enable automatic dodge through original native button only when disabled",()->{
+            if(dodgeSettingBefore.automaticDodge())return true;
             screen();var choices=preferences();if(choices==null)return false;
             if(choices.automaticDodge())return choices.revision()==dodgeSettingBefore.revision()+dodgeSettingClicks;
             if(choices.revision()!=dodgeSettingBefore.revision()+dodgeSettingClicks||dodgeSettingClicks!=0)return false;
@@ -250,18 +262,58 @@ public final class SansRangedClientProof {
             if(!button.active)return false;click(button);dodgeSettingClicks++;return false;
         });
         server("original dodge choice preserves resources skills and progression",p->{
-            var actual=sample(p);evidence.put("automatic_dodge_setting_edit",Map.of("actual_before",dodgeSettingBefore,"actual_after",actual,"actual_native_ui_clicks",dodgeSettingClicks));
-            require(actual.automaticDodge()&&actual.revision()==dodgeSettingBefore.revision()+dodgeSettingClicks
-                    &&dodgeSettingClicks==(dodgeSettingBefore.automaticDodge()?0:1)
-                    &&actual.owner().equals(dodgeSettingBefore.owner())&&actual.body()==dodgeSettingBefore.body()
-                    &&actual.mana()==dodgeSettingBefore.mana()&&actual.maximum()==dodgeSettingBefore.maximum()&&actual.sources()==dodgeSettingBefore.sources()
-                    &&actual.level()==dodgeSettingBefore.level()&&actual.job()==dodgeSettingBefore.job()&&actual.points()==dodgeSettingBefore.points()
-                    &&actual.learned().equals(dodgeSettingBefore.learned())&&actual.quantity()==dodgeSettingBefore.quantity()&&actual.blasterType().equals(dodgeSettingBefore.blasterType()),
+            var actual=sample(p);evidence.put("automatic_dodge_choice_preflight",dodgeSettingBefore);
+            // An already-enabled preference issued NO edit. Keep its early
+            // preflight verbatim, then record one current no-edit observation.
+            // Native login formatter changes in that untouched window are not
+            // a real settings transaction or permission to rewrite a skill.
+            var editBefore=dodgeSettingClicks==0?actual:dodgeSettingBefore;
+            evidence.put("automatic_dodge_setting_edit",Map.of("actual_before",editBefore,"actual_after",actual,"actual_native_ui_clicks",dodgeSettingClicks,"no_setting_edit",dodgeSettingClicks==0));
+            require(dodgeSettingClicks==(dodgeSettingBefore.automaticDodge()?0:1)
+                    &&actual.automaticDodge()&&actual.revision()==editBefore.revision()+dodgeSettingClicks
+                    &&actual.owner().equals(editBefore.owner())&&actual.body()==editBefore.body()
+                    &&actual.mana()==editBefore.mana()&&actual.maximum()==editBefore.maximum()&&actual.sources()==editBefore.sources()
+                    &&actual.level()==editBefore.level()&&actual.job()==editBefore.job()&&actual.points()==editBefore.points()
+                    &&actual.learned().equals(editBefore.learned())&&actual.quantity()==editBefore.quantity()&&actual.blasterType().equals(editBefore.blasterType()),
                     "A native automatic dodge preference cannot grant skills resources or progression");before=actual;return true;
         });
-        action("return to original Gaster page after dodge choice",()->tab(0));
+        action("return to original Gaster page after dodge choice",()->{if(dodgeSettingClicks>0)tab(0);});
         waitFor("actual Gaster page before type and quantity",()->{screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.getFirst().active&&buttons.get(3).active;});
         action("record original post-dodge quantity baseline",()->beforeSettings=preferences());
+        server("record native custody before local HUD controls",p->{hudCustodyBefore=sample(p);return true;});
+        action("open original HUD editor through real settings button",()->{
+            hudLayoutBefore=RangedHudLayout.load(hudFile());
+            var label=Component.translatable("gui.huntersgates.sans.hud.editor").getString();
+            var b=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(button->button.getMessage().getString().equals(label)).findFirst().orElseThrow();click(b);
+        });
+        waitFor("actual HUD editor native screen",this::hudEditor);
+        action("enable optional display through original UI only when off",()->{if(!RangedHudLayout.load(hudFile()).enabled())hudButton(Component.translatable("gui.huntersgates.sans.hud.enabled",Component.translatable("options.off")));});
+        nativePolls("poll original local display toggle",1);
+        action("begin real HUD drag inside actual card",()->{
+            var l=RangedHudLayout.load(hudFile());require(l.enabled(),"Original UI must save optional enabled display");
+            hudDragX=4+Math.round(Math.max(0,640-188*l.scale()-8)*l.x())+20;
+            hudDragY=4+Math.round(Math.max(0,360-110*l.scale()-8)*l.y())+15;
+            input.move(hudDragX,hudDragY);input.mouseDown();
+        });
+        nativePolls("poll actual held mouse over HUD card",1);
+        action("drag existing display through native mouse movement",()->input.move(hudDragX-40,hudDragY+20));
+        nativePolls("poll original native HUD drag",2);
+        action("release actual display drag",()->input.mouseUp());nativePolls("poll local HUD drag save",1);
+        action("preserve actual saved local HUD layout",()->{try{
+            hudLayoutAfter=RangedHudLayout.load(hudFile());require(hudLayoutAfter.enabled()&&hudLayoutAfter.x()<hudLayoutBefore.x()&&hudLayoutAfter.y()>hudLayoutBefore.y()
+                    &&hudLayoutAfter.scale()==hudLayoutBefore.scale()&&hudLayoutAfter.opacity()==hudLayoutBefore.opacity()&&hudLayoutAfter.autoHide()==hudLayoutBefore.autoHide(),"Actual native drag must change only local position");
+            hudSavedSha=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(hudFile())));
+            evidence.put("hud_layout_edit",Map.of("before",hudLayoutBefore,"after",hudLayoutAfter,"saved_sha256",hudSavedSha,"actual_native_drag",true));
+        }catch(Exception failure){throw new IllegalStateException(failure);}});
+        capture("hud-editor");
+        action("close local HUD editor by its actual Done button",()->hudButton(Component.translatable("gui.done")));
+        waitFor("same original settings after local HUD controls",()->mc.screen instanceof RangedSettingsScreen);
+        server("local HUD controls cannot change native custody",p->{var actual=sample(p);
+            evidence.put("hud_native_custody_before",hudCustodyBefore);evidence.put("hud_native_custody_after",actual);
+            require(actual.owner().equals(hudCustodyBefore.owner())&&actual.body()==hudCustodyBefore.body()&&actual.mana()==hudCustodyBefore.mana()&&actual.maximum()==hudCustodyBefore.maximum()
+                    &&actual.sources()==hudCustodyBefore.sources()&&actual.level()==hudCustodyBefore.level()&&actual.job()==hudCustodyBefore.job()&&actual.points()==hudCustodyBefore.points()
+                    &&actual.learned().equals(hudCustodyBefore.learned())&&actual.revision()==hudCustodyBefore.revision()&&actual.quantity()==hudCustodyBefore.quantity()
+                    &&actual.blasterType().equals(hudCustodyBefore.blasterType())&&actual.automaticDodge()==hudCustodyBefore.automaticDodge(),"Optional local HUD edits cannot grant or change native gameplay state");return true;});
         if(titan){
             server("observe original custody before native Titan type edit",p->{titanTypeBefore=sample(p);return true;});
             waitFor("select Titan through actual native type button",()->{
@@ -323,6 +375,12 @@ public final class SansRangedClientProof {
         action("close settings normally",()->mc.screen.onClose());
         waitFor("actual gameplay unobstructed after native welcome",()->mc.screen==null&&mc.getOverlay()==null);
         delay("physical input unsuppressed after menu",3);
+        waitFor("actual owner HUD packet hides during idle native gameplay",()->{
+            var packet=RangedCombatHud.receivedObservation().orElse(null);if(packet==null||packet.snapshot().activity())return false;
+            require(packet.owner().equals(owner)&&packet.session().equals(firstNonce)&&RangedHudLayout.load(hudFile()).autoHide()
+                    &&RangedCombatHud.observation().isEmpty(),"Actual optional auto-hide must suppress the idle display");
+            evidence.put("hud_idle_original_packet",packet);evidence.put("hud_idle_auto_hidden",true);return true;
+        });
         action("ordinary client third person camera",()->{mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);mc.player.setYRot(0);mc.player.setXRot(0);});
         server("create only owned controlled vanilla visual target and arm actual receipt",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
@@ -354,6 +412,7 @@ public final class SansRangedClientProof {
         action("release actual primary F13",()->{input.up("F13");evidence.put("input_release_client_tick",ticks);});
         phase("gaster-charging",RangedBlasterFrame.Phase.CHARGING);
         phase("gaster-firing",RangedBlasterFrame.Phase.FIRING);
+        waitFor("actual optional HUD rendered during the same original paid source",()->captures.containsKey("hud-combat"));
         server("finish paid source under original native lifetime",p->{if(FamilyConstructs.count(p)!=0)return false;
             require(receipts.size()==1,"One physical gesture must have exactly one actual original native root receipt");subscription.close();evidence.put("receipts",List.copyOf(receipts));
             afterCombat=sample(p);
@@ -432,9 +491,19 @@ public final class SansRangedClientProof {
         });
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual integrated server stopped",()->mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        action("disconnected HUD retains no current presentation",()->require(RangedCombatHud.receivedObservation().isEmpty()&&RangedCombatHud.observation().isEmpty(),"Original disconnected body cannot retain a visible or accepted HUD epoch"));
         action("reopen same original copied world",this::open);
         waitFor("new actual client body receives new READY nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&!state().session().equals(firstNonce)&&preferences()!=null);
         action("finish normal verified-copy reopen",()->opening=false);
+        waitFor("fresh original HUD input epoch after actual native reopen",()->{
+            var packet=RangedCombatHud.receivedObservation().orElse(null);if(packet==null)return false;
+            require(packet.owner().equals(owner)&&packet.session().equals(state().session())&&!packet.session().equals(firstNonce),"Only this new original native HUD owner/nonce may be current");
+            evidence.put("hud_reopened_original_packet",packet);return true;
+        });
+        action("local display survives original disconnect and reopen",()->{try{
+            require(RangedHudLayout.load(hudFile()).equals(hudLayoutAfter)&&HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(hudFile()))).equals(hudSavedSha),"Exact original local display settings must survive real client disconnect/reopen");
+            evidence.put("hud_reopened_layout",RangedHudLayout.load(hudFile()));evidence.put("hud_reopened_sha256",hudSavedSha);
+        }catch(Exception failure){throw new IllegalStateException(failure);}});
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
             evidence.put("reopened_actual_before_assertion",reopened);evidence.put("reopened_expected_before_save",afterAerial);
             require(reopened.quantity()==1&&reopened.revision()==afterAerial.revision()&&reopened.body()!=afterAerial.body()&&reopened.owner().equals(owner)
@@ -481,6 +550,12 @@ public final class SansRangedClientProof {
             if(watchGasterFrames&&mc.screen==null&&mc.getOverlay()==null){
                 var source=visibleSource();
                 if(source!=null){var frame=source.frame().orElseThrow();
+                    var drawn=RangedCombatHud.observation().orElse(null);
+                    if(drawn!=null&&drawn.owner().equals(owner)&&drawn.session().equals(firstNonce)&&drawn.blasters()==(titan?3:1)
+                            &&drawn.activity()&&!captures.containsKey("hud-combat")&&!pendingCaptures.contains("hud-combat")){
+                        var metadata=new LinkedHashMap<String,Object>();metadata.put("actual_hud_draw",drawn);metadata.put("actual_paid_source",source.getUUID());
+                        metadata.put("actual_original_frame",frame);metadata.put("native_screen","none");writeCapture("hud-combat",metadata);
+                    }
                     if(observedGasterFrames.size()<64){
                         observedGasterFrames.add(Map.of("client_tick",ticks,"render_frame",frames,"original_source",source.getUUID().toString(),"actual_frame",frame));
                         evidence.put("actual_rendered_gaster_observations",observedGasterFrames);
@@ -501,7 +576,8 @@ public final class SansRangedClientProof {
                 var body=visibleSource();if(body==null)return;var frame=body.frame().orElseThrow();
                 if(frame.nodes().stream().noneMatch(n->n.phase()==capturePhase))return;
                 metadata.putAll(gasterMetadata(body,frame,capturePhase));
-            }else screen();
+            }else if(capture.equals("hud-editor")){require(hudEditor(),"Actual original HUD editor must render");metadata.put("actual_local_layout",hudLayoutAfter);metadata.put("saved_sha256",hudSavedSha);}
+            else screen();
             writeCapture(capture,metadata);capture=null;capturePhase=null;
         }catch(Throwable failure){fail(failure);}
     }

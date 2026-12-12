@@ -136,9 +136,9 @@ public final class RangedCombatRuntime {
                 result.resourceReason().name(),result.geometryReason().name(),RangedWorldWorkBudget.observedOwnerUse(owner),owner.position(),owner.getLookAngle());
     }
     public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement,
-                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen,GasterPreparationObservation lastGasterPreparation,AutomaticEvasionObservation lastAutomaticEvasion){}
+                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen,GasterPreparationObservation lastGasterPreparation,AutomaticEvasionObservation lastAutomaticEvasion,RangedCapacityLedger.Occupied actualCapacity){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
-    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null,lastGasterPreparation,lastAutomaticEvasion);}
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null,lastGasterPreparation,lastAutomaticEvasion,capacity.occupied());}
     void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources,NativeMotion motionBefore){
         if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
         lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources,motionBefore,NativeMotion.capture(owner));
@@ -157,6 +157,30 @@ public final class RangedCombatRuntime {
     }
     public boolean live(){return !closed&&readiness.current(owner)&&capacity.matches(owner.getUUID(),PowerCombat.castSession(owner));}
     public RangedCapacityLedger capacity(){return capacity;}
+    /** Owner-only display projection; no target scan, threat recapture,
+     * planning, native payment, damage or source creation. */
+    public Optional<RangedHudSnapshot> hud(){
+        if(!live())return Optional.empty();
+        var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return Optional.empty();
+        int tick=owner.server.getTickCount();var occupied=capacity.occupied();
+        var limit=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        int remaining=RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut");
+        String dodge=!choices.automaticDodge()?"OFF":RangedPlayerControls.learnedEvasion(owner)==null?"LOCKED":remaining>0?"RECOVERING":!RangedShortcutPlanning.motionReady(owner)?"ACTION_LOCK":"READY";
+        // Display only this owner's already recorded marks on its retained
+        // manual focus. No target identity, health, resistance, location,
+        // visibility claim, entity scan or new sensing/world trace is sent.
+        var target=focused.get();boolean retained=target!=null&&target.isAlive()&&!target.isRemoved()&&target.level()==owner.level()
+                &&owner.serverLevel().getEntity(target.getUUID())==target&&RangedHostility.allowed(owner,target,true);
+        double amount=retained?karma.amount(target,tick):0;
+        var resource=RangedNativeRecovery.snapshot(owner).orElse(null);
+        double recovered=resource==null?0:resource.baseRecoveredLastSecond()+resource.stageRecoveredLastSecond();
+        boolean complete=resource!=null&&resource.completeRecoveryWindow()&&Double.isFinite(recovered);
+        var net=resource==null?java.util.OptionalDouble.empty():resource.observedManaChangeLastSecond();boolean netObserved=net.isPresent()&&Double.isFinite(net.getAsDouble());
+        boolean active=occupied.sources()>0||lastThreatTick>=0&&tick-lastThreatTick<=60||lastMovement!=null&&tick-lastMovement.nativeTick()<=60;
+        return Optional.of(new RangedHudSnapshot(tick,occupied.blasters(),limit.blasterPoints,occupied.bones(),limit.bonePoints,remaining,dodge,
+                choices.gaster().formation().name(),choices.gaster().firing().name(),choices.gaster().type().name(),choices.bones().pattern().name(),active,retained,amount,
+                complete,complete?recovered:0,netObserved,netObserved?net.getAsDouble():0));
+    }
     boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
     boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
     int evasionWeight(){return evasion.weightMultiplier(owner.server.getTickCount());}

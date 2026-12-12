@@ -10,6 +10,17 @@ import net.minecraft.world.phys.AABB;
 /** Test-module-only access to actual package-private components. No replacement
  * algorithm, production diagnostic API, grants or synthetic outcome flags. */
 final class RangedNativeProbe {
+    @SuppressWarnings("unchecked")
+    static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation> actionObservation(LivingEntity owner,double range,java.util.UUID focus,java.util.function.Predicate<LivingEntity> boundary,int limit){
+        return (java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation>)call("RangedCombatObservation","captureForAction",
+                new Class<?>[]{LivingEntity.class,double.class,java.util.UUID.class,java.util.function.Predicate.class,int.class},owner,range,focus,boundary,limit);
+    }
+    @SuppressWarnings("unchecked")
+    static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation> continuationObservation(LivingEntity owner,double range,java.util.UUID focus,java.util.function.Predicate<LivingEntity> boundary,int limit,List<LivingEntity> preceding){
+        return (java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation>)call("RangedCombatObservation","captureForContinuation",
+                new Class<?>[]{LivingEntity.class,double.class,java.util.UUID.class,java.util.function.Predicate.class,int.class,List.class},owner,range,focus,boundary,limit,preceding);
+    }
+
     private static final String ROOT="com.huntersandgates.families.sans.ranged.";
     private RangedNativeProbe(){}
     private static Object invoke(Object body,Class<?> type,String name,Class<?>[] signature,Object... args){

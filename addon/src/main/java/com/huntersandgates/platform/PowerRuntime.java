@@ -69,6 +69,7 @@ public final class PowerRuntime {
     private static final class Active {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
+        final NativeCastCommits.Receipt paidBroodAdmission;
         final OwnedSummonIntelligence summonIntelligence;
         final List<DebuffLease> debuffs;
         final MonarchFields monarchField;
@@ -80,9 +81,14 @@ public final class PowerRuntime {
         boolean nativePaid;
         boolean protectiveIndexed;
         Active(LivingEntity actor,String id,PowerCatalog.Step spec,long until,ServerLevel level,List<LivingEntity> summons,
-               PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs){
+               PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs,NativeCastCommits.Receipt summonReceipt){
             this.id=id;this.spec=spec;this.until=until;this.level=level;this.summons=summons;this.effect=effect;
             this.lease=lease;this.debuffs=new ArrayList<>(debuffs);
+            // This private fact is created only by the original paid summon
+            // admission. Tags, a live lease, or a later observation cannot mint it.
+            paidBroodAdmission=spec.type()==PowerCatalog.Operator.SUMMON
+                    &&MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
+                    &&paid(actor,lease,summonReceipt)?summonReceipt:null;
             monarchField=MonarchFields.create(actor,lease);
             frostState=MonarchFrostState.create(actor,lease);
             ironDefense=IronDefense.create(actor,lease);
@@ -163,6 +169,32 @@ public final class PowerRuntime {
                 &&SUMMON_SESSION.equals(s.getPersistentData().getString("huntersgates_summon_session"))
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
+    }
+    /** A donor purity sweep may retain only this exact current paid Brood body.
+     * No tag, name, saved copy, or other temporary summon establishes custody. */
+    public static boolean ownsPaidBroodBody(LivingEntity body){
+        if(body==null||body.getType()!=EntityType.CAVE_SPIDER||!body.isAlive()||body.isRemoved()
+                ||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||level.getEntity(body.getUUID())!=body)return false;
+        for(var entry:ACTIVE.entrySet()){
+            var actor=entry.getKey();
+            if(actor==null||!actor.isAlive()||actor.isRemoved()||actor.level()!=level
+                    ||level.getEntity(actor.getUUID())!=actor)continue;
+            for(var state:entry.getValue()){
+                var receipt=state.paidBroodAdmission;
+                if(receipt!=null&&state.level==level&&state.spec==state.lease.step()
+                        &&state.spec.type()==PowerCatalog.Operator.SUMMON
+                        &&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())
+                        &&state.summons.stream().anyMatch(original->original==body)
+                        &&receipt.actorId().equals(actor.getUUID())&&receipt.level()==level
+                        &&receipt.abilityId().equals(state.lease.abilityId())
+                        &&receipt.eventId().equals(state.lease.nativeCastIdentity())
+                        &&receipt.paidAmount()>0&&!receipt.borrowed()
+                        &&PowerCombat.isCurrentSession(actor,receipt.castSession())
+                        &&valid(actor,state,level.getGameTime()))return true;
+            }
+        }
+        return false;
     }
     /** Read-only diagnostics remain attached to the currently valid paid summon lease. */
     public static Optional<OwnedSummonIntelligence.Snapshot> summonIntelligence(LivingEntity actor,UUID petId){
@@ -319,13 +351,17 @@ public final class PowerRuntime {
     }
     private static boolean timedWithLease(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,
             List<DebuffLease> debuffs,PowerEngine.StepLease lease){
+        return timedWithLease(actor,id,spec,summons,debuffs,lease,null);
+    }
+    private static boolean timedWithLease(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,
+            List<DebuffLease> debuffs,PowerEngine.StepLease lease,NativeCastCommits.Receipt summonReceipt){
         if(!lease.valid(actor)||!canStartTimed(actor,id))return false;
         List<Active> states=ACTIVE.computeIfAbsent(actor,key->new ArrayList<>());
         int style=switch(spec.type()){case BARRIER->PowerEffectEntity.DOME;case TRANSFORMATION->PowerEffectEntity.FORM;case DOMAIN->spec.text("mode","").equals("shrine")?PowerEffectEntity.SHRINE:PowerEffectEntity.VORTEX;default->PowerEffectEntity.SIGIL;};
         int duration=Math.max(1,Math.min(1200,spec.integer("duration_ticks",100)));
         var effect=spec.type()==PowerCatalog.Operator.DEBUFF?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
         if(effect!=null)effect.follow().mode(spec.text("mode",""));
-        var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs);
+        var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs,summonReceipt);
         states.add(state);
         boolean originalPaidOwner=Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
                 MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId());
@@ -550,12 +586,12 @@ public final class PowerRuntime {
                 if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
                     prepared.forEach(p->p.body().discard());return;
                 }
-                admitSummons(actor,id,spec,lease,prepared);
+                admitSummons(actor,id,spec,lease,prepared,receipt);
             });
             if(!staged)prepared.forEach(p->p.body().discard());
             return staged;
         }
-        return admitSummons(actor,id,spec,lease,prepared);
+        return admitSummons(actor,id,spec,lease,prepared,null);
     }
     private record PreparedSummon(LivingEntity body,MonarchRetainers.Deployment deployment) {}
     private static boolean paid(LivingEntity actor,PowerEngine.StepLease lease,NativeCastCommits.Receipt receipt){
@@ -564,7 +600,8 @@ public final class PowerRuntime {
                 &&receipt.eventId().equals(lease.nativeCastIdentity())&&receipt.paidAmount()>0&&!receipt.borrowed()
                 &&receipt.tick()==actor.level().getGameTime()&&lease.valid(actor);
     }
-    private static boolean admitSummons(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease,List<PreparedSummon> prepared){
+    private static boolean admitSummons(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease,
+            List<PreparedSummon> prepared,NativeCastCommits.Receipt receipt){
         ServerLevel level=(ServerLevel)actor.level();List<LivingEntity> created=new ArrayList<>();
         for(var candidate:prepared){
             var living=candidate.body();
@@ -578,7 +615,7 @@ public final class PowerRuntime {
                 created.add(living);
             }else living.discard();
         }
-        if(!created.isEmpty()&&timedWithLease(actor,id,spec,created,List.of(),lease))return true;
+        if(!created.isEmpty()&&timedWithLease(actor,id,spec,created,List.of(),lease,receipt))return true;
         prepared.forEach(p->p.body().discard());MonarchRetainers.release(actor,lease);return false;
     }
     @SubscribeEvent public static void join(EntityJoinLevelEvent event){

@@ -24,7 +24,66 @@ merely because it contains the earlier source.
 
 ## Current source and remaining gates
 
-### Confirmed native settings and current baseline
+### Current native replay and uploaded source
+
+Uploaded `998a69030aa12ffe91f436edb3c8a781174d6f5f` has tree
+`cb08aab6b82250e0b1a818f2f4d42dcdf290f73c`, identical to local
+`b5ad940470b971139b4ae7f0b31c774735a3664b`. Its original local four-case Plague
+inventory is **2/4 passed, two failed**, with zero errors or skips. The reentrant
+unpaid-fatal negative now passes every original credit assertion after three
+native ticks: two exact ordered death notifications, one physical boss death,
+one boss-type kill, one general mob kill and **zero confirmed paid defeats**.
+The native Job-is-not-Authority guard also passes. Positive and reused-source
+journeys still expire at Discovery's original Brood objective with 1/2 goals;
+the reused-source fatal control never reaches its intended input. This is not
+a returned Authority or God journey pass.
+
+The replay confirms actual native view/simulation distances 10/10, all three
+strict ordinary-S admissions, and all 37 prepared/worktree/committed source
+hashes. Java exits 2; the Gradle launcher and host exit 1. The new passive Brood
+files preserve the original damage/death/removal callbacks without changing
+combat or treating summon tags as paid-lease proof. See the
+[complete b5 original record](verification/alpha2-plague-b5ad940-original.json).
+Its combined build passes in 23 seconds with fresh configured GameTest
+compilation and 320 linked holders; the JVM test task is **up to date**. The
+15 focused Python controls actually run and pass. See the
+[b5 build record](verification/alpha2-build-b5ad940-original.json).
+
+The `998a690` foundation CI initially fails one of 168 Python controls because
+an old assertion expects six source files after four bootstrap-support files
+were added. Native selection stops at the same prerequisite before it runs.
+The narrow correction now requires the exact expanded source sets; its separate
+pinned-JDK local replay passes **168/168**. An earlier local attempt ran 154
+controls but could not set up 14 JDK controls because Java was absent from PATH;
+that attempt remains a separate result. See the
+[original CI and correction record](verification/alpha2-foundation-source-inventory-998a690.json).
+
+All seven original `998a690` shared positive journeys still fail in Discovery,
+with zero returned checkpoints. Destruction and Iron Body expire at their
+mechanic objectives. Frost, Evolution, Creation and Void lose the original
+Survival actor. Plague expires at 1/2 objectives. CI's Plague inventory is also
+**2/4**, but passes the reused-source negative and stops the reentrant negative
+before its fatal input. This differs from the local b5 run; their component
+passes must not be combined into an invented complete run. All seven original
+inventories and their 37 source hashes are retained in the
+[complete shared CI record](verification/alpha2-shared-998a690-original.json).
+
+The complete original `998a690` Last Judgment inventory is **30/32 passed,
+two failed**, with zero errors or skips and all 25 prepared source hashes
+verified. Standalone paid Partial and its returned Authority controls now pass.
+Both longer continuations fail Gate coordination; no Complete, Beyond or Divine
+campaign is qualified. See the
+[complete current Last Judgment record](verification/alpha2-last-judgment-998a690-original.json).
+
+The current Last Judgment pilot candidate requests the two-target Gate
+achievement before territorial practice. Original `998a690` observations show
+both guards already dead in phase 2, leaving only the boss for the distinct-target
+Gate requirement in phase 3. The narrow change swaps those two pilot stages;
+production requirements, original bodies, output, costs, cooldowns and timing
+bounds remain. Native acceptance is pending. See the
+[source-bound candidate and original obstruction](verification/alpha2-last-judgment-gate-order-candidate-20261212.json).
+
+### Earlier confirmed native settings and baseline
 
 The original Plague replay on local `a84b3ae89b6d065834c9559cf66ae848ad730f7a`,
 tree `93baf6009aeb10243826216c53f103ca7581b1cf`, confirms configured and actual
@@ -58,7 +117,7 @@ while its normal native component inventory is **77/78**, with a 500-tick
 civilian-walking timeout. Rendered and installed Alpha 1 jobs pass. See the
 [configuration-specific original baseline](verification/alpha2-baseline-19a8cf7-original.json).
 
-The current uploaded Sans workflow passes eight of nine jobs. Its actual first
+The completed `19a8cf7` Sans workflow passes eight of nine jobs. Its actual first
 Job journey still fails: the native actor dies with 7,700 MP retained and 45
 original enemies alive in the final periodic observation. The new movement
 trace records that all 16 sampled straight prefixes reached the clearance-gain

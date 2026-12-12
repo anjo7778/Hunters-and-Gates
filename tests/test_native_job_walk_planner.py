@@ -14,6 +14,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / 'addon/src/gameTest/java/com/huntersandgates/test/NativeJobWalkPlanner.java'
+CROWD_FIXTURE = ROOT / 'tests/fixtures/alpha2_first_job_crowd_19a8cf7.json'
 PROBE_CLASS = 'com.huntersandgates.test.NativeJobWalkPlannerProbe'
 JAVA_PROBE = r'''
 package com.huntersandgates.test;
@@ -21,6 +22,7 @@ package com.huntersandgates.test;
 import java.util.*;
 import com.huntersandgates.test.NativeJobWalkPlanner.Cell;
 import com.huntersandgates.test.NativeJobWalkPlanner.Plan;
+import com.huntersandgates.test.NativeJobWalkPlanner.CrowdRoute;
 
 public final class NativeJobWalkPlannerProbe {
     static final double RECORDED_X=4124.548504059881,RECORDED_Z=4108.0083321820075;
@@ -128,6 +130,74 @@ public final class NativeJobWalkPlannerProbe {
         try{plan.cells().add(ORIGIN);throw new AssertionError("Mutable route");}catch(UnsupportedOperationException expected){}
         try{plan.starts().clear();throw new AssertionError("Mutable starts");}catch(UnsupportedOperationException expected){}
     }
+    static final List<NativeJobWalkPlanner.Point> CROWD_BODIES=List.of(/*CROWD_BODIES*/);
+    static final List<NativeJobWalkPlanner.Point> CROWD_HEADINGS=List.of(/*CROWD_HEADINGS*/);
+    static final NativeJobWalkPlanner.Point CROWD_ORIGIN=new NativeJobWalkPlanner.Point(4118.080674080107,98,4101.8169696905015);
+    static boolean crowdFloor(NativeJobWalkPlanner.Point a,NativeJobWalkPlanner.Point b){
+        // Declared full-wall model from the later saved region, not a claim
+        // that historical chunks, entity collisions or floor were available.
+        return a.y()==98&&b.y()==98&&Math.min(a.x(),b.x())-HALF>=4117
+                &&(Math.min(a.z(),b.z())-HALF>=4101||Math.min(a.x(),b.x())-HALF>=4119);
+    }
+    static NativeJobWalkPlanner.CrowdSearch crowdPlan(NativeJobWalkPlanner.CrowdFloor floor,int spent,boolean greedy){
+        return NativeJobWalkPlanner.crowdRoute(CROWD_ORIGIN,CROWD_HEADINGS,.28,CROWD_BODIES,spent,greedy,100,floor);
+    }
+    static CrowdRoute frozenRoute(){
+        double initial=NativeJobWalkPlanner.crowdDistance(CROWD_BODIES,CROWD_ORIGIN);
+        need(Math.abs(initial-.48302703492814125)<1e-9,"Retain the original frozen23-body geometry in distance units");
+        for(var heading:CROWD_HEADINGS)need(NativeJobWalkPlanner.crowdDistance(CROWD_BODIES,CROWD_ORIGIN.add(heading,.28))<=initial,
+                "This model exercises no improving first step after the two original-policy steps");
+        var search=crowdPlan(NativeJobWalkPlannerProbe::crowdFloor,16,false);var route=search.route();
+        need(route!=null&&route.steps()==8&&route.heading().equals(CROWD_HEADINGS.get(1)),"The bounded existing ray must retain its eight ordinary inputs");
+        need(search.inspected()<=128&&route.minimumDistance()==initial-.28&&route.requiredDistance()==initial+.28,
+                "One fixed step-sized approach allowance and better endpoint share the original128-segment budget");
+        var check=NativeJobWalkPlanner.crowdContinuation(route,0,CROWD_ORIGIN,100,CROWD_BODIES,NativeJobWalkPlannerProbe::crowdFloor);
+        need(check.valid()&&check.inspected()==8&&Math.abs(check.minimumDistance()-.27176610246583704)<1e-9
+                &&Math.abs(check.endpointDistance()-.8441707127840187)<1e-9,"The complete frozen ray must respect the continuous floor and strict endpoint goal");
+        need(NativeJobWalkPlanner.crowdDistance(CROWD_BODIES,route.at(1))<initial,"The new policy must be explicit about its temporary non-improvement");
+        return route;
+    }
+    static void greedyPrecedesPassage(){
+        int[] calls={0};var search=crowdPlan((a,b)->{calls[0]++;return true;},17,true);
+        need(search.route()==null&&search.inspected()==17&&calls[0]==0,"An available original greedy choice must prevent every fallback geometry query");
+    }
+    static void blockedPassageInterior(){
+        var route=frozenRoute();var obstacle=new Box(4119.04,4101.65,4119.16,4101.79);
+        NativeJobWalkPlanner.CrowdFloor floor=(a,b)->crowdFloor(a,b)&&!sweep(new Point(a.x(),a.z()),new Point(b.x(),b.z())).intersects(obstacle);
+        need(floor.clear(route.at(0),route.at(0))&&floor.clear(route.at(8),route.at(8)),"The interior-obstacle control keeps both endpoints clear");
+        need(crowdPlan(floor,16,false).route()==null,"A better clear endpoint cannot authorize crossing an intervening native obstruction");
+    }
+    static void livePassageRevalidation(){
+        var route=frozenRoute();var at=route.at(1);
+        need(NativeJobWalkPlanner.crowdContinuation(route,1,at,101,CROWD_BODIES,NativeJobWalkPlannerProbe::crowdFloor).valid(),"Unchanged complete suffix remains available");
+        var changed=new ArrayList<>(CROWD_BODIES);changed.set(0,route.at(3));
+        need(!NativeJobWalkPlanner.crowdContinuation(route,1,at,101,changed,NativeJobWalkPlannerProbe::crowdFloor).valid(),"An original body entering the remaining segment must cancel the commitment");
+        int[] calls={0};
+        need(!NativeJobWalkPlanner.crowdContinuation(route,1,at,101,CROWD_BODIES,(a,b)->++calls[0]<3).valid()&&calls[0]==3,
+                "Loss of loaded support or a current collision anywhere on the suffix must refuse the next packet");
+    }
+    static void passageExpiryDriftAndBudget(){
+        var route=frozenRoute();
+        need(!NativeJobWalkPlanner.crowdContinuation(route,1,route.at(1),108,CROWD_BODIES,NativeJobWalkPlannerProbe::crowdFloor).valid(),"The original eight-tick expiry cannot renew with progress");
+        need(!NativeJobWalkPlanner.crowdContinuation(route,1,route.at(1).add(new NativeJobWalkPlanner.Point(1,0,0),.01),101,CROWD_BODIES,NativeJobWalkPlannerProbe::crowdFloor).valid(),"Native pose drift must cancel rather than teleport or rebase the route");
+        int[] calls={0};var exhausted=crowdPlan((a,b)->{calls[0]++;return true;},127,false);
+        need(exhausted.route()==null&&exhausted.inspected()==128&&calls[0]<=1,"The fallback consumes only remaining original segment work");
+    }
+    static void passageFloorAndBounds(){
+        var origin=new NativeJobWalkPlanner.Point(0,0,0);var east=new NativeJobWalkPlanner.Point(1,0,0);
+        var bodies=List.of(new NativeJobWalkPlanner.Point(.5,0,0));var headings=Collections.nCopies(16,east);
+        need(NativeJobWalkPlanner.crowdDistance(bodies,origin.add(east,1.4))>.5+.28,"An improving endpoint exists beyond the near body");
+        need(NativeJobWalkPlanner.crowdRoute(origin,headings,.28,bodies,16,false,100,(a,b)->true).route()==null,
+                "An endpoint cannot excuse crossing the fixed continuous approach floor");
+        try{NativeJobWalkPlanner.crowdRoute(origin,headings,1,bodies,16,false,100,(a,b)->true);throw new AssertionError("Enlarged speed accepted");}
+        catch(IllegalArgumentException expected){}
+        try{NativeJobWalkPlanner.crowdRoute(origin,headings,.28,Collections.nCopies(65,east),16,false,100,(a,b)->true);throw new AssertionError("Enlarged body scan accepted");}
+        catch(IllegalArgumentException expected){}
+        try{new CrowdRoute(origin,east,.28,9,100,.5,.5-.28,.5+.28);throw new AssertionError("Forged route enlarged suffix work");}
+        catch(IllegalArgumentException expected){}
+        try{new CrowdRoute(origin,east,.28,8,100,.5,0,.5+.28);throw new AssertionError("Forged route lowered its fixed floor");}
+        catch(IllegalArgumentException expected){}
+    }
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
@@ -138,12 +208,24 @@ public final class NativeJobWalkPlannerProbe {
             case "closed_gate_mining"->closedGateRetainsMining();
             case "bounded_unreachable"->boundedAndUnreachable();
             case "finite_immutable"->finiteAndImmutable();
+            case "greedy_precedes_passage"->greedyPrecedesPassage();
+            case "frozen_passage"->frozenRoute();
+            case "blocked_passage_interior"->blockedPassageInterior();
+            case "live_passage_revalidation"->livePassageRevalidation();
+            case "passage_expiry_drift_budget"->passageExpiryDriftAndBudget();
+            case "passage_floor_bounds"->passageFloorAndBounds();
             default->throw new AssertionError("Unknown control");
         }
         System.out.println("PASS "+args[0]);
     }
 }
 '''
+
+_crowd = json.loads(CROWD_FIXTURE.read_text(encoding='utf-8'))
+def _crowd_point(p):
+    return 'new NativeJobWalkPlanner.Point(' + ','.join(repr(p[k]) for k in ('x', 'y', 'z')) + ')'
+JAVA_PROBE = JAVA_PROBE.replace('/*CROWD_BODIES*/', ','.join(_crowd_point(b['position']) for b in _crowd['bodies']))
+JAVA_PROBE = JAVA_PROBE.replace('/*CROWD_HEADINGS*/', ','.join(_crowd_point(p) for p in _crowd['modeled_headings']))
 
 
 class NativeJobWalkPlannerJdkTests(unittest.TestCase):
@@ -169,7 +251,8 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
             'scope': 'Actual pure-JDK helper controls; no native replay or historical enemy reconstruction.',
             'helper_sha256': hashlib.sha256(HELPER.read_bytes()).hexdigest(),
             'probe_sha256': hashlib.sha256(JAVA_PROBE.encode('utf-8')).hexdigest(),
-            'declared_probe_cases': 7,
+            'declared_probe_cases': 13,
+            'crowd_fixture_sha256': hashlib.sha256(CROWD_FIXTURE.read_bytes()).hexdigest(),
         }, sort_keys=True))
 
     def run_probe(self, case):
@@ -198,6 +281,24 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
 
     def test_nonfinite_target_and_immutable_plan(self):
         self.run_probe('finite_immutable')
+
+    def test_available_original_greedy_choice_prevents_fallback(self):
+        self.run_probe('greedy_precedes_passage')
+
+    def test_frozen_original_positions_admit_only_a_bounded_model_passage(self):
+        self.run_probe('frozen_passage')
+
+    def test_better_endpoints_do_not_excuse_an_obstructed_interior(self):
+        self.run_probe('blocked_passage_interior')
+
+    def test_every_next_packet_requires_current_complete_suffix(self):
+        self.run_probe('live_passage_revalidation')
+
+    def test_expiry_pose_drift_and_existing_work_budget_are_fail_closed(self):
+        self.run_probe('passage_expiry_drift_budget')
+
+    def test_fixed_distance_floor_and_original_input_bounds(self):
+        self.run_probe('passage_floor_bounds')
 
 
 if __name__ == '__main__':

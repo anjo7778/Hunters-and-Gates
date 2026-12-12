@@ -26,6 +26,101 @@ final class NativeJobWalkPlanner {
     private record Node(Cell cell,double cost){}
     private NativeJobWalkPlanner(){}
 
+    // Separate crowded-footwork policy. The existing greedy native caller
+    // must return no choice before this finite ray search is considered.
+    static final int CROWD_DIRECTIONS=16,CROWD_STEPS=8,CROWD_BODIES=64,CROWD_SEGMENTS=128;
+    record Point(double x,double y,double z) {
+        Point {
+            if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)
+                    ||Math.abs(x)>30_000_000||Math.abs(y)>30_000_000||Math.abs(z)>30_000_000)
+                throw new IllegalArgumentException("Crowd geometry must be finite and inside native coordinate bounds");
+        }
+        Point add(Point heading,double amount){return new Point(x+heading.x*amount,y+heading.y*amount,z+heading.z*amount);}
+        double distanceSquared(Point b){double dx=x-b.x,dy=y-b.y,dz=z-b.z;return dx*dx+dy*dy+dz*dz;}
+    }
+    interface CrowdFloor {
+        /** The native caller checks the complete current swept body, loaded
+         * chunks and supporting floor. Endpoints alone cannot authorize it. */
+        boolean clear(Point from,Point to);
+    }
+    record CrowdRoute(Point origin,Point heading,double step,int steps,long startedAt,
+                      double initialDistance,double minimumDistance,double requiredDistance) {
+        CrowdRoute {
+            if(origin==null||heading==null||step!=.18&&step!=.28||steps<1||steps>CROWD_STEPS
+                    ||startedAt<0||startedAt>Long.MAX_VALUE-CROWD_STEPS
+                    ||Math.abs(heading.y)>1e-7||Math.abs(heading.distanceSquared(new Point(0,0,0))-1)>1e-6
+                    ||!Double.isFinite(initialDistance)||initialDistance<0||initialDistance>=2
+                    ||!Double.isFinite(minimumDistance)||minimumDistance!=Math.max(0,initialDistance-step)
+                    ||!Double.isFinite(requiredDistance)||requiredDistance!=initialDistance+step)
+                throw new IllegalArgumentException("A crowded route retains one finite original step budget and fixed distance thresholds");
+        }
+        Point at(int completed){
+            if(completed<0||completed>steps)throw new IllegalArgumentException("Crowd waypoint outside its finite route");
+            return origin.add(heading,step*completed);
+        }
+        long expiresAt(){return startedAt+CROWD_STEPS;}
+    }
+    record CrowdSearch(CrowdRoute route,int inspected,double minimumDistance,double endpointDistance){}
+    record CrowdCheck(boolean valid,int inspected,double minimumDistance,double endpointDistance){}
+
+    static double crowdDistance(List<Point> bodies,Point at){
+        return Math.sqrt(bodies.stream().mapToDouble(at::distanceSquared).min().orElse(Double.POSITIVE_INFINITY));
+    }
+    static double crowdSegmentDistance(List<Point> bodies,Point from,Point to){
+        double dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,length=dx*dx+dy*dy+dz*dz,best=Double.POSITIVE_INFINITY;
+        for(var body:bodies){
+            double t=length==0?0:Math.max(0,Math.min(1,((body.x-from.x)*dx+(body.y-from.y)*dy+(body.z-from.z)*dz)/length));
+            best=Math.min(best,body.distanceSquared(new Point(from.x+t*dx,from.y+t*dy,from.z+t*dz)));
+        }
+        return Math.sqrt(best);
+    }
+    private static void crowdInputs(double step,List<Point> bodies){
+        if(step!=.18&&step!=.28||bodies.isEmpty()||bodies.size()>CROWD_BODIES)
+            throw new IllegalArgumentException("Crowded footwork retains native speed and original body bounds");
+    }
+    static CrowdSearch crowdRoute(Point origin,List<Point> headings,double step,List<Point> bodies,
+                                  int greedyInspected,boolean greedyAvailable,long now,CrowdFloor floor){
+        crowdInputs(step,bodies);
+        if(headings.size()!=CROWD_DIRECTIONS||greedyInspected<0||greedyInspected>CROWD_SEGMENTS||now<0||now>Long.MAX_VALUE-CROWD_STEPS)
+            throw new IllegalArgumentException("Crowd lookahead shares the existing direction and segment budget");
+        if(greedyAvailable)return new CrowdSearch(null,greedyInspected,Double.NaN,Double.NaN);
+        double initial=crowdDistance(bodies,origin),minimum=Math.max(0,initial-step),required=initial+step;
+        if(initial>=2)return new CrowdSearch(null,greedyInspected,Double.NaN,Double.NaN);
+        int inspected=greedyInspected;
+        for(var heading:headings){
+            if(Math.abs(heading.y)>1e-7||Math.abs(heading.distanceSquared(new Point(0,0,0))-1)>1e-6)
+                throw new IllegalArgumentException("Crowd lookahead uses normalized horizontal native headings");
+            var previous=origin;double observedMinimum=initial;
+            for(int n=1;n<=CROWD_STEPS;n++){
+                if(inspected==CROWD_SEGMENTS)return new CrowdSearch(null,inspected,Double.NaN,Double.NaN);
+                inspected++;var next=origin.add(heading,step*n);
+                observedMinimum=Math.min(observedMinimum,crowdSegmentDistance(bodies,previous,next));
+                if(observedMinimum+1e-7<minimum||!floor.clear(previous,next))break;
+                double endpoint=crowdDistance(bodies,next);
+                if(endpoint>=required)
+                    return new CrowdSearch(new CrowdRoute(origin,heading,step,n,now,initial,minimum,required),inspected,observedMinimum,endpoint);
+                previous=next;
+            }
+        }
+        return new CrowdSearch(null,inspected,Double.NaN,Double.NaN);
+    }
+    static CrowdCheck crowdContinuation(CrowdRoute route,int completed,Point actual,long now,List<Point> bodies,CrowdFloor floor){
+        crowdInputs(route.step,bodies);
+        if(completed<0||completed>=route.steps||now<route.startedAt||now>=route.expiresAt()
+                ||actual.distanceSquared(route.at(completed))>1e-12)
+            return new CrowdCheck(false,0,Double.NaN,Double.NaN);
+        double minimum=crowdDistance(bodies,actual),endpoint=crowdDistance(bodies,route.at(route.steps));int inspected=0;
+        if(minimum+1e-7<route.minimumDistance||endpoint<route.requiredDistance)
+            return new CrowdCheck(false,0,minimum,endpoint);
+        var previous=actual;
+        for(int n=completed+1;n<=route.steps;n++){
+            inspected++;var next=route.at(n);minimum=Math.min(minimum,crowdSegmentDistance(bodies,previous,next));
+            if(minimum+1e-7<route.minimumDistance||!floor.clear(previous,next))return new CrowdCheck(false,inspected,minimum,endpoint);
+            previous=next;
+        }
+        return new CrowdCheck(true,inspected,minimum,endpoint);
+    }
+
     static Plan plan(Cell origin,double targetX,double targetY,double targetZ,Floor floor){
         if(!Double.isFinite(targetX)||!Double.isFinite(targetY)||!Double.isFinite(targetZ))
             throw new IllegalArgumentException("A native walking target must be finite");

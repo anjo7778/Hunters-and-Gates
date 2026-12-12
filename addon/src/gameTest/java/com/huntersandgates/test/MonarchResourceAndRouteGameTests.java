@@ -5,6 +5,7 @@ import com.huntersandgates.monarch.MonarchResearch;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.monarch.VoidRoutes;
 import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerAbilities;
@@ -25,7 +26,10 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -34,6 +38,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
@@ -41,6 +48,123 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real native payments and timed effects after explicitly synthetic earned selection prerequisites. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class MonarchResourceAndRouteGameTests {
+    @GameTest(template = "formation_arena", batch = "monarch_plague_paid_purity", timeoutTicks = 430)
+    public static void paidBroodPurityCustodyRejectsCopiedBodiesAndExpiresWithItsOriginalSource(GameTestHelper helper) {
+        var scene = new Scene(helper, "poison", MonarchTechniques.PLAGUE_BROOD);
+        scene.guard(() -> {
+            scene.setup();
+            var control = new BroodPurityControl(scene);
+            control.start();
+        });
+    }
+
+    /** Invoke the original transformed donor predicate, with real native paid bodies.
+     * The declared historical Job is fixture setup, not Authority acquisition evidence. */
+    private static final class BroodPurityControl {
+        final Scene scene;
+        final java.lang.reflect.Method trespasser;
+        final java.util.function.Consumer<LevelTickEvent.Post> expiryObserver = this::observeExpiry;
+        List<LivingEntity> originals = List.of();
+        long paidAt, observedExpiry = -1;
+        int liveAtExpiry, activeAtExpiry, protectedAtExpiry, trespassersAtExpiry;
+        String observerFailure = "";
+        BroodPurityControl(Scene scene) {
+            this.scene = scene;
+            try {
+                trespasser = Class.forName("fr.saruki.slrdungeons.dungeon.DungeonPurityHandler")
+                        .getDeclaredMethod("trespasser", Monster.class);
+                trespasser.setAccessible(true);
+            } catch (ReflectiveOperationException failure) { throw new AssertionError("Pinned original dungeon purity predicate is required", failure); }
+        }
+        boolean nativeTrespasser(LivingEntity body) {
+            try { return (Boolean) trespasser.invoke(null, (Monster) body); }
+            catch (ReflectiveOperationException failure) { throw new AssertionError("Original donor purity predicate could not be observed", failure); }
+        }
+        void start() {
+            var h = scene.helper; var p = scene.fixture.player;
+            var definition = PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+            h.assertTrue(definition.steps().size() == 1
+                            && definition.steps().getFirst().type() == PowerCatalog.Operator.SUMMON
+                            && definition.steps().getFirst().integer("duration_ticks", 0) == 220,
+                    "The control retains the original paid Brood's 220-tick lifetime");
+            var receipt = scene.paid(MonarchTechniques.PLAGUE_BROOD); paidAt = receipt.tick();
+            h.assertTrue(receipt.paymentKind() == NativeCastCommits.PaymentKind.PLAYER_MANA
+                            && receipt.actorId().equals(p.getUUID()) && receipt.level() == p.serverLevel()
+                            && PowerCombat.isCurrentSession(p, receipt.castSession()),
+                    "The original positive native mana receipt belongs to this exact current actor, world and session");
+            originals = PowerRuntime.liveOwnedSummons(p);
+            h.assertTrue(originals.size() == 2 && originals.stream().allMatch(body -> body.getType() == EntityType.CAVE_SPIDER
+                            && body.isAlive() && !body.hasCustomName() && !body.isPassenger()
+                            && PowerRuntime.ownsPaidBroodBody(body) && !nativeTrespasser(body)),
+                    "Only the two actual unnamed original paid Brood bodies are retained by the native donor predicate");
+            counterfeit(EntityType.CAVE_SPIDER, 10, 6);
+            counterfeit(EntityType.SPIDER, 12, 6);
+            var sameUuid = EntityType.CAVE_SPIDER.create(h.getLevel());
+            h.assertTrue(sameUuid != null, "The unadmitted same-UUID counterfeit is an actual native body");
+            scene.extraCleanup.add(sameUuid::discard);
+            sameUuid.load(originals.getFirst().saveWithoutId(new net.minecraft.nbt.CompoundTag()));
+            h.assertTrue(sameUuid != originals.getFirst() && sameUuid.getUUID().equals(originals.getFirst().getUUID())
+                            && !PowerRuntime.ownsPaidBroodBody(sameUuid) && nativeTrespasser(sameUuid),
+                    "Even identical saved identity and tags cannot replace the exact current paid body");
+            // Observe the original world clock after its level tick but before
+            // the existing ServerTick.Post runtime cleanup, without changing it.
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LevelTickEvent.Post.class, expiryObserver);
+            scene.extraCleanup.add(() -> NeoForge.EVENT_BUS.unregister(expiryObserver));
+            scene.later(200, () -> h.assertTrue(originals.stream().allMatch(body -> body.isAlive()
+                            && PowerRuntime.ownsPaidBroodBody(body) && !nativeTrespasser(body)),
+                    "The same real paid bodies retain custody within their original lifetime"));
+            scene.later(221, () -> {
+                h.assertTrue(observerFailure.isEmpty() && observedExpiry == 220 && liveAtExpiry == 2
+                                && activeAtExpiry == 1 && protectedAtExpiry == 0 && trespassersAtExpiry == 2,
+                        "At the original deadline even the still-live, not-yet-cleaned bodies lose purity immunity: "
+                                + observedExpiry + "/" + liveAtExpiry + "/" + activeAtExpiry + "/"
+                                + protectedAtExpiry + "/" + trespassersAtExpiry + "/" + observerFailure);
+                h.assertTrue(PowerRuntime.activeCount(p) == 0 && originals.stream().allMatch(Entity::isRemoved)
+                                && originals.stream().noneMatch(PowerRuntime::ownsPaidBroodBody),
+                        "Original runtime expiry removes the paid bodies and their private custody without a clock reset");
+            });
+            scene.later(381, () -> {
+                h.assertTrue(!AbilityCooldowns.isOnCooldown(p, "huntersgates", MonarchTechniques.PLAGUE_BROOD),
+                        "The second genuine payment waits for the unchanged original cooldown");
+                var second = scene.paid(MonarchTechniques.PLAGUE_BROOD);
+                var replacement = PowerRuntime.liveOwnedSummons(p);
+                h.assertTrue(!second.eventId().equals(receipt.eventId()) && replacement.size() == 2
+                                && replacement.stream().noneMatch(originals::contains)
+                                && replacement.stream().allMatch(body -> PowerRuntime.ownsPaidBroodBody(body) && !nativeTrespasser(body)),
+                        "A later original payment owns only its newly admitted bodies");
+                PowerCombat.clear(p);
+                h.assertTrue(PowerRuntime.activeCount(p) == 0 && replacement.stream().allMatch(Entity::isRemoved)
+                                && replacement.stream().noneMatch(PowerRuntime::ownsPaidBroodBody)
+                                && originals.stream().noneMatch(PowerRuntime::ownsPaidBroodBody),
+                        "Original owner retirement removes both the bodies and their exemption without reviving an older receipt");
+                scene.finish();
+            });
+        }
+        void counterfeit(EntityType<? extends Monster> type, int x, int z) {
+            var h = scene.helper; var body = type.create(h.getLevel());
+            h.assertTrue(body != null, "The counterfeit control uses an actual native monster");
+            scene.extraCleanup.add(body::discard);
+            var position = h.absolutePos(new BlockPos(x, 2, z));
+            body.setPos(position.getX() + .5, position.getY(), position.getZ() + .5);
+            body.setNoAi(true); body.setNoGravity(true);
+            body.getPersistentData().merge(originals.getFirst().getPersistentData().copy());
+            h.assertTrue(h.getLevel().addFreshEntity(body) && h.getLevel().getEntity(body.getUUID()) == body
+                            && body.isAlive() && !PowerRuntime.ownsPaidBroodBody(body) && nativeTrespasser(body),
+                    "A separately tracked body with copied current owner/session tags remains subject to the unchanged donor predicate");
+        }
+        void observeExpiry(LevelTickEvent.Post event) {
+            if (scene.closed || observedExpiry >= 0 || event.getLevel() != scene.helper.getLevel()
+                    || event.getLevel().getGameTime() < paidAt + 220) return;
+            observedExpiry = event.getLevel().getGameTime() - paidAt;
+            try {
+                liveAtExpiry = (int) originals.stream().filter(Entity::isAlive).count();
+                activeAtExpiry = PowerRuntime.activeCount(scene.fixture.player);
+                protectedAtExpiry = (int) originals.stream().filter(PowerRuntime::ownsPaidBroodBody).count();
+                trespassersAtExpiry = (int) originals.stream().filter(this::nativeTrespasser).count();
+            } catch (RuntimeException | Error failure) { observerFailure = failure.getClass().getSimpleName(); }
+        }
+    }
+
     @GameTest(template = "formation_arena", batch = "monarch_creation_paid_lifecycle", timeoutTicks = 340)
     public static void creationConsumesOriginalMaterialsOnceAndStopsAtItsFiniteRepairReserve(GameTestHelper helper) {
         var scene = new Scene(helper, "creation", MonarchTechniques.CREATION_WORKSHOP);
@@ -249,7 +373,7 @@ public final class MonarchResourceAndRouteGameTests {
             fixture.player.setYRot(0); fixture.player.setXRot(0);
             return at;
         }
-        void paid(String ability) {
+        NativeCastCommits.Receipt paid(String ability) {
             var player = fixture.player;
             double before = HunterMana.current(player);
             var receipts = new ArrayList<NativeCastCommits.Receipt>();
@@ -261,6 +385,7 @@ public final class MonarchResourceAndRouteGameTests {
                             && receipts.size() == 1 && receipts.getFirst().abilityId().equals(ability)
                             && receipts.getFirst().paidAmount() > 0 && !receipts.getFirst().borrowed(),
                     "The real native registry commits one positive resource receipt and its original cooldown: " + ability);
+            return receipts.getFirst();
         }
         void denied(String ability) {
             var player = fixture.player;

@@ -141,7 +141,13 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         if(f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24)moveToward(anchor,target);
         if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){moveToward(target.position(),target);return false;}
         focus(target);
-        if(step==2){
+        // Gate coordination needs two different original hostiles. Perform it
+        // before the one-target territorial follow-up: the original native
+        // replay exhausted both ordinary guards during territorial practice,
+        // leaving only the boss when the pilot first requested a Gate. The
+        // production portfolio has no mechanic-order requirement; retain the
+        // same three bodies, paid inputs, output and original time bounds.
+        if(step==3){
             if(has(record,JudgmentCompletion.Mechanic.TERRITORIAL_CONTROL)){
                 RangedAuthorityController.dismiss(f.player,RangedAuthorityRules.Mode.DOMAIN);next();return false;
             }
@@ -153,15 +159,15 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
             h.assertTrue(domain.upkeepMana()>0,"The Domain actually pays native continuation before assisting gravity");
             if(gravityAt<0||age-gravityAt>90){if(cast(GRAVITY))gravityAt=age;return false;}
             if(age-gravityAt>=6)cast(GASTER);
-        }else if(step==3){
+        }else if(step==2){
             if(has(record,JudgmentCompletion.Mechanic.GATE_COORDINATION)){
                 RangedAuthorityController.dismiss(f.player,RangedAuthorityRules.Mode.GATE);next();return false;
             }
             var source=RangedAuthorityController.observe(f.player,RangedAuthorityRules.Mode.GATE).orElse(null);
             if(source==null){
                 gateSource=null;
-                // The preceding territorial Gaster retains its actual
-                // 240-tick native clock. A Gate lasts only 200 ticks and its
+                // Earlier native casts retain their actual root clocks
+                // across travel. A Gate lasts only 200 ticks and its
                 // children share those original clocks. Wait for both learned
                 // canonical roots before paying for this finite deployment;
                 // repeated Bone-only Gates can kill its required opponents.

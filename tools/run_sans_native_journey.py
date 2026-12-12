@@ -155,6 +155,92 @@ def verify_crowded_native_inputs(row,enemies):
                     'Ordinary crowded walking cannot heal the original actor or change its native mana')
         previous_tick=tick
 
+def verify_crowd_passage_inputs(row,enemies):
+    require(row.get('native_job_crowd_passage_controller')=='null_greedy_fixed_floor_eight_tick_native_prefix',
+            'A finite crowded passage must remain distinct from greedy improvement and safe retreat')
+    moves=row['native_job_crowd_passage_inputs']
+    require(type(moves)is list and len(moves)<=128,'Finite passage observations remain bounded')
+    def finite(v):return type(v)in(int,float)and math.isfinite(v)
+    def point(p):return type(p)is dict and set(p)=={'x','y','z'}and all(finite(v)and abs(v)<=30_000_000 for v in p.values())
+    def d2(a,b):return sum((a[k]-b[k])**2 for k in('x','y','z'))
+    def distance(bodies,p):return math.sqrt(min(d2(p,b['position'])for b in bodies))
+    def segment_distance(bodies,a,b):
+        delta={k:b[k]-a[k]for k in('x','y','z')};length=sum(v*v for v in delta.values());best=math.inf
+        for body in bodies:
+            t=0 if length==0 else max(0,min(1,sum((body['position'][k]-a[k])*delta[k]for k in delta)/length))
+            best=min(best,d2(body['position'],{k:a[k]+t*delta[k]for k in delta}))
+        return math.sqrt(best)
+    def route_point(move,n):return {k:move['route_origin'][k]+n*move['native_step']*move['heading'][k]for k in('x','y','z')}
+    fixed=('route_id','route_origin','heading','native_step','route_steps','started_at','expires_at','initial_distance','minimum_distance','required_distance','endpoint')
+    previous=None;greedy_ticks={m['native_tick']for m in row['native_job_crowd_escape_inputs']}
+    for move in moves:
+        tick,step,completed,count=move['native_tick'],move['native_step'],move['completed_inputs'],move['route_steps']
+        require(type(tick)is int and tick>0 and(previous is None or tick>previous['native_tick'])and tick not in greedy_ticks
+                and move['input']=='ServerboundMovePlayerPacket.PosRot'and step in(.18,.28)
+                and type(count)is int and 1<=count<=8 and type(completed)is int and 0<=completed<count
+                and type(move['route_id'])is int and move['route_id']>0 and type(move['admitted'])is bool,
+                'One native input retains the original speed and finite eight-step route')
+        require(type(move['started_at'])is int and type(move['expires_at'])is int and move['started_at']<=tick<move['expires_at']==move['started_at']+8,
+                'A passage has one original eight-tick expiry, never a rolling deadline')
+        require(all(point(move[k])for k in('route_origin','origin','requested','actual','heading','endpoint'))
+                and abs(sum(v*v for v in move['heading'].values())-1)<=1e-6 and abs(move['heading']['y'])<1e-7,
+                'Passage points and normalized horizontal heading must be finite')
+        require(all(finite(move[k])for k in('initial_distance','minimum_distance','required_distance','current_suffix_minimum_distance',
+                                           'current_endpoint_distance','actual_distance','actual_segment_minimum_distance','actual_travel'))
+                and 0<=move['initial_distance']<2 and abs(move['minimum_distance']-max(0,move['initial_distance']-step))<=1e-7
+                and abs(move['required_distance']-move['initial_distance']-step)<=1e-7,
+                'The single temporary approach allowance and strictly better goal use distance units')
+        require(d2(move['origin'],route_point(move,completed))<=1e-12 and d2(move['requested'],route_point(move,completed+1))<=1e-12
+                and d2(move['endpoint'],route_point(move,count))<=1e-12,
+                'Native pose drift cancels a passage; it cannot rebase or skip waypoints')
+        bodies=move['bodies'];ids={b['id']for b in bodies}
+        require(type(bodies)is list and 0<len(bodies)<=64 and len(ids)==len(bodies)
+                and all(b['id']in enemies and point(b['position'])and b['visible']is True and b['current']is True and b['alive']is True for b in bodies),
+                'Every passage uses current visible original bodies, without replacement or larger scans')
+        current=distance(bodies,move['origin'])
+        require(0<=current<2 and type(move['segment_inspections'])is int and move['maximum_segment_inspections']==128
+                and count-completed<=move['segment_inspections']<=128,
+                'Greedy admission and the fallback share the original128-segment work limit')
+        candidates=move['null_greedy_candidates']
+        if move['admitted']:
+            require(completed==0 and tick==move['started_at']and move['greedy_inspected']==16
+                    and move['segment_inspections']>=16+count and abs(current-move['initial_distance'])<=1e-7
+                    and type(candidates)is list and len(candidates)==16
+                    and(previous is None or move['route_id']>previous['route_id']and current+1e-7>=previous['required_distance']),
+                    'Only a null greedy decision admits a new route; unfinished approach budgets cannot ratchet')
+            for candidate in candidates:
+                heading=candidate['heading'];clear=candidate['native_supported_first_step']
+                require(point(heading)and abs(sum(v*v for v in heading.values())-1)<=1e-6 and abs(heading['y'])<1e-7 and type(clear)is bool,
+                        'The null result retains each actual native first-step decision')
+                requested={k:move['origin'][k]+step*heading[k]for k in heading}
+                require(not clear or min(d2(requested,b['position'])for b in bodies)<=current*current+1e-7,
+                        'An available supported greedy improvement cannot be replaced by a passage')
+            require(len({tuple(c['heading'][k]for k in('x','y','z'))for c in candidates})==16,'All sixteen original directions must be distinct')
+        else:
+            require(previous is not None and previous['route_continues']is True and all(move[k]==previous[k]for k in fixed)
+                    and completed==previous['completed_inputs']+1 and ids=={b['id']for b in previous['bodies']}
+                    and move['greedy_inspected']==0 and move['segment_inspections']==count-completed and candidates==[],
+                    'Continuation retains the original route, body set, fixed floor and endpoint after its actual prior input')
+        points=[move['origin']]+[route_point(move,n)for n in range(completed+1,count+1)]
+        minimum=min(segment_distance(bodies,a,b)for a,b in zip(points,points[1:]));endpoint=distance(bodies,move['endpoint'])
+        require(abs(minimum-move['current_suffix_minimum_distance'])<=1e-7 and minimum+1e-7>=move['minimum_distance']
+                and abs(endpoint-move['current_endpoint_distance'])<=1e-7 and endpoint>=move['required_distance']
+                and move['full_remaining_native_geometry_verified']is True,
+                'Every next packet needs the whole live native suffix and continuous body-distance floor')
+        travel=math.sqrt(d2(move['origin'],move['actual']));actual=distance(bodies,move['actual']);actual_min=segment_distance(bodies,move['origin'],move['actual'])
+        exact=d2(move['actual'],move['requested'])<=1e-12
+        require(abs(travel-move['actual_travel'])<=1e-7 and travel<=step+1e-6 and abs(move['actual']['y']-move['origin']['y'])<1e-7
+                and abs(actual-move['actual_distance'])<=1e-7 and abs(actual_min-move['actual_segment_minimum_distance'])<=1e-7
+                and actual_min+1e-7>=move['minimum_distance']and move['exact_requested_step']is exact
+                and move['route_continues']is(exact and completed+1<count)
+                and move['loaded_supported_actual']is True and move['actual_block_collision']is False,
+                'Actual accepted movement must retain native support, collision, finite speed and the same fixed floor')
+        for resource in('health','mana'):
+            before,after=move[resource+'_before'],move[resource+'_after']
+            require(finite(before)and finite(after)and before==after and(before>0 if resource=='health'else before>=0),
+                    'Ordinary passage footwork cannot heal the actor or change native mana')
+        previous=move
+
 def native_adopt(kind,world,backup,java,launch,output):
     helper,marker=(('com.huntersandgates.progression.SharedProgressionAdoption','HG_SHARED_PROGRESSION_ADOPTION ')
                    if kind=='shared' else ('com.huntersandgates.families.sans.ranged.RangedKitAdoption','HG_SANS_RANGED_WORLD_ADOPTION '))
@@ -558,6 +644,7 @@ def verify_native_job_results(output,host):
                 native_receipts.add(domain['native_receipt']);deadlines[world]=domain['paid_until'];prior_domain_tick=domain['native_tick']
                 require(len(deadlines)<=4,'Native domain evidence cannot expand its bounded world record')
             verify_crowded_native_inputs(row,enemies)
+            verify_crowd_passage_inputs(row,enemies)
             retreat=row['native_job_retained_retreat_inputs'];require(len(retreat)<=128,'Ordinary retained retreat observations must remain bounded')
             prior_retreat=None
             for move in retreat:

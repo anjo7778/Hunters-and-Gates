@@ -1,7 +1,7 @@
 """Synthetic verifier controls only; these never create native qualification."""
 from pathlib import Path
 from copy import deepcopy
-import hashlib,importlib.util,json,sys,tempfile,unittest
+import hashlib,importlib.util,json,math,sys,tempfile,unittest
 
 TOOLS=Path(__file__).resolve().parents[1]/'tools'
 sys.path.insert(0,str(TOOLS))
@@ -332,6 +332,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_input_strategy='paid_opening_observed_emergency_control_then_free_native_basic',
                        native_job_projectile_budget_controller='original_ready_effective_domain_quote',native_job_retreat_controller='current_supported_continuous_tangent',
                        native_job_crowd_escape_controller='original_supported_input_increases_observed_clearance',
+                       native_job_crowd_passage_controller='null_greedy_fixed_floor_eight_tick_native_prefix',native_job_crowd_passage_inputs=[],
                        native_job_crowd_escape_inputs=[{'native_tick':105,'input':'ServerboundMovePlayerPacket.PosRot','native_step':.28,
                            'maximum_directions':16,'maximum_supported_steps':8,'origin':{'x':0,'y':64,'z':0},
                            'requested':{'x':-.28,'y':64,'z':0},'actual':{'x':-.28,'y':64,'z':0},
@@ -634,6 +635,86 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_first_job_utilities_cannot_skip_original_periodic_learning(self):self.rows['reopened']['native_job_utilities_original_periodic_owner']=False;self.rejected()
     def test_first_job_utilities_require_the_exact_new_roots(self):self.rows['reopened']['native_job_utility_roots']['sans_awakened_eye']='Final Verdict';self.rejected()
     def test_first_job_must_actually_learn_both_completed_job_utilities(self):self.rows['reopened']['native_job_postclaim_learned'].remove('Sovereign Break-Free');self.rejected()
+
+class NativeJobPassageEvidenceTests(unittest.TestCase):
+    """Frozen data and counterfeit host controls; no accepted native movement."""
+    def setUp(self):
+        self.fixture=json.loads((TOOLS.parent/'tests/fixtures/alpha2_first_job_crowd_19a8cf7.json').read_text())
+        self.bodies=[dict(b,visible=True,current=True,alive=True)for b in self.fixture['bodies']]
+        self.enemies={b['id']for b in self.bodies}
+        self.row={'native_job_crowd_passage_controller':'null_greedy_fixed_floor_eight_tick_native_prefix',
+                  'native_job_crowd_escape_inputs':[],'native_job_crowd_passage_inputs':self.moves()}
+    @staticmethod
+    def d2(a,b):return sum((a[k]-b[k])**2 for k in('x','y','z'))
+    def distance(self,p,bodies):return min(math.sqrt(self.d2(p,b['position']))for b in bodies)
+    def segment(self,a,b,bodies):
+        vector=[b[k]-a[k]for k in('x','y','z')];length=sum(x*x for x in vector);values=[]
+        for body in bodies:
+            target=body['position'];t=0 if length==0 else max(0,min(1,sum((target[k]-a[k])*v for k,v in zip(('x','y','z'),vector))/length))
+            values.append(math.sqrt(sum((target[k]-a[k]-t*v)**2 for k,v in zip(('x','y','z'),vector))))
+        return min(values)
+    def refresh(self,move):
+        at=lambda n:{k:move['route_origin'][k]+n*.28*move['heading'][k]for k in('x','y','z')}
+        points=[move['origin']]+[at(n)for n in range(move['completed_inputs']+1,9)];bodies=move['bodies']
+        move.update(current_suffix_minimum_distance=min(self.segment(a,b,bodies)for a,b in zip(points,points[1:])),
+                    current_endpoint_distance=self.distance(move['endpoint'],bodies),actual_distance=self.distance(move['actual'],bodies),
+                    actual_segment_minimum_distance=self.segment(move['origin'],move['actual'],bodies),actual_travel=math.sqrt(self.d2(move['origin'],move['actual'])))
+    def moves(self,origin=None,headings=None,chosen=1,start=100,route_id=1):
+        origin=origin or self.fixture['modeled_second_after_packet'];headings=headings or self.fixture['modeled_headings'];heading=headings[chosen]
+        at=lambda n:{k:origin[k]+n*.28*heading[k]for k in('x','y','z')};initial=self.distance(origin,self.bodies);moves=[]
+        for i in range(8):
+            move=dict(native_tick=start+i,input='ServerboundMovePlayerPacket.PosRot',route_id=route_id,admitted=i==0,
+                      started_at=start,expires_at=start+8,route_origin=deepcopy(origin),heading=deepcopy(heading),native_step=.28,
+                      route_steps=8,completed_inputs=i,initial_distance=initial,minimum_distance=max(0,initial-.28),required_distance=initial+.28,
+                      origin=at(i),requested=at(i+1),actual=at(i+1),endpoint=at(8),greedy_inspected=16 if i==0 else 0,
+                      segment_inspections=32 if i==0 else 8-i,maximum_segment_inspections=128,full_remaining_native_geometry_verified=True,
+                      health_before=10,health_after=10,mana_before=20,mana_after=20,bodies=deepcopy(self.bodies),
+                      null_greedy_candidates=[dict(heading=deepcopy(h),native_supported_first_step=True)for h in headings]if i==0 else [],
+                      exact_requested_step=True,loaded_supported_actual=True,actual_block_collision=False,route_continues=i<7)
+            self.refresh(move);moves.append(move)
+        return moves
+    def verify(self):gate.verify_crowd_passage_inputs(self.row,self.enemies)
+    def test_frozen_route_certificate_retains_all_eight_inputs(self):self.verify()
+    def test_an_available_original_greedy_step_prevents_admission(self):
+        self.row['native_job_crowd_passage_inputs']=self.moves(self.fixture['recorded_origin'],[x['heading']for x in self.fixture['original_candidate_directions']],12)[:1]
+        with self.assertRaisesRegex(ValueError,'supported greedy improvement'):self.verify()
+    def test_continuation_cannot_reset_its_distance_floor(self):
+        self.row['native_job_crowd_passage_inputs'][1]['minimum_distance']=0
+        with self.assertRaises(ValueError):self.verify()
+    def test_live_body_entering_suffix_cannot_be_hidden_by_a_better_endpoint(self):
+        move=self.row['native_job_crowd_passage_inputs'][1]
+        move['bodies'][0]['position']=deepcopy(self.row['native_job_crowd_passage_inputs'][3]['requested']);self.refresh(move)
+        with self.assertRaisesRegex(ValueError,'whole live native suffix'):self.verify()
+    def test_every_next_packet_requires_native_loaded_support_and_collision(self):
+        original=deepcopy(self.row)
+        for key,value in [('full_remaining_native_geometry_verified',False),('loaded_supported_actual',False),('actual_block_collision',True)]:
+            with self.subTest(key=key):
+                self.row=deepcopy(original);self.row['native_job_crowd_passage_inputs'][2][key]=value
+                with self.assertRaises(ValueError):self.verify()
+    def test_expiry_segment_work_and_pose_cannot_expand(self):
+        original=deepcopy(self.row)
+        for change in ('expiry','segments','pose'):
+            with self.subTest(change=change):
+                self.row=deepcopy(original);move=self.row['native_job_crowd_passage_inputs'][1]
+                if change=='expiry':move['expires_at']+=1
+                elif change=='segments':move['segment_inspections']=129
+                else:move['origin']['x']+=.01
+                with self.assertRaises(ValueError):self.verify()
+    def test_unfinished_passage_cannot_renew_a_lower_baseline(self):
+        first=self.row['native_job_crowd_passage_inputs'][0]
+        self.row['native_job_crowd_passage_inputs']=[first]+self.moves(first['actual'],start=102,route_id=2)[:1]
+        with self.assertRaisesRegex(ValueError,'ratchet'):self.verify()
+    def test_refused_native_step_cannot_advance_the_route(self):
+        first=self.row['native_job_crowd_passage_inputs'][0];first.update(actual=deepcopy(first['origin']),exact_requested_step=False,route_continues=False);self.refresh(first)
+        with self.assertRaisesRegex(ValueError,'Continuation retains'):self.verify()
+    def test_current_body_set_and_resources_remain_owned(self):
+        original=deepcopy(self.row)
+        for change in ('body','health','mana'):
+            with self.subTest(change=change):
+                self.row=deepcopy(original);move=self.row['native_job_crowd_passage_inputs'][1]
+                if change=='body':move['bodies'].pop();self.refresh(move)
+                else:move[change+'_after']+=1
+                with self.assertRaises(ValueError):self.verify()
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""

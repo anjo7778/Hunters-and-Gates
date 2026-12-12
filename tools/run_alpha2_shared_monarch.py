@@ -59,6 +59,7 @@ SUPPORTING=(
     'addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java',
     'addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java',
     'addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java',
+    'addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java',
     'addon/src/main/java/com/huntersandgates/mixin/NativeWideStatInvestmentMixin.java',
     'addon/src/main/java/com/huntersandgates/progression/NativeStatProjectionConfig.java',
     'addon/src/main/java/com/huntersandgates/progression/UncappedStatChannels.java',

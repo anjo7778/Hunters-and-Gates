@@ -19,7 +19,18 @@ class Alpha2MonarchCandidateChecks(unittest.TestCase):
         cases,hashes=runner.inventory()
         self.assertEqual([13,9],[len(cases[phase]) for phase in runner.PHASES])
         self.assertEqual(22,len(set(cases[runner.PHASES[0]]+cases[runner.PHASES[1]])))
-        self.assertEqual(6,len(hashes))
+        self.assertEqual({
+            'addon/src/gameTest/java/com/huntersandgates/test/Alpha2NativeMonarchClaimsGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/MonarchVesselSelectionGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/Alpha2JudgmentAdmissionGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchAdmissionGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchSelectionGameTests.java',
+            'profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml',
+            'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java',
+            'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
+            'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
+            'addon/build.gradle',
+        },set(hashes))
         self.assertIn('huntersgates:alpha2_shadow_original_first_job_preserved',cases[runner.PHASES[1]])
 
     def test_original_observations_require_all_seven_distinct_native_owners(self):

@@ -482,9 +482,11 @@ public final class NativeSharedMonarchJourneyGameTests {
             if(!p.canInteractWithEntity(target,0)){lastMeleeDecision="native_reach";return;}
             if(!p.hasLineOfSight(target)){lastMeleeDecision="native_sight";return;}
             lastMeleeDecision="original_attack";
-            face(target.getEyePosition());p.swing(InteractionHand.MAIN_HAND);
+            face(target.getEyePosition());
             float health=target.getHealth(),absorption=target.getAbsorptionAmount(),strength=p.getAttackStrengthScale(0);
-            p.attack(target);lastAttack=age;
+            // The original client sends its attack before its swing animation;
+            // ServerPlayer.swing resets the charge the native attack must read.
+            p.attack(target);p.swing(InteractionHand.MAIN_HAND);lastAttack=age;
             meleeInputs++;if(target.getHealth()+target.getAbsorptionAmount()<health+absorption)meleeHealthChanges++;
             lastMeleeInput=Map.of("age",age,"target",target.getStringUUID(),"strength_before",strength,
                     "strength_after",p.getAttackStrengthScale(0),"health_before",health,"health_after",target.getHealth(),
@@ -556,7 +558,7 @@ public final class NativeSharedMonarchJourneyGameTests {
          * and temporary bodies retire. These records never admit an outcome. */
         void observeCombat(MonarchAuthorityTrials.Observation observation,List<MonarchAuthorityJourney.Paid> prior,
                 List<LivingEntity> targets,LivingEntity selected){
-            if(!identity.equals("plague")||kind!=Kind.DISCOVERY)return;
+            if(kind!=Kind.DISCOVERY)return;
             lastCombatObservation=observation;lastCombatObservationAge=age;observedLessons=prior;lastObservedTargets=List.copyOf(targets);lastObservedTarget=selected;
             if(age-combatObservationAt<20)return;
             combatObservationAt=age;retainCombatObservation("before_original_controller_input");
@@ -567,6 +569,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                 row.put("native_tick",p.server.getTickCount());row.put("world_tick",p.serverLevel().getGameTime());
                 row.put("simulation_distance",p.server.getPlayerList().getSimulationDistance());
                 row.put("view_distance",p.server.getPlayerList().getViewDistance());row.put("actor",bodyObservation(p));
+                row.put("actor_attack_strength_at_observation",p.getAttackStrengthScale(0));
                 row.put("original_owner_observation",lastCombatObservation);
                 row.put("original_owner_observation_age",lastCombatObservationAge);
                 row.put("selected_original_target",lastObservedTarget==null?"":lastObservedTarget.getStringUUID());
@@ -587,7 +590,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                                 var data=existingEntityData(body);
                                 if(data!=null&&data.getBoolean("huntersgates_temporary_summon")
                                         &&p.getStringUUID().equals(data.getString("huntersgates_summoner"))){
-                                    broodCandidate(living);
+                                    if(identity.equals("plague"))broodCandidate(living);
                                     matched[0]++;if(summons.size()<8)summons.add(bodyObservation(living));
                                 }
                             }

@@ -20,6 +20,7 @@
 "NativeSystemArchiveMixin",
 "NativeEncounterRollbackMixin",
 "NativePendingDungeonMobRemovalMixin",
+"NativePaidBroodPurityMixin",
 "NativeEntitySectionsAccessor",
 "NativeEntitySectionStorageAccessor",
 "SanctuaryBlockMixin",

@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "kind": "exact-expanded-bootstrap-source-inventory-regression",
+  "observed_utc": "2026-12-12T02:38:27.932427+00:00",
+  "source_identity": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "original_push_commit": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+    "equal_local_commit": "b5ad940470b971139b4ae7f0b31c774735a3664b",
+    "equal_tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+    "github_commit_tree_verified": true,
+    "candidate_parent": "b5ad940470b971139b4ae7f0b31c774735a3664b"
+  },
+  "original_ci": {
+    "workflow_run": 48919439906,
+    "job_id": 150454655625,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48919439906/job/150454655625",
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_step": "Verify profile and candidate regressions",
+    "command": "python -m unittest discover -s tests -p 'test_alpha*.py' -v",
+    "tests": 168,
+    "failures": 1,
+    "errors": 0,
+    "exit_code": 1,
+    "failed_case": "test_alpha2_monarch_candidate.Alpha2MonarchCandidateChecks.test_fixed_original_components_and_nine_real_profile_cases_are_required",
+    "failure": "AssertionError: 6 != 10",
+    "location": "tests/test_alpha2_monarch_candidate.py:22",
+    "original_job_log": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-foundation.job.original.log",
+      "bytes": 195885,
+      "sha256": "62b13c996a67dba35a6573441583273cd8c5b2820d34ca561da7429aa2969b15"
+    },
+    "decoded_connector_text_verified_exact": true,
+    "failure_output": [
+      {
+        "line": 1262,
+        "text": "2026-12-12T02:29:32.6745755Z FAIL: test_fixed_original_components_and_nine_real_profile_cases_are_required (test_alpha2_monarch_candidate.Alpha2MonarchCandidateChecks.test_fixed_original_components_and_nine_real_profile_cases_are_required)"
+      },
+      {
+        "line": 1267,
+        "text": "2026-12-12T02:29:32.6753576Z AssertionError: 6 != 10"
+      },
+      {
+        "line": 1270,
+        "text": "2026-12-12T02:29:32.6753966Z Ran 168 tests in 8.839s"
+      },
+      {
+        "line": 1272,
+        "text": "2026-12-12T02:29:32.6754100Z FAILED (failures=1)"
+      },
+      {
+        "line": 1274,
+        "text": "2026-12-12T02:29:32.6969598Z ##[error]Process completed with exit code 1."
+      }
+    ]
+  },
+  "same_failure_in_native_selection_prerequisite": {
+    "workflow_run": 48919439906,
+    "job_id": 150454656313,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48919439906/job/150454656313",
+    "tests": 9,
+    "failures": 1,
+    "errors": 0,
+    "exit_code": 1,
+    "failure": "The same stale 6 != 10 assertion failed the Verify preserved native selection evidence controls step.",
+    "original_job_log": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-monarch-selection.job.original.log",
+      "bytes": 156943,
+      "sha256": "86cff19662b33e3a58667bfcb3f97f6e086cc5718670c6daea97b039674a251a"
+    },
+    "decoded_connector_text_verified_exact": true,
+    "native_dependency_preparation": "skipped",
+    "native_selection_execution": "skipped",
+    "native_outcome": "No native selector result was produced by this job.",
+    "secondary_upload_error": "No files were found with the provided path: addon/build/alpha2-monarch-candidate/",
+    "failure_output": [
+      {
+        "line": 1086,
+        "text": "2026-12-12T02:33:10.8348880Z FAIL: test_fixed_original_components_and_nine_real_profile_cases_are_required (test_alpha2_monarch_candidate.Alpha2MonarchCandidateChecks.test_fixed_original_components_and_nine_real_profile_cases_are_required)"
+      },
+      {
+        "line": 1091,
+        "text": "2026-12-12T02:33:10.8358565Z AssertionError: 6 != 10"
+      },
+      {
+        "line": 1094,
+        "text": "2026-12-12T02:33:10.8359250Z Ran 9 tests in 0.008s"
+      },
+      {
+        "line": 1096,
+        "text": "2026-12-12T02:33:10.8359481Z FAILED (failures=1)"
+      },
+      {
+        "line": 1124,
+        "text": "2026-12-12T02:33:11.0430635Z ##[error]No files were found with the provided path: addon/build/alpha2-monarch-candidate/"
+      }
+    ]
+  },
+  "diagnosis": {
+    "cause": "The configured acquisition host added the existing native PlayerList bootstrap mixin, its registration metadata and build script to hashed source custody. The candidate inventory inherits that host inventory, so its required source set expanded from 6 to 10 while its old test still asserted 6.",
+    "bootstrap_source_files": [
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+      "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "addon/build.gradle"
+    ],
+    "related_assertion_audit": [
+      "Configured acquisition already expected 9 sources; its count-plus-subset assertion is strengthened to the independent exact 9-path set.",
+      "Configured candidate now requires the independent exact 10-path set including its selector source.",
+      "The controlled-component test correctly retains 39 original cases from 7 original fixture files; that inventory did not inherit these bootstrap sources.",
+      "No other source-count mismatch was observed by the same full 168-test discovery."
+    ]
+  },
+  "changes": [
+    {
+      "file": "tests/test_alpha2_monarch_candidate.py",
+      "base_sha256": "864a8eb01447066777d1c95d26c3b5e4e964b3921fe39fd1526bd86da2ebef0b",
+      "candidate_sha256": "7db40e83eb2f6dd68f30bf011fca8adc911267ca0753c35df0f70abd8926815d",
+      "expected_source_count": 10,
+      "exact_required_source_files": [
+        "addon/build.gradle",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchAdmissionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchSelectionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2JudgmentAdmissionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2NativeMonarchClaimsGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/MonarchVesselSelectionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+        "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml"
+      ],
+      "original_test_method_names": [
+        "test_fixed_original_components_and_nine_real_profile_cases_are_required",
+        "test_missing_malformed_duplicate_or_old_profile_cannot_qualify_native_selection",
+        "test_original_observations_require_all_seven_distinct_native_owners",
+        "test_xml_inventory_cannot_hide_missing_or_failed_configured_selection"
+      ]
+    },
+    {
+      "file": "tests/test_alpha2_monarch_acquisition.py",
+      "base_sha256": "0d6b97476a18e29404e646c7a05b7cd0b3cbb32697f5c7ab79ed0e502f3711e4",
+      "candidate_sha256": "2ab3bccaf87b567f1dac7a4fad5a78cb157ac8c0b5590a2eb84ffbc15aa09209",
+      "expected_source_count": 9,
+      "exact_required_source_files": [
+        "addon/build.gradle",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchAdmissionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2JudgmentAdmissionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/Alpha2NativeMonarchClaimsGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/MonarchVesselSelectionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+        "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml"
+      ],
+      "original_test_method_names": [
+        "test_exact_declared_native_inventory_covers_all_seven_routes_and_both_profiles",
+        "test_native_comment_rewrite_requires_exact_original_backup_and_unchanged_profile",
+        "test_native_report_cannot_substitute_legacy_cases_for_configured_profile_checks",
+        "test_profile_claim_requires_one_exact_original_native_observation",
+        "test_saved_native_versions_and_mode_must_match_the_actual_phase"
+      ]
+    }
+  ],
+  "preservation": {
+    "native_case_inventories_changed": false,
+    "candidate_cases": [
+      13,
+      9
+    ],
+    "candidate_unique_cases": 22,
+    "acquisition_cases": [
+      13,
+      4
+    ],
+    "acquisition_unique_cases": 17,
+    "controlled_cases": 39,
+    "all_original_missing_duplicate_substituted_failed_case_negative_controls_preserved": true,
+    "production_or_gametest_java_changed": false,
+    "host_inventory_or_profile_changed": false,
+    "original_test_method_names_preserved": true,
+    "remote_rerun_performed": false,
+    "new_native_job_launched": false
+  },
+  "local_validation": {
+    "initial_attempt": {
+      "command": "python -m unittest discover -s tests -p 'test_alpha*.py' -v",
+      "log": {
+        "path": "/tmp/alpha2-ci-review-original/998a690-foundation-candidate-python.original.log",
+        "bytes": 32013,
+        "sha256": "73478779fa3fd3d54174f2d79e94405b21992ba717d3b30ff50b614a65163fa5"
+      },
+      "exit_code": 1,
+      "executed_tests": 154,
+      "failures": 0,
+      "class_setup_errors": 2,
+      "elapsed_seconds": 4.423,
+      "changed_modules_existing_controls_passed": 9,
+      "blocked_classes": {
+        "GodWalkingJdkControls": 10,
+        "SharedFailureBoundaryTests": 4
+      },
+      "reason": "Both class setups failed the existing shutil.which(java/javac) prerequisites before launching a compiler or JVM. They are not skipped or relabelled as passed.",
+      "java_processes_launched": false
+    },
+    "complete_replay": {
+      "command": "python -m unittest discover -s tests -p 'test_alpha*.py' -v",
+      "JAVA_HOME": "/workspace/scratch/0f26b1b4b17d/toolchain/jdk-21.0.13.1+2",
+      "PATH_prefix": "/workspace/scratch/0f26b1b4b17d/toolchain/jdk-21.0.13.1+2/bin",
+      "log": {
+        "path": "/tmp/alpha2-ci-review-original/998a690-foundation-candidate-jdk21-python.original.log",
+        "bytes": 33726,
+        "sha256": "fc085dd7f6c638fc21b9841ddaa5f85dd4bd9a7167ffdb1bebb5325f899de238"
+      },
+      "exit_code": 0,
+      "tests": 168,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_seconds": 7.609,
+      "jdk_backed_controls_executed": 14,
+      "timing": "After parent confirmed the local b5 native process had finished and explicitly released the serial Java window.",
+      "scope": "Actual full foundation Python discovery, including the original extracted Java planner and failure-boundary controls. No native game server replay."
+    },
+    "git_diff_check": "passed",
+    "independent_review": "Root requested the ready narrow diff for independent review after redirecting utility_diagnosis to the confirmed native dungeon-purity defect. No independent approval is asserted here."
+  },
+  "qualification": {
+    "original_ci_green": false,
+    "current_native_jobs_restarted": false,
+    "later_authority_or_god_qualified": false,
+    "new_native_result_claimed": false,
+    "scope": "The candidate fixes a source-inventory assertion and passes local foundation controls. Original998 CI failures and all original native results remain source-bound and unchanged."
+  }
+}

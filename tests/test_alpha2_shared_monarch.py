@@ -62,6 +62,16 @@ def s_admission(actor,identity='frost'):
 
 
 class SharedMonarchEvidenceChecks(unittest.TestCase):
+    def test_original_source_inventory_binds_paid_brood_runtime_hook_and_registration(self):
+        hook='addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java'
+        registration='addon/src/main/resources/huntersgates.mixins.json'
+        self.assertEqual(len(runner.SUPPORTING),len(set(runner.SUPPORTING)))
+        self.assertTrue({hook,registration,'addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java'}
+                        <=set(runner.SUPPORTING))
+        self.assertTrue(all((ROOT/path).is_file() for path in runner.SUPPORTING))
+        config=json.loads((ROOT/registration).read_bytes())
+        self.assertEqual(1,config['mixins'].count('NativePaidBroodPurityMixin'))
+
     def test_every_identity_requires_both_negative_guard_and_actual_positive_journey(self):
         self.assertEqual({'destruction','frost','evolution','plague','iron_body','creation','void'},set(runner.IDENTITIES))
         all_cases=[case for identity in runner.IDENTITIES for case in runner.cases(identity)]

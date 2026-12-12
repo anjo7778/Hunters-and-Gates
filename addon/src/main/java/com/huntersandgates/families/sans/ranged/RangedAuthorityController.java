@@ -66,7 +66,9 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         return true;
     }
     @Override protected boolean validateFundedPlan(FamilyExecution value){
-        return plan!=null&&plan.authorityAction()&&originalSource()&&plan.validatePending(getUUID());
+        // Funding rechecks this controller immediately before debit and again before activation.
+        return plan!=null&&plan.authorityAction()&&originalSource()&&plan.validatePending(getUUID())
+                &&plan.authority().currentTargets(plan.authority().quote());
     }
     private boolean retained(){return plan!=null&&execution!=null&&originalSource()&&fundedActive()&&leaseValid()
             &&plan.capacityActive(getUUID())&&committedPlayerMana()==plan.nativePrice()&&plan.authority().currentObservation(plan.owner());}
@@ -92,7 +94,8 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
             if(consumed||caller!=execution||actual!=source||source.pending!=this||!source.retained()
                     ||source.window==null||source.lastDebit==tick||source.getServer().getTickCount()!=tick)return null;
             var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
-            if(!choices.equals(live)||!quote.resource().current(source.plan.owner(),live)||!source.window.beginPayment(tick))return null;
+            if(!choices.equals(live)||!quote.resource().current(source.plan.owner(),live)
+                    ||!source.plan.authority().currentTargets(quote)||!source.window.beginPayment(tick))return null;
             consumed=true;source.pending=null;source.lastDebit=tick;
             return new ContinuationTerms(quote.resource().numerical().nativeManaCost(),quote.resource().reserveMana());
         }
@@ -141,10 +144,8 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         }
     }
     private boolean allows(LivingEntity body){
-        return body!=null&&active()&&body.level()==level()&&body.isAlive()&&!body.isRemoved()
-                &&execution.level().getEntity(body.getUUID())==body&&paidTargets.stream().anyMatch(original->original==body)
-                &&RangedAuthorityPlanning.contains(body,plan.authority().center(),plan.authority().radius())
-                &&RangedHostility.allowed(plan.owner(),body,false)&&PowerCombat.hasLoadedLineOfSight(plan.owner(),body);
+        return body!=null&&active()&&paidTargets.stream().anyMatch(original->original==body)
+                &&RangedAuthorityPlanning.eligible(plan.owner(),body,plan.authority().center(),plan.authority().radius());
     }
     /** Only the currently invoking exact Gate can narrow its paid child
      * plan's observation. Normal player casts keep their normal target rules. */

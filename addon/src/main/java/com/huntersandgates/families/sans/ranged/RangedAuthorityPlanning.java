@@ -38,6 +38,13 @@ public final class RangedAuthorityPlanning {
         public int radius(){return radius;}
         public Quote quote(){return quote;}
         public RangedManaPlanner.WorkQuote resource(){return quote.resource();}
+        /** The interval price depends on the observed original targets. A join
+         * callback may move or replace them while the controller is dormant.
+         * Never reselect here or tie later renewals to the original entry list. */
+        boolean currentTargets(Quote interval){
+            return (mode!=RangedAuthorityRules.Mode.GATE||!interval.targets().isEmpty())
+                    &&interval.targets().stream().allMatch(body->eligible(owner,body,center,radius));
+        }
         public boolean currentObservation(ServerPlayer actual){
             return actual==owner&&owner.level()==level&&PowerCombat.isCurrentSession(owner,session)
                     &&RangedAuthorityEligibility.available(owner,original)&&contains(owner,center,radius)
@@ -62,8 +69,7 @@ public final class RangedAuthorityPlanning {
         var query=RangedNativeEntities.query(owner,bounds(center,radius),128);
         if(query.denial()!=RangedNativeEntities.Denial.NONE||!query.complete())return Optional.empty();
         var targets=query.entities().stream().filter(e->e instanceof LivingEntity).map(e->(LivingEntity)e)
-                .filter(body->contains(body,center,radius)&&RangedHostility.allowed(owner,body,false)
-                        &&PowerCombat.hasLoadedLineOfSight(owner,body))
+                .filter(body->eligible(owner,body,center,radius))
                 .sorted(Comparator.comparingDouble(owner::distanceToSqr)).limit(RangedAuthorityRules.MAX_TARGETS).toList();
         if(mode==RangedAuthorityRules.Mode.GATE&&targets.isEmpty())return Optional.empty();
         int emergency=HunterMana.cost(owner,AbilityCost.LOW);
@@ -74,6 +80,11 @@ public final class RangedAuthorityPlanning {
                 RangedManaPlanner.Pool.UTILITY,weight,mode.output,1,emergency,runtime.manaDemands(originalSource),
                 runtime.spending(),UncappedProgressionRules.Band.NOMINAL).quote();
         return priced.map(resource->new Quote(resource,targets));
+    }
+    static boolean eligible(ServerPlayer owner,LivingEntity body,Vec3 center,int radius){
+        return body!=null&&body.level()==owner.serverLevel()&&body.isAlive()&&!body.isRemoved()
+                &&owner.serverLevel().getEntity(body.getUUID())==body&&contains(body,center,radius)
+                &&RangedHostility.allowed(owner,body,false)&&PowerCombat.hasLoadedLineOfSight(owner,body);
     }
     static AABB bounds(Vec3 center,int radius){return new AABB(center.x-radius,center.y-8,center.z-radius,center.x+radius,center.y+12,center.z+radius);}
     static boolean contains(LivingEntity body,Vec3 center,int radius){

@@ -52,7 +52,7 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     private UUID attempt,abandoned,failed,beyondAttempt,divineAttempt,preSession;
     private Mob target;private JudgmentAscension beyond,divine;private double output=-1,committedMana;
     private RangedAscensionTrials.Observation lastNativeObservation;private int lastNativeObservationAt=-1;
-    private long gesture;private boolean closed,done,fault;
+    private long gesture;private boolean closed,done,fault,castFailureObserved;
 
     NativeLastJudgmentAscensionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture,NativeLastJudgmentVerdictProbe verdict){
         h=helper;f=fixture;var server=f.player.server;
@@ -148,14 +148,51 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
         var prepared=RangedNativeAdmission.prepare(f.player,ability);if(prepared.prepared().isEmpty())return false;
         var plan=prepared.prepared().orElseThrow();int price=plan.nativePrice();plan.close();
         double before=HunterMana.current(f.player);var actual=new ArrayList<NativeCastCommits.Receipt>();
+        var clockBefore=TestHunters.observeNativeAbilityClock(f.player,id);
+        TestHunters.NativeCastFeedback feedback;
         try(var observation=NativeCastCommits.observe(f.player,1,()->!closed,actual::add).orElseThrow()){
-            HunterAbilityRegistry.cast(f.player,ability.name());
+            feedback=f.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(f.player,ability.name()));
         }
-        h.assertTrue(actual.size()==1&&actual.getFirst().ability()==ability&&actual.getFirst().paidAmount()==price&&price>0
+        double after=HunterMana.current(f.player);
+        boolean paidAsPlanned=actual.size()==1&&actual.getFirst().ability()==ability&&actual.getFirst().paidAmount()==price&&price>0
                         &&actual.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!actual.getFirst().borrowed()
-                        &&before-HunterMana.current(f.player)==price,
+                        &&before-after==price;
+        if(!paidAsPlanned)observeCastFailure(id,ability,price,before,after,actual,clockBefore,feedback);
+        h.assertTrue(paidAsPlanned,
                 "A planned original input must produce its genuine exact receipt and positive bank debit; "+id+", "+diagnostic());
         payments.putIfAbsent(actual.getFirst().eventId(),actual.getFirst());casts++;committedMana+=price;lastCastAt=age;return true;
+    }
+    /** One failed original input only. Never replay a gate, plan or native input. */
+    private void observeCastFailure(String id,PowerCatalog.Ability ability,int price,double before,double after,
+            List<NativeCastCommits.Receipt> actual,TestHunters.NativeAbilityClock clockBefore,TestHunters.NativeCastFeedback feedback){
+        if(castFailureObserved)return;castFailureObserved=true;
+        try{
+            var row=new LinkedHashMap<String,Object>();row.put("scope","single_original_ascension_input_before_unchanged_payment_assertion");
+            row.put("owner",f.player.getStringUUID());row.put("root",id);row.put("ability_name",ability.name());row.put("phase",step.name());row.put("age",age);
+            row.put("native_tick",f.player.server.getTickCount());row.put("last_successful_cast_age",lastCastAt);row.put("successful_casts",casts);
+            row.put("planned_price",price);row.put("mana_before",before);row.put("mana_after",after);row.put("observed_debit",before-after);
+            row.put("receipt_count",actual.size());var receipts=new ArrayList<Map<String,Object>>();
+            for(var receipt:actual.stream().limit(4).toList()){
+                var detail=new LinkedHashMap<String,Object>();detail.put("event",receipt.eventId().toString());detail.put("actor",receipt.actorId().toString());
+                detail.put("ability",receipt.abilityId());detail.put("same_ability_object",receipt.ability()==ability);
+                detail.put("paid",receipt.paidAmount());detail.put("payment",receipt.paymentKind().name());detail.put("borrowed",receipt.borrowed());
+                detail.put("game_time",receipt.tick());detail.put("session",receipt.castSession().toString());detail.put("dimension",receipt.world().location().toString());
+                receipts.add(detail);
+            }
+            row.put("receipts",receipts);row.put("receipts_truncated",actual.size()>4);
+            var clockAfter=TestHunters.observeNativeAbilityClock(f.player,id);
+            row.put("clock_deadline_key",clockBefore.deadlineKey());row.put("clock_deadline_before",clockBefore.deadline());
+            row.put("clock_before",clockBefore.remainingTicks());row.put("clock_deadline_after",clockAfter.deadline());
+            row.put("clock_after",clockAfter.remainingTicks());row.put("native_game_time",clockAfter.gameTime());
+            var messages=feedback.messages().stream().limit(4).map(text->text.length()>256?text.substring(0,256):text).toList();
+            row.put("native_returned",feedback.nativeReturned());row.put("original_native_feedback",messages);
+            row.put("feedback_truncated",feedback.truncated()||feedback.messages().size()>4||feedback.messages().stream().anyMatch(text->text.length()>256));
+            row.put("bounded_outbound_before",feedback.beforePackets());row.put("bounded_outbound_after",feedback.afterPackets());
+            row.put("limits",Map.of("rows",1,"receipts",4,"messages",4,"message_chars",256,"outbound_packets",128));
+            System.out.println("HG_LAST_JUDGMENT_ASCENSION_CAST_FAILURE "+new com.google.gson.Gson().toJson(row));
+        }catch(RuntimeException unavailable){
+            System.out.println("HG_LAST_JUDGMENT_ASCENSION_CAST_FAILURE_UNAVAILABLE "+unavailable.getClass().getSimpleName());
+        }
     }
     private void fault(){
         var state=RangedAscensionTrials.observe(f.player).orElse(null);

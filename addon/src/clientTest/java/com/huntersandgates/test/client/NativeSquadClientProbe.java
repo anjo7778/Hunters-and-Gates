@@ -123,12 +123,20 @@ public final class NativeSquadClientProbe {
             if (!skill.name().equals("Heal Beam")) healer.getPersistentData().putLong(cooldownKey(skill), Long.MAX_VALUE);
         }
         ally.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
-        NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
+        // An earned job can certify the portfolio lazily during skill queries.
+        // Bind through the same owner as the native squad test, then snapshot
+        // resources only after every eligibility query has completed.
+        var certified = com.huntersandgates.society.SocietyPowerAccess.portfolio(healer).orElseThrow();
         var held=new LinkedHashMap<String,Long>();
         for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(healer))
             if(!ability.id().equals("gaster_blaster")&&com.huntersandgates.platform.PowerEvolution.canUse(healer,ability))held.put(ability.id(),Long.MAX_VALUE);
         require(held.size()<=NativePowerState.MAX_COOLDOWNS,"Class/job fixture cannot exceed original bounded native cooldown inventory");
-        NativePowerStorage.setState(healer,new NativePowerState(state.hunterId(),state.familyId(),0,held,state.earnedMastery(),state.portfolio()));
+        NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
+        require(!certified.families().isEmpty() && state.portfolio().preserves(certified),
+                "The current healer must retain its original earned job portfolio before cooldown setup");
+        NativePowerStorage.setState(healer,new NativePowerState(state.hunterId(),state.familyId(),state.globalReadyAt(),held,state.earnedMastery(),state.portfolio()));
+        require(NativePowerStorage.state(healer).orElseThrow().portfolio().equals(state.portfolio()),
+                "Holding unrelated skills must preserve all certified progress");
 
         ally.setHealth(ally.getMaxHealth() * .10f);
         initialAllyHealth = ally.getHealth();

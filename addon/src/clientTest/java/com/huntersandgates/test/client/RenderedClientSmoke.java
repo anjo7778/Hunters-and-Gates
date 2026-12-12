@@ -6563,6 +6563,7 @@ public final class RenderedClientSmoke {
                     NativeTournamentClientProbe.closeArenaObservation();
                     var player=server.getPlayerList().getPlayer(playerId);
                     runFixtureCleanup(
+                        NativeNpcJobPolicyFixture::failureCleanup,
                         com.huntersandgates.families.sans.clienttest.SansEyeClientProbe::failureCleanup,
                         ()->{if(player!=null)com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.failureCleanup(player);},
                         FormationPerformanceProbe::failureCleanup,

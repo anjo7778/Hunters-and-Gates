@@ -41,6 +41,7 @@ public final class NativeSocietyClientProbe {
     private static boolean rare;
     private static String sourceAbility;
     private static Map<String,Object> rareQualification=Map.of();
+    private static NativeNpcJobPolicyFixture rareNpcPolicy;
     private static Map<String,Object> nativeTrainingEvidence=Map.of();
     private static volatile Map<String,Object> classCombatEvidence=Map.of();
     private static NativeGrowthState expectedGrowth;
@@ -162,6 +163,7 @@ public final class NativeSocietyClientProbe {
 
             NativePowerStorage.ensure(hunter);
             if(rare){
+                rareNpcPolicy=NativeNpcJobPolicyFixture.open(player,hunter.getUUID());
                 rareQualification=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.qualify(hunter,"judgment");
                 require(com.huntersandgates.classes.HunterAdvancements.definition(hunter).filter(job->job.id().equals("judgment")).isPresent(),
                         "Actual saved native NPC owns its earlier earned class advancement and unique world claim");
@@ -278,7 +280,9 @@ public final class NativeSocietyClientProbe {
         data.allHunterProfiles().remove(original);data.setDirty();
         require(data.getHunterProfile(original.hunterId)==null&&!com.huntersandgates.monarch.MonarchNativeAccess.hasAnyClaim(player.server,original.hunterId),
                 "Only the completed disposable NPC profile and its own native claim are removed");
-        var receipt=new LinkedHashMap<String,Object>(combatEvidence);receipt.put("fixture_profile_and_claim_removed",true);combatEvidence=Map.copyOf(receipt);
+        rareNpcPolicy.close();
+        var receipt=new LinkedHashMap<String,Object>(combatEvidence);receipt.put("fixture_profile_and_claim_removed",true);
+        receipt.put("npc_eligibility_fixture",rareNpcPolicy.evidence());combatEvidence=Map.copyOf(receipt);rareNpcPolicy=null;
         fixtureId=null;expectedGrowth=null;expectedPowers=null;originalProfile=null;originalPresenceId=null;observedConstructId=null;targetId=null;
         prepareCombat(player,false);
     }

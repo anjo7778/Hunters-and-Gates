@@ -56,6 +56,7 @@ public final class NativeSquadClientProbe {
     private static NativeAction healAction,customAction;
     private static int customFatigueBefore=-1;
     private static volatile Map<String, Object> evidence = Map.of();
+    private static NativeNpcJobPolicyFixture npcPolicy;
 
     private NativeSquadClientProbe() {}
 
@@ -107,6 +108,7 @@ public final class NativeSquadClientProbe {
         carrier.hg$setGrowth(new com.huntersandgates.society.NativeGrowthState(growth.hunterId(),growth.growth(),growth.curve(),
                 growth.baseAwakeningPower(),growth.basePowerCeiling(),100,growth.trainingSessions(),growth.raids(),growth.wins(),
                 growth.lastEvaluationCycle(),growth.sequence(),growth.boundedProgress()));
+        npcPolicy=NativeNpcJobPolicyFixture.open(player,healer.getUUID());
         var nativeJob=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.qualify(healer,"judgment");
         require(com.huntersandgates.classes.HunterAdvancements.definition(healer).filter(job->job.id().equals("judgment")).isPresent()
                         &&com.huntersandgates.classes.HunterClassAccess.role(healer).filter(role->role==com.huntersandgates.classes.HunterRole.HEALER).isPresent(),
@@ -326,7 +328,9 @@ public final class NativeSquadClientProbe {
         require(!com.huntersandgates.monarch.MonarchNativeAccess.hasAnyClaim(player.server,healerProfile.hunterId)
                         &&data.getHunterProfile(healerProfile.hunterId)==null&&data.getHunterProfile(allyProfile.hunterId)==null,
                 "Finished disposable squad cleanup removes only its own two profiles and native job claim");
-        var receipt=new LinkedHashMap<String,Object>(evidence);receipt.put("fixture_profiles_and_claim_removed",true);evidence=Map.copyOf(receipt);
+        npcPolicy.close();
+        var receipt=new LinkedHashMap<String,Object>(evidence);receipt.put("fixture_profiles_and_claim_removed",true);
+        receipt.put("npc_eligibility_fixture",npcPolicy.evidence());evidence=Map.copyOf(receipt);npcPolicy=null;
         healer = ally = null;
         enemy = null;
         loot = null;

@@ -469,9 +469,11 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if(identity.equals("plague"))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
-                // Iron's paid form ends before its native cooldown. Use ordinary
-                // movement during that gap; only manifested melee earns defeats.
-                if(identity.equals("iron_body")&&!active)retreat(selected,5);
+                // These paid forms end before their native cooldowns. Ordinary
+                // movement avoids standing in melee contact during that gap.
+                // Frost keeps its existing paid Domain/guardian routes; Iron
+                // still attacks only through its active paid manifestation.
+                if((identity.equals("iron_body")||identity.equals("frost"))&&!active)retreat(selected,5);
                 else approach(selected,active?2.4:5);return;
             }
             if(goal.mechanic()==MonarchAuthorityRules.Mechanic.BEAM&&targets.size()>1){

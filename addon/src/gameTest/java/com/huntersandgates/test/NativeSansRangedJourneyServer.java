@@ -1235,6 +1235,7 @@ public final class NativeSansRangedJourneyServer {
             }
             retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;var previous=retreatHeading;boolean continued=false;
             var basis=previous==null?lateral:previous;var hostiles=crowdPoints(nearby);
+            double[] measured=new double[16];Vec3[] headings=new Vec3[16];
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
                 int inspected=0;String stop="eight_step_prefix_complete";
@@ -1245,12 +1246,17 @@ public final class NativeSansRangedJourneyServer {
                     travel=step*n;
                 }
                 observeWalkCandidate(i,heading,inspected,travel,stop);
+                measured[i]=travel;headings[i]=heading;
+            }
+            for(int i=0;i<16;i++){
+                double travel=measured[i];var heading=headings[i];
                 if(travel==0)continue;
                 var goal=p.position().add(heading.scale(travel));
                 // A fully supported continuation can still lead back into
                 // a pack. Compare all sixteen existing candidate prefixes.
                 double score=NativeJobWalkPlanner.retreatScore(crowdPoint(goal),hostiles,travel,
                         heading.dot(lateral),previous==null?0:heading.dot(previous));
+                if(nearby.size()>=2)score+=NativeJobWalkPlanner.turningRoom(measured,i,step);
                 if(score>best){
                     best=score;selected=heading.scale(step);retreatGoal=goal;
                     continued=previous!=null&&i==0&&travel>=8*step-1e-7;

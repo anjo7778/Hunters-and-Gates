@@ -53,6 +53,22 @@ final class NativeJobWalkPlanner {
         }
         return 4*travel+Math.sqrt(nearest)+lateral+previous-.65*pressure;
     }
+    /** The 6abb and fb36 replays exhausted steering options by the wall.
+     * Prefer a fan with other legal escape headings to one isolated spoke.
+     * These are already measured prefixes, never authority to cut across
+     * them or permission to step toward a blocked endpoint. */
+    static double turningRoom(double[] measured,int i,double step){
+        if(measured.length!=16||i<0||i>=16||step!=.18&&step!=.28)throw new IllegalArgumentException("Fixed retreat fan");
+        if(measured[i]<=0)return 0;
+        double room=0;
+        for(int offset=1;offset<=3;offset++){
+            double left=measured[(i-offset)&15],right=measured[(i+offset)&15];
+            // Stop at the first break, even if a farther heading is clear.
+            if(!(left>0&&right>0))break;
+            room+=Math.min(1,Math.min(left,right)/(8*step));
+        }
+        return room;
+    }
     interface CrowdFloor {
         /** The native caller checks the complete current swept body, loaded
          * chunks and supporting floor. Endpoints alone cannot authorize it. */

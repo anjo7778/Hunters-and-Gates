@@ -215,10 +215,26 @@ public final class NativeJobWalkPlannerProbe {
         need(NativeJobWalkPlanner.retreatScore(north,Collections.nCopies(65,origin),2.24,1,1)==Double.NEGATIVE_INFINITY,"Body limit");
         need(NativeJobWalkPlanner.retreatScore(north,bodies,2.25,1,1)==Double.NEGATIVE_INFINITY,"Step limit");
     }
+    static void escapeFan(){
+        for(double step:new double[]{.18,.28})for(int i=0;i<16;i++){
+            double[] measured=new double[16];
+            measured[i]=8*step;
+            need(NativeJobWalkPlanner.turningRoom(measured,i,step)==0,"Isolated spoke");
+            for(int j=1;j<=3;j++)measured[(i+j)&15]=measured[(i-j)&15]=8*step;
+            need(NativeJobWalkPlanner.turningRoom(measured,i,step)==3,"Room to turn past index zero");
+            measured[(i-1)&15]=0;
+            need(NativeJobWalkPlanner.turningRoom(measured,i,step)==0,"Clear rays beyond a blocked corner do not join the fan");
+            measured[(i-1)&15]=4*step;measured[(i+2)&15]=0;
+            need(NativeJobWalkPlanner.turningRoom(measured,i,step)==.5,"Shorter neighboring prefix bounds the score");
+            measured[i]=0;
+            need(NativeJobWalkPlanner.turningRoom(measured,i,step)==0,"No bonus for an unsafe heading");
+        }
+    }
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
             case "retained_pressure"->compareSupportedHeadings();
+            case "turning_room"->escapeFan();
             case "recorded_blocked_center"->recordedBlockedCenter();
             case "blocked_connector"->blockedConnector();
             case "body_blocks_connector"->bodyBlocksOnlyReachableConnector();
@@ -269,7 +285,7 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
             'scope': 'Actual pure-JDK helper controls; no native replay or historical enemy reconstruction.',
             'helper_sha256': hashlib.sha256(HELPER.read_bytes()).hexdigest(),
             'probe_sha256': hashlib.sha256(JAVA_PROBE.encode('utf-8')).hexdigest(),
-            'declared_probe_cases': 14,
+            'declared_probe_cases': len(unittest.defaultTestLoader.getTestCaseNames(cls)),
             'crowd_fixture_sha256': hashlib.sha256(CROWD_FIXTURE.read_bytes()).hexdigest(),
         }, sort_keys=True))
 
@@ -314,6 +330,9 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
 
     def test_expiry_pose_drift_and_existing_work_budget_are_fail_closed(self):
         self.run_probe('passage_expiry_drift_budget')
+
+    def test_retreat_turning_room_uses_contiguous_admitted_headings(self):
+        self.run_probe('turning_room')
 
     def test_compare_admitted_prefixes_before_continuing_into_pack(self):
         self.run_probe('retained_pressure')

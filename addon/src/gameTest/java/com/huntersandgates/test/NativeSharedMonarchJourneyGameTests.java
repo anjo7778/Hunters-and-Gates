@@ -164,7 +164,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
-        Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of();
+        Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of(),lastApproachInput=Map.of();
         final Map<UUID,LivingEntity> broodCandidates=new LinkedHashMap<>();
         final List<Map<String,Object>> firstBroodEvents=new ArrayList<>();
         final Deque<Map<String,Object>> recentBroodEvents=new ArrayDeque<>();
@@ -475,6 +475,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                 // still requires the actor's active paid manifestation.
                 if((identity.equals("iron_body")||identity.equals("frost")
                         ||identity.equals("creation")||identity.equals("plague")||identity.equals("evolution")||identity.equals("destruction"))&&!active)retreat(selected,5,targets);
+                else if(identity.equals("creation")&&kind==Kind.DISCOVERY&&active)approachCreationDiscovery(selected,2.4);
                 else approach(selected,active?2.4:5);return;
             }
             // A later lesson can require renewal of a source whose original
@@ -568,6 +569,31 @@ public final class NativeSharedMonarchJourneyGameTests {
         void approach(LivingEntity target,double range){
             var delta=target.position().subtract(p.position()).multiply(1,0,1);if(delta.lengthSqr()<range*range)return;
             moveToward(target.position());
+        }
+        void approachCreationDiscovery(LivingEntity target,double range){
+            var origin=p.position();var delta=target.position().subtract(origin).multiply(1,0,1);
+            if(delta.lengthSqr()<range*range)return;
+            if(moveToward(target.position())){observeApproachInput("direct",0,origin,target,range,true);return;}
+            // The original completed both lessons, then repeatedly aimed into
+            // a gallery pillar. Only after a direct step submits no packet,
+            // try the two same-sign axes; the native helper owns every guard.
+            boolean xFirst=Math.abs(delta.x)>=Math.abs(delta.z);
+            var x=new Vec3(delta.x,0,0);var z=new Vec3(0,0,delta.z);
+            var axes=xFirst?List.of(x,z):List.of(z,x);
+            for(int index=0;index<axes.size();index++){
+                // Keep the raw axis magnitude: moveToward's .04 threshold
+                // rejects short components before normalizing the .24 step.
+                if(moveToward(origin.add(axes.get(index)))){
+                    observeApproachInput((index==0)==xFirst?"x_axis":"z_axis",index+1,origin,target,range,true);return;
+                }
+            }
+            observeApproachInput("no_supported_axis",2,origin,target,range,false);
+        }
+        void observeApproachInput(String choice,int axes,Vec3 origin,LivingEntity target,double range,boolean submitted){
+            var actual=p.position();
+            lastApproachInput=Map.of("age",age,"choice",choice,"axes_inspected",axes,"maximum_axes",2,
+                    "native_step",.24,"original_target",target.getStringUUID(),"range",range,"packet_submitted",submitted,
+                    "origin",List.of(origin.x,origin.y,origin.z),"actual",List.of(actual.x,actual.y,actual.z));
         }
         void retreat(LivingEntity target,double range,List<LivingEntity> originals){
             // Reuse only this tick's bounded original roster. A stale, removed
@@ -684,6 +710,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                 row.put("last_melee_decision",lastMeleeDecision);row.put("last_melee_age",lastMeleeAt);row.put("last_melee_input",lastMeleeInput);
                 row.put("last_original_manifestation_query",Map.of("age",lastManifestationAt,"root",lastManifestation,"active",lastManifestationActive));
                 row.put("last_retreat_input",lastRetreatInput);
+                row.put("last_approach_input",lastApproachInput);
                 // The loaded lookup is bounded independently of matching tags.
                 // No targeting, LOS, permission/lease getter or chunk load runs.
                 // Tags identify candidates only; they never prove a paid source.

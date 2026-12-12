@@ -364,6 +364,7 @@ public final class SansLevitationClientProof {
             row.put("forward",p.input.forwardImpulse);row.put("strafe",p.input.leftImpulse);row.put("jumping",p.input.jumping);row.put("descending",p.input.shiftKeyDown);
             row.put("original_jump_key_down",mc.options.keyJump.isDown());
             row.put("sans_owns_jump_input",com.huntersandgates.families.sans.client.ranged.RangedFlightInputClient.ownsJumpInput());
+            row.put("actual_paid_neutral_support",com.huntersandgates.families.sans.client.ranged.RangedFlightInputClient.neutralSupportObservation());
             row.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());clientBodies.add(row);
         }
     }

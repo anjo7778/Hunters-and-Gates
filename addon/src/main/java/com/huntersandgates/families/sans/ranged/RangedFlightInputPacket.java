@@ -14,7 +14,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** Current paid-source steering data only. No cast, target, position,
  * velocity, resource, progression, physics flag or effect supplied by client. */
 public final class RangedFlightInputPacket {
-    private static Consumer<State> client=state->{};private static boolean installed;
+    private static Consumer<State> client=state->{};private static Consumer<Support> supportClient=packet->{};private static boolean installed,supportInstalled;
     private RangedFlightInputPacket(){}
     public record Input(RangedFlightInput.Command command) implements CustomPacketPayload {
         public Input {Objects.requireNonNull(command);}
@@ -37,11 +37,28 @@ public final class RangedFlightInputPacket {
         };
         @Override public Type<State> type(){return TYPE;}
     }
+    /** Server-issued, short neutral-service prediction only. No position,
+     * velocity, input, entitlement or arbitrary client workload supplied. */
+    public record Support(UUID session,UUID owner,UUID source,ResourceLocation world,int nativeTick,int paidTicks,double gravity) implements CustomPacketPayload {
+        public Support {
+            new State(session,owner,source,world,true);
+            if(nativeTick<0||paidTicks<1||paidTicks>2||!Double.isFinite(gravity)||gravity<=0||gravity>1)
+                throw new IllegalArgumentException("Actual short paid neutral support required");
+        }
+        public static final Type<Support> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_levitation_neutral_support"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Support> CODEC=new StreamCodec<>(){
+            public Support decode(RegistryFriendlyByteBuf b){return new Support(b.readUUID(),b.readUUID(),b.readUUID(),ResourceLocation.parse(b.readUtf(256)),b.readVarInt(),b.readVarInt(),b.readDouble());}
+            public void encode(RegistryFriendlyByteBuf b,Support p){b.writeUUID(p.session());b.writeUUID(p.owner());b.writeUUID(p.source());b.writeUtf(p.world().toString(),256);b.writeVarInt(p.nativeTick());b.writeVarInt(p.paidTicks());b.writeDouble(p.gravity());}
+        };
+        @Override public Type<Support> type(){return TYPE;}
+    }
     public static void installClient(Consumer<State> receiver){if(installed)throw new IllegalStateException("One original Sans source-state receiver required");client=Objects.requireNonNull(receiver);installed=true;}
+    public static void installSupportClient(Consumer<Support> receiver){if(supportInstalled)throw new IllegalStateException("One original Sans support receiver required");supportClient=Objects.requireNonNull(receiver);supportInstalled=true;}
     public static void register(RegisterPayloadHandlersEvent event){
         event.registrar("sans-levitation-motion-1").optional().playToServer(Input.TYPE,Input.CODEC,(packet,context)->context.enqueueWork(()->{
             if(context.player() instanceof ServerPlayer player&&player.server.isSameThread())RangedCombatRuntime.receiveFlightInput(player,packet.command());
         }));
         event.registrar("sans-levitation-motion-1").optional().playToClient(State.TYPE,State.CODEC,(packet,context)->context.enqueueWork(()->client.accept(packet)));
+        event.registrar("sans-levitation-motion-1").optional().playToClient(Support.TYPE,Support.CODEC,(packet,context)->context.enqueueWork(()->supportClient.accept(packet)));
     }
 }

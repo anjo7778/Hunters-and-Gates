@@ -15,5 +15,6 @@ public final class MonarchControlClientRegistration {
         MonarchKeyBindings.register(event);MonarchControlStatePacket.installClient(MonarchInputClient::receive);MonarchSettingsOpenPacket.installClient(MonarchInputClient::openSettings);
         com.huntersandgates.monarch.input.RangedHudPacket.installClient(RangedCombatHud::receive);
         com.huntersandgates.families.sans.ranged.RangedFlightInputPacket.installClient(com.huntersandgates.families.sans.client.ranged.RangedFlightInputClient::receive);
+        com.huntersandgates.families.sans.ranged.RangedFlightInputPacket.installSupportClient(com.huntersandgates.families.sans.client.ranged.RangedFlightInputClient::receiveSupport);
     }
 }

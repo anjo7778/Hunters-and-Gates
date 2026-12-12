@@ -215,6 +215,7 @@ public final class NativeSansRangedJourneyServer {
         net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket lastPositionPacket;
         int ownMotionPackets;
         net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket lastOwnMotionPacket;
+        RangedFlightInputPacket.Support lastNeutralSupport;
         final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
             var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
@@ -246,6 +247,7 @@ public final class NativeSansRangedJourneyServer {
             while((next=channel.readOutbound())!=null){
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket message){var text=message.content().getString();feedback.addLast(text.substring(0,Math.min(512,text.length())));while(feedback.size()>16)feedback.removeFirst();}
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchControlStatePacket.State s)controls=s;
+                if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof RangedFlightInputPacket.Support support)lastNeutralSupport=support;
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchSettingsOpenPacket opened)settingsOpened=opened.session();
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof com.huntersandgates.families.sans.SansMenuNetwork.State)legacyMenuObserved=true;
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move){lastPositionPacket=move;p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));}
@@ -1446,7 +1448,7 @@ public final class NativeSansRangedJourneyServer {
         final Scenario s;final ServerPlayer original;final UUID nonce;final String raw;final long initialRevision;
         final List<Map<String,Object>> roots=new ArrayList<>(),motions=new ArrayList<>(),debits=new ArrayList<>();
         final Set<UUID> debitEvents=new HashSet<>();NativeCastCommits.Subscription watcher;
-        RangedFlightController source;int ticks,sequence=30000,phase,requestedAt,lastMotionTick=-1,motionInputAt=-1;double dismissMana;boolean observedMotionIntent,observedMotionExpiry;
+        RangedFlightController source;int ticks,sequence=30000,phase,requestedAt,lastMotionTick=-1,motionInputAt=-1;double dismissMana;boolean observedMotionIntent,observedMotionExpiry,observedNeutralSupport;
         LevitationJourney(Scenario scenario){
             s=scenario;original=s.player.p;nonce=s.player.controls.session();raw=state(original).Plist;
             initialRevision=RangedPreferencesStore.read(original).preferences().orElseThrow().revision();s.custody();
@@ -1553,6 +1555,13 @@ public final class NativeSansRangedJourneyServer {
                             &&new Vec3(wire.getXa(),wire.getYa(),wire.getZa()).equals(sync.wireVelocity()),
                             "Original owner must receive the exact current paid pre-travel native velocity packet without changing hurt synchronization");
                     motions.add(Map.of("motion",motion,"owner",sample(),"actual_owner_wire_velocity",new Vec3(wire.getXa(),wire.getYa(),wire.getZa()),"actual_owner_wire_entity_id",wire.getId()));lastMotionTick=motion.nativeTick();
+                    if(motion.desired().equals(Vec3.ZERO)&&motion.actualAfter().equals(Vec3.ZERO)&&motion.input().strafe()==0&&motion.input().forward()==0&&!motion.input().jumping()&&!motion.input().descending()){
+                        var support=s.player.lastNeutralSupport;
+                        check(support!=null&&support.session().equals(nonce)&&support.owner().equals(p.getUUID())&&support.source().equals(source.getUUID())
+                                &&support.world().equals(p.level().dimension().location())&&support.nativeTick()==motion.nativeTick()&&support.paidTicks()>=1&&support.paidTicks()<=2
+                                &&Double.compare(support.gravity(),p.getGravity())==0,"Actual current paid neutral force alone must issue its bounded source-specific native client support packet");
+                        observedNeutralSupport=true;s.report.put("levitation_original_paid_neutral_support_packet",support);
+                    }
                 }
                 check(motion.work()>0&&motion.work()<=40&&!motion.noGravity()&&!motion.flying()&&!motion.noPhysics()
                         &&RangedCombatRuntime.supportsPaidPersonalFlight(p),"Original current paid workload alone may support the same recent real body");
@@ -1563,6 +1572,7 @@ public final class NativeSansRangedJourneyServer {
                 if(s.server.getTickCount()-requestedAt<26)return;
                 check(!debits.isEmpty()&&motions.size()>=20,"Actual later native upkeep and repeated original force observations required");
                 check(observedMotionIntent&&observedMotionExpiry,"Actual original controlled steering must affect the paid source then expire on native time; never call it real GLFW/physical proof");
+                check(observedNeutralSupport,"Original native connection must receive actual bounded paid neutral support; not physical client hover proof");
                 var debit=source.continuingDebits().getLast();var forgery=new RangedFlightController(RangedFlightRegistration.TYPE.get(),p.level());
                 check(debit.supports(source,motion.work(),s.server.getTickCount())&&!debit.supports(forgery,motion.work(),s.server.getTickCount())
                         &&!debit.supports(source,41,s.server.getTickCount())&&!debit.supports(source,motion.work(),s.server.getTickCount()+1),"Opaque paid service cannot transfer body, enlarge work or pretend a future native clock");

@@ -165,6 +165,11 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         // Do not set/clear the native hurt flag or replace real knockback.
         var packet=new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(owner);
         owner.connection.send(packet);
+        int paidRemaining=20-(tick-lastDebitTick);
+        if(motion.desired().equals(net.minecraft.world.phys.Vec3.ZERO)&&motion.next().equals(net.minecraft.world.phys.Vec3.ZERO)
+                &&input.strafe()==0&&input.forward()==0&&!input.jumping()&&!input.descending()&&paidRemaining>0&&motionSession!=null
+                &&owner.connection.hasChannel(RangedFlightInputPacket.Support.TYPE.id()))
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(owner,new RangedFlightInputPacket.Support(motionSession,owner.getUUID(),getUUID(),level().dimension().location(),tick,Math.min(2,paidRemaining),owner.getGravity()));
         var sync=new OwnerMotionSync(packet.getId(),new net.minecraft.world.phys.Vec3(packet.getXa(),packet.getYa(),packet.getZa()),nativeHurtMarked,owner.hurtMarked);
         lastMotion=new MotionObservation(owner.getUUID(),System.identityHashCode(owner),tick,owner.position(),motion.before(),motion.desired(),owner.getDeltaMovement(),motion.work(),
                 owner.getGravity(),owner.isNoGravity(),owner.getAbilities().flying,owner.noPhysics,input,sync);

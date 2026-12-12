@@ -41,6 +41,7 @@ public final class NativeSocietyClientProbe {
     private static boolean rare;
     private static String sourceAbility;
     private static Map<String,Object> rareQualification=Map.of();
+    private static Map<String,Object> nativeTrainingEvidence=Map.of();
     private static volatile Map<String,Object> classCombatEvidence=Map.of();
     private static NativeGrowthState expectedGrowth;
     private static NativePowerState expectedPowers;
@@ -104,16 +105,21 @@ public final class NativeSocietyClientProbe {
                     "Native training fixture must begin with no prior activity or XP");
             carrier.hg$setGrowth(preparedGrowth);
             int nativeLevelBefore = profile.level;
+            long nativeXpBefore = profile.xp;
+            require(nativeLevelBefore == (rare?100:41), "Native training retains the declared fixture mastery level");
             profile.trainingSessions++;
-            HunterProgressionRules.awardXp(profile, 20);
+            // The pinned native method returns levels gained. At its level-100
+            // cap it returns zero before adding XP; training still counts once.
+            int nativeLevelsGained = HunterProgressionRules.awardXp(profile, 20);
+            long expectedXpAfter = nativeXpBefore + (rare?0:21);
             NativeGrowthState trained = carrier.hg$getGrowth();
             require(trained != null && carrier.hg$getQuarantinedGrowth() == null
                             && trained.hunterId().equals(id) && trained.trainingSessions() == 1
                             && trained.sequence() == preparedGrowth.sequence() + 1
                             && trained.raids() == 0 && trained.wins() == 0
                             && profile.trainingSessions == 1 && profile.raids == 0 && profile.wins == 0
-                            && profile.xp == 21 && profile.level == nativeLevelBefore,
-                    "Native society reconnect fixture did not receive exactly one real training award");
+                            && nativeLevelsGained == 0 && profile.xp == expectedXpAfter && profile.level == nativeLevelBefore,
+                    "Native society training must retain one activity observation and exact capped or uncapped native mastery XP");
             require(trained.curve().equals(preparedGrowth.curve())
                             && trained.baseAwakeningPower() == preparedGrowth.baseAwakeningPower()
                             && trained.basePowerCeiling() == preparedGrowth.basePowerCeiling()
@@ -123,6 +129,15 @@ public final class NativeSocietyClientProbe {
                             && trained.growth().equals(new NpcGrowthProfile(E, E, D, X, E, boundedWorld ? 0 : 4))
                             && java.util.Objects.equals(trained.boundedProgress(), preparedGrowth.boundedProgress()),
                     "Ordinary native training must retain bounded raw rank and ceilings, or the exact legacy four-unit award");
+            nativeTrainingEvidence=Map.ofEntries(
+                    Map.entry("scope","controlled_native_training_counter_and_mastery_cap"),Map.entry("profile_id",id.toString()),
+                    Map.entry("raw_xp_input",20),Map.entry("native_mastery_capped",rare),
+                    Map.entry("native_levels_gained",nativeLevelsGained),
+                    Map.entry("native_level_before",nativeLevelBefore),Map.entry("native_level_after",profile.level),
+                    Map.entry("native_xp_before",nativeXpBefore),Map.entry("native_xp_after",profile.xp),
+                    Map.entry("training_sessions_before",preparedGrowth.trainingSessions()),Map.entry("training_sessions_after",trained.trainingSessions()),
+                    Map.entry("growth_sequence_before",preparedGrowth.sequence()),Map.entry("growth_sequence_after",trained.sequence()),
+                    Map.entry("growth_rules",trained.curve().id()),Map.entry("raw_growth_training_progress",trained.growth().trainingProgress()));
 
             fixtureId = id;
             expectedGrowth = trained;
@@ -230,6 +245,7 @@ public final class NativeSocietyClientProbe {
                 "Damage must follow the observed single NPC cast");
         var evidence = new LinkedHashMap<String, Object>();
         evidence.put("family",rare?"sans":"fire");evidence.put("ability",sourceAbility);
+        evidence.put("native_training",nativeTrainingEvidence);
         evidence.put("native_class",com.huntersandgates.classes.HunterClassAccess.role(hunter(player)).orElseThrow().nativeId());
         evidence.put("native_job",com.huntersandgates.classes.HunterAdvancements.definition(hunter(player)).map(job->job.id()).orElse(""));
         evidence.put("native_job_fixture",rare?rareQualification:Map.of());evidence.put("no_family_assignment",true);
@@ -349,6 +365,7 @@ public final class NativeSocietyClientProbe {
         expectedGrowth = null;
         expectedPowers = null;
         expectedNativeXp = 0;
+        nativeTrainingEvidence = Map.of();
         expectedFatigue = 0;
         expectedSkillsUsed = 0;
         originalProfile = null;

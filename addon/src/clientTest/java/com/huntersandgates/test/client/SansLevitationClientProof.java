@@ -46,7 +46,7 @@ public final class SansLevitationClientProof {
     private volatile boolean watching,observeSerialization;private volatile int hoverStart=-1;
     private volatile Body initial,hoverFirst,hoverLast,descentFirst,descentLast,landed,logoutActive,beforeSave,reopened;
     private UUID firstNonce,flightSource;private double groundY;
-    private double rootBank;
+    private double rootBank;private volatile int originalRootObserverArmedTick=-1;
     private final Set<UUID> debitEvents=new HashSet<>();
     private final Queue<Upkeep> upkeep=new ConcurrentLinkedQueue<>();
     private static volatile SansLevitationClientProof observer;
@@ -140,7 +140,7 @@ public final class SansLevitationClientProof {
     }
     private static void physics(Body b){require(b.gravity()>0&&b.gravity()<=1&&!b.noGravity()&&!b.noPhysics()&&!b.flying()&&!b.mayFly()&&!b.invulnerable()&&!b.passenger(),"Ordinary original gravity/collision/flight/damage and unmounted body required");}
     private void arm(ServerPlayer p){
-        if(subscription!=null)subscription.close();rootBank=HunterMana.current(p);
+        if(subscription!=null)subscription.close();rootBank=HunterMana.current(p);originalRootObserverArmedTick=p.server.getTickCount();
         subscription=NativeCastCommits.observe(p,200,receipt->{if(!receipt.abilityId().equals("sans_soul_levitation"))return;
             double bank=HunterMana.current(p);
             require(roots.size()<2&&receipt.actorId().equals(owner)&&receipt.paidAmount()>0&&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
@@ -251,22 +251,36 @@ public final class SansLevitationClientProof {
         }
         return false;
     }
+    private boolean physicalUtilityReady(){
+        if(mc.screen!=null||mc.getOverlay()!=null||mc.player==null||!mc.isWindowActive()||controls()==null
+                ||GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(),GLFW.GLFW_FOCUSED)!=GLFW.GLFW_TRUE
+                ||!MonarchInputClient.motionSession(controls().session(),owner))return false;
+        try{var field=MonarchInputClient.class.getDeclaredField("arbiter");field.setAccessible(true);var arbiter=field.get(null);
+            var held=MonarchInputArbiter.class.getDeclaredField("suppressed");held.setAccessible(true);
+            return !((Set<?>)held.get(arbiter)).contains(MonarchInputArbiter.Action.UTILITY);
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+    }
     private void tap(String label){
         action(label+" focus actual native window",()->input.focus());
-        waitFor(label+" original focused unobstructed utility input ready",()->{
-            if(mc.screen!=null||mc.getOverlay()!=null||mc.player==null||!mc.isWindowActive()||controls()==null
-                    ||GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(),GLFW.GLFW_FOCUSED)!=GLFW.GLFW_TRUE
-                    ||!MonarchInputClient.motionSession(controls().session(),owner))return false;
-            try{var field=MonarchInputClient.class.getDeclaredField("arbiter");field.setAccessible(true);var arbiter=field.get(null);
-                var held=MonarchInputArbiter.class.getDeclaredField("suppressed");held.setAccessible(true);
-                return !((Set<?>)held.get(arbiter)).contains(MonarchInputArbiter.Action.UTILITY);
-            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
-        });
+        waitFor(label+" original focused unobstructed utility input ready",this::physicalUtilityReady);
         if(!label.equals("dismiss"))server(label+" sample exact native bank and arm original root observer",p->{
+            if(MonarchInputHost.currentMotionSession(p).filter(firstNonce::equals).isEmpty())return false;
             var b=sample(p);require(b.sources()==0&&b.paidSource()==null,"No inherited paid source before actual activation");
             evidence.put(label+"_actual_before_root",b);arm(p);return true;
         });
-        action(label+" physical default F22 press",()->{require(mc.screen==null&&mc.isWindowActive(),"Unobstructed physical gameplay required");pressAt=ticks;input.down("F22");});
+        waitFor(label+" physical default F22 press",()->{
+            // The preceding server observation crosses real asynchronous
+            // frames; a welcome/focus event may arrive after the first gate.
+            // Wait for the SAME actual physical conditions, never clear a
+            // screen or synthesize focus/readiness fields to make progress.
+            if(!physicalUtilityReady())return false;
+            if(!label.equals("dismiss")){
+                var server=mc.getSingleplayerServer();require(server!=null,"Original native server required before physical tap");
+                int elapsed=server.getTickCount()-originalRootObserverArmedTick;
+                require(originalRootObserverArmedTick>=0&&elapsed>=0&&elapsed<200,"Original200native-tick root observer expired before physical tap; no unobserved activation permitted");
+            }
+            pressAt=ticks;input.down("F22");return true;
+        });
         waitFor(label+" original GLFW utility intent and release",()->{
             require(ticks-pressAt<5,"A physical utility tap cannot become a wheel hold");
             try{var field=MonarchInputClient.class.getDeclaredField("arbiter");field.setAccessible(true);var arbiter=field.get(null);var active=MonarchInputArbiter.class.getDeclaredField("active");active.setAccessible(true);
@@ -361,7 +375,10 @@ public final class SansLevitationClientProof {
     private void report(String status,Throwable failure){
         try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
-            r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null)r.put("failure",failure.toString());
+            r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null){r.put("failure",failure.toString());
+                r.put("failure_actual_client_context",Map.of("screen",mc.screen==null?"none":mc.screen.getClass().getName(),"screen_title",mc.screen==null?"none":mc.screen.getTitle().getString(),
+                        "overlay",mc.getOverlay()==null?"none":mc.getOverlay().getClass().getName(),"window_active",mc.isWindowActive(),"glfw_focused",GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(),GLFW.GLFW_FOCUSED),"original_root_observer_armed_tick",originalRootObserverArmedTick));
+            }
             Files.writeString(output.resolve("result.json"),JSON.toJson(r)+"\n");
         }catch(Exception failureToReport){throw new IllegalStateException(failureToReport);}
     }

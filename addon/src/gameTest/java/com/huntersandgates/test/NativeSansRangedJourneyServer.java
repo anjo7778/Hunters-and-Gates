@@ -518,6 +518,7 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> nativeManaReceipts=new ArrayList<>(),observedGasterDebits=new ArrayList<>();
         final Set<UUID> nativeManaEvents=new HashSet<>(),gasterDebitEvents=new HashSet<>();
         final IdentityHashMap<RangedGasterController,Integer> gasterDebitCursors=new IdentityHashMap<>();
+        final List<Map<String,Object>> idleGasterDismissals=new ArrayList<>();
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
@@ -529,6 +530,7 @@ public final class NativeSansRangedJourneyServer {
             this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);
             s.report.put("native_job_actual_root_mana_receipts",nativeManaReceipts);s.report.put("native_job_observed_continuing_gaster_debits",observedGasterDebits);
             s.report.put("native_job_mana_observation_scope","Original opaque paid root receipts plus observed original persistent-source debit history only. No future cash, inferred regeneration, extra world query, cast or resource edit. Continuing-source history is observed-only, not complete for sources ending between samples.");int empty=-1;
+            s.report.put("native_job_original_idle_gaster_dismissals",idleGasterDismissals);
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
             s.player.p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
@@ -678,6 +680,7 @@ public final class NativeSansRangedJourneyServer {
                 s.report.put("native_job_actual_paid_hits",paidHits);s.report.put("native_job_actual_paid_damage",paidDamage);s.report.put("native_job_original_quest_defeated",true);s.report.put("native_job_original_return_portal",true);s.report.put("native_job_no_premature_claim",true);finish();return;
             }
             if(ready==null)return;
+            conserveIdleGasterOrdinarily(p);
             var mobs=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->m.isAlive()
                     &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,m)&&!(m instanceof net.solocraft.entity.Portal12Entity)
                     &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
@@ -850,6 +853,49 @@ public final class NativeSansRangedJourneyServer {
                         "native_tick",debit.nativeTick(),"actual_paid_mana",debit.paidMana(),"actual_bank_before",debit.beforeMana(),"actual_bank_after",debit.afterMana(),"paid_firing_cycle",debit.damaging()));
             }
             gasterDebitCursors.put(persistent,history.size());
+        }
+        /** Scripted player housekeeping, including while mining. Read the
+         * actual existing runtime pointer rather than adding a world query.
+         * Cleanup is ordinary input, never free upkeep or a cooldown reset. */
+        void conserveIdleGasterOrdinarily(ServerPlayer p)throws ReflectiveOperationException{
+            if(s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            var runtime=RangedCombatRuntime.current(p).orElse(null);if(runtime==null)return;
+            var field=RangedCombatRuntime.class.getDeclaredField("persistent");field.setAccessible(true);
+            var source=(RangedGasterController)field.get(runtime);
+            if(source==null||source.isRemoved()||source.level()!=p.level()||!source.ownedBy(p)
+                    ||!source.persistent()||source.paused()||!source.fundedActive()||!source.leaseValid())return;
+            observePersistentMana(source);
+            var history=source.continuingDebits();if(history.size()<3)return;
+            var tail=history.subList(history.size()-3,history.size());
+            if(tail.stream().anyMatch(FamilyExecution.GasterDebit::damaging))return;
+            if(tail.get(1).nativeTick()-tail.getFirst().nativeTick()<20||tail.getLast().nativeTick()-tail.get(1).nativeTick()<20)return;
+            var frame=source.frame().orElse(null);
+            if(frame==null||frame.nodes().isEmpty()||frame.nodes().stream().anyMatch(n->n.phase()!=RangedBlasterFrame.Phase.IDLE))return;
+            int points=frame.nodes().stream().mapToInt(n->n.kind().points).sum();var occupied=runtime.capacity().occupied();
+            // Dismiss-all may not cut off another already paid charging or
+            // temporary group. This verified idle group must own ALL actual
+            // occupied blaster points, with no pending admission.
+            if(points<1||occupied.blasters()!=points||occupied.pending()!=0)return;
+            check(idleGasterDismissals.size()<32,"Bounded original idle source cleanup inputs required");
+            double mana=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");
+            var raw=state(p).Plist;var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();long gesture=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(s.player.controls.session(),gesture,5,MonarchInputArbiter.Kind.DISMISS_ALL.ordinal(),gesture)));
+            var after=runtime.capacity().occupied();
+            check(source.isRemoved()&&after.blasters()==0&&after.bones()==occupied.bones()
+                    &&HunterMana.current(p)==mana&&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")==cooldown
+                    &&state(p).Plist.equals(raw)&&RangedPreferencesStore.read(p).preferences().orElseThrow().equals(preferences),
+                    "Ordinary idle Gaster dismissal releases only its blaster capacity; no refund, cooldown reset, bone loss, skill or saved-choice edit");
+            var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("original_source",source.getUUID());
+            row.put("original_body",System.identityHashCode(p));row.put("original_idle_frame",frame);
+            // Project only actual receipt scalars, never serialize the opaque
+            // debit's live source/execution/world references as JSON.
+            row.put("actual_last_three_paid_maintenance",tail.stream().map(d->Map.of("event",d.event(),"native_tick",d.nativeTick(),
+                    "paid_native_mana",d.paidMana(),"before_native_mana",d.beforeMana(),"after_native_mana",d.afterMana(),"paid_firing_cycle",d.damaging())).toList());
+            row.put("actual_native_mana_before",mana);row.put("actual_native_mana_after",HunterMana.current(p));row.put("original_root_cooldown_before",cooldown);
+            row.put("original_root_cooldown_after",AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster"));row.put("original_capacity_before",occupied);row.put("original_capacity_after",after);
+            row.put("original_native_control","RECALL/DISMISS_ALL");row.put("scope","Scripted native component input only; not a physical keyboard/hold claim. Sole actual idle paid Gaster after three original maintenance receipts without a new paid firing cycle. No active charge/group cut off or refund.");
+            idleGasterDismissals.add(row);
         }
         void persistent(ServerPlayer p){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;

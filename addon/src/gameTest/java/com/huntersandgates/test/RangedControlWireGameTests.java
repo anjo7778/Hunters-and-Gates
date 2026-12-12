@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.monarch.input.*;
+import com.huntersandgates.families.sans.SansCastGesture;
+import com.huntersandgates.families.sans.SansCastNetwork;
 import com.huntersandgates.families.sans.ranged.RangedPreferences;
 import io.netty.buffer.Unpooled;
 import java.util.UUID;
@@ -29,6 +31,25 @@ public final class RangedControlWireGameTests {
                 buffer.clear();var hud=new com.huntersandgates.families.sans.ranged.RangedHudSnapshot(17,0,4,0,32,0,"READY","AUTO","AUTO","AUTO","BARRAGE",paidEye,false,0,false,0,false,0,paidEye);
                 var packet=new RangedHudPacket(nonce,owner,hud);RangedHudPacket.CODEC.encode(buffer,packet);
                 h.assertTrue(RangedHudPacket.CODEC.decode(buffer).equals(packet)&&!buffer.isReadable(),"Native owner HUD wire preserves exact paid/passive Eye observation with no unread tail");
+            }
+            for(var gesture:SansCastGesture.values()){
+                var hint=new SansCastNetwork.Hint(7,owner,gesture.ordinal(),13,"bone_barrage");
+                buffer.clear();
+                if(gesture.ranged()||gesture==SansCastGesture.NONE){
+                    var pose=new SansCastNetwork.RangedHint(hint);
+                    SansCastNetwork.RangedHint.CODEC.encode(buffer,pose);
+                    h.assertTrue(SansCastNetwork.RangedHint.CODEC.decode(buffer).equals(pose)&&!buffer.isReadable(),
+                            "Ranged pose and stop retain actor and generation");
+                }
+                buffer.clear();
+                if(gesture.ranged()){
+                    boolean refused=false;
+                    try{SansCastNetwork.Hint.CODEC.encode(buffer,hint);}catch(IllegalArgumentException expected){refused=true;}
+                    h.assertTrue(refused&&!buffer.isReadable(),"No ranged enum value may enter the original channel");
+                }else{
+                    SansCastNetwork.Hint.CODEC.encode(buffer,hint);
+                    h.assertTrue(SansCastNetwork.Hint.CODEC.decode(buffer).equals(hint)&&!buffer.isReadable(),"Original pose IDs still round trip");
+                }
             }
             var lifecycle=UUID.randomUUID();
             for(int tier:new int[]{1,2,3,0}){

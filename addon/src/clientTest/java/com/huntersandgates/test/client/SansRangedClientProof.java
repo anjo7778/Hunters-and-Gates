@@ -96,6 +96,7 @@ public final class SansRangedClientProof {
     private volatile RangedCombatRuntime.MovementObservation aerialMovement;
     private final Queue<Map<String,Object>> aerialReceipts=new ConcurrentLinkedQueue<>();
     private String visualVariant;
+    private long beforePoseFrame;
     private boolean titan;
     private int titanTypeClicks;
     private long originalTitanPrice;
@@ -542,7 +543,10 @@ public final class SansRangedClientProof {
         });
         action("focus actual native gameplay",()->input.focus());delay("allow original native focus event",3);
         waitFor("production focused input is ready",()->{var observed=physicalInputObservation();return Boolean.TRUE.equals(observed.get("window_active"))&&Boolean.TRUE.equals(observed.get("production_current"))&&!Boolean.TRUE.equals(observed.get("primary_suppressed"));});
-        action("press actual default primary F13",()->{require(mc.screen==null&&mc.getOverlay()==null,"Original gameplay must be unobstructed before physical casting; no menu guard bypass");
+        action("press actual default primary F13",()->{
+            beforePoseFrame=com.huntersandgates.families.sans.client.SansCastClient.frame();
+            evidence.put("native_pose_frame_before_input",beforePoseFrame);
+            require(mc.screen==null&&mc.getOverlay()==null,"Original gameplay must be unobstructed before physical casting; no menu guard bypass");
             require(MonarchKeyBindings.mapping(MonarchInputArbiter.Action.PRIMARY_CAST).saveString().equals("key.keyboard.f13"),"Original rebindable primary mapping must match tested native input");
             var before=physicalInputObservation();sequenceBeforePhysicalInput=((Number)before.get("production_sequence")).longValue();evidence.put("before_physical_input",before);
             watchGasterFrames=true;input.down("F13");holdStarted=ticks;evidence.put("input_press_client_tick",ticks);evidence.put("input_press_native_screen","none");});
@@ -557,6 +561,17 @@ public final class SansRangedClientProof {
         phase("gaster-charging",RangedBlasterFrame.Phase.CHARGING);
         phase("gaster-firing",RangedBlasterFrame.Phase.FIRING);
         waitFor("actual optional HUD rendered during the same original paid source",()->captures.containsKey("hud-combat"));
+        action("verify the real caster moved the aiming arm after physical input",()->{
+            var draw=com.huntersandgates.families.sans.client.SansCastClient.lastDraw(owner).orElse(null);
+            var motion=com.huntersandgates.families.sans.client.SansCastClient.motion(owner).orElse(null);
+            if(draw!=null)evidence.put("native_paid_aim_draw",draw);
+            if(motion!=null)evidence.put("native_paid_aim_motion",motion);
+            require(draw!=null&&motion!=null&&draw.frame()>beforePoseFrame&&draw.generation()==motion.generation()
+                    &&draw.source().equals("gaster_blaster")&&draw.gesture()==com.huntersandgates.families.sans.SansCastGesture.AIM
+                    &&draw.otherPartsUntouched()&&motion.frames()>=2&&Float.isFinite(motion.maximumHandChange())&&motion.maximumHandChange()>0
+                    &&(draw.renderer().equals("native_humanoid")||draw.renderer().equals("epicfight_native")),
+                    "Actual paid Gaster needs its own changing arm pose on the rendered owner");
+        });
         server("finish paid source under original native lifetime",p->{if(FamilyConstructs.count(p)!=0)return false;
             require(receipts.size()==1,"One physical gesture must have exactly one actual original native root receipt");subscription.close();evidence.put("receipts",List.copyOf(receipts));
             afterCombat=sample(p);

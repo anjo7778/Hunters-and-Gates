@@ -515,6 +515,11 @@ public final class NativeCastCommits {
             if(frame.funded&&valid(frame)&&frame.funding!=null&&frame.funding.active()){
                 if(!frame.ability.family().equals("sans"))FamilySounds.cast(frame.actor,frame.ability.family());
                 FamilyModules.afterExecution(frame.actor,frame.ability);
+                if(frame.ranged!=null)try{
+                    com.huntersandgates.families.sans.SansCastMotions.paidGesture(frame.funding.source,frame.ranged);
+                }catch(RuntimeException|LinkageError failure){
+                    LOG.log(System.Logger.Level.WARNING,"Paid ranged cast could not show its optional pose",failure);
+                }
             }
         }
         return result;

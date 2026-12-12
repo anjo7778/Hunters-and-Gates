@@ -5,6 +5,26 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class SansCastGestureTest {
+    @Test void distinctRangedClipsPreserveLegacyIdsAndNeverMoveTheRoot(){
+        assertEquals(0,SansCastGesture.NONE.ordinal());
+        assertEquals(1,SansCastGesture.FLICK.ordinal());
+        assertEquals(2,SansCastGesture.RAISE.ordinal());
+        assertEquals(3,SansCastGesture.SLAM.ordinal());
+        var poses=new java.util.HashSet<SansCastGesture.Angles>();
+        for(var clip:SansCastGesture.values())if(clip.ranged()){
+            assertTrue(poses.add(clip.sample("Shoulder_R",clip.seconds()*.65f)));
+            for(int i=0;i<=100;i++){
+                float time=clip.seconds()*i/100f;
+                assertEquals(SansCastGesture.Angles.REST,clip.sample("Root",time));
+                assertEquals(SansCastGesture.Angles.REST,clip.sample("Leg_R",time));
+                for(var joint:clip.animatedJoints()){
+                    var a=clip.sample(joint,time);
+                    assertTrue(Float.isFinite(a.x())&&Float.isFinite(a.y())&&Float.isFinite(a.z()));
+                }
+            }
+        }
+        assertEquals(6,poses.size());
+    }
     @Test void originalClipsAreFiniteArmOnlyAndReturnToRest(){
         for(var gesture:SansCastGesture.values())if(gesture!=SansCastGesture.NONE){
             assertTrue(gesture.durationTicks()>=8&&gesture.durationTicks()<=10);

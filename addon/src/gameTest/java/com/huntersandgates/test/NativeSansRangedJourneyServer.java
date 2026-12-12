@@ -1042,8 +1042,9 @@ public final class NativeSansRangedJourneyServer {
                     // Prefer forward only with at least4m actual clearance;
                     // otherwise the original maximum-clearance escape wins.
                     if(approaching&&clearance<=currentDistance)continue;
-                    boolean progressSafe=forwardEscape&&clearance>=16&&direction.dot(corridorForward)>=.25;
-                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?100+20*direction.dot(preferred):0);
+                    double alignment=forwardEscape?direction.dot(preferred):0;
+                    boolean progressSafe=forwardEscape&&clearance>=16&&direction.dot(corridorForward)>=.25&&alignment>=.25;
+                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?120*alignment:0);
                     if(score>best){best=score;chosen=direction;chosenClearance=clearance;choseForward=progressSafe;}
                 }
                 if(chosen==null)return;away=chosen;
@@ -1477,9 +1478,19 @@ public final class NativeSansRangedJourneyServer {
                         // corridor instead of endlessly orbiting its guards.
                         // Close unsafe space retains the original retreat
                         // score; no unseen route, extra probe or free motion.
-                        boolean progressSafe=corridorCombatProgress&&clearance>=16&&clearAhead>0;
-                        double progress=progressSafe?50+10*heading.dot(passage):0;
-                        double score=100*clearAhead+progress+(progressSafe?Math.min(16,clearance):clearance)+.01*candidate.dot(direction);
+                        // A retreat used to collect almost the entire advance
+                        // bonus. Only reward actual progress along the passage
+                        // and never project straight into an observed guard.
+                        double alignment=corridorCombatProgress?heading.dot(passage):0;
+                        boolean progressSafe=alignment>=.25&&clearance>=16&&clearAhead>0;
+                        if(progressSafe){
+                            var ahead=p.position().add(heading.scale(1.5));
+                            for(var opponent:nearby)if(opponent.position().distanceToSqr(ahead)<16){
+                                progressSafe=false;break;
+                            }
+                        }
+                        double progress=progressSafe?50*alignment:0;
+                        double score=100*clearAhead+progress+clearance+.01*candidate.dot(direction);
                         if(score>best){best=score;selected=candidate;selectedClearance=clearance;selectedClearAhead=clearAhead;}
                     }
                     if(selected!=null){

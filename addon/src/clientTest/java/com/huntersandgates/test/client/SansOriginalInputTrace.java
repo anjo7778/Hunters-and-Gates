@@ -70,6 +70,23 @@ public final class SansOriginalInputTrace {
                 var row=new LinkedHashMap<String,Object>();row.put("boundary","original_session_return");row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));
                 row.put("native_tick",tick);row.put("body_tick",p.tickCount);row.put("world",p.level().dimension().location().toString());row.put("command",input);row.put("accepted",accepted);
                 for(String name:List.of("sequence","highestGesture","retired","lastTick","messageTick","messages"))row.put(name,field(session,name));
+                if(input.action()==MonarchInputArbiter.Action.PRIMARY_CAST){
+                    // Only read the existing host's observations. Calling
+                    // current() would create or retire gameplay state here.
+                    var active=com.huntersandgates.families.sans.ranged.RangedCombatRuntime.class.getDeclaredField("ACTIVE");
+                    active.setAccessible(true);
+                    var runtime=((Map<?,?>)active.get(null)).get(p);
+                    row.put("existing_ranged_runtime",runtime!=null);
+                    if(runtime!=null){
+                        var preparation=field(runtime,"lastGasterPreparation");
+                        if(preparation!=null)row.put("latest_actual_gaster_preparation",preparation);
+                    }
+                    var notices=com.huntersandgates.families.sans.ranged.RangedPlayerControls.class.getDeclaredField("NOTICES");
+                    notices.setAccessible(true);
+                    var notice=((Map<?,?>)notices.get(null)).get(p);
+                    if(notice!=null)row.put("latest_actual_control_notice",Map.of("tick",field(notice,"tick"),"reason",field(notice,"reason")));
+                    row.put("actual_server_position",p.position());row.put("actual_server_look",p.getLookAngle());
+                }
                 row.put("original_active_actions",List.copyOf(((Map<?,?>)field(session,"active")).keySet()));
                 row.put("gesture_finished",((Set<?>)field(session,"finished")).contains(input.gesture()));row.put("original_inventory_menu",p.containerMenu==p.inventoryMenu);append(true,row);return;
             }

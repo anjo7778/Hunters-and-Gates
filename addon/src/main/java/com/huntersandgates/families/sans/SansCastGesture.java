@@ -5,7 +5,9 @@ import java.util.*;
 /** Original small right-hand gestures; radians relative to the native bind pose.
  * These contain no donor keyframes, root motion, timing or combat behavior. */
 public enum SansCastGesture {
-    NONE(0), FLICK(8), RAISE(10), SLAM(8);
+    NONE(0), FLICK(8), RAISE(10), SLAM(8),
+    AIM(8), FAN(9), PULL(10), PUSH(8), CONVERGE(10), PRONOUNCE(10);
+    public boolean ranged(){return ordinal()>=AIM.ordinal();}
     public record Angles(float x,float y,float z){
         public static final Angles REST=new Angles(0,0,0);
         public Angles{if(!Float.isFinite(x)||!Float.isFinite(y)||!Float.isFinite(z)||Math.max(Math.abs(x),Math.max(Math.abs(y),Math.abs(z)))>1.6f)throw new IllegalArgumentException("Unbounded cast rotation");}
@@ -27,8 +29,24 @@ public enum SansCastGesture {
                 second=switch(joint){case "Shoulder_R"->new Angles(-1.25f,.05f,.12f);case "Arm_R"->new Angles(-.65f,0,0);default->new Angles(.35f,0,.10f);};}
             case SLAM->{first=switch(joint){case "Shoulder_R"->new Angles(-1.35f,0,.05f);case "Arm_R"->new Angles(-.35f,0,0);default->new Angles(.25f,0,0);};
                 second=switch(joint){case "Shoulder_R"->new Angles(-.35f,.05f,.05f);case "Arm_R"->new Angles(-.15f,0,0);default->new Angles(-.35f,0,0);};}
+            // Wind up across the torso, then unfold toward the firing line.
+            case AIM->{first=switch(joint){case "Shoulder_R"->new Angles(-.74f,.40f,-.10f);case "Arm_R"->new Angles(-1.18f,0,0);default->new Angles(.35f,.08f,.30f);};
+                second=switch(joint){case "Shoulder_R"->new Angles(-1.45f,.06f,.04f);case "Arm_R"->new Angles(-.08f,0,0);default->new Angles(.05f,0,-.12f);};}
+            // Open the forearm laterally as the bone pattern spreads.
+            case FAN->{first=switch(joint){case "Shoulder_R"->new Angles(-.62f,.55f,.22f);case "Arm_R"->new Angles(-.94f,0,0);default->new Angles(.28f,0,.52f);};
+                second=switch(joint){case "Shoulder_R"->new Angles(-.84f,-.62f,-.64f);case "Arm_R"->new Angles(-.26f,0,0);default->new Angles(-.12f,-.22f,-.58f);};}
+            case PULL->{first=switch(joint){case "Shoulder_R"->new Angles(-1.41f,-.22f,-.15f);case "Arm_R"->new Angles(-.13f,0,0);default->new Angles(.48f,0,0);};
+                second=switch(joint){case "Shoulder_R"->new Angles(-.55f,.19f,0);case "Arm_R"->new Angles(-1.42f,0,0);default->new Angles(-.25f,0,.40f);};}
+            case PUSH->{first=switch(joint){case "Shoulder_R"->new Angles(-.32f,.14f,.10f);case "Arm_R"->new Angles(-1.48f,0,0);default->new Angles(-.42f,0,.05f);};
+                second=switch(joint){case "Shoulder_R"->new Angles(-1.32f,-.14f,-.20f);case "Arm_R"->new Angles(-.11f,0,0);default->new Angles(-.56f,0,.15f);};}
+            case CONVERGE->{first=switch(joint){case "Shoulder_R"->new Angles(-.54f,-.41f,-.77f);case "Arm_R"->new Angles(-.48f,0,0);default->new Angles(.16f,0,-.47f);};
+                second=switch(joint){case "Shoulder_R"->new Angles(-.92f,.61f,.21f);case "Arm_R"->new Angles(-1.32f,0,0);default->new Angles(.26f,.09f,.35f);};}
+            case PRONOUNCE->{first=switch(joint){case "Shoulder_R"->new Angles(-1.56f,-.17f,-.27f);case "Arm_R"->new Angles(-.68f,0,0);default->new Angles(.38f,0,.24f);};
+                second=switch(joint){case "Shoulder_R"->new Angles(-.91f,.11f,-.02f);case "Arm_R"->new Angles(-.08f,0,0);default->new Angles(.54f,0,-.24f);};}
             default->{return List.of();}
         }
+        if(ranged())return List.of(new Key(0,Angles.REST),new Key(seconds()*.30f,first),
+                new Key(seconds()*.60f,second),new Key(seconds()*.73f,second),new Key(seconds(),Angles.REST));
         return List.of(new Key(0,Angles.REST),new Key(this==SLAM?.08f:this==RAISE?.12f:.10f,first),
                 new Key(this==RAISE?.32f:.20f,second),new Key(seconds(),Angles.REST));
     }

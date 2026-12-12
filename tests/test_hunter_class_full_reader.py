@@ -1,11 +1,29 @@
 """Synthetic full-reader parser tests; never executed-game acceptance evidence."""
-import copy,hashlib,json,unittest
+import copy,hashlib,json,tempfile,unittest
+from pathlib import Path
 import test_client_evidence as historical
 import test_hunter_class_full_evidence as metadata
 from test_hunter_class_family_evidence import synthetic_class_receipt
 import verify_client_smoke as client
+import verify_history_client as history
 from hunter_class_full_evidence import CLASS_CHECKS,REPLACED_CHECKS
 from hunter_class_contract import ADOPTED_ONLY_PLAYER_SKILLS
+
+
+def add_history_receipt(evidence, result):
+    """Synthetic history metadata and PNG bytes for the additive reader only."""
+    result['world_history'] = dict.fromkeys(history.FLAGS, True)
+    result['world_history']['publications_archived'] = 18
+    result.setdefault('checks', []).extend(sorted(history.CHECKS - set(result.get('checks', []))))
+    shots = result.setdefault('screenshots', {})
+    for index, (name, (page, group)) in enumerate(history.FRAMES.items()):
+        data = historical.png_fixture(60 + index)
+        (evidence / (name + '.png')).write_bytes(data)
+        shots[name] = dict(screen='huntersgates_history', status='READY', construct_kind=-2,
+            page=page, filter=group, rows=8, total=20, ceiling=20, filename=name + '.png',
+            sha256=hashlib.sha256(data).hexdigest(), width=640, height=360,
+            sampled_colors=120, dashboard_contrast_cells=24, dashboard_contrast_rows=6,
+            dashboard_contrast_columns=8)
 
 
 class FullClassReaderTests(unittest.TestCase):
@@ -66,7 +84,9 @@ class FullClassReaderTests(unittest.TestCase):
         (self.evidence/'result.json').write_text(json.dumps(self.result),encoding='utf-8')
 
     def test_complete_class_shape_reaches_all_original_full_reader_gates(self):
+        add_history_receipt(self.evidence, self.result); self.save()
         self.assertEqual(client.verify(self.evidence,'abc123')['status'],'passed')
+        self.assertEqual(history.verify(self.evidence,'abc123')['publications_archived'],18)
 
     def test_class_metadata_cannot_replace_actual_image_bytes(self):
         (self.evidence/'class_advancement_conflict.png').write_bytes(b'not a framebuffer')
@@ -92,5 +112,90 @@ class FullClassReaderTests(unittest.TestCase):
                 with self.subTest(key=key,mutation=mutate):
                     self.result=copy.deepcopy(original);mutate(self.result);self.save()
                     with self.assertRaises(ValueError):client.verify(self.evidence,'abc123')
+
+
+class HistorySchemaReaderTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.evidence = Path(temporary.name)
+        self.result = dict(schema=2, status='passed', source_commit='abc123',
+            verification_scope='full', character_system=client.CLASS_MODEL)
+        add_history_receipt(self.evidence, self.result)
+
+    def verify(self, result=None):
+        (self.evidence / 'result.json').write_text(json.dumps(self.result if result is None else result), encoding='utf-8')
+        return history.verify(self.evidence, 'abc123')
+
+    def test_current_and_retained_history_reports_keep_their_original_proof(self):
+        self.assertEqual(self.verify()['publications_archived'], 18)
+        self.result['schema'] = 1; self.result.pop('character_system')
+        self.assertEqual(self.verify()['publications_archived'], 18)
+        self.result.pop('verification_scope')
+        self.assertEqual(self.verify()['publications_archived'], 18)
+        self.result['world_history']['save_rejoin_verified'] = False
+        with self.assertRaises(ValueError): self.verify()
+
+    def test_unknown_and_malformed_history_schema_is_rejected(self):
+        for value in (None, True, False, 1.0, 2.0, '1', '2', 0, 3, [], {}):
+            result = copy.deepcopy(self.result); result['schema'] = value
+            with self.subTest(schema=value), self.assertRaises(ValueError): self.verify(result)
+        result = copy.deepcopy(self.result); result.pop('schema')
+        with self.assertRaises(ValueError): self.verify(result)
+        for result in ([], 'not a report'):
+            with self.subTest(report=result), self.assertRaises(ValueError): self.verify(result)
+        (self.evidence / 'result.json').write_text('null', encoding='utf-8')
+        with self.assertRaises(ValueError): history.verify(self.evidence, 'abc123')
+
+    def test_history_requires_current_model_full_scope_success_and_exact_source(self):
+        for key in ('character_system', 'verification_scope'):
+            result = copy.deepcopy(self.result); result.pop(key)
+            with self.subTest(missing=key), self.assertRaises(ValueError): self.verify(result)
+        for key, value in (('character_system', None), ('character_system', 'unknown_model'),
+                ('character_system', []), ('verification_scope', 'focused_gallery'),
+                ('verification_scope', None), ('status', 'running'), ('status', 'failed'),
+                ('source_commit', 'other'), ('schema', 1)):
+            result = copy.deepcopy(self.result); result[key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError): self.verify(result)
+        for value in (None, 'unknown_model'):
+            result = copy.deepcopy(self.result); result.update(schema=1, character_system=value)
+            with self.subTest(legacy_model=value), self.assertRaises(ValueError): self.verify(result)
+
+    def test_each_original_history_action_and_privacy_rejoin_observation_remains_required(self):
+        for flag in history.FLAGS:
+            result = copy.deepcopy(self.result); result['world_history'][flag] = False
+            with self.subTest(flag=flag), self.assertRaises(ValueError): self.verify(result)
+        for check in history.CHECKS:
+            result = copy.deepcopy(self.result); result['checks'].remove(check)
+            with self.subTest(check=check), self.assertRaises(ValueError): self.verify(result)
+        result = copy.deepcopy(self.result); result['world_history']['publications_archived'] = 17
+        with self.assertRaises(ValueError): self.verify(result)
+
+    def test_history_frames_keep_their_original_identity_bounds_and_contrast(self):
+        for name in history.FRAMES:
+            for key, value in (('screen', 'other'), ('status', 'PENDING'), ('construct_kind', -1),
+                    ('page', 99), ('filter', 'OTHER'), ('rows', 0), ('total', 17), ('ceiling', 32769),
+                    ('filename', '../other.png'), ('sha256', '0' * 64), ('width', 639),
+                    ('sampled_colors', 4), ('dashboard_contrast_cells', 5)):
+                result = copy.deepcopy(self.result); result['screenshots'][name][key] = value
+                with self.subTest(frame=name, key=key), self.assertRaises(ValueError): self.verify(result)
+
+    def test_history_requires_original_png_bytes(self):
+        for name in history.FRAMES:
+            path = self.evidence / (name + '.png'); original = path.read_bytes()
+            path.write_bytes(b'not a framebuffer')
+            with self.subTest(frame=name), self.assertRaises(ValueError): self.verify()
+            path.write_bytes(original)
+        name = next(iter(history.FRAMES)); (self.evidence / (name + '.png')).unlink()
+        with self.assertRaises(FileNotFoundError): self.verify()
+
+    def test_history_frozen_prefix_and_reopened_counts_cannot_change(self):
+        for name, key, value in (('history_archive_first', 'total', 19),
+                ('history_archive_second', 'total', 19), ('history_archive_second', 'ceiling', 21),
+                ('history_archive_hunters', 'ceiling', 21), ('history_archive_rejoined', 'total', 19),
+                ('history_archive_phone_first', 'total', 19), ('history_archive_phone_rejoined', 'total', 19)):
+            result = copy.deepcopy(self.result); result['screenshots'][name][key] = value
+            with self.subTest(frame=name, key=key), self.assertRaisesRegex(ValueError, 'prefix'):
+                self.verify(result)
 
 if __name__=='__main__':unittest.main()

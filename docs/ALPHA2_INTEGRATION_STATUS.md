@@ -22,7 +22,61 @@ identity. Follow-up fixture corrections are separately checkpointed and require
 their own strict native results; a later commit does not inherit a passed result
 merely because it contains the earlier source.
 
-## Current checkpoint — held-key focus correction; native campaigns remain open
+## Current checkpoint — client mana projection and bounded retreat guard
+
+The tested combined source is local **`c5b5579f67184d079545f2ca5693d4fa5415504d`**,
+tree **`9a7c0dcff638e87098051ffa8d10c7134d847865`**, after published
+**`5c3e33dc97932006f9e12316812e2c1d1faabf17`**. It retains the held-key focus fix
+and adds two independently reviewed corrections.
+
+**Client mana:** the original rendered fixture recorded a server maximum of
+12,100 with effective Intelligence 100 and the Soul Warden job. The pinned native
+formula produces 11,000 before Warden's 10% bonus. The old passive applied that
+bonus only to `ServerPlayer`; the client recomputes the native formula and also
+overwrites its HUD cache from it. The old restoration comparison therefore could
+not match that recorded server capacity under the authenticated state. Individual
+post-clear client values were not retained, so this does not assert that every
+other restoration condition succeeded.
+
+The client now reads the existing server-synchronized `sans_job_stage` health
+modifier, accepting only its exact id, operation and known stage amounts.
+Warden, Sovereign and Absolute health amounts .10/.20/.30 map to their existing
+mana bonuses .10/.20/.25. Server qualification and computation stay with their
+original owners. The projection creates no resource pool, cached entitlement or
+new packet. Ordinary native attribute replication lag remains; actual rendered
+restoration still requires replay.
+
+**Shared retreat:** an original Destruction observation contains a direct step
+that moves away from the selected nearest enemy but closer to another original.
+The already-existing left tangent improves the same all-original clearance.
+The direct branch now checks that clearance before submitting its original .24
+step, then falls through to the existing two tangents when refused. All original
+movement, collision, timing, roster and single-packet guards remain. Retained
+geometry supports the policy correction; it does not prove a surviving route.
+
+The combined clean source passed **4/4 actual Gradle mana-projection JUnit tests**
+and compiled production, native-test and client-test sources with **321 GameTest
+holders** linked, in 25.431 seconds. The full source/delivery gate passed
+**2,178 tests with no failures, errors or skips** in 156.580 seconds. An earlier
+launch lacked Java 21 and retained five setup errors; it is kept as failed
+environment evidence. The corrected launch reran the full unchanged source.
+The separately run four-case mapping inventory is not counted twice. The 34-check
+method model uses explicit platform stand-ins, not a native Minecraft client.
+
+Earlier hosted `62ec841` originals remain separate: First Job exercised the new
+single-step passage admission with five actual retained inputs, then died later;
+Destruction returned all four stages through Complete before dying in Divine at
+4/5 lessons and 0/6 defeats. Its full System suite recorded 1,293 passing native
+cases and one failed NPC tournament damage observation; 1,889 JVM unit tests
+passed. These results do not qualify the new source or complete Alpha 2.
+
+Source hashes, original controls, initial environment failure, corrected build,
+retained geometry and durable evidence are bound in
+[`alpha2-mana-retreat-continuation-20261212.json`](verification/alpha2-mana-retreat-continuation-20261212.json).
+Full rendered, First Job, shared Monarch, Last Judgment and ordinary Survival
+acceptance remain open.
+
+## Previous checkpoint — held-key focus correction (`5c3e33d`)
 
 The focus correction is recorded at local source
 **`a65b86da4cc35945a472ac1d4b3fe7236a705e63`**, tree

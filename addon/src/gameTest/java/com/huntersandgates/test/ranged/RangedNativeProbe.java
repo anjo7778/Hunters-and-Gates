@@ -60,4 +60,17 @@ final class RangedNativeProbe {
     static List<net.minecraft.world.phys.Vec3> evasionDirections(net.minecraft.world.phys.Vec3 incoming){
         return (List<net.minecraft.world.phys.Vec3>)call("RangedEvasionPlanning","escapeDirections",new Class<?>[]{net.minecraft.world.phys.Vec3.class},incoming);
     }
+    @SuppressWarnings("unchecked")
+    static Query boneBatch(LivingEntity owner,List<AABB> footprints,List<LivingEntity> originals){
+        var actual=call("RangedBoneSpatialBatch","collect",new Class<?>[]{LivingEntity.class,List.class,List.class},owner,footprints,originals);
+        return new Query(((Enum<?>)field(actual,"denial")).name(),List.copyOf((List<Entity>)field(actual,"candidates")),
+                (Boolean)field(actual,"complete"),(Integer)field(actual,"rootInspected"),(Integer)field(actual,"partsInspected"));
+    }
+    static String boneGeometry(ServerPlayer owner,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program program){
+        return ((Enum<?>)call("RangedBonePlanning","geometry",new Class<?>[]{ServerPlayer.class,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program.class},owner,program)).name();
+    }
+    @SuppressWarnings("unchecked")
+    static List<Integer> boneCounts(int count,boolean manual,com.huntersandgates.families.sans.ranged.RangedPreferences.BonePattern pattern){
+        return (List<Integer>)call("RangedBonePlanning","countCandidates",new Class<?>[]{int.class,boolean.class,com.huntersandgates.families.sans.ranged.RangedPreferences.BonePattern.class},count,manual,pattern);
+    }
 }

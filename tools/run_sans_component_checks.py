@@ -5,6 +5,15 @@ import argparse,hashlib,json,os,re,subprocess,xml.etree.ElementTree as ET
 from run_alpha2_native_components import gradle_launcher
 
 # Keep the original 46-case manifest byte-identical for Last Judgment.
+BONE_CASES = [
+    'centerederuptionkeepstheactualnativefloorrodandtelegraphguards',
+    'smallerautobarragemustproveitswholerodfitstherealoneblockopening',
+    'repeatedboneorigincannotborrowclearancefromanotheraim',
+    'clearboneorigincannotadmitarodthroughactualnativestone',
+    'blockedbarrageandcleareruptionremaindifferentloadedproposals',
+    'overlappingnativeemitterreadsuseonestoragequerywithoutgrantinghostility',
+    'emitterreadboundsandfreshnativebodiescannotbereplacedbycachedcandidates',
+]
 MOTION_CASES = ['nativeembeddedhitvectorisnotanairbornethreatandfallingisfresh', 'airborneneedsactualfeetclearanceandfreshsafenativelanding', 'auditedairenvelopecontainseightactualoriginalnativephysicsticks', 'containedforecastcannotborrowalowerenvelopefloor', 'nestedforecastsretainnativeclearancewithlessactualworkandfreshterrain', 'proposeddiagonalstillrequirestheentireoriginalloadedroute']
 
 def main():
@@ -21,7 +30,7 @@ def main():
         inventory_path=repo/'docs/alpha2/sans-native-inventory.json'
         inventory=json.loads(inventory_path.read_text(encoding='utf8'))
         assert inventory['schema']==1 and inventory['original_source']=='af2f6ca6f898b97c5daee42a0d31050cc422ebbf','Original native inventory identity changed'
-        expected=inventory['required_cases']+inventory['additional_cases']+MOTION_CASES
+        expected=inventory['required_cases']+inventory['additional_cases']+MOTION_CASES+BONE_CASES
         assert len(expected)==len(set(expected)) and required==set(expected),'Every original native component and declared addition is required'
     command=[*gradle_launcher('./gradlew' if os.name!='nt' else 'gradlew.bat'),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true']
     if args.mode=='native':command+=['-PgameTestFilter=^(?:'+'|'.join(sorted(required))+')$',':runGameTestServer']

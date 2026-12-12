@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -117,11 +118,12 @@ public final class RangedCombatRuntime {
     public record GasterPreparationObservation(int nativeTick,String result,String resourceReason,String geometryReason,int workUnits,
                                                 net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 look){}
     private GasterPreparationObservation lastGasterPreparation;
-    public record AutomaticEvasionObservation(int nativeTick,String result,String capture,int workUnits,int recovery,
+    public record AutomaticEvasionObservation(int nativeTick,String tickPhase,String result,String capture,int workUnits,int recovery,
             net.minecraft.world.phys.Vec3 position,float yaw,float pitch,int perceivedSources,boolean threatened){}
     private AutomaticEvasionObservation lastAutomaticEvasion;
+    private String automaticPhase="UNOBSERVED";
     private void observedAutomaticEvasion(String result,String capture,int recovery,int sources,boolean threatened){
-        lastAutomaticEvasion=new AutomaticEvasionObservation(owner.server.getTickCount(),result,capture,
+        lastAutomaticEvasion=new AutomaticEvasionObservation(owner.server.getTickCount(),automaticPhase,result,capture,
                 RangedWorldWorkBudget.observedOwnerUse(owner),recovery,owner.position(),owner.getYRot(),owner.getXRot(),sources,threatened);
     }
     /** Preserve only the last already computed native result. No re-query,
@@ -168,9 +170,9 @@ public final class RangedCombatRuntime {
     }
     /** Explicit saved automatic-dodge preference authorizes only defensive
      * native learned casts. No hurt-event hook and no offensive auto casts. */
-    private void automaticEvasion(){
-        int tick=owner.server.getTickCount();if(!live())return;observedTranslation();
-        if(lastEvasionAttempt==tick)return;
+    private void automaticEvasion(String phase){
+        int tick=owner.server.getTickCount();if(!live()||lastEvasionAttempt==tick)return;
+        automaticPhase=phase;observedTranslation();
         if(!evasionAvailable()){observedAutomaticEvasion("MANEUVER_THIS_TICK","NOT_CAPTURED",0,0,false);return;}
         lastEvasionAttempt=tick;
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
@@ -281,6 +283,15 @@ public final class RangedCombatRuntime {
             catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans source cleanup remains failed",failure);}
         }finally{sources.clear();capacity.close();}
     }
+    /** Observe original preparation before this tick's native AI/projectiles
+     * and paid offensive controllers consume the shared work budget. Ordinary
+     * input handlers at normal priority run first. This changes scheduling,
+     * never perception, forecasts, payment, collision or native damage rules.
+     * The original one-attempt/native-tick guard also covers the Post fallback. */
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void beforeWorld(ServerTickEvent.Pre event){
+        for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&entry.getValue().live())
+            entry.getValue().automaticEvasion("BEFORE_WORLD");
+    }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&!entry.getValue().live()){
             entry.getValue().close();ACTIVE.remove(entry.getKey(),entry.getValue());
@@ -292,7 +303,7 @@ public final class RangedCombatRuntime {
         for(var p:event.getServer().getPlayerList().getPlayers())if(ACTIVE.size()<64&&!ACTIVE.containsKey(p)
                 &&com.huntersandgates.power.PowerProfiles.family(p).orElse(null)==com.huntersandgates.power.PowerFamily.SANS
                 &&PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS))current(p);
-        for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&entry.getValue().live())entry.getValue().automaticEvasion();
+        for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&entry.getValue().live())entry.getValue().automaticEvasion("POST_READY_FALLBACK");
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()){

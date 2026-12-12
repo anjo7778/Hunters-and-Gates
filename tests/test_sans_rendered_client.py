@@ -109,4 +109,21 @@ class OriginalAerialObservationControls(unittest.TestCase):
     def test_damage_during_dodge_is_rejected(self):self.check_rejected(lambda d:d['aerial_natural_landing'].update(health=19))
     def test_changed_saved_native_progression_is_rejected(self):self.check_rejected(lambda d:d['after_aerial_native_save_baseline'].update(job=1))
 
+
+
+class OriginalCaptureIoControls(unittest.TestCase):
+    """File-timing parser controls only; never a native image or visual claim."""
+    def fixture(self):return dict(pending_original_pngs=[],captures={name:dict(capture_io='BOUNDED_ASYNC_PNG',framebuffer_readback_nanos=2_000_000,png_write_nanos=300_000_000) for name in rendered.CAPTURES})
+    def reject(self,change):
+        data=self.fixture();change(data)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_capture_io(data)
+    def row(self,data):return data['captures']['gaster-charging']
+    def test_async_timing_is_only_a_parser_control(self):self.assertTrue(rendered.verify_capture_io(self.fixture()))
+    def test_pending_original_png_cannot_be_ignored(self):self.reject(lambda d:d.update(pending_original_pngs=['gaster-firing']))
+    def test_async_worker_cannot_omit_a_required_image(self):self.reject(lambda d:d['captures'].pop('gaster-firing'))
+    def test_render_thread_encoding_cannot_impersonate_async(self):self.reject(lambda d:self.row(d).update(capture_io='SYNC_PNG'))
+    def test_negative_original_readback_time_is_rejected(self):self.reject(lambda d:self.row(d).update(framebuffer_readback_nanos=-1))
+    def test_nonfinite_original_file_write_time_is_rejected(self):self.reject(lambda d:self.row(d).update(png_write_nanos=float('nan')))
+    def test_original_step_timeout_is_unchanged(self):self.reject(lambda d:self.row(d).update(png_write_nanos=90_000_000_000))
+
 if __name__=='__main__':unittest.main()

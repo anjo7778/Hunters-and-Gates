@@ -43,6 +43,10 @@ public final class SansRangedClientProof {
     private final Queue<Step> steps=new ArrayDeque<>();
     private final Map<String,Object> evidence=new LinkedHashMap<>(),captures=new LinkedHashMap<>();
     private final List<String> checks=new ArrayList<>();
+    private final Set<String> pendingCaptures=new HashSet<>();
+    private final ThreadPoolExecutor imageIo=new ThreadPoolExecutor(1,1,0,TimeUnit.SECONDS,new ArrayBlockingQueue<>(9),
+            Thread.ofPlatform().daemon(true).name("HG-SansProofPng-",0).factory(),new ThreadPoolExecutor.AbortPolicy());
+    private final List<Map<String,Object>> observedGasterFrames=new ArrayList<>();
     private final long started=System.nanoTime();
     private final Queue<Map<String,Object>> receipts=new ConcurrentLinkedQueue<>();
     private final List<Map<String,Object>> physicalPolls=new ArrayList<>();
@@ -198,11 +202,11 @@ public final class SansRangedClientProof {
     }
     private void tab(int index){screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();require(buttons.size()>index,"Original tab widget absent");click(buttons.get(index));}
     private void capture(String name){steps.add(new Step("capture "+name,()->{
-        if(capture==null&&!captures.containsKey(name)){capture=name;capturePhase=null;captureAfter=frames+3;}
+        if(capture==null&&!captures.containsKey(name)&&!pendingCaptures.contains(name)){capture=name;capturePhase=null;captureAfter=frames+3;}
         return captures.containsKey(name);
     }));}
     private void phase(String name,RangedBlasterFrame.Phase phase){steps.add(new Step("render "+name,()->{
-        if(!captures.containsKey(name)){capture=name;capturePhase=phase;captureAfter=frames;return false;}return true;
+        if(!captures.containsKey(name)){if(!pendingCaptures.contains(name)){capture=name;capturePhase=phase;captureAfter=frames;}return false;}return true;
     }));}
     private RangedGasterController visibleSource(){
         if(mc.level==null||mc.player==null)return null;
@@ -361,7 +365,7 @@ public final class SansRangedClientProof {
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
         action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");
-        action("finish actual Sans client proof",()->{report("passed",null);finished=true;input.close();mc.stop();});
+        action("finish actual Sans client proof",()->{require(pendingCaptures.isEmpty(),"All original native framebuffer PNG writes must finish before success");report("passed",null);finished=true;imageIo.shutdown();input.close();mc.stop();});
     }
     private void tick(ClientTickEvent.Post event){
         if(finished||inTick)return;inTick=true;
@@ -382,7 +386,7 @@ public final class SansRangedClientProof {
         if(finished)return;frames++;
         try{
             var moved=aerialMovement;
-            if(watchAerialFrames&&moved!=null&&!captures.containsKey("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
+            if(watchAerialFrames&&moved!=null&&!captures.containsKey("aerial-dodge")&&!pendingCaptures.contains("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
                     &&mc.player.getY()>aerialGroundY+.05&&mc.player.position().subtract(moved.positionAfter()).horizontalDistanceSqr()<.01
                     &&mc.screen==null&&mc.getOverlay()==null){
                 require(mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK&&!mc.player.isNoGravity()&&!mc.player.noPhysics&&!mc.player.getAbilities().flying&&!mc.player.isInvulnerable(),
@@ -400,16 +404,20 @@ public final class SansRangedClientProof {
             if(watchGasterFrames&&mc.screen==null&&mc.getOverlay()==null){
                 var source=visibleSource();
                 if(source!=null){var frame=source.frame().orElseThrow();
+                    if(observedGasterFrames.size()<64){
+                        observedGasterFrames.add(Map.of("client_tick",ticks,"render_frame",frames,"original_source",source.getUUID().toString(),"actual_frame",frame));
+                        evidence.put("actual_rendered_gaster_observations",observedGasterFrames);
+                    }
                     for(var phase:List.of(RangedBlasterFrame.Phase.CHARGING,RangedBlasterFrame.Phase.FIRING)){
                         String name=phase==RangedBlasterFrame.Phase.CHARGING?"gaster-charging":"gaster-firing";
-                        if(!captures.containsKey(name)&&frame.nodes().stream().anyMatch(n->n.phase()==phase)){
+                        if(!captures.containsKey(name)&&!pendingCaptures.contains(name)&&frame.nodes().stream().anyMatch(n->n.phase()==phase)){
                             var metadata=gasterMetadata(source,frame,phase);writeCapture(name,metadata);
                             if(name.equals(capture)){capture=null;capturePhase=null;}
                         }
                     }
                 }
             }
-            if(capture==null||frames<captureAfter)return;
+            if(capture==null||frames<captureAfter||pendingCaptures.contains(capture))return;
             var metadata=new LinkedHashMap<String,Object>();
             if(capturePhase!=null){
                 if(mc.screen!=null||mc.getOverlay()!=null)return;
@@ -427,18 +435,29 @@ public final class SansRangedClientProof {
         data.put("actual_phase",phase.name());data.put("actual_frame",frame);data.put("camera",mc.options.getCameraType().name());data.put("native_screen","none");data.put("original_render_admitted",true);return data;
     }
     private void writeCapture(String name,LinkedHashMap<String,Object> metadata)throws Exception{
-        var file=output.resolve(name+".png");require(!Files.exists(file),"Preserve earlier rendered evidence");
-        try(var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
-            require(bitmap.getWidth()==1280&&bitmap.getHeight()==720,"Original native framebuffer size changed");bitmap.writeToFile(file);
-            metadata.put("width",bitmap.getWidth());metadata.put("height",bitmap.getHeight());
-        }
-        metadata.put("file",file.getFileName().toString());metadata.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
-        metadata.put("source",source);metadata.put("client_tick",ticks);metadata.put("render_frame",frames);captures.put(name,metadata);report("running",null);
+        var file=output.resolve(name+".png");require(!Files.exists(file)&&!pendingCaptures.contains(name)&&pendingCaptures.size()<9,"Preserve earlier rendered evidence and bounded capture storage");
+        // The actual framebuffer MUST be read now on the render thread, bound
+        // to this exact native source/phase/frame. Only PNG compression/file IO
+        // leaves that thread; no world tick, phase or renderer is delayed/faked.
+        long readStarted=System.nanoTime();var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget());
+        if(bitmap.getWidth()!=1280||bitmap.getHeight()!=720){bitmap.close();throw new IllegalStateException("Original native framebuffer size changed");}
+        metadata.put("width",bitmap.getWidth());metadata.put("height",bitmap.getHeight());
+        metadata.put("file",file.getFileName().toString());metadata.put("source",source);metadata.put("client_tick",ticks);metadata.put("render_frame",frames);
+        metadata.put("framebuffer_readback_nanos",System.nanoTime()-readStarted);metadata.put("capture_io","BOUNDED_ASYNC_PNG");
+        pendingCaptures.add(name);
+        try{imageIo.execute(()->{
+            long writeStarted=System.nanoTime();
+            try(bitmap){
+                bitmap.writeToFile(file);metadata.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+                metadata.put("png_write_nanos",System.nanoTime()-writeStarted);
+                mc.execute(()->{pendingCaptures.remove(name);if(finished)return;if(name.equals(capture)){capture=null;capturePhase=null;}captures.put(name,metadata);report("running",null);});
+            }catch(Throwable failure){mc.execute(()->{pendingCaptures.remove(name);fail(failure);});}
+        });}catch(RuntimeException failure){pendingCaptures.remove(name);bitmap.close();throw failure;}
     }
     private void report(String status,Throwable failure){
         try{
             var result=new LinkedHashMap<String,Object>(evidence);result.put("status",status);result.put("checks",List.copyOf(checks));result.put("captures",captures);
-            result.put("client_ticks",ticks);result.put("render_frames",frames);result.put("current_step",current==null?"":current.name());
+            result.put("client_ticks",ticks);result.put("render_frames",frames);result.put("pending_original_pngs",List.copyOf(pendingCaptures));result.put("current_step",current==null?"":current.name());
             if(failure!=null)result.put("failure",failure.toString());Files.writeString(output.resolve("result.json"),JSON.toJson(result)+"\n");
         }catch(Exception error){throw new IllegalStateException("Cannot preserve original Sans rendered evidence",error);}
     }
@@ -458,6 +477,6 @@ public final class SansRangedClientProof {
                 var file=output.resolve("failure-native-frame.png");if(!Files.exists(file)){bitmap.writeToFile(file);evidence.put("failure_frame_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));}
             }catch(Exception diagnostic){evidence.put("failure_frame_error",diagnostic.toString());}
             report("failed",failure);
-        }finally{finished=true;try{if(input!=null)input.close();}finally{mc.stop();}}
+        }finally{finished=true;imageIo.shutdown();try{if(input!=null)input.close();}finally{mc.stop();}}
     }
 }

@@ -228,6 +228,10 @@ public final class NativeSansRangedJourneyServer {
                 paymentSamples.add(Map.of("native_tick",s.server.getTickCount(),"original_entry_bank",startingMana,"actual_bank",HunterMana.current(p),
                         "actual_receipt_paid",receipt.paidAmount(),"current_work_units",RangedCombatRuntime.current(p).orElseThrow().observation().currentWorkUnits(),"actual_position",p.position(),"prior_receipts",receipts.size()));
                 check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
+                var automatic=RangedCombatRuntime.current(p).orElseThrow().observation().lastAutomaticEvasion();
+                check(automatic!=null&&automatic.nativeTick()==s.server.getTickCount()&&automatic.tickPhase().equals("BEFORE_WORLD")&&automatic.threatened(),
+                        "The actual original paid melee response must observe current native preparation before world/AI ticking");
+                s.report.put("melee_actual_defense_tick_phase",automatic.tickPhase());
                 receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
                 check(!p.hurtMarked,"Positive momentum proof starts without an unrelated pending native hurt/knockback synchronization");motionPacketsAtPaid=s.player.ownMotionPackets;
                 actualClock=enemy.goalSelector.getAvailableGoals().stream().filter(g->g.isRunning()&&(g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.MeleeAttackGoal.class||g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.ZombieAttackGoal.class))
@@ -1051,6 +1055,82 @@ public final class NativeSansRangedJourneyServer {
             damage.close();s.target.discard();s.finish();
         }
     }
+    /** Original already-learned personal Shortcut through the actual held input
+     * lease. Controlled saved combat fixture only, never earned flight/trial
+     * qualification. No native clock/resource reset or direct cast/move. */
+    private static final class PrecisionShortcutProof {
+        final Scenario s;final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
+        int phase,heldAt,paidAt;double bank,heldBank;Vec3 origin,aim;float yaw,pitch;
+        String raw;long revision;NativeCastCommits.Subscription watcher;
+        PrecisionShortcutProof(Scenario s){this.s=s;}
+        void input(int sequence,MonarchInputArbiter.Kind kind,long gesture){
+            var p=s.player.p;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(s.player.controls.session(),sequence,9,kind.ordinal(),gesture)));
+        }
+        void unchanged(Vec3 position,double mana){
+            var p=s.player.p;check(p.position().equals(position)&&HunterMana.current(p)==mana&&receipts.isEmpty()
+                    &&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,
+                    "Opening/cancelling/unopened precision release cannot move, pay or create a native source");
+        }
+        boolean tick(){
+            var p=s.player.p;check(s.ticks-s.persistentQueuedAt<300,"Precision keeps the original bounded pre-deployment recovery window");
+            if(phase==0){
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")>0)return false;
+                var pos=p.position();double mana=HunterMana.current(p);
+                input(10,MonarchInputArbiter.Kind.COMMIT_PRECISION,10);unchanged(pos,mana);
+                input(11,MonarchInputArbiter.Kind.BEGIN_PRECISION,11);unchanged(pos,mana);
+                input(12,MonarchInputArbiter.Kind.CANCEL,11);unchanged(pos,mana);
+                input(13,MonarchInputArbiter.Kind.COMMIT_PRECISION,11);unchanged(pos,mana);
+                s.report.put("precision_unopened_cancelled_release_without_effect",true);
+                yaw=p.getYRot();pitch=p.getXRot();aim=new Vec3(p.getX(),ARENA_FEET,p.getZ()+5);
+                var delta=aim.subtract(p.getEyePosition());float aimedYaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
+                float aimedPitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
+                p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),aimedYaw,aimedPitch,p.onGround()));
+                s.player.acknowledge();pos=p.position();mana=HunterMana.current(p);
+                input(14,MonarchInputArbiter.Kind.BEGIN_PRECISION,12);unchanged(pos,mana);
+                heldAt=s.ticks;heldBank=HunterMana.current(p);phase=1;return false;
+            }
+            if(phase==1){
+                if(s.ticks-heldAt==5)input(15,MonarchInputArbiter.Kind.HOLD_HEARTBEAT,12);
+                check(receipts.isEmpty()&&HunterMana.current(p)==heldBank&&FamilyConstructs.count(p)==0,"Held precision cannot pay or admit a source before actual release");
+                if(s.ticks-heldAt<6)return false;
+                origin=p.position();bank=HunterMana.current(p);raw=state(p).Plist;revision=RangedPreferencesStore.read(p).preferences().orElseThrow().revision();
+                watcher=NativeCastCommits.observe(p,30,r->{
+                    check(r.ability()==PowerCatalog.get().abilities().get("shortcut")&&r.actorId().equals(p.getUUID())&&r.paidAmount()>0
+                            &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&p.position().equals(origin),
+                            "Original learned native precision payment precedes this same body's displacement");
+                    check(bank-HunterMana.current(p)==r.paidAmount()&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")>0,
+                            "One actual native precision debit and original recovery required");receipts.add(r);
+                }).orElseThrow();
+                paidAt=s.ticks;input(16,MonarchInputArbiter.Kind.COMMIT_PRECISION,12);phase=2;return false;
+            }
+            if(receipts.isEmpty()){check(s.ticks-paidAt<10,"Actual held native precision release must commit promptly");return false;}
+            if(s.ticks-paidAt<5)return false;
+            var destination=p.position();double distance=destination.distanceTo(origin);double horizontal=destination.subtract(origin).horizontalDistance();
+            double quick=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans")).quickShortcutRange;
+            check(receipts.size()==1&&bank-HunterMana.current(p)==receipts.getFirst().paidAmount(),"Exactly one actual precision receipt/debit must survive cleanup");
+            check(p.serverLevel()==s.server.overworld()&&horizontal>4&&horizontal<5.2&&Math.abs(horizontal-quick)>1&&destination.distanceToSqr(aim)<.5,
+                    "Actual aimed loaded-floor precision destination must differ from ordinary fixed-range quick Shortcut");
+            check(PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox())
+                    &&p.serverLevel().getBlockState(BlockPos.containing(destination).below()).isFaceSturdy(p.serverLevel(),BlockPos.containing(destination).below(),net.minecraft.core.Direction.UP),
+                    "Actual native precision body must occupy clear supported terrain in its original world");
+            s.report.put("precision_actual_raw_before",raw);s.report.put("precision_actual_raw_after",state(p).Plist);
+            s.report.put("precision_actual_settings_before",revision);s.report.put("precision_actual_settings_after",RangedPreferencesStore.read(p).preferences().orElseThrow().revision());
+            check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0
+                    &&state(p).Plist.equals(raw)&&RangedPreferencesStore.read(p).preferences().orElseThrow().revision()==revision,
+                    "Actual precision cleanup preserves exact raw native skills/settings and releases utility capacity");
+            input(16,MonarchInputArbiter.Kind.COMMIT_PRECISION,12);input(17,MonarchInputArbiter.Kind.COMMIT_PRECISION,12);
+            check(receipts.size()==1&&bank-HunterMana.current(p)==receipts.getFirst().paidAmount()&&p.position().equals(destination),
+                    "Both original sequence replay and fresh-sequence completed-gesture replay cannot fund or move again");
+            s.report.put("precision_paid_native_mana",receipts.getFirst().paidAmount());s.report.put("precision_paid_native_debit",bank-HunterMana.current(p));
+            s.report.put("precision_actual_displacement",distance);s.report.put("precision_actual_origin",origin);s.report.put("precision_actual_destination",destination);
+            s.report.put("precision_actual_aim_point",aim);s.report.put("precision_held_native_ticks",paidAt-heldAt);s.report.put("precision_original_event",receipts.getFirst().eventId().toString());
+            s.report.put("precision_actual_aimed_supported_destination",true);s.report.put("precision_exact_custody_capacity_cleanup",true);s.report.put("precision_both_replays_rejected",true);
+            watcher.close();p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
+            s.player.acknowledge();return true;
+        }
+    }
+
     private static final class Scenario {
         final MinecraftServer server;final int startedNativeTick;final Path directory,world;final String run,source,stage,development;final boolean advanced;final UUID owner;
         final Map<String,Object> report=new LinkedHashMap<>();
@@ -1067,6 +1147,7 @@ public final class NativeSansRangedJourneyServer {
         Lifecycle lifecycle;
         final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
         boolean retainedPlanningObserved;
+        PrecisionShortcutProof precisionShortcut;
         int persistentQueuedAt,persistentAt,persistentNativeTick,pauseAt,resumeAt,dismissAt;double persistentMana,dismissMana;
         boolean recallObserved;int lowManaAt,lowManaRetiredAt,lowManaDebitCount;double lowManaBank;int pausedPaidVolleys;RangedGasterController persistentSource;RangedCapacityLedger.Occupied persistentOccupied;
         List<net.minecraft.world.phys.Vec3> originalDeployment;
@@ -1267,6 +1348,7 @@ public final class NativeSansRangedJourneyServer {
                 return;
             }
             if(persistentQueuedAt>0){
+                if(precisionShortcut!=null){if(!precisionShortcut.tick())return;precisionShortcut=null;}
                 check(ticks-persistentQueuedAt<300,"Original Gaster cooldown must expire within its native bound before a new deployment");
                 if(AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")>0)return;
                 report.put("gaster_persistent_native_recovery_wait_ticks",ticks-persistentQueuedAt);persistentQueuedAt=0;beginPersistent();return;
@@ -1593,6 +1675,10 @@ public final class NativeSansRangedJourneyServer {
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")==expected,"Exact newly committed private native recovery must follow earned development");
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates",expectedRoot)==expected,"Original actually committed alias clock and merged canonical clock must agree");
                 report.put("evasion_original_learned_root",expectedRoot);report.put("evasion_original_alias_clock_preserved",true);
+                var automatic=RangedCombatRuntime.current(p).orElseThrow().observation().lastAutomaticEvasion();
+                check(automatic!=null&&automatic.nativeTick()==server.getTickCount()&&automatic.tickPhase().equals("BEFORE_WORLD")&&automatic.threatened(),
+                        "Actual original automatic projectile escape must be paid from before-world preparation");
+                report.put("evasion_actual_defense_tick_phase",automatic.tickPhase());
                 evasionSawOriginal=true;evasionReceipts.add(receipt);report.put("evasion_native_recovery_ticks",expected);
             }).orElseThrow();
             evasionArrow=incomingArrow();
@@ -1634,7 +1720,7 @@ public final class NativeSansRangedJourneyServer {
             check(p.getHealth()<unprotectedHealth,"The same actual native arrow must damage the original body when no evasion is authorized; no blanket hurt cancellation");
             report.put("evasion_disabled_real_arrow_health_lost",unprotectedHealth-p.getHealth());report.put("evasion_disabled_no_free_defense_or_payment",true);
             evasionArrow.discard();automaticDodge(true);evasionAt=0;
-            persistentQueuedAt=ticks;
+            persistentQueuedAt=ticks;precisionShortcut=new PrecisionShortcutProof(this);
         }
         void afterPersistent()throws Exception{
             if(stage.equals("adopted")){finish();return;}

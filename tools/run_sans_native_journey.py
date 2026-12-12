@@ -11,6 +11,27 @@ STAGES=('seed','adopted','reopened')
 def require(value,reason):
     if not value:raise ValueError(reason)
 
+def verify_precision(row):
+    """Strict retained-byte check of the separate actual held native action."""
+    def number(value):return type(value) in (int,float) and math.isfinite(value)
+    def point(key):
+        value=row[key];require(isinstance(value,dict) and set(value)=={'x','y','z'} and all(number(x) for x in value.values()),'Finite original precision coordinates required')
+        return tuple(value[k] for k in ('x','y','z'))
+    paid,debit=row['precision_paid_native_mana'],row['precision_paid_native_debit']
+    require(number(paid) and number(debit) and paid==debit and paid>0,'One original actual precision mana receipt/debit required')
+    origin,destination,aim=(point(k) for k in ('precision_actual_origin','precision_actual_destination','precision_actual_aim_point'))
+    distance=row['precision_actual_displacement'];horizontal=math.hypot(destination[0]-origin[0],destination[2]-origin[2])
+    require(number(distance) and abs(distance-math.dist(origin,destination))<1e-6 and 4<horizontal<5.2 and math.dist(destination,aim)**2<.5,
+            'Actual aimed supported precision displacement cannot be a fixed quick blink or edited pose summary')
+    ticks=row['precision_held_native_ticks'];require(type(ticks) is int and 6<=ticks<40,'Actual precision input lease must be held and released before its native expiry')
+    require(str(uuid.UUID(row['precision_original_event']))==row['precision_original_event'],'Original native precision event identity required')
+    require(isinstance(row['precision_actual_raw_before'],str) and row['precision_actual_raw_before']==row['precision_actual_raw_after']
+            and type(row['precision_actual_settings_before']) is int and row['precision_actual_settings_before']>=0
+            and row['precision_actual_settings_before']==row['precision_actual_settings_after'],'Actual assertion-time precision raw skill/settings custody required')
+    require(all(row[k] is True for k in ('precision_unopened_cancelled_release_without_effect','precision_actual_aimed_supported_destination',
+            'precision_exact_custody_capacity_cleanup','precision_both_replays_rejected')),'Native precision cancel/unopened release, actual safe landing, cleanup and both replay controls required')
+    return True
+
 def digest(path):
     require(path.is_file() and not path.is_symlink(),'Missing or linked evidence '+str(path))
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -221,6 +242,7 @@ def verify_melee_results(output,host):
         require(row['initial_ready_tick']>0 and re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Actual original saved actor custody/archive required')
         historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)
         require(row['melee_paid_native_mana']==row['melee_paid_native_debit']>0 and row['melee_actual_displacement']>.5 and 0<=row['melee_original_attack_clock']<=4 and row['melee_original_recovery']>0,'Actual native melee readiness, paid original bank and actual movement required')
+        require(row['melee_actual_defense_tick_phase']=='BEFORE_WORLD','Actual native melee defense must observe preparation before world/AI/controller work')
         move=row['melee_actual_paid_movement'];require(move['moved'] is True and move['result']=='CURRENT' and enemy in move['originalThreatSources'],'Actual original melee source must belong to the paid native movement')
         root=row['melee_root_motion_per_tick']
         require(row.get('melee_root_motion_original_observation') is True and row['melee_root_motion_original_body']==enemy
@@ -314,6 +336,7 @@ def verify_results(output,host):
                     and row.get('shortcut_observer_saw_pre_movement_position') is True and row.get('shortcut_source_and_capacity_released') is True
                     and row.get('shortcut_original_world_preserved') is True and row.get('shortcut_input_replay_rejected') is True,
                     'Actual personal Shortcut requires original native debit/commit before displacement, original body/world, replay rejection and exact source cleanup')
+            verify_precision(row)
             require(row.get('evasion_preparation_only') is True and row['evasion_preparation_native_price']>0 and row['evasion_preparation_kind'] in ('STEP','SHORTCUT')
                     and row.get('evasion_retired_projectile_invalidates_snapshot') is True,
                     'Native evasion preparation must observe an original projectile, price a joint loaded route without effects and invalidate retired source snapshots')
@@ -325,6 +348,7 @@ def verify_results(output,host):
                     and .19<row['evasion_native_walking_input_displacement']<.21 and row.get('evasion_native_walking_direction_preserved') is True
                     and row['evasion_disabled_real_arrow_health_lost']>0 and row.get('evasion_disabled_no_free_defense_or_payment') is True,
                     'Actual automatic evasion needs native debit/recovery before real body movement, real projectile miss and an actual disabled negative hit without free movement/payment')
+            require(row['evasion_actual_defense_tick_phase']=='BEFORE_WORLD','Actual native projectile defense must observe preparation before world work')
             expected_root='sans_instinctive_dodge' if host['development']=='advanced' else 'sans_emergency_shortcut'
             require(row['evasion_original_learned_root']==expected_root and row.get('evasion_original_alias_clock_preserved') is True,
                     'Actual canonical/legacy learned evasion alias must preserve both its original native clock and the merged canonical deadline')

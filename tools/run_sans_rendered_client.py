@@ -82,6 +82,15 @@ def verify_aerial(result,owner):
         require(before[key]==saved[key],'Actual aerial evasion changed native custody: '+key)
     return {'native_receipts':1,'original_arrow':arrow['uuid'],'actual_paid_aerial_movement':True,'actual_natural_landing':True}
 
+def verify_capture_io(result):
+    require(result['pending_original_pngs']==[],'Every original framebuffer image must finish writing before success')
+    captures=result['captures'];require(set(captures)==CAPTURES,'All nine original images remain mandatory with asynchronous file encoding')
+    for row in captures.values():
+        require(row['capture_io']=='BOUNDED_ASYNC_PNG','Original framebuffer readback must remain separate from bounded file encoding')
+        require(all(type(row[k]) is int and 0<=row[k]<90_000_000_000 for k in ('framebuffer_readback_nanos','png_write_nanos')),
+                'Original readback/PNG timing must remain finite and inside the unchanged ninety-second step bound')
+    return True
+
 def verify(directory,source,marker):
     result=native.read_json(directory/'sans-ranged-client-evidence/result.json')
     require(result['status']=='passed' and result['source']==source and result['owner']==marker['owner'],'Original exact-source client must actually pass')
@@ -107,6 +116,7 @@ def verify(directory,source,marker):
     receipt=receipts[0]
     require(receipt['source_ability']=='gaster_blaster' and receipt['actor']==marker['owner'] and receipt['paid']>0
             and receipt['bank_before']-receipt['bank_after']==receipt['paid'],'Actual original player-mana debit/receipt required')
+    verify_capture_io(result)
     captures=result['captures'];require(set(captures)==CAPTURES,'Every original GUI/charge/fire/reopen capture is mandatory')
     for name,row in captures.items():
         require(row['file']==name+'.png' and row['source']==source and row['width']==1280 and row['height']==720 and row['render_frame']>0,'Original capture metadata differs')

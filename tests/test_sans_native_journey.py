@@ -41,12 +41,17 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'prison_source_control_capacity_released':True,'prison_blocked_muzzle_rejected_without_payment':True,'prison_living_death_events':0,'prison_core_native_health_before':60,
                  'shortcut_paid_native_mana':20,'shortcut_paid_native_debit':20,'shortcut_actual_displacement':3,'shortcut_observer_saw_pre_movement_position':True,
                  'shortcut_source_and_capacity_released':True,'shortcut_original_world_preserved':True,'shortcut_input_replay_rejected':True,
+                 'precision_paid_native_mana':40,'precision_paid_native_debit':40,'precision_actual_origin':{'x':0,'y':64,'z':0},
+                 'precision_actual_destination':{'x':0,'y':64.005,'z':4.7},'precision_actual_aim_point':{'x':0,'y':64,'z':5},
+                 'precision_actual_displacement':(4.7**2+.005**2)**.5,'precision_held_native_ticks':6,'precision_original_event':'03e6357d-2067-42af-8dfe-ef48b8700d9c',
+                 'precision_actual_raw_before':'.Original,','precision_actual_raw_after':'.Original,','precision_actual_settings_before':13,'precision_actual_settings_after':13,
+                 'precision_unopened_cancelled_release_without_effect':True,'precision_actual_aimed_supported_destination':True,'precision_exact_custody_capacity_cleanup':True,'precision_both_replays_rejected':True,
                  'evasion_preparation_only':True,'evasion_preparation_native_price':20,'evasion_preparation_kind':'STEP','evasion_retired_projectile_invalidates_snapshot':True,
                  'evasion_paid_native_mana':20,'evasion_paid_native_debit':20,'evasion_actual_displacement':1.25,'evasion_native_recovery_ticks':20,
                  'evasion_observer_saw_pre_movement_position':True,'evasion_real_arrow_passed_old_body':True,'evasion_source_and_capacity_released':True,
                  'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True,
                  'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True,'evasion_changed_world_geometry_veto_without_effect':True,
-                 'evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
+                 'evasion_actual_defense_tick_phase':'BEFORE_WORLD','evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
                  'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
                  'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
             row.update(manual_settings_original_lease_without_cast=True,manual_settings_replay_and_unknown_rejected=True,manual_settings_exact_choices_restored=True,manual_settings_native_menu_uses_current_session=True,replacement_controls_fresh_nonce_before_settings=True)
@@ -124,6 +129,18 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_prison_cannot_be_an_xp_farming_mob_death(self):self.advanced();self.rows['adopted']['prison_living_death_events']=1;self.rejected()
     def test_prison_break_cannot_refund_its_actual_native_debit(self):self.advanced();self.rows['adopted']['prison_paid_native_debit']=99;self.rejected()
     def test_prison_positive_counterplay_does_not_replace_solid_muzzle_rejection(self):self.advanced();self.rows['adopted']['prison_blocked_muzzle_rejected_without_payment']=False;self.rejected()
+    def test_projectile_defense_needs_actual_before_world_payment(self):self.rows['adopted']['evasion_actual_defense_tick_phase']='POST_READY_FALLBACK';self.rejected()
+    def test_precision_without_real_native_debit_is_rejected(self):self.rows['adopted']['precision_paid_native_debit']=0;self.rejected()
+    def test_precision_cancelled_input_cannot_move_or_pay(self):self.rows['adopted']['precision_unopened_cancelled_release_without_effect']=False;self.rejected()
+    def test_precision_needs_real_held_input(self):self.rows['reopened']['precision_held_native_ticks']=0;self.rejected()
+    def test_precision_cannot_use_an_expired_native_lease(self):self.rows['reopened']['precision_held_native_ticks']=40;self.rejected()
+    def test_precision_completed_gesture_cannot_be_replayed(self):self.rows['adopted']['precision_both_replays_rejected']=False;self.rejected()
+    def test_precision_cannot_leave_utility_capacity_held(self):self.rows['adopted']['precision_exact_custody_capacity_cleanup']=False;self.rejected()
+    def test_precision_cannot_rewrite_native_skills(self):self.rows['reopened']['precision_actual_raw_after']='.Unearned,';self.rejected()
+    def test_precision_cannot_rewrite_saved_choices(self):self.rows['reopened']['precision_actual_settings_after']=14;self.rejected()
+    def test_precision_summary_must_match_actual_native_coordinates(self):self.rows['adopted']['precision_actual_destination']['x']=3;self.rejected()
+    def test_precision_cannot_use_nonfinite_native_coordinates(self):self.rows['adopted']['precision_actual_aim_point']['z']=float('nan');self.rejected()
+    def test_precision_cannot_relabel_quick_shortcut(self):self.rows['adopted']['precision_actual_destination']['z']=3;self.rejected()
     def test_shortcut_pose_change_without_native_debit_cannot_pass(self):self.rows['adopted']['shortcut_paid_native_debit']=0;self.rejected()
     def test_shortcut_cannot_move_before_original_native_commit_observers(self):self.rows['adopted']['shortcut_observer_saw_pre_movement_position']=False;self.rejected()
     def test_shortcut_cannot_switch_world_or_keep_a_source(self):self.rows['reopened']['shortcut_original_world_preserved']=False;self.rejected()
@@ -287,7 +304,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
         for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
             row['learned']='.'+serialized
             enemy=str(__import__('uuid').UUID(int=900+index));log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-melee-'+stage).encode());process['log_sha256']=gate.digest(log)
-            row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
+            row.update(melee_actual_defense_tick_phase='BEFORE_WORLD',qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
                        ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
                        ordinary_karma_before=0,ordinary_karma_after=1.2,ordinary_karma_original_confirmed_damage_only=True,
@@ -313,6 +330,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_seed_native_login_cannot_change_exact_skill_bytes(self):self.rows['seed']['native_seed_skill_canonicalization']['post_join_format']='foreign';self.rejected()
     def test_seed_saved_bytes_cannot_borrow_an_earlier_serializer_snapshot(self):self.rows['seed']['native_seed_skill_canonicalization']['saved_format']=self.rows['seed']['native_seed_skill_canonicalization']['after_format'];self.rejected()
     def test_old_arrow_scene_cannot_replace_actual_melee(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
+    def test_melee_defense_needs_actual_before_world_payment(self):self.rows['reopened']['melee_actual_defense_tick_phase']='POST_READY_FALLBACK';self.rejected()
     def test_future_clock_outside_the_observed_window_cannot_qualify(self):self.rows['adopted']['melee_original_attack_clock']=20;self.rejected()
     def test_observation_without_real_native_debit_cannot_qualify(self):self.rows['adopted']['melee_paid_native_debit']=0;self.rejected()
     def test_paid_escape_must_really_move(self):self.rows['reopened']['melee_actual_displacement']=0;self.rejected()

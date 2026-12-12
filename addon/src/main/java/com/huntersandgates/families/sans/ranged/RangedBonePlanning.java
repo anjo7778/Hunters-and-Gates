@@ -114,7 +114,7 @@ public final class RangedBonePlanning {
         // selected pattern. Every smaller layout is rebuilt and repriced;
         // no source, debit or work-budget reset occurs between proposals.
         for(int proposed:countCandidates(count,manual,pattern)){
-            var result=prepareCount(owner,choices,observed,runtime,stage,committed,emergency,targets,kind,colored,pattern,proposed);
+            var result=prepareCount(owner,choices,observed,runtime,stage,committed,emergency,targets,kind,colored,pattern,proposed,pending);
             if(result.prepared().isPresent())return result;
             if(first==null)first=result;
             if(result.denial()!=Denial.TERRAIN&&result.denial()!=Denial.RESOURCE)return result;
@@ -131,9 +131,31 @@ public final class RangedBonePlanning {
         for(int groups=count/unit;groups>0;groups=groups==1?0:groups/2)result.add(groups*unit);
         return List.copyOf(result);
     }
+    /** Forecast-only assignment for directed unconditional rods. Sort the
+     * already observed uncovered health once, then finish each wounded body
+     * before opening another. This does not assert a hit, kill or future motion.
+     * Fixed/manual counts retain their original first target after coverage;
+     * one-body manual focus cannot introduce a different target. */
+    static List<Integer> directedAssignments(double[] unmet,double forecast,int count){
+        if(unmet==null||unmet.length<1||unmet.length>RangedCombatObservation.MAX_TARGETS||!Double.isFinite(forecast)||forecast<=0||count<1||count>384)
+            throw new IllegalArgumentException("Bounded original observed health, native rod forecast and exact count required");
+        var remaining=unmet.clone();var order=new ArrayList<Integer>(remaining.length);
+        for(int i=0;i<remaining.length;i++){
+            if(!Double.isFinite(remaining[i])||remaining[i]<0)throw new IllegalArgumentException("Finite uncovered native health required");
+            if(remaining[i]>0)order.add(i);
+        }
+        order.sort(Comparator.<Integer>comparingDouble(i->remaining[i]).thenComparingInt(i->i));
+        var assigned=new ArrayList<Integer>(count);int next=0;
+        for(int i=0;i<count;i++){
+            while(next<order.size()&&remaining[order.get(next)]==0)next++;
+            int selected=next<order.size()?order.get(next):0;assigned.add(selected);
+            remaining[selected]=Math.max(0,remaining[selected]-forecast);
+        }
+        return List.copyOf(assigned);
+    }
     private static Result prepareCount(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observed,RangedCombatRuntime runtime,
             RangedDevelopmentLimits stage,List<RangedManaForecast.Demand> committed,int emergency,List<RangedCombatObservation.Target> targets,
-            RangedBoneProgram.Kind kind,boolean colored,RangedPreferences.BonePattern pattern,int count){
+            RangedBoneProgram.Kind kind,boolean colored,RangedPreferences.BonePattern pattern,int count,Map<UUID,Double> pending){
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),16+count))return deny(Denial.WORK_BUDGET);
         var b=choices.bones();
         var limits=new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints);
@@ -145,8 +167,26 @@ public final class RangedBonePlanning {
             default->Denial.RESOURCE;
         });
         var resource=priced.quote().orElseThrow();var kinds=new ArrayList<RangedBoneProgram.Kind>(count);var colors=new ArrayList<RangedBoneProgram.Color>(count);var assigned=new ArrayList<RangedBoneProgram.Target>(count);
+        List<Integer> directed=null;
+        if(b.random()==RangedPreferences.RandomStyle.TACTICAL
+                &&(pattern==RangedPreferences.BonePattern.BARRAGE||pattern==RangedPreferences.BonePattern.ORBIT)
+                &&(b.color()==RangedPreferences.BoneColor.WHITE||b.color()==RangedPreferences.BoneColor.AUTO&&!colored)){
+            // Charge this bounded sort and linear assignment to the SAME
+            // original owner/world budget. No new target/world query, free
+            // computation, source, price, capacity or budget reset.
+            int logarithm=32-Integer.numberOfLeadingZeros(targets.size());
+            if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),2*targets.size()*(logarithm+1)+count))return deny(Denial.WORK_BUDGET);
+            // Reuse preparePattern's original paid-source forecast, without
+            // another coordinator/source-history scan for each proposal.
+            var remaining=new double[targets.size()];
+            for(int i=0;i<targets.size();i++){var target=targets.get(i);remaining[i]=Math.max(0,(double)target.health()+target.absorption()-pending.getOrDefault(target.id(),0.0));}
+            // Match Program.nativeDamage's original selected-output curve and
+            // native float cap exactly. This remains a forecast, never damage.
+            double forecast=(float)Math.min(Float.MAX_VALUE,UncappedStatChannels.legacyMagic(6,resource.numerical().outputRawIntelligence())*kind.damageMultiplier);
+            directed=directedAssignments(remaining,forecast,count);
+        }
         for(int i=0;i<count;i++){
-            var target=targets.get((pattern==RangedPreferences.BonePattern.PRISON?i/8:i)%(pattern==RangedPreferences.BonePattern.PRISON?Math.min(16,targets.size()):targets.size()));kinds.add(kind);
+            var target=targets.get(directed!=null?directed.get(i):(pattern==RangedPreferences.BonePattern.PRISON?i/8:i)%(pattern==RangedPreferences.BonePattern.PRISON?Math.min(16,targets.size()):targets.size()));kinds.add(kind);
             colors.add(switch(b.color()){case WHITE->RangedBoneProgram.Color.WHITE;case BLUE->RangedBoneProgram.Color.BLUE;case ORANGE->RangedBoneProgram.Color.ORANGE;
                 case MIXED->RangedBoneProgram.Color.values()[i%3];case AUTO->!colored?RangedBoneProgram.Color.WHITE:target.observedVelocity().horizontalDistanceSqr()>.0025?RangedBoneProgram.Color.BLUE:RangedBoneProgram.Color.ORANGE;});
             assigned.add(new RangedBoneProgram.Target(target.id(),target.position(),target.eye(),target.observedVelocity()));

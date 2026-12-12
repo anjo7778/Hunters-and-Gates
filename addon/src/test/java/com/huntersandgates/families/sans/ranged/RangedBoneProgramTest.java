@@ -6,6 +6,32 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 final class RangedBoneProgramTest {
+    @Test void directedWhiteRodsFinishUncoveredWoundedBodiesWithoutChangingTheRequestedCount(){
+        var remaining=new double[]{90,18,7,0};
+        assertEquals(List.of(2,2,1,1,1,0,0,0),RangedBonePlanning.directedAssignments(remaining,6,8));
+        assertArrayEquals(new double[]{90,18,7,0},remaining,"Read-only forecast must preserve original observed health");
+    }
+    @Test void directedForecastRetainsFocusAndManualCountAfterCoverage(){
+        assertEquals(List.of(0,0,0),RangedBonePlanning.directedAssignments(new double[]{1},6,3));
+        assertEquals(List.of(0,1,0),RangedBonePlanning.directedAssignments(new double[]{2,2},6,3));
+        assertEquals(List.of(0,0),RangedBonePlanning.directedAssignments(new double[]{0,0},6,2));
+    }
+    @Test void directedForecastRefusesUnboundedOrNonfiniteInputs(){
+        for(double value:new double[]{-1,Double.NaN,Double.POSITIVE_INFINITY})
+            assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.directedAssignments(new double[]{value},6,1));
+        for(double forecast:new double[]{0,-1,Double.NaN,Double.POSITIVE_INFINITY})
+            assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.directedAssignments(new double[]{1},forecast,1));
+        assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.directedAssignments(new double[0],6,1));
+        assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.directedAssignments(new double[33],6,1));
+        assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.directedAssignments(new double[]{1},6,385));
+    }
+    @Test void directedForecastRemainsBoundedAcrossTheWholeOriginalPrimitiveEnvelope(){
+        var remaining=new double[32];Arrays.fill(remaining,33);
+        var assigned=RangedBonePlanning.directedAssignments(remaining,6,384);
+        assertEquals(384,assigned.size());assertEquals(32,new HashSet<>(assigned).size());
+        assertTrue(assigned.stream().allMatch(i->i>=0&&i<32));
+        for(double value:remaining)assertEquals(33,value);
+    }
     @Test void eruptionThreatensEachStationaryBodyAfterItsFullChargeAndLeavesAnEscape(){
         for(var kind:RangedBoneProgram.Kind.values()){
             var assigned=new ArrayList<RangedBoneProgram.Target>();var targets=new ArrayList<RangedBoneProgram.Target>();

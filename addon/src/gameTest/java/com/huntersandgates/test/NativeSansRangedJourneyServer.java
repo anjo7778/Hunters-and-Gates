@@ -688,6 +688,26 @@ public final class NativeSansRangedJourneyServer {
                     s.report.put("native_job_follow_selected_by_original_wheel",Map.of("native_tick",s.server.getTickCount(),"actual_revision",saved.revision(),"actual_native_mana",mana));
                     return;
                 }
+                if(choices.spending()!=RangedPreferences.Spending.AGGRESSIVE){
+                    if(s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+                    double mana=HunterMana.current(p),level=state(p).Level,job=state(p).JOB,points=state(p).SkillPoints;
+                    String learned=state(p).Plist;long gesture=++sequence;
+                    // A normal deliberate user budget selection for this
+                    // finite native encounter, not higher stats/free output.
+                    // Other original default-control journeys remain intact.
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Input(s.player.controls.session(),gesture,8,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,8,gesture,choices.revision(),RangedManualFields.SPENDING.wireId(),RangedPreferences.Spending.AGGRESSIVE.ordinal())));
+                    var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                    check(saved.equals(RangedManualFields.SPENDING.apply(choices,RangedPreferences.Spending.AGGRESSIVE.ordinal()).nextRevision())
+                            &&HunterMana.current(p)==mana&&state(p).Level==level&&state(p).JOB==job&&state(p).SkillPoints==points&&state(p).Plist.equals(learned),
+                            "Original native budget wheel changes only the explicit saved spending choice/revision, without MP, learned skill or progression grants");
+                    s.report.put("native_job_aggressive_selected_by_original_wheel",Map.of("native_tick",s.server.getTickCount(),"actual_revision",saved.revision(),
+                            "actual_native_mana",mana,"original_spending",choices.spending().name(),"selected_spending",saved.spending().name(),"input_button",8,
+                            "native_output_prices_and_reserve_unchanged",true,"scope","Explicit original player budget choice for this quest; not default Auto qualification"));
+                    return;
+                }
                 check(state(p).JOB==0&&!RangedJobTrial.certified(p),"Normal learning is not earned Job Change");
                 int level=p.serverLevel().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);
                 // The same public native eligibility owner used by normal

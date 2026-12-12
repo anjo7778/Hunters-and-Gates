@@ -61,6 +61,8 @@ public final class SansLevitationClientProof {
     private Body serializationBefore;private ServerPlayer serializationBody;
     private final Queue<Serialization> serializations=new ConcurrentLinkedQueue<>();
     private final Queue<Serialization> reopenedSerializations=new ConcurrentLinkedQueue<>();
+    private final Queue<Map<String,Object>> originalSaveLoad=new ConcurrentLinkedQueue<>();
+    private volatile boolean observeNativeSaveLoad;
     private record Step(String name,BooleanSupplier run){}
     private record Body(UUID owner,int body,int nativeTick,int playerTick,String world,Vec3 position,Vec3 velocity,
             double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
@@ -215,6 +217,30 @@ public final class SansLevitationClientProof {
         var proof=observer;return proof!=null&&!proof.finished&&p!=null&&p.server.isSameThread()&&p.getUUID().equals(proof.owner)
                 &&p.server.getPlayerList().getPlayer(proof.owner)==p?proof:null;
     }
+    /** Test-only original Entity save/load boundary. The new body need not
+     * already be in PlayerList while its real native load is running. No
+     * native serializer is called here, and these rows grant no raw allowance. */
+    public static void observeOriginalSaveLoad(ServerPlayer p,net.minecraft.nbt.CompoundTag tag,String boundary){
+        var proof=observer;
+        if(proof==null||proof.finished||!proof.observeNativeSaveLoad||p==null||tag==null||!p.server.isSameThread()||!p.getUUID().equals(proof.owner))return;
+        var stack=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(16).toList());
+        if(stack.stream().noneMatch(f->f.getDeclaringClass()==net.minecraft.world.entity.Entity.class
+                &&f.getMethodName().equals(boundary.equals("save_return")?"saveWithoutId":"load")))return;
+        if(stack.stream().noneMatch(f->f.getDeclaringClass()==net.minecraft.world.level.storage.PlayerDataStorage.class
+                ||f.getDeclaringClass()==net.minecraft.server.players.PlayerList.class
+                ||f.getDeclaringClass()==net.minecraft.client.server.IntegratedPlayerList.class))return;
+        require(Set.of("save_return","load_head","load_return").contains(boundary)&&proof.originalSaveLoad.size()<32,"Bounded original native save/load observations required");
+        long size=tag.sizeInBytes();require(size>0&&size<=1024*1024,"Bounded original native player tag required");
+        String snbt=tag.toString();require(snbt.length()<=1024*1024,"Bounded original native player SNBT required");
+        var row=new LinkedHashMap<String,Object>();
+        row.put("boundary",boundary);row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));row.put("native_tick",p.server.getTickCount());row.put("player_tick",p.tickCount);
+        row.put("world",p.level().dimension().location().toString());row.put("actual_current_player_list_body",p.server.getPlayerList().getPlayer(proof.owner)==p);
+        row.put("observation",proof.observationSequence=Math.incrementExact(proof.observationSequence));row.put("actual_tag_bytes",size);row.put("original_native_tag_snbt",snbt);
+        var state=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElse(null);
+        row.put("original_native_state_available",state!=null);
+        if(state!=null){row.put("actual_raw_learned",state.Plist);row.put("actual_level",state.Level);row.put("actual_job",state.JOB);row.put("actual_points",state.SkillPoints);}
+        row.put("original_stack",stack.stream().map(StackWalker.StackFrame::toString).toList());proof.originalSaveLoad.add(Collections.unmodifiableMap(row));
+    }
     public static void observeOriginalUtilityIntent(ServerPlayer p,MonarchInputArbiter.Intent intent,boolean before){
         var proof=nativeProof(p);if(proof==null||intent==null||intent.action()!=MonarchInputArbiter.Action.UTILITY)return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==RangedPlayerControls.class&&f.getMethodName().equals("intent"))))return;
@@ -356,7 +382,7 @@ public final class SansLevitationClientProof {
             watching=false;landed=b;evidence.put("landed",b);return true;});
         tap("reactivate_for_logout");
         server("second original root is active before real logout",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
-            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);subscription.close();subscription=null;return true;});
+            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);observeNativeSaveLoad=true;subscription.close();subscription=null;return true;});
         action("normal native disconnect and save with utility active",()->{input.close();observeSerialization=false;mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual utility native save closed and title restored",()->mc.getSingleplayerServer()==null&&mc.level==null&&mc.screen instanceof TitleScreen);
         action("reopen same original utility saved owner",()->{confirmations.clear();observeSerialization=true;open();});
@@ -420,6 +446,7 @@ public final class SansLevitationClientProof {
         try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
             r.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
             r.put("reopened_native_serializations",List.copyOf(reopenedSerializations));r.put("reopened_native_class_serializations",List.copyOf(reopenedClassSerializations));
+            r.put("original_native_save_load_boundaries",List.copyOf(originalSaveLoad));
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
             r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null){r.put("failure",failure.toString());
                 r.put("failure_actual_client_context",Map.of("screen",mc.screen==null?"none":mc.screen.getClass().getName(),"screen_title",mc.screen==null?"none":mc.screen.getTitle().getString(),

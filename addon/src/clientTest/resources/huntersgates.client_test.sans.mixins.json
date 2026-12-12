@@ -9,7 +9,8 @@
     "NativeSansClassSkillSerializationObservationMixin",
     "NativeSansMageSkillSerializationObservationMixin",
     "NativeSansUtilityInputObservationMixin",
-    "NativeSansUtilitySessionObservationMixin"
+    "NativeSansUtilitySessionObservationMixin",
+    "NativeSansPlayerSaveLoadObservationMixin"
   ],
   "client": [
     "NativeSansClientInputBoundaryObservationMixin",

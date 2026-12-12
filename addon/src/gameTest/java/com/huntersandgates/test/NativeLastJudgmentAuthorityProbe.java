@@ -71,7 +71,7 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
             if(!learned(RangedLegacyRoutes.Destination.JUDGMENT_HALL.canonicalRoot)
                     ||!learned(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot)
                     ||!learned(RangedManifestationRules.ROOT))return false;
-            if(!sitePrepared){prepareComponentSite();return false;}
+            if(!sitePrepared){checkTrialReadout();prepareComponentSite();return false;}
             if(player.isChangingDimension()||!componentSiteReady())return false;
             for(int i=0;i<2;i++){
                 var enemy=new Husk(EntityType.HUSK,player.serverLevel());enemy.setPos(anchor.add(i==0?-.7:.7,0,6+i));
@@ -231,6 +231,35 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
         float pitch=(float)-Math.toDegrees(Math.atan2(direction.y,Math.sqrt(direction.x*direction.x+direction.z*direction.z)));
         player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Rot(yaw,pitch,player.onGround()));
     }
+    private void checkTrialReadout(){
+        var player=fixture.player;
+        double mana=HunterMana.current(player);
+        var position=player.position();
+        var history=PowerPolicyServer.lastJudgmentInheritance(player.server,player.getUUID()).orElseThrow();
+        var lines=new ArrayList<String>();
+        var output=new net.minecraft.commands.CommandSource(){
+            @Override public void sendSystemMessage(net.minecraft.network.chat.Component message){lines.add(message.getString());}
+            @Override public boolean acceptsSuccess(){return true;}
+            @Override public boolean acceptsFailure(){return true;}
+            @Override public boolean shouldInformAdmins(){return false;}
+        };
+        try{
+            var source=player.createCommandSourceStack().withPermission(0).withSource(output);
+            helper.assertTrue(player.server.getCommands().getDispatcher().execute("hunterjudgment trials",source)==1
+                            &&lines.size()==5&&lines.get(0).contains("Soul Warden")&&lines.get(1).contains("Last Judgment")
+                            &&lines.get(2).contains("Beyond the Sovereign")&&lines.get(3).contains("Divine Qualification")
+                            &&lines.getLast().equals(RangedCompletionAchievements.status(player))
+                            &&lines.getLast().contains("Complete Authority progress"),
+                    "Ordinary returned player sees the actual Partial achievements and four ordered trials: "+lines);
+        }catch(com.mojang.brigadier.exceptions.CommandSyntaxException exception){
+            throw new AssertionError("Ordinary trial readout unavailable",exception);
+        }
+        helper.assertTrue(HunterMana.current(player)==mana&&player.position().equals(position)
+                        &&PowerPolicyServer.lastJudgmentInheritance(player.server,player.getUUID()).orElse(null)==history
+                        &&RangedLastJudgmentQualification.earnedStage(player).orElse(null)==AuthorityLedger.Stage.PARTIAL,
+                "Trial readout preserves native return, mana, position and Partial Authority");
+    }
+
     /** Controlled stale-plan test only. Move the two original fixture hostiles out of
      * the vertical footprint during admission, then restore them before ordinary combat. */
     private void rejectDepartedGateTargets(){

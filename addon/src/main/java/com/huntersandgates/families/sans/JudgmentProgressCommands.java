@@ -1,5 +1,11 @@
 package com.huntersandgates.families.sans;
 
+import com.huntersandgates.families.sans.ranged.RangedAscensionTrials;
+import com.huntersandgates.families.sans.ranged.RangedCompletionAchievements;
+import com.huntersandgates.families.sans.ranged.RangedEarnedDevelopment;
+import com.huntersandgates.families.sans.ranged.RangedJobTrial;
+import com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.progression.ChallengeProgress;
@@ -18,6 +24,7 @@ public final class JudgmentProgressCommands {
         event.getDispatcher().register(Commands.literal("hunterjudgment")
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
+                .then(Commands.literal("trials").requires(JudgmentProgressCommands::mayEnter).executes(c->trials(c.getSource())))
                 .then(Commands.literal("enter").requires(JudgmentProgressCommands::mayEnter).executes(c->enter(c.getSource()))
                         .then(Commands.literal("job").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
                         .then(Commands.literal("last_judgment").executes(c->lastJudgment(c.getSource())))
@@ -43,6 +50,7 @@ public final class JudgmentProgressCommands {
     }
     private static int enter(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(source.getPlayerOrException())){
+            if(trial==JudgmentTrialProgress.Trial.AUTHORITY)return lastJudgment(source);
             if(trial==JudgmentTrialProgress.Trial.TRANSCENDENCE)return ascension(source,com.huntersandgates.policy.JudgmentAscension.Kind.BEYOND_SOVEREIGN);
             if(trial==JudgmentTrialProgress.Trial.ASCENSION)return ascension(source,com.huntersandgates.policy.JudgmentAscension.Kind.DIVINE);
         }
@@ -76,6 +84,50 @@ public final class JudgmentProgressCommands {
         net.solocraft.util.JobChangeQuestManager.requestSelectionScreen(owner);
         tell(source,"Select Soul Warden in the native Vessel screen. Native claim limits apply.");return 1;
     }
+    /** Read only the same native and returned records as the actual entry paths.
+     * Display order never changes the legacy certificate bits. */
+    private static int trials(CommandSourceStack source)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        if(!RangedJobTrial.adopted(owner))return status(source);
+        var job=JudgmentNativeAccess.view(owner).orElse(null);
+        if(job==null||!job.ownsSans()||owner.isCreative()){
+            source.sendFailure(Component.literal("Use a Survival hunter with a native class."));return 0;
+        }
+        tell(source,"1. Trial of Judgment — complete the six chambers and select Soul Warden.");
+        tell(source,"2. The Last Judgment — defeat the Last Judge and return for Partial Authority.");
+        tell(source,"3. Beyond the Sovereign — earn Complete Authority first.");
+        tell(source,"4. Divine Qualification — complete Beyond the Sovereign and return safely.");
+        if(!PowerPolicyServer.authorityHealthy(owner.server)){
+            source.sendFailure(Component.literal("Judgment history is unavailable. Your records are preserved."));return 0;
+        }
+        if(RangedAscensionTrials.ownsReturn(owner))tell(source,RangedAscensionTrials.status(owner));
+        else if(RangedLastJudgmentTrial.ownsReturn(owner))tell(source,RangedLastJudgmentTrial.status(owner));
+        else if(RangedJobTrial.pendingReturn(owner))tell(source,RangedJobTrial.status(owner));
+        else if(!job.system())tell(source,"Awaken the System before beginning Job Change.");
+        else if(!job.soulWarden()&&!job.vacant())tell(source,"A different Vessel already occupies your Job slot.");
+        else if(!job.soulWarden()){
+            if(JudgmentVesselClaim.ready(owner))tell(source,"Choose Soul Warden with /hunterjudgment claim.");
+            else if(!job.selectionPending()||!job.nativePointsMet()||job.jobLevel()<=0||job.level()<job.jobLevel()||job.nativeFinished())
+                tell(source,"Finish the native Job Change quest and earn its points. Current level "+job.level()+", required level "+job.jobLevel()+".");
+            else{
+                tell(source,RangedJobTrial.status(owner));
+                tell(source,"On safe Overworld ground use /hunterjudgment enter job.");
+            }
+        }else if(!RangedJobTrial.completedNativeJob(owner)){
+            tell(source,"Check your Soul Warden return and ownership with /hunterjudgment status.");
+        }else switch(RangedEarnedDevelopment.current(owner)){
+            case DIVINE -> tell(source,RangedAscensionTrials.status(owner));
+            case TRANSCENDENT -> tell(source,"For Divine Qualification use /hunterjudgment enter divine.");
+            case COMPLETE_AUTHORITY -> tell(source,"For Beyond the Sovereign use /hunterjudgment enter beyond_sovereign.");
+            case PARTIAL_AUTHORITY -> tell(source,RangedCompletionAchievements.status(owner));
+            default -> {
+                if(PowerPolicyServer.lastJudgmentInheritance(owner.server,owner.getUUID()).isPresent())
+                    tell(source,RangedLastJudgmentTrial.status(owner));
+                else tell(source,"To face the Last Judge use /hunterjudgment enter last_judgment.");
+            }
+        }
+        return 1;
+    }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
@@ -89,7 +141,7 @@ public final class JudgmentProgressCommands {
             tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.status(owner));
             tell(source,com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.status(owner));
             tell(source,com.huntersandgates.families.sans.ranged.RangedAscensionTrials.status(owner));
-            tell(source,"/hunterjudgment enter job|last_judgment|beyond_sovereign|divine | leave | abandon | claim. Each major trial requires its earned original predecessor and actual safe return.");return 1;
+            tell(source,"Use /hunterjudgment trials for your next step, or /hunterjudgment leave to return from a trial.");return 1;
         }
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;

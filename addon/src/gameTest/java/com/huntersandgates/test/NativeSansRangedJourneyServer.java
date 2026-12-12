@@ -836,6 +836,7 @@ public final class NativeSansRangedJourneyServer {
                 s.report.putIfAbsent("native_job_first_close_combat_mining_priority",actual);
                 s.report.put("native_job_last_close_combat_mining_priority",actual);
             }
+            if(precisionPassageInput(p,mobs,visibleBoss==null))return;
             move(p,target,false,visibleBoss==null);
             if(breaking!=null){
                 // Ordinary scripted player choice: keep the real mining
@@ -967,6 +968,70 @@ public final class NativeSansRangedJourneyServer {
         // A parallel path several blocks to one side runs into intact bars.
         // Use only the column this player actually opened and the original
         // direction. This is an input preference, never route clearance.
+        int precisionHeldFrom=-1,nextPrecisionLook;
+        long passageGesture;
+        boolean precisionPassageInput(ServerPlayer p,List<net.minecraft.world.entity.Mob> mobs,boolean exploring){
+            // A human can hold Mobility to aim beyond the guards. Use only
+            // the player's own mined opening and a currently visible landing.
+            // Never read a hidden boss coordinate or move the player directly.
+            var controls=s.player.controls;
+            boolean connected=controls!=null&&controls.status()==MonarchControlStatePacket.Status.READY;
+            boolean ready=connected&&exploring&&breaking==null&&corridorForward!=null&&openedGateColumn!=null
+                    &&p.level().dimension().equals(openedGateWorld)&&p.serverLevel().hasChunkAt(openedGateColumn)
+                    &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn))
+                    &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn.above()))
+                    &&p.onGround()&&settlingPaidEvasion(p)==null&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0;
+            if(passageGesture==0){
+                if(!ready||ticks<nextPrecisionLook){precisionHeldFrom=-1;return false;}
+                if(precisionHeldFrom<0)precisionHeldFrom=ticks;
+                if(ticks-precisionHeldFrom<5)return false;
+                precisionHeldFrom=-1;
+                passageGesture=++sequence;
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(controls.session(),sequence,9,MonarchInputArbiter.Kind.BEGIN_PRECISION.ordinal(),passageGesture)));
+                return true;
+            }
+            long held=passageGesture;passageGesture=0;nextPrecisionLook=ticks+10;
+            if(!connected)return false;
+            var level=p.serverLevel();
+            double range=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans")).precisionShortcutRange;
+            Vec3 chosen=null;double best=-1,clearance=-1;
+            if(ready){
+                var preferred=passageHeading(p);
+                var seen=mobs.stream().filter(m->p.distanceToSqr(m)<=24*24&&p.hasLineOfSight(m)).toList();
+                for(int i=0;i<9;i++){
+                    var heading=preferred.yRot((float)(((i+1)/2)*(i%2==0?1:-1)*Math.PI/16));
+                    double forward=heading.dot(corridorForward);if(forward<.55)continue;
+                    var end=p.getEyePosition().add(heading.scale(range));
+                    var at=p.position().add(heading.scale(range-p.getBbWidth()*.5-.03));
+                    if(!level.hasChunksAt(p.blockPosition(),BlockPos.containing(end))||!walkable(p,at)
+                            ||!level.getWorldBorder().isWithinBounds(p.getBoundingBox().move(at.subtract(p.position()))))continue;
+                    if(level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),end,net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                            net.minecraft.world.level.ClipContext.Fluid.NONE,p)).getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
+                    if(seen.isEmpty())continue;
+                    double space=seen.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElseThrow();
+                    if(space<16)continue;
+                    double score=64*forward+Math.min(space,64);
+                    if(score>best){best=score;chosen=heading;clearance=space;}
+                }
+            }
+            if(chosen!=null){
+                float yaw=(float)Math.toDegrees(Math.atan2(-chosen.x,chosen.z));
+                p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                        p.getX(),p.getY(),p.getZ(),yaw,0,p.onGround()));
+            }
+            var kind=chosen==null?MonarchInputArbiter.Kind.CANCEL:MonarchInputArbiter.Kind.COMMIT_PRECISION;
+            var before=p.position();double mana=HunterMana.current(p);
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(controls.session(),++sequence,9,kind.ordinal(),held)));
+            if(chosen==null)return false;
+            var actual=Map.of("native_tick",s.server.getTickCount(),"observed_gate",openedGateColumn.toShortString(),
+                    "heading",chosen,"visible_clearance_squared",clearance,"earned_range",range,
+                    "before",before,"after",p.position(),"mana_before",mana,"mana_after",HunterMana.current(p));
+            s.report.putIfAbsent("native_job_first_precision_input",actual);s.report.put("native_job_last_precision_input",actual);
+            if(!p.position().equals(before)&&HunterMana.current(p)<mana)s.report.put("native_job_last_paid_precision_move",actual);
+            return true;
+        }
         Vec3 passageHeading(ServerPlayer p){
             var toOpening=openedGateColumn.getCenter().subtract(p.position()).multiply(1,0,1);
             return toOpening.dot(corridorForward)>.25?toOpening.normalize():corridorForward;
@@ -2977,6 +3042,11 @@ public final class NativeSansRangedJourneyServer {
             if(!roots.stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
             check(roots.stream().allMatch(id->com.huntersandgates.platform.PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(id))),"Every normally learned baseline root is actually usable before native Job Change");
             custody();check(FamilyConstructs.count(p)==0,"Learning cannot create paid or free combat sources");
+            var personal=PowerCatalog.get().abilities().get("sans_soul_levitation");
+            check(personal!=null&&!HunterSkills.hasLearned(p,personal.name())
+                    &&!RangedLearningEligibility.automaticLearningAllowed(p,personal)
+                    &&!com.huntersandgates.platform.PowerEvolution.canUse(p,personal),
+                    "Original Beginner learning must exclude the optional Expert utility");
             var denied=RangedJobTrial.enter(p);
             check(!RangedJobTrial.certified(p)&&!com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p)&&state(p).JOB==0,
                     "Normal starter learning cannot satisfy native Job Change or issue a trial/job/Authority");

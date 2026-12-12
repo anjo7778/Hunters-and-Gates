@@ -314,6 +314,23 @@ public final class RangedCombatRuntime {
         var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;
         var source=runtime.personalFlight();return source!=null&&source.supportsOriginalBody(owner);
     }
+    // One explicit Utility tap requests the next ordinary native learning
+    // pass. No serialized permission, delayed cast or cross-body transfer.
+    private int levitationStudyTick;
+    private boolean levitationStudyPending;
+    void requestLevitationStudy(){
+        if(live()){
+            levitationStudyTick=owner.tickCount;
+            levitationStudyPending=true;
+        }
+    }
+    static boolean levitationStudyRequested(ServerPlayer player){
+        var active=ACTIVE.get(player);
+        if(active==null||active.owner!=player||!active.levitationStudyPending||!active.live())return false;
+        long age=(long)player.tickCount-active.levitationStudyTick;
+        return age>=0&&age<=20&&RangedPreferencesStore.read(player).preferences()
+                .filter(saved->saved.utility()==RangedPreferences.Utility.LEVITATION).isPresent();
+    }
     RangedFlightController personalFlight(){
         if(!live())return null;
         var original=flight;if(original==null)return null;

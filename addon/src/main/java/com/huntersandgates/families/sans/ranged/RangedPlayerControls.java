@@ -115,7 +115,16 @@ public final class RangedPlayerControls {
                 if(existing!=null){existing.discard();feedback(p,"Personal levitation ended.");return;}
                 var ability=PowerCatalog.get().abilities().get("sans_soul_levitation");
                 if(ability==null||!HunterSkills.hasLearned(p,ability.name())||!PowerEvolution.canUse(p,ability)){
-                    feedback(p,"Learn an available native Soul Levitation skill before taking flight.");return;
+                    if(ability!=null&&!com.huntersandgates.families.sans.SansRoadmapRules.eligible(p,ability)){
+                        int level=com.huntersandgates.families.sans.SansQualification.effectiveLevel(p,
+                                com.huntersandgates.families.sans.SansRoadmapRules.level(ability.id()));
+                        feedback(p,"Soul Levitation requires level "+level+" and Expert mastery.");return;
+                    }
+                    if(ability!=null&&!HunterSkills.hasLearned(p,ability.name())&&PowerEvolution.canUse(p,ability)){
+                        runtime.requestLevitationStudy();
+                        feedback(p,"Learning Soul Levitation. Wait one second, then tap Utility again to activate it.");return;
+                    }
+                    feedback(p,"Soul Levitation is unavailable in your current state.");return;
                 }
                 HunterAbilityRegistry.cast(p,ability.name());
             }

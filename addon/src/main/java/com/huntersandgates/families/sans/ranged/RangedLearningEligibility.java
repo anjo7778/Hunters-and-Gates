@@ -42,6 +42,14 @@ public final class RangedLearningEligibility {
     public static boolean automaticLearningAllowed(ServerPlayer p,PowerCatalog.Ability original){
         if(original==null)return false;
         if(!original.family().equals("sans")||!adopted(p))return true;
+        // Retain the one original personal utility. It is never a starter,
+        // never unlocked by the wheel, and still needs its native level and
+        // mastery. Only the ordinary periodic learning owner writes a skill.
+        if(original.id().equals(RangedLegacyRoutes.Destination.LEVITATION.canonicalRoot))
+            return PowerCatalog.get().abilities().get(original.id())==original
+                    &&RangedPlayerSessions.ready(p).filter(r->r.current(p)).isPresent()
+                    &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(p,original)
+                    &&RangedCombatRuntime.levitationStudyRequested(p);
         // Optional awakened Eye keeps the one original Karma learning alias
         // and its EXISTING native mastery gate. Do not grant it as a starter,
         // generate retired aliases or infer any Authority from this skill.

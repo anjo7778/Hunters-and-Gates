@@ -797,7 +797,10 @@ public final class NativeSansRangedJourneyServer {
                     &&supplementPredicate(diagnostic,"original_body_not_removed",!target.isRemoved())
                     &&supplementPredicate(diagnostic,"in_current_original_scan",mobs.stream().anyMatch(body->body==target))
                     &&supplementPredicate(diagnostic,"native_active_attempt",net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,target));
-            if(!opening&&!emergency&&!rangedSupplement){keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return;}
+            if(!opening&&!emergency&&!rangedSupplement){
+                observeOriginalBodyMismatch(diagnostic,original,target);
+                keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return;
+            }
             var rotation=emergency||rangedSupplement?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
@@ -876,6 +879,29 @@ public final class NativeSansRangedJourneyServer {
         }
         boolean supplementPredicate(Map<String,Object> row,String key,boolean value){
             if(row!=null){row.put(key,value);if(!value)row.putIfAbsent("first_failed_predicate",key);}return value;
+        }
+        void observeOriginalBodyMismatch(Map<String,Object> row,OriginalJobBody original,net.minecraft.world.entity.Mob current){
+            if(row==null||!Boolean.FALSE.equals(row.get("same_original_body")))return;
+            // Observe only after the unchanged reference guard refused. Never
+            // replace its retained body or turn these facts into permission.
+            var retained=original.body();var indexed=original.level().getEntity(current.getUUID());
+            row.put("original_body_lifecycle",Map.ofEntries(
+                    Map.entry("scope","diagnostic_only_after_original_body_reference_refusal"),
+                    Map.entry("first_observed_tick",original.firstObservedTick()),
+                    Map.entry("capture_world",original.level().dimension().location().toString()),
+                    Map.entry("retained",bodyLifecycleObservation(retained)),
+                    Map.entry("current",bodyLifecycleObservation(current)),
+                    Map.entry("retained_in_capture_world",retained.level()==original.level()),
+                    Map.entry("current_in_capture_world",current.level()==original.level()),
+                    Map.entry("same_body_world_at_observation",retained.level()==current.level()),
+                    Map.entry("capture_world_lookup_is_retained",indexed==retained),
+                    Map.entry("capture_world_lookup_is_current",indexed==current)));
+        }
+        Map<String,Object> bodyLifecycleObservation(net.minecraft.world.entity.Mob body){
+            var removal=body.getRemovalReason();
+            return Map.of("uuid",body.getUUID(),"native_entity_id",body.getId(),"native_ticks",body.tickCount,
+                    "type",body.getType().toString(),"world",body.level().dimension().location().toString(),
+                    "removed",body.isRemoved(),"removal_reason",removal==null?"none":removal.name(),"alive",body.isAlive());
         }
         void keepSupplementDiagnostic(UUID target,Map<String,Object> row,String reason){
             if(row==null||supplementDiagnostics.size()>=16||!supplementDiagnosticBodies.add(target))return;

@@ -34,6 +34,35 @@ final class ChamberRetreat {
         }
     }
 
+    /** A wall can stop the player short of four blocks even with both
+     * hostiles centered and stationary. Observe consecutive real ticks,
+     * never extrapolate a hit or use the sample as a targeting permission. */
+    static final class BreathOpening {
+        private Object first, second;
+        private Point priorNear, priorFar;
+        private int at, steady;
+
+        boolean ready(int age, Object a, Object b, Point near, Point far) {
+            double nearSq = near.x * near.x + near.z * near.z;
+            double farSq = far.x * far.x + far.z * far.z;
+            boolean continuous = age == at + 1 && a == first && b == second
+                    && stationary(near, priorNear) && stationary(far, priorFar);
+            first = a;
+            second = b;
+            at = age;
+            priorNear = near;
+            priorFar = far;
+            steady = continuous ? Math.min(4, steady + 1) : 0;
+            if (!Double.isFinite(nearSq + farSq) || a == null || b == null || a == b) return false;
+            if (nearSq >= 16 && farSq >= 16) return true;
+            return steady >= 4 && nearSq >= 4 && farSq >= 4
+                    && near.x * far.x + near.z * far.z >= .9 * Math.sqrt(nearSq * farSq);
+        }
+        private static boolean stationary(Point now, Point before) {
+            return before != null && Math.hypot(now.x - before.x, now.z - before.z) <= .02;
+        }
+    }
+
     static final double STEP = .24;
     private static final double LOOKAHEAD = 4;
     private static final Point[] HEADINGS = new Point[16];

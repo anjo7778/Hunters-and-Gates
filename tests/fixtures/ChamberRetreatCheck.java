@@ -8,6 +8,24 @@ public final class ChamberRetreatCheck {
         if (!condition) throw new AssertionError("retreat invariant");
     }
     public static void main(String[] args) {
+        var opening = new ChamberRetreat.BreathOpening();
+        Object first = new Object(), second = new Object();
+        // Horizontal displacements from original Destruction run 6dc65362.
+        var nearRay = new Point(-1.725190311,1.472873107);
+        var far = new Point(-4.916606018,7.782318923);
+        // Consecutive synthetic inputs to the planner only. The native
+        // archive itself has samples at 673, 693 and 713, twenty ticks apart.
+        for(int i=0;i<4;i++)require(!opening.ready(i,first,second,nearRay,far));
+        require(opening.ready(4,first,second,nearRay,far));
+        require(!opening.ready(6,first,second,nearRay,far));
+        for(int i=7;i<=10;i++)opening.ready(i,first,second,nearRay,far);
+        require(!opening.ready(11,first,new Object(),nearRay,far));
+        for(int i=12;i<=20;i++)require(!opening.ready(i,first,second,new Point(2.2,.05*i),far));
+        for(int i=21;i<=27;i++)require(!opening.ready(i,first,second,new Point(2.2,0),far));
+        for(int i=28;i<=35;i++)require(!opening.ready(i,first,second,new Point(-.5,1),far));
+        require(opening.ready(36,first,second,new Point(4,0),new Point(6,0)));
+        require(!opening.ready(37,first,first,new Point(4,0),new Point(6,0)));
+        require(!opening.ready(38,first,second,new Point(Double.NaN,0),far));
         // Failure 301e6c63, age 5489. All six original mobs were alive.
         var surrounded = new Point(23.490299184307, 20.9663430390143);
         var pack = List.of(new Point(24.9773541188543,20.0966127608956),

@@ -164,6 +164,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
+        final ChamberRetreat.BreathOpening breathOpening=new ChamberRetreat.BreathOpening();
         Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of();
         final Map<UUID,LivingEntity> broodCandidates=new LinkedHashMap<>();
         final List<Map<String,Object>> firstBroodEvents=new ArrayList<>();
@@ -508,7 +509,11 @@ public final class NativeSharedMonarchJourneyGameTests {
                 var near=first.getEyePosition().subtract(eye);
                 var far=second.getEyePosition().subtract(eye);
                 var aim=near.normalize().add(far.normalize()).normalize();
-                if(near.horizontalDistanceSqr()<16||far.horizontalDistanceSqr()<16
+                // 6dc65362 held the same aligned pair at 2.27 and 9.21 blocks for
+                // three samples across 40 ticks. Native range, cone, visibility,
+                // charge and the same-cast two-target outcome remain mandatory.
+                if(!breathOpening.ready(age,first,second,new ChamberRetreat.Point(near.x,near.z),
+                        new ChamberRetreat.Point(far.x,far.z))
                         ||!com.huntersandgates.families.destruction.DestructionBreathRules.covered(near.lengthSqr(),near.dot(aim))
                         ||!com.huntersandgates.families.destruction.DestructionBreathRules.covered(far.lengthSqr(),far.dot(aim))
                         ||!PowerCombat.hasLoadedLineOfSight(p,first)||!PowerCombat.hasLoadedLineOfSight(p,second)){

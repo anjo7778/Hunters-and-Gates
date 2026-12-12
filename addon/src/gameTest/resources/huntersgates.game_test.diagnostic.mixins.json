@@ -19,7 +19,8 @@
     "NativeWeaponFundsMarketObservationMixin",
     "NativeEncounterRollbackSpawnObservationMixin",
     "NativeSansSkillSerializationObservationMixin",
-    "NativeSansGasterTickObservationMixin"
+    "NativeSansGasterTickObservationMixin",
+    "NativeSansHostileKarmaScopeObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

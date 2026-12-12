@@ -101,6 +101,34 @@ public final class NativeSansRangedJourneyServer {
         if(active==null||active.finished||active.server!=e.getServer()||active.jobJourney==null)return;
         try{active.jobJourney.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
+    /** Actual opaque native hurt scope only. No extra admission, ledger read,
+     * world query, damage call or scope/fact mutation. */
+    public static void originalHostileKarmaScope(RangedHostileDamageObservation.Scope scope,boolean accepted){
+        var s=active;if(s==null||s.finished||s.jobJourney==null||scope==null||!s.server.isSameThread())return;
+        var stack=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(24).toList());
+        if(stack.stream().noneMatch(f->f.getDeclaringClass()==RangedHostileDamageObservation.class&&f.getMethodName().equals("complete"))
+                ||stack.stream().noneMatch(f->f.getDeclaringClass()==LivingEntity.class))return;
+        try{
+            var ownerField=scope.getClass().getDeclaredField("owner");ownerField.setAccessible(true);
+            if(ownerField.get(scope)!=s.player.p||s.server.getPlayerList().getPlayer(s.player.p.getUUID())!=s.player.p)return;
+            if(s.originalHostileKarmaScopes.size()==64){s.originalHostileKarmaScopes.remove(32);s.report.put("original_hostile_karma_scope_observations_omitted",++s.omittedHostileKarmaScopes);}
+            var row=new LinkedHashMap<String,Object>();var p=s.player.p;
+            row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));row.put("native_tick",s.server.getTickCount());row.put("player_tick",p.tickCount);
+            row.put("original_native_accepted",accepted);row.put("original_native_player_flag",state(p).Player);
+            row.put("actual_health",p.getHealth());row.put("actual_absorption",p.getAbsorptionAmount());
+            for(String name:List.of("session","tick","health","absorption","incoming","pre","post","preHealth","preAbsorption","damage","absorbed","invalid","closed","completed")){
+                var field=scope.getClass().getDeclaredField(name);field.setAccessible(true);var value=field.get(scope);
+                row.put(name,value instanceof Float f&&!Float.isFinite(f)?Map.of("finite",false,"original_nonfinite",Float.toString(f)):value);
+            }
+            var sourceField=scope.getClass().getDeclaredField("source");sourceField.setAccessible(true);var source=(net.minecraft.world.damagesource.DamageSource)sourceField.get(scope);
+            row.put("original_damage_type",source.typeHolder().unwrapKey().map(k->k.location().toString()).orElse("unbound"));
+            if(source.getEntity()!=null){row.put("original_attacker",source.getEntity().getUUID());row.put("original_attacker_body",System.identityHashCode(source.getEntity()));}
+            if(source.getDirectEntity()!=null){row.put("original_direct_entity",source.getDirectEntity().getUUID());row.put("original_direct_type",source.getDirectEntity().getType().toShortString());}
+            var scopes=RangedHostileDamageObservation.class.getDeclaredField("ACTIVE");scopes.setAccessible(true);
+            var actual=((ThreadLocal<?>)scopes.get(null)).get();row.put("original_active_depth",actual instanceof Deque<?> entries?entries.size():0);
+            row.put("original_stack",stack.stream().map(StackWalker.StackFrame::toString).toList());s.originalHostileKarmaScopes.add(row);
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original hostile Karma scope observation API changed",failure);}
+    }
     /** Observe the actual owned controller call, including native root cooldown.
      * Does not query the world, invoke a source, alter inputs or compute plans. */
     public static void originalJobGasterTick(RangedGasterController source,boolean before){
@@ -1633,6 +1661,7 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> damageTraces=new ArrayList<>();int omittedDamageTraces;
         final List<Map<String,Object>> originalProjectileIncoming=new ArrayList<>();int omittedProjectileIncoming;
         final List<Map<String,Object>> originalGasterTicks=new ArrayList<>();int omittedGasterTicks;
+        final List<Map<String,Object>> originalHostileKarmaScopes=new ArrayList<>();int omittedHostileKarmaScopes;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
@@ -1695,6 +1724,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("original_job_projectile_incoming_before_conversion",originalProjectileIncoming);
             report.put("original_job_gaster_controller_tick_observations",originalGasterTicks);
+            report.put("original_hostile_karma_scope_observations",originalHostileKarmaScopes);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));

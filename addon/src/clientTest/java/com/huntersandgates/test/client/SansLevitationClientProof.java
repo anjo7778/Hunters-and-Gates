@@ -43,6 +43,9 @@ public final class SansLevitationClientProof {
     private SansNativeClientInput input;private NativeCastCommits.Subscription subscription;
     private Step current;private long stepStarted;private final long started=System.nanoTime();
     private int ticks,frames,pressAt;private boolean finished,inTick,opening;
+    private record TapFrame(int clientTick,int renderFrame,long preToPostNanos,long postToPostNanos){}
+    private final Deque<TapFrame> tapFrames=new ArrayDeque<>();
+    private long actualFrameStarted,lastFramePost;private boolean watchTapFrames;
     private volatile boolean watching,observeSerialization;private volatile int hoverStart=-1;
     private volatile Body initial,hoverFirst,hoverLast,descentFirst,descentLast,landed,logoutActive,beforeSave,reopened;
     private UUID firstNonce,flightSource;private double groundY;
@@ -77,7 +80,7 @@ public final class SansLevitationClientProof {
             evidence.put("source",source);evidence.put("owner",owner);evidence.put("input",marker);
             evidence.put("pid",ProcessHandle.current().pid());evidence.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             evidence.put("scope","Separate actual client controlled native Master personal Sans utility proof only. Physical F22/W/Space/Shift, ordinary gravity/collision, paid root/upkeep,100native-tick hover, descent/toggle/natural landing/active logout/reopen. No earned progression, native Job, Authority/trial, low-mana/death/dimension/high-airborne chaining or full integration acceptance. Original Standard/Titan tests remain mandatory.");
-            observer=this;NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::nativeTick);NeoForge.EVENT_BUS.addListener(this::render);
+            observer=this;NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::nativeTick);NeoForge.EVENT_BUS.addListener(this::beginFrame);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize separate actual Sans utility client",failure);}
     }
@@ -262,6 +265,12 @@ public final class SansLevitationClientProof {
     }
     private void tap(String label){
         action(label+" focus actual native window",()->input.focus());
+        action(label+" begin actual native input frame readiness",()->{tapFrames.clear();watchTapFrames=true;});
+        waitFor(label+" eight actual stable unobstructed input frames",()->{
+            var rows=List.copyOf(tapFrames);evidence.put(label+"_latest_actual_input_frames",rows);
+            if(!stableTapFrames())return false;
+            evidence.put(label+"_actual_input_frames",rows);return true;
+        });
         waitFor(label+" original focused unobstructed utility input ready",this::physicalUtilityReady);
         if(!label.equals("dismiss"))server(label+" sample exact native bank and arm original root observer",p->{
             if(MonarchInputHost.currentMotionSession(p).filter(firstNonce::equals).isEmpty())return false;
@@ -273,12 +282,13 @@ public final class SansLevitationClientProof {
             // frames; a welcome/focus event may arrive after the first gate.
             // Wait for the SAME actual physical conditions, never clear a
             // screen or synthesize focus/readiness fields to make progress.
-            if(!physicalUtilityReady())return false;
+            if(!physicalUtilityReady()||!stableTapFrames())return false;
             if(!label.equals("dismiss")){
                 var server=mc.getSingleplayerServer();require(server!=null,"Original native server required before physical tap");
                 int elapsed=server.getTickCount()-originalRootObserverArmedTick;
                 require(originalRootObserverArmedTick>=0&&elapsed>=0&&elapsed<200,"Original200native-tick root observer expired before physical tap; no unobserved activation permitted");
             }
+            evidence.put(label+"_actual_input_frames_at_press",List.copyOf(tapFrames));watchTapFrames=false;
             pressAt=ticks;input.down("F22");return true;
         });
         waitFor(label+" original GLFW utility intent and release",()->{
@@ -355,8 +365,21 @@ public final class SansLevitationClientProof {
                 }
         }catch(Throwable failure){mc.execute(()->fail(failure));}
     }
+    private boolean stableTapFrames(){
+        return tapFrames.size()==8&&frames-tapFrames.getLast().renderFrame()<=1
+                &&tapFrames.stream().mapToLong(TapFrame::postToPostNanos).average().orElseThrow()<=80_000_000;
+    }
+    private void beginFrame(RenderFrameEvent.Pre event){actualFrameStarted=System.nanoTime();}
     private void render(RenderFrameEvent.Post event){
-        if(finished)return;frames++;
+        if(finished)return;frames++;long post=System.nanoTime(),previous=lastFramePost;lastFramePost=post;
+        if(watchTapFrames){
+            long duration=post-actualFrameStarted,interval=post-previous;
+            boolean world=mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&!mc.isPaused()
+                    &&mc.screen==null&&mc.getOverlay()==null&&mc.isWindowActive();
+            if(!world||actualFrameStarted<=0||previous<=0||duration<=0||duration>100_000_000||interval<=0||interval>120_000_000
+                    ||!tapFrames.isEmpty()&&ticks-tapFrames.getLast().clientTick()>2)tapFrames.clear();
+            else{if(tapFrames.size()==8)tapFrames.removeFirst();tapFrames.addLast(new TapFrame(ticks,frames,duration,interval));}
+        }
         if(watching&&mc.player!=null&&mc.level!=null&&clientBodies.size()<512){var p=mc.player;var row=new LinkedHashMap<String,Object>();
             row.put("frame",frames);row.put("client_tick",ticks);row.put("position",p.position());row.put("velocity",p.getDeltaMovement());row.put("on_ground",p.onGround());
             row.put("observed_native_tick",mc.getSingleplayerServer().getTickCount());

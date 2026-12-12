@@ -123,11 +123,13 @@ public final class NativeSquadClientProbe {
             if (!skill.name().equals("Heal Beam")) healer.getPersistentData().putLong(cooldownKey(skill), Long.MAX_VALUE);
         }
         ally.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
-        NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
         var held=new LinkedHashMap<String,Long>();
         for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(healer))
             if(!ability.id().equals("gaster_blaster")&&com.huntersandgates.platform.PowerEvolution.canUse(healer,ability))held.put(ability.id(),Long.MAX_VALUE);
         require(held.size()<=NativePowerState.MAX_COOLDOWNS,"Class/job fixture cannot exceed original bounded native cooldown inventory");
+        // Checking the earned job's abilities may update its saved portfolio.
+        // Keep that current progression when installing fixture cooldowns.
+        NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
         NativePowerStorage.setState(healer,new NativePowerState(state.hunterId(),state.familyId(),0,held,state.earnedMastery(),state.portfolio()));
 
         ally.setHealth(ally.getMaxHealth() * .10f);

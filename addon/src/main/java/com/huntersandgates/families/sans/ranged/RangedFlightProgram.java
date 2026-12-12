@@ -22,13 +22,25 @@ final class RangedFlightProgram {
     }
     static Optional<Motion> propose(Vec3 actualVelocity,double actualGravity,float yaw,float strafe,float forward,
             boolean ascend,boolean descend,boolean sprint,RangedDevelopmentLimits development){
+        return propose(actualVelocity,actualGravity,yaw,strafe,forward,ascend,descend,sprint,development,0);
+    }
+    static Optional<Motion> propose(Vec3 actualVelocity,double actualGravity,float yaw,float strafe,float forward,
+            boolean ascend,boolean descend,boolean sprint,RangedDevelopmentLimits development,double originalNeutralHeightError){
         if(!finite(actualVelocity)||actualVelocity.lengthSqr()>4||!Double.isFinite(actualGravity)||actualGravity<=0||actualGravity>1||!Float.isFinite(yaw)||!Float.isFinite(strafe)
-                ||!Float.isFinite(forward)||Math.abs(strafe)>1||Math.abs(forward)>1||development==null)return Optional.empty();
+                ||!Float.isFinite(forward)||Math.abs(strafe)>1||Math.abs(forward)>1||development==null
+                ||!Double.isFinite(originalNeutralHeightError)||Math.abs(originalNeutralHeightError)>2)return Optional.empty();
         double speed=speed(development)*(sprint?1.5:1);
         var horizontal=new Vec3(strafe,0,forward);
         if(horizontal.lengthSqr()>1)horizontal=horizontal.normalize();
         horizontal=horizontal.yRot((float)Math.toRadians(-yaw)).scale(speed);
         double vertical=ascend==descend?0:(ascend?1:-1)*speed*.75;
+        // Actual finite positional error from THIS paid source's current
+        // uninterrupted neutral interval, never a packet destination. Native
+        // client gravity steps can arrive between server support updates.
+        // Arresting velocity alone leaves each small height loss permanent.
+        // Recover gradually through the SAME speed/force/work/terrain gates.
+        if(strafe==0&&forward==0&&!ascend&&!descend&&Math.abs(originalNeutralHeightError)>.005)
+            vertical=Math.clamp(originalNeutralHeightError*.25,-speed*.75,speed*.75);
         var desired=horizontal.add(0,vertical,0);
         // Bounded force toward requested native-input motion. A large
         // external knockback is refused above, never erased or clamped away.

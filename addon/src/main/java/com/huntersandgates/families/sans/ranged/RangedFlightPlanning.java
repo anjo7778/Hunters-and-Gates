@@ -55,8 +55,9 @@ final class RangedFlightPlanning {
         var translation=runtime.observedTranslation().orElse(null);
         if(translation==null||!Double.isFinite(translation.lengthSqr())||translation.lengthSqr()>4)return Optional.empty();
         var input=RangedFlightPlanning.input(owner,runtime);
+        var source=runtime.personalFlight();double neutralError=source==null?0:source.neutralHeightError(owner);
         var proposed=RangedFlightProgram.propose(owner.getDeltaMovement(),owner.getGravity(),owner.getYRot(),input.strafe(),input.forward(),
-                input.jumping(),input.descending()&&owner.isShiftKeyDown(),owner.isSprinting(),development).orElse(null);
+                input.jumping(),input.descending()&&owner.isShiftKeyDown(),owner.isSprinting(),development,neutralError).orElse(null);
         if(proposed==null)return Optional.empty();
         // Native player position packets need not update its velocity field.
         // Include measured physical translation too, never just input intent.

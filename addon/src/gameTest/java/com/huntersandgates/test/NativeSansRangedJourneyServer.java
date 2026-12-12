@@ -549,6 +549,7 @@ public final class NativeSansRangedJourneyServer {
         final Set<UUID> nativeManaEvents=new HashSet<>(),gasterDebitEvents=new HashSet<>();
         final IdentityHashMap<RangedGasterController,Integer> gasterDebitCursors=new IdentityHashMap<>();
         final List<Map<String,Object>> idleGasterDismissals=new ArrayList<>();
+        final List<Map<String,Object>> settledEvasionInputs=new ArrayList<>();int settledEvasionInputsOmitted;
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
@@ -561,6 +562,7 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_actual_root_mana_receipts",nativeManaReceipts);s.report.put("native_job_observed_continuing_gaster_debits",observedGasterDebits);
             s.report.put("native_job_mana_observation_scope","Original opaque paid root receipts plus observed original persistent-source debit history only. No future cash, inferred regeneration, extra world query, cast or resource edit. Continuing-source history is observed-only, not complete for sources ending between samples.");int empty=-1;
             s.report.put("native_job_original_idle_gaster_dismissals",idleGasterDismissals);
+            s.report.put("native_job_original_paid_evasion_input_settling",settledEvasionInputs);
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
             s.player.p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
@@ -844,6 +846,7 @@ public final class NativeSansRangedJourneyServer {
                         "actual_close_distance",p.distanceTo(target),"original_offensive_focus",originalFocus.map(UUID::toString).orElse("none"),
                         "actual_focus_at_request",runtime.focus().map(UUID::toString).orElse("none"),"actual_native_mana_before",before,"actual_native_mana_after",HunterMana.current(p)));
             }
+            if(settlingPaidEvasion(p)!=null)return;
             if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
                 var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
                 // Choose a currently visible, loaded landing direction before
@@ -1116,7 +1119,27 @@ public final class NativeSansRangedJourneyServer {
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             move(p,target,approach,false);
         }
+        RangedCombatRuntime.MovementObservation settlingPaidEvasion(ServerPlayer p){
+            var runtime=RangedCombatRuntime.current(p).orElse(null);
+            var movement=runtime==null?null:runtime.observation().lastMovement();
+            if(movement==null||!movement.moved()||!movement.result().equals("CURRENT")||movement.originalThreatSources().isEmpty())return null;
+            int age=s.server.getTickCount()-movement.nativeTick();
+            return age>=0&&age<=4?movement:null;
+        }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach,boolean exploreDuringCombat){
+            var settling=settlingPaidEvasion(p);
+            if(settling!=null){
+                // Ordinary scripted player choice only: let the existing paid
+                // four-tick escape finish before pressing another direction.
+                // Do not undo its actual destination with our next footstep.
+                // Native movement/knockback/gravity/AI and offensive inputs
+                // keep running; no body, resource or recovery is changed.
+                if(settledEvasionInputs.size()==64){settledEvasionInputs.remove(32);settledEvasionInputsOmitted++;}
+                settledEvasionInputs.add(Map.of("native_tick",s.server.getTickCount(),"original_paid_movement",settling,
+                        "actual_owner_position",p.position(),"actual_native_velocity",p.getDeltaMovement(),"actual_native_mana",HunterMana.current(p),
+                        "scope","Scripted player withholds an ordinary walking packet and another manual Shortcut during the existing four-tick paid evasion forecast; normal native physics/AI/combat remain active"));
+                s.report.put("native_job_original_paid_evasion_input_settling_omitted",settledEvasionInputsOmitted);return;
+            }
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
             var horizontal=target.position().subtract(p.position()).multiply(1,0,1);var direction=horizontal.lengthSqr()<1e-6?Vec3.ZERO:horizontal.normalize();
             boolean observedForward=!approach&&corridorForward!=null&&!p.hasLineOfSight(target);

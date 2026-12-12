@@ -19,6 +19,21 @@ public final class RangedFlightController extends LeasedFamilyController impleme
             net.minecraft.world.phys.Vec3 desired,net.minecraft.world.phys.Vec3 actualAfter,int work,double gravity,
             boolean noGravity,boolean flying,boolean noPhysics,RangedFlightInput.Sample input,OwnerMotionSync ownerSync){}
     private MotionObservation lastMotion;
+    private double neutralHeight=Double.NaN;private int neutralHeightTick=-1;
+    private void clearNeutralHeight(){neutralHeight=Double.NaN;neutralHeightTick=-1;}
+    private void observeNeutralHeight(net.minecraft.server.level.ServerPlayer owner,RangedFlightInput.Sample input){
+        if(input.strafe()!=0||input.forward()!=0||input.jumping()||input.descending()||owner.onGround()||owner.hurtTime>0||owner.hurtMarked){
+            clearNeutralHeight();return;
+        }
+        int now=getServer().getTickCount();double height=owner.getY();
+        if(!Double.isFinite(neutralHeight)||neutralHeightTick<0||now-neutralHeightTick!=1||Math.abs(neutralHeight-height)>2)neutralHeight=height;
+        neutralHeightTick=now;
+    }
+    double neutralHeightError(net.minecraft.server.level.ServerPlayer owner){
+        if(plan==null||owner!=plan.owner()||getServer()==null||!getServer().isSameThread()||neutralHeightTick!=getServer().getTickCount()
+                ||!Double.isFinite(neutralHeight)||owner.onGround()||owner.hurtTime>0||owner.hurtMarked||!continuationReady())return 0;
+        double error=neutralHeight-owner.getY();return Double.isFinite(error)&&Math.abs(error)<=2?error:0;
+    }
     private UUID motionSession;private RangedFlightInput.Channel motionInput;private int nextMotionState;
     private void announceMotion(boolean active){
         if(plan==null||getServer()==null||!getServer().isSameThread())return;
@@ -132,10 +147,11 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         // Preserve the existing paid evasion's four-tick physical forecast.
         // No additional levitation force may change that original trajectory.
         var previous=plan.runtime().observation().lastMovement();
-        if(previous!=null&&tick>=previous.nativeTick()&&tick-previous.nativeTick()<=4)return;
-        if(!plan.runtime().movementAvailable())return;
+        if(previous!=null&&tick>=previous.nativeTick()&&tick-previous.nativeTick()<=4){clearNeutralHeight();return;}
+        if(!plan.runtime().movementAvailable()){clearNeutralHeight();return;}
         var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
         var input=RangedFlightPlanning.input(owner,plan.runtime());
+        observeNeutralHeight(owner,input);
         var motion=RangedFlightPlanning.motion(owner,plan.runtime(),development).orElse(null);
         if(motion==null){retire("NATIVE_MOTION_UNAVAILABLE");return;}
         // A newly blocked direction never authorizes force through geometry.
@@ -185,7 +201,7 @@ public final class RangedFlightController extends LeasedFamilyController impleme
     @Override protected void cleanup(FamilyExecution e){
         try{if(plan!=null)plan.runtime().flightRetired(this,retirementReason);}
         finally{
-            pending=null;if(motionInput!=null)motionInput.close();
+            pending=null;clearNeutralHeight();if(motionInput!=null)motionInput.close();
             try{announceMotion(false);}finally{
                 if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}
             }

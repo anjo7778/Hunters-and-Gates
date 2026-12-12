@@ -50,6 +50,29 @@ final class RangedFlightProgramTest {
         var m=RangedFlightProgram.propose(incoming,1,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER).orElseThrow();
         assertTrue(m.next().y<0);assertTrue(m.next().subtract(incoming).length()<=.160000001);assertTrue(m.work()>=20);
     }
+    @Test void actualSmallNeutralHeightLossRecoversThroughPaidBoundedMotion(){
+        // Exact cumulative height loss from retained386c197 physical failure.
+        // Pure force arithmetic only; actual physical CI remains mandatory.
+        double error=.31203200756836225;var velocity=new Vec3(0,-.0784000015258789,0);
+        for(int tick=0;tick<40;tick++){
+            var m=RangedFlightProgram.propose(velocity,.08,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER,error).orElseThrow();
+            assertTrue(Math.abs(m.desired().y)<=.18+1e-9);
+            assertTrue(m.next().subtract(velocity).length()<=.160000001);
+            assertTrue(m.work()>=Math.ceil(20*Math.max(.08,Math.max(velocity.length(),m.next().length()))));
+            error-=m.next().y;velocity=new Vec3(0,(m.next().y-.08)*(double).98f,0);
+        }
+        assertTrue(Math.abs(error)<=.005);
+    }
+    @Test void neutralHeightCorrectionCannotOverrideDirectionOrAmplifyKnockbackForce(){
+        var moving=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,1,true,false,false,RangedDevelopmentLimits.MASTER,1).orElseThrow();
+        var original=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,1,true,false,false,RangedDevelopmentLimits.MASTER).orElseThrow();
+        assertEquals(original,moving);
+        var incoming=new Vec3(.7,-.8,.5);
+        var m=RangedFlightProgram.propose(incoming,.08,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER,2).orElseThrow();
+        assertTrue(m.next().subtract(incoming).length()<=.160000001);assertTrue(m.next().y<0);assertTrue(m.next().x>0&&m.next().z>0);
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER,2.01).isEmpty());
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER,Double.NaN).isEmpty());
+    }
     @Test void malformedOrUnboundedNativeInputsCannotProduceMotion(){
         assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,Float.NaN,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
         assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,0,2,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());

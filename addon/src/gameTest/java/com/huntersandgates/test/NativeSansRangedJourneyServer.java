@@ -103,6 +103,35 @@ public final class NativeSansRangedJourneyServer {
     }
     /** Actual opaque native hurt scope only. No extra admission, ledger read,
      * world query, damage call or scope/fact mutation. */
+    public static void originalConversionExternalEntryProbe(net.neoforged.bus.api.ICancellableEvent event,net.minecraft.world.level.LevelAccessor world,
+            net.minecraft.world.damagesource.DamageSource source,net.minecraft.world.entity.Entity victim,net.minecraft.world.entity.Entity attacker,
+            net.minecraft.world.damagesource.DamageSource converted,float amount){
+        var s=active;if(s==null||s.finished||s.jobJourney==null||s.probingNativeConversion||s.nativeConversionExternalRefusals>=64
+                ||!s.server.isSameThread()||victim!=s.player.p||world!=victim.level())return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(12).anyMatch(f->f.getDeclaringClass()==net.solocraft.procedures.BeforePlayerHurtProcedure.class)))return;
+        s.probingNativeConversion=true;RangedHostileDamageObservation.Conversion forged=null;
+        try{
+            // Exact real cancelled event/source/victim/attacker arguments at
+            // native entry, but this independent test caller is NOT SLR.
+            // The recursive test observation is suppressed, never the native
+            // factory/caller check. No event or damage is manufactured.
+            forged=RangedHostileDamageObservation.beginNativeConversion(event,world,source,victim,attacker,converted,amount);
+            check(forged==null,"An external caller cannot arm conversion even with the exact current cancelled native event arguments");
+            s.report.put("native_conversion_actual_external_entry_refusals",++s.nativeConversionExternalRefusals);
+        }finally{if(forged!=null)forged.close();s.probingNativeConversion=false;}
+    }
+    public static void originalHostileKarmaGain(RangedHostileDamageObservation.Fact fact,Object original,UUID invocation,UUID event,double lost,int tick,double gain){
+        var s=active;if(s==null||s.finished||s.jobJourney==null||fact==null||fact.owner()!=s.player.p||!s.server.isSameThread())return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(8).anyMatch(f->f.getDeclaringClass()==RangedCombatRuntime.class&&f.getMethodName().equals("confirmedHostileKarma"))))return;
+        check(original==fact.attacker()&&invocation.equals(fact.attacker().getUUID())&&event.equals(fact.event())&&lost==fact.actualLost()
+                &&tick==s.server.getTickCount()&&Double.isFinite(gain)&&gain>=0&&gain<=Math.min(2,lost*.1)+1e-6,
+                "Only the same original consumed native hostile fact and bounded ledger result may be observed");
+        if(s.originalHostileKarmaGains.size()==64){s.originalHostileKarmaGains.remove(32);s.report.put("original_hostile_karma_gain_observations_omitted",++s.omittedHostileKarmaGains);}
+        s.originalHostileKarmaGains.add(Map.of("native_tick",tick,"owner",fact.owner().getUUID(),"body",System.identityHashCode(fact.owner()),
+                "original_attacker",fact.attacker().getUUID(),"original_attacker_body",System.identityHashCode(fact.attacker()),"original_event",event,"actual_health_and_absorption_lost",lost,"actual_ledger_gain",gain));
+    }
+    /** Actual opaque native hurt scope only. No extra admission, ledger read,
+     * world query, damage call or scope/fact mutation. */
     public static void originalHostileKarmaScope(RangedHostileDamageObservation.Scope scope,boolean accepted){
         var s=active;if(s==null||s.finished||s.jobJourney==null||scope==null||!s.server.isSameThread())return;
         var stack=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(24).toList());
@@ -121,6 +150,7 @@ public final class NativeSansRangedJourneyServer {
                 row.put(name,value instanceof Float f&&!Float.isFinite(f)?Map.of("finite",false,"original_nonfinite",Float.toString(f)):value);
             }
             var sourceField=scope.getClass().getDeclaredField("source");sourceField.setAccessible(true);var source=(net.minecraft.world.damagesource.DamageSource)sourceField.get(scope);
+            var conversionField=scope.getClass().getDeclaredField("conversion");conversionField.setAccessible(true);row.put("original_native_conversion_scope",conversionField.get(scope)!=null);
             row.put("original_damage_type",source.typeHolder().unwrapKey().map(k->k.location().toString()).orElse("unbound"));
             if(source.getEntity()!=null){row.put("original_attacker",source.getEntity().getUUID());row.put("original_attacker_body",System.identityHashCode(source.getEntity()));}
             if(source.getDirectEntity()!=null){row.put("original_direct_entity",source.getDirectEntity().getUUID());row.put("original_direct_type",source.getDirectEntity().getType().toShortString());}
@@ -1708,6 +1738,7 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> originalProjectileIncoming=new ArrayList<>();int omittedProjectileIncoming;
         final List<Map<String,Object>> originalGasterTicks=new ArrayList<>();int omittedGasterTicks;
         final List<Map<String,Object>> originalHostileKarmaScopes=new ArrayList<>();int omittedHostileKarmaScopes;
+        final List<Map<String,Object>> originalHostileKarmaGains=new ArrayList<>();int omittedHostileKarmaGains,nativeConversionExternalRefusals;boolean probingNativeConversion;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
@@ -1771,6 +1802,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("original_job_projectile_incoming_before_conversion",originalProjectileIncoming);
             report.put("original_job_gaster_controller_tick_observations",originalGasterTicks);
             report.put("original_hostile_karma_scope_observations",originalHostileKarmaScopes);
+            report.put("original_hostile_karma_gain_observations",originalHostileKarmaGains);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));

@@ -105,6 +105,7 @@
     "RangedMeleeGoalAccess",
     "RangedArrowFlightAccess",
     "RangedHostileDamageMixin",
+    "RangedNativeDamageConversionMixin",
     "RangedLegacyChanceDodgeMixin",
     "RangedMobAttackBoundsAccess",
     "RangedLegacyMeleeReachAccess",

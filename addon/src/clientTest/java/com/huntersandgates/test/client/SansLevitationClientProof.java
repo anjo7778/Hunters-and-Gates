@@ -57,8 +57,10 @@ public final class SansLevitationClientProof {
     private record ClassCall(String method,ServerPlayer body,Body before){}
     private final Deque<ClassCall> classCalls=new ArrayDeque<>();
     private final Queue<Serialization> classSerializations=new ConcurrentLinkedQueue<>();
+    private final Queue<Serialization> reopenedClassSerializations=new ConcurrentLinkedQueue<>();
     private Body serializationBefore;private ServerPlayer serializationBody;
     private final Queue<Serialization> serializations=new ConcurrentLinkedQueue<>();
+    private final Queue<Serialization> reopenedSerializations=new ConcurrentLinkedQueue<>();
     private record Step(String name,BooleanSupplier run){}
     private record Body(UUID owner,int body,int nativeTick,int playerTick,String world,Vec3 position,Vec3 velocity,
             double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
@@ -177,8 +179,9 @@ public final class SansLevitationClientProof {
         if(before){require(proof.classCalls.size()<4,"Bounded original utility class nesting required");proof.classCalls.push(new ClassCall(method,p,proof.sample(p)));return;}
         if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(p);require(call.body()==p&&call.method().equals(method),"Original utility class HEAD/RETURN must match");
         if(!sameClassCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
-            require(proof.classSerializations.size()<64,"Bounded original changed utility class calls required");
-            proof.classSerializations.add(new Serialization((method.equals("removeInvalidMageSkills")?"net.solocraft.util.MageSpellProgression.":"net.solocraft.procedures.ClassProgressionHelper.")+method,call.before(),after));
+            var rows=proof.initial!=null&&call.before().body()!=proof.initial.body()?proof.reopenedClassSerializations:proof.classSerializations;
+            require(rows.size()<64,"Bounded original changed utility class calls per actual body required");
+            rows.add(new Serialization((method.equals("removeInvalidMageSkills")?"net.solocraft.util.MageSpellProgression.":"net.solocraft.procedures.ClassProgressionHelper.")+method,call.before(),after));
         }
     }
     private boolean observedClassRestoration(Body first,Body last){
@@ -197,7 +200,8 @@ public final class SansLevitationClientProof {
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&f.getMethodName().equals("syncJobSkills"))))return;
         if(before){require(proof.serializationBefore==null,"No nested original utility serializer");proof.serializationBefore=proof.sample(p);proof.serializationBody=p;return;}
         var prior=proof.serializationBefore;proof.serializationBefore=null;var body=proof.serializationBody;proof.serializationBody=null;
-        if(prior!=null){require(body==p&&proof.serializations.size()<64,"Bounded original HEAD/RETURN body observations required");proof.serializations.add(new Serialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(p)));}
+        if(prior!=null){var rows=proof.initial!=null&&prior.body()!=proof.initial.body()?proof.reopenedSerializations:proof.serializations;
+            require(body==p&&rows.size()<64,"Bounded original HEAD/RETURN observations per actual body required");rows.add(new Serialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(p)));}
     }
     private static SansLevitationClientProof nativeProof(ServerPlayer p){
         var proof=observer;return proof!=null&&!proof.finished&&p!=null&&p.server.isSameThread()&&p.getUUID().equals(proof.owner)
@@ -347,10 +351,15 @@ public final class SansLevitationClientProof {
             require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);subscription.close();subscription=null;return true;});
         action("normal native disconnect and save with utility active",()->{input.close();observeSerialization=false;mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual utility native save closed and title restored",()->mc.getSingleplayerServer()==null&&mc.level==null&&mc.screen instanceof TitleScreen);
-        action("reopen same original utility saved owner",()->{confirmations.clear();open();});
+        action("reopen same original utility saved owner",()->{confirmations.clear();observeSerialization=true;open();});
         waitFor("original utility new body nonce actually ready",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&controls()!=null&&mc.screen==null);
         server("new actual native body has no inherited source or paid force",p->{var b=sample(p);if(b.playerTick()<80)return false;
-            require(b.body()!=initial.body()&&b.sources()==0&&b.paidSource()==null&&!RangedCombatRuntime.supportsPaidPersonalFlight(p)
+            evidence.put("reopened_actual_assertion_snapshot",b);evidence.put("reopened_original_logout_baseline",beforeSave);
+            // Evaluate the original support predicate once, in the same
+            // short-circuit position, while retaining its actual result.
+            boolean sourceClean=b.body()!=initial.body()&&b.sources()==0&&b.paidSource()==null;
+            if(sourceClean){boolean support=RangedCombatRuntime.supportsPaidPersonalFlight(p);evidence.put("reopened_original_paid_support",support);sourceClean=!support;}
+            require(sourceClean
                     &&b.owner().equals(owner)&&b.level()==initial.level()&&b.job()==initial.job()&&b.points()==initial.points()&&b.revision()==initial.revision()
                     &&b.utility().equals(initial.utility())&&b.learned().equals(beforeSave.learned()),"Actual reopened native owner cannot inherit old source or change raw skills/progression/settings");physics(b);reopened=b;evidence.put("reopened",b);return true;});
         action("verify new original controls epoch and finish",()->{require(!controls().session().equals(firstNonce),"Native reconnect must rotate original controls nonce");evidence.put("reopened_nonce",controls().session());opening=false;input.close();report("passed",null);finished=true;mc.stop();});
@@ -402,6 +411,7 @@ public final class SansLevitationClientProof {
     private void report(String status,Throwable failure){
         try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
             r.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
+            r.put("reopened_native_serializations",List.copyOf(reopenedSerializations));r.put("reopened_native_class_serializations",List.copyOf(reopenedClassSerializations));
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
             r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null){r.put("failure",failure.toString());
                 r.put("failure_actual_client_context",Map.of("screen",mc.screen==null?"none":mc.screen.getClass().getName(),"screen_title",mc.screen==null?"none":mc.screen.getTitle().getString(),

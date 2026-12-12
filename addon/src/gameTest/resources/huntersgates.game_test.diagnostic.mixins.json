@@ -20,7 +20,8 @@
     "NativeEncounterRollbackSpawnObservationMixin",
     "NativeSansSkillSerializationObservationMixin",
     "NativeSansGasterTickObservationMixin",
-    "NativeSansHostileKarmaScopeObservationMixin"
+    "NativeSansHostileKarmaScopeObservationMixin",
+    "NativeSansHostileKarmaGainObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

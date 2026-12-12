@@ -61,14 +61,14 @@ class OriginalAerialObservationControls(unittest.TestCase):
         arrow='00000000-0000-0000-0000-000000000002'
         motion=dict(velocity=vec(y=.3332),grounded=False,gravity=.08,noGravity=False,noPhysics=False,invulnerable=False)
         moved=dict(nativeTick=102,kind='AERIAL_STEP',result='CURRENT',workBefore=200,workAfter=400,origin=vec(y=81),destination=vec(1.25,81),positionAfter=vec(1.25,81),moved=True,originalThreatSources=[arrow],motionBefore=copy.deepcopy(motion),motionAfter=copy.deepcopy(motion))
-        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Emergency,',revision=13,quantity=1)
+        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Emergency,',revision=13,quantity=1);prior=copy.deepcopy(baseline);prior['learned']='Emergency,'
         return dict(aerial_original_arrow=dict(uuid=arrow,position=vec(0,82,5),velocity=vec(0,0,-1.25),gravity=.05,no_gravity=False,native_tick=100),
                     aerial_movement=moved,captures={'aerial-dodge':dict(actual_movement=copy.deepcopy(moved),original_arrow_uuid=arrow,client_tick=120,actual_client_position=vec(1.25,81.4),actual_client_velocity=vec(y=.1),actual_client_on_ground=False,actual_client_gravity=.08,actual_client_no_gravity=False,actual_client_no_physics=False,actual_client_flying=False,actual_client_invulnerable=False,camera='THIRD_PERSON_BACK',native_screen='none')},
-                    aerial_receipts=[dict(event='00000000-0000-0000-0000-000000000003',source_ability='sans_emergency_shortcut',actor=self.owner,paid=20,bank_before=100,bank_after=80,native_tick=102,native_position_at_payment=vec(y=81),native_velocity_at_payment=vec(y=.3332))],
+                    aerial_receipts=[dict(event='00000000-0000-0000-0000-000000000003',source_ability='sans_emergency_shortcut',actor=self.owner,paid=20,bank_before=100,bank_after=80,native_tick=1102,native_server_tick=102,native_world_tick_at_commit=1102,native_position_at_payment=vec(y=81),native_velocity_at_payment=vec(y=.3332))],
                     aerial_actual_glfw_jump=True,aerial_jump_press_client_tick=110,aerial_jump_release_client_tick=112,aerial_ground_y=80,aerial_health_before=20,
                     aerial_natural_landing=dict(position=vec(1.25,80),velocity=vec(y=-.0784),on_ground=True,gravity=.08,no_gravity=False,no_physics=False,flying=False,invulnerable=False,health=20,native_tick=110),
                     receipts=[dict(event='00000000-0000-0000-0000-000000000004')],
-                    after_paid_visual_native_save_baseline=copy.deepcopy(baseline),after_aerial_native_save_baseline=copy.deepcopy(baseline))
+                    after_paid_visual_native_save_baseline=copy.deepcopy(prior),before_aerial=copy.deepcopy(baseline),after_aerial_native_save_baseline=copy.deepcopy(baseline),aerial_custody_actual_before=copy.deepcopy(baseline),aerial_custody_actual_after=copy.deepcopy(baseline))
     def check_rejected(self,change):
         data=self.fixture();change(data)
         with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_aerial(data,self.owner)
@@ -76,6 +76,14 @@ class OriginalAerialObservationControls(unittest.TestCase):
         change(data['aerial_movement']);data['captures']['aerial-dodge']['actual_movement']=copy.deepcopy(data['aerial_movement'])
     def test_complete_synthetic_observation_is_parser_only(self):
         self.assertTrue(rendered.verify_aerial(self.fixture(),self.owner)['actual_natural_landing'])
+    def test_world_time_need_not_equal_restarted_server_counter(self):
+        data=self.fixture();self.assertNotEqual(data['aerial_receipts'][0]['native_tick'],data['aerial_movement']['nativeTick']);rendered.verify_aerial(data,self.owner)
+    def test_world_clock_cannot_replace_same_server_movement_tick(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(native_server_tick=1102))
+    def test_native_receipt_world_time_must_match_actual_world_time(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(native_world_tick_at_commit=1103))
+    def test_raw_native_custody_cannot_compare_a_stale_gaster_snapshot(self):
+        data=self.fixture();self.assertNotEqual(data['after_paid_visual_native_save_baseline']['learned'],data['before_aerial']['learned']);rendered.verify_aerial(data,self.owner)
+    def test_non_sentinel_between_action_skill_change_is_rejected(self):self.check_rejected(lambda d:d['before_aerial'].update(learned='.Unearned,'))
+    def test_missing_actual_assertion_time_custody_sample_is_rejected(self):self.check_rejected(lambda d:d.pop('aerial_custody_actual_after'))
     def test_missing_paid_receipt_is_rejected(self):self.check_rejected(lambda d:d.update(aerial_receipts=[]))
     def test_duplicate_native_payment_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'].append(copy.deepcopy(d['aerial_receipts'][0])))
     def test_wrong_native_alias_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(source_ability='shortcut'))

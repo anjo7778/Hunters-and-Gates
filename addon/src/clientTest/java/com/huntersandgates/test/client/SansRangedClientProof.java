@@ -295,13 +295,20 @@ public final class SansRangedClientProof {
                     ||HunterMana.current(p)!=HunterMana.maximum(p))return false;
             require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&!p.isCreative()&&!p.isSpectator()&&p.invulnerableTime==0,"Ordinary original native player physics/damage required");
             beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
+            require(beforeAerial.owner().equals(afterCombat.owner())&&beforeAerial.body()==afterCombat.body()&&beforeAerial.level()==afterCombat.level()
+                    &&beforeAerial.job()==afterCombat.job()&&beforeAerial.points()==afterCombat.points()&&beforeAerial.revision()==afterCombat.revision()&&beforeAerial.quantity()==afterCombat.quantity(),
+                    "Original native identity/progression/settings must remain unchanged before the next actual action");
+            require(beforeAerial.learned().equals(afterCombat.learned())||beforeAerial.learned().equals("."+afterCombat.learned()),
+                    "Only the observed original native post-cast leading sentinel restoration may differ before the next action; no raw skill rewrite/grant");
             subscription=NativeCastCommits.observe(p,120,r->{
                 require(r.abilityId().equals("sans_emergency_shortcut")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,
                         "One actual already learned original player-mana Emergency receipt required");
                 require(!p.onGround()&&p.getY()>aerialGroundY+.05&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,
                         "Actual native airborne body must remain ordinary and unharmed at payment");
                 double bank=HunterMana.current(p);require(bank==beforeAerial.mana()-r.paidAmount(),"Actual aerial native debit must match exactly one original receipt");
-                aerialReceipts.add(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",beforeAerial.mana(),"bank_after",bank,"native_tick",r.tick(),"native_position_at_payment",p.position(),"native_velocity_at_payment",p.getDeltaMovement()));
+                require(r.tick()==p.serverLevel().getGameTime(),"Original native receipt must retain its own world-time clock");
+                var row=new LinkedHashMap<String,Object>(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",beforeAerial.mana(),"bank_after",bank,"native_tick",r.tick(),"native_position_at_payment",p.position(),"native_velocity_at_payment",p.getDeltaMovement()));
+                row.put("native_server_tick",p.server.getTickCount());row.put("native_world_tick_at_commit",p.serverLevel().getGameTime());aerialReceipts.add(Map.copyOf(row));
             }).orElseThrow();return true;
         });
         action("press physical default Space for an ordinary jump",()->{
@@ -336,9 +343,11 @@ public final class SansRangedClientProof {
             require(Math.abs(p.getY()-aerialGroundY)<.001&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,
                     "Actual native normal gravity must naturally land the same unharmed player without hover/lift/physics grants");
             require(aerialReceipts.size()==1,"Exactly one original aerial receipt must survive natural landing");subscription.close();afterAerial=sample(p);
-            require(afterAerial.job()==afterCombat.job()&&afterAerial.revision()==afterCombat.revision()&&afterAerial.quantity()==1
-                    &&afterAerial.level()==afterCombat.level()&&afterAerial.points()==afterCombat.points()&&afterAerial.learned().equals(afterCombat.learned()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
+            evidence.put("aerial_custody_actual_before",beforeAerial);evidence.put("aerial_custody_actual_after",afterAerial);
             evidence.put("aerial_natural_landing",Map.of("position",p.position(),"velocity",p.getDeltaMovement(),"on_ground",p.onGround(),"gravity",p.getGravity(),"no_gravity",p.isNoGravity(),"no_physics",p.noPhysics,"flying",p.getAbilities().flying,"health",p.getHealth(),"native_tick",p.server.getTickCount(),"invulnerable",p.isInvulnerable()));
+            require(afterAerial.owner().equals(beforeAerial.owner())&&afterAerial.body()==beforeAerial.body()&&afterAerial.job()==beforeAerial.job()
+                    &&afterAerial.revision()==beforeAerial.revision()&&afterAerial.quantity()==1&&afterAerial.level()==beforeAerial.level()
+                    &&afterAerial.points()==beforeAerial.points()&&afterAerial.learned().equals(beforeAerial.learned()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
             evidence.put("after_aerial_native_save_baseline",afterAerial);return true;
         });
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});

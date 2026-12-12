@@ -54,7 +54,10 @@ def verify_aerial(result,owner):
     receipts=result['aerial_receipts'];require(len(receipts)==1,'Exactly one separate actual native aerial receipt required')
     receipt=receipts[0];uuid.UUID(receipt['event'])
     require(receipt['event'] not in {r['event'] for r in result['receipts']},'The original Gaster receipt cannot be replayed as a second aerial debit')
-    require(receipt['source_ability']=='sans_emergency_shortcut' and receipt['actor']==owner and receipt['native_tick']==moved['nativeTick']
+    require(all(type(receipt[k]) is int and 0<=receipt[k]<2**63 for k in ('native_tick','native_server_tick','native_world_tick_at_commit'))
+            and receipt['native_tick']==receipt['native_world_tick_at_commit'] and receipt['native_server_tick']==moved['nativeTick'],
+            'Original receipt world-time must match its actual world clock; movement must match its SAME actual server tick, never compare unlike restart clocks')
+    require(receipt['source_ability']=='sans_emergency_shortcut' and receipt['actor']==owner
             and all(number(receipt[k]) for k in ('paid','bank_before','bank_after')) and receipt['paid']>0 and receipt['bank_after']>=0
             and receipt['bank_before']-receipt['bank_after']==receipt['paid'],'Actual same-tick original learned player-mana Emergency debit required')
     require(vector(receipt['native_position_at_payment'])==origin and vector(receipt['native_velocity_at_payment'])==initial['velocity'],'Original native payment must precede this exact unchanged-motion displacement')
@@ -70,7 +73,11 @@ def verify_aerial(result,owner):
     require(landing['native_tick']>moved['nativeTick'] and landing['on_ground'] is True and abs(at['y']-ground)<.001
             and landing['no_gravity'] is False and landing['no_physics'] is False and landing['flying'] is False and landing['invulnerable'] is False and landing['gravity']==initial['gravity']
             and number(landing['health']) and landing['health']==result['aerial_health_before']>0,'Original native gravity must naturally land the same unharmed owner without flight/hover')
-    before,saved=(result[k] for k in ('after_paid_visual_native_save_baseline','after_aerial_native_save_baseline'))
+    prior,before,saved=(result[k] for k in ('after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline'))
+    for key in ('owner','body','level','job','points','revision','quantity'):
+        require(prior[key]==before[key],'Native custody changed between actual actions: '+key)
+    require(before['learned'] in (prior['learned'],'.'+prior['learned']),'Only original native leading sentinel restoration may occur between the two recorded actions')
+    require(result['aerial_custody_actual_before']==before and result['aerial_custody_actual_after']==saved,'Preserve exact assertion-time aerial native samples, including failures')
     for key in ('owner','body','level','job','points','learned','revision','quantity'):
         require(before[key]==saved[key],'Actual aerial evasion changed native custody: '+key)
     return {'native_receipts':1,'original_arrow':arrow['uuid'],'actual_paid_aerial_movement':True,'actual_natural_landing':True}

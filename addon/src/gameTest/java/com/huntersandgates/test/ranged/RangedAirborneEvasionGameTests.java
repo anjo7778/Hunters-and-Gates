@@ -36,9 +36,13 @@ public final class RangedAirborneEvasionGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void auditedAirEnvelopeContainsEightActualOriginalNativePhysicsTicks(GameTestHelper h){
         for(int x=2;x<=12;x++)for(int z=2;z<=12;z++)for(int y=3;y<=15;y++)h.setBlock(new BlockPos(x,y,z),Blocks.AIR);
-        var body=EntityType.HUSK.create(h.getLevel());h.assertTrue(body!=null,"Original native physics body required");
+        // Original ArmorStand delegates to LivingEntity.travel while it is
+        // neither a marker nor NoGravity. It has no voluntary hostile goals
+        // to replace/disable. A NoAI Mob can skip effective native travel.
+        var body=EntityType.ARMOR_STAND.create(h.getLevel());h.assertTrue(body!=null,"Original native physics body required");
+        h.assertTrue(!body.isMarker()&&!body.isNoGravity()&&body.isEffectiveAi(),"Actual unmodified native LivingEntity gravity/travel must be enabled");
         var origin=h.absoluteVec(new Vec3(4.5,10,4.5));var motion=new Vec3(.2,.36,.1);
-        body.setPos(origin);body.setNoAi(true);body.setDeltaMovement(motion);h.assertTrue(h.getLevel().addFreshEntity(body),"Actual original entity joins its native ticking world");
+        body.setPos(origin);body.setDeltaMovement(motion);h.assertTrue(h.getLevel().addFreshEntity(body),"Actual original entity joins its native ticking world");
         int before=body.tickCount;var boxes=RangedNativeProbe.airborneForecast(body.getBoundingBox(),Vec3.ZERO,motion,motion,8,body.getGravity());
         double[] peak={origin.y};
         h.onEachTick(()->{
@@ -51,7 +55,7 @@ public final class RangedAirborneEvasionGameTests {
                     "Complete audited native gravity interval must enclose actual original body at native tick"+elapsed+": actual="+actual+", forecast="+outer);
             if(elapsed==8){
                 h.assertTrue(!body.isNoGravity()&&body.getGravity()>0&&peak[0]>origin.y+.25&&body.getY()<peak[0]-.05&&body.getDeltaMovement().y<-.05,
-                        "The real native body must actually rise AND fall under positive original gravity; a stationary held box cannot stand in for native physics");
+                        "The real native body must actually rise AND fall under positive original gravity; a stationary held box cannot stand in for native physics: origin="+origin+",peak="+peak[0]+",position="+body.position()+",velocity="+body.getDeltaMovement()+",gravity="+body.getGravity());
                 h.assertTrue(body.getX()>origin.x+.2&&body.getZ()>origin.z+.1,"The original native ticks must also carry actual horizontal drift without any manual body move");
                 body.discard();h.succeed();
             }

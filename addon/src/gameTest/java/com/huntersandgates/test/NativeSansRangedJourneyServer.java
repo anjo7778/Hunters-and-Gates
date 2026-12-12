@@ -821,17 +821,24 @@ public final class NativeSansRangedJourneyServer {
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
                     double currentClearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(p.position())).min().orElse(horizontal.lengthSqr());
-                    double best=-Double.MAX_VALUE;Vec3 selected=null;
+                    double best=-Double.MAX_VALUE,selectedClearance=-1;Vec3 selected=null;
                     for(int i=0;i<16;i++){
                         var candidate=direction.yRot((float)(i*Math.PI/8)).scale(step);var at=p.position().add(candidate);var support=BlockPos.containing(at);
                         if(!level.hasChunkAt(support)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(candidate))
                                 ||!level.getBlockState(support.below()).isFaceSturdy(level,support.below(),net.minecraft.core.Direction.UP))continue;
                         double clearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(horizontal.lengthSqr());
-                        double score=corridorForward==null?clearance+.01*candidate.dot(direction)
-                                :Math.min(clearance,9)+2*candidate.dot(corridorForward)+(clearance+1e-6<Math.min(currentClearance,4)?-1000:0);
-                        if(score>best){best=score;selected=candidate;}
+                        // Actual close combat needs distance from the current
+                        // visible group. Capping it at3m and preferring the
+                        // old mined-corridor direction steered this ranged
+                        // actor into the horde instead of maintaining range.
+                        double score=clearance+.01*candidate.dot(direction);
+                        if(score>best){best=score;selected=candidate;selectedClearance=clearance;}
                     }
-                    if(selected!=null){offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;}
+                    if(selected!=null){
+                        s.report.put("native_job_last_actual_retreat_choice",Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"normal_step",selected,
+                                "current_nearest_visible_distance_squared",currentClearance,"selected_nearest_visible_distance_squared",selectedClearance,"original_visible_bodies",nearby.size()));
+                        offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;
+                    }
                 }
                 // Walk around actual collision rather than beginning another
                 // long mining action while a visible enemy is attacking.

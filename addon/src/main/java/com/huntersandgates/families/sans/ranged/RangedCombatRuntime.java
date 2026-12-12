@@ -117,6 +117,13 @@ public final class RangedCombatRuntime {
     public record GasterPreparationObservation(int nativeTick,String result,String resourceReason,String geometryReason,int workUnits,
                                                 net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 look){}
     private GasterPreparationObservation lastGasterPreparation;
+    public record AutomaticEvasionObservation(int nativeTick,String result,String capture,int workUnits,int recovery,
+            net.minecraft.world.phys.Vec3 position,float yaw,float pitch,int perceivedSources,boolean threatened){}
+    private AutomaticEvasionObservation lastAutomaticEvasion;
+    private void observedAutomaticEvasion(String result,String capture,int recovery,int sources,boolean threatened){
+        lastAutomaticEvasion=new AutomaticEvasionObservation(owner.server.getTickCount(),result,capture,
+                RangedWorldWorkBudget.observedOwnerUse(owner),recovery,owner.position(),owner.getYRot(),owner.getXRot(),sources,threatened);
+    }
     /** Preserve only the last already computed native result. No re-query,
      * retained plan, payment right or alternate planning algorithm. */
     void observedGasterPreparation(RangedGasterPlanning.Result result){
@@ -124,9 +131,9 @@ public final class RangedCombatRuntime {
                 result.resourceReason().name(),result.geometryReason().name(),RangedWorldWorkBudget.observedOwnerUse(owner),owner.position(),owner.getLookAngle());
     }
     public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement,
-                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen,GasterPreparationObservation lastGasterPreparation){}
+                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen,GasterPreparationObservation lastGasterPreparation,AutomaticEvasionObservation lastAutomaticEvasion){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
-    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null,lastGasterPreparation);}
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null,lastGasterPreparation,lastAutomaticEvasion);}
     void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources,NativeMotion motionBefore){
         if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
         lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources,motionBefore,NativeMotion.capture(owner));
@@ -163,15 +170,20 @@ public final class RangedCombatRuntime {
      * native learned casts. No hurt-event hook and no offensive auto casts. */
     private void automaticEvasion(){
         int tick=owner.server.getTickCount();if(!live())return;observedTranslation();
-        if(lastEvasionAttempt==tick||!evasionAvailable())return;
+        if(lastEvasionAttempt==tick)return;
+        if(!evasionAvailable()){observedAutomaticEvasion("MANEUVER_THIS_TICK","NOT_CAPTURED",0,0,false);return;}
         lastEvasionAttempt=tick;
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
-        if(choices==null||!choices.automaticDodge()||!RangedShortcutPlanning.motionReady(owner)
-                ||RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut")>0)return;
+        if(choices==null||!choices.automaticDodge()){observedAutomaticEvasion("NOT_ENABLED","NOT_CAPTURED",0,0,false);return;}
+        if(!RangedShortcutPlanning.motionReady(owner)){observedAutomaticEvasion("ACTION_LOCK","NOT_CAPTURED",0,0,false);return;}
+        int remaining=RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut");
+        if(remaining>0){observedAutomaticEvasion("NATIVE_RECOVERY","NOT_CAPTURED",remaining,0,false);return;}
         var ability=RangedPlayerControls.learnedEvasion(owner);
-        if(ability==null)return;
-        var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
-        if(observed!=null&&observed.currentlyThreatened()){
+        if(ability==null){observedAutomaticEvasion("NO_LEARNED_ROOT","NOT_CAPTURED",0,0,false);return;}
+        var captured=RangedThreatObservation.capture(owner);var observed=captured.snapshot().orElse(null);
+        boolean threatened=observed!=null&&observed.currentlyThreatened();
+        observedAutomaticEvasion(threatened?"PERCEIVED_THREAT":observed==null?"OBSERVATION_REFUSED":"NO_CURRENT_THREAT",captured.denial().name(),0,observed==null?0:observed.trajectories().size(),threatened);
+        if(threatened){
             // Retain only already-computed original geometry for failed native
             // proof diagnosis. No second capture, trace or collision query.
             var diagnostic=new java.util.ArrayList<ThreatSourceObservation>();
@@ -192,6 +204,7 @@ public final class RangedCombatRuntime {
             try{accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());}
             finally{AUTOMATIC_OBSERVATION.remove();}
             lastEvasionOutcome=accepted?"NATIVE_ACCEPTED":"NATIVE_REJECTED";
+            observedAutomaticEvasion(lastEvasionOutcome,captured.denial().name(),0,observed.trajectories().size(),true);
             if(!accepted){rejectedEvasionTick=tick;rejectedEvasionWork=RangedWorldWorkBudget.observedOwnerUse(owner);}
         }
     }

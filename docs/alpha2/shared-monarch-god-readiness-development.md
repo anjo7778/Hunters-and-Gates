@@ -1,6 +1,6 @@
 # Shared Monarch God readiness: development assessment
 
-**Updated after the source-bound `c4bba877` replay; no completed readiness campaign is claimed.** Earned Divine qualifies the returned actor for the shared compatibility path. It does **not** automatically satisfy the separate native strength requirement for ordinary God gate entry. Naturally earned native National recognition lowers that requirement. The current driver has no earned progression continuation between those stages, and this assessment has no observed power snapshot from a surviving returned Divine actor or successful native GOD admission. Its combined Authority/God result remains unqualified.
+**Iron Body completed five trials and was denied solo GOD entry.** The [original Linux campaign](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49031918297/job/150817671096) confirms two distinct requirements. Returned Divine opens the compatibility path. Native Society still requires sufficient power for the actual gate. The shared controller has no earned leveling route between those steps.
 
 ## Native admission and calculated gap
 
@@ -13,7 +13,19 @@ The unchanged [`NativeSharedMonarchGodContinuation.open`](../../addon/src/gameTe
 
 The earlier statement that National status was not an input to this component was incorrect. The original `c4bba877` run retained genuine National recognition for the positive Plague actor and for the distinct-source negative. Pinned `PlayerNationalRecognition.tick` evaluates online actors every 200 Overworld ticks; S rank, level at least 100, power at least 8,500 and world rank 1–10 qualify. The failed distinct-source actor's saved profile records world rank 6 and power 40,910. This was legitimate native recognition, rather than a supplied exemption. The original ordinary-S fixture separately retains its pre-recognition `!nationalLevel` guard; its bounded construction cadence leaves later native recognition active. The [source-bound correction](../verification/alpha2-shared-god-national-threshold-20261212.json) records the exact native owners and evidence.
 
-National recognition therefore reduces the later GOD threshold; it does not remove the power requirement. Which threshold applies must come from that surviving actor's real snapshot. The observed early powers of 40,910 and 42,140 are below both thresholds, but they are not measurements of the eventual Divine actor.
+## First measured post-Divine solo check
+
+The level-150 historical component ran at commit `465311fbf5d02a7b605f865880db6c40984ea2f0`, tree `9094adcfd1878e20ef358ad6dd4381c1ae0d05e6`. The [original archive](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49031918297/artifacts/16643566292) has SHA-256 `de91743f3cce2a6bb2515c4a7fdbb5cfe272d9f3964febfa84541d83021e34be`. The [read-only return inspector](../../tools/inspect_alpha2_shared_returns.py) checked all five original player/world hash pairs and actor identity. The journey ended with a rejection after 30 paid casts at age 7,285.
+
+| Returned stage | HP | Food | Level | Unspent points | XP bank |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Discovery | 97.56 | 16 | 150 | 310 | 157.31 |
+| Attunement | 97.56 | 16 | 150 | 310 | 157.31 |
+| Partial | 95.36 | 16 | 150 | 310 | 157.31 |
+| Complete | 94.70 | 15 | 150 | 310 | 157.31 |
+| Divine | 65.08 | 14 | 150 | 310 | 157.31 |
+
+The original server reported National recognition and personal power 42,140. The solo requirement was 139,500, a gap of 97,360. The offer of a permit does not qualify this route. No GOD entry, fight or combined campaign passed. The next progression run needs genuine XP and measured native investments, with the same actor, unchanged admission rules and deadlines. Replaying the original five stages alone provides no evidence of closing that gap. Recheck recognition from each new actor's own snapshot.
 
 `GateEntryManager.playerRating` passes five raw native stats to `HunterWorldLeaderboard.calculatePlayerPower`: Strength, Vitality, Intelligence, Speed and Perception. Durability is excluded. For S rank, level `L` and that stat sum `S`, the native formula is:
 

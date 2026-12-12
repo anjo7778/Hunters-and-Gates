@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "source_proved_fixture_owner_correction_native_replay_pending",
+  "parent_commit": "72442d1830c6387ee870b9c971bdc41118b8833c",
+  "original_ci": {
+    "source_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "source_tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+    "equal_tree_local_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+    "run": "20261212T012701084114Z-f7fd3f3d",
+    "artifact_sha256": "641a477133385e63a83d39483f6d696a482896a78b48edde8b6d648b13f60b4c",
+    "console_sha256": "e1e0a06d327c62979304c56f45621872bb05ad0e73b8a1b01158c1b24748c343",
+    "xml_sha256": "043eaaf3a010ec5665ff5112352a16b7458179ee85521e91bcc1bf0cd07a3888",
+    "case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+    "actor": "6b1a350d-3807-4598-a132-2998c5d1d6b7",
+    "gate": "01096bae-8249-464b-857c-1096f78dded9",
+    "observed_displayed_gate_rank": 5,
+    "observed_assessment_state": "PROVISIONAL",
+    "observed_gate_label": "Provisional A-Rank Gate",
+    "observed_hunter_rank_score": 6,
+    "observed_hunter_power": 40910,
+    "observed_national_level": false,
+    "observed_target_power": 21000,
+    "observed_solo_reason": "S-Rank Gate: team required until your personal power reaches roughly 42000.",
+    "failed_before_stat_inputs": true,
+    "adversarial_fatal_reached": false,
+    "full_four_case_result": "1 passed, 3 failed; Java exit3, Gradle launcher exit1. No qualification."
+  },
+  "source_proof": {
+    "native_donor_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "native_call_path": "Pinned SLHS GateEntryManager.buildSnapshot and handleAction both read DungeonExpansionCompatibility.gateRank(gate), then use that actual rank for assessSolo. The original fixture creates its unchanged Gallery through GateOpener.openAt with DungeonRank.S.",
+    "projection_owner": "GateAssessmentMixin injects at buildSnapshot RETURN. GateAssessmentService.project changes only the public gateRank/rank labels and assessment fields, after the native solo decision and power/fee computation.",
+    "deterministic_original": "The unchanged initialAssessment(UUID,seed,actualRank) method extracted from the exact source returns5 for original CI gate01096bae-8249-464b-857c-1096f78dded9, seed9, actualS6, on eight repeated reads.",
+    "assessment_source_sha256": "84d025f66226e6e397fddea3b823d39d5fa9b5a31eb6c5850111b61380c36bc5",
+    "extracted_method_sha256": "cdc4bf2c6d0ea7b9aee10c35950bfeb959f119291d92d98741fbc0fea3a5737d",
+    "existing_native_contract": "NativeSocietyWorldEventGameTests already asserts that a public underestimate preserves the actual gate rank and native fee/power requirements, repeated inspection does not reroll it, and only genuine native confirmActiveEntry field-verifies it.",
+    "no_missing_pre_entry_input": "The normal public scanner reads the existing estimate. Only confirmedEntry after the original native occupancy/entry commit can correct it; adding an inspection before stat investment would not fix the wrong owner comparison."
+  },
+  "correction": {
+    "java": "verifyOrdinarySGate requires the same original live/tracked Gate's authoritative DungeonExpansionCompatibility.gateRank to equal6. It no longer treats a public provisional label as actual S identity.",
+    "admission_record_schema": 2,
+    "display_preserved": "gate_rank remains the raw original snapshot value. New native_gate_rank and native_gate_rank_source name the actual admission owner; assessment_state remains separate. No display or assessment is changed or rerolled.",
+    "host": "Requires integer native_gate_rank6 from the named original native owner. Raw provisional display5 or6 is checked independently; unprojected/field-verified display must equal6. Initial/final pre-entry display and assessment must match.",
+    "preserved": [
+      "Same original Gate UUID, native opener/dungeon, actor, actual S6, hunter S6, non-National ordinary route and live/native ownership guards.",
+      "Original target power21000, solo threshold42000 and native soloAllowed decision.",
+      "Initial390-point bank, at most39 native ten-point Strength inputs, exact point/stat conservation, first-qualification stopping rule and unchanged HP/MP/resources/claims/session/inventory.",
+      "Every original input, case/template, deadline, enemy, paid-fatal requirement and saved-return requirement."
+    ],
+    "production_gate_and_assessment_changed": false,
+    "extra_inspection_or_input": false,
+    "resource_or_stat_grant": false,
+    "native_success_claimed": false
+  },
+  "verification": {
+    "focused_python": "All6 tests in tests/test_alpha2_shared_monarch.py pass, including the existing resource/input/source controls.",
+    "new_counterfeit_controls": "Accepts nativeS6/publicA5 without modifying the record. Rejects nativeA5/publicS6 and every tested non-S native rank, invalid native rank type, missing/wrong native owner, legacy display-only schema, pre-entry display rewrite, and a false field-verification of the A estimate.",
+    "direct_javac": "JDK21, --release21, -proc:none, -J-Xmx192m, explicit Journey source and prepared pinned classpath: passed,5 classes.",
+    "gradle_launched": false,
+    "native_launched": false,
+    "independent_review": "candidate_review approved the exact source/host/control diff, independently passed all6 focused Python tests, and found no blocker in native-rank ownership, unchanged display, resource/admission/input guards or counterfeit rejection.",
+    "changed_sources_sha256": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java": "499ab219903f9fa4d9ff839e447107fa477bf25a95c01a1f536f9b8fe4632e15",
+      "tools/run_alpha2_shared_monarch.py": "16c3b5f63c04ac27644241214a87c944736870c55a3ac76dbb1a39b6c7efb158",
+      "tests/test_alpha2_shared_monarch.py": "d2bd4b909e1a4b19ac5b31a4ae0207c79bc2225be46c7d5a3f20144e3a5da219"
+    }
+  },
+  "separate_god_finding": "Shared GOD open() has the same public gateRank==9 comparison. Actual9 can legitimately project8. Reported separately and intentionally excluded from this S correction. Neither source review nor compilation qualifies actual GOD admission."
+}

@@ -49,14 +49,15 @@ def s_admission(actor,identity='frost'):
              'resources':{'health':20,'max_health':20,'absorption':0,'level':150,'previous_level':150,'xp':0,
                           'mana_capacity':19000,'mana_balance':19000,'native_mana':19000,'gold':0,'food':20,'saturation':5},
              'power':40910,'solo_allowed':False,'target_power':21000,'gate_rank':6,'hunter_rank_score':6,
-             'native_power_requirement':True,'national_level':False}
+             'native_gate_rank':6,'native_gate_rank_source':'DungeonExpansionCompatibility.gateRank',
+             'assessment_state':'PROVISIONAL','native_power_requirement':True,'national_level':False}
     final=deepcopy(initial);final.update({'points':310,'power':42140,'solo_allowed':True});final['stats']['strength']=230
     gate=str(uuid.uuid4())
     inputs=[{'sequence':i,'native_tick':100,'button':0,'amount':10,'loaded_position':[100,80,100],
              'points_before':390-10*i,'points_after':380-10*i,'strength_before':150+10*i,'strength_after':160+10*i,
              'power_before':powers[i],'power_after':powers[i+1],'solo_before':False,'solo_after':i==7,
              'other_native_state_and_owners_unchanged':True} for i in range(8)]
-    return {'schema':1,'scope':'original_native_available_points_for_ordinary_s_entry','identity':identity,'actor':actor,
+    return {'schema':2,'scope':'original_native_available_points_for_ordinary_s_entry','identity':identity,'actor':actor,
             'gate':gate,'maximum_inputs':39,'initial':initial,'inputs':inputs,'final':final,'active_gate_after_native_entry':gate}
 
 
@@ -129,6 +130,31 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
         for console in ('',negative,line+'\n'+line,line.replace('42140','42141')):
             with self.assertRaises(ValueError):runner.admission_console(console,row)
         self.assertEqual(row,runner.admission_console(negative+'\n'+line,row))
+
+    def test_native_s_identity_is_independent_of_the_original_provisional_display(self):
+        actor=str(uuid.uuid4());row=s_admission(actor,'plague')
+        for state in ('initial','final'):row[state]['gate_rank']=5
+        before=deepcopy(row)
+        self.assertEqual(row,runner.validate_s_admission(row,'plague',actor))
+        self.assertEqual(before,row,'Validation cannot upgrade or reroll the public A estimate')
+        for state in ('initial','final'):
+            for native_rank in (1,5,7,9,6.0,'6',None):
+                bad=s_admission(actor,'plague');bad[state]['native_gate_rank']=native_rank
+                self.assertEqual(6,bad[state]['gate_rank'])
+                with self.subTest(state=state,native_rank=native_rank):
+                    with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+            for key in ('native_gate_rank','native_gate_rank_source'):
+                bad=s_admission(actor,'plague');bad[state].pop(key)
+                with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+            bad=s_admission(actor,'plague');bad[state]['native_gate_rank_source']='public_snapshot'
+            with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        bad=deepcopy(row);bad['schema']=1
+        with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        bad=deepcopy(row);bad['final']['gate_rank']=6
+        with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        for state in ('initial','final'):
+            bad=deepcopy(row);bad[state]['assessment_state']='FIELD_VERIFIED'
+            with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
 
     def test_earned_journey_requires_every_distinct_return_exact_native_files_and_same_actor_god_observation(self):
         # Example bytes exercise host rejection only. They cannot be used as

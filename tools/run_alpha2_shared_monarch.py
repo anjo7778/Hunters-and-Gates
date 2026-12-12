@@ -32,6 +32,10 @@ PAID_ATTACKS={'destruction':'monarch_destruction_breath','frost':'monarch_frost_
               'iron_body':'monarch_iron_manifestation','creation':'monarch_creation_construct',
               'void':'monarch_void_domain'}
 SUPPORTING=(
+    'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java',
+    'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
+    'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
+    'addon/build.gradle',
     'addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java',
@@ -128,7 +132,7 @@ def ordinary_s_power(stats: dict) -> int:
 
 
 def validate_s_admission(row: object,identity: str,actor: str) -> dict:
-    require(isinstance(row,dict) and row.get('schema')==1
+    require(isinstance(row,dict) and row.get('schema')==2
             and row.get('scope')=='original_native_available_points_for_ordinary_s_entry'
             and row.get('identity')==identity and row.get('actor')==actor and row.get('maximum_inputs')==39,
             'Original same-actor S readiness must retain its bounded native input scope')
@@ -145,15 +149,25 @@ def validate_s_admission(row: object,identity: str,actor: str) -> dict:
                 and state['points']>=0 and isinstance(state.get('resources'),dict)
                 and set(state['resources'])==resource_keys and all(finite(v) and v>=0 for v in state['resources'].values()),
                 'Native S input observations must retain every bounded stat, bank and resource')
-        require(state.get('gate_rank')==6 and state.get('hunter_rank_score')==6
+        require(type(state.get('native_gate_rank')) is int and state['native_gate_rank']==6
+                and state.get('native_gate_rank_source')=='DungeonExpansionCompatibility.gateRank'
+                and state.get('hunter_rank_score')==6
                 and state.get('native_power_requirement') is True and state.get('national_level') is False
                 and state.get('target_power')==21000 and type(state.get('power')) is int
                 and state['power']==ordinary_s_power(state['stats'])
                 and state.get('solo_allowed') is (state['power']>=42000),
                 'Unchanged original ordinary S power assessment is mandatory')
+        # Native admission owns actual rank. The existing public assessment
+        # intentionally under-reports some fresh gates until real entry.
+        require(type(state.get('gate_rank')) is int
+                and ((state.get('assessment_state')=='PROVISIONAL' and state['gate_rank'] in (5,6))
+                     or (state.get('assessment_state') in ('','FIELD_VERIFIED') and state['gate_rank']==6)),
+                'The original public estimate cannot replace or fabricate the native S Gate')
     require(initial['points']==390 and initial['stats']==stats and initial['solo_allowed'] is False
             and final['solo_allowed'] is True and initial['resources']==final['resources'],
             'Readiness spends the original bank only and preserves every other observed resource')
+    require(initial['gate_rank']==final['gate_rank'] and initial['assessment_state']==final['assessment_state'],
+            'Pre-entry stat inputs cannot reroll or rewrite the original public gate assessment')
     resources=initial['resources']
     require(resources['level']==resources['previous_level']==150 and resources['gold']==0
             and resources['mana_capacity']==resources['mana_balance']==resources['native_mana']==19000

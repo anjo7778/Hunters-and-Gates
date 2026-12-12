@@ -24,7 +24,102 @@ merely because it contains the earlier source.
 
 ## Current source and remaining gates
 
-### Latest local verification
+### Confirmed native settings and current baseline
+
+The original Plague replay on local `a84b3ae89b6d065834c9559cf66ae848ad730f7a`,
+tree `93baf6009aeb10243826216c53f103ca7581b1cf`, confirms configured and actual
+native view/simulation distances **10/10**. The original neighboring guards
+now tick. The distinct-source negative clears them, reaches the original
+Cerberus body and performs its intended unpaid fatal input at driver age 1,760.
+Its bounded observation confirms one nested physical death followed by a second
+native notification when the outer hurt resumes on the already-dead body.
+The old fixture overwrites the original nested event and incorrectly requires
+one notification. That assertion still fails before its original no-credit
+checks, so no paid-fatal negative pass is claimed.
+
+The complete inventory remains **1/4 passed, three failed**, zero errors/skips;
+Java exits 3 and Gradle exits 1. Positive and reused-source cases both still
+expire at age 662 with only the infection objective, without the required
+same-target Brood assist. All 37 source hashes match the clean tested source.
+All three original S admissions pass the new strict schema-2 host validation,
+with actual native ranks, conserved finite points and unchanged resources.
+See the [complete a84 original record](verification/alpha2-plague-a84b3ae-original.json).
+The combined build on that source passes in 22 seconds with 320 holders and
+fresh configured GameTest compilation; its JVM task is **up to date**, not a
+new 1,868-case execution. The 15 focused host/evidence checks actually run and
+pass. See the [build record](verification/alpha2-build-a84b3ae-original.json).
+
+At uploaded `19a8cf7`, the full native-class regression is **1,290/1,291 passed**;
+Frost now passes in that full run, while native NPC tournament damage fails.
+The separate powers configuration has the same 1,291 case identities but fails
+Wind instead; legacy-wallet configuration is **1,410/1,411**, also failing Wind.
+These are separate outcomes. Alpha 1's 170 focused legacy class cases pass,
+while its normal native component inventory is **77/78**, with a 500-tick
+civilian-walking timeout. Rendered and installed Alpha 1 jobs pass. See the
+[configuration-specific original baseline](verification/alpha2-baseline-19a8cf7-original.json).
+
+The current uploaded Sans workflow passes eight of nine jobs. Its actual first
+Job journey still fails: the native actor dies with 7,700 MP retained and 45
+original enemies alive in the final periodic observation. The new movement
+trace records that all 16 sampled straight prefixes reached the clearance-gain
+stop at one sampled moment. Those finite samples do not prove that no supported
+escape route exists. No replacement planner or completed Job claim follows
+from this diagnosis. See the [current original First Job record](verification/alpha2-first-job-19a8cf7-original.json).
+
+### Pre-correction native evidence
+
+Uploaded `19a8cf7342aacaa112defaa7c7b28eeac18b3b3c` has tree
+`a8b8b7e05b97ef8df60f8241612a93eff1533588`, identical to local `b1d81e7`.
+Its Alpha 2 foundation, controlled progression/Authority and native Monarch
+selection jobs pass. All seven original shared journeys still fail. The
+complete Last Judgment inventory is **29/32 passed, three failed**, with no
+errors or skips. Home relogin and the prior Partial-prerequisite JOIN failure
+now pass, but the standalone paid Partial case fails at its original 6,000-tick
+limit with its boss still alive. The longer continuation stops at returned
+Authority probe step 3; the other Complete case stops at Gate coordination in
+phase 3. Neither reaches the earlier phase-5 stall, so this run does not resolve
+that older failure. A separate continuation records a real paid fatal and saved
+Partial return; it does not substitute for the failing standalone case. See the
+[complete original Last Judgment record](verification/alpha2-last-judgment-19a8cf7-original.json).
+
+The same uploaded Plague inventory is **1/4 passed, three failed**. Its
+reused-source negative encounters a legitimate public A estimate of an actual
+native S gate, while the distinct-source negative reaches the boss and then
+fails its original native-death event guard. Frost is **1/2 passed** and its
+positive still expires at the original encounter bound. These original results
+are retained in the [Plague/Frost CI record](verification/alpha2-shared-19a8cf7-plague-frost-original.json).
+
+The complete diagnostic replay at local `6a8891361dcee2e79316939a3957f4a2dd74489e`,
+tree `6d78e0d9c7ee22a80c1e79e27d0b7aecd224f7c1`, is also **1/4 passed, three
+failed**, with every original case present, Java exit 3 and Gradle launcher
+exit 1. All 33 prepared source hashes match the clean worktree and committed
+blobs. Its new read-only observations establish an actual bootstrap defect:
+the native test server reports view and simulation distances **0**, and original
+nearby guards in adjoining chunks remain loaded and tracked but do not tick.
+In the reentrant negative, the last guard's body counter stays at 654 and its
+hurt/immunity timers remain 10/20 while the actor advances to 18,027 ticks.
+The original 18,000-tick encounter then expires. Both other expedition cases
+fail same-target brood assistance at 1/2 goals. The positive infected target
+itself does tick, so the frozen-neighbor observation does not establish the
+cause of every failed brood interaction. See the
+[complete diagnostic record](verification/alpha2-plague-6a88913-retry-original.json).
+
+The earlier attempt on that same `6a88913` source exited Java 137 before the
+first batch and produced no XML or actor observations. Its cause is not proved;
+it remains an inconclusive process termination, separate from the completed
+retry. See the [original termination record](verification/alpha2-plague-6a88913-137-original.json).
+
+The continued admission corrections now distinguish authoritative native gate
+rank from the deliberately provisional public estimate for S and GOD entry.
+The raw display is retained, with the original native power, licence, finite
+point bank, resource and input requirements. The S evidence schema rejects a
+counterfeit actual A/public S gate. A separate bounded death-sequence diagnostic
+retains the original negative assertions while recording nested and outer
+native notifications. None of these changes establishes a new earned journey.
+The next bootstrap correction applies the existing native server properties
+before levels are created; it must receive its own original native replay.
+
+### Earlier local build verification
 
 Local `505cf8d6c3d8acc85c62c65bacb5a1a48c5a1ef2`, tree
 `8738a9b9004118513e66cb0a62561d82a5532344`, passed the combined production,
@@ -86,7 +181,7 @@ mismatched-profile refusal controls. Its original 392 JVM XML files contain
 Survival, rendered play or the advanced campaign. See the
 [original installed foundation record](verification/alpha2-foundation-61e9fb3-original.json).
 
-### Latest original replays and continued candidates
+### Earlier original replays and continued candidates
 
 The uploaded checkpoint `61e9fb3e4ac7fc2b885c8ca689019c01987d5a70` has tree
 `80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d`, identical to local

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source_commit": "6a8891361dcee2e79316939a3957f4a2dd74489e",
+  "source_tree": "6d78e0d9c7ee22a80c1e79e27d0b7aecd224f7c1",
+  "original_run": "20261212T014151226192Z-0f204889",
+  "status": "inconclusive_process_terminated_before_first_batch",
+  "native_java_exit": 137,
+  "gradle_launcher_exit": 1,
+  "host_failure": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-last-judgment-world/gametest-results.xml'",
+  "required_cases": [
+    "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+    "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+    "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+    "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal"
+  ],
+  "completed_case_results": 0,
+  "xml_present": false,
+  "actor_observations_present": false,
+  "combat_observations_present": false,
+  "native_heap_argument": "-Xmx3G",
+  "heap_observation_scope": "generated native launch argument; not sampled maxMemory",
+  "runtime_cause_established": false,
+  "oom_established": false,
+  "interpretation": "The process was terminated before the original cases produced any evidence. Exit137 alone does not identify OOM or confirm the chunk-ticking hypothesis.",
+  "source_capture": {
+    "file": "/workspace/scratch/ddc033a4d03e/alpha2-plague-6a88913-source-capture.json",
+    "files_verified": 33,
+    "clean_worktree_and_git_blobs_matched": true
+  },
+  "original_files": [
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T014151226192Z-0f204889/prepared.json",
+      "bytes": 6666,
+      "sha256": "43502911fd15d87a191e7bb9fc78d1cf01936077c0b2b9083242523032e8d570"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T014151226192Z-0f204889/result.json",
+      "bytes": 6976,
+      "sha256": "f8907e67fbf7fd2e9cbb8bcce552e0c5c161f5c4f8a6d4959d1ca7ba6851d697"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T014151226192Z-0f204889/console.original.log",
+      "bytes": 116792,
+      "sha256": "4ab67a670fe2dfffaf7d406083ffaa8fcca2551d726b8b37bb873698471f7694"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-6a88913-replay.original.log",
+      "bytes": 627,
+      "sha256": "c10e99168a200687e670603b634ff561306caa9ada455f4125b3704303056bd4"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-plague-6a88913-source-capture.json",
+      "bytes": 13748,
+      "sha256": "a5be267e3afb4c4a410bbec75e0a0eef70e5bdb6e7a31fc2efb66f3045cdb82b"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-6a88913-resource.original.json",
+      "bytes": 1044,
+      "sha256": "5140c53e972e8f856dea7de4198e8df7b8b3bbc310ba065bb78ef4261b8b0374"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-6a88913-native-vmargs.original.txt",
+      "bytes": 3000,
+      "sha256": "4bebdf2451bd7843f7429c31286ebfcea8017001845b76fc998931036be47c38"
+    }
+  ],
+  "earned_journey_qualified": false,
+  "natural_survival_qualified": false
+}

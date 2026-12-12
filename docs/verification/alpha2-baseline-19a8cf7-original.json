@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "status": "original_failures_retained",
+  "qualification": false,
+  "observed_utc": "2026-12-12T02:14:50.403789+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_identity": {
+    "push_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "pull_request_merge_commit": "09082e9c16911ab816962c135aeefe4e9e0125c9",
+    "equal_tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+    "equal_local_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+    "github_commit_objects_verified": true,
+    "commit_metadata_urls": [
+      "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+      "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/09082e9c16911ab816962c135aeefe4e9e0125c9"
+    ],
+    "scope_note": "These are results from source19a8cf7 / equal-tree PR merge09082e9. Later local0a15fdd bootstrap changes were not present."
+  },
+  "workflows": {
+    "alpha1": {
+      "run_id": 48912807527,
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 150432218833,
+          "name": "source-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150434486174,
+          "name": "optional-society-regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150434486215,
+          "name": "native-components",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            {
+              "name": "Require original native outcomes and complete batch termination",
+              "number": 8
+            }
+          ]
+        },
+        {
+          "id": 150434486268,
+          "name": "rendered-components",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150434486324,
+          "name": "legacy-class-regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150434486325,
+          "name": "installed-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    "native_hunter_class_component": {
+      "run_id": 48912811379,
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 150432235285,
+          "name": "class-rendered-component",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235531,
+          "name": "class-component",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235683,
+          "name": "class-native-regressions",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            {
+              "name": "Run the entire original native regression inventory without a filter",
+              "number": 6
+            }
+          ]
+        }
+      ]
+    },
+    "powers": {
+      "run_id": 48912811461,
+      "status_at_metadata_read": "in_progress",
+      "conclusion_at_metadata_read": null,
+      "selected_completed_baseline_jobs": [
+        {
+          "id": 150432234578,
+          "name": "currency-economy / legacy-wallet-with-bank",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            {
+              "name": "Run unchanged Phase 4 native payments with the bank and all nine food mods installed",
+              "number": 6
+            }
+          ]
+        },
+        {
+          "id": 150432234593,
+          "name": "npc-locomotion-smoke / rendered-npc-locomotion",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432234691,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            {
+              "name": "Test native System integration in a disposable game world",
+              "number": 20
+            },
+            {
+              "name": "Require exactly one genuine God acquisition and original saved receipts",
+              "number": 22
+            }
+          ]
+        },
+        {
+          "id": 150432234710,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            {
+              "name": "Require current successful client evidence",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 150432234831,
+          "name": "native-staff / native-staff-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432234860,
+          "name": "food-economy / rendered-food",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432234947,
+          "name": "food-economy / native-food (all-food-mods)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235047,
+          "name": "food-economy / native-food (food-without-society)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235109,
+          "name": "currency-economy / native-credits (lightman-phase4-services)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235216,
+          "name": "legacy-save-migration / native-legacy-save (ubuntu-latest, Linux)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235228,
+          "name": "currency-economy / native-credits (lightman-without-society)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235236,
+          "name": "currency-economy / native-credits (lightman-with-society)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235246,
+          "name": "currency-economy / rendered-credits",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235301,
+          "name": "legacy-save-migration / native-legacy-save (windows-latest, Windows)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 150432235422,
+          "name": "food-economy / native-food (no-food-mods)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ],
+      "excluded_scope": "City/modern expansion jobs were not investigated or counted as Alpha1/Alpha2 baseline success. The still-running unrelated job does not change these completed job results."
+    }
+  },
+  "xml_configurations": [
+    {
+      "configuration": "full_native_class",
+      "workflow_run": 48912811379,
+      "job_id": 150432235683,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912811379/job/150432235683",
+      "checkout_commit": "09082e9c16911ab816962c135aeefe4e9e0125c9",
+      "tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+      "archive": {
+        "artifact_id": 16589823093,
+        "artifact_name": "hunter-class-native-regressions-09082e9c16911ab816962c135aeefe4e9e0125c9-1",
+        "artifact_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16589823093",
+        "workflow_run": 48912811379,
+        "original_zip": "/tmp/alpha2-ci-review-original/19a8cf7-native-class-regressions.original.zip",
+        "bytes": 660732,
+        "sha256": "c50340bbc82be9d4f6fcf91d3ec669bdf405535462b97ffbdfe905fefb1f6fed",
+        "github_digest_matches": true
+      },
+      "xml": {
+        "zip_entry": "gametest-results.xml",
+        "preserved_path": "/tmp/alpha2-ci-review-original/19a8cf7-class.original.xml",
+        "bytes": 157323,
+        "sha256": "15e9806277a9a886513674d1de81c39225ba83a77c534550e8f19bdbe77b9593"
+      },
+      "result": {
+        "tests": 1291,
+        "passed": 1290,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "unique_case_identities": 1291,
+        "case_inventory_sha256": "19d8eaece13662f65b83cbab4a6a36e2d92406ac845b13c2c5fbff616b3168de",
+        "case_inventory_encoding": "sorted classname TAB name, one per line, UTF-8 with final newline"
+      },
+      "failed_cases": [
+        {
+          "name": "normalnativeaidealsrealdamagetoitsdrawnopponent",
+          "classname": "huntersgates:empty",
+          "type": "failure",
+          "message": "(12287992, -60, -8955597) Normal ticking native AI must produce actual attributed damage, beyond target assignment; event=RUNNING; matches=[pending]; ticking=9/9; NPC 86a474a0 alive=true removed=false profileStatus=ACTIVE presenceMatches=true anchored=true sameLoadedBody=true position=(1.2287991519081686E7, -58.0, -8955547.56695583) health=40.0 noGravity=false ground=true intent=STRAFE license=ACTIVE equipment=; NPC f7170e33 alive=true removed=false profileStatus=ACTIVE presenceMatches=true anchored=true sameLoadedBody=true position=(1.2287993320818687E7, -58.0, -8955548.7360937) health=40.0 noGravity=false ground=true intent=PROBE license=ACTIVE equipment=; playerPosition=(1.22879925E7, -58.0, -8955537.5) playerEquipment=",
+          "text": null
+        }
+      ],
+      "frost_original_case": {
+        "name": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+        "passed": true
+      }
+    },
+    {
+      "configuration": "powers_full_native",
+      "workflow_run": 48912811461,
+      "job_id": 150432234691,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912811461/job/150432234691",
+      "checkout_commit": "09082e9c16911ab816962c135aeefe4e9e0125c9",
+      "tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+      "archive": {
+        "artifact_id": 16590965215,
+        "artifact_name": "huntersgates-test-results-09082e9c16911ab816962c135aeefe4e9e0125c9",
+        "artifact_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16590965215",
+        "workflow_run": 48912811461,
+        "original_zip": "/tmp/alpha2-ci-review-original/19a8cf7-powers-test-results.original.zip",
+        "bytes": 2818846,
+        "sha256": "6024cf66cb7edd16eab93198dfdc709225d71767d1ca57e4fbe098fdb0c25bb9",
+        "github_digest_matches": true
+      },
+      "xml": {
+        "zip_entry": "gametest-world/gametest-results.xml",
+        "preserved_path": "/tmp/alpha2-ci-review-original/19a8cf7-powers.original.xml",
+        "bytes": 158295,
+        "sha256": "b1c8e135390eb87d162d28442246009265def9e0aeca19095f626fc845dcdd1b"
+      },
+      "result": {
+        "tests": 1291,
+        "passed": 1290,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "unique_case_identities": 1291,
+        "case_inventory_sha256": "19d8eaece13662f65b83cbab4a6a36e2d92406ac845b13c2c5fbff616b3168de",
+        "case_inventory_encoding": "sorted classname TAB name, one per line, UTF-8 with final newline"
+      },
+      "failed_cases": [
+        {
+          "name": "huntersgates:family_npc_wind",
+          "classname": "huntersgates:formation_arena",
+          "type": "failure",
+          "message": "(4711636, -60, 5776643) Native cast window must become available: wind_2 eligible=true admitted=true removed=false noAi=false fatigue=0 family=Optional[com.huntersandgates.power.PowerFamily@37b008] target_valid=true aim=(0.9998875189399582, 0.014998315508576648, 0.0) los=true ray_end=(4711653.5, -56.25999999046326, 5776644.5) eye=(4711639.5, -56.47000002861023, 5776644.5) target_eye=(4711653.5, -56.25999999046326, 5776644.5) target=Husk['Husk'/7549, l='ServerLevel[Test Level]', x=4711653.50, y=-58.00, z=5776644.50] position=(4711639.5, -58.0, 5776644.5) native_state=Optional[NativePowerState[hunterId=[UUID], familyId=fire, globalReadyAt=0, readyAt={}, earnedMastery=TRANSCENDENT, portfolio=PowerPortfolio[primary=, families={}, fusions={}, controls={}, revision=0]]] original_movement_preparation={before_original_begin={world_tick=400123, position=(4711639.5, -58.0, 5776644.5), native_class=Ranger, resolved_class=RANGER, passenger=false, target=[UUID], TAG_INTENT=8:\"HOLD_DISTANCE\", TAG_INTENT_UNTIL=4:400149L, TAG_TARGET_ID=8:\"[UUID]\", TAG_DEST_X=6:4711639.141113003d, TAG_DEST_Y=6:-58.0d, TAG_DEST_Z=6:5776646.518009964d, TAG_NEXT_THINK=4:400137L, TAG_LAST_MOVE_COMMAND=4:400117L}, ability=wind_2, ready=false, after_original_tick={world_tick=400123, position=(4711639.5, -58.0, 5776644.5), native_class=Ranger, resolved_class=RANGER, passenger=false, target=[UUID], TAG_INTENT=8:\"HOLD_DISTANCE\", TAG_INTENT_UNTIL=4:400155L, TAG_TARGET_ID=8:\"[UUID]\", TAG_DEST_X=6:4711639.141113003d, TAG_DEST_Y=6:-58.0d, TAG_DEST_Z=6:5776646.518009964d, TAG_NEXT_THINK=4:400143L, TAG_LAST_MOVE_COMMAND=4:400123L}, ranger_slipstream=true}",
+          "text": null
+        }
+      ],
+      "frost_original_case": {
+        "name": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+        "passed": true
+      }
+    },
+    {
+      "configuration": "alpha1_legacy_classes",
+      "workflow_run": 48912807527,
+      "job_id": 150434486324,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912807527/job/150434486324",
+      "checkout_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+      "tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+      "archive": {
+        "artifact_id": 16589399284,
+        "artifact_name": "alpha1-legacy-classes-19a8cf7342aacaa112defaa7c7b28eeac18b3b3c-1",
+        "artifact_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16589399284",
+        "workflow_run": 48912807527,
+        "original_zip": "/tmp/alpha2-ci-review-original/19a8cf7-alpha1-legacy-classes.original.zip",
+        "bytes": 81361,
+        "sha256": "956651e3384616c91397428439cc3eb19c527e11b74597efbf181ecc3fbe16e4",
+        "github_digest_matches": true
+      },
+      "xml": {
+        "zip_entry": "addon/build/gametest-world/gametest-results.xml",
+        "preserved_path": "/tmp/alpha2-ci-review-original/19a8cf7-legacy.original.xml",
+        "bytes": 21785,
+        "sha256": "ed8cc28a67f35e78af8db821ec518a24ebf412b4b8af087d15419f52d8a76143"
+      },
+      "result": {
+        "tests": 170,
+        "passed": 170,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unique_case_identities": 170,
+        "case_inventory_sha256": "bcedee2812b39bf7887fc55b547d55d3ee2aa1a913f233146922613c85f7ce0f",
+        "case_inventory_encoding": "sorted classname TAB name, one per line, UTF-8 with final newline"
+      },
+      "failed_cases": [],
+      "strict_host_receipt": {
+        "zip_entry": "test-results/alpha1/legacy-classes.json",
+        "preserved_path": "/tmp/alpha2-ci-review-original/19a8cf7-alpha1-legacy-classes.receipt.original.json",
+        "bytes": 11770,
+        "sha256": "dbbb818e3ada61d1031263510de9bf17695e4021c5bd5e16290ff99b72badb8a",
+        "source": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+        "status": "passed",
+        "qualification": false,
+        "scope": "Focused native class component only; full regression, rendered, transit and release gates remain required",
+        "native_cases": 170
+      }
+    },
+    {
+      "configuration": "legacy_wallet_with_bank_and_food",
+      "workflow_run": 48912811461,
+      "job_id": 150432234578,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912811461/job/150432234578",
+      "checkout_commit": "09082e9c16911ab816962c135aeefe4e9e0125c9",
+      "tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+      "archive": {
+        "artifact_id": 16589953569,
+        "artifact_name": "currency-preserved-legacy-09082e9c16911ab816962c135aeefe4e9e0125c9",
+        "artifact_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16589953569",
+        "workflow_run": 48912811461,
+        "original_zip": "/tmp/alpha2-ci-review-original/19a8cf7-legacy-wallet.original.zip",
+        "bytes": 74614,
+        "sha256": "60b3898bffc3040656875117a737020d0f20ba216ac94a373d56541ba513c662",
+        "github_digest_matches": true
+      },
+      "xml": {
+        "zip_entry": "addon/build/gametest-food-world/gametest-results.xml",
+        "preserved_path": "/tmp/alpha2-ci-review-original/19a8cf7-wallet.original.xml",
+        "bytes": 173774,
+        "sha256": "6d05b083b4c30e76b22bcb359910da3671da83bb5ed7f6133bcc969dedc4cd6f"
+      },
+      "result": {
+        "tests": 1411,
+        "passed": 1410,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "unique_case_identities": 1411,
+        "case_inventory_sha256": "a1f69d1133884551689011bb6dc11ce897b134e557d9267ca1c551dc96b4b623",
+        "case_inventory_encoding": "sorted classname TAB name, one per line, UTF-8 with final newline"
+      },
+      "failed_cases": [
+        {
+          "name": "huntersgates:family_npc_wind",
+          "classname": "huntersgates:formation_arena",
+          "type": "failure",
+          "message": "(-10116382, -60, 12661618) Native cast window must become available: wind_2 eligible=true admitted=true removed=false noAi=false fatigue=0 family=Optional[com.huntersandgates.power.PowerFamily@37b008] target_valid=true aim=(0.9998875189399582, 0.014998315508576648, 0.0) los=true ray_end=(-1.01163645E7, -56.25999999046326, 1.26616195E7) eye=(-1.01163785E7, -56.47000002861023, 1.26616195E7) target_eye=(-1.01163645E7, -56.25999999046326, 1.26616195E7) target=Husk['Husk'/7921, l='ServerLevel[Test Level]', x=-10116364.50, y=-58.00, z=12661619.50] position=(-1.01163785E7, -58.0, 1.26616195E7) native_state=Optional[NativePowerState[hunterId=c9cb57e3-c52a-4148-903d-eed565ab94d2, familyId=fire, globalReadyAt=0, readyAt={}, earnedMastery=TRANSCENDENT, portfolio=PowerPortfolio[primary=, families={}, fusions={}, controls={}, revision=0]]] original_movement_preparation={before_original_begin={world_tick=496376, position=(-1.01163785E7, -58.0, 1.26616195E7), native_class=Ranger, resolved_class=RANGER, passenger=false, target=78469fb3-9fdf-491f-b4e2-4df0bd08c535, TAG_INTENT=8:\"HOLD_DISTANCE\", TAG_INTENT_UNTIL=4:496402L, TAG_TARGET_ID=8:\"78469fb3-9fdf-491f-b4e2-4df0bd08c535\", TAG_DEST_X=6:-1.0116374930427104E7d, TAG_DEST_Y=6:-58.0d, TAG_DEST_Z=6:1.2661629572546372E7d, TAG_NEXT_THINK=4:496390L, TAG_LAST_MOVE_COMMAND=4:496370L}, ability=wind_2, ready=false, after_original_tick={world_tick=496376, position=(-1.01163785E7, -58.0, 1.26616195E7), native_class=Ranger, resolved_class=RANGER, passenger=false, target=78469fb3-9fdf-491f-b4e2-4df0bd08c535, TAG_INTENT=8:\"HOLD_DISTANCE\", TAG_INTENT_UNTIL=4:496408L, TAG_TARGET_ID=8:\"78469fb3-9fdf-491f-b4e2-4df0bd08c535\", TAG_DEST_X=6:-1.0116374930427104E7d, TAG_DEST_Y=6:-58.0d, TAG_DEST_Z=6:1.2661629572546372E7d, TAG_NEXT_THINK=4:496396L, TAG_LAST_MOVE_COMMAND=4:496376L}, ranger_slipstream=true}",
+          "text": null
+        }
+      ],
+      "frost_original_case": {
+        "name": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+        "passed": true
+      }
+    }
+  ],
+  "alpha1_native_components": {
+    "configuration": "alpha1_normal_native_components",
+    "workflow_run": 48912807527,
+    "job_id": 150434486215,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912807527/job/150434486215",
+    "checkout_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+    "archive": {
+      "artifact_id": 16589742965,
+      "artifact_name": "alpha1-native-19a8cf7342aacaa112defaa7c7b28eeac18b3b3c-1",
+      "artifact_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16589742965",
+      "workflow_run": 48912807527,
+      "original_zip": "/tmp/alpha2-ci-review-original/19a8cf7-alpha1-native.original.zip",
+      "bytes": 46185951,
+      "sha256": "023161990dec8a1afbb7ec7fec44fc607c11fc9a3a77c643e325fcfeed01fe9a",
+      "github_digest_matches": true
+    },
+    "summary": {
+      "zip_entry": "addon/build/alpha1-native/8511bbc3-f0ad-4747-b38a-cdc7bc39e99d/alpha1-native-summary.json",
+      "preserved_path": "/tmp/alpha2-ci-review-original/19a8cf7-alpha1-native.summary.original.json",
+      "bytes": 49621,
+      "sha256": "01454e62cc5e484f4103292526fa6ac0fb33ec404d6dbe8b8b3ef8c19574cde4"
+    },
+    "native_result": {
+      "status": "failed",
+      "cases": 78,
+      "passed": 77,
+      "failed": 1,
+      "started_cases": 78,
+      "done_cases": 78,
+      "finished_batches": 78,
+      "batches": 78,
+      "failed_cases": [
+        {
+          "name": "nativewalkingkeepsobservedanddistantciviliancustody",
+          "required": true,
+          "started": true,
+          "done": true,
+          "passed": false,
+          "failed": true,
+          "runtime_ms": 25043,
+          "error": "net.minecraft.gametest.framework.GameTestTimeoutException: Didn't succeed or fail within 500 ticks"
+        }
+      ]
+    },
+    "scope": "original native component fixtures in normal Alpha 1; not natural survival, whole-process reopen or rendered acceptance",
+    "component_only": true,
+    "profile": "alpha1-awakening-v1",
+    "native_environment": {
+      "seed": 9,
+      "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator"
+    },
+    "job_log_observations": {
+      "gradle": "BUILD SUCCESSFUL in 8m 55s; 18 actionable tasks: 18 executed",
+      "runner": "HG_ALPHA1_NATIVE_FINISHED: failed; 77 of 78 original cases passed",
+      "host_verifier_failure": "ValueError: Native component did not finish successfully within its declared scope",
+      "host_exit_code": 1,
+      "interpretation": "Successful Gradle process did not mean every component passed. The original summary and strict host verifier reported the one native timeout."
+    }
+  },
+  "interpretation": {
+    "full_class": "1290/1291 original cases passed. Tournament actual attributed NPC damage is the sole remaining failure in this run; Frost passed. The strict full-class job remains failed.",
+    "powers": "Build and JVM unit-test step succeeded. The original full native inventory was1290/1291 with the Wind native cast-window failure. The authentic God acquisition step was skipped after that failure; its require-evidence step also failed. The separate NPC Aegis acquisition and required original custody/route/cadence evidence steps succeeded.",
+    "legacy_wallet": "The bank/all-food compatibility run was1410/1411, with the same Wind cast-window case failing. Its later strict wallet requirement step was skipped; this is not an accepted wallet compatibility pass.",
+    "alpha1": "The focused170 legacy-class cases and strict verifier passed, while normal native components had the distinct500-tick civilian-custody walking timeout. Source/build, optional-Society, rendered components and installed candidate jobs succeeded.",
+    "rendered_client": "The separate powers rendered-client job failed its require-current-success evidence step after the client launch/exercise step succeeded. No further root cause or artifact qualification was inferred.",
+    "not_combined": "Counts from different jobs/configurations are reported separately. No combined green suite, release qualification, native cause attribution, or later-source pass is claimed.",
+    "no_cause_claim": "The Wind fixture passed in the separate full-class run but failed in the powers and legacy-wallet configurations. The retained observations do not establish why. Tournament ticking9/9 is the fixture observation, not proof that every native AI path was correct."
+  },
+  "review_activity": {
+    "changes_to_source": false,
+    "java_javap_gradle_native_launched": false,
+    "remote_reruns": false,
+    "whole_world_extraction": false,
+    "download_policy": "Five authenticated archives, each individually below50MB; original ZIPs retained. Only selected XML and JSON entries were copied."
+  }
+}

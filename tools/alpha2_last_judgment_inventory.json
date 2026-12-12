@@ -68,6 +68,8 @@
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java",
     "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+    "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
     "addon/build.gradle",
     "tools/run_alpha2_last_judgment.py",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionProbe.java",

@@ -8,6 +8,7 @@ import com.huntersandgates.monarch.god.gametest.NativeGodCompatibilityProbe;
 import com.huntersandgates.monarch.god.gametest.NativeGodCompatibilityProbe.Route;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.power.*;
+import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import fr.saruki.slrdungeons.api.DungeonRank;
 import fr.saruki.slrdungeons.compat.solocraft.GateOpener;
@@ -184,9 +185,13 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         h.assertTrue(gates.size()==1,"Exactly one original GOD gate");gate=gates.getFirst();
         gate.mobInteract(p,InteractionHand.MAIN_HAND);
         var snapshot=GateEntryManager.buildSnapshot(p,gate,"");
+        int nativeGateRank=DungeonExpansionCompatibility.gateRank(gate);
         System.out.println("HG_SHARED_GOD_ENTRY "+new GsonBuilder().create().toJson(
-                Map.of("identity",identity,"actor",p.getUUID(),"snapshot",snapshot.toString())));
-        h.assertTrue(snapshot.getBoolean("soloAllowed")&&snapshot.getInt("gateRank")==9&&snapshot.getInt("hunterRankScore")==6,
+                Map.of("identity",identity,"actor",p.getUUID(),"snapshot",snapshot.toString(),
+                        "native_gate_rank",nativeGateRank,"native_gate_rank_source","DungeonExpansionCompatibility.gateRank",
+                        "reported_gate_rank",snapshot.getInt("gateRank"),"assessment_state",snapshot.getString("assessmentState"))));
+        // The provisional public estimate is independent of native GOD entry.
+        h.assertTrue(snapshot.getBoolean("soloAllowed")&&nativeGateRank==9&&snapshot.getInt("hunterRankScore")==6,
                 "The surviving player must satisfy actual GOD solo admission without a permit or power bypass: "+snapshot);
         GateEntryManager.handleAction(p,gate.getStringUUID(),"solo");
         h.assertTrue(p.getPersistentData().hasUUID("hs_active_gate")

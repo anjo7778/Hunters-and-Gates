@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "kind": "authenticated-original-ci-first-job-failed-replay",
+  "status": "failed",
+  "accepted": false,
+  "source_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+  "source_tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+  "equal_tree_local_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+  "source_tree_provenance": "Parent authenticated CI record alpha2-shared-19a8cf7-plague-frost-original.json; the local base tree and the selected prepared-source hashes were independently checked for this record.",
+  "workflow": {
+    "run_id": 48912807842,
+    "job_id": 150432221054,
+    "job_name": "components (journey-native-job)",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912807842",
+    "conclusion": "failure"
+  },
+  "artifact": {
+    "id": 16589266404,
+    "name": "sans-ranged-journey-native-job-19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "bytes": 20964236,
+    "sha256": "bb1d4d4cd79f9bfe5f1893823cede42a59422e6890b66e51049b2a21752a5b31",
+    "download_sha256_matches_github_digest": true,
+    "original_zip_local_path": "/tmp/alpha2-ci-review-original/19a8cf7-first-job.original.zip"
+  },
+  "original_files": {
+    "sans-ranged-journey-native-job/host-result.json": {
+      "sha256": "620146087942d127157f2b1634dfb49d049689193e0e003508127df9368f4826",
+      "bytes": 844
+    },
+    "sans-ranged-journey-native-job/seed-result.json": {
+      "sha256": "d77b7324361adafd1e0d965e7b66e4085deb7ee3634826985961a2658754ab0c",
+      "bytes": 2184
+    },
+    "sans-ranged-journey-native-job/seed-console.log": {
+      "sha256": "07a936650ff26336c4b2e16824bde47257dc15780f7f9f2db4e59e1171fa0a24",
+      "bytes": 58801
+    },
+    "sans-ranged-journey-native-job/adopted-result.json": {
+      "sha256": "192cfb9ce82ce7fc6e03db81dc4d70189bee5275ad099946e47d605cee42c6e2",
+      "bytes": 1337121
+    },
+    "sans-ranged-journey-native-job/adopted-console.log": {
+      "sha256": "93e97701db635110894346bb96ea564ef022e790fc67e2ed49db46bc787c4a2d",
+      "bytes": 60834
+    },
+    "sans-ranged-journey-native-job/prepared-source.json": {
+      "sha256": "abdb3527f88e4345c7e22bc1f6b04452fb55f79e81596a3d8d9156db4a1d2093",
+      "bytes": 1820790
+    }
+  },
+  "selected_source_matches": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSansRangedJourneyServer.java": {
+      "sha256": "e153a6e7c6c23d96fed63c7363d69e32e8d6a70711421892843fdb95628944e2",
+      "prepared_source_matches_local_base_and_current_root": true
+    },
+    "tools/run_sans_native_journey.py": {
+      "sha256": "472cb01ef29c3ae4b604646b39b5d90275ff563b3f1f4ca47630806509ef93aa",
+      "prepared_source_matches_local_base_and_current_root": true
+    },
+    "addon/build.gradle": {
+      "sha256": "e4dfbdac73ccf1f2d14be53f85f64c0de2600fc52338e5b66783506705aa54fb",
+      "prepared_source_matches_local_base_and_current_root": true
+    },
+    "addon/dependencies.lock.json": {
+      "sha256": "f6fd71c4627bcaf679f0d6b03765e47e72b2dc3335085a3c7fb35073fb543fe7",
+      "prepared_source_matches_local_base_and_current_root": true
+    },
+    "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": {
+      "sha256": "6c1057c5c55487808b008f8615c8bcba3668ed28ba1ad745eca556acd5edd416",
+      "prepared_source_matches_local_base_and_current_root": true
+    }
+  },
+  "host": {
+    "schema": 1,
+    "status": "failed",
+    "source": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "run": "59add90c-f34d-4097-a0b8-cc30c4317db3",
+    "processes": [
+      {
+        "stage": "seed",
+        "timed_out": false,
+        "pid": 10384,
+        "exit_code": 0,
+        "wall_seconds": 21.968203273,
+        "log_sha256": "07a936650ff26336c4b2e16824bde47257dc15780f7f9f2db4e59e1171fa0a24",
+        "native_player_sha256": "1921ad92f6edd98841745c804360ee39ab1a786fde6d8be331f19be7c07d1ff4"
+      },
+      {
+        "stage": "adopted",
+        "timed_out": false,
+        "pid": 14257,
+        "exit_code": 0,
+        "wall_seconds": 99.18027848500003,
+        "log_sha256": "93e97701db635110894346bb96ea564ef022e790fc67e2ed49db46bc787c4a2d"
+      }
+    ],
+    "development": "beginner",
+    "scenario": "native-job",
+    "failure": "Actual native Sans assertions failed adopted"
+  },
+  "seed_status": "passed",
+  "adopted_status": "failed",
+  "original_failure": "java.lang.AssertionError: Original native job actor must remain an ordinary living survival body",
+  "observed": {
+    "owner": "6071fc63-31da-3c1b-a57d-1dadfd490a70",
+    "player_ticks_at_failure": 1586,
+    "last_incoming_damage_native_tick": 1609,
+    "last_ordinary_input_native_tick": 1608,
+    "mana_at_failure": 7700.0,
+    "last_recorded_live_original_bodies": 45,
+    "last_periodic_observation_native_tick": 1601,
+    "quest_points_at_last_periodic_observation": 0,
+    "required_points_at_last_periodic_observation": 50,
+    "selection_pending_at_last_periodic_observation": false,
+    "native_basic_inputs": 31,
+    "paid_class_projectiles": 5,
+    "paid_domains": 3,
+    "positive_paid_receipt_amount_total": 3520,
+    "paid_useful_outcomes": 98,
+    "paid_damage": 723.0899741649628,
+    "actual_pose_start_plans": 10,
+    "retained_retreat_inputs": 52,
+    "crowded_escape_inputs": 63,
+    "final_owner_position": {
+      "x": 4120.375544696407,
+      "y": 98.0,
+      "z": 4106.638069161441
+    },
+    "native_connection_registered": true,
+    "native_current_listener": true,
+    "all_eight_last_observed_targets_entity_ticking": true,
+    "last_incoming_damage": {
+      "native_tick": 1609,
+      "amount": 3.0,
+      "type": "magic_beast",
+      "source": "entity.sololeveling.d_knight_1:635ec35f-f5f9-4bba-930e-51a424d292a8",
+      "direct": "entity.sololeveling.d_knight_1:635ec35f-f5f9-4bba-930e-51a424d292a8",
+      "health_before": 1.4980392,
+      "actual_position": {
+        "x": 4120.375544696407,
+        "y": 98.0,
+        "z": 4106.638069161441
+      }
+    },
+    "last_incoming_native_route": "AbstractArrow.onHitEntity -> ServerPlayer.hurt -> native BeforePlayerHurtProcedure -> observed magic_beast hurt",
+    "health_checkpoints": [
+      {
+        "tick": 1421,
+        "hp": 66.5,
+        "mp": 8930.0
+      },
+      {
+        "tick": 1461,
+        "hp": 26.346506,
+        "mp": 7700.0
+      },
+      {
+        "tick": 1581,
+        "hp": 15.7348385,
+        "mp": 7700.0
+      },
+      {
+        "tick": 1601,
+        "hp": 1.4980392,
+        "mp": 7700.0
+      }
+    ],
+    "selected_native_basic_target_health_observations": [
+      {
+        "native_tick": 1163,
+        "skill": "Flame Weaving",
+        "target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+        "target_health": 72.45,
+        "native_cooldown_after": 9,
+        "mana_before": 10250.0,
+        "mana_after": 10250.0
+      },
+      {
+        "native_tick": 1175,
+        "skill": "Flame Weaving",
+        "target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+        "target_health": 67.45,
+        "native_cooldown_after": 9,
+        "mana_before": 10250.0,
+        "mana_after": 10250.0
+      },
+      {
+        "native_tick": 1518,
+        "skill": "Flame Weaving",
+        "target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+        "target_health": 20.949997,
+        "native_cooldown_after": 9,
+        "mana_before": 7700.0,
+        "mana_after": 7700.0
+      },
+      {
+        "native_tick": 1530,
+        "skill": "Flame Weaving",
+        "target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+        "target_health": 15.949997,
+        "native_cooldown_after": 9,
+        "mana_before": 7700.0,
+        "mana_after": 7700.0
+      },
+      {
+        "native_tick": 1542,
+        "skill": "Flame Weaving",
+        "target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+        "target_health": 7.449997,
+        "native_cooldown_after": 9,
+        "mana_before": 7700.0,
+        "mana_after": 7700.0
+      },
+      {
+        "native_tick": 1554,
+        "skill": "Flame Weaving",
+        "target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+        "target_health": 2.449997,
+        "native_cooldown_after": 9,
+        "mana_before": 7700.0,
+        "mana_after": 7700.0
+      }
+    ]
+  },
+  "walk_decisions": {
+    "observed_count": 6,
+    "retained_count": 6,
+    "retained_byte_bound": 189085,
+    "original_limits": {
+      "route_prefix_cells": 32,
+      "candidate_directions": 16,
+      "retention": "latest_sampled_decisions",
+      "bodies_per_row": 64,
+      "serialized_bytes": 196608,
+      "sample_spacing_ticks": 20,
+      "rows": 12
+    },
+    "rows": [
+      {
+        "native_tick": 1186,
+        "reason": "visible_threat_cleared_route",
+        "origin": {
+          "x": 4126.640318660479,
+          "y": 98.0,
+          "z": 4107.521502336793
+        },
+        "planner": "none",
+        "selected_travel": 0.0,
+        "reused_retreat_goal": false,
+        "route_length_before_clear": 6,
+        "route_age_ticks": 2,
+        "candidate_stop_counts": {},
+        "candidate_accepted_prefix_travel_counts": {},
+        "route_prefix_before_clear": [
+          {
+            "x": 4126,
+            "y": 98,
+            "z": 4107
+          },
+          {
+            "x": 4125,
+            "y": 98,
+            "z": 4107
+          },
+          {
+            "x": 4124,
+            "y": 98,
+            "z": 4107
+          },
+          {
+            "x": 4123,
+            "y": 98,
+            "z": 4107
+          },
+          {
+            "x": 4123,
+            "y": 98,
+            "z": 4108
+          },
+          {
+            "x": 4123,
+            "y": 98,
+            "z": 4109
+          }
+        ],
+        "cleared_route_target": "8e15d772-062b-433f-b28d-58beb9647130",
+        "visible_movement_target": "e7a3d349-f2fc-4686-adf0-dce56c3b2376"
+      },
+      {
+        "native_tick": 1426,
+        "reason": "selected_prefix_at_most_two_steps",
+        "origin": {
+          "x": 4117.667847924927,
+          "y": 98.0,
+          "z": 4101.437008724844
+        },
+        "planner": "crowded_escape",
+        "selected_travel": 0.28,
+        "reused_retreat_goal": false,
+        "route_length_before_clear": 0,
+        "route_age_ticks": 233,
+        "candidate_stop_counts": {
+          "loaded_support_or_collision": 8,
+          "no_clearance_gain": 8
+        },
+        "candidate_accepted_prefix_travel_counts": {
+          "0.0": 13,
+          "0.28": 3
+        }
+      },
+      {
+        "native_tick": 1446,
+        "reason": "selected_prefix_at_most_two_steps",
+        "origin": {
+          "x": 4118.0900957289705,
+          "y": 98.0,
+          "z": 4101.70810356782
+        },
+        "planner": "crowded_escape",
+        "selected_travel": 0.28,
+        "reused_retreat_goal": false,
+        "route_length_before_clear": 0,
+        "route_age_ticks": 253,
+        "candidate_stop_counts": {
+          "no_clearance_gain": 16
+        },
+        "candidate_accepted_prefix_travel_counts": {
+          "0.0": 15,
+          "0.28": 1
+        }
+      },
+      {
+        "native_tick": 1526,
+        "reason": "selected_prefix_at_most_two_steps",
+        "origin": {
+          "x": 4118.163151804757,
+          "y": 98.0,
+          "z": 4106.703547866489
+        },
+        "planner": "retained_retreat",
+        "selected_travel": 0.5600000000015106,
+        "reused_retreat_goal": true,
+        "route_length_before_clear": 0,
+        "route_age_ticks": 333,
+        "candidate_stop_counts": {},
+        "candidate_accepted_prefix_travel_counts": {}
+      },
+      {
+        "native_tick": 1566,
+        "reason": "selected_prefix_at_most_two_steps",
+        "origin": {
+          "x": 4118.989408965366,
+          "y": 98.0,
+          "z": 4107.639173570173
+        },
+        "planner": "retained_retreat",
+        "selected_travel": 0.5599999999985709,
+        "reused_retreat_goal": true,
+        "route_length_before_clear": 0,
+        "route_age_ticks": 373,
+        "candidate_stop_counts": {},
+        "candidate_accepted_prefix_travel_counts": {}
+      },
+      {
+        "native_tick": 1586,
+        "reason": "selected_prefix_at_most_two_steps",
+        "origin": {
+          "x": 4117.309480418499,
+          "y": 98.0,
+          "z": 4107.643363593462
+        },
+        "planner": "crowded_escape",
+        "selected_travel": 0.28,
+        "reused_retreat_goal": false,
+        "route_length_before_clear": 0,
+        "route_age_ticks": 393,
+        "candidate_stop_counts": {
+          "loaded_support_or_collision": 12,
+          "no_clearance_gain": 4
+        },
+        "candidate_accepted_prefix_travel_counts": {
+          "0.0": 15,
+          "0.28": 1
+        }
+      }
+    ]
+  },
+  "interpretation": [
+    "At native tick 1446, all 16 sampled straight prefixes reached the existing clearance-gain stop; 15 accepted no step and one accepted 0.28 blocks before its second-step refusal. This does not prove a geometric trap, a continuous local minimum, or absence of another supported trajectory. The separate original body observations establish that nearby targets were entity-ticking.",
+    "The samples at ticks 1426 and 1586 additionally contain original loaded-support-or-collision refusals. That combined reason does not identify which subcondition failed, and no saved geometry reconstruction or new planner execution is claimed.",
+    "The recorded route-clear row at tick 1186 proves a visibility-triggered cancellation of a six-cell route. It does not prove that retaining this route would have escaped or survived.",
+    "The actor lost substantial health during the crowd episode and later native arrows and melee. The final incoming source is an original D_Knight_1 arrow at tick 1609. Incoming observations are not summed as actual damage because native hurt resistance and other native processing remain authoritative.",
+    "Original free basics had native 9-tick cooldown, no MP debit, and declining health on selected archer bodies. The record does not establish universal hit success or attribute every observed health decrement exclusively to a free basic.",
+    "No proven malformed input, missing native tick owner, exhausted MP bank, or successful replacement trajectory follows from these originals. The next controller decision requires a defensible ordinary supported trajectory policy; no planner or gameplay change accompanies this record."
+  ],
+  "unproven": [
+    "Original Igris victory",
+    "Original subsequent 50-kill phase",
+    "Six real replacement chambers",
+    "Native final Judgment selection and claim",
+    "Separate reopened process",
+    "Ordinary human Survival acceptance",
+    "A successful First Job trajectory correction"
+  ],
+  "scope": "Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.",
+  "changes_and_validation": {
+    "code_changes": false,
+    "controller_changes": false,
+    "enemy_resource_deadline_or_guard_changes": false,
+    "java_javap_gradle_or_native_launched_for_review": false,
+    "checks": "GitHub artifact metadata/digest, original member hashes, JSON parsing and selected source hashes only. Current existing walking diagnostics were exercised by this failed CI run.",
+    "independent_review": "judge_review matched the tick/resource/payment/body and candidate-stop observations to the originals; finite-sample wording was narrowed to avoid claiming a geometric trap or absence of another supported trajectory."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "diagnostic_candidate_no_native_replay",
+  "scope": "Observe the original nested unpaid hurt and death notifications without changing either negative's native inputs or assertions.",
+  "base_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+  "original_ci_failure": {
+    "source_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "equal_tree_local_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+    "source_tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+    "workflow_run": 48912807670,
+    "artifact_id": 16590517068,
+    "artifact_sha256": "641a477133385e63a83d39483f6d696a482896a78b48edde8b6d648b13f60b4c",
+    "archive_hash_rechecked": true,
+    "run": "alpha2-shared-monarch/plague/20261212T012701084114Z-f7fd3f3d",
+    "case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+    "console_sha256": "e1e0a06d327c62979304c56f45621872bb05ad0e73b8a1b01158c1b24748c343",
+    "xml_sha256": "043eaaf3a010ec5665ff5112352a16b7458179ee85521e91bcc1bf0cd07a3888",
+    "result_sha256": "b5eaa510be7eddf17b4fef96b858fdfa66ccbbbdb35b647c147947232851b7b9",
+    "actor": "d127bc5e-04e8-41e2-86c3-0bfc63f62fbf",
+    "attempt": "cf71b01b-05ed-4de7-a47d-984b0bb1e43b",
+    "instance": "5af25b1a-c3d9-47ae-8363-e248b8bd15d4",
+    "boss": "bf9f3164-9094-418d-bd47-919f0314a544",
+    "failed_original_assertion": "The unpaid death remains the single original uncanceled native death",
+    "source_location": "NativeSharedMonarchDamageSequenceGameTests.java:134",
+    "observed_progress": "The original instance completed and the console recorded Cerberus Lv70's native death. The case reached the post-injection guard, rather than the earlier guard-wave timeout.",
+    "saved_statistics": {
+      "entry": "runtime/world/stats/d127bc5e-04e8-41e2-86c3-0bfc63f62fbf.json",
+      "sha256": "122929284be580a1eb01248ef694bc9672fac0640ca9816d13b05d8a9ba04c4d",
+      "cerberus_kills": 1,
+      "demon_knight_kills": 2,
+      "total_mob_kills": 3,
+      "successful_diamond_sword_uses": 28
+    },
+    "limits": [
+      "The compound assertion does not identify the false operand. Original native notification count, source-object equality and cancellation states are not retained.",
+      "One recorded Cerberus kill does not imply exactly one LivingDeathEvent notification.",
+      "The later three-tick paid-fatal, DEFEAT, Fragment and saved-return rejection assertions were not reached. This original case is not qualified."
+    ]
+  },
+  "pinned_native_source": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "source_archive": "sourcesWithNeoForge_0acb08d9414cea742306e77b2086b732d25ceb5f_output.zip",
+    "members": {
+      "net/minecraft/world/entity/LivingEntity.java": "1bbe1b37d6f73eadefdcdfe6f5822106e410fbc80d20c163a4eb5feefb317731",
+      "net/neoforged/neoforge/common/CommonHooks.java": "6239d5436eed6a6f8631a3029a6a4e8408bb7ee28295ea2d9bb3df814bfb88d2",
+      "net/neoforged/neoforge/event/entity/living/LivingDeathEvent.java": "9a54e3c7f7fa1b4dc49d9df7aef6f10ce8296c75719b74e32d5482ed3b7f75e0",
+      "net/neoforged/neoforge/event/entity/living/LivingDamageEvent.java": "c7f6d3d4d730c99bb55f5079232c9017c87fb4e4b5c9e78a1eb3999c45a94fe1"
+    },
+    "slr_jar": "SLR1.3.3.jar",
+    "slr_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "cerberus_class_sha256": "e4851e7946c35b7b3b7d7b068a762e1385cad0d23bcb1c8127eb20f96f4dbe7f",
+    "method_ordering": [
+      "LivingEntity.actuallyHurt changes health and then invokes CommonHooks.onLivingDamagePost; CommonHooks posts a new LivingDamageEvent.Post synchronously.",
+      "The original fixture injects its one nested unpaid body.hurt from that Post callback. Its already-existing immediate assertions require an accepted hurt, zero health, a noncanceled death event with the exact nested source, and no new receipt or debit.",
+      "After the callback returns, the outer LivingEntity.hurt resumes and checks isDeadOrDying. If health is zero and no totem protects the entity, it calls die again with the outer source.",
+      "LivingEntity.die invokes CommonHooks.onLivingDeath before checking !isRemoved() && !dead. CommonHooks posts a new LivingDeathEvent each time. The dead guard protects native kill/loot processing, not notification count.",
+      "Pinned CerberusEntity.die delegates to Monster.die and then removes boss-bar viewers; it adds no early dead guard.",
+      "The existing negative listener increments deathEvents and overwrites originalDeath for every matching notification. A second outer notification can therefore change both the stored source and the count while the physical boss remains dead."
+    ],
+    "interpretation": "The pinned sources prove this double-notification path is possible for the authored reentrant input. They do not independently retain the original CI event sequence or establish which assertion operand failed there."
+  },
+  "diagnostic_candidate": {
+    "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java",
+    "observations": [
+      "Before the existing nested hurt, in its existing incoming/death callbacks, after the nested call returns, immediately before the unchanged death guard, and before owned cleanup.",
+      "Actual callback counts, native/world/driver clocks, the existing injecting flag, accepted nested-hurt return, health/absorption/alive/removed/deathTime/hurtTime/invulnerableTime/pose.",
+      "The already-existing protected LivingEntity.dead boolean, read by one fixed local reflection lookup; unavailable access is explicit and never changes native state.",
+      "Exact source == outerSource and source == nestedSource booleans, original actor identity, initial and final event cancellation states, and every original death-guard operand.",
+      "System.identityHashCode values are labeled hints only. The exact reference comparisons supply source identity evidence.",
+      "Whether the original later credit assertions were reached. No replacement assertion or inferred negative pass is emitted."
+    ],
+    "bounds": {
+      "sequence_rows": 16,
+      "retained_original_death_events": 8,
+      "diagnostic_file_maximum_bytes": 65536,
+      "files_per_original_negative": 1,
+      "file_mode": "CREATE_NEW"
+    },
+    "output": "shared-monarch-evidence/plague/damage-sequence-<exact-original-case>.original.json",
+    "cleanup": "The diagnostic runs before the existing listener unregistration and Journey close. Those original cleanup actions remain in finally. Runtime and IO observation errors are explicit and cannot qualify the case.",
+    "preserved": [
+      "All eleven original assertions, including deathEvents == 1 and originalDeath.getSource() == nestedSource, are byte-identical.",
+      "Both exact original cases, templates, deadlines, scheduling, S admission, Journey controller, resources and original boss selection.",
+      "Exactly one original nested body.hurt with the unchanged amount and source expression, the original receipt watcher, and the original listener priorities and receive-canceled choices.",
+      "The original three-tick rejection checks for paid fatal, DEFEAT, Fragment, returned discovery and Authority.",
+      "No production source, admission/lease/permission getter, chunk ticket, movement, damage retry, event cancellation, health or resource write is added."
+    ]
+  },
+  "verification": {
+    "original_assertions_compared": 11,
+    "all_original_assertions_unchanged": true,
+    "original_generator_and_run_code_unchanged": true,
+    "one_original_nested_hurt_expression_unchanged": true,
+    "independent_review": "judge_review: no blocker; unchanged input/assertions/listener priorities, read-only body/source/event observations, bounded output and finally-owned cleanup verified.",
+    "direct_compilation": "JDK 21, -J-Xmx192m, --release 21, -proc:none, empty sourcepath, prepared pinned classpath, explicit changed Negative source only: passed; three class files, no compiler warnings.",
+    "compiler_output_directory": "/tmp/alpha2-unpaid-death-direct-__8aafjs",
+    "gradle_launched": false,
+    "native_launched": false,
+    "native_failure_cause_claimed": false,
+    "native_success_claimed": false
+  }
+}

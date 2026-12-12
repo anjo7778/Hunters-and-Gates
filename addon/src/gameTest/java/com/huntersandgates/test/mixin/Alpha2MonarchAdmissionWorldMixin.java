@@ -7,6 +7,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.WorldLoader;
+import net.minecraft.server.dedicated.DedicatedServerProperties;
+import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
@@ -21,6 +23,27 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(GameTestServer.class)
 abstract class Alpha2MonarchAdmissionWorldMixin {
     private static boolean enabled(){return Boolean.getBoolean("huntersgates.alpha2MonarchAdmissionTests");}
+
+    /** Main already owns this original properties file. The framework's bare
+     * PlayerList otherwise leaves both distances at Java's zero default before
+     * ServerLevel constructs its native chunk managers. Apply the same two
+     * public setters used by DedicatedPlayerList to this original list, before
+     * any level or actor exists; ordinary GameTest profiles remain unchanged. */
+    @ModifyArg(method="initServer",at=@At(value="INVOKE",
+            target="Lnet/minecraft/gametest/framework/GameTestServer;setPlayerList(Lnet/minecraft/server/players/PlayerList;)V"),index=0)
+    private PlayerList huntersgates$originalNativePlayerDistances(PlayerList original){
+        if(!enabled())return original;
+        var properties=DedicatedServerProperties.fromFile(original.getServer().getFile("server.properties"));
+        int previousView=original.getViewDistance(),previousSimulation=original.getSimulationDistance();
+        original.setViewDistance(properties.viewDistance);
+        original.setSimulationDistance(properties.simulationDistance);
+        System.out.println("HG_ALPHA2_NATIVE_PLAYER_LIST_SETTINGS "+new com.google.gson.Gson().toJson(java.util.Map.of(
+                "schema",1,"properties_file","server.properties","properties_owner","DedicatedServerProperties.fromFile",
+                "configured_view_distance",properties.viewDistance,"configured_simulation_distance",properties.simulationDistance,
+                "previous_view_distance",previousView,"previous_simulation_distance",previousSimulation,
+                "actual_view_distance",original.getViewDistance(),"actual_simulation_distance",original.getSimulationDistance())));
+        return original;
+    }
 
     @ModifyExpressionValue(method="lambda$create$1",at=@At(value="FIELD",
             target="Lnet/minecraft/world/level/levelgen/presets/WorldPresets;FLAT:Lnet/minecraft/resources/ResourceKey;"))

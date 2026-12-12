@@ -31,6 +31,12 @@ CONTRIBUTED='addon/src/gameTest/java/com/huntersandgates/test/MonarchVesselSelec
 JUDGMENT='addon/src/gameTest/java/com/huntersandgates/test/Alpha2JudgmentAdmissionGameTests.java'
 CONFIGURED='addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchAdmissionGameTests.java'
 PROFILE_FILE='profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml'
+BOOTSTRAP_SOURCES=(
+    'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java',
+    'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
+    'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
+    'addon/build.gradle',
+)
 METHOD=re.compile(r'@GameTest\([^)]*\)\s+public\s+static\s+void\s+(\w+)\s*\(')
 GENERATED=re.compile(r'new TestFunction\("[^\"]+","([^\"]+)"')
 PROFILE=re.compile(r'HG_ALPHA2_MONARCH_ADMISSION_PROFILE alpha2=(true|false) fresh=(true|false) shared=(\d+) ranged=(\d+) mode=([A-Z_]+)')
@@ -75,6 +81,7 @@ def inventory(root: Path=ROOT) -> tuple[dict[str,list[str]],dict[str,str]]:
             and all(re.fullmatch(r'huntersgates:[a-z][a-z0-9_]*',name) for name in configured),'Invalid native case identity')
     hashes[CONFIGURED]=digest(root/CONFIGURED)
     hashes[PROFILE_FILE]=digest(root/PROFILE_FILE)
+    hashes.update({path:digest(root/path) for path in BOOTSTRAP_SOURCES})
     return {PHASES[0]:sorted(cases),PHASES[1]:configured},hashes
 
 

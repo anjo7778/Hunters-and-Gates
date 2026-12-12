@@ -14,6 +14,7 @@ import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.progression.FamilyProgress;
 import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.release.Alpha1Profile;
+import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import fr.saruki.slrdungeons.api.DungeonRank;
 import fr.saruki.slrdungeons.compat.solocraft.GateOpener;
@@ -21,12 +22,14 @@ import fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat;
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
@@ -34,6 +37,12 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.*;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
@@ -136,6 +145,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         return new BlockPos(36_000+ordinal*256,80,36_000+component*256);
     }
     static final class Journey implements AutoCloseable {
+        private static final java.lang.reflect.Field EXISTING_ENTITY_DATA=existingEntityDataField();
         private static final NativeOreTrial.Trial GALLERY=NativeOreTrial.trials().stream()
                 .filter(t->t.rank()==ProceduralDungeonRank.S).findFirst().orElseThrow();
         final GameTestHelper h;final String identity,family,caseName;final BlockPos galleryOrigin;
@@ -147,6 +157,24 @@ public final class NativeSharedMonarchJourneyGameTests {
         final Set<String> historicalResearch;final long startNanos=System.nanoTime();
         Kind kind=Kind.DISCOVERY;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god;
         int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed,failureEvidenceAttempted;
+        final List<Map<String,Object>> firstCombatObservations=new ArrayList<>();
+        final Deque<Map<String,Object>> recentCombatObservations=new ArrayDeque<>();
+        List<MonarchAuthorityJourney.Paid> observedLessons=List.of();List<LivingEntity> lastObservedTargets=List.of();
+        LivingEntity lastObservedTarget;MonarchAuthorityTrials.Observation lastCombatObservation;
+        int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
+        String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
+        boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
+        Map<String,Object> lastMeleeInput=Map.of();
+        final Map<UUID,LivingEntity> broodCandidates=new LinkedHashMap<>();
+        final List<Map<String,Object>> firstBroodEvents=new ArrayList<>();
+        final Deque<Map<String,Object>> recentBroodEvents=new ArrayDeque<>();
+        final IdentityHashMap<DamageSource,Integer> broodSources=new IdentityHashMap<>();
+        long broodEventCount,broodOversizeRows,broodUnretainedCandidateCallbacks,broodReplacedCandidateCallbacks;
+        boolean broodEventsRegistered,broodEventsWritten;String broodEventError="";
+        final Consumer<LivingIncomingDamageEvent> broodIncoming=e->observeBroodEvent("incoming_lowest",e,e.getEntity(),e.getSource(),(double)e.getAmount(),e.isCanceled());
+        final Consumer<LivingDamageEvent.Post> broodPost=e->observeBroodEvent("damage_post_lowest",e,e.getEntity(),e.getSource(),(double)e.getNewDamage(),null);
+        final Consumer<LivingDeathEvent> broodDeath=e->observeBroodEvent("death_lowest",e,e.getEntity(),e.getSource(),null,e.isCanceled());
+        final Consumer<EntityLeaveLevelEvent> broodLeave=e->{if(e.getEntity() instanceof LivingEntity body)observeBroodEvent("leave_level",e,body,null,null,null);};
 
         Journey(GameTestHelper h,String identity){this(h,identity,true);}
         Journey(GameTestHelper h,String identity,boolean positiveComponent){
@@ -204,9 +232,17 @@ public final class NativeSharedMonarchJourneyGameTests {
             System.out.println((positiveComponent?"HG_ALPHA2_SHARED_MONARCH_START ":"HG_ALPHA2_SHARED_MONARCH_NEGATIVE_START ")+new com.google.gson.Gson().toJson(Map.of(
                     "identity",identity,"alpha2",true,"fresh",true,"shared",1,"ranged",1,"mode","LIVING_WORLD","seed",9,
                     "start",starting())));
+            if(identity.equals("plague")){
+                broodEventsRegistered=true;
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,LivingIncomingDamageEvent.class,broodIncoming);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,broodPost);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,LivingDeathEvent.class,broodDeath);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,broodLeave);
+            }
             }catch(RuntimeException|Error failure){
                 // Construction precedes the result listener. Release only this
                 // original disposable actor/scope if its starting checks fail.
+                removeBroodObservers();
                 try{f.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
                 throw failure;
             }
@@ -288,7 +324,7 @@ public final class NativeSharedMonarchJourneyGameTests {
             h.assertTrue(ordinarySAdmission.isEmpty()&&state.SkillPoints==390&&state.Strength==150,
                     "The first ordinary S admission uses only the unchanged historical available point bank");
             verifyOrdinarySGate(snapshot);
-            ordinarySAdmission.put("schema",1);ordinarySAdmission.put("scope","original_native_available_points_for_ordinary_s_entry");
+            ordinarySAdmission.put("schema",2);ordinarySAdmission.put("scope","original_native_available_points_for_ordinary_s_entry");
             ordinarySAdmission.put("identity",identity);ordinarySAdmission.put("actor",p.getStringUUID());
             ordinarySAdmission.put("gate",gate.getStringUUID());ordinarySAdmission.put("maximum_inputs",39);
             ordinarySAdmission.put("initial",sAdmissionState(snapshot));ordinarySAdmission.put("inputs",inputs);
@@ -333,7 +369,9 @@ public final class NativeSharedMonarchJourneyGameTests {
         void verifyOrdinarySGate(CompoundTag snapshot){
             h.assertTrue(gate!=null&&gate.isAlive()&&!gate.isRemoved()&&p.serverLevel().getEntity(gate.getUUID())==gate
                             &&snapshot.getBoolean("valid")&&gate.getStringUUID().equals(snapshot.getString("gateKey"))
-                            &&snapshot.getInt("gateRank")==6&&snapshot.getInt("hunterRankScore")==6
+                            // The public snapshot may intentionally underestimate
+                            // an unentered gate. Native solo entry uses this owner.
+                            &&DungeonExpansionCompatibility.gateRank(gate)==6&&snapshot.getInt("hunterRankScore")==6
                             &&!snapshot.getBoolean("nationalLevel")&&snapshot.getBoolean("soloPowerRequirement")
                             &&snapshot.getLong("targetPower")==21_000,
                     "Only the unchanged original ordinary S Gate and native power requirement own this assessment: "+snapshot);
@@ -343,13 +381,16 @@ public final class NativeSharedMonarchJourneyGameTests {
             copy.remove("Strength");copy.remove("SkillPoints");return copy;
         }
         Map<String,Object> sAdmissionState(CompoundTag snapshot){
-            var state=f.state();return Map.of("points",state.SkillPoints,
+            var state=f.state();var row=new LinkedHashMap<String,Object>(Map.of("points",state.SkillPoints,
                     "stats",Map.of("strength",state.Strength,"vitality",state.Vitality,"intelligence",state.Intelligence,
                             "speed",state.Speed,"perception",state.perception,"durability",state.Durability),
                     "resources",sAdmissionResources(),"power",snapshot.getLong("hunterPower"),
                     "solo_allowed",snapshot.getBoolean("soloAllowed"),"target_power",snapshot.getLong("targetPower"),
                     "gate_rank",snapshot.getInt("gateRank"),"hunter_rank_score",snapshot.getInt("hunterRankScore"),
-                    "native_power_requirement",snapshot.getBoolean("soloPowerRequirement"),"national_level",snapshot.getBoolean("nationalLevel"));
+                    "native_power_requirement",snapshot.getBoolean("soloPowerRequirement"),"national_level",snapshot.getBoolean("nationalLevel")));
+            row.put("native_gate_rank",DungeonExpansionCompatibility.gateRank(gate));
+            row.put("native_gate_rank_source","DungeonExpansionCompatibility.gateRank");
+            row.put("assessment_state",snapshot.getString("assessmentState"));return row;
         }
         Map<String,Object> sAdmissionResources(){
             var state=f.state();return Map.ofEntries(Map.entry("health",p.getHealth()),Map.entry("max_health",p.getMaxHealth()),
@@ -382,6 +423,7 @@ public final class NativeSharedMonarchJourneyGameTests {
             LivingEntity selected=targets.getFirst();
             if(goal!=null&&goal.targetReference()>=0){var id=prior.get(goal.targetReference()).target();
                 selected=targets.stream().filter(t->t.getUUID().equals(id)==goal.sameTarget()).findFirst().orElse(selected);}
+            observeCombat(observation,prior,targets,selected);
             face(selected.getEyePosition());
             String manifest=manifestation();
             if(goal==null){
@@ -416,7 +458,10 @@ public final class NativeSharedMonarchJourneyGameTests {
             case "evolution"->MonarchTechniques.EVOLUTION_MANIFESTATION;case "plague"->MonarchTechniques.PLAGUE_MANIFESTATION;
             case "iron_body"->MonarchTechniques.IRON_MANIFESTATION;case "creation"->MonarchTechniques.CREATION_MANIFESTATION;
             case "void"->MonarchTechniques.VOID_MANIFESTATION;default->throw new AssertionError(identity);};}
-        boolean transformed(String root){return PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(root);}
+        boolean transformed(String root){
+            boolean active=PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(root);
+            lastManifestation=root;lastManifestationActive=active;lastManifestationAt=age;return active;
+        }
         boolean cast(String root){
             if(age-lastCast<8||AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0)return false;
             var ability=PowerCatalog.get().abilities().get(root);h.assertTrue(ability!=null&&HunterSkills.hasLearned(p,ability.name()),"Original learned technique required: "+root);
@@ -430,8 +475,20 @@ public final class NativeSharedMonarchJourneyGameTests {
             h.assertTrue(receipts.size()<=1024,"Finite original input receipt inventory");paidMana+=receipt.paidAmount();return true;
         }
         void melee(LivingEntity target){
-            if(age-lastAttack<20||!p.canInteractWithEntity(target,0)||!p.hasLineOfSight(target))return;
-            face(target.getEyePosition());p.swing(InteractionHand.MAIN_HAND);p.attack(target);lastAttack=age;
+            meleeVisits++;lastMeleeAt=age;
+            // Keep the original short-circuit order and exactly one invocation
+            // of each native decision. The record does not retry a refused hit.
+            if(age-lastAttack<20){lastMeleeDecision="input_spacing";return;}
+            if(!p.canInteractWithEntity(target,0)){lastMeleeDecision="native_reach";return;}
+            if(!p.hasLineOfSight(target)){lastMeleeDecision="native_sight";return;}
+            lastMeleeDecision="original_attack";
+            face(target.getEyePosition());p.swing(InteractionHand.MAIN_HAND);
+            float health=target.getHealth(),absorption=target.getAbsorptionAmount(),strength=p.getAttackStrengthScale(0);
+            p.attack(target);lastAttack=age;
+            meleeInputs++;if(target.getHealth()+target.getAbsorptionAmount()<health+absorption)meleeHealthChanges++;
+            lastMeleeInput=Map.of("age",age,"target",target.getStringUUID(),"strength_before",strength,
+                    "strength_after",p.getAttackStrengthScale(0),"health_before",health,"health_after",target.getHealth(),
+                    "absorption_before",absorption,"absorption_after",target.getAbsorptionAmount());
         }
         void face(Vec3 target){
             var d=target.subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));
@@ -495,6 +552,207 @@ public final class NativeSharedMonarchJourneyGameTests {
         String status(){return "identity="+identity+" kind="+kind+" phase="+phase+" tick="+age+" health="+p.getHealth()+" mana="+HunterMana.current(p)
                 +" current="+MonarchAuthorityTrials.observe(p).orElse(null);}
         void trace(boolean terminal){if(!terminal&&age-traceAt<200)return;traceAt=age;System.out.println("HG_ALPHA2_SHARED_MONARCH_TRACE "+status());}
+        /** Retain the original controller's observations before its paid sources
+         * and temporary bodies retire. These records never admit an outcome. */
+        void observeCombat(MonarchAuthorityTrials.Observation observation,List<MonarchAuthorityJourney.Paid> prior,
+                List<LivingEntity> targets,LivingEntity selected){
+            if(!identity.equals("plague")||kind!=Kind.DISCOVERY)return;
+            lastCombatObservation=observation;lastCombatObservationAge=age;observedLessons=prior;lastObservedTargets=List.copyOf(targets);lastObservedTarget=selected;
+            if(age-combatObservationAt<20)return;
+            combatObservationAt=age;retainCombatObservation("before_original_controller_input");
+        }
+        void retainCombatObservation(String phase){
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("age",age);row.put("phase",phase);
+                row.put("native_tick",p.server.getTickCount());row.put("world_tick",p.serverLevel().getGameTime());
+                row.put("simulation_distance",p.server.getPlayerList().getSimulationDistance());
+                row.put("view_distance",p.server.getPlayerList().getViewDistance());row.put("actor",bodyObservation(p));
+                row.put("original_owner_observation",lastCombatObservation);
+                row.put("original_owner_observation_age",lastCombatObservationAge);
+                row.put("selected_original_target",lastObservedTarget==null?"":lastObservedTarget.getStringUUID());
+                row.put("original_lesson_count",observedLessons.size());row.put("original_lessons",observedLessons.stream().limit(8).toList());
+                row.put("original_targets",lastObservedTargets.stream().limit(8).map(this::bodyObservation).toList());
+                row.put("original_paid_casts",receipts.size());row.put("original_paid_mana",paidMana);
+                row.put("last_cast_age",lastCast);row.put("last_attack_age",lastAttack);
+                row.put("melee_visits",meleeVisits);row.put("melee_inputs",meleeInputs);row.put("melee_health_decreases",meleeHealthChanges);
+                row.put("last_melee_decision",lastMeleeDecision);row.put("last_melee_age",lastMeleeAt);row.put("last_melee_input",lastMeleeInput);
+                row.put("last_original_manifestation_query",Map.of("age",lastManifestationAt,"root",lastManifestation,"active",lastManifestationActive));
+                // The loaded lookup is bounded independently of matching tags.
+                // No targeting, LOS, permission/lease getter or chunk load runs.
+                // Tags identify candidates only; they never prove a paid source.
+                int[] scanned={0},matched={0};var summons=new ArrayList<Map<String,Object>>();
+                p.serverLevel().getEntities().get(net.minecraft.world.level.entity.EntityTypeTest.forClass(Entity.class),
+                        p.getBoundingBox().inflate(32),body->{
+                            if(++scanned[0]<=128&&body instanceof LivingEntity living){
+                                var data=existingEntityData(body);
+                                if(data!=null&&data.getBoolean("huntersgates_temporary_summon")
+                                        &&p.getStringUUID().equals(data.getString("huntersgates_summoner"))){
+                                    broodCandidate(living);
+                                    matched[0]++;if(summons.size()<8)summons.add(bodyObservation(living));
+                                }
+                            }
+                            return scanned[0]>=129?net.minecraft.util.AbortableIterationConsumer.Continuation.ABORT
+                                    :net.minecraft.util.AbortableIterationConsumer.Continuation.CONTINUE;
+                        });
+                row.put("loaded_scene_roots_scanned",scanned[0]);row.put("loaded_scene_complete",scanned[0]<129);
+                row.put("existing_entity_nbt_readable",EXISTING_ENTITY_DATA!=null);
+                row.put("summon_tag_candidates_seen",matched[0]);row.put("summon_tag_candidates_truncated",matched[0]>8);
+                row.put("summon_tag_candidates_not_paid_lease_proof",summons);
+                combatObservationCount++;
+                if(firstCombatObservations.size()<8)firstCombatObservations.add(row);
+                else{if(recentCombatObservations.size()>=8)recentCombatObservations.removeFirst();recentCombatObservations.addLast(row);}
+            }catch(RuntimeException diagnostic){combatObservationError=diagnostic.getClass().getName();}
+        }
+        private static java.lang.reflect.Field existingEntityDataField(){
+            try{var field=Entity.class.getDeclaredField("persistentData");return field.trySetAccessible()?field:null;}
+            catch(ReflectiveOperationException|RuntimeException unavailable){return null;}
+        }
+        private static CompoundTag existingEntityData(Entity body){
+            // Entity.getPersistentData() allocates a missing tag. Diagnostics
+            // must read the original nullable field without creating metadata.
+            if(EXISTING_ENTITY_DATA==null)return null;
+            try{return (CompoundTag)EXISTING_ENTITY_DATA.get(body);}
+            catch(IllegalAccessException unavailable){throw new IllegalStateException("Existing native entity data is unreadable",unavailable);}
+        }
+        Map<String,Object> bodyObservation(LivingEntity body){
+            var level=(net.minecraft.server.level.ServerLevel)body.level();var row=new LinkedHashMap<String,Object>();
+            row.put("id",body.getStringUUID());row.put("type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString());
+            row.put("world",level.dimension().location().toString());row.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+            row.put("chunk",List.of(body.chunkPosition().x,body.chunkPosition().z));row.put("body_ticks",body.tickCount);
+            row.put("entity_ticking",level.isPositionEntityTicking(body.blockPosition()));
+            row.put("full_chunk_present",level.getChunkSource().getChunkNow(body.chunkPosition().x,body.chunkPosition().z)!=null);
+            row.put("tracked_exact_body",level.getEntity(body.getUUID())==body);row.put("alive",body.isAlive());row.put("removed",body.isRemoved());
+            row.put("health",body.getHealth());row.put("absorption",body.getAbsorptionAmount());
+            row.put("hurt_time",body.hurtTime);row.put("invulnerable_time",body.invulnerableTime);
+            row.put("native_no_ai",body instanceof Mob mob&&mob.isNoAi());row.put("no_physics",body.noPhysics);
+            row.put("distance_squared_to_actor",body.distanceToSqr(p));return row;
+        }
+        /** Passive original notifications only. Tags identify candidates, not
+         * a paid lease. Remember exact bodies so their later removal remains
+         * observable even if native cleanup removes their original metadata. */
+        boolean broodCandidate(Entity body){
+            if(body==null)return false;
+            var original=broodCandidates.get(body.getUUID());
+            if(original!=null){if(original!=body)broodReplacedCandidateCallbacks++;return original==body;}
+            if(!(body instanceof LivingEntity living)||body.getType()!=EntityType.CAVE_SPIDER||body.level()!=p.level())return false;
+            var data=existingEntityData(body);
+            if(data==null||!data.getBoolean("huntersgates_temporary_summon")
+                    ||!p.getStringUUID().equals(data.getString("huntersgates_summoner")))return false;
+            if(broodCandidates.size()>=8){broodUnretainedCandidateCallbacks++;return false;}
+            broodCandidates.put(body.getUUID(),living);return true;
+        }
+        void observeBroodEvent(String notification,Object event,LivingEntity body,DamageSource source,Double amount,Boolean canceled){
+            if(!broodEventsRegistered||closed||kind!=Kind.DISCOVERY||body.level().isClientSide)return;
+            try{
+                boolean candidate=broodCandidate(body);
+                boolean originalTarget=observedBodies.get(body.getUUID())==body;
+                boolean ownerSource=source!=null&&(source.getEntity()==p||source.getDirectEntity()==p);
+                boolean candidateSource=source!=null&&(broodCandidate(source.getEntity())||broodCandidate(source.getDirectEntity()));
+                if(!candidate&&!(originalTarget&&(ownerSource||candidateSource)))return;
+                // Brood's delayed controller attributes native hurt to its
+                // original owner, not to the cave-spider body. This observes
+                // only the existing call path; it never requests a lease,
+                // target plan, permission, hit, or additional native input.
+                var frames=StackWalker.getInstance().walk(stream->stream.limit(65).toList());
+                boolean summonPath=false,cleanupPath=false,fatalDiscardPath=false;var path=new ArrayList<String>();
+                for(int i=0;i<Math.min(64,frames.size());i++){
+                    var frame=frames.get(i);String owner=frame.getClassName(),method=frame.getMethodName();
+                    if(owner.equals(PowerRuntime.class.getName())){
+                        summonPath|=method.equals("tickSummons");cleanupPath|=method.equals("cleanup");
+                        fatalDiscardPath|=method.equals("defeatedSummon");
+                    }
+                    if(path.size()<8&&!owner.startsWith(NativeSharedMonarchJourneyGameTests.class.getName())
+                            &&(owner.startsWith("com.huntersandgates.")||owner.startsWith("net.minecraft.world.entity.")
+                                ||owner.startsWith("net.solocraft.")||owner.startsWith("fr.saruki."))){
+                        String frameName=owner+"#"+method+":"+frame.getLineNumber();path.add(frameName.substring(0,Math.min(160,frameName.length())));
+                    }
+                }
+                if(!candidate&&!candidateSource&&!summonPath)return;
+                var row=new LinkedHashMap<String,Object>();row.put("notification_sequence",++broodEventCount);
+                row.put("notification",notification);row.put("age",age);row.put("native_tick",p.server.getTickCount());
+                row.put("world_tick",body.level().getGameTime());row.put("kind",kind.name());row.put("journey_phase",phase);
+                row.put("event_identity_hash",System.identityHashCode(event));row.put("subject",bodyObservation(body));
+                row.put("subject_is_tag_candidate",candidate);row.put("subject_is_original_encounter_body",originalTarget);
+                if(amount!=null)row.put("observed_damage",Double.isFinite(amount)?amount:amount.toString());
+                if(canceled!=null)row.put("canceled_at_lowest_listener",canceled);
+                row.put("removal_reason",body.getRemovalReason()==null?"":body.getRemovalReason().name());
+                if(source!=null){
+                    Integer sourceId=broodSources.get(source);
+                    if(sourceId==null&&broodSources.size()<64){sourceId=broodSources.size()+1;broodSources.put(source,sourceId);}
+                    String type=source.typeHolder().unwrapKey().map(key->key.location().toString()).orElse(source.getMsgId());
+                    row.put("source",Map.of("original_identity",sourceId==null?-1:sourceId,
+                            "identity_retained",sourceId!=null,"type",type.substring(0,Math.min(160,type.length())),
+                            "causing_entity",source.getEntity()==null?"":source.getEntity().getStringUUID(),
+                            "direct_entity",source.getDirectEntity()==null?"":source.getDirectEntity().getStringUUID(),
+                            "exact_original_actor",ownerSource,"candidate_body_source",candidateSource));
+                }
+                row.put("summon_controller_in_call_path",summonPath);row.put("runtime_cleanup_in_call_path",cleanupPath);
+                row.put("fatal_summon_discard_in_call_path",fatalDiscardPath);row.put("call_path",path);
+                row.put("call_path_scan_complete",frames.size()<65);
+                byte[] encoded=new com.google.gson.Gson().toJson(row).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(encoded.length>3072){broodOversizeRows++;return;}
+                if(firstBroodEvents.size()<16)firstBroodEvents.add(row);
+                else{if(recentBroodEvents.size()>=16)recentBroodEvents.removeFirst();recentBroodEvents.addLast(row);}
+            }catch(RuntimeException diagnostic){broodEventError=diagnostic.getClass().getName();}
+        }
+        void removeBroodObservers(){
+            if(!broodEventsRegistered)return;broodEventsRegistered=false;
+            // Unregister only these four original instance listeners. A
+            // diagnostic failure cannot prevent ordinary owned actor cleanup.
+            for(var listener:List.of(broodIncoming,broodPost,broodDeath,broodLeave))try{NeoForge.EVENT_BUS.unregister(listener);}
+            catch(RuntimeException diagnostic){broodEventError=diagnostic.getClass().getName();}
+        }
+        void writeBroodEvents(){
+            if(!identity.equals("plague")||broodEventsWritten)return;broodEventsWritten=true;
+            removeBroodObservers();
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("scope","passive_original_brood_notifications_only");
+                row.put("combined_journey_qualified",false);row.put("original_case",caseName);row.put("actor",p.getStringUUID());
+                row.put("notifications_are_not_independent_death_counts",true);row.put("tag_candidates_are_not_paid_lease_proof",true);
+                row.put("stopped_before_original_fixture_cleanup",true);row.put("candidate_body_ids",broodCandidates.keySet());
+                row.put("existing_entity_nbt_readable",EXISTING_ENTITY_DATA!=null);row.put("candidate_body_limit",8);
+                row.put("unretained_candidate_callbacks",broodUnretainedCandidateCallbacks);row.put("notification_count",broodEventCount);
+                row.put("replaced_candidate_callbacks_rejected",broodReplacedCandidateCallbacks);
+                row.put("first_notifications",firstBroodEvents);row.put("recent_notifications",recentBroodEvents);
+                row.put("oversize_rows_not_retained",broodOversizeRows);row.put("row_byte_limit",3072);row.put("row_count_limit",32);
+                row.put("original_source_identity_limit",64);row.put("observation_error",broodEventError);
+                row.put("call_path_scan_limit",64);row.put("call_path_retained_frame_limit",8);
+                row.put("limitation","Only emitted native damage/death/leave events are observed; rejected plans or hurts that emit no event remain unobserved. No lease validity is queried.");
+                var bytes=(new com.google.gson.Gson().toJson(row)+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(bytes.length>131_072)throw new IllegalStateException("Passive Brood notifications exceed their separate byte bound");
+                var directory=Path.of("shared-monarch-evidence",identity);Files.createDirectories(directory);
+                var path=directory.resolve("brood-events-"+caseName.replace(':','_')+".original.json");Files.write(path,bytes,StandardOpenOption.CREATE_NEW);
+                System.out.println("HG_ALPHA2_SHARED_MONARCH_BROOD_EVENTS case="+caseName+" file="+path);
+            }catch(java.io.IOException|RuntimeException diagnostic){
+                System.err.println("HG_ALPHA2_SHARED_MONARCH_BROOD_EVENTS_UNAVAILABLE case="+caseName+" type="+diagnostic.getClass().getName());
+            }
+        }
+        void writeCombatObservations(){
+            if(combatEvidenceWritten||lastCombatObservation==null)return;combatEvidenceWritten=true;
+            if(kind==Kind.DISCOVERY)retainCombatObservation("before_original_fixture_cleanup");
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("scope","bounded_original_combat_observations_only");
+                row.put("combined_journey_qualified",false);row.put("original_case",caseName);row.put("actor",p.getStringUUID());
+                row.put("first_samples",List.copyOf(firstCombatObservations));row.put("recent_samples",List.copyOf(recentCombatObservations));
+                row.put("sample_count",combatObservationCount);row.put("sample_interval_ticks",20);row.put("observation_error",combatObservationError);
+                var paid=new ArrayList<Map<String,Object>>();int index=0;
+                for(var receipt:receipts.values()){
+                    if(index<8||index>=receipts.size()-8)paid.add(Map.of("cast",receipt.eventId(),"actor",receipt.actorId(),
+                            "world",receipt.world().location().toString(),"root",receipt.abilityId(),"world_tick",receipt.tick(),
+                            "payment",receipt.paymentKind().name(),"paid",receipt.paidAmount(),"borrowed",receipt.borrowed()));
+                    index++;
+                }
+                row.put("original_paid_receipts_first_and_last_eight",paid);row.put("original_paid_receipt_count",receipts.size());
+                row.put("receipt_list_truncated",receipts.size()>16);
+                var bytes=(new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(bytes.length>196_608)throw new IllegalStateException("Combat observation exceeds its independent byte bound");
+                var directory=Path.of("shared-monarch-evidence",identity);Files.createDirectories(directory);
+                var path=directory.resolve("combat-"+caseName.replace(':','_')+".original.json");Files.write(path,bytes,StandardOpenOption.CREATE_NEW);
+                System.out.println("HG_ALPHA2_SHARED_MONARCH_COMBAT_OBSERVATIONS case="+caseName+" file="+path);
+            }catch(java.io.IOException|RuntimeException diagnostic){
+                System.err.println("HG_ALPHA2_SHARED_MONARCH_COMBAT_OBSERVATIONS_UNAVAILABLE case="+caseName+" type="+diagnostic.getClass().getName());
+            }
+        }
         void writeEvidence(){
             h.assertTrue(returned.size()==5&&paidMana>0&&god!=null,"All five distinct original returns and separate donor God component are mandatory");
             var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("identity",identity);row.put("status","passed");
@@ -537,6 +795,6 @@ public final class NativeSharedMonarchJourneyGameTests {
             try(var in=Files.newInputStream(p)){var d=MessageDigest.getInstance("SHA-256");byte[] b=new byte[65536];int n;while((n=in.read(b))>=0)d.update(b,0,n);return HexFormat.of().formatHex(d.digest());}
             catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
         }
-        public void close(){if(closed)return;closed=true;try{if(god!=null)god.close();}finally{f.close();}}
+        public void close(){if(closed)return;writeCombatObservations();writeBroodEvents();closed=true;try{if(god!=null)god.close();}finally{f.close();}}
     }
 }

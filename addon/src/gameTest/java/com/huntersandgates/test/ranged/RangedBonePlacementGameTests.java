@@ -1,8 +1,7 @@
 package com.huntersandgates.test.ranged;
 
 import com.huntersandgates.families.sans.ranged.*;
-import com.huntersandgates.power.*;
-import com.huntersandgates.test.TestHunters;
+import com.huntersandgates.test.FamilyTestFixture;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -22,9 +21,9 @@ public final class RangedBonePlacementGameTests {
             h.setBlock(new BlockPos(x,2,z),Blocks.STONE);
             for(int y=3;y<=9;y++)h.setBlock(new BlockPos(x,y,z),Blocks.AIR);
         }
-        try(var f=TestHunters.unawakened(h)){
+        try(var f=FamilyTestFixture.unawakened(h)){
             h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
-            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);f.player.setPos(h.absoluteVec(new Vec3(8.5,3,8.5)));f.player.setNoGravity(true);
+            f.qualifyNativeJobIdentity(h,"judgment");f.player.setPos(h.absoluteVec(new Vec3(8.5,3,8.5)));f.player.setNoGravity(true);
             h.getLevel().addNewPlayer(f.player);var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,3,16));
             try{
                 var target=new RangedBoneProgram.Target(body.getUUID(),body.position(),body.getEyePosition(),new Vec3(0,-.0784,0));
@@ -48,9 +47,9 @@ public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void smallerAutoBarrageMustProveItsWholeRodFitsTheRealOneBlockOpening(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
-        try(var f=TestHunters.unawakened(h)){
+        try(var f=FamilyTestFixture.unawakened(h)){
             h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
-            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.qualifyNativeJobIdentity(h,"judgment");
             f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
             h.getLevel().addNewPlayer(f.player);
             var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));
@@ -84,9 +83,9 @@ public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void repeatedBoneOriginCannotBorrowClearanceFromAnotherAim(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
-        try(var f=TestHunters.unawakened(h)){
+        try(var f=FamilyTestFixture.unawakened(h)){
             h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
-            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.qualifyNativeJobIdentity(h,"judgment");
             f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
             h.getLevel().addNewPlayer(f.player);
             var first=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));var second=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(18,2,20));
@@ -111,9 +110,9 @@ public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void clearBoneOriginCannotAdmitARodThroughActualNativeStone(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
-        try(var f=TestHunters.unawakened(h)){
+        try(var f=FamilyTestFixture.unawakened(h)){
             h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
-            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.qualifyNativeJobIdentity(h,"judgment");
             f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
             h.getLevel().addNewPlayer(f.player);
             var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));
@@ -136,9 +135,9 @@ public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void blockedBarrageAndClearEruptionRemainDifferentLoadedProposals(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
-        try(var f=TestHunters.unawakened(h)){
+        try(var f=FamilyTestFixture.unawakened(h)){
             h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
-            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.qualifyNativeJobIdentity(h,"judgment");
             f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
             h.getLevel().addNewPlayer(f.player);
             var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));

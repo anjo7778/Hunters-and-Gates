@@ -1,7 +1,6 @@
 package com.huntersandgates.test.ranged;
 
-import com.huntersandgates.power.*;
-import com.huntersandgates.test.TestHunters;
+import com.huntersandgates.test.FamilyTestFixture;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -14,9 +13,9 @@ import net.solocraft.api.hunter.HunterClassRegistry;
  * complete clear space, hostility permission, damage or earned progression. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedBoneSpatialGameTests {
-    private static TestHunters owner(GameTestHelper h){
-        var f=TestHunters.unawakened(h);h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
-        PowerProfiles.assignForTest(f.player,PowerFamily.SANS);var at=h.absolutePos(new BlockPos(8,2,7));
+    private static FamilyTestFixture owner(GameTestHelper h){
+        var f=FamilyTestFixture.unawakened(h);h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
+        f.qualifyNativeJobIdentity(h,"judgment");var at=h.absolutePos(new BlockPos(8,2,7));
         f.player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);f.player.setNoGravity(true);h.getLevel().addNewPlayer(f.player);return f;
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)

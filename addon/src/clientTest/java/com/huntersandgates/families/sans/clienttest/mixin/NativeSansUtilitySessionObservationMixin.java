@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class NativeSansUtilitySessionObservationMixin {
     @Inject(method="receive",at=@At("RETURN"),remap=false,require=1)
     private void huntersgatesTest$received(MonarchInputCommand input,long tick,CallbackInfoReturnable<Boolean> ci){
+        com.huntersandgates.test.client.SansOriginalInputTrace.receive(this,input,tick,ci.getReturnValue());
         com.huntersandgates.test.client.SansLevitationClientProof.observeOriginalUtilitySession(this,input,tick,ci.getReturnValue());
     }
 }

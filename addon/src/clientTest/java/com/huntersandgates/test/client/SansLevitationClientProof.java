@@ -378,6 +378,7 @@ public final class SansLevitationClientProof {
     }
     private void report(String status,Throwable failure){
         try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
+            r.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
             r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null){r.put("failure",failure.toString());
                 r.put("failure_actual_client_context",Map.of("screen",mc.screen==null?"none":mc.screen.getClass().getName(),"screen_title",mc.screen==null?"none":mc.screen.getTitle().getString(),

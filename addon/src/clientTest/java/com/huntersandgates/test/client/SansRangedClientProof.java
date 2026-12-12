@@ -786,6 +786,7 @@ public final class SansRangedClientProof {
         });}catch(RuntimeException failure){pendingCaptures.remove(name);bitmap.close();throw failure;}
     }
     private void report(String status,Throwable failure){
+        evidence.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
         try{
             var result=new LinkedHashMap<String,Object>(evidence);if(input!=null)result.put("actual_native_input_command_timings",input.commandTimings());result.put("status",status);result.put("checks",List.copyOf(checks));result.put("captures",captures);
             result.put("client_ticks",ticks);result.put("render_frames",frames);result.put("pending_original_pngs",List.copyOf(pendingCaptures));result.put("current_step",current==null?"":current.name());

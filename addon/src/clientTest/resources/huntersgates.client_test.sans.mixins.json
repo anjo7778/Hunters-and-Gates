@@ -12,6 +12,7 @@
     "NativeSansUtilitySessionObservationMixin"
   ],
   "client": [
+    "NativeSansClientInputBoundaryObservationMixin",
     "ColossusMenuReceiptMixin",
     "ColossusMenuRequestObservationMixin",
     "SansEyeDrawObservationMixin",

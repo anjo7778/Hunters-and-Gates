@@ -407,6 +407,7 @@ public final class NativeSansRangedJourneyServer {
         int crowdGreedyInspected;List<Vec3> crowdGreedyHeadings=List.of();List<Boolean> crowdGreedyFirstClear=List.of();
         final List<Map<String,Object>> walkDecisions=new ArrayList<>();
         List<Map<String,Object>> walkCandidates;String walkPlanner="none";
+        Map<String,Object> crowdDirectionDecision;
         double walkSelectedTravel;boolean walkReusedGoal;
         int nextWalkObservation,walkObservationBytes,walkDecisionCount;
         final Map<net.minecraft.resources.ResourceKey<Level>,Long> domainDeadlines=new HashMap<>();
@@ -1246,8 +1247,20 @@ public final class NativeSansRangedJourneyServer {
         CrowdEscape crowdedEscape(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
             crowdGreedyInspected=0;crowdGreedyHeadings=new ArrayList<>();crowdGreedyFirstClear=new ArrayList<>();
             if(walkCandidates!=null)walkPlanner="crowded_escape";
-            double before=observedClearance(nearby,p.position());
-            if(nearby.isEmpty()||before>=4)return null;
+            // One last-only decision supplements the unchanged20-tick history.
+            // Cache the existing clearance pass, at most64 original bodies;
+            // no second position/collision/support/LOS query is introduced.
+            var directionBodies=new ArrayList<Map<String,Object>>();var directionOrigin=p.position();
+            double before=nearby.stream().mapToDouble(m->{var position=m.position();
+                directionBodies.add(Map.of("id",m.getUUID(),"native_entity_id",m.getId(),"position",position));
+                return position.distanceToSqr(directionOrigin);}).min().orElse(64);
+            var directions=new ArrayList<Map<String,Object>>();crowdDirectionDecision=new LinkedHashMap<>();
+            crowdDirectionDecision.put("native_tick",s.server.getTickCount());crowdDirectionDecision.put("origin",directionOrigin);
+            crowdDirectionDecision.put("native_step",step);crowdDirectionDecision.put("bodies",List.copyOf(directionBodies));
+            crowdDirectionDecision.put("nearest_original_enemy_squared_before",before);
+            crowdDirectionDecision.put("limits",Map.of("retained_decisions",1,"directions",16,"steps_per_direction",8,"bodies",LIVE_ENEMY_LIMIT));
+            crowdDirectionDecision.put("candidate_directions",List.of());
+            if(nearby.isEmpty()||before>=4){crowdDirectionDecision.put("scan_status","not_crowded");return null;}
             // The original aed34723 actor became surrounded. Every safe
             // retreat was correctly refused once an enemy was within2 blocks,
             // then the unscored lateral fallback reversed near the doorway.
@@ -1256,25 +1269,39 @@ public final class NativeSansRangedJourneyServer {
             // clearance, without claiming that it has already reached safety.
             Vec3 previous=ticks-crowdEscapeAt<=12?crowdEscapeHeading:null;
             Vec3 basis=previous==null?lateral:previous;
-            if(basis.lengthSqr()<1e-8)return null;
+            crowdDirectionDecision.put("previous_heading",previous==null?Vec3.ZERO:previous);
+            if(basis.lengthSqr()<1e-8){crowdDirectionDecision.put("scan_status","no_basis");return null;}
             Vec3 selected=null;double best=-Double.MAX_VALUE,selectedTravel=0,selectedClearance=before;
+            int selectedDirection=-1;
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0,clearance=before;
                 crowdGreedyHeadings.add(heading);
                 int inspected=0;String stop="eight_step_prefix_complete";
+                var evaluatedSteps=new ArrayList<Map<String,Object>>();
                 for(int n=1;n<=8;n++){
                     var offset=heading.scale(step*n);double next=observedClearance(nearby,p.position().add(offset));inspected=n;
                     crowdGreedyInspected++;boolean supported=supportedWalk(p,offset);if(n==1)crowdGreedyFirstClear.add(supported);
+                    var evaluated=new LinkedHashMap<String,Object>();evaluated.put("step",n);evaluated.put("supported",supported);
+                    evaluated.put("clearance_squared",next);evaluated.put("previous_clearance_squared",clearance);
+                    evaluated.put("clearance_guard_rejected","unevaluated");evaluatedSteps.add(evaluated);
                     if(!supported){stop="loaded_support_or_collision";break;}
-                    if(next<=clearance+1e-7){stop="no_clearance_gain";break;}
+                    boolean clearanceRejected=next<=clearance+1e-7;evaluated.put("clearance_guard_rejected",clearanceRejected);
+                    if(clearanceRejected){stop="no_clearance_gain";break;}
                     travel=step*n;clearance=next;
                 }
                 observeWalkCandidate(i,heading,inspected,travel,stop);
+                var candidate=new LinkedHashMap<String,Object>();candidate.put("direction",i);candidate.put("heading",heading);
+                candidate.put("inspected_steps",inspected);candidate.put("accepted_prefix_travel",travel);candidate.put("stopped_by",stop);
+                candidate.put("evaluated_steps",List.copyOf(evaluatedSteps));candidate.put("score","unevaluated");directions.add(candidate);
                 if(travel==0)continue;
                 double score=4*travel+Math.min(clearance-before,16)+(previous==null?0:2*heading.dot(previous));
-                if(score>best){best=score;selected=heading.scale(step);selectedTravel=travel;selectedClearance=clearance;if(walkCandidates!=null)walkSelectedTravel=travel;}
+                candidate.put("score",score);
+                if(score>best){best=score;selected=heading.scale(step);selectedTravel=travel;selectedClearance=clearance;if(walkCandidates!=null)walkSelectedTravel=travel;selectedDirection=i;}
                 if(previous!=null&&i==0&&travel>=8*step-1e-7)break;
             }
+            crowdDirectionDecision.put("candidate_directions",List.copyOf(directions));
+            crowdDirectionDecision.put("scan_status",selected==null?"no_admissible_direction":"selected");
+            crowdDirectionDecision.put("selected_direction",selectedDirection);crowdDirectionDecision.put("selected_prefix_travel",selectedTravel);
             if(selected==null)return null;
             var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("input","ServerboundMovePlayerPacket.PosRot");
             row.put("origin",p.position());row.put("requested",p.position().add(selected));row.put("native_step",step);
@@ -1460,6 +1487,7 @@ public final class NativeSansRangedJourneyServer {
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
             boolean observeWalk=visibleThreat&&!observedBodies.isEmpty()&&ticks>=nextWalkObservation;
             walkCandidates=observeWalk?new ArrayList<>():null;walkPlanner="none";walkSelectedTravel=0;walkReusedGoal=false;
+            crowdDirectionDecision=null;
             if(observeWalk)nextWalkObservation=ticks+20;
             List<UUID> steeringBodies=List.of();List<BlockPos> cancelledPrefix=List.of();int cancelledLength=0;
             CrowdEscape crowded=null;CrowdPassage passage=null;
@@ -1534,6 +1562,11 @@ public final class NativeSansRangedJourneyServer {
             if(crowded!=null)observeCrowdedInput(p,crowded,origin,step);
             if(passage!=null)observeCrowdPassage(p,passage,origin,step);
             s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
+            if(crowdDirectionDecision!=null){
+                crowdDirectionDecision.put("following_passage",passage!=null);
+                crowdDirectionDecision.put("ordinary_input",s.report.get("native_job_last_ordinary_walk"));
+                s.report.put("native_job_last_crowd_direction_decision",Map.copyOf(crowdDirectionDecision));
+            }
             if(decision!=null){decision.put("ordinary_input",s.report.get("native_job_last_ordinary_walk"));keepWalkDecision(decision);}
             walkCandidates=null;
         }

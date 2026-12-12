@@ -65,6 +65,7 @@ public final class NativeSocietyFrostDevelopmentGameTests {
         final GameTestHelper helper;
         final PowerPolicy original;
         final Set<ChunkPos> forced = new HashSet<>();
+        final List<BlockPos> winterCover = new ArrayList<>();
         final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
         final List<Map<String,Object>> observations = new ArrayList<>();
         final Consumer<LivingIncomingDamageEvent> incomingObservation = this::incoming;
@@ -101,6 +102,7 @@ public final class NativeSocietyFrostDevelopmentGameTests {
                     var chunk = new ChunkPos(helper.absolutePos(new BlockPos(x, 2, z)));
                     if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) { helper.getLevel().setChunkForced(chunk.x, chunk.z, true); forced.add(chunk); }
                 }
+                prepareWinterCover();
                 place();
                 helper.assertTrue(!progress().completed().contains(MonarchFrostDevelopment.GUARDIANS)
                                 && !progress().evidence().containsKey(MonarchFrostDevelopment.GUARDIANS),
@@ -133,6 +135,7 @@ public final class NativeSocietyFrostDevelopmentGameTests {
                         "Repeated confirmed winter damage records one actual opponent/encounter and grants no free guardian");
                 saved();
                 PowerRuntime.clear(fixture.hunter);
+                removeWinterCover();
                 // Explicit prerequisite setup for the next effect check; the real research above remains observed and saved.
                 var portfolio = PowerProgression.get(fixture.hunter).orElseThrow(); var progress = portfolio.families().get("ice");
                 var completed = new HashSet<>(progress.completed()); completed.add(MonarchFrostDevelopment.GUARDIANS);
@@ -181,6 +184,24 @@ public final class NativeSocietyFrostDevelopmentGameTests {
             close(); helper.succeed();
         }
 
+        // In 16639415215 an ordinary Mage backstep moved the centered
+        // seven-block field off its target before its first world pulse.
+        // Use a short stone recess facing the full open combat floor. The
+        // caster can walk forward freely. No actor is pinned or repositioned
+        // during the cast, and the guardian scene uses the original floor.
+        void prepareWinterCover() {
+            for (int y=2;y<=4;y++) for(int x=14;x<=18;x++) for(int z=11;z<=13;z++){
+                if(z!=11 && x!=14 && x!=18) continue;
+                var pos=new BlockPos(x,y,z);
+                helper.assertTrue(helper.getBlockState(pos).is(Blocks.AIR),"Winter cover needs an empty fixture cell");
+                winterCover.add(pos);
+                helper.setBlock(pos,Blocks.STONE);
+            }
+        }
+        void removeWinterCover() {
+            for(var pos:winterCover) if(helper.getBlockState(pos).is(Blocks.STONE)) helper.setBlock(pos,Blocks.AIR);
+            winterCover.clear();
+        }
         void place() {
             var point = helper.absoluteVec(new Vec3(16.5, 2, 12.5));
             fixture.hunter.setPos(point); fixture.hunter.setDeltaMovement(Vec3.ZERO);
@@ -333,6 +354,7 @@ public final class NativeSocietyFrostDevelopmentGameTests {
                 if (subscription != null) subscription.close();
                 if (fixture != null) { PowerRuntime.clear(fixture.hunter); fixture.close(); }
             } finally {
+                removeWinterCover();
                 for (var chunk : forced) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
                 policy(original); if (registration != null) registration.close();
             }

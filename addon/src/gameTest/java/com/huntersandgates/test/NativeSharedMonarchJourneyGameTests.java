@@ -453,7 +453,11 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if(identity.equals("frost"))cast(MonarchTechniques.FROST_DOMAIN);
                 if(identity.equals("plague"))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
-                approach(selected,transformed(manifest)?2.4:5);return;
+                boolean active=transformed(manifest);
+                // Iron's paid form ends before its native cooldown. Use ordinary
+                // movement during that gap; only manifested melee earns defeats.
+                if(identity.equals("iron_body")&&!active)retreat(selected,5);
+                else approach(selected,active?2.4:5);return;
             }
             if(goal.mechanic()==MonarchAuthorityRules.Mechanic.BEAM&&targets.size()>1){
                 var center=targets.get(0).getEyePosition().add(targets.get(1).getEyePosition()).scale(.5);face(center);
@@ -525,6 +529,11 @@ public final class NativeSharedMonarchJourneyGameTests {
         void approach(LivingEntity target,double range){
             var delta=target.position().subtract(p.position()).multiply(1,0,1);if(delta.lengthSqr()<range*range)return;
             moveToward(target.position());
+        }
+        void retreat(LivingEntity target,double range){
+            var away=p.position().subtract(target.position()).multiply(1,0,1);
+            if(away.lengthSqr()<.04||away.lengthSqr()>=range*range)return;
+            moveToward(p.position().add(away));
         }
         void moveToward(Vec3 destination){
             var d=destination.subtract(p.position()).multiply(1,0,1);if(d.lengthSqr()<.04||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;

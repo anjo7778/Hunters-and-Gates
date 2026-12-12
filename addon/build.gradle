@@ -789,10 +789,13 @@ neoForge {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
-            gameDirectory = layout.buildDirectory.dir('sans-ranged-client-ci').get().asFile
+            def sansVariant = providers.gradleProperty('sansRangedClientVariant').getOrElse('standard')
+            if (!(sansVariant in ['standard', 'titan'])) throw new GradleException('Unknown Sans visual qualification variant')
+            gameDirectory = layout.buildDirectory.dir(sansVariant == 'titan' ? 'sans-ranged-client-titan-ci' : 'sans-ranged-client-ci').get().asFile
             jvmArgument '-Xms512m'
             jvmArgument '-Xmx3072m'
             systemProperty 'huntersgates.sansRangedClient', 'true'
+            systemProperty 'huntersgates.sansRangedClientVariant', sansVariant
             systemProperty 'huntersgates.sansRangedClientSource', providers.environmentVariable('GITHUB_SHA').getOrElse('unqualified')
             def sansOwner = providers.gradleProperty('sansRangedClientOwner').getOrElse('unqualified')
             programArguments.addAll('--username', 'HG_Sans_Disk', '--uuid', sansOwner, '--width', '1280', '--height', '720')

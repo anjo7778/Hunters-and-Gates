@@ -560,7 +560,23 @@ public final class NativeSansRangedJourneyServer {
                     :p.distanceToSqr(target)<16?target:visibleBoss!=null?visibleBoss:mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
                     &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(target);
-            aim(p,ranged);focusOrdinarily(p,ranged);cast(p,"bone_barrage");persistent(p);
+            aim(p,ranged);
+            // Default automatic crowd play must not be replaced by an
+            // always-on one-body manual focus. Each real attack still uses
+            // the original bounded target observer and earned capacity.
+            boolean crowd=visibleBoss==null&&mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18).limit(3).count()>=3;
+            if(crowd)clearFocusOrdinarily(p);else focusOrdinarily(p,ranged);
+            cast(p,"bone_barrage");persistent(p);
+        }
+        void clearFocusOrdinarily(ServerPlayer p){
+            if(s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            var runtime=RangedCombatRuntime.current(p).orElseThrow();var previous=runtime.focus();if(previous.isEmpty())return;
+            double before=HunterMana.current(p);long input=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(s.player.controls.session(),input,6,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
+            check(runtime.focus().isEmpty()&&HunterMana.current(p)==before,"Ordinary crowd targeting clears only the prior manual focus without payment or another body's permission");
+            s.report.put("native_job_last_actual_crowd_focus_clear",Map.of("native_tick",s.server.getTickCount(),"previous_original_focus",previous.orElseThrow(),
+                    "actual_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_native_mana",HunterMana.current(p),"original_observer_and_capacity_unchanged",true));
         }
         void focusOrdinarily(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%5!=1||!p.hasLineOfSight(target)||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;

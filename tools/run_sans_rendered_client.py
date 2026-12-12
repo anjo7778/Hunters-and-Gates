@@ -74,11 +74,11 @@ def verify_aerial(result,owner):
             and landing['no_gravity'] is False and landing['no_physics'] is False and landing['flying'] is False and landing['invulnerable'] is False and landing['gravity']==initial['gravity']
             and number(landing['health']) and landing['health']==result['aerial_health_before']>0,'Original native gravity must naturally land the same unharmed owner without flight/hover')
     prior,before,saved=(result[k] for k in ('after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline'))
-    for key in ('owner','body','level','job','points','revision','quantity'):
+    for key in ('owner','body','level','job','points','revision','quantity','blasterType'):
         require(prior[key]==before[key],'Native custody changed between actual actions: '+key)
     require(before['learned'] in (prior['learned'],'.'+prior['learned']),'Only original native leading sentinel restoration may occur between the two recorded actions')
     require(result['aerial_custody_actual_before']==before and result['aerial_custody_actual_after']==saved,'Preserve exact assertion-time aerial native samples, including failures')
-    for key in ('owner','body','level','job','points','learned','revision','quantity'):
+    for key in ('owner','body','level','job','points','learned','revision','quantity','blasterType'):
         require(before[key]==saved[key],'Actual aerial evasion changed native custody: '+key)
     return {'native_receipts':1,'original_arrow':arrow['uuid'],'actual_paid_aerial_movement':True,'actual_natural_landing':True}
 
@@ -107,7 +107,7 @@ def verify(directory,source,marker):
     require(before['owner']==after['owner']==saved['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']==saved['body']!=reopened['body'],'Actual original native owner/body epochs required')
     require(after['revision']==before['revision']+1==saved['revision']==reopened['revision'] and after['quantity']==saved['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
     require(before['mana']==before['maximum']==after['mana']==after['maximum'] and before['sources']==after['sources']==0,'Native settings edit cannot grant mana or sources')
-    for field in ('level','job','points','learned'):
+    for field in ('level','job','points','learned','blasterType'):
         require(before[field]==after[field],'Settings edit changed original progression: '+field)
         require(saved[field]==reopened[field],'Native save/reopen changed its actual post-combat state: '+field)
     require(saved['job']==after['job'] and set(filter(None,after['learned'].replace('.',',').split(','))).issubset(set(filter(None,saved['learned'].replace('.',',').split(',')))),
@@ -125,35 +125,59 @@ def verify(directory,source,marker):
     require(charge['actual_source_uuid']==fire['actual_source_uuid'] and charge['actual_visual_owner']==fire['actual_visual_owner']==marker['owner']
             and charge['actual_phase']=='CHARGING' and fire['actual_phase']=='FIRING' and charge['render_frame']<fire['render_frame']
             and charge['camera']==fire['camera']=='THIRD_PERSON_BACK','Same paid original source must actually render both phases')
-    for row in (charge,fire):
-        require(row.get('native_screen')=='none' and row.get('original_render_admitted') is True,'Native rendered frame must be admitted and unobstructed by another menu')
-        nodes=row['actual_frame']['nodes'];require(len(nodes)==1 and nodes[0]['kind']=='STANDARD' and nodes[0]['phase']==row['actual_phase'],'One actual paid Standard source frame required')
+    verify_gaster_frames(result,marker)
     aerial=verify_aerial(result,marker['owner'])
     return {'status':'passed','source':source,'owner':marker['owner'],'actual_client_body_epochs':2,'captures':len(captures),'native_receipts':2,'aerial':aerial,
             'scope':result['scope'],'manual_image_review_required':True}
 
+def verify_gaster_frames(result,marker):
+    """Actual frame/payment schema only; every original image still needs inspection."""
+    variant=marker.get('visual_variant','standard');require(variant in ('standard','titan'),'Unknown actual visual variant')
+    kind,chargeTicks,width=('TITAN',24,4) if variant=='titan' else ('STANDARD',8,1)
+    require(result.get('visual_variant')==variant,'Client must execute its original declared visual profile')
+    if variant=='titan':
+        require(marker['native_development']=='advanced' and len(result['receipts'])==1
+                and type(marker['original_native_titan_entry_price']) is int and marker['original_native_titan_entry_price']>0
+                and result['receipts'][0]['paid']==marker['original_native_titan_entry_price'],
+                'The original native paid Titan price cannot be replaced by a Standard debit')
+        edit=result['titan_type_edit'];before,after=edit['actual_before'],edit['actual_after']
+        require(type(edit['actual_native_ui_clicks']) is int and 0<=edit['actual_native_ui_clicks']<=3 and after['revision']==before['revision']+edit['actual_native_ui_clicks'],
+                'Every native Titan type edit must receive its real original revision')
+        for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity'):
+            require(before[field]==after[field],'Native Titan type setting changed custody: '+field)
+        require(edit['actual_native_type']=='TITAN' and after['blasterType']=='TITAN','Actual acknowledged native Titan selection required')
+    for name,phase in (('gaster-charging','CHARGING'),('gaster-firing','FIRING')):
+        row=result['captures'][name]
+        require(row.get('native_screen')=='none' and row.get('original_render_admitted') is True,'Native rendered frame must be admitted and unobstructed by another menu')
+        nodes=row['actual_frame']['nodes'];require(len(nodes)==1 and nodes[0]['kind']==kind and nodes[0]['phase']==phase
+                and nodes[0]['charge']==chargeTicks,'Exact original paid type and complete native charge required')
+        require(type(row['actual_beam_width']) in (int,float) and row['actual_beam_width']==width,'Actual native visual beam width must match its original paid type')
+        require(0<=nodes[0]['age']<chargeTicks if phase=='CHARGING' else nodes[0]['age']>=chargeTicks,'Actual charge cannot fire early')
+    return True
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--variant',choices=('standard','titan'),default='standard');args=parser.parse_args()
     require(os.environ.get('CI')=='true' and os.name=='posix','Dedicated Linux CI only; never launch on the user desktop')
     native.exact_source(args.source);build=ROOT/'addon/build'
-    preflight=build/'sans-ranged-client-preflight.json';require(not preflight.exists(),'Preserve the earlier client preflight')
+    suffix='-titan' if args.variant=='titan' else ''
+    preflight=build/('sans-ranged-client'+suffix+'-preflight.json');require(not preflight.exists(),'Preserve the earlier client preflight')
     native.write(preflight,{'source':args.source,'status':'running','scope':'Prelaunch input verification only; no actual client proof.'})
     try:
         native.reserve(build)
         available=next(int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
         require(available>=5*1024**3,'Five GiB available memory required before the isolated Gradle/client launch')
         for tool in ('Xvfb','xvfb-run','xdotool','xmodmap'):require(shutil.which(tool),'Required real-client input/display tool missing: '+tool)
-        directory=build/'sans-ranged-client-ci';marker=prepare.prepare(args.source,directory);native.reserve(build)
+        directory=build/('sans-ranged-client'+suffix+'-ci');marker=prepare.prepare(args.source,directory,args.variant);native.reserve(build)
     except BaseException as failure:
         native.write(preflight,{'source':args.source,'status':'failed','failure':str(failure),'scope':'Stopped before client launch; not rendered acceptance.'});raise
     native.write(preflight,{'source':args.source,'status':'input_verified_only','input':marker})
     # Preserve every original native input byte across the actual writable copy.
-    original=build/'sans-ranged-journey/native-world';before=native.tree_hashes(original)
+    original=build/('sans-ranged-journey-advanced' if args.variant=='titan' else 'sans-ranged-journey')/'native-world';before=native.tree_hashes(original)
     receipt={'source':args.source,'status':'running','input':marker,'original_native_world_files':len(before)}
     native.write(directory/'launch-result.json',receipt)
     command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--','./gradlew','--no-daemon','--max-workers=2',
              '-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
-             '-PsansRangedClientOwner='+marker['owner'],':runSansRangedClient']
+             '-PsansRangedClientOwner='+marker['owner'],'-PsansRangedClientVariant='+args.variant,':runSansRangedClient']
     env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null')
     started=time.monotonic()
     try:

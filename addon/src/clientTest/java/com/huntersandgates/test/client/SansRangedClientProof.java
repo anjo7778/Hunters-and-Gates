@@ -73,21 +73,33 @@ public final class SansRangedClientProof {
     private boolean watchAerialFrames,jumpHeld;
     private volatile RangedCombatRuntime.MovementObservation aerialMovement;
     private final Queue<Map<String,Object>> aerialReceipts=new ConcurrentLinkedQueue<>();
+    private String visualVariant;
+    private boolean titan;
+    private int titanTypeClicks;
+    private long originalTitanPrice;
+    private Sample titanTypeBefore;
     private NativeCastCommits.Subscription subscription;
     private record Step(String name,BooleanSupplier action){}
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
-                          double level,double job,double points,String learned,long revision,int quantity){}
+                          double level,double job,double points,String learned,long revision,int quantity,String blasterType){}
 
     public SansRangedClientProof(){
         try{
             require("true".equals(System.getenv("CI"))&&Boolean.getBoolean("huntersgates.sansRangedClient"),"Dedicated CI-only profile required");
             var marker=JsonParser.parseString(Files.readString(mc.gameDirectory.toPath().resolve("sans-ranged-client.marker.json"))).getAsJsonObject();
             source=marker.get("source").getAsString();owner=UUID.fromString(marker.get("owner").getAsString());
+            visualVariant=marker.get("visual_variant").getAsString();
+            require((visualVariant.equals("standard")||visualVariant.equals("titan"))&&visualVariant.equals(System.getProperty("huntersgates.sansRangedClientVariant")),"Exact original declared client visual variant required");
+            titan=visualVariant.equals("titan");
+            require(marker.get("native_development").getAsString().equals(titan?"advanced":"beginner"),"Original verified native development must match this visual variant");
+            if(titan){originalTitanPrice=marker.get("original_native_titan_entry_price").getAsLong();require(originalTitanPrice>0,"Original actual native Titan price required");}
             require(source.matches("[0-9a-f]{40}")&&source.equals(System.getProperty("huntersgates.sansRangedClientSource")),"Exact verified input source required");
             output=mc.gameDirectory.toPath().resolve("sans-ranged-client-evidence");Files.createDirectory(output);
             evidence.put("input",marker);evidence.put("source",source);evidence.put("owner",owner.toString());
+            evidence.put("visual_variant",visualVariant);evidence.put("pid",ProcessHandle.current().pid());
+            evidence.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
-            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid Standard Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/nine rendered images/reopen on a copy. Controlled vanilla visual target and arrow; no earned level, Job/trial, Titan, full integration, flight/hover or complete Sans proof.");
+            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid "+(titan?"Titan":"Standard")+" Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/nine rendered images/reopen on a verified original native copy. "+(titan?"Original controlled Advanced history, not earned Titan mastery. ":"")+"Controlled vanilla visual target and arrow; no earned level, Job/trial, full integration, flight/hover or complete Sans proof.");
             NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
@@ -125,7 +137,7 @@ public final class SansRangedClientProof {
         var nativeState=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
         return new Sample(p.getUUID(),System.identityHashCode(p),p.tickCount,HunterMana.current(p),HunterMana.maximum(p),FamilyConstructs.count(p),
-                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity());
+                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity(),preferences.gaster().type().name());
     }
     private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
     private boolean settingsOpened(){
@@ -221,6 +233,33 @@ public final class SansRangedClientProof {
         server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
         action("request production settings by normal client command",()->{menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("production settings visible",this::settingsOpened);
+        if(titan){
+            server("observe original custody before native Titan type edit",p->{titanTypeBefore=sample(p);return true;});
+            waitFor("select Titan through actual native type button",()->{
+                screen();var choices=preferences();if(choices==null)return false;
+                if(choices.gaster().type()==RangedPreferences.BlasterType.TITAN)return true;
+                if(choices.revision()!=titanTypeBefore.revision()+titanTypeClicks)return false;
+                require(titanTypeClicks<3,"Original native type cycle must reach Titan within its finite choices");
+                var quantity=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).findFirst().orElseThrow();
+                var button=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                        .filter(b->b.getY()==quantity.getY()-23&&b.getX()==quantity.getX()).findFirst().orElseThrow();
+                if(!button.active)return false;
+                click(button);titanTypeClicks++;return false;
+            });
+            waitFor("actual native Titan selection acknowledged",()->preferences()!=null&&preferences().gaster().type()==RangedPreferences.BlasterType.TITAN
+                    &&preferences().revision()==titanTypeBefore.revision()+titanTypeClicks);
+            server("native Titan type edit preserves actual progression and resources",p->{
+                var actual=sample(p);var type=RangedPreferencesStore.read(p).preferences().orElseThrow().gaster().type();
+                evidence.put("titan_type_edit",Map.of("actual_before",titanTypeBefore,"actual_after",actual,"actual_native_ui_clicks",titanTypeClicks,"actual_native_type",type.name()));
+                require(type==RangedPreferences.BlasterType.TITAN&&actual.revision()==titanTypeBefore.revision()+titanTypeClicks
+                        &&actual.owner().equals(titanTypeBefore.owner())&&actual.body()==titanTypeBefore.body()&&actual.mana()==titanTypeBefore.mana()
+                        &&actual.maximum()==titanTypeBefore.maximum()&&actual.sources()==titanTypeBefore.sources()&&actual.level()==titanTypeBefore.level()
+                        &&actual.job()==titanTypeBefore.job()&&actual.points()==titanTypeBefore.points()&&actual.learned().equals(titanTypeBefore.learned())
+                        &&actual.quantity()==titanTypeBefore.quantity(),"A real Titan type setting cannot grant resources, source or progression");
+                before=actual;return true;
+            });
+            action("record actual post-type quantity-edit baseline",()->beforeSettings=preferences());
+        }
         action("validate GUI2 production widgets",()->{screen();evidence.put("before_settings",before);evidence.put("framebuffer",List.of(1280,720));evidence.put("scaled",List.of(640,360));evidence.put("gui_scale",2);});
         capture("settings-gaster");
         action("open native Bones tab",()->tab(1));delay("allow Bones native UI event",2);capture("settings-bones");
@@ -250,7 +289,7 @@ public final class SansRangedClientProof {
             evidence.put("settings_custody_actual_before",before);evidence.put("settings_custody_actual_after",after);
             require(after.mana()==before.mana()&&after.maximum()==before.maximum()&&after.sources()==before.sources()
                     &&after.level()==before.level()&&after.job()==before.job()&&after.points()==before.points()&&after.learned().equals(before.learned())
-                    &&after.revision()==before.revision()+1&&after.quantity()==1,"Original settings acknowledgement changed gameplay custody");evidence.put("after_settings",after);return true;});
+                    &&after.revision()==before.revision()+1&&after.quantity()==1&&after.blasterType().equals(before.blasterType()),"Original settings acknowledgement changed gameplay custody");evidence.put("after_settings",after);return true;});
         capture("settings-saved");
         action("close settings normally",()->mc.screen.onClose());
         waitFor("actual gameplay unobstructed after native welcome",()->mc.screen==null&&mc.getOverlay()==null);
@@ -265,6 +304,7 @@ public final class SansRangedClientProof {
             before=sample(p);evidence.put("before_input",before);
             subscription=NativeCastCommits.observe(p,200,r->{
                 require(r.abilityId().equals("gaster_blaster")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,"Actual original learned player-mana Gaster receipt required");
+                require(!titan||r.paidAmount()==originalTitanPrice,"Actual graphical Titan must pay the same native workload price as its original verified Advanced journey");
                 double bank=HunterMana.current(p);require(bank==before.mana()-r.paidAmount(),"Actual original native entry debit must match one receipt");
                 receipts.add(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",before.mana(),"bank_after",bank,"native_tick",r.tick()));
             }).orElseThrow();return true;
@@ -289,7 +329,7 @@ public final class SansRangedClientProof {
             require(receipts.size()==1,"One physical gesture must have exactly one actual original native root receipt");subscription.close();evidence.put("receipts",List.copyOf(receipts));
             afterCombat=sample(p);
             var originalSkills=Arrays.stream(after.learned().split("[.,]")).filter(n->!n.isBlank()).toList();
-            require(afterCombat.revision()==after.revision()&&afterCombat.quantity()==1&&afterCombat.job()==after.job()
+            require(afterCombat.revision()==after.revision()&&afterCombat.quantity()==1&&afterCombat.job()==after.job()&&afterCombat.blasterType().equals(after.blasterType())
                     &&HunterSkills.learned(p).containsAll(originalSkills),"Paid visual casting cannot erase original skills, edit settings or claim a Job");
             evidence.put("after_paid_visual_native_save_baseline",afterCombat);return true;});
         server("arm original paid airborne dodge without granting anything",p->{
@@ -300,7 +340,7 @@ public final class SansRangedClientProof {
             require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&!p.isCreative()&&!p.isSpectator()&&p.invulnerableTime==0,"Ordinary original native player physics/damage required");
             beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
             require(beforeAerial.owner().equals(afterCombat.owner())&&beforeAerial.body()==afterCombat.body()&&beforeAerial.level()==afterCombat.level()
-                    &&beforeAerial.job()==afterCombat.job()&&beforeAerial.points()==afterCombat.points()&&beforeAerial.revision()==afterCombat.revision()&&beforeAerial.quantity()==afterCombat.quantity(),
+                    &&beforeAerial.job()==afterCombat.job()&&beforeAerial.points()==afterCombat.points()&&beforeAerial.revision()==afterCombat.revision()&&beforeAerial.quantity()==afterCombat.quantity()&&beforeAerial.blasterType().equals(afterCombat.blasterType()),
                     "Original native identity/progression/settings must remain unchanged before the next actual action");
             require(beforeAerial.learned().equals(afterCombat.learned())||beforeAerial.learned().equals("."+afterCombat.learned()),
                     "Only the observed original native post-cast leading sentinel restoration may differ before the next action; no raw skill rewrite/grant");
@@ -351,7 +391,7 @@ public final class SansRangedClientProof {
             evidence.put("aerial_natural_landing",Map.of("position",p.position(),"velocity",p.getDeltaMovement(),"on_ground",p.onGround(),"gravity",p.getGravity(),"no_gravity",p.isNoGravity(),"no_physics",p.noPhysics,"flying",p.getAbilities().flying,"health",p.getHealth(),"native_tick",p.server.getTickCount(),"invulnerable",p.isInvulnerable()));
             require(afterAerial.owner().equals(beforeAerial.owner())&&afterAerial.body()==beforeAerial.body()&&afterAerial.job()==beforeAerial.job()
                     &&afterAerial.revision()==beforeAerial.revision()&&afterAerial.quantity()==1&&afterAerial.level()==beforeAerial.level()
-                    &&afterAerial.points()==beforeAerial.points()&&afterAerial.learned().equals(beforeAerial.learned()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
+                    &&afterAerial.points()==beforeAerial.points()&&afterAerial.learned().equals(beforeAerial.learned())&&afterAerial.blasterType().equals(beforeAerial.blasterType()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
             evidence.put("after_aerial_native_save_baseline",afterAerial);return true;
         });
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
@@ -362,7 +402,7 @@ public final class SansRangedClientProof {
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
             evidence.put("reopened_actual_before_assertion",reopened);evidence.put("reopened_expected_before_save",afterAerial);
             require(reopened.quantity()==1&&reopened.revision()==afterAerial.revision()&&reopened.body()!=afterAerial.body()&&reopened.owner().equals(owner)
-                    &&reopened.level()==afterAerial.level()&&reopened.job()==afterAerial.job()&&reopened.points()==afterAerial.points()&&reopened.learned().equals(afterAerial.learned()),
+                    &&reopened.level()==afterAerial.level()&&reopened.job()==afterAerial.job()&&reopened.points()==afterAerial.points()&&reopened.learned().equals(afterAerial.learned())&&reopened.blasterType().equals(afterAerial.blasterType()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
         action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");
@@ -433,6 +473,9 @@ public final class SansRangedClientProof {
         require(mc.screen==null&&mc.getOverlay()==null&&mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK&&body.renderAdmitted(),
                 "Actual admitted source must render in unobstructed declared third-person gameplay");
         var data=new LinkedHashMap<String,Object>();data.put("actual_source_uuid",body.getUUID().toString());data.put("actual_visual_owner",body.visualOwner().orElseThrow().toString());
+        require(frame.nodes().size()==1,"One original paid visual node required");var node=frame.nodes().getFirst();
+        require(node.kind().name().equals(titan?"TITAN":"STANDARD")&&node.charge()==(titan?24:8)&&node.beamWidth()==(titan?4:1),"Actual original rendered node must retain its paid type, full charge and beam width");
+        data.put("actual_beam_width",node.beamWidth());
         data.put("actual_phase",phase.name());data.put("actual_frame",frame);data.put("camera",mc.options.getCameraType().name());data.put("native_screen","none");data.put("original_render_admitted",true);return data;
     }
     private void writeCapture(String name,LinkedHashMap<String,Object> metadata)throws Exception{

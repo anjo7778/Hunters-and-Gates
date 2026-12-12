@@ -61,7 +61,7 @@ class OriginalAerialObservationControls(unittest.TestCase):
         arrow='00000000-0000-0000-0000-000000000002'
         motion=dict(velocity=vec(y=.3332),grounded=False,gravity=.08,noGravity=False,noPhysics=False,invulnerable=False)
         moved=dict(nativeTick=102,kind='AERIAL_STEP',result='CURRENT',workBefore=200,workAfter=400,origin=vec(y=81),destination=vec(1.25,81),positionAfter=vec(1.25,81),moved=True,originalThreatSources=[arrow],motionBefore=copy.deepcopy(motion),motionAfter=copy.deepcopy(motion))
-        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Emergency,',revision=13,quantity=1);prior=copy.deepcopy(baseline);prior['learned']='Emergency,'
+        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Emergency,',revision=13,quantity=1,blasterType='AUTO');prior=copy.deepcopy(baseline);prior['learned']='Emergency,'
         return dict(aerial_original_arrow=dict(uuid=arrow,position=vec(0,82,5),velocity=vec(0,0,-1.25),gravity=.05,no_gravity=False,native_tick=100),
                     aerial_movement=moved,captures={'aerial-dodge':dict(actual_movement=copy.deepcopy(moved),original_arrow_uuid=arrow,client_tick=120,actual_client_position=vec(1.25,81.4),actual_client_velocity=vec(y=.1),actual_client_on_ground=False,actual_client_gravity=.08,actual_client_no_gravity=False,actual_client_no_physics=False,actual_client_flying=False,actual_client_invulnerable=False,camera='THIRD_PERSON_BACK',native_screen='none')},
                     aerial_receipts=[dict(event='00000000-0000-0000-0000-000000000003',source_ability='sans_emergency_shortcut',actor=self.owner,paid=20,bank_before=100,bank_after=80,native_tick=1102,native_server_tick=102,native_world_tick_at_commit=1102,native_position_at_payment=vec(y=81),native_velocity_at_payment=vec(y=.3332))],
@@ -108,6 +108,8 @@ class OriginalAerialObservationControls(unittest.TestCase):
     def test_no_natural_landing_is_rejected(self):self.check_rejected(lambda d:d['aerial_natural_landing'].update(on_ground=False))
     def test_damage_during_dodge_is_rejected(self):self.check_rejected(lambda d:d['aerial_natural_landing'].update(health=19))
     def test_changed_saved_native_progression_is_rejected(self):self.check_rejected(lambda d:d['after_aerial_native_save_baseline'].update(job=1))
+    def test_changed_blaster_type_between_actions_is_rejected(self):self.check_rejected(lambda d:d['before_aerial'].update(blasterType='TITAN'))
+    def test_changed_blaster_type_during_aerial_is_rejected(self):self.check_rejected(lambda d:d['after_aerial_native_save_baseline'].update(blasterType='TITAN'))
 
 
 
@@ -125,5 +127,47 @@ class OriginalCaptureIoControls(unittest.TestCase):
     def test_negative_original_readback_time_is_rejected(self):self.reject(lambda d:self.row(d).update(framebuffer_readback_nanos=-1))
     def test_nonfinite_original_file_write_time_is_rejected(self):self.reject(lambda d:self.row(d).update(png_write_nanos=float('nan')))
     def test_original_step_timeout_is_unchanged(self):self.reject(lambda d:self.row(d).update(png_write_nanos=90_000_000_000))
+
+class OriginalTitanVisualControls(unittest.TestCase):
+    """Synthetic negative schema controls only; never Titan gameplay or images."""
+    def fixture(self,titan=True):
+        variant='titan' if titan else 'standard';kind='TITAN' if titan else 'STANDARD';charge=24 if titan else 8
+        prior=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Gaster,',quantity=1,revision=13,blasterType='STANDARD')
+        after=copy.deepcopy(prior);after['revision']=14;after['blasterType']='TITAN'
+        marker=dict(visual_variant=variant,native_development='advanced' if titan else 'beginner',original_native_titan_entry_price=116)
+        result=dict(visual_variant=variant,receipts=[dict(paid=116 if titan else 39)],captures={},
+                    titan_type_edit=dict(actual_before=prior,actual_after=after,actual_native_ui_clicks=1,actual_native_type='TITAN'))
+        for name,phase,age in [('gaster-charging','CHARGING',charge-1),('gaster-firing','FIRING',charge)]:
+            result['captures'][name]=dict(native_screen='none',original_render_admitted=True,actual_beam_width=4 if titan else 1,
+                    actual_frame=dict(nodes=[dict(kind=kind,phase=phase,charge=charge,age=age)]))
+        return result,marker
+    def reject(self,change):
+        result,marker=self.fixture();change(result,marker)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_gaster_frames(result,marker)
+    def node(self,result,name='gaster-firing'):return result['captures'][name]['actual_frame']['nodes'][0]
+    def test_explicit_synthetic_titan_schema_is_only_a_parser_control(self):
+        result,marker=self.fixture();self.assertTrue(rendered.verify_gaster_frames(result,marker))
+    def test_original_standard_remains_required_with_its_own_type(self):
+        result,marker=self.fixture(False);self.assertTrue(rendered.verify_gaster_frames(result,marker))
+    def test_standard_node_cannot_impersonate_titan(self):self.reject(lambda r,m:self.node(r).update(kind='STANDARD'))
+    def test_standard_width_cannot_impersonate_titan(self):self.reject(lambda r,m:r['captures']['gaster-firing'].update(actual_beam_width=1))
+    def test_shortened_titan_charge_is_rejected(self):self.reject(lambda r,m:self.node(r).update(charge=8))
+    def test_early_titan_fire_is_rejected(self):self.reject(lambda r,m:self.node(r).update(age=23))
+    def test_firing_age_cannot_be_relabelled_as_charging(self):self.reject(lambda r,m:self.node(r,'gaster-charging').update(age=24))
+    def test_standard_price_cannot_fund_titan_visual_evidence(self):self.reject(lambda r,m:r['receipts'][0].update(paid=39))
+    def test_missing_payment_is_rejected(self):self.reject(lambda r,m:r.update(receipts=[]))
+    def test_wrong_original_native_development_is_rejected(self):self.reject(lambda r,m:m.update(native_development='beginner'))
+    def test_wrong_actual_selected_type_is_rejected(self):self.reject(lambda r,m:r['titan_type_edit'].update(actual_native_type='STANDARD'))
+    def test_missing_actual_type_acknowledgement_is_rejected(self):self.reject(lambda r,m:r.pop('titan_type_edit'))
+    def test_unacknowledged_type_revision_is_rejected(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(revision=13))
+    def test_type_edit_cannot_grant_skill_points(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(points=99))
+    def test_type_edit_cannot_rewrite_raw_native_skills(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(learned='Gaster,'))
+    def test_type_edit_cannot_grant_native_mana(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(mana=11001))
+    def test_type_edit_cannot_substitute_another_body(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(body=43))
+    def test_unknown_visual_variant_is_rejected(self):self.reject(lambda r,m:m.update(visual_variant='other'))
+    def test_changed_declared_client_variant_is_rejected(self):self.reject(lambda r,m:r.update(visual_variant='standard'))
+    def test_unbounded_native_type_cycle_is_rejected(self):self.reject(lambda r,m:r['titan_type_edit'].update(actual_native_ui_clicks=5))
+    def test_boolean_cannot_be_a_native_click_count(self):self.reject(lambda r,m:r['titan_type_edit'].update(actual_native_ui_clicks=True))
+    def test_actual_saved_type_must_also_be_titan(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(blasterType='STANDARD'))
 
 if __name__=='__main__':unittest.main()

@@ -102,6 +102,15 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Render only the verified same-source Sans actor
         run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_rendered_client.py --source '${{ github.sha }}'
+      - name: Download this source's original Advanced native world for Titan
+        if: ${{ always() }}
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v7
+        with:
+          name: sans-ranged-journey-advanced-${{ github.sha }}
+          path: addon/build
+      - name: Render a separate verified native paid Titan and preserve all original checks
+        if: ${{ always() }}
+        run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_rendered_client.py --source '${{ github.sha }}' --variant titan
       - name: Retain original Sans client and every failure
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -110,6 +119,8 @@ jobs:
           path: |
             addon/build/sans-ranged-client-ci/
             addon/build/sans-ranged-client-preflight.json
+            addon/build/sans-ranged-client-titan-ci/
+            addon/build/sans-ranged-client-titan-preflight.json
             addon/build/classes/java/clientTest/
             addon/build/resources/clientTest/
           if-no-files-found: warn

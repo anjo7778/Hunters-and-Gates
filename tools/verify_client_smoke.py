@@ -1838,8 +1838,12 @@ def verify_tournaments(tournaments, screenshots, checks):
                 "native client APIs and HUD remain limited after refresh",
                 "native tournament limiter clear reaches the real client",
                 "native client clear restores maxima without a mana refill"}
-    resource_sequence = ("native client APIs and HUD remain limited after refresh",
+    resource_sequence = ("measure original neutral server stats after passive effects settle",
+                         "uncapped neutral tournament stats agree before the lease",
+                         "native tournament limiter reaches the real client",
+                         "native client APIs and HUD remain limited after refresh",
                          "end isolated limiter without restoring spent native mana",
+                         "native tournament limiter clear reaches the real client",
                          "native client clear restores maxima without a mana refill",
                          "restore isolated client limiter fixture equipment and regeneration",
                          "refill independent reconnect combat after limiter proof")

@@ -267,9 +267,10 @@ public final class NativeTournamentClientProbe {
      * otherwise the previous equipment can continually refresh those effects. */
     public static void prepareClientLease(ServerPlayer player){
         require(equipment.isEmpty() && !TournamentSuppression.limited(player), "The UI walkthrough must finish before the isolated lease probe");
-        uncappedMana = HunterMana.maximum(player);
-        uncappedIntelligence = TemporaryStatBonusManager.effectiveIntelligence(player);
-        require(uncappedMana > 1000 && uncappedIntelligence > 5, "The client lease fixture needs its existing above-cap native stats");
+        // A prior weapon can affect the uncapped maximum. Keep this reading for
+        // diagnosis, but compare clear against the very same neutral loadout.
+        evidence.put("before_neutral", Map.of("maximum_mana",HunterMana.maximum(player),
+                "effective_intelligence",TemporaryStatBonusManager.effectiveIntelligence(player)));
         for (var slot : SLOTS) {
             equipment.put(slot, player.getItemBySlot(slot).copy());
             player.setItemSlot(slot, ItemStack.EMPTY);
@@ -285,7 +286,20 @@ public final class NativeTournamentClientProbe {
         evidence.put("lease_wait_issue",issue);
         return issue.isEmpty();
     }
+    public static void measureNeutral(ServerPlayer player) {
+        require(!equipment.isEmpty() && !TournamentSuppression.limited(player)
+                && TournamentSuppression.equipmentIssue(player, Rank.E).isEmpty(), "Neutral baseline requires settled gear");
+        uncappedMana = HunterMana.maximum(player);
+        uncappedIntelligence = TemporaryStatBonusManager.effectiveIntelligence(player);
+        require(uncappedMana > 1000 && uncappedIntelligence > 5, "The client lease fixture needs its existing above-cap native stats");
+        evidence.put("uncapped_mana", uncappedMana);
+        evidence.put("uncapped_intelligence", uncappedIntelligence);
+    }
+
     public static void beginClientLease(ServerPlayer player) {
+        require(Math.abs(HunterMana.maximum(player)-uncappedMana)<.001
+                        && Math.abs(TemporaryStatBonusManager.effectiveIntelligence(player)-uncappedIntelligence)<.001,
+                "The neutral server baseline changed before the original lease");
         require(!equipment.isEmpty() && !TournamentSuppression.limited(player), "Neutral loadout must be prepared before issuing the isolated lease");
         require(TournamentSuppression.equipmentIssue(player,Rank.E).isEmpty(),"Native admission requirements are not settled");
         var movement = player.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -301,7 +315,6 @@ public final class NativeTournamentClientProbe {
         require(HunterMana.current(player) == SPENT_MANA, "Applying the client synchronization probe cannot restore spent mana");
         evidence.put("client_lease_fixture", "Actual server begin/end with real network packets; native regeneration deadline temporarily paused; no direct client state assignment.");
         evidence.put("client_match_uuid", clientLease.toString());
-        evidence.put("uncapped_mana", uncappedMana); evidence.put("uncapped_intelligence", uncappedIntelligence);
         evidence.put("spent_mana", SPENT_MANA);
     }
 
@@ -316,6 +329,9 @@ public final class NativeTournamentClientProbe {
     public static void endClientLease(ServerPlayer player) {
         require(clientLease.equals(TournamentSuppression.matchId(player)), "The same server-owned client probe lease must end");
         TournamentSuppression.end(player);
+        evidence.put("clear_server", Map.of("maximum_mana",HunterMana.maximum(player),
+                "effective_intelligence",TemporaryStatBonusManager.effectiveIntelligence(player),
+                "mana",HunterMana.current(player),"speed",player.getAttributeValue(Attributes.MOVEMENT_SPEED)));
         require(HunterMana.current(player) == SPENT_MANA, "Ending the server lease must not refill native mana");
     }
 

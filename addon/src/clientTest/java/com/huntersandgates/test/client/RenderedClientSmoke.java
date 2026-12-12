@@ -2873,6 +2873,8 @@ public final class RenderedClientSmoke {
         serverAction("player tournament withdrawal preserves the native NPC entry",NativeTournamentEnrollmentClientProbe::playerWithdrawn);
         serverAction("prepare isolated limiter neutral gear and retain original loadout",NativeTournamentClientProbe::prepareClientLease);
         serverAwait("independent limiter fixture waits for prior native combat effects to expire",NativeTournamentClientProbe::leaseEffectsSettled);
+        serverAction("measure original neutral server stats after passive effects settle",NativeTournamentClientProbe::measureNeutral);
+        waitFor("uncapped neutral tournament stats agree before the lease", this::neutralTournamentStats);
         serverAction("issue isolated E limiter through real server network", NativeTournamentClientProbe::beginClientLease);
         waitFor("native tournament limiter reaches the real client", () -> mc.player != null && clientVars() != null
                 && com.huntersandgates.tournament.TournamentSuppression.cap(mc.player) == com.huntersandgates.platform.HumanPotential.Rank.E
@@ -2889,11 +2891,7 @@ public final class RenderedClientSmoke {
                     HunterMana.current(mc.player), mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED));
         });
         serverAction("end isolated limiter without restoring spent native mana", NativeTournamentClientProbe::endClientLease);
-        waitFor("native tournament limiter clear reaches the real client", () -> mc.player != null
-                && !com.huntersandgates.tournament.TournamentSuppression.limited(mc.player)
-                && Math.abs(HunterMana.maximum(mc.player) - NativeTournamentClientProbe.uncappedMana()) < .001
-                && Math.abs(net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player)
-                    - NativeTournamentClientProbe.uncappedIntelligence()) < .001
+        waitFor("native tournament limiter clear reaches the real client", () -> neutralTournamentStats()
                 && mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED) > .12);
         waitTicks("native client recalculates the restored HUD denominator", 25);
         action("native client clear restores maxima without a mana refill", () ->
@@ -4827,6 +4825,13 @@ public final class RenderedClientSmoke {
     private static SololevelingModVariables.PlayerVariables vars(ServerPlayer p) {
         return p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
     }
+    private boolean neutralTournamentStats() {
+        return mc.player != null && !com.huntersandgates.tournament.TournamentSuppression.limited(mc.player)
+                && Math.abs(HunterMana.maximum(mc.player) - NativeTournamentClientProbe.uncappedMana()) < .001
+                && Math.abs(net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player)
+                    - NativeTournamentClientProbe.uncappedIntelligence()) < .001;
+    }
+
     private SololevelingModVariables.PlayerVariables clientVars() {
         return mc.player == null ? null : mc.player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(null);
     }
@@ -4993,7 +4998,16 @@ public final class RenderedClientSmoke {
                 current = null;
                 if (mc.screen != null) lastGuiStepFrame = renderedFrames;
             } else if (System.nanoTime() - stepStart > 120_000_000_000L) {
-                throw new IllegalStateException("Timed out: " + current.name() + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
+                String values = "";
+                if (mc.player != null && (current.name().equals("uncapped neutral tournament stats agree before the lease")
+                        || current.name().equals("native tournament limiter clear reaches the real client"))) {
+                    values = " limited=" + com.huntersandgates.tournament.TournamentSuppression.limited(mc.player)
+                            + " maximum=" + HunterMana.maximum(mc.player) + " expected=" + NativeTournamentClientProbe.uncappedMana()
+                            + " intelligence=" + net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player)
+                            + " expected=" + NativeTournamentClientProbe.uncappedIntelligence()
+                            + " speed=" + mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED);
+                }
+                throw new IllegalStateException("Timed out: " + current.name() + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()) + values);
             }
         } catch (Throwable error) {
             fail(error);

@@ -316,6 +316,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "tournament creation packet opens actual training bracket",
             "tournament entry packet enrolls actual player without new gold",
             "tournament withdrawal releases entry without minting prizes",
+            "measure original neutral server stats after passive effects settle",
+            "uncapped neutral tournament stats agree before the lease",
             "native tournament limiter reaches the real client",
             "native client APIs and HUD remain limited after refresh",
             "end isolated limiter without restoring spent native mana",
@@ -1467,6 +1469,18 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.assertRaisesRegex(ValueError, "Tournament"):
                 client.verify(self.evidence, "abc123")
+
+    def test_tournament_requires_same_uncapped_loadout_before_cap(self):
+        checks = self.result["checks"]
+        before = "uncapped neutral tournament stats agree before the lease"
+        checks.remove(before)
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
+        checks.append(before)
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
 
     def test_tournament_native_client_limits_require_real_cap_and_clear_observations(self):
         good = deepcopy(self.result)

@@ -174,7 +174,12 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         // Every paid cycle/charge rechecks the actual complete skull hulls.
         // Committed origins stay fixed when the owner moves. Unknown/blocked
         // terrain retires this source, without refund, replacement or burst.
-        if(!volley.geometry().loadedMuzzles()){discard();return;}
+        // Transient query-budget refusal grants no clearance or visible/effect
+        // frame. Preserve only the finite paid source: its real clock/upkeep
+        // continue, and missed shot ticks are never replayed.
+        var muzzle=volley.geometry().muzzleStatus();
+        if(muzzle==RangedLoadedSpace.Result.WORK_BUDGET){entityData.set(FRAME,new CompoundTag());return;}
+        if(muzzle!=RangedLoadedSpace.Result.CLEAR){discard();return;}
         var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=program.shots();
         for(int i=0;i<shots.size();i++){
             var shot=shots.get(i);if(age!=shot.fireTick()||!emitted.add(i))continue;

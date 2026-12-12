@@ -62,6 +62,8 @@ final class RangedNativeProbe {
                 (Boolean)field(actual,"complete"),(Integer)field(actual,"rootInspected"),(Integer)field(actual,"partsInspected"));
     }
     static int workUse(LivingEntity owner){return (Integer)call("RangedWorldWorkBudget","observedOwnerUse",new Class<?>[]{LivingEntity.class},owner);}
+    static boolean consumeMuzzleWork(LivingEntity owner,AABB bounds){return (Boolean)call("RangedWorldWorkBudget","tryUse",new Class<?>[]{LivingEntity.class,AABB.class,int.class},owner,bounds,32);}
+    static String muzzleStatus(com.huntersandgates.families.sans.ranged.RangedBlasterGeometryPlan.Plan plan){return invoke(plan,plan.getClass(),"muzzleStatus",new Class<?>[0]).toString();}
     static boolean forecastBatch(LivingEntity owner,List<AABB> boxes){return (Boolean)call("RangedMobilityRoute","supportedForecasts",new Class<?>[]{LivingEntity.class,List.class},owner,boxes);}
     static boolean airborneCurrent(ServerPlayer owner,double gravity,net.minecraft.world.phys.Vec3 destination){return (Boolean)call("RangedAirborneEvasion","current",new Class<?>[]{ServerPlayer.class,double.class,net.minecraft.world.phys.Vec3.class},owner,gravity,destination);}
     @SuppressWarnings("unchecked")

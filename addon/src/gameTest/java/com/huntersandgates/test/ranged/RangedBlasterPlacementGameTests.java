@@ -42,6 +42,11 @@ public final class RangedBlasterPlacementGameTests {
                 h.getLevel().setBlockAndUpdate(wall,Blocks.AIR.defaultBlockState());
                 h.assertTrue(plan.currentActivation(f.player)&&f.state().MP==mana&&RangedNativeProbe.workUse(f.player)>before,
                         "Each fresh proof consumes unchanged work and observes actual terrain, without payment, source or grant");
+                var node=plan.nodes().getFirst();var actualHull=new AABB(node.origin(),node.origin()).inflate(node.kind().skullRadius);
+                int claims=0;while(claims<128&&RangedNativeProbe.consumeMuzzleWork(f.player,actualHull))claims++;
+                h.assertTrue(RangedNativeProbe.muzzleStatus(plan).equals("WORK_BUDGET")&&!plan.currentActivation(f.player)
+                                &&RangedNativeProbe.workUse(f.player)<=4096&&f.state().MP==mana,
+                        "Exhausting the original bounded muzzle work keeps a distinct refusal, never clearance, reset, payment or an effect");
             }finally{target.discard();}
         }
         h.succeed();

@@ -64,11 +64,15 @@ public final class RangedBlasterGeometryPlan {
         }
         /** Fresh complete logical skull hulls. Never repositions a node,
          * reassigns its target, resets work or grants paid source authority. */
-        boolean loadedMuzzles(){
-            if(owner.level()!=world||!world.getServer().isSameThread())return false;
-            for(var node:nodes)if(RangedLoadedSpace.terrain(owner,new AABB(node.origin(),node.origin()).inflate(node.kind().skullRadius))!=RangedLoadedSpace.Result.CLEAR)return false;
-            return true;
+        RangedLoadedSpace.Result muzzleStatus(){
+            if(owner.level()!=world||!world.getServer().isSameThread())return RangedLoadedSpace.Result.INVALID;
+            for(var node:nodes){
+                var result=RangedLoadedSpace.terrain(owner,new AABB(node.origin(),node.origin()).inflate(node.kind().skullRadius));
+                if(result!=RangedLoadedSpace.Result.CLEAR)return result;
+            }
+            return RangedLoadedSpace.Result.CLEAR;
         }
+        boolean loadedMuzzles(){return muzzleStatus()==RangedLoadedSpace.Result.CLEAR;}
         public boolean currentActivation(LivingEntity actor){
             if(!currentObservation(actor)||!loadedMuzzles())return false;
             for(var node:nodes){

@@ -298,8 +298,15 @@ public final class RangedCombatRuntime {
     }
     RangedFlightController personalFlight(){
         if(!live())return null;
-        if(flight!=null&&(flight.isRemoved()||!flight.ownedBy(owner)||!flight.pendingFunding()&&(!flight.fundedActive()||!flight.leaseValid())))flight=null;
-        return flight;
+        var original=flight;if(original==null)return null;
+        if(original.isRemoved()||!original.ownedBy(owner)){flight=null;return null;}
+        // An owner-attached controller follows on its own native entity tick.
+        // A support/input query can run before that update. Refuse the SAME
+        // invalid lease now, but do not permanently orphan the source from a
+        // read query. Its original entity lifecycle still revalidates after
+        // following and retires a genuinely invalid funding/lease normally.
+        if(!original.pendingFunding()&&(!original.fundedActive()||!original.leaseValid()))return null;
+        return original;
     }
     boolean stageFlight(RangedFlightController source){
         if(!live()||source==null||!source.ownedBy(owner)||!source.pendingFunding()||personalFlight()!=null)return false;

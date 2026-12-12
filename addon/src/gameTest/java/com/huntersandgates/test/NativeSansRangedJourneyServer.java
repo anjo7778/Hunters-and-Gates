@@ -1721,6 +1721,24 @@ public final class NativeSansRangedJourneyServer {
                 check(debit.supports(source,motion.work(),s.server.getTickCount())&&!debit.supports(forgery,motion.work(),s.server.getTickCount())
                         &&!debit.supports(source,41,s.server.getTickCount())&&!debit.supports(source,motion.work(),s.server.getTickCount()+1),"Opaque paid service cannot transfer body, enlarge work or pretend a future native clock");
                 s.report.put("levitation_original_service_forgery_rejected",true);s.report.put("levitation_before_dismiss",sample());
+                // Controlled native negative query only, after all original
+                // real root/upkeep/motion/forgery checks. Move the NONPLAYER
+                // anchor briefly beyond its original range, never the owner.
+                // A refused lookup cannot retire that actual paid source.
+                var anchor=source.position();var bodyPosition=p.position();var bodyVelocity=p.getDeltaMovement();
+                double queryMana=HunterMana.current(p);int queryRecovery=AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation");
+                try{
+                    source.setPos(anchor.add(2,0,0));
+                    check(!source.leaseValid()&&!RangedCombatRuntime.supportsPaidPersonalFlight(p),
+                            "A transient out-of-range native anchor must still refuse the original support query");
+                }finally{source.setPos(anchor);}
+                check(!source.isRemoved()&&source.fundedActive()&&source.leaseValid()&&RangedCombatRuntime.supportsPaidPersonalFlight(p)
+                        &&HunterMana.current(p)==queryMana&&p.position().equals(bodyPosition)&&p.getDeltaMovement().equals(bodyVelocity)
+                        &&AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation")==queryRecovery&&roots.size()==1,
+                        "Restored original native anchor retains the SAME paid source after a rejected read; no owner movement, extra cast/debit/refund or recovery reset");
+                s.report.put("levitation_original_transient_anchor_query",Map.of("native_tick",s.server.getTickCount(),"source",source.getUUID(),
+                        "original_anchor",anchor,"temporary_anchor",anchor.add(2,0,0),"restored_anchor",source.position(),"actual_native_mana",queryMana,
+                        "actual_native_recovery",queryRecovery,"scope","Controlled nonplayer anchor/query negative control only; not a physical client owner movement or hover witness"));
                 var position=p.position();var velocity=p.getDeltaMovement();
                 int nativeRecovery=AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation");
                 double bank=HunterMana.current(p);input(tap());dismissMana=HunterMana.current(p);

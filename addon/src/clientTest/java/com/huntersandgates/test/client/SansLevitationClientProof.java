@@ -56,7 +56,7 @@ public final class SansLevitationClientProof {
             double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
             boolean onGround,boolean passenger,boolean crouching,float health,double mana,double maximum,
             double level,double job,double points,String learned,long revision,String utility,int sources,
-            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted){}
+            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted,RangedCombatRuntime.FlightRetirement retirement){}
     private record Serialization(String originalOwner,Body before,Body after){}
     private record Upkeep(UUID event,UUID owner,UUID source,int nativeTick,int paid,double before,double after){}
 
@@ -104,7 +104,8 @@ public final class SansLevitationClientProof {
         return new Body(p.getUUID(),System.identityHashCode(p),p.server.getTickCount(),p.tickCount,p.level().dimension().location().toString(),p.position(),p.getDeltaMovement(),
                 p.getGravity(),p.isNoGravity(),p.noPhysics,p.getAbilities().flying,p.mayFly(),p.isInvulnerable(),p.onGround(),p.isPassenger(),p.isShiftKeyDown(),p.getHealth(),
                 HunterMana.current(p),HunterMana.maximum(p),state.Level,state.JOB,state.SkillPoints,state.Plist,preferences.revision(),preferences.utility().name(),FamilyConstructs.count(p),
-                paid==null?null:paid.getUUID(),paid==null?null:paid.lastMotion().orElse(null),paid==null?null:paid.currentAcceptedInput().orElse(null));
+                paid==null?null:paid.getUUID(),paid==null?null:paid.lastMotion().orElse(null),paid==null?null:paid.currentAcceptedInput().orElse(null),
+                RangedCombatRuntime.lastPersonalFlightRetirement(p).orElse(null));
     }
     private static void physics(Body b){require(b.gravity()>0&&b.gravity()<=1&&!b.noGravity()&&!b.noPhysics()&&!b.flying()&&!b.mayFly()&&!b.invulnerable()&&!b.passenger(),"Ordinary original gravity/collision/flight/damage and unmounted body required");}
     private void arm(ServerPlayer p){
@@ -187,7 +188,9 @@ public final class SansLevitationClientProof {
         server("original physical tap actually paid and funded",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
             require(roots.size()==1&&b.sources()==1&&b.mana()<initial.mana(),"Exactly one paid root/source after actual key tap required");physics(b);flightSource=b.paidSource();watching=true;evidence.put("after_root",b);return true;});
         action("actual native forward and ascend keys",()->{input.down("w");input.down("space");});
-        server("same original source moves actual unmounted body forward and up",p->{var b=sample(p);if(b.position().y<groundY+2||b.position().subtract(initial.position()).horizontalDistanceSqr()<1)return false;
+        server("same original source moves actual unmounted body forward and up",p->{var b=sample(p);evidence.put("ascent_actual_native_poll",b);
+            require(flightSource.equals(b.paidSource()),"Original paid utility source retired before actual requested ascent; preserve native retirement observation");
+            if(b.position().y<groundY+2||b.position().subtract(initial.position()).horizontalDistanceSqr()<1)return false;
             require(flightSource.equals(b.paidSource())&&b.accepted()!=null&&b.accepted().forward()>0&&b.accepted().jumping(),"Actual keyboard direction must reach the same current source");physics(b);evidence.put("ascent",b);return true;});
         action("release actual forward and ascend keys",()->{input.up("w");input.up("space");});
         server("neutral native motion settles before hover observation",p->{var b=sample(p);if(b.accepted()==null||b.accepted().jumping()||b.accepted().forward()!=0||b.accepted().strafe()!=0||Math.abs(b.velocity().y)>.12)return false;
@@ -213,8 +216,8 @@ public final class SansLevitationClientProof {
             watching=false;landed=b;evidence.put("landed",b);arm(p);return true;});
         tap("reactivate_for_logout");
         server("second original root is active before real logout",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
-            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);return true;});
-        action("normal native disconnect and save with utility active",()->{input.close();subscription.close();observeSerialization=false;mc.level.disconnect();mc.disconnect(new TitleScreen());});
+            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);subscription.close();subscription=null;return true;});
+        action("normal native disconnect and save with utility active",()->{input.close();observeSerialization=false;mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual utility native save closed and title restored",()->mc.getSingleplayerServer()==null&&mc.level==null&&mc.screen instanceof TitleScreen);
         action("reopen same original utility saved owner",()->{confirmations.clear();open();});
         waitFor("original utility new body nonce actually ready",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&controls()!=null&&mc.screen==null);
@@ -258,5 +261,15 @@ public final class SansLevitationClientProof {
             Files.writeString(output.resolve("result.json"),JSON.toJson(r)+"\n");
         }catch(Exception failureToReport){throw new IllegalStateException(failureToReport);}
     }
-    private void fail(Throwable failure){if(finished)return;try{report("failed",failure);}finally{finished=true;if(subscription!=null)subscription.close();if(input!=null)input.close();mc.stop();}}
+    private void fail(Throwable failure){
+        if(finished)return;
+        try{report("failed",failure);}finally{
+            finished=true;
+            // NativeCastCommits.Watch.close is SERVER-thread-owned. Never
+            // let a diagnostic cleanup throw on the client and skip stop.
+            var watch=subscription;subscription=null;var server=mc.getSingleplayerServer();
+            try{if(watch!=null&&server!=null)server.execute(watch::close);}
+            finally{try{if(input!=null)input.close();}finally{mc.stop();}}
+        }
+    }
 }

@@ -630,7 +630,7 @@ public final class NativeSansRangedJourneyServer {
                 s.report.put("native_job_last_close_combat_mining_priority",actual);
             }
             move(p,target,false,visibleBoss==null);
-            if(breaking!=null)return;defend(p,target);
+            if(breaking!=null)return;defend(p,target,visibleBoss==null);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
             // Keep the actual body selected by the native focus key while it
@@ -675,7 +675,7 @@ public final class NativeSansRangedJourneyServer {
                     "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString(),
                     "work_before",workBefore,"work_after",runtime.observation().currentWorkUnits()));
         }
-        void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
+        void defend(ServerPlayer p,net.minecraft.world.entity.Mob target,boolean exploreDuringCombat){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
             var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
             if(preferences.gravity().action()!=RangedPreferences.GravityAction.REPULSION){
@@ -711,7 +711,14 @@ public final class NativeSansRangedJourneyServer {
                 var threats=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
                         m->m.isAlive()&&p.hasLineOfSight(m)&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID()))));
                 check(threats.size()<=64,"Actual local Shortcut steering stays bounded");
-                double best=-Double.MAX_VALUE;Vec3 chosen=null;var originalAway=away.normalize();
+                // Use only the direction learned by this actor opening its
+                // real gate. A safe forward escape can continue ordinary
+                // exploration instead of repeatedly blinking toward entry.
+                // No hidden boss position or unseen target is consulted.
+                boolean forwardEscape=exploreDuringCombat&&s.stage.equals("adopted")&&corridorForward!=null&&openedGateColumn!=null
+                        &&p.level().dimension().equals(openedGateWorld)&&level.hasChunkAt(openedGateColumn)
+                        &&!level.getBlockState(openedGateColumn).is(Blocks.IRON_BARS)&&!level.getBlockState(openedGateColumn.above()).is(Blocks.IRON_BARS);
+                double best=-Double.MAX_VALUE,chosenClearance=-1;boolean choseForward=false;Vec3 chosen=null;var originalAway=away.normalize();
                 for(int i=0;i<16;i++){
                     var direction=originalAway.yRot((float)(i*Math.PI/8));var delta=direction.scale(range);var at=p.position().add(delta);var feet=BlockPos.containing(at);
                     if(!level.hasChunkAt(feet)||!level.getWorldBorder().isWithinBounds(p.getBoundingBox().move(delta))
@@ -720,10 +727,20 @@ public final class NativeSansRangedJourneyServer {
                     var sight=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),at.add(0,p.getEyeHeight(),0),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
                     if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
                     double clearance=threats.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(p.distanceToSqr(target));
-                    double score=clearance+.01*direction.dot(originalAway);
-                    if(score>best){best=score;chosen=direction;}
+                    // Keep the SAME16current visible-body/floor/ray probes.
+                    // Prefer forward only with at least4m actual clearance;
+                    // otherwise the original maximum-clearance escape wins.
+                    boolean progressSafe=forwardEscape&&clearance>=16&&direction.dot(corridorForward)>=.25;
+                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?100+20*direction.dot(corridorForward):0);
+                    if(score>best){best=score;chosen=direction;chosenClearance=clearance;choseForward=progressSafe;}
                 }
                 if(chosen==null)return;away=chosen;
+                if(forwardEscape){
+                    var actual=Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"actual_visible_bodies",threats.size(),
+                            "observed_opened_gate",openedGateColumn.toShortString(),"observed_gate_direction",corridorForward,
+                            "selected_direction",chosen,"selected_visible_clearance_squared",chosenClearance,"safe_forward_preferred",choseForward);
+                    s.report.putIfAbsent("native_job_first_observed_forward_shortcut_choice",actual);s.report.put("native_job_last_observed_forward_shortcut_choice",actual);
+                }
                 float yaw=(float)Math.toDegrees(Math.atan2(-away.x,away.z));p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,0,p.onGround()));
                 var origin=p.position();double mana=HunterMana.current(p);
                 long gesture=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,9,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));

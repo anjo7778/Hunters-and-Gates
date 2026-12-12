@@ -272,6 +272,25 @@ public final class RangedCombatRuntime {
         var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;
         var source=runtime.personalFlight();return source!=null&&source.acceptMotionInput(owner,command);
     }
+    /** One read-only original retirement observation. No network/UI, actor
+     * state, funding, readiness, source lifetime or resource write. */
+    public record FlightRetirement(UUID owner,int body,UUID source,int nativeTick,String reason,
+            net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 velocity,double mana,
+            boolean parkourActionLocked,boolean epicFightActionLocked,boolean noGravity,boolean noPhysics,
+            boolean flying,boolean mayFly,boolean grounded,int observedWork){}
+    private FlightRetirement lastFlightRetirement;
+    void flightRetired(RangedFlightController source,String reason){
+        if(source==null||!source.ownedBy(owner)||!owner.server.isSameThread()||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner
+                ||reason==null||reason.length()>64)return;
+        lastFlightRetirement=new FlightRetirement(owner.getUUID(),System.identityHashCode(owner),source.getUUID(),owner.server.getTickCount(),reason,
+                owner.position(),owner.getDeltaMovement(),net.solocraft.api.HunterMana.current(owner),
+                com.huntersandgates.integration.ParCoolTraversalBridge.isActionLocked(owner),com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(owner),
+                owner.isNoGravity(),owner.noPhysics,owner.getAbilities().flying,owner.mayFly(),owner.onGround(),RangedWorldWorkBudget.observedOwnerUse(owner));
+    }
+    public static Optional<FlightRetirement> lastPersonalFlightRetirement(ServerPlayer owner){
+        if(owner==null||owner.server==null||!owner.server.isSameThread())return Optional.empty();
+        var runtime=ACTIVE.get(owner);return runtime!=null&&runtime.live()?Optional.ofNullable(runtime.lastFlightRetirement):Optional.empty();
+    }
     public static boolean supportsPaidPersonalFlight(ServerPlayer owner){
         if(owner==null||owner.server==null||!owner.server.isSameThread())return false;
         var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;

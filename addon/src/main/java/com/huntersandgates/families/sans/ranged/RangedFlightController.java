@@ -118,14 +118,16 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         continuing=paid;debits.add(paid);lastWork=prepared.motion().work();lastPrice=paid.paidMana();
         plan.runtime().spending(prepared.resource().spending());return true;
     }
+    private String retirementReason="EXTERNAL_NATIVE_LIFECYCLE";
+    private void retire(String reason){retirementReason=reason;discard();}
     @Override protected void serverTick(FamilyExecution e,int ignoredAge){
-        if(!continuationReady()){discard();return;}
+        if(!continuationReady()){retire("ORIGINAL_CONTINUATION_INVALID");return;}
         announceMotion(true);
         int age=elapsedNativePaidTicks(),tick=getServer().getTickCount();
-        if(age<0||age>=1024){discard();return;}
+        if(age<0||age>=1024){retire("ORIGINAL_FINITE_LIFETIME");return;}
         if(!tracked){plan.runtime().track(this,this);tracked=true;}
         var owner=plan.owner();
-        if(!RangedFlightPlanning.ready(owner)){discard();return;}
+        if(!RangedFlightPlanning.ready(owner)){retire("NATIVE_ACTION_OR_PHYSICS_LOCK");return;}
         // Preserve the existing paid evasion's four-tick physical forecast.
         // No additional levitation force may change that original trajectory.
         var previous=plan.runtime().observation().lastMovement();
@@ -134,7 +136,7 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
         var input=RangedFlightPlanning.input(owner,plan.runtime());
         var motion=RangedFlightPlanning.motion(owner,plan.runtime(),development).orElse(null);
-        if(motion==null){discard();return;}
+        if(motion==null){retire("NATIVE_MOTION_UNAVAILABLE");return;}
         // A newly blocked direction never authorizes force through geometry.
         // Keep normal collisions/gravity; the paid interval still expires.
         if(!RangedFlightPlanning.clear(owner,motion))return;
@@ -145,10 +147,11 @@ public final class RangedFlightController extends LeasedFamilyController impleme
             // proceed and requote actual work next tick.
             if(lastDebitTick==tick)return;
             var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
-            if(choices==null){discard();return;}
+            if(choices==null){retire("ORIGINAL_SETTINGS_UNAVAILABLE");return;}
             var result=RangedFlightPlanning.prepare(owner,choices,plan.runtime(),development,HunterMana.cost(owner,AbilityCost.LOW),this);
             var prepared=result.prepared().orElse(null);
-            if(prepared==null||!pay(prepared,choices)){discard();return;}
+            if(prepared==null){retire("REQUOTE_"+result.denial().name());return;}
+            if(!pay(prepared,choices)){retire("OPAQUE_NATIVE_UPKEEP_REJECTED");return;}
             motion=prepared.motion();input=prepared.input();
         }
         if(!continuationReady()||!serviced(motion.work(),tick)||!input.equals(RangedFlightPlanning.input(owner,plan.runtime()))||!motion.before().equals(owner.getDeltaMovement())
@@ -166,9 +169,12 @@ public final class RangedFlightController extends LeasedFamilyController impleme
     }
     public List<FamilyExecution.FlightDebit> continuingDebits(){return List.copyOf(debits);}
     @Override protected void cleanup(FamilyExecution e){
-        pending=null;if(motionInput!=null)motionInput.close();
-        try{announceMotion(false);}finally{
-            if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}
+        try{if(plan!=null)plan.runtime().flightRetired(this,retirementReason);}
+        finally{
+            pending=null;if(motionInput!=null)motionInput.close();
+            try{announceMotion(false);}finally{
+                if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}
+            }
         }
         // No gravity/flying/physics/fallDistance flags were owned or changed.
         // Preserve current native velocity and every other source on exit.

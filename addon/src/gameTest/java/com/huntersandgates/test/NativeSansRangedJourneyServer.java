@@ -1706,6 +1706,24 @@ public final class NativeSansRangedJourneyServer {
                     "Actual original native movement packet must accept the ordinary walking input before defensive planning");
             check(HunterMana.current(p)==inputMana&&FamilyConstructs.count(p)==0,"Ordinary walking input has no evasion source or native mana cost");
             report.put("evasion_native_walking_input_displacement",evasionInputDelta.length());
+            if(!advanced){
+                // Original normal native walking packet above reports actual
+                // supported ground; this is a controlled source observation,
+                // not an earned evasion, flight or a manual world/body tick.
+                var far=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,server.overworld());
+                far.setPos(p.getEyePosition().add(p.getLookAngle().scale(5.5)));far.setDeltaMovement(p.getLookAngle().scale(1.25));
+                check(server.overworld().addFreshEntity(far),"Original outgoing native arrow actually joins this same current world");
+                try{
+                    var excluded=RangedThreatObservation.capture(p).snapshot().orElseThrow();
+                    check(excluded.current(p)&&excluded.analyticallyExcludedArrows()==1&&excluded.trajectories().stream().noneMatch(t->t.originalSource().equals(far.getUUID()))
+                            &&HunterMana.current(p)==inputMana&&FamilyConstructs.count(p)==0,"Actual unreachable outgoing arrow can avoid world traces without funding, movement or a fake threat");
+                    far.setDeltaMovement(p.getLookAngle().scale(.75));
+                    check(!excluded.current(p)&&HunterMana.current(p)==inputMana&&FamilyConstructs.count(p)==0,
+                            "Even an excluded original native arrow must invalidate the old snapshot after actual motion changes");
+                    report.put("evasion_actual_excluded_native_arrow",far.getUUID().toString());
+                    report.put("evasion_unreachable_original_arrow_excluded_without_effect",true);report.put("evasion_excluded_arrow_mutation_invalidates_snapshot",true);
+                }finally{far.discard();}
+            }
             evasionAt=ticks;evasionBeforeMana=HunterMana.current(p);evasionBeforeHealth=p.getHealth();evasionOrigin=p.position();evasionEye=p.getEyePosition();evasionLook=p.getLookAngle();
             castWatch=NativeCastCommits.observe(p,60,receipt->{
                 String expectedRoot=advanced?"sans_instinctive_dodge":"sans_emergency_shortcut";

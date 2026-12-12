@@ -119,12 +119,15 @@ public final class RangedCombatRuntime {
                                                 net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 look){}
     private GasterPreparationObservation lastGasterPreparation;
     public record AutomaticEvasionObservation(int nativeTick,String tickPhase,String result,String capture,int workUnits,int recovery,
-            net.minecraft.world.phys.Vec3 position,float yaw,float pitch,int perceivedSources,boolean threatened){}
+            net.minecraft.world.phys.Vec3 position,float yaw,float pitch,int perceivedSources,boolean threatened,int analyticallyExcludedArrows){}
     private AutomaticEvasionObservation lastAutomaticEvasion;
     private String automaticPhase="UNOBSERVED";
     private void observedAutomaticEvasion(String result,String capture,int recovery,int sources,boolean threatened){
+        observedAutomaticEvasion(result,capture,recovery,sources,threatened,0);
+    }
+    private void observedAutomaticEvasion(String result,String capture,int recovery,int sources,boolean threatened,int excluded){
         lastAutomaticEvasion=new AutomaticEvasionObservation(owner.server.getTickCount(),automaticPhase,result,capture,
-                RangedWorldWorkBudget.observedOwnerUse(owner),recovery,owner.position(),owner.getYRot(),owner.getXRot(),sources,threatened);
+                RangedWorldWorkBudget.observedOwnerUse(owner),recovery,owner.position(),owner.getYRot(),owner.getXRot(),sources,threatened,excluded);
     }
     /** Preserve only the last already computed native result. No re-query,
      * retained plan, payment right or alternate planning algorithm. */
@@ -184,7 +187,7 @@ public final class RangedCombatRuntime {
         if(ability==null){observedAutomaticEvasion("NO_LEARNED_ROOT","NOT_CAPTURED",0,0,false);return;}
         var captured=RangedThreatObservation.capture(owner);var observed=captured.snapshot().orElse(null);
         boolean threatened=observed!=null&&observed.currentlyThreatened();
-        observedAutomaticEvasion(threatened?"PERCEIVED_THREAT":observed==null?"OBSERVATION_REFUSED":"NO_CURRENT_THREAT",captured.denial().name(),0,observed==null?0:observed.trajectories().size(),threatened);
+        observedAutomaticEvasion(threatened?"PERCEIVED_THREAT":observed==null?"OBSERVATION_REFUSED":"NO_CURRENT_THREAT",captured.denial().name(),0,observed==null?0:observed.trajectories().size(),threatened,observed==null?0:observed.analyticallyExcludedArrows());
         if(threatened){
             // Retain only already-computed original geometry for failed native
             // proof diagnosis. No second capture, trace or collision query.
@@ -206,7 +209,7 @@ public final class RangedCombatRuntime {
             try{accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());}
             finally{AUTOMATIC_OBSERVATION.remove();}
             lastEvasionOutcome=accepted?"NATIVE_ACCEPTED":"NATIVE_REJECTED";
-            observedAutomaticEvasion(lastEvasionOutcome,captured.denial().name(),0,observed.trajectories().size(),true);
+            observedAutomaticEvasion(lastEvasionOutcome,captured.denial().name(),0,observed.trajectories().size(),true,observed.analyticallyExcludedArrows());
             if(!accepted){rejectedEvasionTick=tick;rejectedEvasionWork=RangedWorldWorkBudget.observedOwnerUse(owner);}
         }
     }

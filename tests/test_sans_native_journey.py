@@ -51,6 +51,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'evasion_observer_saw_pre_movement_position':True,'evasion_real_arrow_passed_old_body':True,'evasion_source_and_capacity_released':True,
                  'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True,
                  'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True,'evasion_changed_world_geometry_veto_without_effect':True,
+                 'evasion_actual_excluded_native_arrow':'eaec965e-5d0e-4d61-83f0-3bc5c5f1c3eb','evasion_unreachable_original_arrow_excluded_without_effect':True,'evasion_excluded_arrow_mutation_invalidates_snapshot':True,
                  'evasion_actual_defense_tick_phase':'BEFORE_WORLD','evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
                  'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
                  'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
@@ -134,6 +135,14 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_titan_wide_visual_alone_cannot_prove_native_damage(self):self.advanced();self.rows['adopted']['titan_collateral_actual_health_lost']=0;self.rejected()
     def test_titan_must_preserve_real_native_paid_facts(self):self.advanced();self.rows['adopted']['titan_collateral_paid_native_facts']=0;self.rejected()
     def test_titan_body_already_inside_standard_width_is_rejected(self):self.advanced();self.rows['adopted']['titan_actual_off_axis_bounds'].update(minX=-.3,maxX=.3);self.rejected()
+    def test_actual_native_titan_surface_hit_does_not_require_body_center_inside(self):
+        self.advanced()
+        for row in self.rows.values():
+            row['titan_actual_native_frame']['nodes'][0].update(origin=dict(x=2.10009765625,y=66.800048828125,z=.5),end=dict(x=.5,y=66.35009765625,z=10.5))
+            row['titan_actual_off_axis_bounds']=dict(minX=1.699999988079071,maxX=2.300000011920929,minY=64.,maxY=65.95000004768372,minZ=10.199999988079071,maxZ=10.800000011920929)
+        self.save();self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
+    def test_titan_must_prove_a_real_point_in_the_body_not_an_outside_marker(self):
+        self.advanced();self.rows['adopted']['titan_actual_off_axis_bounds'].update(minY=60,maxY=60.2);self.rejected()
     def test_titan_cannot_claim_a_body_outside_its_own_width(self):self.advanced();self.rows['adopted']['titan_actual_off_axis_bounds'].update(minX=4.2,maxX=4.8);self.rejected()
     def test_titan_must_restore_only_its_explicit_type_count_choices(self):self.advanced();self.rows['reopened']['titan_explicit_choices_restored_after_cleanup']=False;self.rejected()
     def test_gravity_velocity_without_actual_native_displacement_cannot_pass(self):self.advanced();self.rows['adopted']['gravity_actual_body_displacement']=0;self.rejected()
@@ -145,6 +154,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_prison_cannot_be_an_xp_farming_mob_death(self):self.advanced();self.rows['adopted']['prison_living_death_events']=1;self.rejected()
     def test_prison_break_cannot_refund_its_actual_native_debit(self):self.advanced();self.rows['adopted']['prison_paid_native_debit']=99;self.rejected()
     def test_prison_positive_counterplay_does_not_replace_solid_muzzle_rejection(self):self.advanced();self.rows['adopted']['prison_blocked_muzzle_rejected_without_payment']=False;self.rejected()
+    def test_excluded_actual_arrow_cannot_remove_snapshot_dependency(self):self.rows['adopted']['evasion_excluded_arrow_mutation_invalidates_snapshot']=False;self.rejected()
+    def test_excluded_actual_arrow_cannot_grant_native_effects(self):self.rows['reopened']['evasion_unreachable_original_arrow_excluded_without_effect']=False;self.rejected()
     def test_projectile_defense_needs_actual_before_world_payment(self):self.rows['adopted']['evasion_actual_defense_tick_phase']='POST_READY_FALLBACK';self.rejected()
     def test_precision_without_real_native_debit_is_rejected(self):self.rows['adopted']['precision_paid_native_debit']=0;self.rejected()
     def test_precision_cancelled_input_cannot_move_or_pay(self):self.rows['adopted']['precision_unopened_cancelled_release_without_effect']=False;self.rejected()

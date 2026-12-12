@@ -17,9 +17,10 @@ def verify_titan(row):
     def vector(v):
         require(isinstance(v,dict) and set(v)=={'x','y','z'} and all(number(x) for x in v.values()),'Finite original Titan beam points required')
         return tuple(v[k] for k in ('x','y','z'))
-    def distance(point,start,end):
+    def closest(point,start,end):
         delta=tuple(b-a for a,b in zip(start,end));den=sum(x*x for x in delta);require(den>0,'A real Titan beam cannot be a zero-length marker')
-        t=max(0,min(1,sum((p-a)*v for p,a,v in zip(point,start,delta))/den));return math.dist(point,tuple(a+t*v for a,v in zip(start,delta)))
+        t=max(0,min(1,sum((p-a)*v for p,a,v in zip(point,start,delta))/den));return tuple(a+t*v for a,v in zip(start,delta))
+    def distance(point,start,end):return math.dist(point,closest(point,start,end))
     bodies=row['titan_actual_both_bodies'];require(len(bodies)==2 and len(set(bodies))==2 and all(str(uuid.UUID(x))==x for x in bodies)
         and row['titan_actual_off_axis_body'] in bodies,'Two distinct original native Titan bodies, including the actual off-axis body, required')
     frame=row['titan_actual_native_frame'];require(len(frame['nodes'])==1,'One actual Titan cannot be replaced by several Standards')
@@ -27,8 +28,13 @@ def verify_titan(row):
     start,end=vector(node['origin']),vector(node['end']);box=row['titan_actual_off_axis_bounds'];keys={'minX','minY','minZ','maxX','maxY','maxZ'}
     require(set(box)==keys and all(number(x) for x in box.values()) and all(0<box['max'+k]-box['min'+k]<=8 for k in 'XYZ'),'Actual finite original off-axis native body bounds required')
     center=tuple((box['min'+k]+box['max'+k])/2 for k in 'XYZ');radius=math.hypot((box['maxX']-box['minX'])/2,(box['maxZ']-box['minZ'])/2)
-    require(distance((center[0],center[2]),(start[0],start[2]),(end[0],end[2]))-radius>.5 and distance(center,start,end)<=2,
-            'Actual off-axis body must be conservatively outside Standard radius and its center inside Titan radius')
+    beam_point=closest(center,start,end)
+    # A finite point ON the original segment and an actual point IN the body
+    # prove real volume intersection. Requiring the center wrongly rejects a
+    # legitimate edge hit even though the native full body was actually hurt.
+    body_point=tuple(max(box['min'+k],min(box['max'+k],q)) for k,q in zip('XYZ',beam_point))
+    require(distance((center[0],center[2]),(start[0],start[2]),(end[0],end[2]))-radius>.5 and math.dist(beam_point,body_point)<=2,
+            'Actual off-axis body must be conservatively outside Standard radius with a real body-surface witness inside Titan radius')
     require(row['titan_native_width']==4 and row['titan_native_weighted_points']==3 and row['earliest_damage_after_native_ticks']>=24,
             'Original native Titan width, weighted capacity and real damage timing required')
     require(type(row['titan_collateral_paid_native_facts']) is int and row['titan_collateral_paid_native_facts']>0 and number(row['titan_collateral_actual_health_lost']) and row['titan_collateral_actual_health_lost']>0,
@@ -376,6 +382,10 @@ def verify_results(output,host):
                     and .19<row['evasion_native_walking_input_displacement']<.21 and row.get('evasion_native_walking_direction_preserved') is True
                     and row['evasion_disabled_real_arrow_health_lost']>0 and row.get('evasion_disabled_no_free_defense_or_payment') is True,
                     'Actual automatic evasion needs native debit/recovery before real body movement, real projectile miss and an actual disabled negative hit without free movement/payment')
+            if host['development']=='beginner':
+                require(str(uuid.UUID(row['evasion_actual_excluded_native_arrow']))==row['evasion_actual_excluded_native_arrow']
+                        and row['evasion_unreachable_original_arrow_excluded_without_effect'] is True and row['evasion_excluded_arrow_mutation_invalidates_snapshot'] is True,
+                        'An actual excluded native outgoing arrow must remain a stale-snapshot dependency without native effects')
             require(row['evasion_actual_defense_tick_phase']=='BEFORE_WORLD','Actual native projectile defense must observe preparation before world work')
             expected_root='sans_instinctive_dodge' if host['development']=='advanced' else 'sans_emergency_shortcut'
             require(row['evasion_original_learned_root']==expected_root and row.get('evasion_original_alias_clock_preserved') is True,

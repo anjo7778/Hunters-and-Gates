@@ -22,6 +22,14 @@ class OriginalPersonalUtilityControls(unittest.TestCase):
         joined=native(result['levitation_initial']);joined.update(nativeTick=1,playerTick=0)
         loaded=copy.deepcopy(joined);loaded['learned']=joined['learned'][1:]
         result.update(utility_original_skill_serializations=[],utility_original_join_serialization=dict(originalOwner='net.minecraft.server.players.PlayerList.placeNewPlayer',before=loaded,after=joined),utility_native_before_join=copy.deepcopy(loaded),utility_native_before_save=native(result['levitation_after_cleanup']),utility_native_after_save_and_close=native(result['levitation_after_cleanup']))
+        command=dict(session='00000000-0000-0000-0000-000000000005',source='00000000-0000-0000-0000-000000000004',sequence=1,strafe=0,forward=1,jumping=True,descending=False)
+        accepted=dict(sequence=1,receivedTick=101,strafe=0,forward=1,jumping=True,descending=False)
+        force=dict(owner=self.owner,body=42,nativeTick=102,input=copy.deepcopy(accepted),desired=vec(y=.18,z=.24))
+        expiry=dict(owner=self.owner,body=42,nativeTick=107,input=dict(sequence=0,receivedTick=-1,strafe=0,forward=0,jumping=False,descending=False),desired=vec())
+        result.update(controls_session=command['session'],levitation_actual_source_uuid=command['source'],levitation_actual_controlled_motion_command=command,levitation_actual_controlled_motion_accepted=accepted,
+                      levitation_actual_controlled_direction_force=force,levitation_actual_controlled_motion_expiry=expiry,levitation_motion_without_source_rejected=True,levitation_original_motion_replay_epoch_rate_rejected=True,levitation_original_motion_after_cleanup_rejected=True)
+        for prefix,original in [('levitation_motion_no_source',result['levitation_actual_before_root']),('levitation_motion_data_only',sample(101,980,1)),('levitation_motion_after_cleanup',result['levitation_after_cleanup'])]:
+            result[prefix+'_before']=copy.deepcopy(original);result[prefix+'_after']=copy.deepcopy(original)
         return result
     def reject(self,change):
         data=self.fixture();change(data)
@@ -51,6 +59,14 @@ class OriginalPersonalUtilityControls(unittest.TestCase):
         with self.assertRaises(ValueError):proof.verify_action(data)
     def test_native_join_cannot_grant_another_skill(self):self.reject(lambda d:d['utility_original_join_serialization']['after'].update(learned='.Soul Levitation,Granted,'))
     def test_native_save_cannot_silently_normalize_raw_skills(self):self.reject(lambda d:d['utility_native_after_save_and_close'].update(learned='Soul Levitation,'))
+    def test_input_data_cannot_debit_mana(self):self.reject(lambda d:d['levitation_motion_data_only_after'].update(mana=979))
+    def test_input_cannot_spawn_without_funding(self):self.reject(lambda d:d['levitation_motion_no_source_after'].update(sources=1))
+    def test_input_cannot_move_after_cleanup(self):self.reject(lambda d:d['levitation_motion_after_cleanup_after']['position'].update(y=90))
+    def test_other_native_source_cannot_supply_input(self):self.reject(lambda d:d['levitation_actual_controlled_motion_command'].update(source=self.owner))
+    def test_other_native_controls_epoch_cannot_supply_input(self):self.reject(lambda d:d['levitation_actual_controlled_motion_command'].update(session=self.owner))
+    def test_intent_uses_original_native_receipt_time(self):self.reject(lambda d:d['levitation_actual_controlled_motion_accepted'].update(receivedTick=100))
+    def test_expired_direction_cannot_still_drive_force(self):self.reject(lambda d:d['levitation_actual_controlled_motion_expiry']['desired'].update(y=.18))
+    def test_unobserved_forward_intent_cannot_be_a_claimed_effect(self):self.reject(lambda d:d['levitation_actual_controlled_direction_force']['desired'].update(z=0))
     def test_missing_original_root_is_rejected(self):self.reject(lambda d:d.update(levitation_native_roots=[]))
     def test_duplicate_root_is_rejected(self):self.reject(lambda d:d['levitation_native_roots'].append(copy.deepcopy(d['levitation_native_roots'][0])))
     def test_unpaid_root_is_rejected(self):self.reject(lambda d:d['levitation_native_roots'][0].update(actual_paid_mana=0))

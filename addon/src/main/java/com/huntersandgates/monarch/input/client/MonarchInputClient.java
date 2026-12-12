@@ -49,6 +49,11 @@ public final class MonarchInputClient {
         cancel();mc.setScreen(new RangedSettingsScreen(session));
     }
     static Optional<RangedPreferences> settings(UUID session){return current()&&state.session().equals(session)?Optional.of(preferences):Optional.empty();}
+    public static boolean motionSession(UUID nonce,UUID owner){return hudSession(nonce,owner);}
+    public static boolean motionEpoch(UUID nonce,UUID owner){
+        var mc=Minecraft.getInstance();return state!=null&&connection==mc.getConnection()&&mc.player!=null
+                &&mc.player.getUUID().equals(owner)&&state.owner().equals(owner)&&state.session().equals(nonce);
+    }
     static boolean hudSession(UUID nonce,UUID owner){return current()&&state.session().equals(nonce)&&state.owner().equals(owner);}
     static boolean edit(UUID session,int field,long value){
         if(!current()||!state.session().equals(session)||!channel(MonarchControlPacket.Choice.TYPE.id())||!channel(MonarchControlPacket.Input.TYPE.id()))return false;

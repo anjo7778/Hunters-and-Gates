@@ -53,9 +53,40 @@ def native_skill_observations(row,owner,identity):
     require(raw(last['learned'],before['learned'],before['nativeTick']),'Saved native raw skills require the actual original formatting chain')
     return raw
 
+def verify_motion_intent(row):
+    """Original controlled native packet evidence, NOT real keyboard proof."""
+    for prefix in ('levitation_motion_no_source','levitation_motion_data_only','levitation_motion_after_cleanup'):
+        before,after=row[prefix+'_before'],row[prefix+'_after']
+        require(before==after,'Steering data alone cannot change raw native body/resource/custody: '+prefix)
+    require(row['levitation_motion_no_source_before']['sources']==row['levitation_motion_after_cleanup_before']['sources']==0
+            and row['levitation_motion_data_only_before']['sources']==1,'Packets require their one already paid original source; no source creation')
+    source=row['levitation_actual_source_uuid'];require(str(uuid.UUID(source))==source,'Exact original paid controller UUID required')
+    command=row['levitation_actual_controlled_motion_command'];accepted=row['levitation_actual_controlled_motion_accepted']
+    require(command['session']==row['controls_session'] and command['source']==source and type(command['sequence']) is int and command['sequence']==1
+            and command['strafe']==0 and command['forward']==1 and command['jumping'] is True and command['descending'] is False,
+            'Exact controlled command on original current native controls/source required')
+    for field in ('sequence','strafe','forward','jumping','descending'):
+        require(accepted[field]==command[field],'Actual accepted intent differs from original native packet: '+field)
+    require(type(accepted['receivedTick']) is int and accepted['receivedTick']==row['levitation_motion_data_only_after']['native_tick'],
+            'Only original native receipt clock can time steering TTL')
+    force=row['levitation_actual_controlled_direction_force'];expiry=row['levitation_actual_controlled_motion_expiry']
+    require(force['owner']==expiry['owner']==row['owner'] and force['body']==expiry['body']==row['levitation_initial']['body']
+            and force['input']==accepted and accepted['receivedTick']<force['nativeTick']<=accepted['receivedTick']+4,
+            'Later original paid force must consume this same accepted bounded intent in its native TTL')
+    vector(force['desired']);vector(expiry['desired'])
+    require(force['desired']['x']**2+force['desired']['z']**2>0 and force['desired']['y']>0,
+            'Controlled native forward/jump intent must actually reach paid motion planning')
+    require(expiry['nativeTick']>=accepted['receivedTick']+5 and expiry['nativeTick']>force['nativeTick']
+            and expiry['input']==dict(sequence=0,receivedTick=-1,strafe=0,forward=0,jumping=False,descending=False)
+            and expiry['desired']==dict(x=0,y=0,z=0),'Expired native input must become neutral, never renew itself or hold a stale direction')
+    for key in ('levitation_motion_without_source_rejected','levitation_original_motion_replay_epoch_rate_rejected','levitation_original_motion_after_cleanup_rejected'):
+        require(row[key] is True,'Original native input negative control must pass: '+key)
+    return True
+
 def verify_action(row):
     """Synthetic controls can exercise this schema, never qualify native play."""
     owner=row['owner'];require(str(uuid.UUID(owner))==owner,'Canonical original owner required')
+    verify_motion_intent(row)
     samples=[row[k] for k in ('levitation_initial','levitation_actual_before_root','levitation_after_root','levitation_before_dismiss','levitation_immediate_after_dismiss','levitation_after_cleanup')]
     first,before,paid,dismiss,immediate,clean=samples;identity=first['body']
     raw=native_skill_observations(row,owner,identity)

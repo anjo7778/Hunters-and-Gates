@@ -1369,7 +1369,7 @@ public final class NativeSansRangedJourneyServer {
         final Scenario s;final ServerPlayer original;final UUID nonce;final String raw;final long initialRevision;
         final List<Map<String,Object>> roots=new ArrayList<>(),motions=new ArrayList<>(),debits=new ArrayList<>();
         final Set<UUID> debitEvents=new HashSet<>();NativeCastCommits.Subscription watcher;
-        RangedFlightController source;int ticks,sequence=30000,phase,requestedAt,lastMotionTick=-1;double dismissMana;
+        RangedFlightController source;int ticks,sequence=30000,phase,requestedAt,lastMotionTick=-1,motionInputAt=-1;double dismissMana;boolean observedMotionIntent,observedMotionExpiry;
         LevitationJourney(Scenario scenario){
             s=scenario;original=s.player.p;nonce=s.player.controls.session();raw=state(original).Plist;
             initialRevision=RangedPreferencesStore.read(original).preferences().orElseThrow().revision();s.custody();
@@ -1397,6 +1397,8 @@ public final class NativeSansRangedJourneyServer {
             return result;
         }
         void input(MonarchControlPacket.Input request){original.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(request));}
+        void motion(RangedFlightInput.Command command){original.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new RangedFlightInputPacket.Input(command)));}
+
         MonarchControlPacket.Input tap(){long gesture=++sequence;return new MonarchControlPacket.Input(nonce,sequence,10,MonarchInputArbiter.Kind.TAP.ordinal(),gesture);}
         void tick()throws Exception{
             ticks++;check(ticks<180,"Separate native personal utility proof must remain bounded");s.player.acknowledge();var p=s.player.p;
@@ -1407,6 +1409,14 @@ public final class NativeSansRangedJourneyServer {
             check(state(p).Level==80&&state(p).JOB==0&&state(p).SkillPoints==7&&s.originalRawSkillCustody(raw,state(p).Plist),"Native utility cannot rewrite progression or raw original learned skills");
             if(phase==0){
                 var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();double bank=HunterMana.current(p);
+                var position=p.position();var velocity=p.getDeltaMovement();
+                s.report.put("levitation_motion_no_source_before",sample());
+                motion(new RangedFlightInput.Command(nonce,UUID.randomUUID(),1,0,1,true,false));
+                s.report.put("levitation_motion_no_source_after",sample());
+                check(HunterMana.current(p)==bank&&FamilyConstructs.count(p)==0&&position.equals(p.position())&&velocity.equals(p.getDeltaMovement()),
+                        "A steering packet without an original paid source cannot cast, debit, allocate source or move the original body");
+                s.report.put("levitation_motion_without_source_rejected",true);
+
                 if(preferences.utility()!=RangedPreferences.Utility.LEVITATION){
                     long gesture=++sequence;input(new MonarchControlPacket.Input(nonce,sequence,10,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture));
                     p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,++sequence,10,gesture,preferences.revision(),RangedWheelFields.UTILITY.ordinal(),RangedPreferences.Utility.LEVITATION.ordinal())));
@@ -1429,8 +1439,32 @@ public final class NativeSansRangedJourneyServer {
             if(phase==2){
                 var actual=p.serverLevel().getEntitiesOfClass(RangedFlightController.class,p.getBoundingBox().inflate(8),body->body.ownedBy(p)&&body.fundedActive()&&body.leaseValid());
                 check(actual.size()==1&&FamilyConstructs.count(p)==1,"One original paid native personal source must remain owned");
-                if(source==null)source=actual.getFirst();check(actual.getFirst()==source,"A replacement controller cannot inherit original paid custody");
+                if(source==null)source=actual.getFirst();check(actual.getFirst()==source,"A replacement controller cannot inherit original paid custody");s.report.put("levitation_actual_source_uuid",source.getUUID());
                 var motion=source.lastMotion().orElse(null);if(motion==null)return;
+                if(motionInputAt<0){
+                    double bank=HunterMana.current(p);var position=p.position();var velocity=p.getDeltaMovement();
+                    s.report.put("levitation_motion_data_only_before",sample());
+                    var command=new RangedFlightInput.Command(nonce,source.getUUID(),1,0,1,true,false);motion(command);
+                    var accepted=source.currentAcceptedInput().orElseThrow();
+                    check(accepted.sequence()==1&&accepted.receivedTick()==s.server.getTickCount()&&accepted.strafe()==0&&accepted.forward()==1&&accepted.jumping()&&!accepted.descending(),
+                            "Original registered native packet must update only this paid source's bounded intent sample");
+                    motion(command);motion(new RangedFlightInput.Command(UUID.randomUUID(),source.getUUID(),2,-1,0,false,false));
+                    motion(new RangedFlightInput.Command(nonce,UUID.randomUUID(),2,-1,0,false,false));
+                    motion(new RangedFlightInput.Command(nonce,source.getUUID(),2,-1,0,false,false));
+                    check(source.currentAcceptedInput().orElseThrow().equals(accepted)&&bank==HunterMana.current(p)&&roots.size()==1&&position.equals(p.position())&&velocity.equals(p.getDeltaMovement()),
+                            "Replay/wrong original epoch/source and same-native-tick flood cannot replace input or supply an effect/payment");
+                    s.report.put("levitation_motion_data_only_after",sample());
+                    motionInputAt=s.server.getTickCount();s.report.put("levitation_actual_controlled_motion_command",command);s.report.put("levitation_actual_controlled_motion_accepted",accepted);
+                    s.report.put("levitation_original_motion_replay_epoch_rate_rejected",true);return;
+                }
+                if(motion.input().sequence()==1&&motion.desired().horizontalDistanceSqr()>0&&motion.desired().y>0){
+                    observedMotionIntent=true;s.report.putIfAbsent("levitation_actual_controlled_direction_force",motion);
+                }
+                if(s.server.getTickCount()-motionInputAt>=6&&source.currentAcceptedInput().orElseThrow().equals(RangedFlightInput.NEUTRAL)
+                        &&motion.input().equals(RangedFlightInput.NEUTRAL)&&motion.desired().equals(Vec3.ZERO)){
+                    observedMotionExpiry=true;s.report.putIfAbsent("levitation_actual_controlled_motion_expiry",motion);
+                }
+
                 if(motion.nativeTick()!=lastMotionTick){check(motions.size()<128,"Bounded original native force samples required");motions.add(Map.of("motion",motion,"owner",sample()));lastMotionTick=motion.nativeTick();}
                 check(motion.work()>0&&motion.work()<=40&&!motion.noGravity()&&!motion.flying()&&!motion.noPhysics()
                         &&RangedCombatRuntime.supportsPaidPersonalFlight(p),"Original current paid workload alone may support the same recent real body");
@@ -1440,6 +1474,7 @@ public final class NativeSansRangedJourneyServer {
                 }
                 if(s.server.getTickCount()-requestedAt<26)return;
                 check(!debits.isEmpty()&&motions.size()>=20,"Actual later native upkeep and repeated original force observations required");
+                check(observedMotionIntent&&observedMotionExpiry,"Actual original controlled steering must affect the paid source then expire on native time; never call it real GLFW/physical proof");
                 var debit=source.continuingDebits().getLast();var forgery=new RangedFlightController(RangedFlightRegistration.TYPE.get(),p.level());
                 check(debit.supports(source,motion.work(),s.server.getTickCount())&&!debit.supports(forgery,motion.work(),s.server.getTickCount())
                         &&!debit.supports(source,41,s.server.getTickCount())&&!debit.supports(source,motion.work(),s.server.getTickCount()+1),"Opaque paid service cannot transfer body, enlarge work or pretend a future native clock");
@@ -1458,6 +1493,11 @@ public final class NativeSansRangedJourneyServer {
             if(s.server.getTickCount()-requestedAt<3||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation")>0)return;
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().revision()==initialRevision+((Number)s.report.get("levitation_actual_utility_edits")).longValue(),"Only the original acknowledged settings edit changes revision");
             s.report.put("levitation_after_cleanup",sample());s.report.put("levitation_original_cleanup_and_recovery",true);
+            var after=sample();s.report.put("levitation_motion_after_cleanup_before",after);
+            motion(new RangedFlightInput.Command(nonce,source.getUUID(),3,0,1,true,false));
+            s.report.put("levitation_motion_after_cleanup_after",sample());
+            check(after.equals(sample())&&roots.size()==1,"Late steering for a removed source cannot recreate, charge or move after original cleanup");
+            s.report.put("levitation_original_motion_after_cleanup_rejected",true);
             s.report.put("levitation_no_real_client_or_hover_claim",true);watcher.close();s.finish();
         }
     }

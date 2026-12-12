@@ -16,8 +16,41 @@ public final class RangedFlightController extends LeasedFamilyController impleme
     public record ContinuationTerms(int nativeMana,double protectedMana,int work){}
     public record MotionObservation(UUID owner,int body,int nativeTick,net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 before,
             net.minecraft.world.phys.Vec3 desired,net.minecraft.world.phys.Vec3 actualAfter,int work,double gravity,
-            boolean noGravity,boolean flying,boolean noPhysics){}
+            boolean noGravity,boolean flying,boolean noPhysics,RangedFlightInput.Sample input){}
     private MotionObservation lastMotion;
+    private UUID motionSession;private RangedFlightInput.Channel motionInput;private int nextMotionState;
+    private void announceMotion(boolean active){
+        if(plan==null||getServer()==null||!getServer().isSameThread())return;
+        var owner=plan.owner();
+        if(active){
+            if(!continuationReady())return;
+            var session=com.huntersandgates.monarch.input.MonarchInputHost.currentMotionSession(owner).orElse(null);if(session==null)return;
+            if(!session.equals(motionSession)){
+                if(motionInput!=null)motionInput.close();motionSession=session;motionInput=new RangedFlightInput.Channel(session,getUUID());
+            }
+            int now=getServer().getTickCount();if(now<nextMotionState)return;nextMotionState=now+20;
+        }
+        if(motionSession!=null&&owner.connection!=null&&owner.connection.hasChannel(RangedFlightInputPacket.State.TYPE.id()))try{
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(owner,new RangedFlightInputPacket.State(motionSession,owner.getUUID(),getUUID(),level().dimension().location(),active));
+        }catch(RuntimeException unavailable){
+            System.getLogger(RangedFlightController.class.getName()).log(System.Logger.Level.WARNING,"Owner motion notification failed; native funding and source cleanup remain authoritative",unavailable);
+        }
+    }
+    boolean acceptMotionInput(net.minecraft.server.level.ServerPlayer owner,RangedFlightInput.Command command){
+        if(plan==null||owner!=plan.owner()||!continuationReady()||motionInput==null||!getServer().isSameThread()
+                ||!getUUID().equals(command.source())||!command.session().equals(motionSession)
+                ||com.huntersandgates.monarch.input.MonarchInputHost.currentMotionSession(owner).filter(command.session()::equals).isEmpty())return false;
+        return motionInput.accept(command,getServer().getTickCount());
+    }
+    RangedFlightInput.Sample currentMotionInput(net.minecraft.server.level.ServerPlayer owner){
+        return plan!=null&&owner==plan.owner()&&continuationReady()&&motionInput!=null&&motionSession!=null
+                &&com.huntersandgates.monarch.input.MonarchInputHost.currentMotionSession(owner).filter(motionSession::equals).isPresent()
+                ?motionInput.current(getServer().getTickCount()):RangedFlightInput.NEUTRAL;
+    }
+
+    public Optional<RangedFlightInput.Sample> currentAcceptedInput(){
+        return getServer()!=null&&getServer().isSameThread()&&plan!=null?Optional.of(currentMotionInput(plan.owner())):Optional.empty();
+    }
     public Optional<MotionObservation> lastMotion(){return getServer()!=null&&getServer().isSameThread()?Optional.ofNullable(lastMotion):Optional.empty();}
     boolean supportsOriginalBody(net.minecraft.server.level.ServerPlayer owner){
         if(plan==null||owner!=plan.owner()||!continuationReady()||!RangedFlightPlanning.ready(owner)||lastMotion==null)return false;
@@ -68,7 +101,7 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         if(plan==null||!plan.flightAction()||!plan.reserve(e.lease().nativeCastIdentity(),getUUID())||!plan.runtime().stageFlight(this))return false;
         return NativeCastCommits.afterCommit(e.actor(),e.lease(),receipt->{
             if(rootPaid||!fundedActive()||!leaseValid()||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice())return;
-            rootPaid=true;rootTick=lastDebitTick=getServer().getTickCount();lastWork=plan.flight().motion().work();lastPrice=plan.nativePrice();
+            rootPaid=true;rootTick=lastDebitTick=getServer().getTickCount();lastWork=plan.flight().motion().work();lastPrice=plan.nativePrice();announceMotion(true);
         });
     }
     @Override protected boolean validateFundedPlan(FamilyExecution e){return plan!=null&&plan.flightAction()&&plan.validatePending(getUUID());}
@@ -87,6 +120,7 @@ public final class RangedFlightController extends LeasedFamilyController impleme
     }
     @Override protected void serverTick(FamilyExecution e,int ignoredAge){
         if(!continuationReady()){discard();return;}
+        announceMotion(true);
         int age=elapsedNativePaidTicks(),tick=getServer().getTickCount();
         if(age<0||age>=1024){discard();return;}
         if(!tracked){plan.runtime().track(this,this);tracked=true;}
@@ -98,6 +132,7 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         if(previous!=null&&tick>=previous.nativeTick()&&tick-previous.nativeTick()<=4)return;
         if(!plan.runtime().movementAvailable())return;
         var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        var input=RangedFlightPlanning.input(owner,plan.runtime());
         var motion=RangedFlightPlanning.motion(owner,plan.runtime(),development).orElse(null);
         if(motion==null){discard();return;}
         // A newly blocked direction never authorizes force through geometry.
@@ -114,13 +149,13 @@ public final class RangedFlightController extends LeasedFamilyController impleme
             var result=RangedFlightPlanning.prepare(owner,choices,plan.runtime(),development,HunterMana.cost(owner,AbilityCost.LOW),this);
             var prepared=result.prepared().orElse(null);
             if(prepared==null||!pay(prepared,choices)){discard();return;}
-            motion=prepared.motion();
+            motion=prepared.motion();input=prepared.input();
         }
-        if(!continuationReady()||!serviced(motion.work(),tick)||!motion.before().equals(owner.getDeltaMovement())
+        if(!continuationReady()||!serviced(motion.work(),tick)||!input.equals(RangedFlightPlanning.input(owner,plan.runtime()))||!motion.before().equals(owner.getDeltaMovement())
                 ||!RangedFlightPlanning.clear(owner,motion))return;
         owner.setDeltaMovement(motion.next());owner.hurtMarked=true;
         lastMotion=new MotionObservation(owner.getUUID(),System.identityHashCode(owner),tick,owner.position(),motion.before(),motion.desired(),owner.getDeltaMovement(),motion.work(),
-                owner.getGravity(),owner.isNoGravity(),owner.getAbilities().flying,owner.noPhysics);
+                owner.getGravity(),owner.isNoGravity(),owner.getAbilities().flying,owner.noPhysics,input);
     }
     @Override public Map<UUID,Double> committedDamage(){return Map.of();}
     @Override public List<RangedManaForecast.Demand> manaDemands(){
@@ -131,8 +166,10 @@ public final class RangedFlightController extends LeasedFamilyController impleme
     }
     public List<FamilyExecution.FlightDebit> continuingDebits(){return List.copyOf(debits);}
     @Override protected void cleanup(FamilyExecution e){
-        pending=null;
-        if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}
+        pending=null;if(motionInput!=null)motionInput.close();
+        try{announceMotion(false);}finally{
+            if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}
+        }
         // No gravity/flying/physics/fallDistance flags were owned or changed.
         // Preserve current native velocity and every other source on exit.
     }

@@ -30,7 +30,14 @@ public final class MonarchInputHost {
         },(p,choice)->{
             var host=ACTIVE.get(p);if(host!=null&&host.connection==p.connection)host.input.receiveChoice(choice.command(),p.server.getTickCount(),host::choice);
         });
-        bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);bus.addListener(MonarchSettingsOpenPacket::register);bus.addListener(RangedHudPacket::register);
+        bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);bus.addListener(MonarchSettingsOpenPacket::register);bus.addListener(RangedHudPacket::register);bus.addListener(RangedFlightInputPacket::register);
+    }
+    /** Existing original controls epoch only; input cannot create a host,
+     * runtime, migration, native readiness or an entitlement. */
+    public static Optional<UUID> currentMotionSession(ServerPlayer player){
+        if(player==null||!player.server.isSameThread())return Optional.empty();
+        var host=ACTIVE.get(player);
+        return host!=null&&host.connection==player.connection&&host.current()?Optional.of(host.nonce):Optional.empty();
     }
     public static boolean openSettings(ServerPlayer p){
         if(p==null||!p.server.isSameThread())return false;

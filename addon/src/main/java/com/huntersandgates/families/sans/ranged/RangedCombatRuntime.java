@@ -267,6 +267,11 @@ public final class RangedCombatRuntime {
     /** Read-only authority for native floating detection only. No runtime,
      * resource, flight flag or source is created; original ordinary movement
      * and every caller without this exact paid source stay unchanged. */
+    static boolean receiveFlightInput(ServerPlayer owner,RangedFlightInput.Command command){
+        if(owner==null||command==null||!owner.server.isSameThread())return false;
+        var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;
+        var source=runtime.personalFlight();return source!=null&&source.acceptMotionInput(owner,command);
+    }
     public static boolean supportsPaidPersonalFlight(ServerPlayer owner){
         if(owner==null||owner.server==null||!owner.server.isSameThread())return false;
         var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;

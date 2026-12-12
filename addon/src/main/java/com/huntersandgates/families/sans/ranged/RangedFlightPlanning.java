@@ -1,6 +1,5 @@
 package com.huntersandgates.families.sans.ranged;
 
-import com.huntersandgates.mixin.RangedFlightInputAccess;
 import com.huntersandgates.power.PowerCombat;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,21 +18,22 @@ final class RangedFlightPlanning {
         private final RangedManaPlanner.WorkQuote resource;
         private final RangedFlightProgram.Motion motion;
         private final Vec3 position;
-        private final float yaw,strafe,forward;
+        private final float yaw;private final RangedFlightInput.Sample input;
         private final double gravity;
         private final boolean jumping,descending,sprinting;
         private Prepared(ServerPlayer owner,RangedCombatRuntime runtime,RangedDevelopmentLimits development,RangedFlightProgram.Motion motion,RangedManaPlanner.WorkQuote resource){
             this.owner=owner;this.runtime=runtime;translation=runtime.observedTranslation().orElseThrow();this.development=development;this.motion=motion;this.resource=resource;
-            position=owner.position();yaw=owner.getYRot();strafe=owner.xxa;forward=owner.zza;gravity=owner.getGravity();
-            jumping=((RangedFlightInputAccess)owner).huntersgates$nativeJumpInput();descending=owner.isShiftKeyDown();sprinting=owner.isSprinting();
+            position=owner.position();yaw=owner.getYRot();input=RangedFlightPlanning.input(owner,runtime);gravity=owner.getGravity();
+            jumping=input.jumping();descending=owner.isShiftKeyDown();sprinting=owner.isSprinting();
         }
         RangedManaPlanner.WorkQuote resource(){return resource;}
         RangedFlightProgram.Motion motion(){return motion;}
+        RangedFlightInput.Sample input(){return input;}
         RangedDevelopmentLimits development(){return development;}
         boolean currentObservation(ServerPlayer p){
             return p==owner&&runtime.live()&&runtime.observedTranslation().filter(translation::equals).isPresent()&&ready(p)&&position.equals(p.position())&&motion.before().equals(p.getDeltaMovement())
-                    &&Float.compare(yaw,p.getYRot())==0&&Float.compare(strafe,p.xxa)==0&&Float.compare(forward,p.zza)==0
-                    &&Double.compare(gravity,p.getGravity())==0&&jumping==((RangedFlightInputAccess)p).huntersgates$nativeJumpInput()
+                    &&Float.compare(yaw,p.getYRot())==0&&input.equals(RangedFlightPlanning.input(p,runtime))
+                    &&Double.compare(gravity,p.getGravity())==0&&jumping==RangedFlightPlanning.input(p,runtime).jumping()
                     &&descending==p.isShiftKeyDown()&&sprinting==p.isSprinting()
                     &&clear(p,motion);
         }
@@ -46,12 +46,17 @@ final class RangedFlightPlanning {
                 &&!p.hasEffect(MobEffects.LEVITATION)&&!p.hasEffect(MobEffects.SLOW_FALLING)
                 &&Double.isFinite(p.getGravity())&&p.getGravity()>0&&p.getGravity()<=1;
     }
+    static RangedFlightInput.Sample input(ServerPlayer owner,RangedCombatRuntime runtime){
+        if(owner==null||runtime==null||!runtime.live())return RangedFlightInput.NEUTRAL;
+        var source=runtime.personalFlight();return source==null?RangedFlightInput.NEUTRAL:source.currentMotionInput(owner);
+    }
     static Optional<RangedFlightProgram.Motion> motion(ServerPlayer owner,RangedCombatRuntime runtime,RangedDevelopmentLimits development){
         if(!ready(owner)||runtime==null||!runtime.live())return Optional.empty();
         var translation=runtime.observedTranslation().orElse(null);
         if(translation==null||!Double.isFinite(translation.lengthSqr())||translation.lengthSqr()>4)return Optional.empty();
-        var proposed=RangedFlightProgram.propose(owner.getDeltaMovement(),owner.getGravity(),owner.getYRot(),owner.xxa,owner.zza,
-                ((RangedFlightInputAccess)owner).huntersgates$nativeJumpInput(),owner.isShiftKeyDown(),owner.isSprinting(),development).orElse(null);
+        var input=RangedFlightPlanning.input(owner,runtime);
+        var proposed=RangedFlightProgram.propose(owner.getDeltaMovement(),owner.getGravity(),owner.getYRot(),input.strafe(),input.forward(),
+                input.jumping(),input.descending()&&owner.isShiftKeyDown(),owner.isSprinting(),development).orElse(null);
         if(proposed==null)return Optional.empty();
         // Native player position packets need not update its velocity field.
         // Include measured physical translation too, never just input intent.

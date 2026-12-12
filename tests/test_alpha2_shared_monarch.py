@@ -73,6 +73,11 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
                     line.replace('entire_native_process','build_wait_only')):
             with self.subTest(observation=bad):
                 with self.assertRaises(ValueError):runner.native_clock(bad)
+        for key,value in [('schema',True),('schema',1.0),('nanoseconds_per_tick',50_000_000.0),
+                          ('nanoseconds_per_tick',True),('tick_rate',True)]:
+            changed=deepcopy(row);changed[key]=value
+            with self.subTest(field=key,value=value):
+                with self.assertRaises(ValueError):runner.native_clock(runner.CLOCK_PREFIX+json.dumps(changed))
 
     def test_original_source_inventory_binds_paid_brood_runtime_hook_and_registration(self):
         hook='addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java'

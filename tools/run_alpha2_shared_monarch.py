@@ -84,7 +84,9 @@ def native_clock(console: str) -> dict:
     lines=[line.split(CLOCK_PREFIX,1)[1] for line in console.splitlines() if CLOCK_PREFIX in line]
     require(len(lines)==1,'One original native scheduling observation is required for the whole shared process')
     row=json.loads(lines[0])
-    require(row=={'schema':1,'scope':'shared_monarch_entire_native_process',
+    require(isinstance(row,dict) and type(row.get('schema')) is int
+            and type(row.get('nanoseconds_per_tick')) is int and type(row.get('tick_rate')) in (int,float)
+            and row=={'schema':1,'scope':'shared_monarch_entire_native_process',
                   'wait_owner':'net.minecraft.server.MinecraftServer#waitUntilNextTick',
                   'tick_rate':20.0,'nanoseconds_per_tick':50_000_000},
             'Shared component qualification requires the unchanged ordinary native 20 TPS schedule')

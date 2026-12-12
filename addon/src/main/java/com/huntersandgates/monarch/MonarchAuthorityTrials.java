@@ -205,6 +205,7 @@ public final class MonarchAuthorityTrials {
         final Map<UUID,Death> deaths=new HashMap<>();final Map<UUID,Paid> fatals=new HashMap<>();final Map<UUID,Defeat> defeats=new HashMap<>();
         NativeChange pendingChange;MonarchAuthorityNativeCheckpoint.ReturnProof returnProof;
         int started;boolean closed;
+        int buildHomeObservationTick=-1;Boolean buildHomeReady;boolean buildTimeoutObserved;
         Session(ServerPlayer p,String monarch,String claim,Kind kind,MonarchAuthorityJourney original){
             owner=p;server=p.server;this.monarch=monarch;this.claim=claim;this.kind=kind;checkpoint=original;
             attempt=original==null?UUID.randomUUID():original.attempt();instanceId=original==null?attempt:original.instance();
@@ -463,6 +464,21 @@ public final class MonarchAuthorityTrials {
             try{MonarchAuthorityJourney.validateGoals(monarch,kind,useful,checkpoint.armedAt(),server.overworld().getGameTime());return true;}
             catch(IllegalArgumentException incomplete){return false;}
         }
+        void traceBuildTimeout(){
+            if(buildTimeoutObserved)return;buildTimeoutObserved=true;
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("scope","diagnostic_only_original_build_timeout");
+                row.put("owner",owner.getStringUUID());row.put("monarch",monarch);row.put("kind",kind.name());row.put("attempt",attempt.toString());
+                row.put("started_tick",started);row.put("native_tick",server.getTickCount());row.put("elapsed_ticks",server.getTickCount()-started);
+                row.put("last_home_check_tick",buildHomeObservationTick);row.put("home_ready",buildHomeReady==null?"not_evaluated":buildHomeReady);
+                row.put("home_custody_present",homeCustody!=null);
+                if(homeCustody!=null){row.put("home_reason",homeCustody.reason());row.put("held_home_chunks",homeCustody.heldChunks());}
+                row.put("arena_present",arena!=null);if(arena!=null)row.put("arena",arena.preparationObservation());
+                LOG.log(System.Logger.Level.WARNING,"HG_MONARCH_AUTHORITY_BUILD_TIMEOUT "+new com.google.gson.Gson().toJson(row));
+            }catch(RuntimeException diagnostic){
+                LOG.log(System.Logger.Level.WARNING,"HG_MONARCH_AUTHORITY_BUILD_TIMEOUT_UNAVAILABLE "+diagnostic.getClass().getSimpleName());
+            }
+        }
         void tick(){
             if(!live())return;
             if(!physical(owner)||!PowerPolicyServer.authorityHealthy(server)){close();return;}
@@ -476,9 +492,10 @@ public final class MonarchAuthorityTrials {
                     else if(server.overworld().getGameTime()-checkpoint.admittedAt()>72_000)returning("Original expedition admission expired before an eligible S-rank Gate was entered.");
                 }
                 case BUILD->{
-                    if(server.getTickCount()-started>1200){returning("Native chamber construction did not settle.");return;}
+                    if(server.getTickCount()-started>1200){traceBuildTimeout();returning("Native chamber construction did not settle.");return;}
                     if(owner.serverLevel()!=server.overworld()||!owner.position().equals(home)){returning("Original admission position changed.");return;}
-                    if(!homeCustody.ready()){reason=homeCustody.reason();return;}if(arena==null||!arena.prepare())return;
+                    boolean nativeHomeReady=homeCustody.ready();buildHomeReady=nativeHomeReady;buildHomeObservationTick=server.getTickCount();
+                    if(!nativeHomeReady){reason=homeCustody.reason();return;}if(arena==null||!arena.prepare())return;
                     PowerCombat.clear(owner);owner.stopRiding();owner.teleportTo(arena.level,MonarchAuthorityArena.ENTRY.x,MonarchAuthorityArena.ENTRY.y,MonarchAuthorityArena.ENTRY.z,0,0);
                     if(!arena.inside(owner)){returning("Native chamber travel did not complete.");return;}
                     owner.setDeltaMovement(Vec3.ZERO);owner.fallDistance=0;step=Step.CUSTODY;started=server.getTickCount();

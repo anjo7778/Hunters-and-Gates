@@ -30,6 +30,9 @@ final class MonarchAuthorityArena implements AutoCloseable {
     private final Set<ChunkPos> chunks=new LinkedHashSet<>();
     private final List<Mob> bodies=new ArrayList<>();
     private boolean closed;private int built;
+    private int preparationTick=-1;
+    private Boolean preparationCurrent,preparationChunks,preparationConstructed,preparationSafe,preparationEntityTicking;
+    private ChunkPos preparationMissingChunk;
     private MonarchAuthorityArena(ServerPlayer owner,ServerLevel level,UUID attempt){this.owner=owner;this.level=level;this.attempt=attempt;}
     static Optional<MonarchAuthorityArena> acquire(ServerPlayer owner,UUID attempt){
         if(owner==null||attempt==null||!owner.server.isSameThread()||ACTIVE.containsKey(owner.server))return Optional.empty();
@@ -54,8 +57,17 @@ final class MonarchAuthorityArena implements AutoCloseable {
     }
     boolean current(){return !closed&&owner.server.isSameThread()&&ACTIVE.get(owner.server)==this;}
     boolean prepare(){
-        if(!current())return false;
-        for(var c:chunks)if(level.getChunkSource().getChunkNow(c.x,c.z)==null)return false;
+        // Retain only results of the original short-circuited checks. A missing
+        // observation is distinct from a native check that actually returned false.
+        preparationTick=owner.server.getTickCount();
+        preparationCurrent=preparationChunks=preparationConstructed=preparationSafe=preparationEntityTicking=null;
+        preparationMissingChunk=null;
+        boolean nativeCurrent=current();preparationCurrent=nativeCurrent;
+        if(!nativeCurrent)return false;
+        for(var c:chunks)if(level.getChunkSource().getChunkNow(c.x,c.z)==null){
+            preparationChunks=false;preparationMissingChunk=c;return false;
+        }
+        preparationChunks=true;
         // Construction is restricted to this registered private realm and bounded per native tick.
         int limit=Math.min(32*32*13,built+512);
         for(;built<limit;built++){int x=built%32,z=(built/32)%32,y=80+built/(32*32);
@@ -64,7 +76,47 @@ final class MonarchAuthorityArena implements AutoCloseable {
             if(y==91&&(x==4||x==27)&&(z==4||z==27))block=Blocks.SEA_LANTERN;
             level.setBlock(new BlockPos(x,y,z),block.defaultBlockState(),2);
         }
-        return built==32*32*13&&safe(level,owner,ENTRY)&&level.isPositionEntityTicking(new BlockPos(16,81,25));
+        boolean constructed=built==32*32*13;preparationConstructed=constructed;
+        if(!constructed)return false;
+        boolean safeEntry=safe(level,owner,ENTRY);preparationSafe=safeEntry;
+        if(!safeEntry)return false;
+        boolean entityTicking=level.isPositionEntityTicking(new BlockPos(16,81,25));preparationEntityTicking=entityTicking;
+        return entityTicking;
+    }
+    /** Terminal diagnostic only: no readiness call, chunk request or future wait. */
+    Map<String,Object> preparationObservation(){
+        var row=new LinkedHashMap<String,Object>();row.put("last_prepare_tick",preparationTick);
+        row.put("built",built);row.put("required_blocks",32*32*13);
+        row.put("current",observed(preparationCurrent));row.put("core_chunks_present",observed(preparationChunks));
+        row.put("construction_complete",observed(preparationConstructed));row.put("entry_safe",observed(preparationSafe));
+        row.put("required_position_entity_ticking",observed(preparationEntityTicking));
+        row.put("required_entity_ticking_position",List.of(16,81,25));
+        row.put("first_missing_core_chunk",preparationMissingChunk==null?List.of():List.of(preparationMissingChunk.x,preparationMissingChunk.z));
+        row.put("holder_observation_tick",owner.server.getTickCount());
+        var holders=new ArrayList<Map<String,Object>>();
+        for(var at:chunks){
+            if(holders.size()>=4)break;
+            var detail=new LinkedHashMap<String,Object>();detail.put("chunk",List.of(at.x,at.z));
+            var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(at.toLong());
+            detail.put("present",holder!=null);
+            if(holder!=null){
+                detail.put("ticket_level",holder.getTicketLevel());
+                detail.put("full_future",observeFuture(holder.getFullChunkFuture()));
+                detail.put("block_ticking_future",observeFuture(holder.getTickingChunkFuture()));
+                detail.put("entity_ticking_future",observeFuture(holder.getEntityTickingChunkFuture()));
+            }
+            holders.add(detail);
+        }
+        row.put("core_chunk_count",chunks.size());row.put("holders",holders);row.put("holders_truncated",chunks.size()>4);
+        return row;
+    }
+    private static Object observed(Boolean value){return value==null?"not_evaluated":value;}
+    private static String observeFuture(java.util.concurrent.CompletableFuture<? extends net.minecraft.server.level.ChunkResult<?>> future){
+        if(!future.isDone())return "pending";
+        if(future.isCancelled())return "cancelled";
+        if(future.isCompletedExceptionally())return "exceptional";
+        var result=future.getNow(null);
+        return result==null?"no_result":result.isSuccess()?"success":"unloaded";
     }
     boolean inside(ServerPlayer p){return p.serverLevel()==level&&p.getX()>1&&p.getX()<31&&p.getZ()>1&&p.getZ()<31&&p.getY()>=80.8&&p.getY()<91;}
     List<Mob> spawn(Kind kind){

@@ -108,6 +108,10 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
             var target=targets.stream().filter(t->RangedAuthorityController.gravityMultiplier(player,t)>1).findFirst().orElse(null);
             helper.assertTrue(target!=null&&RangedAuthorityController.gravityMultiplier(player,target)<=1.5,
                     "A real paid perceived hostile receives one bounded additive gravity contribution");
+            var tier=RangedAuthorityController.paidHallTier(player);
+            helper.assertTrue(tier>=1&&tier<=3
+                            &&Math.abs(RangedAuthorityController.karmaMultiplier(player,target)-(1+.1*tier))<1e-9,
+                    "The renewed Hall only enhances marks at its actual paid tier for the original observed hostile");
             faceTargets();gateAnchor=player.position();rejectDepartedGateTargets();gateEntry=cast(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot);
             childWatch=NativeCastCommits.observe(player,200,()->!closed&&RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.GATE)
                     .filter(source->source.active()&&(gateSource==null||source.source().equals(gateSource))).isPresent(),receipt->{
@@ -143,6 +147,9 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
             helper.assertTrue(RangedAuthorityController.dismiss(player,RangedAuthorityRules.Mode.GATE)
                             &&RangedAuthorityController.dismiss(player,RangedAuthorityRules.Mode.DOMAIN)
                             &&RangedManifestationController.dismiss(player),"Original player dismisses the exact active paid sources");
+            helper.assertTrue(RangedAuthorityController.paidHallTier(player)==0
+                            &&targets.stream().allMatch(body->RangedAuthorityController.karmaMultiplier(player,body)==1),
+                    "Dismissed Hall can no longer lend angles or mark bonuses");
             helper.assertTrue(RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.GATE).isEmpty()
                             &&RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.DOMAIN).isEmpty()
                             &&RangedManifestationController.observedIntensity(player).isEmpty()

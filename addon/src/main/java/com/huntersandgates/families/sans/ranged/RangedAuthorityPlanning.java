@@ -17,7 +17,7 @@ import net.solocraft.api.HunterMana;
 /** Actual loaded anchored territory and current native price. No terrain,
  * portal, damage, target control or native resource is changed by preparation. */
 public final class RangedAuthorityPlanning {
-    public record Quote(RangedManaPlanner.WorkQuote resource,List<LivingEntity> targets){
+    public record Quote(RangedManaPlanner.WorkQuote resource,List<LivingEntity> targets,JudgmentHallFootprint<LivingEntity> hall){
         public Quote{targets=List.copyOf(targets);if(targets.size()>RangedAuthorityRules.MAX_TARGETS)throw new IllegalArgumentException("Bounded original bodies required");}
     }
     public static final class Prepared {
@@ -42,6 +42,12 @@ public final class RangedAuthorityPlanning {
          * callback may move or replace them while the controller is dormant.
          * Never reselect here or tie later renewals to the original entry list. */
         boolean currentTargets(Quote interval){
+            var hall=interval.hall();
+            if(mode==RangedAuthorityRules.Mode.DOMAIN){
+                if(hall==null)return false;
+                for(var original:hall.originals())
+                    if(!hall.covers(original,original.getX(),original.getY(),original.getZ()))return false;
+            }
             return (mode!=RangedAuthorityRules.Mode.GATE||!interval.targets().isEmpty())
                     &&interval.targets().stream().allMatch(body->eligible(owner,body,center,radius));
         }
@@ -70,16 +76,36 @@ public final class RangedAuthorityPlanning {
         if(query.denial()!=RangedNativeEntities.Denial.NONE||!query.complete())return Optional.empty();
         var targets=query.entities().stream().filter(e->e instanceof LivingEntity).map(e->(LivingEntity)e)
                 .filter(body->eligible(owner,body,center,radius))
-                .sorted(Comparator.comparingDouble(owner::distanceToSqr)).limit(RangedAuthorityRules.MAX_TARGETS).toList();
+                .sorted(Comparator.comparingDouble((LivingEntity body)->owner.distanceToSqr(body)).thenComparing(LivingEntity::getUUID)).limit(RangedAuthorityRules.MAX_TARGETS).toList();
         if(mode==RangedAuthorityRules.Mode.GATE&&targets.isEmpty())return Optional.empty();
         int emergency=HunterMana.cost(owner,AbilityCost.LOW);
         if(emergency<1||HunterMana.isFree(owner))return Optional.empty();
+        if(mode==RangedAuthorityRules.Mode.DOMAIN){
+            // One native interval pays for the redesign's inner Hall and, if earned,
+            // additional integrated territory. Outer contacts cannot use the inner angle.
+            var anchor=new JudgmentHallFootprint.Anchor(center.x,center.y,center.z);
+            int core=JudgmentHallFootprint.MAX_RADIUS;
+            var inner=targets.stream().filter(body->anchor.contains(core,body.getX(),body.getY(),body.getZ()))
+                    .limit(JudgmentHallFootprint.MAX_BODIES).toList();
+            if(query.rootInspected()<inner.size())return Optional.empty();
+            var limits=RangedEarnedDevelopment.limits(owner,development);
+            var demands=runtime.manaDemands(originalSource);
+            for(int tier=3;tier>=1;tier--){
+                var hall=new JudgmentHallFootprint<>(anchor,core,tier,inner,query.rootInspected());
+                int workload=RangedAuthorityRules.hallWork(hall,radius,targets.size());
+                var result=RangedManaPlanner.motion(owner,choices,runtime.capacity(),limits,workload,emergency,runtime.spending(),demands);
+                if(result.quote().isPresent())return Optional.of(new Quote(result.quote().get(),targets,hall));
+                if(result.denial()!=RangedManaPlanner.Denial.MANUAL_UNAFFORDABLE
+                        &&result.denial()!=RangedManaPlanner.Denial.NO_PAYABLE_OUTPUT)break;
+            }
+            return Optional.empty();
+        }
         int weight=RangedAuthorityRules.weight(mode,radius,targets.size());
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),
                 RangedEarnedDevelopment.limits(owner,development),
                 RangedManaPlanner.Pool.UTILITY,weight,mode.output,1,emergency,runtime.manaDemands(originalSource),
                 runtime.spending(),UncappedProgressionRules.Band.NOMINAL).quote();
-        return priced.map(resource->new Quote(resource,targets));
+        return priced.map(resource->new Quote(resource,targets,null));
     }
     static boolean eligible(ServerPlayer owner,LivingEntity body,Vec3 center,int radius){
         return body!=null&&body.level()==owner.serverLevel()&&body.isAlive()&&!body.isRemoved()

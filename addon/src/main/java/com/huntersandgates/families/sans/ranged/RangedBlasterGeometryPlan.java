@@ -50,12 +50,13 @@ public final class RangedBlasterGeometryPlan {
         private final RangedPreferences.Formation actualFormation;
         private final List<Node> nodes;
         private final Map<UUID,LivingEntity> originalBodies;
+        private final JudgmentHallFootprint<LivingEntity> hallAngle;
         private Plan(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster requested,
-                     RangedPreferences.Formation formation,List<Node> nodes,Map<UUID,LivingEntity> originalBodies){
+                     RangedPreferences.Formation formation,List<Node> nodes,Map<UUID,LivingEntity> originalBodies,JudgmentHallFootprint<LivingEntity> hallAngle){
             this.owner=owner;world=(ServerLevel)owner.level();session=PowerCombat.castSession(owner);
             ownerPosition=owner.position();this.observation=observation;
             this.requested=requested;actualFormation=formation;this.nodes=List.copyOf(nodes);
-            this.originalBodies=Map.copyOf(originalBodies);
+            this.originalBodies=Map.copyOf(originalBodies);this.hallAngle=hallAngle;
         }
         public List<Node> nodes(){return nodes;}
         public RangedPreferences.Gaster requested(){return requested;}
@@ -65,6 +66,9 @@ public final class RangedBlasterGeometryPlan {
          * admission, paid source ownership or permission to apply a hit. */
         public boolean currentObservation(LivingEntity actor){
             return actor==owner&&owner.position().distanceToSqr(ownerPosition)<1e-4&&observation.belongsTo(owner)
+                    &&(hallAngle==null||hallAngle==RangedAuthorityController.existingHall(owner)
+                        &&originalBodies.values().stream().allMatch(body->hallAngle.covers(body,body.getX(),body.getY(),body.getZ())
+                                &&!RangedAuthorityController.contested(body)))
                     &&originalBodies.keySet().stream().allMatch(id->sameBody(id).isPresent());
         }
         /** Fresh complete logical skull hulls. Never repositions a node,
@@ -125,12 +129,16 @@ public final class RangedBlasterGeometryPlan {
             List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement){
         var result=prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,placement,null);
         if(settings==null||settings.formation()!=RangedPreferences.Formation.AUTO||placement!=null&&placement.fixed()!=null)return result;
-        // At most two alternatives, charged to the same original work budget.
+        // Two ordinary alternatives, charged to the same original work budget.
         // Explicit formations and already stationed origins are never moved.
         for(var alternative:List.of(RangedPreferences.Formation.WALL,RangedPreferences.Formation.CROSSFIRE)){
             if(result.plan().isPresent()||!retryGeometry(result.denial()))return result;
             result=prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,placement,alternative);
         }
+        // One extra angle for an already paid Hall. Reuse the exact batch,
+        // assignments and work ledger. Never move a stationed or pursuing cast.
+        if(placement==null&&retryGeometry(result.denial())&&RangedAuthorityController.existingHall(owner)!=null)
+            return prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,null,RangedPreferences.Formation.OVERHEAD);
         return result;
     }
     private static boolean retryGeometry(Denial denial){return denial==Denial.NO_CLEAR_MUZZLE||denial==Denial.NODE_OVERLAP||denial==Denial.OBSTRUCTED_TARGET||denial==Denial.OUT_OF_REACH;}
@@ -161,6 +169,9 @@ public final class RangedBlasterGeometryPlan {
             formation=automaticAlternative!=null?automaticAlternative:kinds.size()<=(titan?4:8)||owner.position().distanceTo(targets.getFirst().position())>nativeReach-4
                     ?RangedPreferences.Formation.WING:RangedPreferences.Formation.CIRCLE;
         }
+        boolean hallAngle=automaticAlternative==RangedPreferences.Formation.OVERHEAD;
+        var hall=hallAngle?RangedAuthorityController.existingHall(owner):null;
+        if(hallAngle&&hall==null)return denied(Denial.NO_CLEAR_MUZZLE);
         var chosen=new ArrayList<Node>(kinds.size());var hulls=new ArrayList<AABB>(kinds.size());
         var bodies=new HashMap<UUID,LivingEntity>();
         Vec3 forward=flat(owner.getLookAngle()),right=new Vec3(-forward.z,0,forward.x);
@@ -176,9 +187,14 @@ public final class RangedBlasterGeometryPlan {
             var body=bodies.get(target.id());
             if(body==null)body=observation.resolve(target.id()).orElse(null);
             if(body==null)return denied(Denial.STALE_OBSERVATION);
+            if(hallAngle&&!bodies.containsKey(target.id())&&(!hall.covers(body,body.getX(),body.getY(),body.getZ())
+                    ||!RangedWorldWorkBudget.tryUse(owner,body.getBoundingBox(),8)||RangedAuthorityController.contested(body)))
+                return denied(Denial.NO_CLEAR_MUZZLE);
             bodies.put(target.id(),body);
             Vec3 center=placement!=null&&placement.pursue()?target.position():owner.position();
             Vec3 origin=placement!=null&&placement.fixed()!=null?placement.fixed().get(i):origin(owner,center,target,formation,titan,i,kinds.size(),forward,right);
+            if(hallAngle&&!hall.contains(origin.x,origin.y,origin.z))
+                return denied(Denial.NO_CLEAR_MUZZLE);
             if(!finite(origin)||owner.getEyePosition().distanceToSqr(origin)>nativeReach*nativeReach)
                 return denied(Denial.OUT_OF_REACH);
             if(placement==null&&(formation==RangedPreferences.Formation.WING||formation==RangedPreferences.Formation.WALL)
@@ -213,7 +229,7 @@ public final class RangedBlasterGeometryPlan {
             hulls.add(hull);chosen.add(new Node(i,kind,target.id(),origin,aim,ray.end()));
         }
         if(!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
-        return new Result(Denial.NONE,Optional.of(new Plan(owner,observation,settings,formation,chosen,bodies)));
+        return new Result(Denial.NONE,Optional.of(new Plan(owner,observation,settings,formation,chosen,bodies,hall)));
     }
     private static Vec3 origin(LivingEntity owner,Vec3 center,RangedCombatObservation.Target target,
                                RangedPreferences.Formation formation,boolean largeGrid,int index,int total,Vec3 forward,Vec3 right){

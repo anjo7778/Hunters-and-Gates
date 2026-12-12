@@ -34,6 +34,7 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
     private RangedManifestationRules.PaidWindow window;
     private Continuation pending;
     private List<LivingEntity> paidTargets=List.of();
+    private JudgmentHallFootprint<LivingEntity> paidHall;
     private boolean tracked;
     private int lastDebit=-1,lastPrice,continuations,nextWave=12,waveSequence,paidWaves;
     private long upkeepMana,waveMana;
@@ -61,7 +62,7 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         execution=value;plan=NativeCastCommits.rangedPlan(value);
         if(plan==null||!plan.authorityAction()||!canAdmit(plan.owner(),plan.authority().mode())
                 ||!plan.reserve(value.lease().nativeCastIdentity(),getUUID()))return false;
-        paidTargets=plan.authority().quote().targets();setPos(plan.authority().center());
+        paidTargets=plan.authority().quote().targets();paidHall=plan.authority().quote().hall();setPos(plan.authority().center());
         SOURCES.computeIfAbsent(plan.owner(),ignored->new EnumMap<>(RangedAuthorityRules.Mode.class)).put(plan.authority().mode(),this);
         return true;
     }
@@ -102,7 +103,7 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         public boolean afterNativeDebitCurrent(FamilyExecution caller,LeasedFamilyController actual){
             if(!consumed||caller!=execution||actual!=source||source.lastDebit!=tick||source.getServer().getTickCount()!=tick||!source.retained())return false;
             var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
-            return choices.equals(live)&&quote.resource().selectionCurrent(source.plan.owner(),live);
+            return choices.equals(live)&&source.plan.authority().currentTargets(quote)&&quote.resource().selectionCurrent(source.plan.owner(),live);
         }
     }
     private boolean maintain(int now){
@@ -112,7 +113,7 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         if(quote==null)return false;
         pending=new Continuation(this,choices,quote);var debit=execution.spendAuthority(pending);pending=null;
         if(debit==null||!window.confirmPayment(now))return false;
-        paidTargets=quote.targets();lastPrice=debit.paidMana();continuations++;upkeepMana+=lastPrice;
+        paidTargets=quote.targets();paidHall=quote.hall();lastPrice=debit.paidMana();continuations++;upkeepMana+=lastPrice;
         plan.runtime().spending(quote.resource().spending());return true;
     }
     @Override protected void serverTick(FamilyExecution value,int age){
@@ -183,12 +184,31 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         double domain=source!=null&&source.allows(target)?RangedAuthorityRules.gravityMultiplier(RangedLastJudgmentQualification.earnedStage(owner).orElse(null)):1;
         return RangedManifestationRules.combinedGravity(RangedManifestationController.observedIntensity(owner).orElse(null),domain);
     }
+    // Geometry may inspect a live paid source. It must never create a player session.
+    static JudgmentHallFootprint<LivingEntity> existingHall(LivingEntity actor){
+        if(!(actor instanceof ServerPlayer owner)||!owner.server.isSameThread())return null;
+        var modes=SOURCES.get(owner);var source=modes==null?null:modes.get(RangedAuthorityRules.Mode.DOMAIN);
+        if(source==null||source.paidHall==null||!source.active())return null;
+        return source.paidHall.contains(owner.getX(),owner.getY(),owner.getZ())?source.paidHall:null;
+    }
+    public static int paidHallTier(ServerPlayer actor){
+        var current=existingHall(actor);
+        return current==null?0:current.intensity();
+    }
+    static boolean contested(LivingEntity body){
+        return body instanceof ServerPlayer player&&RangedPlayerSessions.alreadyReady(player)
+                &&!com.huntersandgates.platform.PowerOperations.suppressed(player)
+                &&!com.huntersandgates.tournament.TournamentSuppression.limited(player)
+                &&com.huntersandgates.families.sans.JudgmentNativeAccess.view(player)
+                    .filter(v->v.ownsSans()&&v.soulWarden()&&v.nativeFinished()&&!v.selectionPending()).isPresent();
+    }
     /** Same funded original territory; marks still require a separate useful
      * paid hit and share the target's one finite accumulation window. */
     public static double karmaMultiplier(ServerPlayer owner,LivingEntity target){
-        if(owner==null||!owner.server.isSameThread())return 1;
-        var modes=SOURCES.get(owner);var source=modes==null?null:modes.get(RangedAuthorityRules.Mode.DOMAIN);
-        return source!=null&&source.allows(target)?RangedAuthorityRules.gravityMultiplier(RangedLastJudgmentQualification.earnedStage(owner).orElse(null)):1;
+        var hall=existingHall(owner);
+        if(hall==null||target==null||!hall.covers(target,target.getX(),target.getY(),target.getZ()))return 1;
+        var source=SOURCES.get(owner).get(RangedAuthorityRules.Mode.DOMAIN);
+        return source.allows(target)?hall.markRate(contested(target))/hall.markRate(true):1;
     }
     public record Observation(UUID source,RangedAuthorityRules.Mode mode,Vec3 anchor,int radius,int entryMana,
             int upkeepPayments,long upkeepMana,int paidWaves,long waveMana,int originalTargets,List<UUID> nativeWaveInvocations,boolean active){
@@ -238,7 +258,7 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
                 lastPrice,Math.max(0,window.dueTick()-getServer().getTickCount()),20,Math.min(10,remaining)));
     }
     @Override protected void cleanup(FamilyExecution value){
-        pending=null;paidTargets=List.of();if(window!=null)window.end();
+        pending=null;paidTargets=List.of();paidHall=null;if(window!=null)window.end();
         if(plan!=null){var modes=SOURCES.get(plan.owner());if(modes!=null){modes.remove(plan.authority().mode(),this);if(modes.isEmpty())SOURCES.remove(plan.owner(),modes);}
             plan.runtime().removed(this);plan.close();}
     }

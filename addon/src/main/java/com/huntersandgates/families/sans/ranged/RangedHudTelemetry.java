@@ -77,7 +77,12 @@ public final class RangedHudTelemetry {
         return learned(owner,RangedManifestationRules.ROOT)?"IDLE":"SKILL_REQUIRED";
     }
     private static String authority(ServerPlayer owner,RangedAuthorityRules.Mode mode){
-        if(RangedAuthorityController.observe(owner,mode).filter(RangedAuthorityController.Observation::active).isPresent())return "ACTIVE";
+        if(RangedAuthorityController.observe(owner,mode).filter(RangedAuthorityController.Observation::active).isPresent()){
+            if(mode==RangedAuthorityRules.Mode.DOMAIN)return switch(RangedAuthorityController.paidHallTier(owner)){
+                case 1->"ACTIVE_I";case 2->"ACTIVE_II";case 3->"ACTIVE_III";default->"ACTIVE";
+            };
+            return "ACTIVE";
+        }
         String root=mode.destination.canonicalRoot;var a=PowerCatalog.get().abilities().get(root);
         if(!RangedLastJudgmentQualification.hasInitialAuthority(owner))return "TRIAL_REQUIRED";
         if(!RangedAuthorityEligibility.available(owner,a))return "UNAVAILABLE";

@@ -62,6 +62,11 @@ public final class RangedPlayerSessions {
                 &&p.server.getPlayerList().getPlayer(p.getUUID())==p&&p.serverLevel().getEntity(p.getUUID())==p;
     }
     private static boolean adopted(ServerPlayer p){return PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1;}
+    static boolean alreadyReady(ServerPlayer player){
+        if(player==null||!player.server.isSameThread())return false;
+        var context=ACTIVE.get(player);
+        return context!=null&&context.ready!=null&&context.ready.current(player);
+    }
     public static Optional<Ready> ready(ServerPlayer p){
         if(!physical(p)||!adopted(p)||!RangedJobTrial.custodyEligible(p))return Optional.empty();
         var context=ACTIVE.get(p);

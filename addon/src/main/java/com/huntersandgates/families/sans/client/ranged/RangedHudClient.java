@@ -60,6 +60,12 @@ public final class RangedHudClient {
     }
     static Component text(String key,Object... values){return Component.translatable("hud.huntersgates.sans."+key,values);}
     private static String word(String value){return Component.translatable("hud.huntersgates.sans.value."+value.toLowerCase(Locale.ROOT)).getString();}
+    private static String hall(String state){
+        return switch(state){
+            case "ACTIVE_I","ACTIVE_II","ACTIVE_III" -> word("ACTIVE")+" "+state.substring("ACTIVE_".length());
+            default -> word(state);
+        };
+    }
     private static String number(double value){return String.format(Locale.ROOT,Math.abs(value)<1000?"%.1f":"%.3g",value);}
     private static String signed(double value){return (value>0?"+":"")+number(value);}
     private static List<Component> lines(RangedHudSnapshot s){
@@ -76,7 +82,7 @@ public final class RangedHudClient {
         rows.add(text("dodge",word(s.dodge()),s.dodgeTicks()>0?" "+number(s.dodgeTicks()/20.0)+"s":"",s.automaticDodge()?word("ON"):word("OFF")));
         rows.add(s.focusVisible()?text("focus",number(s.karma())):text("focus_unknown"));
         rows.add(text("manifestation",word(s.manifestation())));
-        rows.add(text("authority",word(s.domain()),word(s.gate())));
+        rows.add(text("authority",hall(s.domain()),word(s.gate())));
         rows.add(text("verdict",word(s.verdict())));
         rows.add(text("checks_remain"));
         return rows;

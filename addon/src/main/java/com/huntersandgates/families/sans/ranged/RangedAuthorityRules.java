@@ -29,6 +29,12 @@ public final class RangedAuthorityRules {
             throw new IllegalArgumentException("Bounded original Authority workload required");
         return (radius/16)*(radius/16)+(targets+3)/4+(mode==Mode.GATE?2:0);
     }
+    static int hallWork(JudgmentHallFootprint<?> hall,int radius,int targets){
+        if(hall==null||hall.radius()!=JudgmentHallFootprint.MAX_RADIUS||targets>MAX_TARGETS||targets<hall.originals().size())
+            throw new IllegalArgumentException("Missing original Hall observations");
+        int extension=weight(Mode.DOMAIN,radius,0)-weight(Mode.DOMAIN,hall.radius(),0);
+        return hall.weight()+extension+targets-hall.originals().size();
+    }
     /** Enhancement is additive to the original resisted impulse, never a
      * second control interval, damage source or permission to ignore immunity. */
     public static double gravityMultiplier(AuthorityLedger.Stage earned){

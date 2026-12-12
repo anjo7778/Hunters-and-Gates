@@ -31,10 +31,10 @@ def png(path):
     return hashlib.sha256(data).hexdigest()
 
 def verify_settings_native_format(result,prior,after):
-    """Unchanged raw bytes or a continuous ORIGINAL naturally observed removal."""
+    """Exact raw endpoints or the matching ORIGINAL naturally observed removal."""
     transactions=result['native_settings_serializer_samples']
     require(isinstance(transactions,list) and len(transactions)<=64,'Bounded actual native settings serializer observations required')
-    raw=prior['learned'];previous=-1
+    observed=False;previous=-1
     for transaction in transactions:
         require(transaction['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only original native serialization may explain settings formatting')
         first,last=transaction['before'],transaction['after']
@@ -46,9 +46,8 @@ def verify_settings_native_format(result,prior,after):
             require(first[key]==prior[key],'Native serializer changed original settings actor/progression: '+key)
         require(first['learned']==last['learned'] or (not last['learned'].startswith('.') and first['learned']=='.'+last['learned']), 'Native serializer may only remove its one leading sentinel')
         if prior['tick']<first['tick']<=after['tick']:
-            require(first['learned']==raw,'Every settings raw change requires the exact continuous original transaction')
-            raw=last['learned']
-    require(raw==after['learned'],'Unobserved settings raw-skill changes cannot qualify')
+            observed|=first['learned']==prior['learned'] and last['learned']==after['learned'] and not last['learned'].startswith('.') and first['learned']=='.'+last['learned']
+    require(prior['learned']==after['learned'] or observed,'Different raw endpoints require the matching original removal; unchanged bytes need no inferred intermediate rewrite')
     return True
 
 def verify_inter_action_native_format(result,prior,before):

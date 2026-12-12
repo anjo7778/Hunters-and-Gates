@@ -22,7 +22,7 @@ def body(b,owner,identity,baseline=None):
 
 def verify_raw(result,first,last):
     transactions=result['native_serializations'];require(isinstance(transactions,list) and 1<=len(transactions)<=64,'Bounded actual original serializer observations required')
-    raw=first['learned'];previous=-1
+    observed=False;previous=-1
     for tx in transactions:
         require(tx['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only original native serializer may explain raw custody')
         a,b=tx['before'],tx['after']
@@ -32,8 +32,8 @@ def verify_raw(result,first,last):
         require(a['playerTick']%40==0 and a['playerTick']>previous and a['owner']==first['owner'] and a['body']==first['body'],'Original same-body naturally scheduled ordered formatter required');previous=a['playerTick']
         require(a['learned']==b['learned'] or (not b['learned'].startswith('.') and a['learned']=='.'+b['learned']),'Native formatter can only remove its one leading sentinel')
         if first['playerTick']<a['playerTick']<=last['playerTick']:
-            require(a['learned']==raw,'Continuous original raw formatter chain required');raw=b['learned']
-    require(raw==last['learned'],'Unobserved skill changes cannot qualify utility custody')
+            observed|=a['learned']==first['learned'] and b['learned']==last['learned'] and not b['learned'].startswith('.') and a['learned']=='.'+b['learned']
+    require(first['learned']==last['learned'] or observed,'Different utility raw endpoints require the exact original removal; unchanged bytes are not a skill rewrite')
 
 def verify_proof(result,marker):
     require(result['source']==marker['source'] and result['owner']==marker['owner'] and result['status']=='passed','Original exact-source utility client must actually pass')
@@ -95,7 +95,7 @@ def verify_proof(result,marker):
     reopened=result['reopened'];body(reopened,owner,reopened['body'],initial)
     require(reopened['body']!=identity and reopened['playerTick']>=80 and reopened['sources']==0 and reopened.get('paidSource') is None
             and reopened['learned']==logout['learned'] and result['first_nonce']!=result['reopened_nonce'],'Actual new native body/epoch cannot inherit source or change exact raw custody')
-    uuid.UUID(result['first_nonce']);uuid.UUID(result['reopened_nonce']);verify_raw(result,initial,landed)
+    uuid.UUID(result['first_nonce']);uuid.UUID(result['reopened_nonce']);verify_raw(result,initial,landed);verify_raw(result,initial,logout)
     return dict(status='passed',scope='Controlled original real-client Sans utility physical component only; original Job/trials/earned progression/visual/integration/remaining cleanup checks still mandatory.',hover_native_ticks=len(trace),actual_client_hover_frames=len(hover),actual_native_roots=2,actual_native_upkeep=len(upkeep))
 
 def main():

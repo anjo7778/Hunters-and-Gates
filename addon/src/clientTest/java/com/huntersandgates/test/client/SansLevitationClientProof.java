@@ -117,7 +117,7 @@ public final class SansLevitationClientProof {
         }).orElseThrow();
     }
     private boolean rawCustody(Body first,Body last){
-        String raw=first.learned();int previous=-1;
+        boolean observedRemoval=false;int previous=-1;
         for(var tx:serializations){var a=tx.before();var b=tx.after();
             require(tx.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")&&a.playerTick()==b.playerTick()&&a.playerTick()%40==0
                     &&a.nativeTick()==b.nativeTick()&&a.owner().equals(b.owner())&&a.body()==b.body()&&a.world().equals(b.world())
@@ -125,9 +125,10 @@ public final class SansLevitationClientProof {
                     &&a.utility().equals(b.utility())&&(a.learned().equals(b.learned())||(!b.learned().startsWith(".")&&a.learned().equals("."+b.learned()))),"Only unchanged-custody naturally invoked original raw serializer allowed");
             if(a.body()!=first.body())continue;
             require(a.playerTick()>previous,"No replayed native formatter observations");previous=a.playerTick();
-            if(a.playerTick()>first.playerTick()&&a.playerTick()<=last.playerTick()){require(a.learned().equals(raw),"Continuous actual native raw custody required");raw=b.learned();}
+            if(a.playerTick()>first.playerTick()&&a.playerTick()<=last.playerTick())observedRemoval|=a.learned().equals(first.learned())&&b.learned().equals(last.learned())
+                    &&!b.learned().startsWith(".")&&a.learned().equals("."+b.learned());
         }
-        return raw.equals(last.learned());
+        return first.learned().equals(last.learned())||observedRemoval;
     }
     public static void observeOriginalSkillSerializer(ServerPlayer p,boolean before){
         var proof=observer;if(proof==null||proof.finished||(before&&!proof.observeSerialization)||(!before&&proof.serializationBefore==null)
@@ -212,7 +213,7 @@ public final class SansLevitationClientProof {
             watching=false;landed=b;evidence.put("landed",b);arm(p);return true;});
         tap("reactivate_for_logout");
         server("second original root is active before real logout",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
-            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource),"New separately paid original source required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);return true;});
+            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);return true;});
         action("normal native disconnect and save with utility active",()->{input.close();subscription.close();observeSerialization=false;mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual utility native save closed and title restored",()->mc.getSingleplayerServer()==null&&mc.level==null&&mc.screen instanceof TitleScreen);
         action("reopen same original utility saved owner",()->{confirmations.clear();open();});

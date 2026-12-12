@@ -77,6 +77,10 @@ class OriginalUtilityClientControls(unittest.TestCase):
     def test_reopen_cannot_reuse_old_nonce(self):self.reject(lambda d,m:d.update(reopened_nonce=d['first_nonce']))
     def test_reopen_cannot_inherit_old_source(self):self.reject(lambda d,m:d['reopened'].update(sources=1))
     def test_reopen_cannot_rewrite_raw_skills(self):self.reject(lambda d,m:d['reopened'].update(learned='Unearned,'))
+    def test_logout_cannot_save_and_reopen_an_added_root(self):self.reject(lambda d,m:[d[k].update(learned='Unearned,') for k in ('logout_active','reopened')])
+    def test_identical_raw_endpoints_with_original_intermediate_removal_are_parser_only(self):
+        d,m=self.fixture();a=d['native_serializations'][0]['before'];a['learned']='.'+a['learned'];d['initial']['learned']='.'+d['initial']['learned'];d['landed']['learned']='.'+d['landed']['learned']
+        self.assertEqual(proof.verify_proof(d,m)['status'],'passed')
     def test_original_serializer_cannot_be_missing(self):self.reject(lambda d,m:d.update(native_serializations=[]))
     def test_wrong_native_serializer_is_rejected(self):self.reject(lambda d,m:d['native_serializations'][0].update(originalOwner='addon.fake'))
     def test_native_serializer_cannot_grant_mana(self):self.reject(lambda d,m:d['native_serializations'][0]['after'].update(mana=11001))

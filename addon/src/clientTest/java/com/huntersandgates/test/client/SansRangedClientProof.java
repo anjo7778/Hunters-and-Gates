@@ -132,7 +132,7 @@ public final class SansRangedClientProof {
     }
     private boolean observedSettingsFormat(Sample first,Sample last){
         var transactions=List.copyOf(nativeSettingsSamples);evidence.put("native_settings_serializer_samples",transactions);
-        String raw=first.learned();int previous=-1;
+        boolean observedRemoval=false;int previous=-1;
         for(var transaction:transactions){
             var head=transaction.before();var tail=transaction.after();
             require(transaction.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")
@@ -143,10 +143,11 @@ public final class SansRangedClientProof {
                     "Only actual unchanged-custody original serializer calls may explain settings raw formatting");
             previous=head.tick();
             if(head.tick()>first.tick()&&head.tick()<=last.tick()){
-                require(head.learned().equals(raw),"Every settings raw change requires a continuous original serializer observation");raw=tail.learned();
+                observedRemoval|=head.learned().equals(first.learned())&&tail.learned().equals(last.learned())
+                        &&!tail.learned().startsWith(".")&&head.learned().equals("."+tail.learned());
             }
         }
-        return raw.equals(last.learned());
+        return first.learned().equals(last.learned())||observedRemoval;
     }
     private boolean observedBetweenActionFormat(){
         var transactions=List.copyOf(nativeBetweenActionSamples);

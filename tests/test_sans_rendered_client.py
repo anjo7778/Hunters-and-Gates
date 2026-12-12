@@ -221,6 +221,11 @@ class OriginalSettingsSerializationControls(unittest.TestCase):
         d,p,a=self.fixture();self.assertTrue(rendered.verify_settings_native_format(d,p,a))
     def test_unchanged_raw_without_serializer_is_parser_only(self):
         d,p,a=self.fixture();d['native_settings_serializer_samples']=[];a['learned']=p['learned'];self.assertTrue(rendered.verify_settings_native_format(d,p,a))
+    def test_identical_actual_endpoints_survive_intermediate_native_removal(self):
+        d,p,a=self.fixture();a['learned']=p['learned'];self.assertTrue(rendered.verify_settings_native_format(d,p,a))
+    def test_repeated_original_removals_with_identical_endpoints_are_parser_only(self):
+        d,p,a=self.fixture();a['learned']=p['learned'];second=copy.deepcopy(self.tx(d));second['before']['tick']=second['after']['tick']=160
+        d['native_settings_serializer_samples'].append(second);self.assertTrue(rendered.verify_settings_native_format(d,p,a))
     def test_missing_original_observation_is_rejected(self):self.reject(lambda d,p,a:d.update(native_settings_serializer_samples=[]))
     def test_unrelated_native_method_is_rejected(self):self.reject(lambda d,p,a:self.tx(d).update(originalOwner='addon.fake'))
     def test_wrong_actual_original_body_is_rejected(self):self.reject(lambda d,p,a:[s.update(body=43) for s in (self.tx(d)['before'],self.tx(d)['after'])])

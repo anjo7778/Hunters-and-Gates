@@ -593,7 +593,20 @@ public final class NativeSansRangedJourneyServer {
             var visibleBoss=mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18&&net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString().equals("sololeveling:blood_red_com_igris"))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
             var target=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
-                    .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());move(p,target,false);
+                    .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());
+            // Only current nearby original attempt bodies, actual targeting
+            // and native sight. No unseen boss location or future attack.
+            closeMiningThreat=mobs.stream().filter(m->m.getTarget()==p&&p.distanceToSqr(m)<=16&&p.hasLineOfSight(m))
+                    .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+            if(breaking!=null&&p.serverLevel().hasChunkAt(breaking)&&p.serverLevel().getBlockState(breaking).is(Blocks.IRON_BARS)&&closeCombatBeforeMining(p)){
+                var previousBar=breaking;stopMining(p,"actual_visible_close_combat_priority");
+                var actual=Map.of("native_tick",s.server.getTickCount(),"actual_original_attacker",closeMiningThreat.getUUID(),
+                        "actual_distance_squared",p.distanceToSqr(closeMiningThreat),"actual_origin",p.position(),
+                        "actual_candidate_bar",previousBar.toShortString(),"native_mining_aborted_or_deferred",true);
+                s.report.putIfAbsent("native_job_first_close_combat_mining_priority",actual);
+                s.report.put("native_job_last_close_combat_mining_priority",actual);
+            }
+            move(p,target,false);
             if(breaking!=null)return;defend(p,target);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
@@ -755,6 +768,18 @@ public final class NativeSansRangedJourneyServer {
                 s.report.put("native_job_last_cleared_neighbor_passage_decision",actual);
                 if(usable){stopMining(p,"actual_completed_neighbor_passage_available");s.report.put("native_job_last_existing_passage_preferred",actual);return false;}
             }
+            // Ordinary player priority, not a new defensive power. Do not
+            // spend hundreds of bare-hand mining ticks standing beside an
+            // actual visible current attacker while suppressing all manual
+            // combat input. The original ABORT and normal controls suffice.
+            if(closeCombatBeforeMining(p)){
+                stopMining(p,"actual_visible_close_combat_priority");
+                var actual=Map.of("native_tick",s.server.getTickCount(),"actual_original_attacker",closeMiningThreat.getUUID(),
+                        "actual_distance_squared",p.distanceToSqr(closeMiningThreat),"actual_origin",p.position(),
+                        "actual_candidate_bar",at.toShortString(),"native_mining_aborted_or_deferred",true);
+                s.report.putIfAbsent("native_job_first_close_combat_mining_priority",actual);
+                s.report.put("native_job_last_close_combat_mining_priority",actual);return false;
+            }
             if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(at.getCenter())>16){
                 stopMining(p,"actual_gate_out_of_reach_or_changed");return false;
             }
@@ -849,6 +874,13 @@ public final class NativeSansRangedJourneyServer {
             }
             while(!walkingRoute.isEmpty()&&walkingRoute.peekFirst().distanceToSqr(p.position())<.01)walkingRoute.removeFirst();
             return walkingRoute.isEmpty()?null:walkingRoute.peekFirst();
+        }
+        net.minecraft.world.entity.Mob closeMiningThreat;
+        boolean closeCombatBeforeMining(ServerPlayer p){
+            var body=closeMiningThreat;
+            return body!=null&&body.isAlive()&&!body.isRemoved()&&body.level()==p.level()&&p.serverLevel().getEntity(body.getUUID())==body
+                    &&body.getTarget()==p&&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,body)
+                    &&p.distanceToSqr(body)<=16&&p.hasLineOfSight(body);
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));

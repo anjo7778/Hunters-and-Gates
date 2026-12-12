@@ -40,8 +40,22 @@ public final class AbsoluteJudgmentGameTests {
             fixture.state().MP=HunterMana.maximum(actor);AbilityCooldowns.clear(actor,"huntersgates","sans_blaster_wall");
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_blaster_wall").name());
             h.assertTrue(PowerCombat.activeConstructs(actor)==2,"A separate manually activated wall coexists with the small autonomous allocation");
-            actor.getServer().getCommands().getDispatcher().execute("hunterpowers automation sans dismiss",actor.createCommandSourceStack());
-            h.assertTrue(stance.isRemoved()&&PowerCombat.activeConstructs(actor)==1,"Manual dismissal stops the stance while retaining the explicitly cast wall");
+            var dispatcher=actor.getServer().getCommands().getDispatcher();var source=actor.createCommandSourceStack();
+            double beforeDismiss=HunterMana.current(actor);var session=PowerCombat.castSession(actor);
+            int clock=AbilityCooldowns.remainingTicks(actor,"huntersgates",ID);
+            h.assertTrue(dispatcher.execute("hunterpowers automation fire dismiss",source)==0
+                            &&!stance.isRemoved()&&PowerCombat.activeConstructs(actor)==2,
+                    "An earned job cannot dismiss a family it does not own");
+            boolean editRejected=false;
+            try{dispatcher.execute("hunterpowers automation sans offense true",source);}
+            catch(com.mojang.brigadier.exceptions.CommandSyntaxException expected){editRejected=true;}
+            h.assertTrue(editRejected,"Restoring dismissal does not restore retired family preference commands");
+            h.assertTrue(dispatcher.execute("hunterpowers automation sans dismiss",source)==1
+                            &&stance.isRemoved()&&PowerCombat.activeConstructs(actor)==1,
+                    "Manual dismissal stops the stance while retaining the explicitly cast wall");
+            h.assertTrue(HunterMana.current(actor)==beforeDismiss&&PowerCombat.isCurrentSession(actor,session)
+                            &&AbilityCooldowns.remainingTicks(actor,"huntersgates",ID)==clock,
+                    "Dismissal grants no refund, clock reset or replacement combat session");
             PowerCombat.clear(actor);target.discard();
         }catch(com.mojang.brigadier.exceptions.CommandSyntaxException error){throw new AssertionError(error);}
         h.succeed();
@@ -120,7 +134,11 @@ public final class AbsoluteJudgmentGameTests {
         try(var fixture=new ManagedFamilyFixture(h,PowerFamily.SANS)){
             fixture.qualifyMonarch(PowerCatalog.get().abilities().get(ID));fixture.reset();
             var actor=fixture.hunter;configure(actor,AutomationControls.DEFAULT.limits(16,4,0));
-            h.assertTrue(PowerEngine.castNpc(actor,PowerCatalog.get().abilities().get(ID)),"The native policy-admitted Transcendent Hunter activates its own stance");
+            h.assertTrue(PowerProgression.get(actor).orElseThrow().families().get("sans").earned()==PowerMastery.TRANSCENDENT,
+                    "The explicit mechanics fixture restores research to the actual earned Judgment group before its first cast");
+            h.assertTrue(PowerEngine.castNpc(actor,PowerCatalog.get().abilities().get(ID)),
+                    "The native policy-admitted Transcendent Hunter activates its own stance; "+fixture.diagnostic(ID)
+                            +" formation_rejection="+PowerFormationEntity.lastRejection(actor));
             var stance=FormationGameTests.only(h,actor);int fatigue=fixture.fatigue();for(int i=0;i<16;i++)stance.tick();
             h.assertTrue(stance.autonomousVolleys()==1&&fixture.fatigue()>fatigue&&stance.nodeCount()<=4,
                     "Autonomous followups consume the same native fatigue owner and obey per-character construct limits");

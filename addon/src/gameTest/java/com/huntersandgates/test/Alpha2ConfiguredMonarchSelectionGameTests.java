@@ -1,0 +1,191 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.classes.HunterAdvancements;
+import com.huntersandgates.classes.HunterClassAccess;
+import com.huntersandgates.families.sans.SansQualification;
+import com.huntersandgates.monarch.MonarchNativeAccess;
+import com.huntersandgates.monarch.MonarchRoster;
+import com.huntersandgates.monarch.MonarchRules;
+import com.huntersandgates.monarch.MonarchVessels;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.release.Alpha1Profile;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.gametest.framework.GameTestGenerator;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.solocraft.api.HunterMana;
+import net.solocraft.api.hunter.HunterClassRegistry;
+import net.solocraft.api.vessel.Vessel;
+import net.solocraft.api.vessel.VesselRegistry;
+import net.solocraft.util.JobChangeQuestManager;
+import net.solocraft.util.VesselClaimSavedData;
+import net.solocraft.util.VesselManager;
+import net.solocraft.util.VesselProgressionManager;
+
+/** Actual configured Alpha 2 original-selector components. Native class,
+ * System, level and pending-quest starts are explicitly supplied fixtures;
+ * no trial victory, earned campaign or later Authority is claimed. */
+@GameTestHolder("huntersgates")
+public final class Alpha2ConfiguredMonarchSelectionGameTests {
+    private static final List<String> JOBS=List.of("destruction","frost","evolution","plague","iron_body","creation","void");
+    @GameTestGenerator public static Collection<TestFunction> configuredSelections(){
+        if(!Boolean.getBoolean(Alpha2ConfiguredMonarchAdmissionGameTests.PROPERTY))return List.of();
+        return List.of(
+                new TestFunction("alpha2_destruction_selection","huntersgates:alpha2_destruction_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"destruction")),
+                new TestFunction("alpha2_frost_selection","huntersgates:alpha2_frost_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"frost")),
+                new TestFunction("alpha2_evolution_selection","huntersgates:alpha2_evolution_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"evolution")),
+                new TestFunction("alpha2_plague_selection","huntersgates:alpha2_plague_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"plague")),
+                new TestFunction("alpha2_iron_body_selection","huntersgates:alpha2_iron_body_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"iron_body")),
+                new TestFunction("alpha2_creation_selection","huntersgates:alpha2_creation_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"creation")),
+                new TestFunction("alpha2_void_selection","huntersgates:alpha2_void_original_native_selection","huntersgates:formation_arena",100,4,true,h->selection(h,"void")));
+    }
+
+    private static void profile(GameTestHelper helper,String id){
+        var server=helper.getLevel().getServer();
+        helper.assertTrue(Alpha1Profile.monarchsDevelopment()&&!Alpha1Profile.enabled()&&Alpha1Profile.newMonarchsWorld()
+                        &&PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==1
+                        &&PowerPolicyServer.sansRangedVersion(server)==1
+                        &&PowerPolicyServer.policy(server).monarchs().equals(MonarchRules.recommended())
+                        &&helper.getLevel().getSeed()==9L&&helper.getLevel().getChunkSource().getGenerator().getClass()
+                            ==net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.class,
+                "Only the actual new configured Alpha 2 normal world and original saved policy owner qualify this candidate");
+        helper.assertTrue(JOBS.stream().allMatch(Alpha1Profile::permitsNewAdvancement)
+                        &&Alpha1Profile.permitsNewAdvancement("shadow")&&Alpha1Profile.permitsNewAdvancement("judgment")
+                        &&MonarchRoster.definitions().stream().noneMatch(entry->Alpha1Profile.permitsNewNpcAdvancement(entry.id())),
+                "The actual candidate opens only native player jobs; new NPC ascension remains closed");
+        if(id.equals("destruction"))com.mojang.logging.LogUtils.getLogger().info(
+                "HG_ALPHA2_MONARCH_SELECTION_PROFILE alpha2={} fresh={} shared={} ranged={} mode={}",
+                Alpha1Profile.monarchsDevelopment(),Alpha1Profile.newMonarchsWorld(),PowerPolicyServer.sharedProgressionVersion(server),
+                PowerPolicyServer.sansRangedVersion(server),PowerPolicyServer.policy(server).monarchs().mode().name());
+    }
+
+    private static void select(ServerPlayer player,Vessel vessel){
+        JobChangeQuestManager.selectVessel(player,vessel.kind().legacyType(),VesselRegistry.storedIdentity(vessel));
+    }
+    private static void directRefusal(GameTestHelper helper,ServerPlayer player,Vessel vessel){
+        helper.assertTrue(!VesselRegistry.assign(player,vessel),"Original direct Registry assignment has no one-use selection authorization");
+        if(vessel.hasLegacyJobId()){
+            var definition=VesselManager.definitionForJob(vessel.legacyJobId());
+            for(boolean enforce:new boolean[]{false,true})for(boolean grant:new boolean[]{false,true})
+                helper.assertTrue(VesselManager.assignPlayer(player,definition,enforce,grant)==VesselManager.AssignmentResult.INVALID,
+                        "No original public built-in flag combination creates an acquisition or restoration scope");
+        }
+    }
+
+    private static void selection(GameTestHelper helper,String id){
+        profile(helper,id);var server=helper.getLevel().getServer();
+        var entry=MonarchRoster.byId(id).orElseThrow();var vessel=MonarchNativeAccess.vessel(entry).orElseThrow();
+        var key=MonarchNativeAccess.claimKey(entry).orElseThrow();var ledger=VesselClaimSavedData.get(server.overworld());
+        var before=Alpha2NativeMonarchClaimsGameTests.claims(helper);var priorPolicy=PowerPolicyServer.policy(server);
+        var foreign=UUID.randomUUID();
+        try(var fixture=TestHunters.unawakened(helper)){
+            Alpha2NativeMonarchClaimsGameTests.prepare(helper,fixture);var player=fixture.player;
+            helper.assertTrue(HunterAdvancements.permitsNewVessel(vessel),"The original actual-profile release owner admits this native identity");
+            var eligible=fixture.state().serializeNBT(player.registryAccess()).copy();
+            try{
+                directRefusal(helper,player,vessel);
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,eligible,before,"Open release scope alone cannot authorize direct assignment");
+                for(int variant=0;variant<11;variant++){
+                    fixture.state().deserializeNBT(player.registryAccess(),eligible.copy());
+                    if(variant==0)fixture.state().Player=false;
+                    if(variant==1)fixture.state().Level=99;
+                    if(variant==2)fixture.state().jobtimer=JobChangeQuestManager.STATE_IDLE;
+                    if(variant==3)fixture.state().jobadvpoint=JobChangeQuestManager.requiredPoints(player)-1;
+                    if(variant==4)fixture.state().JOB=.25;
+                    if(variant==5)fixture.state().vesselIdentity="unknown_saved_identity";
+                    if(variant==6)fixture.state().vesselType="monarch";
+                    if(variant==7)player.getPersistentData().putBoolean("slr_command_vessel_selection_authorized",true);
+                    if(variant==8)player.setGameMode(GameType.CREATIVE);
+                    if(variant==9)player.setGameMode(GameType.SPECTATOR);
+                    if(variant==10)helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.NONE),"Explicit missing-native-class starting record");
+                    var rejected=fixture.state().serializeNBT(player.registryAccess()).copy();
+                    select(player,vessel);
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,rejected,before,
+                            "Actual configured original selection refuses missing prerequisite without changing its owner: "+id+"/"+variant);
+                    player.getPersistentData().remove("slr_command_vessel_selection_authorized");
+                    player.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());
+                }
+                fixture.state().deserializeNBT(player.registryAccess(),eligible.copy());
+                JobChangeQuestManager.selectVessel(player,"ruler",VesselRegistry.storedIdentity(vessel));
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,eligible,before,"Wrong native category cannot consume a claim");
+                try(var copy=TestHunters.reopenIdentity(helper,player.getGameProfile())){
+                    copy.state().deserializeNBT(copy.player.registryAccess(),eligible.copy());
+                    helper.assertTrue(copy.player!=player&&copy.player.isAlive()&&!copy.player.isRemoved()
+                                    &&!copy.player.isCreative()&&HunterClassAccess.role(copy.player).isPresent()
+                                    &&server.getPlayerList().getPlayer(copy.player.getUUID())==player,
+                            "Copied native starting data belongs to a distinct unregistered body, while the actual current player remains registered");
+                    select(copy.player,vessel);
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,copy.player,eligible,before,"Copied native data cannot stand in for the actual current body");
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,eligible,before,"The real current player is unaffected by a copied body's request");
+                }
+                var disabledFamilies=new LinkedHashMap<>(priorPolicy.families());var family=priorPolicy.family(entry.familyId());
+                disabledFamilies.put(entry.familyId(),new PowerPolicy.FamilyRule(PowerPolicy.Availability.DISABLED,family.rarity(),0,0,false,false,family.npcMastery()));
+                var disabled=new PowerPolicy(disabledFamilies,priorPolicy.playerPools(),priorPolicy.npcPools(),priorPolicy.npcMastery(),priorPolicy.playerStart(),priorPolicy.monarchs());
+                for(var optedOut:List.of(disabled,priorPolicy.withMonarchs(MonarchRules.legacy()))){
+                    PowerPolicyServer.update(server,PowerPolicyServer.revision(server),optedOut);
+                    helper.assertTrue(PowerPolicyServer.policy(server).equals(optedOut),"Explicit original policy choice is installed by its actual owner");
+                    select(player,vessel);
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,eligible,before,"Explicit disabled family or legacy mode cannot be overridden by open release discovery");
+                }
+                PowerPolicyServer.update(server,PowerPolicyServer.revision(server),priorPolicy);
+                helper.assertTrue(ledger.tryClaim(key,foreign,0),"Explicit existing foreign native holder");
+                var occupied=Alpha2NativeMonarchClaimsGameTests.claims(helper);select(player,vessel);
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,eligible,occupied,"Actual unique foreign claim cannot be stolen");
+                ledger.release(foreign);ledger.claimExisting("ruler:thomas_andre",player.getUUID());
+                var unrelated=Alpha2NativeMonarchClaimsGameTests.claims(helper);select(player,vessel);
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,eligible,unrelated,"An unrelated native claim cannot be moved by a new selection");
+                ledger.release(player.getUUID());
+                if(!vessel.hasLegacyJobId())helper.assertTrue(MonarchVessels.ready(player,VesselRegistry.storedIdentity(vessel)),
+                        "The same actual unclaimed body is now eligible for the original contributed selector");
+                double level=fixture.state().Level,mana=HunterMana.current(player),points=fixture.state().jobadvpoint;
+                var nativeClass=HunterClassAccess.role(player);
+                select(player,vessel);
+                helper.assertTrue(VesselRegistry.of(player).orElse(null)==vessel
+                                &&fixture.state().JOB==(vessel.hasLegacyJobId()?vessel.legacyJobId():VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR)
+                                &&JobChangeQuestManager.isFinished(player)&&!JobChangeQuestManager.isSelectionPending(player)
+                                &&MonarchNativeAccess.holdsClaim(server,player.getUUID(),key)&&ledger.count(key)==1,
+                        "Only the original selector/claim owner commits this exact native candidate job and its quest finish: "+id);
+                VesselProgressionManager.reconcileEntitlements(player);
+                helper.assertTrue(fixture.state().Level==level&&HunterMana.current(player)==mana&&fixture.state().jobadvpoint==points
+                                &&HunterClassAccess.role(player).equals(nativeClass)&&fixture.state().Player
+                                &&HunterAdvancements.definition(player).filter(d->d.id().equals(id)).isPresent()
+                                &&!SansQualification.trueAuthority(player)&&!SansQualification.godQualified(player)
+                                &&PowerPolicyServer.authorityLedger(server).progress().isEmpty()
+                                &&PowerPolicyServer.authorityLedger(server).fragments().isEmpty(),
+                        "Native identity acquisition changes no level, points, mana, ordinary class or later Authority/God history");
+                var committed=fixture.state().serializeNBT(player.registryAccess()).copy();var claimed=Alpha2NativeMonarchClaimsGameTests.claims(helper);
+                directRefusal(helper,player,vessel);
+                for(String other:JOBS)select(player,MonarchNativeAccess.vessel(MonarchRoster.byId(other).orElseThrow()).orElseThrow());
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,committed,claimed,"Replay and other native selections cannot overwrite the committed job");
+                VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
+                VesselManager.onPlayerRespawn(new PlayerEvent.PlayerRespawnEvent(player,false));
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,committed,claimed,"Actual configured native login/respawn preserves this same original owner");
+                com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_ALPHA2_MONARCH_SELECTED id={} native={} job={} claim={} owner={} finished={} holders={}",
+                        MonarchNativeAccess.identity(player).orElseThrow(),VesselRegistry.of(player).orElseThrow().id(),
+                        (int)fixture.state().JOB,key,player.getUUID(),JobChangeQuestManager.isFinished(player),ledger.count(key));
+                VesselManager.releaseClaim(player);
+                var released=fixture.state().serializeNBT(player.registryAccess()).copy();
+                VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));select(player,vessel);
+                helper.assertTrue(!MonarchNativeAccess.holdsClaim(server,player.getUUID(),key)&&HunterAdvancements.definition(player).isEmpty(),
+                        "Explicit original claim release cannot be undone by lifecycle or a finished-quest replay");
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,released,before,"Explicit native release leaves no recreated claim or rewritten saved identity");
+            }finally{
+                ledger.release(player.getUUID());ledger.release(foreign);
+                PowerPolicyServer.update(server,PowerPolicyServer.revision(server),priorPolicy);
+            }
+        }
+        helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
+                "Configured candidate fixtures restore the original native claim ledger and explicit saved world policy");
+        helper.succeed();
+    }
+}

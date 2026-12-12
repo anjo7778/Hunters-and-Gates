@@ -1,0 +1,91 @@
+{
+  "schema": "huntersgates.alpha2.original-native-followup.v1",
+  "status": "source_review_and_direct_compile_only_native_replay_pending",
+  "original_run": {
+    "source_commit": "736de51d29865e52fe6de5b12b0d30b536f4c598",
+    "source_tree": "e1823595d84e64b5378f99aba7b290dff4d77af0",
+    "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559",
+    "tool_command_exit": 130,
+    "native_process_exit": "not_observed",
+    "complete_four_case_inventory": false,
+    "partial_xml_cases": 1,
+    "partial_xml_failures": 1,
+    "qualification": false,
+    "files": {
+      "console.original.log": {
+        "bytes": 180363,
+        "sha256": "c56cba4f5df8ef6315c7a23acc9e88209924add990ea9513ea4e5c719a09380d"
+      },
+      "interruption-observation.original.json": {
+        "bytes": 1963,
+        "sha256": "df153b1559d7f062adc1807cae901dec0d820980b98f1cd2ace4c672e6fe66f6"
+      },
+      "runtime/gametest-results.partial.xml": {
+        "bytes": 694,
+        "sha256": "8b6a4d66322154c690f45d21eb598600b554623202aa48d432dba2253711a407"
+      },
+      "runtime/shared-monarch-evidence/plague/journey.failure.original.json": {
+        "bytes": 7426,
+        "sha256": "d330b6d02b6bfa9e3ece72a67578c53d052a69f6f3deb3918ac7d193666e1674"
+      }
+    }
+  },
+  "validation": {
+    "jdk": "21.0.13",
+    "javac_heap": "192m",
+    "direct_native_compile_exit": 0,
+    "direct_native_classes": 12,
+    "independent_source_review": "candidate_review: no blocking finding; no native or Gradle launched"
+  },
+  "native_qualification": false,
+  "case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+  "scope": "refusal-only production custody observations; cause remains unproved",
+  "original_failure": {
+    "actor": "fc4a8af9-b544-43d8-ae6f-68c6eee2b3d5",
+    "gate": "222e8006-fa60-4d9c-a181-6ce3a71433e0",
+    "instance": "fedbde99-58a5-4493-be4b-ee304449456f",
+    "attempt": "640bce71-ed7b-490e-b7b8-097d299b128b",
+    "journey_tick": 29,
+    "armed_at": 87,
+    "failed_at": 90,
+    "state": "FAILED_RETURN_PENDING",
+    "reason": "Original encounter, participant or paid session custody changed.",
+    "original_paid_casts": 0,
+    "original_paid_mana": 0,
+    "completed_returns": 0
+  },
+  "diagnosis_limits": [
+    "The generic refusal does not identify which custody conjunct failed.",
+    "captureGate already captures PowerCombat.castSession after actual native travel; no pre-travel stale-session fix is justified.",
+    "The native saved Instance is mutable and ordinary encounter scheduling does not replace its identity.",
+    "The player file was saved after failure cleanup; absent instance tags there are not cast-time proof."
+  ],
+  "change": {
+    "source": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java",
+    "source_sha256": "472c7160ac0d0673db91691f2b5429be9dedc5ed8c9e0dbed970e103b4daf40c",
+    "marker": "HG_MONARCH_AUTHORITY_CUSTODY_REFUSAL",
+    "trigger": "Only after the unchanged combatCurrent predicate has returned false, before the same original safe refusal.",
+    "reads": [
+      "captured cast session validity with isCurrentSession, never castSession",
+      "original checkpoint and session fields",
+      "captured saved instance map lookup; no SavedData factory refresh",
+      "original instance participants and native tag (128 characters; truncation explicit)",
+      "actual current pose and existing getChunkNow result; no chunk loads",
+      "at most 256 original room membership checks; truncation explicit",
+      "existing actor tracking and, for chambers, existing arena facts"
+    ],
+    "not_requeried": [
+      "SavedData owner factory",
+      "eligibility predicate",
+      "world authority loader"
+    ],
+    "earlier_tick_checks": "Physical, eligibility and ledger identity checks already passed before this unchanged COMBAT branch. The diagnostic labels this fact instead of creating a fresh owner lookup.",
+    "gameplay_or_guard_change": false
+  },
+  "unchanged_original_methods": [
+    "combatCurrent",
+    "encounterCurrent",
+    "captureGate",
+    "returning"
+  ]
+}

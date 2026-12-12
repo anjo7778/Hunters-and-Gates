@@ -155,6 +155,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> altarDefenseDamageObserver;
         java.util.Map<String,Object> firstAltarDefense=java.util.Map.of(),lastAltarDefense=java.util.Map.of();
         boolean altarDefenseLogged;
+        record DefenseOrigin(UUID uuid,String instance,String encounter,String marker){}
+        final java.util.Map<LivingEntity,DefenseOrigin> nativeDefenseBodies=new java.util.IdentityHashMap<>();
+        boolean nativeDefenseOriginUnavailable;
         final java.util.Map<Integer,java.util.Map<String,Object>> latestAltarReadiness=new LinkedHashMap<>();
         java.util.Map<String,Object> firstUnreadyAltarSet=java.util.Map.of(),lastUnreadyAltarSet=java.util.Map.of();
         java.util.Map<String,Object> firstUnavailableAltarGeometry=java.util.Map.of();
@@ -183,6 +186,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean groundRecoveryRequired,altarGroundLogged;
         GroundRecoveryObservation groundRecoveryObservation;
         NpcNativeMotionObservation nativeMotionObservation;
+        NpcNativeMotionObservation.InputGuards nativeInputGuards;
         static final int ALTAR_FALL_WINDOWS=16,ALTAR_FALL_SEGMENTS=16;
         GroundFallRecovery altarFallRecovery;
         int groundFallSearches,groundFallQueries,groundFallMaxQueries,groundFallStarted,groundFallCompleted,groundFallInvalidations,groundFallMoves;
@@ -323,6 +327,30 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override boolean nativeAttackFrame(StackWalker.StackFrame frame){
             return frame.getClassName().equals(Mob.class.getName())&&frame.getMethodName().equals("doHurtTarget");
         }
+        DefenseOrigin defenseOrigin(LivingEntity body){
+            var tag=body.getPersistentData();
+            return new DefenseOrigin(body.getUUID(),tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG),
+                tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG),tag.getString(DungeonMobLevelAdapter.MARKER_TAG));
+        }
+        void observeOriginalDefenseBody(EntityJoinLevelEvent event){
+            if(event.getLevel()!=dungeon||!(event.getEntity() instanceof DungeonMobEntity body)
+                    ||body.tier()==MobTier.BOSS||nativeDefenseOriginUnavailable)return;
+            try{
+                if(!body.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG))return;
+                var origin=defenseOrigin(body);
+                if(origin.instance().isBlank()||origin.encounter().isBlank()||origin.marker().isBlank())return;
+                boolean factory=StackWalker.getInstance().walk(frames->frames.anyMatch(frame->
+                    frame.getClassName().equals(DungeonMobLevelAdapter.class.getName())&&frame.getMethodName().equals("spawnExact")));
+                boolean nativeReload=event.loadedFromDisk()&&nativeDefenseBodies.entrySet().stream().anyMatch(entry->
+                    entry.getKey()!=body&&entry.getKey().isRemoved()
+                        &&entry.getKey().getRemovalReason()==Entity.RemovalReason.UNLOADED_TO_CHUNK
+                        &&entry.getKey().getType()==body.getType()&&entry.getValue().equals(origin));
+                if(factory||nativeReload){
+                    if(nativeDefenseBodies.size()>=256&&!nativeDefenseBodies.containsKey(body))nativeDefenseOriginUnavailable=true;
+                    else nativeDefenseBodies.put(body,origin);
+                }
+            }catch(RuntimeException failure){nativeDefenseOriginUnavailable=true;}
+        }
         @Override void beforeEntry(){
             spawnProvenance=NpcNativeSpawnProvenanceObservation.open(dungeon,runId);
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
@@ -342,6 +370,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             hunter.player.setItemInHand(InteractionHand.OFF_HAND,prerequisiteFrame);
             hunter.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()));
             helperObserver=event->{
+                observeOriginalDefenseBody(event);
                 if(event.getLevel()==dungeon&&event.getEntity() instanceof HunterEntity body
                     &&StackWalker.getInstance().walk(frames->frames.anyMatch(f->f.getClassName().equals(GateEntryManager.class.getName())
                         &&f.getMethodName().equals("spawnRaidHelpers"))))nativeHelpers.add(body);
@@ -1016,10 +1045,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 nativeMotionObservation.input(now,motion,current,null,false,false,"native_or_fixture_aim_changed");return true;
             }
             var displacement=after.position().subtract(before.position());
-            if(displacement.length()>4+ALTAR_SUPPORT_EPS||altarGroundSupport(before.position())==null
-                    ||altarGroundSupport(after.position())==null
-                    ||!clearAltarVolume(player,altarGroundBox(before.position()).expandTowards(displacement))){
-                nativeMotionObservation.input(now,motion,current,null,false,false,"original_room_support_or_block_volume_refused");return false;
+            var inputGuards=new NpcNativeMotionObservation.InputGuards();boolean geometryReady;
+            nativeInputGuards=inputGuards;
+            try{
+                // Observe the same queries, in their original short-circuit order.
+                // Unevaluated subconditions remain absent; no diagnostic query admits a move.
+                geometryReady=inputGuards.check("displacement",()->!(displacement.length()>4+ALTAR_SUPPORT_EPS))
+                    &&inputGuards.check("pre_support",()->altarGroundSupport(before.position())!=null)
+                    &&inputGuards.check("post_support",()->altarGroundSupport(after.position())!=null)
+                    &&inputGuards.check("body_sweep",()->clearAltarVolume(player,altarGroundBox(before.position()).expandTowards(displacement)));
+            }finally{nativeInputGuards=null;}
+            if(!geometryReady){
+                nativeMotionObservation.input(now,motion,current,null,false,false,"original_room_support_or_block_volume_refused",inputGuards);return false;
             }
             // The connection's tick reset the player to Pre after native PlayerTick.Post.
             // Forward that literal Post position through normal movement admission; never
@@ -1029,7 +1066,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(
                     after.position().x,after.position().y,after.position().z,after.onGround()));
             }catch(RuntimeException failure){
-                nativeMotionObservation.input(now,motion,current,nativeMotionObservation.currentNativeState(),true,false,"native_handler_exception");
+                nativeMotionObservation.input(now,motion,current,nativeMotionObservation.currentNativeState(),true,false,"native_handler_exception",inputGuards);
                 throw failure;
             }
             var admitted=nativeMotionObservation.currentNativeState();
@@ -1040,7 +1077,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 &&admitted.receivedMoves()==current.receivedMoves()+1&&admitted.knownMoves()==current.knownMoves()
                 &&admitted.position().equals(after.position())&&admitted.lastGood().equals(after.position())
                 &&admitted.onGround()==after.onGround();
-            nativeMotionObservation.input(now,motion,current,admitted,true,accepted,accepted?"native_packet_admitted":"native_packet_refused");
+            nativeMotionObservation.input(now,motion,current,admitted,true,accepted,accepted?"native_packet_admitted":"native_packet_refused",inputGuards);
             return accepted;
         }
         boolean recoverAltarGroundStart(long now,String kind)throws Exception{
@@ -1252,6 +1289,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }catch(Exception failure){groundRecoveryObservationErrors++;groundRecoveryObservation=null;}
         }
         boolean observeGroundRecoveryGuard(String guard,net.minecraft.world.phys.AABB volume,long chunk,boolean result){
+            if(nativeInputGuards!=null)nativeInputGuards.observe(guard,result);
             var row=groundRecoveryObservation;
             if(row!=null)try{
                 row.guards.merge(guard+":"+result,1,Integer::sum);
@@ -1871,7 +1909,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             boolean markerPresent=originalMarkers.size()==1;
             // Original same-instance hallway bodies can enter this lair after the boss dies.
             // Keep their unique native origin marker as provenance; its original position is
-            // diagnostic only. The current body must still be inside the lair and natively hostile.
+            // diagnostic for those entrants. Only the separate stationary overlap
+            // exception below requires the original encounter to belong to this lair.
             boolean markerInLair=markerPresent&&lair.bounds().contains(originalMarkers.getFirst().position());
             boolean postBoss=stage==5&&afterPhase==0&&realDeaths==1&&realDrops==1&&boss.isDeadOrDying()&&companionsResumed;
             boolean altarPhase=stage==4&&ordinaryMeleeRefused&&realDeaths==0&&realDrops==0&&boss.isAlive()&&!((Mob)boss).isNoAi();
@@ -1882,11 +1921,27 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             boolean loaded=target.level()==dungeon&&dungeon.getEntity(target.getUUID())==target;
             boolean ready=dungeon.areEntitiesLoaded(target.chunkPosition().toLong())&&dungeon.isPositionEntityTicking(target.blockPosition());
             boolean sameLair=lair.bounds().contains(target.blockPosition());
+            var player=hunter.player;var playerBox=player.getBoundingBox();
+            boolean originalPlayerLoaded=player.serverLevel()==dungeon&&dungeon.getEntity(player.getUUID())==player;
+            boolean playerBodyInLair=lair.bounds().contains(BlockPos.containing(playerBox.minX,playerBox.minY,playerBox.minZ))
+                &&lair.bounds().contains(BlockPos.containing(Math.nextDown(playerBox.maxX),Math.nextDown(playerBox.maxY),Math.nextDown(playerBox.maxZ)));
+            boolean originalLairEncounter=markerInLair&&originalRecord!=null&&originalRecord.activated()
+                &&originalRecord.markers().stream().allMatch(value->lair.bounds().contains(value.position()));
+            boolean originalFactoryBody=!nativeDefenseOriginUnavailable&&nativeDefenseBodies.containsKey(target)
+                &&nativeDefenseBodies.get(target).equals(defenseOrigin(target));
+            boolean originalBodyBound=runtimeSpawn?tracked&&originalFactoryBody:witnessedAdd;
+            // A wide original lair hostile can overlap the entrant while its feet
+            // centre is just outside the room. Only stationary pre-boss defence
+            // may admit it, with a fully contained original entrant and this lair's
+            // actual tracked body or captured original insertion chain. The NPC's
+            // independent same_lair follow guard and all native attack guards remain.
+            boolean outsideLairDefense=altarDefense&&altarPhase&&!sameLair&&overlapping
+                &&originalPlayerLoaded&&playerBodyInLair&&originalLairEncounter&&originalBodyBound;
             boolean hostile=HunterThreatRules.isHostile(raidBody,target)&&!hunter.player.isAlliedTo(target)&&target.isAttackable();
             String phaseReason=altarDefense?!altarPhase?"not_original_altar_defense_phase":!overlapping?"not_overlapping_original_player":"eligible"
                 :!postBoss?"not_original_post_boss_phase":!current?"not_current_finder_target":"eligible";
             String reason=!phaseReason.equals("eligible")?phaseReason:!nonboss?"not_native_nonboss":
-                !alive?"not_live_target":!loaded?"not_exact_loaded_target":!ready?"target_not_ticking":!sameLair?"outside_original_lair":
+                !alive?"not_live_target":!loaded?"not_exact_loaded_target":!ready?"target_not_ticking":!sameLair&&!outsideLairDefense?"outside_original_lair":
                 !hostile?"not_native_hostile":!scopeHealthy?"native_spawn_observer_unhealthy":
                 !runtimeSpawn&&!witnessedAdd?"no_original_native_spawn_provenance":
                 !originalInstance?"wrong_or_absent_native_instance":originalRecord==null?"no_original_native_encounter":
@@ -1908,6 +1963,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             facts.put("pre_boss_altar_defense",altarDefense&&altarPhase);facts.put("overlaps_original_player",overlapping);
             facts.put("current_finder_target",current);facts.put("alive",alive);facts.put("exact_loaded",loaded);
             facts.put("entity_ticking",ready);facts.put("same_lair",sameLair);facts.put("native_hostile",hostile);
+            facts.put("outside_lair_stationary_defense",outsideLairDefense);
+            if(outsideLairDefense){
+                facts.put("original_player_exact_loaded",originalPlayerLoaded);facts.put("original_player_body_in_lair",playerBodyInLair);
+                facts.put("original_lair_encounter",originalLairEncounter);facts.put("native_origin_body_bound",originalBodyBound);
+                facts.put("original_runtime_factory_body",originalFactoryBody);
+                facts.put("original_lair_boundary",java.util.Map.of(
+                    "min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()),
+                    "max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()),
+                    "origin_marker",List.of(originalMarkers.getFirst().position().getX(),originalMarkers.getFirst().position().getY(),originalMarkers.getFirst().position().getZ())));
+            }
             return new EntrantTargetCheck(reason.equals("eligible"),facts);
         }
         java.util.Map<String,Object> compactSpawnWitness(NpcNativeSpawnProvenanceObservation.Witness witness){

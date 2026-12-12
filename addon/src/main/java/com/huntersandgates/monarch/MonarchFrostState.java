@@ -180,6 +180,7 @@ public final class MonarchFrostState {
         float before = target.getHealth() + target.getAbsorptionAmount();
         // The source's TRANSFORMATION step must not misclassify these hits as generic form HIT evidence.
         float damage = Math.min(1024, PowerEngine.damage(actor, MonarchFrostRules.GUARDIAN_DAMAGE));
+        try(var authority=MonarchAuthorityDamage.begin(actor,target,lease)){
         if (!NativeHunterAccess.hurt(actor, target, damage)) return;
         float actual = Math.max(0, before - target.getHealth() - target.getAbsorptionAmount());
         if (actual > 0 && ownsGuardian(actor, lease, guardian)) {
@@ -187,6 +188,7 @@ public final class MonarchFrostState {
             PowerMasteryEvents.frostGuardianDamage(actor, guardian, target, lease, actual);
             PowerEffectEntity.spawn(actor, lease.abilityId(), PowerEffectEntity.SLASH,
                     guardian.getEyePosition(), target.getEyePosition(), .15f, 10);
+        }
         }
     }
 

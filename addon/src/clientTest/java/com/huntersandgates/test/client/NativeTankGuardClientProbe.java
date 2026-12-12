@@ -153,10 +153,13 @@ public final class NativeTankGuardClientProbe {
                 "Native block did not set its own defensive cooldown");
         require(profile(player).combatFatigue == fatigueBefore && profile(player).combatSkillsUsed == skillsBefore,
                 "Fixture unexpectedly changed native combat resources before automatic release");
+        var retired=com.huntersandgates.platform.PowerCatalog.get().abilities().get("kinetic_release");
+        require(retired!=null&&retired.id().equals("kinetic_release")
+                        &&retired.steps().stream().anyMatch(step->step.type()==com.huntersandgates.platform.PowerCatalog.Operator.KINETIC_RELEASE),
+                "The refusal must exercise the actual retired Kinetic definition, not the current paid Tank Bulwark");
         var before=NativePowerStorage.state(hunter).orElseThrow();
         float targetHealth=target.getHealth();int effects=PowerRuntime.activeCount(hunter);
-        require(!com.huntersandgates.platform.PowerEngine.castNpc(hunter,
-                        com.huntersandgates.platform.PowerCatalog.get().abilities().get("barriers_2"))
+        require(!com.huntersandgates.platform.PowerEngine.castNpc(hunter,retired)
                         &&before.equals(NativePowerStorage.state(hunter).orElseThrow())&&target.getHealth()==targetHealth
                         &&PowerRuntime.activeCount(hunter)==effects&&PowerCombat.kineticEnergy(hunter)==0
                         &&profile(player).combatFatigue==fatigueBefore&&profile(player).combatSkillsUsed==skillsBefore,

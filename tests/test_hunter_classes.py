@@ -38,6 +38,13 @@ class NativeClassSelectionTests(unittest.TestCase):
             'naturalPlacementPreservesConstructionAndStillWritesOutsideItsVolume',
             'disabledHungerMakesRealMealsOptionalAndRationsHalveActivityCost',
             'selectedStreetMarkingsKeepTheOriginalPhysicalDenials',
+            # The exact six accidental matches in c4 CI's 176-case report.
+            'nativelevelbatchkeepswideawardacrosstwocommits',
+            'nativelevelbatchpassesmillionandoverflowboundary',
+            'nativelevelbatchpreservesexactrewards',
+            'nativelevelbatchrejectsunrepresentablerewards',
+            'nativelevelbatchretainsbankacrosscapchanges',
+            'observedhostilesexcluderealnativesecretaryciviliansandunprovokedneutrals',
             'huntersgates:family_player_fire',
             'huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket',
         )
@@ -134,6 +141,13 @@ class NativeClassReceiptTests(unittest.TestCase):
         for invalid in ([], names[:-1], names + [names[0]], names[:-1] + ['another_case']):
             with self.subTest(names=invalid), self.assertRaises(ValueError):
                 self.read(invalid)
+
+    def test_all_required_cases_plus_a_passing_unrelated_case_is_still_rejected(self):
+        # Successful unrelated work cannot change the exact component scope.
+        # This reproduces the c4 report's inventory problem without fabricating
+        # or accepting a native execution receipt.
+        with self.assertRaisesRegex(ValueError, 'every exact native class case once'):
+            self.read(sorted(EXPECTED) + ['nativelevelbatchpreservesexactrewards'])
 
     def test_rejects_failed_errored_and_skipped_cases(self):
         for kind in ('failure', 'error', 'skipped'):

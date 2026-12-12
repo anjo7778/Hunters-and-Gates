@@ -1,0 +1,121 @@
+{
+  "schema": "huntersgates.alpha2.original-native-followup.v1",
+  "status": "source_review_and_direct_compile_only_native_replay_pending",
+  "original_run": {
+    "source_commit": "736de51d29865e52fe6de5b12b0d30b536f4c598",
+    "source_tree": "e1823595d84e64b5378f99aba7b290dff4d77af0",
+    "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559",
+    "tool_command_exit": 130,
+    "native_process_exit": "not_observed",
+    "complete_four_case_inventory": false,
+    "partial_xml_cases": 1,
+    "partial_xml_failures": 1,
+    "qualification": false,
+    "files": {
+      "console.original.log": {
+        "bytes": 180363,
+        "sha256": "c56cba4f5df8ef6315c7a23acc9e88209924add990ea9513ea4e5c719a09380d"
+      },
+      "interruption-observation.original.json": {
+        "bytes": 1963,
+        "sha256": "df153b1559d7f062adc1807cae901dec0d820980b98f1cd2ace4c672e6fe66f6"
+      },
+      "runtime/gametest-results.partial.xml": {
+        "bytes": 694,
+        "sha256": "8b6a4d66322154c690f45d21eb598600b554623202aa48d432dba2253711a407"
+      },
+      "runtime/shared-monarch-evidence/plague/journey.failure.original.json": {
+        "bytes": 7426,
+        "sha256": "d330b6d02b6bfa9e3ece72a67578c53d052a69f6f3deb3918ac7d193666e1674"
+      }
+    }
+  },
+  "validation": {
+    "jdk": "21.0.13",
+    "javac_heap": "192m",
+    "direct_native_compile_exit": 0,
+    "direct_native_classes": 12,
+    "independent_source_review": "candidate_review: no blocking finding; no native or Gradle launched"
+  },
+  "native_qualification": false,
+  "scope": "pre-admission test fixture isolation for retained original native dungeon instances",
+  "original_failure": {
+    "negative_gate": "088e9275-2ba9-4578-a356-9850556d0f0c",
+    "negative_actor": "0e9e6dac-f8c2-4833-bd02-4984bd9068fc",
+    "retained_positive_instance": "fedbde99-58a5-4493-be4b-ee304449456f",
+    "console_line": 923,
+    "native_message": "The planned dungeon (rooms, passages, or protective shell) overlaps existing instance fedbde99-58a5-4493-be4b-ee304449456f. Choose another origin.",
+    "proved_cause": "All three original Plague Journey components selected the same identity-only origin; native saved instances persist after each component.",
+    "separate_from_positive_custody_failure": true
+  },
+  "change": {
+    "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+    "source_sha256": "ab34b029c0d7eacb514a2d57c07f74f18ff65a48c125b75179285c2b60da390c",
+    "exact_case_placement": [
+      {
+        "case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+        "origin": [
+          37280,
+          80,
+          36000
+        ],
+        "original_positive_origin_preserved": true
+      },
+      {
+        "case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+        "origin": [
+          37280,
+          80,
+          36256
+        ]
+      },
+      {
+        "case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+        "origin": [
+          37280,
+          80,
+          36512
+        ]
+      }
+    ],
+    "all_other_six_positive_origins_unchanged": true,
+    "unknown_case_or_identity_rejected_before_actor_creation": true,
+    "spacing": 256,
+    "original_native_occupied_shell_relative_bounds": {
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        29,
+        13,
+        27
+      ]
+    },
+    "original_instance_deleted": false,
+    "original_native_dungeon_shape_enemies_admission_resources_deadlines_changed": false,
+    "additional_evidence_fields": [
+      "original_case",
+      "planned_native_gallery_origin"
+    ]
+  },
+  "actual_method_geometry_probe": {
+    "status": "passed",
+    "method_sha256": "c1aaf66adfa494f4a72bd2fd2f4f8e6bf4f02578c29784006cabba084a728f64",
+    "cases": [
+      "seven exact positive origins preserved",
+      "two exact distinct Plague negative origins",
+      "nine original occupied shells pairwise disjoint",
+      "all origins within finite declared coordinate bounds",
+      "four unknown or mismatched case identities rejected"
+    ],
+    "uses_extracted_actual_method_body": true
+  },
+  "unchanged_original_methods_or_files": [
+    "originalSharedJourneys generator",
+    "Journey.tick",
+    "Journey.combat",
+    "entire NativeSharedMonarchDamageSequenceGameTests.java"
+  ]
+}

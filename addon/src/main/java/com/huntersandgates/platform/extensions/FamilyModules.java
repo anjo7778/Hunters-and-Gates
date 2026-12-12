@@ -43,6 +43,15 @@ public final class FamilyModules {
     public static void clearFeedback(LivingEntity actor){
         for(var module:registry().modules())try{module.clearFeedback(actor);}catch(RuntimeException|LinkageError error){feedbackFailure(module,error);}
     }
+    /** Migration calls only this original family's feedback owner. A failure
+     * propagates so the actor remains pending; another family is never cleared. */
+    public static void retireFeedback(LivingEntity actor,String family){
+        var canonical=com.huntersandgates.power.PowerFamily.fromId(family).orElseThrow();
+        if(actor==null||!(actor.level() instanceof net.minecraft.server.level.ServerLevel level)
+                ||!level.getServer().isSameThread()||PowerCombat.familyAdmissionOpen(actor,canonical))
+            throw new IllegalStateException("Feedback retirement requires held family cleanup");
+        registry().module(family).orElseThrow().clearFeedback(actor);
+    }
     private static void feedbackFailure(FamilyModule module,Throwable error){
         if(REPORTED_FEEDBACK_FAILURES.add(module.familyId()))com.mojang.logging.LogUtils.getLogger().warn("Optional family cast feedback failed for {}",module.familyId(),error);
     }

@@ -105,8 +105,16 @@ public final class SansMenuGameTests {
                     &&learned(f.player).equals(learned)&&clocks(f.player).equals(clocks)&&SansQualification.branchMask(f.player)==branches
                     &&net.solocraft.api.vessel.VesselRegistry.of(f.player).equals(nativeJob)&&NativeHunterAccess.rank(f.player).equals(rank)
                     &&!SansQualification.newTranscendent(f.player),"Repeated preview, snapshot, and codec work changes no native resources, cooldowns, session, skills, job, rank, or qualification");
+            var expectedRoots=new TreeSet<>(com.huntersandgates.families.sans.ranged.RangedLegacyRoutes.legacyIds());
+            h.assertTrue(expectedRoots.size()==71&&expectedRoots.containsAll(List.of("monarch_judgment_domain","monarch_judgment_manifestation")),
+                    "The exact historical readout roster retains all 69 preserved Sans roots and both Monarch Judgment techniques");
+            h.assertTrue(expectedRoots.add(com.huntersandgates.families.sans.ranged.RangedUtilityRules.EYE)
+                            &&expectedRoots.add(com.huntersandgates.families.sans.ranged.RangedUtilityRules.BREAK_FREE)&&expectedRoots.size()==73,
+                    "The two explicit utility roots extend the historical roster without replacing or reusing an original ID");
+            var displayedRoots=new TreeSet<String>();snapshot.abilities().forEach(ability->displayedRoots.add(ability.id()));
             h.assertTrue(snapshot.owner().equals(f.player.getUUID())&&snapshot.world().equals(h.getLevel().dimension().location())
-                    &&snapshot.abilities().size()==71,"The actual readout identifies its owner and all 69 preserved Sans roots plus the two Monarch Judgment techniques");
+                    &&snapshot.abilities().size()==73&&displayedRoots.equals(expectedRoots),
+                    "The actual owner-scoped readout includes exactly every preserved root, both Monarch Judgment techniques and both explicit utility roots");
             int titan=SansBlasterProfiles.weightedPrice(HunterMana.cost(f.player,PowerAbilities.byId("gaster_blaster").cost()),2.75);
             h.assertTrue(row(snapshot,"gaster_blaster").mana()==titan&&row(snapshot,"gaster_blaster").cooldown()>0,
                     "The Titan price and existing native recovery are displayed without restarting the clock");

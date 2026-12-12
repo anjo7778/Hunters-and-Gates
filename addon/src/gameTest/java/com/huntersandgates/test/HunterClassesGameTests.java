@@ -295,6 +295,7 @@ public final class HunterClassesGameTests {
 
     @GameTest(template="empty",batch="hunter_classes",timeoutTicks=100)
     public static void managedNpcKitsFollowNativeClassRatherThanArchivedFamily(GameTestHelper helper){
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){helper.succeed();return;}
         var data=com.nexshey.huntersociety.data.HunterSocietySavedData.get(helper.getLevel().getServer().overworld());
         for(var role:HunterRole.values()){
             String name=switch(role){case FIGHTER->"Fighter";case TANKER->"Tanker";case MAGE->"Mage";

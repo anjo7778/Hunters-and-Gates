@@ -1,0 +1,9 @@
+Hunters & Gates original Monarch resources
+
+The Authority Fragment item definition and its English label were authored for
+the Hunters & Gates project. No third-party model or texture was copied into
+these resources. The item model references Minecraft's existing
+minecraft:item/amethyst_shard texture by resource identifier.
+
+This notice records first-party provenance. It does not grant or change rights
+to Minecraft or any third-party resource referenced at runtime.

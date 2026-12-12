@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "kind": "original-ci-last-judgment-native-inventory",
+  "source_commit": "eef920de6cd64a2dee6a3aa27c4891e1daf0b337",
+  "source_tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+  "status": "failed",
+  "accepted": false,
+  "workflow_run": 48895543550,
+  "job": 150372966116,
+  "artifact": {
+    "id": 16582776609,
+    "bytes": 88615768,
+    "sha256": "d56133707c5d135bfd766c25662c19e9908819d56b3c3b964503e0d3da46beb1",
+    "preserved_local_path": "/tmp/alpha2-ci-review-original/eef920d-last-judgment.original.zip"
+  },
+  "original_result": {
+    "member": "alpha2-last-judgment/20261211T232128527102Z-28f1aafe/result.json",
+    "sha256": "cb80e37253776d4dc1d67b429d704b4ff4e57083e7db499a5ad3df1dbb159a4b"
+  },
+  "original_xml": {
+    "member": "alpha2-last-judgment/20261211T232128527102Z-28f1aafe/runtime/gametest-results.xml",
+    "sha256": "97ef0d23e3d6b1df54475cc95c55986d5386727f8a784c39cc0ce58216f3d608"
+  },
+  "run": "20261211T232128527102Z-28f1aafe",
+  "native_process_exit": 1,
+  "case_count": 32,
+  "passed": 25,
+  "failed": 7,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "originallowmanifestationpaysdiscountednativedodge",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedchoiceandunfundedbodycannotgrantauthorityeffects",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualreturnedpartialcannotskiptheoriginalcompleteachievements",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "protectingnativemanaretiresonlytheoriginalflightpermission",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originallowchargeusesactualfasterserverandclientframe",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "paidbreakfreereleasesonlyitsoriginalresistedcontrol",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedverdictshapeandunfundedbodycannotspendorkill",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484281, -60, 4748886) Native clear cannot substitute for the original paid portfolio; phase=3, ticks=2560, casts=16, positiveHits=11, originalBodies=3, mana=6637.0, progress=Complete Authority progress \u2014 sustained Manifestation: land Gaster and Bone hits while sustaining Medium Manifestation; territorial control: complete; Gate coordination: have one sustained Gate land both Gaster and Bone attacks on different hostiles; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles."
+      ]
+    },
+    {
+      "name": "copiedflightshapeandunfundedbodycannotgrantnativeflight",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaideyehasfivefinitevisibleobservationwindows",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484392, -60, 4748886) Exactly one original native receipt is mandatory; root=gaster_blaster receipts=0 mana_before=10900.0 mana_after=10900.0 native_clock=0"
+      ]
+    },
+    {
+      "name": "prearenaabandonmentmayretrywithoutresettingtheoriginalsession",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaiddamageaddskarmaonceandsessionretirementremovesit",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "canceledoriginalnativedeathcannotgrantencounterinheritance",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaidflightusesnativemovementandrenewsbeforerelease",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedlatertrialreceiptscannotupgradehistoricalnativejobowner",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484355, -60, 4748924) Didn't succeed or fail within 16000 ticks"
+      ]
+    },
+    {
+      "name": "realreserverefusalendsthesourcebeforedependentworkwithoutrefund",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484429, -60, 4748924) The original body and capability retire before a completed real safe return"
+      ]
+    },
+    {
+      "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484466, -60, 4748924) Didn't succeed or fail within 1800 ticks"
+      ]
+    },
+    {
+      "name": "originalpaidjudgechargecanbeevadedandretireswithoutarefund",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484244, -60, 4748962) Didn't succeed or fail within 16000 ticks"
+      ]
+    },
+    {
+      "name": "postdebitmanifestationdismissalcannotauthorizediscountedmovement",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(7484318, -60, 4748962) The real prepared Survival actor must survive this bounded component: mode=VICTORY ticks=1918 combat=793 playerHP=0.0 MP=17276.0 bossHP=499.676 casts=7 paid=true faultAt=0 castObservation=bone_barrage:COOLDOWN:This Sans action is still recovering from its previous native cast. status=Last Judgment: original return pending."
+      ]
+    },
+    {
+      "name": "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "dismissedoriginalmanifestationrestorespaidunfiredcharge",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "limitations": [
+    "The complete32-case original inventory has25passes and7failures; it is not accepted.",
+    "The actual paid Last Judge defeat and durable return granting only Partial pass in this original run. This does not certify Complete, Beyond or Divine.",
+    "The five-case utility subset at another source cannot replace this run\u2019s failed Eye case.",
+    "Later local corrections and diagnoses require their own source-bound native replay."
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "scope": "Source-reviewed controlled Last Judgment continuation candidate; actual native portal return and Verdict outcome remain unvalidated.",
+  "base_commit": "ac1ffe001ee224d4e504725cd4780540c305e832",
+  "base_tree": "6db6ee23a9eb2d699cc67d7ded1f5dd9eb23c2ce",
+  "candidate_sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentVerdictProbe.java",
+      "base_sha256": "57c2e21be4f57ef36ffd2ddf35915daab5f2f68b10e52c36b725b151f93870cb",
+      "candidate_sha256": "f652dc36116d55bf9b303bf76412d3959ce1fb593bd545296c2f64286451ee56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionProbe.java",
+      "base_sha256": "75898387c80d9dbb83133b2bc72134b7b292abbb79dc6c178d2ecca2a39f3e50",
+      "candidate_sha256": "6dff735c8514440f84746a9091976d5bb4b8e1cf25b20a04b4b0148ae5a0f0b2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionGameTests.java",
+      "base_sha256": "56a79bce8fa7e1fa4d22802b2d1af985024e7ddb595ac4328b2fb1b31c6b797e",
+      "candidate_sha256": "6e3b3e95f6fadd9468a77ba3f163117d0a7e49ff86538af5e94246d6c7ae42e7"
+    }
+  ],
+  "original_evidence": {
+    "record": "alpha2-last-judgment-04cf45e-original.json",
+    "record_sha256": "d7595f1310c881c7c9f08800876dad86f4d24a322e453a3b9f95130cc16d1e20",
+    "source_commit": "04cf45ec6f0740670db62fcbeb75cc9a007dbe12",
+    "source_tree": "ec62fa5cd33da50461d816ed6d3f6511ada66280",
+    "artifact_id": 16595936959,
+    "archive_bytes": 77840840,
+    "archive_sha256": "1d3ae75681a290c4dfec29424101daed422267bf139b768feace39e1ff2f4ac5",
+    "required_cases": 32,
+    "passed": 30,
+    "failed": 2,
+    "observed": "Both original long paths earned and saved Complete, then failed the ordinary Ravager body invariant while still inside their cleared original C galleries. Neither emitted Verdict success or began Ascension.",
+    "not_observed": "The originals retained no target departure event or specific failed body operand. Native dungeon purity is a source-supported possible removal path, not an observed cause of either failure."
+  },
+  "native_runtime": {
+    "archive_member": "alpha2-last-judgment/20261212T031425183664Z-5ca76844/runtime/alpha1-runtime-inputs.json",
+    "archive_member_sha256": "50c61ee6f52983216bc0d5980dd182cc547a6edc9248a0ab33eb5c3721437c65",
+    "local_jar_matches_original_manifest": true,
+    "jar": {
+      "filename": "SLR1.3.3.jar",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "size": 42573194
+    },
+    "classes": [
+      {
+        "entry": "net/solocraft/entity/Portal12Entity.class",
+        "sha256": "30ae380b6b971d17e5bdda2166b26c49ac6dde28579dc2237681f97191d842d1",
+        "methods": [
+          {
+            "name": "mobInteract",
+            "descriptor": "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;",
+            "code_bytes": 63,
+            "code_sha256": "00d5049dfbdd176c8c48769a5478062cf33b580f0fd21753662d8c71dfc0f8ac",
+            "selected_original_references": [
+              {
+                "bytecode_offset": 57,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.execute(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)V"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "entry": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.class",
+        "sha256": "4d8a0679ac06888aa856ed468f112e5ddb0f3e252d3f53fd347b105c31be44ab",
+        "methods": [
+          {
+            "name": "execute",
+            "descriptor": "(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)V",
+            "code_bytes": 1323,
+            "code_sha256": "d86f5ba1db2293fbba1c0190887fa2dead1a3fa82940743634b88e6a039015ad",
+            "selected_original_references": [
+              {
+                "bytecode_offset": 302,
+                "reference": "net/minecraft/server/level/ServerPlayer.teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDFF)V"
+              },
+              {
+                "bytecode_offset": 527,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.runtimeInstance(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;"
+              },
+              {
+                "bytecode_offset": 606,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.currentDungeonTag(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/lang/String;"
+              },
+              {
+                "bytecode_offset": 614,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.markGateCleared(Lnet/minecraft/world/level/LevelAccessor;Ljava/lang/String;)V"
+              },
+              {
+                "bytecode_offset": 618,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.returnToSavedOverworld(Lnet/minecraft/world/entity/Entity;)Z"
+              },
+              {
+                "bytecode_offset": 644,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.recordStoryDungeonClear(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;Ljava/util/Optional;)V"
+              },
+              {
+                "bytecode_offset": 670,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.resetDungeonReturnState(Lnet/minecraft/world/entity/Entity;)V"
+              },
+              {
+                "bytecode_offset": 865,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.currentDungeonTag(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/lang/String;"
+              },
+              {
+                "bytecode_offset": 872,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.returnToSavedOverworld(Lnet/minecraft/world/entity/Entity;)Z"
+              },
+              {
+                "bytecode_offset": 903,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.recordStoryDungeonClear(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;Ljava/util/Optional;)V"
+              },
+              {
+                "bytecode_offset": 945,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.resetDungeonReturnState(Lnet/minecraft/world/entity/Entity;)V"
+              },
+              {
+                "bytecode_offset": 1072,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.runtimeInstance(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/util/Optional;"
+              },
+              {
+                "bytecode_offset": 1186,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.currentDungeonTag(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/lang/String;"
+              },
+              {
+                "bytecode_offset": 1199,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.markGateCleared(Lnet/minecraft/world/level/LevelAccessor;Ljava/lang/String;)V"
+              },
+              {
+                "bytecode_offset": 1203,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.returnToSavedOverworld(Lnet/minecraft/world/entity/Entity;)Z"
+              },
+              {
+                "bytecode_offset": 1234,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.recordStoryDungeonClear(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;Ljava/util/Optional;)V"
+              },
+              {
+                "bytecode_offset": 1279,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.resetDungeonReturnState(Lnet/minecraft/world/entity/Entity;)V"
+              }
+            ]
+          },
+          {
+            "name": "returnToSavedOverworld",
+            "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z",
+            "code_bytes": 158,
+            "code_sha256": "b8b0f0dacf0400b61df273585e2736f7e0e34969112a42d0291a6f204f452adc",
+            "selected_original_references": [
+              {
+                "bytecode_offset": 67,
+                "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.DunXD"
+              },
+              {
+                "bytecode_offset": 77,
+                "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.DunYD"
+              },
+              {
+                "bytecode_offset": 83,
+                "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.DunZD"
+              },
+              {
+                "bytecode_offset": 95,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.findSafeOverworldReturn(Lnet/minecraft/server/level/ServerLevel;DDD)Lnet/minecraft/core/BlockPos;"
+              },
+              {
+                "bytecode_offset": 153,
+                "reference": "net/minecraft/server/level/ServerPlayer.teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDFF)V"
+              }
+            ]
+          },
+          {
+            "name": "findSafeOverworldReturn",
+            "descriptor": "(Lnet/minecraft/server/level/ServerLevel;DDD)Lnet/minecraft/core/BlockPos;",
+            "code_bytes": 341,
+            "code_sha256": "cd555a39289779068529521d050ed15b3dd7b89236dec4383192e93a81a91f29",
+            "selected_original_references": [
+              {
+                "bytecode_offset": 161,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.isSafeStandingPosition(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z"
+              },
+              {
+                "bytecode_offset": 231,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.isSafeStandingPosition(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z"
+              },
+              {
+                "bytecode_offset": 261,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.surfaceAboveFluid(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;"
+              },
+              {
+                "bytecode_offset": 293,
+                "reference": "net/solocraft/procedures/DungeonDimensionPlayerLeavesDimensionProcedure.isSafeStandingPosition(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z"
+              }
+            ]
+          },
+          {
+            "name": "resetDungeonReturnState",
+            "descriptor": "(Lnet/minecraft/world/entity/Entity;)V",
+            "code_bytes": 109,
+            "code_sha256": "d6f042557e271145297fe786966a412d69a69b548d39f7e5d9c14b5da1f3943b",
+            "selected_original_references": [
+              {
+                "bytecode_offset": 65,
+                "reference": "net/minecraft/nbt/CompoundTag.remove(Ljava/lang/String;)V"
+              },
+              {
+                "bytecode_offset": 75,
+                "reference": "net/minecraft/nbt/CompoundTag.remove(Ljava/lang/String;)V"
+              },
+              {
+                "bytecode_offset": 85,
+                "reference": "net/minecraft/nbt/CompoundTag.remove(Ljava/lang/String;)V"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source_interpretation": [
+      "Portal12Entity.mobInteract synchronously invokes the original DungeonDimensionPlayerLeavesDimensionProcedure.execute.",
+      "The ordinary completed-gallery branch invokes returnToSavedOverworld at bytecode offset 1203 and resetDungeonReturnState at 1279.",
+      "The native return owner reads the original capability DunX plus 3, DunY and DunZ, performs its own safe-standing search through rings 0..8, then invokes ServerPlayer.teleportTo. The candidate never invokes teleportTo or the safe-position finder.",
+      "The native owner clears slr_dungeon_instance. The candidate observes immediate same-actor Overworld/tag-clear after its one original interaction input, then waits for real loaded support/readiness and session retirement before binding the Verdict session."
+    ]
+  },
+  "candidate_behavior": [
+    "Move the existing scoped live Portal12 return phase ahead of the ordinary hostile mechanism; send only original rotation, walking and main-hand interaction packets with the original cadence and collision checks.",
+    "Require exact saved native entry home, exact Complete receipt object, original completed instance and same live portal. Require actual native return near the original owner search anchor, clear dungeon tag and retired gallery cast session before constructing the Ravager.",
+    "Keep factory Ravager health, armor, AI, physics and vulnerability. Keep paid Gaster marks, charged Verdict source attribution, exact damage bounds, payment/cooldown checks and replay rejection.",
+    "Pass the successfully completed Verdict object to Ascension. Assert the same fixture, exact completion object, observed portal return and current home session; carry actual exitAge into the unchanged Ascension budget."
+  ],
+  "passive_refusal_observation": {
+    "callbacks": "One original exact-target EntityLeaveLevelEvent callback, ignored after close; listener unregistered before fixture cleanup.",
+    "event_rows": 1,
+    "stack_frames_examined": 64,
+    "stack_frames_retained": 8,
+    "characters_per_frame": 160,
+    "output_rows": 1,
+    "output_max_utf8_bytes": 4096,
+    "capture": "Native/world tick, native health/alive/removed/removal reason and bounded existing call path; no planner, lease, payment, loading or source ownership mutation.",
+    "failure_preservation": "Original invariant remains unchanged; diagnostic RuntimeExceptions are bounded and do not replace its failure."
+  },
+  "validation": {
+    "source_controls": [
+      {
+        "control": "Verdict private NativeCastCommits.Receipt attempt(",
+        "status": "passed_source_comparison",
+        "compared_sha256": "cb32da3fda2e00d1643fd802e45f65b6845242142ce3e0d7d103765875b5c964",
+        "normalization": null
+      },
+      {
+        "control": "Verdict private void choose(",
+        "status": "passed_source_comparison",
+        "compared_sha256": "81cd5916e6b47ca96d87819d0586f37ab5f4972d7d6ce49aec882565bf0e317a",
+        "normalization": null
+      },
+      {
+        "control": "Verdict private void face(",
+        "status": "passed_source_comparison",
+        "compared_sha256": "454d871bc66686fd544fcc0ecba6bc4084ff2a3aae14ab2c288879ca577993e4",
+        "normalization": null
+      },
+      {
+        "control": "Verdict private void focus(",
+        "status": "passed_source_comparison",
+        "compared_sha256": "c917214e8c744af5e99f24ba22b41ad1816919ba20bcf23357e043f9eff6c0d5",
+        "normalization": null
+      },
+      {
+        "control": "Verdict original paid mechanism phases 1 through 4",
+        "status": "passed_source_comparison",
+        "compared_sha256": "b7ae18865869716bdd77aaa13e083ae4e13132c72e69ee89255bae6157364321",
+        "normalization": "Only the result target_setup label is normalized; all original mark, payment, hit, damage, cooldown and replay assertions compare exactly."
+      },
+      {
+        "control": "Verdict original Ravager factory, geometry and native properties",
+        "status": "passed_source_comparison",
+        "compared_sha256": "6c2db38130d4bcafa3eee2cd1122851d27150e773c8f10e9f789f48209ae3c05",
+        "normalization": "Normalize the location assertion description and remove the added passive departure-listener registration only."
+      },
+      {
+        "control": "Ascension all methods from watchPayments through close",
+        "status": "passed_source_comparison",
+        "compared_sha256": "38cedd0786a51369867f792c5f72b69c24e2448abf6cf90754b1ef3b1b6f913f",
+        "normalization": null
+      },
+      {
+        "control": "Ascension tick after moved EXIT dispatch",
+        "status": "passed_source_comparison",
+        "compared_sha256": "89c806be995a527fc51cfc24975efb06c0222c1b38563a2745eb63fb5770b82f",
+        "normalization": "Remove only the old EXIT dispatch, which is now executed by the prior Verdict continuation."
+      },
+      {
+        "control": "Moved exit native movement and collision policy",
+        "status": "passed_source_comparison",
+        "compared_sha256": "c4b909e77cd8963c25e91219ec8d47be43917459e9731f174e787b2e06fc136c",
+        "normalization": "Bind the old world/destination/facing variables to the exact retained gallery and Portal12; preserve every numeric step, heading, support, loaded, swept-box and native-packet operation."
+      },
+      {
+        "control": "Moved exit native facing packet",
+        "status": "passed_source_comparison",
+        "compared_sha256": "4d411265486a6ba71f7bc1b7ba31b5027048fb87fc22f8fd11f7bb6ad53c36dc",
+        "normalization": "Only the method, argument and local direction variable names and the already proven Portal12 type differ."
+      },
+      {
+        "control": "Unchanged tools/run_alpha2_last_judgment.py",
+        "status": "passed_source_comparison",
+        "compared_sha256": "e87e3be6c5432e2fd52d45ce0910759cf804d361ad96b92c8aea3fd728a2c536",
+        "normalization": null
+      },
+      {
+        "control": "Unchanged tools/alpha2_last_judgment_inventory.json",
+        "status": "passed_source_comparison",
+        "compared_sha256": "27f17dc4df489db33612707ee432f231ff73d908b1dbee3b983db97077fa9c86",
+        "normalization": null
+      },
+      {
+        "control": "Unchanged original GameTest annotations addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionGameTests.java",
+        "status": "passed_source_comparison",
+        "compared_sha256": "66240bf61d7157891d1fb3696c925af83367f4fda7243f1547d42978098572c0",
+        "normalization": null
+      },
+      {
+        "control": "Unchanged original GameTest annotations addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionGameTests.java",
+        "status": "passed_source_comparison",
+        "compared_sha256": "ce917b59eea2d5f93808196108e266a1546a4fdcccefc4346c0e506070163771",
+        "normalization": null
+      },
+      {
+        "control": "Original budgets",
+        "status": "passed_source_comparison",
+        "return": 2400,
+        "verdict": 1600,
+        "ascension": 82000,
+        "accounting": "Verdict age starts after observed return. Ascension initializes age to the actual exitAge and begins its next original admission; it neither resets nor executes the exit again. The enclosing 18000/90000 case annotations are unchanged."
+      }
+    ],
+    "independent_review": {
+      "reviewer": "utility_diagnosis",
+      "result": "No blocking source issue found in frozen three-file diff.",
+      "scope": "Actual native input and synchronous result, old/new session custody, original Ravager mechanics, unchanged movement/collision/input cadence, exact budget carry and passive cleanup.",
+      "java_or_native_run": false
+    },
+    "git_diff_check": "passed",
+    "java_compile": "not run; parent owns serialized validation",
+    "native_replay": "not run; original 32-case inventory remains required"
+  },
+  "qualification_limits": [
+    "This candidate is not a native pass and does not establish the old target-removal cause.",
+    "A future replay must observe the real portal return, stable new session, paid Verdict and original downstream ordered rooms/returns under unchanged budgets.",
+    "No new campaign history, entitlement, enemy, stat, health, mana, protection, AI suppression, invulnerability, chunk force or fixture teleport is supplied.",
+    "No case is removed, skipped, renamed or relabelled successful. The original controlled historical starting fixture does not certify the fully natural four-trial campaign."
+  ]
+}

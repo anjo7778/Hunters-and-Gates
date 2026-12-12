@@ -35,3 +35,7 @@ addon/.currency-test-libs/
 !addon/src/main/java/com/huntersandgates/food/world/**
 /addon/build
 /addon/.runtime-libs
+
+# Local-only presentation preferences and user-supplied audio are never shipped.
+**/huntersgates-local-audio/
+**/huntersgates-sans-presentation.json

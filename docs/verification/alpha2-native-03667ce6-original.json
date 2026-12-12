@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "source_commit": "03667ce67b652adc37cda3745104b90b8bc8e18a",
+  "source_tree": "3a3f9c0deec0a1788a7593c2260685355289148d",
+  "run": "20261211T193548263650Z-e980a44e",
+  "status": "failed",
+  "native_process_exit": 1,
+  "counts": {
+    "tests": 22,
+    "passed": 19,
+    "failed": 3,
+    "skipped": 0
+  },
+  "original_files": {
+    "result.json": {
+      "bytes": 7007,
+      "sha256": "4edbfc239128b28cf935da0d4b3b1dbd3d4da7802fb5810ab08c8cea98c2d80f"
+    },
+    "console.original.log": {
+      "bytes": 1034898,
+      "sha256": "fa34d9930d8be1e11fac0b3279be0c401c95fb038e95b03248a562cd130ff75f"
+    },
+    "runtime/gametest-results.xml": {
+      "bytes": 3465,
+      "sha256": "daa58a1b7ea3f4c37a733759b1a12a169f9907e1cda8f5fa7267e998b28eedbd"
+    }
+  },
+  "cases": [
+    {
+      "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "originallowmanifestationpaysdiscountednativedodge",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "realreserverefusalendsthesourcebeforedependentworkwithoutrefund",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "copiedchoiceandunfundedbodycannotgrantauthorityeffects",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "originalpaidjudgechargecanbeevadedandretireswithoutarefund",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+      "status": "failure",
+      "message": "(2745458, -60, -10514202) Didn't succeed or fail within 16000 ticks"
+    },
+    {
+      "name": "originallowchargeusesactualfasterserverandclientframe",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "postdebitmanifestationdismissalcannotauthorizediscountedmovement",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "copiedverdictshapeandunfundedbodycannotspendorkill",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "status": "failure",
+      "message": "(2745347, -60, -10514164) Recognized input is insufficient; actual exact native debit and original paid receipt required for sans_judgment_domain"
+    },
+    {
+      "name": "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "dismissedoriginalmanifestationrestorespaidunfiredcharge",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+      "status": "failure",
+      "message": "(2745458, -60, -10514164) The original body and capability retire before a completed real safe return"
+    },
+    {
+      "name": "prearenaabandonmentmayretrywithoutresettingtheoriginalsession",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "originalpaiddamageaddskarmaonceandsessionretirementremovesit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "canceledoriginalnativedeathcannotgrantencounterinheritance",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "observations": [
+    "Actual boss damage and movement evasion passed.",
+    "Actual native Last Judge defeat and returned Partial were reached in the Complete holder, which then failed inside its prerequisite post-Partial Domain probe; Complete portfolio and Final Verdict continuation did not run.",
+    "The Domain probe was at Overworld Y=-57; its bounds began at -65, below the original -64 native world minimum. Production admission correctly refused the cast.",
+    "The separate paid-victory case failed during initial CUSTODY after ARM, before combat. Its original refusal says paid encounter observation unavailable; the original log does not distinguish a missing observer from changed permit action custody.",
+    "Home retention timed out during test-owned distant setup, before trial admission. The separate unloaded-home/relogin recovery case passed.",
+    "All four paid Low Manifestation benefit cases and both Karma controls passed."
+  ],
+  "limitations": [
+    "Historical native Job/class/claim/certificate and starting statistics are explicitly supplied.",
+    "No Last Judgment history, private permit, paid action, victory or Authority award is supplied.",
+    "This component process does not qualify first Job combat, all nine Monarch campaigns, rendered gameplay or later divine progression.",
+    "This 22-case source did not include the subsequent three Flight cases or any Ascension/Divine trial cases.",
+    "Production/client/configured GameTest compilation and 1810 JVM tests passed separately on this source. Neither that build nor these component results qualify a full ordinary Survival campaign."
+  ]
+}

@@ -18,6 +18,8 @@ IDENTITY_FIELDS = {"distance", "serial", "source_uuid", "target_uuid", "source_a
                    "server_birth_tick", "slots", "native_cost", "paid"}
 NODE_FIELDS = {"slot", "born", "age", "charge", "length", "first_ray_quads",
                "warning_segments", "head_drawn"}
+MAX_PHASE_FIELDS = 16
+FIXTURE_FIELDS = {"native_job_fixture", "qualification_fixture"}
 LONG_MAX = 2**63 - 1
 
 
@@ -168,6 +170,16 @@ def verify_sans_remote_cues(result):
                     or not _integer(frame, previous_frame + 1, total_frames)):
                 _fail("warning and firing captures are missing, source-mismatched or out of order.")
             phase = _mapping(capture.get("family_phase"), "family phase")
+            if len(phase) > MAX_PHASE_FIELDS:
+                _fail("phase exceeds the renderer's bounded short-phase metadata.")
+            fixture = _mapping(phase.get("fixture"), "fixture metadata")
+            if set(fixture) != FIXTURE_FIELDS:
+                _fail("phase does not preserve both declared fixture records.")
+            for key in FIXTURE_FIELDS:
+                _mapping(fixture[key], key)
+            if (not isinstance(phase.get("production_draws"), list)
+                    or any(not isinstance(value, str) for value in phase["production_draws"])):
+                _fail("phase lacks its declared production draw observations.")
             expected_phase = ("remote_paid_firing_" if firing else "remote_charge_warning_") + str(distance)
             if (phase.get("phase") != expected_phase or phase.get("source") != SOURCE
                     or phase.get("native_source_expected_present") is not (distance == 110)

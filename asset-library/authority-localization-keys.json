@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "purpose": "Closed first-party Alpha 2 Authority item localization; no donor text.",
+  "keys": [
+    "item.huntersgates.authority_fragment"
+  ]
+}

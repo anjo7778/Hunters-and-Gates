@@ -74,6 +74,7 @@ import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -96,10 +97,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.solocraft.network.SololevelingModVariables;
 import net.solocraft.init.SololevelingModItems;
 import net.solocraft.util.HunterEvaluationRules;
@@ -111,10 +116,12 @@ import org.slf4j.Logger;
  * Actual production generation and native interaction in one disposable normal
  * survival world. Observation relocations, funding and a hunger input are
  * explicitly retained; this is component/rendered evidence, not earned survival
- * progression. The fixture never places a facility, evaluator, item or Waystone,
+ * progression. The baseline never places a facility, evaluator, item or Waystone,
  * marks construction complete, activates a destination by API, or grants a class.
  * Initial awakening and registration use actual native client controls before
  * any controlled input; the later funded component is not a natural hunt.
+ * After the twelve baseline frames, a separately reported navigation component
+ * declares and restores its own temporary tablet and Gate entity inputs.
  */
 public final class RenderedAlpha1SettlementSmoke {
     private static final Logger LOG=LogUtils.getLogger();
@@ -155,6 +162,21 @@ public final class RenderedAlpha1SettlementSmoke {
     private volatile Map<String,Integer> onboardingInventory=Map.of();
     private volatile UUID evaluationId;
     private final EnumSet<Phase> evaluationPhases=EnumSet.noneOf(Phase.class);
+    private volatile ServerPlayer evaluationActor;
+    private volatile RuntimeException evaluationObservationFailure;
+    private boolean evaluationObservationActive;
+    private long evaluationObservationArmedAt;
+    private final Map<Phase,Map<String,Object>> evaluationPhaseFacts=new LinkedHashMap<>();
+    private final Consumer<PlayerTickEvent.Post> evaluationTickObserver=this::observeEvaluationTick;
+    private final Consumer<ServerStoppingEvent> evaluationStopObserver=event->{
+        var actor=evaluationActor;if(actor!=null&&event.getServer()==actor.server)stopEvaluationObservation();
+    };
+    private final List<Map<String,Object>> blockClientInputs=new ArrayList<>(),blockServerEvents=new ArrayList<>();
+    private final Consumer<PlayerInteractEvent.RightClickBlock> blockInteractionObserver=this::observeBlockInteraction;
+    private final Consumer<ServerStoppingEvent> blockInteractionStopObserver=event->stopBlockObservation();
+    private boolean blockObservationActive;
+    private volatile int blockObservationVersion;
+    private int publishedBlockObservationVersion;
     private volatile int evaluatedClass,evaluatedRank;
     private volatile int relocations,chunkRequests;
     private volatile String travelWaitKey;
@@ -260,12 +282,13 @@ public final class RenderedAlpha1SettlementSmoke {
         waitFor("native startup announcements expired",this::initialAnnouncementsExpired);
         capture("02-first-spawn",false);
         walkTo("walk through the real Association doorway",()->hubs.getFirst().entrance().relative(hubs.getFirst().facing().getOpposite(),2));
+        serverAction("arm native evaluation phase observation",this::armEvaluationObservation);
         action("interact with genuine evaluator",()->interact(AwakeningSettlementPolicy.evaluatorPosition(hubs.getFirst())));
         waitFor("native evaluator screen opened",()->mc.screen!=null&&mc.screen.getClass().getName().equals(EVALUATOR_SCREEN));
         serverAction("observe native evaluation session without grants",p->{
             var session=evaluation(p).getCompound("Session");
             check(session.hasUUID("Id"),"Native evaluator did not create its authoritative session");
-            evaluationId=session.getUUID("Id");evaluationPhase(p);
+            evaluationPhase(p);
             attest("native_evaluator_opened");
         });
         serverAwait("native evaluation contact phase ready",p->evaluationPhase(p)==Phase.CONTACT);
@@ -446,6 +469,18 @@ public final class RenderedAlpha1SettlementSmoke {
         waitFor("view actual reopened destination",()->arrivalViewReady(hubs.getLast()));
         capture("12-reopened",false);
         action("check exact rendered inventory",()->check(screenshots.keySet().equals(new java.util.LinkedHashSet<>(FRAMES)),"Required rendered frames differ"));
+        // A separate declared component follows the original baseline, without
+        // changing its twelve frames, inputs, assertions or existing deadlines.
+        Alpha1GateNavigationClientProbe.schedule(new Alpha1GateNavigationClientProbe.Host(){
+            public void action(String name,Runnable action){RenderedAlpha1SettlementSmoke.this.action(name,action);}
+            public void waitFor(String name,BooleanSupplier done){RenderedAlpha1SettlementSmoke.this.waitFor(name,done);}
+            public void serverAction(String name,Consumer<ServerPlayer> action){RenderedAlpha1SettlementSmoke.this.serverAction(name,action);}
+            public void serverAwait(String name,Function<ServerPlayer,Boolean> done){RenderedAlpha1SettlementSmoke.this.serverAwait(name,done);}
+            public void disconnect(){RenderedAlpha1SettlementSmoke.this.disconnect();}
+            public boolean closed(){return RenderedAlpha1SettlementSmoke.this.closed();}
+            public void reopen(){mc.createWorldOpenFlows().openWorld(folder,()->fail(new IllegalStateException("Navigation reopen was cancelled")));}
+            public boolean joined(){return RenderedAlpha1SettlementSmoke.this.joined();}
+        },output.resolveSibling("alpha1-navigation-evidence"),source,run,this::fail);
         action("clean native shutdown",this::disconnect);
         waitFor("native server closed cleanly",this::closed);
         action("attest terminal result",()->{attest("clean_shutdown");check(REQUIRED.stream().allMatch(k->Boolean.TRUE.equals(attestations.get(k))),"A required native observation is absent");});
@@ -486,11 +521,54 @@ public final class RenderedAlpha1SettlementSmoke {
     private static net.minecraft.nbt.CompoundTag evaluation(ServerPlayer player) {
         return player.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
     }
-    private Phase evaluationPhase(ServerPlayer player) {
+    /** Observe after the native NORMAL-priority owner, independently of rendered
+     * client polling. The first real session is bound once; no phase or timer is
+     * supplied, advanced or inferred by this observer. */
+    private synchronized void armEvaluationObservation(ServerPlayer player) {
+        check(player.server.isSameThread()&&player.getUUID().equals(playerId)&&evaluationActor==null
+                &&evaluationId==null&&evaluationPhases.isEmpty()&&!evaluation(player).contains("Session"),
+                "The original evaluator observer must be armed before its native session exists");
+        evaluationActor=player;evaluationObservationArmedAt=player.serverLevel().getGameTime();evaluationObservationActive=true;
+        try {
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,PlayerTickEvent.Post.class,evaluationTickObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,ServerStoppingEvent.class,evaluationStopObserver);
+        } catch(RuntimeException failure) {stopEvaluationObservation();throw failure;}
+    }
+    private synchronized void observeEvaluationTick(PlayerTickEvent.Post event) {
+        if(!evaluationObservationActive||event.getEntity()!=evaluationActor)return;
+        if(!watchdog.active()){stopEvaluationObservation();return;}
+        try {
+            if(evaluationId==null&&!evaluation(evaluationActor).contains("Session"))return;
+            evaluationPhase(evaluationActor);
+        } catch(RuntimeException failure) {evaluationObservationFailure=failure;stopEvaluationObservation();}
+    }
+    private synchronized void stopEvaluationObservation() {
+        if(!evaluationObservationActive)return;evaluationObservationActive=false;
+        NeoForge.EVENT_BUS.unregister(evaluationTickObserver);NeoForge.EVENT_BUS.unregister(evaluationStopObserver);
+    }
+    private synchronized Phase evaluationPhase(ServerPlayer player) {
+        if(evaluationObservationFailure!=null)throw evaluationObservationFailure;
+        check(player==evaluationActor&&player.server.isSameThread()&&evaluation(player).contains("Session",Tag.TAG_COMPOUND),
+                "Only the original server player owns the observed native evaluator session");
         var session=evaluation(player).getCompound("Session");
+        check(session.hasUUID("Id")&&session.contains("Mode",Tag.TAG_INT)
+                &&session.getInt("Mode")==HunterEvaluationRules.Mode.INITIAL.ordinal()
+                &&session.contains("Phase",Tag.TAG_INT)&&session.getInt("Phase")>=0&&session.getInt("Phase")<Phase.values().length
+                &&session.contains("PhaseStarted",Tag.TAG_LONG)&&session.contains("PhaseDuration",Tag.TAG_INT)&&session.contains("Deadline",Tag.TAG_LONG),
+                "Original initial evaluator phase and timer fields are required");
+        if(evaluationId==null){check(evaluationObservationActive,"The original evaluator observer is not armed");evaluationId=session.getUUID("Id");}
         check(session.hasUUID("Id")&&session.getUUID("Id").equals(evaluationId)
                 &&session.getInt("Mode")==HunterEvaluationRules.Mode.INITIAL.ordinal(),"Original initial evaluator session changed");
-        var phase=Phase.fromId(session.getInt("Phase"));evaluationPhases.add(phase);return phase;
+        var phase=Phase.fromId(session.getInt("Phase"));
+        if(evaluationObservationActive&&evaluationPhases.add(phase)){
+            evaluationPhaseFacts.put(phase,Map.of("phase",phase.name(),"world_tick",player.serverLevel().getGameTime(),
+                    "player_ticks",player.tickCount,"phase_started",session.getLong("PhaseStarted"),
+                    "phase_duration",session.getInt("PhaseDuration"),"deadline",session.getLong("Deadline")));
+            observed.put("evaluation_phase_observation",Map.of("scope","original_native_phase_observations_only",
+                    "actor",player.getStringUUID(),"session",evaluationId.toString(),"mode",HunterEvaluationRules.Mode.INITIAL.name(),
+                    "armed_at",evaluationObservationArmedAt,"first_observed_phases",List.copyOf(evaluationPhaseFacts.values())));
+        }
+        if(phase==Phase.COMPLETE)stopEvaluationObservation();return phase;
     }
     private double[] evaluationContactPoint() {
         check(mc.screen!=null&&mc.screen.getClass().getName().equals(EVALUATOR_SCREEN),"Original evaluator screen required for contact");
@@ -768,8 +846,52 @@ public final class RenderedAlpha1SettlementSmoke {
         LOG.info("Alpha 1 native block interaction: target={}, eye={}, aim={}, hit={}, rejected={}",at,eye,point,hit.getLocation(),refused);
         Vec3 aim=point.subtract(eye);mc.player.setYRot((float)(Math.toDegrees(Math.atan2(aim.z,aim.x))-90));
         mc.player.setXRot((float)-Math.toDegrees(Math.atan2(aim.y,Math.sqrt(aim.x*aim.x+aim.z*aim.z))));
+        armBlockObservation();
         var result=mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,hit);
+        observeClientBlockInput(at,eye,hit,result);
         check(result.consumesAction()||result==net.minecraft.world.InteractionResult.PASS,"Native client rejected block interaction");
+    }
+
+    /** Bounded original-input diagnostics only. Neither event is canceled or
+     * retried here; a missing server event remains distinct from a refusal. */
+    private synchronized void armBlockObservation() {
+        if(blockObservationActive)return;blockObservationActive=true;
+        try {
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,PlayerInteractEvent.RightClickBlock.class,blockInteractionObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,ServerStoppingEvent.class,blockInteractionStopObserver);
+        } catch(RuntimeException failure) {stopBlockObservation();throw failure;}
+    }
+    private synchronized void stopBlockObservation() {
+        if(!blockObservationActive)return;blockObservationActive=false;
+        NeoForge.EVENT_BUS.unregister(blockInteractionObserver);NeoForge.EVENT_BUS.unregister(blockInteractionStopObserver);
+    }
+    private synchronized void observeClientBlockInput(BlockPos at,Vec3 eye,BlockHitResult hit,net.minecraft.world.InteractionResult result) {
+        if(blockClientInputs.size()>=32)return;
+        blockClientInputs.add(Map.of("ordinal",blockClientInputs.size()+1,"client_tick",ticks,"block",position(at),
+                "eye",List.of(eye.x,eye.y,eye.z),"hit",List.of(hit.getLocation().x,hit.getLocation().y,hit.getLocation().z),
+                "face",hit.getDirection().name(),"native_result",result.name()));
+        observed.put("native_block_client_inputs",List.copyOf(blockClientInputs));
+        blockObservationVersion++;
+    }
+    private synchronized void observeBlockInteraction(PlayerInteractEvent.RightClickBlock event) {
+        if(!blockObservationActive)return;
+        if(!watchdog.active()){stopBlockObservation();return;}
+        if(!(event.getEntity() instanceof ServerPlayer player)||!player.getUUID().equals(playerId)||!player.server.isSameThread()
+                ||blockServerEvents.size()>=32)return;
+        var at=event.getPos();var row=new LinkedHashMap<String,Object>();
+        row.put("ordinal",blockServerEvents.size()+1);row.put("native_tick",player.server.getTickCount());
+        row.put("dimension",player.level().dimension().location().toString());row.put("block",position(at));
+        row.put("player_position",List.of(player.getX(),player.getY(),player.getZ()));
+        row.put("hand",event.getHand().name());row.put("canceled_at_observer",event.isCanceled());
+        row.put("cancellation_result_at_observer",event.getCancellationResult().name());
+        row.put("use_block_at_observer",event.getUseBlock().name());row.put("use_item_at_observer",event.getUseItem().name());
+        boolean loaded=player.serverLevel().getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4)!=null;
+        row.put("chunk_already_loaded",loaded);
+        if(loaded)row.put("native_block",BuiltInRegistries.BLOCK.getKey(player.level().getBlockState(at).getBlock()).toString());
+        var originalPlan=plan;
+        row.put("original_plan_facility",originalPlan==null?"unobserved":originalPlan.at(at.getX(),at.getY(),at.getZ()).map(InfrastructurePlan.Facility::id).orElse("outside"));
+        blockServerEvents.add(Map.copyOf(row));observed.put("native_block_server_events",List.copyOf(blockServerEvents));
+        blockObservationVersion++;
     }
 
     private void reopened(ServerPlayer player) {
@@ -928,6 +1050,8 @@ public final class RenderedAlpha1SettlementSmoke {
         if(finished||!watchdog.active()||inTick)return;inTick=true;
         try{
             ticks++;
+            if(blockObservationVersion!=publishedBlockObservationVersion)report("running",null);
+            if(evaluationObservationFailure!=null)throw evaluationObservationFailure;
             if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||s.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))){
                 click(Component.translatable("gui.yes").getString());return;
             }
@@ -935,7 +1059,7 @@ public final class RenderedAlpha1SettlementSmoke {
             if(reloading&&mc.screen instanceof BackupConfirmScreen){click(Component.translatable("selectWorld.backupJoinSkipButton").getString());return;}
             if(current==null){
                 if(mc.screen!=null&&frames==lastGuiFrame)return;current=steps.poll();
-                if(current==null){if(!watchdog.finish())return;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_ALPHA1_CLIENT_PASSED: {} checks, {} frames",passed.size(),screenshots.size());mc.stop();return;}
+                if(current==null){if(!watchdog.finish())return;stopBlockObservation();finished=true;report("passed",null);LOG.info("HUNTERS_GATES_ALPHA1_CLIENT_PASSED: {} checks, {} frames",passed.size(),screenshots.size());mc.stop();return;}
                 stepStartedAt=System.nanoTime();token=watchdog.beginStep(current.name(),stepStartedAt);if(token<0)return;LOG.info("Alpha 1 rendered verification: {}",current.name());report("running",null);current.begin().run();
             }
             if(current.done().getAsBoolean()){if(!watchdog.completeStep(token))return;passed.add(current.name());current=null;if(mc.screen!=null)lastGuiFrame=frames;}
@@ -951,6 +1075,8 @@ public final class RenderedAlpha1SettlementSmoke {
         passed.add("postponed known native tutorial "+type);return true;
     }
     private void fail(Throwable error){
+        stopEvaluationObservation();
+        stopBlockObservation();
         if(finished||!watchdog.finish())return;finished=true;mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         diagnosticFrame("failure",error);
         LOG.error("HUNTERS_GATES_ALPHA1_CLIENT_FAILED at {}",current==null?"startup":current.name(),error);report("failed",error.toString());mc.stop();
@@ -968,12 +1094,15 @@ public final class RenderedAlpha1SettlementSmoke {
             detail.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             detail.put("render_frame",frames);detail.put("world_frame",worldFrames);detail.put("screen",mc.screen==null?"native_world":mc.screen.getClass().getName());
             if(mc.player!=null)detail.put("actual_player_position",position(mc.player.blockPosition()));if(error!=null)detail.put("error",error.toString());
+            detail.put("native_block_client_inputs",observed.getOrDefault("native_block_client_inputs",List.of()));
+            detail.put("native_block_server_events",observed.getOrDefault("native_block_server_events",List.of()));
             if(playerId!=null)detail.put("native_travel_diagnostics",travelDiagnostics());
             Files.writeString(directory.resolve(name+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(detail));
         }catch(Throwable diagnosticFailure){LOG.warn("Cannot retain native Alpha failure framebuffer",diagnosticFailure);}
     }
     private void report(String status,String error){
         try{
+            int blockVersion=blockObservationVersion;
             var report=new LinkedHashMap<String,Object>();report.put("schema",1);report.put("kind","alpha1_rendered_settlement_components_v1");report.put("status",status);
             report.put("source_commit",source);report.put("run_id",run);report.put("recorded_at",Instant.now().toString());report.put("world_folder",folder);
             report.put("natural_progression","not_claimed");report.put("human_visual_acceptance","pending");
@@ -987,6 +1116,7 @@ public final class RenderedAlpha1SettlementSmoke {
             var versions=new TreeMap<String,String>();for(String id:List.of("huntersgates","sololeveling","hunter_society","waystones","balm","lostcities"))versions.put(id,ModList.get().getModContainerById(id).map(c->c.getModInfo().getVersion().toString()).orElse("absent"));report.put("versions",versions);
             if(current!=null)report.put("current_step",current.name());if(error!=null)report.put("error",error);
             watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(report));
+            publishedBlockObservationVersion=blockVersion;
         }catch(Exception failure){LOG.error("Cannot write Alpha rendered evidence",failure);}
     }
     private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}

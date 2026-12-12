@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "scope": "Bounded First Job ordinary-input strategy candidate only. Native compilation and replay deferred under root-owned runtime; no Survival/Igris/quest/chamber/claim qualification.",
+  "base_source": "4250844590dbaeee966d0dffda0b6527ba5237e5",
+  "authentic_original": {
+    "head": "04cf45ec6f0740670db62fcbeb75cc9a007dbe12",
+    "equivalent_tree": "ec62fa5cd33da50461d816ed6d3f6511ada66280",
+    "workflow_run": 48923879731,
+    "job": 150469489868,
+    "artifact": 16593699751,
+    "archive_bytes": 21010194,
+    "archive_sha256": "b02defa57191776482dfd16d47ad1761fc2aff0544f085f5d48ee9d224ba3e54",
+    "adopted_result_sha256": "4bc8f27c419bc22fe6cc5f82416d84643569dcedf59b829e4839bd77233a5629",
+    "host_result_sha256": "3d9675ba8c08096d37b0579cde2841afd5256108d73f48daa107a3266093edc2",
+    "adopted_console_sha256": "bc43fff0dc539f2b99579713cb4192549cfdd68ef9b9a993fc4460a14cbd2a6b",
+    "prepared_source_sha256": "803392fe0f0bc6915329c5babf3608ad6eebe3a9ba3e7b17405f61fc0e511e21",
+    "original_source_matches": {
+      "NativeJobWalkPlanner.java": "084e33a91ff41b1f9d70c08eb157420e0497bc01df8bde61f111255ac9daf95b",
+      "NativeSansRangedJourneyServer.java": "007203510e5301dbe3b1d4f2ae8099cb6dd17a04937c293d3a68c458ebf6fc9a",
+      "run_sans_native_journey.py": "c3162464e54440cfb16e427dc0a50c953703196a669059780ceaaeeb2b71dc82"
+    }
+  },
+  "observed_failure": {
+    "failure": "Original native job actor must remain an ordinary living survival body",
+    "native_tick": 1681,
+    "player_ticks": 1658,
+    "mana": 7650,
+    "last_periodic_hp": 0.43237567,
+    "last_periodic_quest_points": 0,
+    "last_original_live_bodies": 42,
+    "last_original_ranged_bodies": 15,
+    "last_original_ranged_attacking_owner": 2,
+    "last_original_ranged_current_shot": 2,
+    "paid_projectiles": 4,
+    "paid_domains": 4,
+    "each_observed_native_quote": 440,
+    "actual_native_paid_total": 3520,
+    "last_paid_projectile_native_tick": 1450,
+    "post_passage_incoming_native_arrow_events": [
+      1617,
+      1622,
+      1636,
+      1640,
+      1657,
+      1659,
+      1681
+    ],
+    "incoming_notifications_are_not_all_accepted_health_losses": true,
+    "fatal_original_archer": "8e280e97-e347-4a9a-891c-8593557c8316",
+    "bounded_passage": {
+      "native_ticks": [
+        1514,
+        1515,
+        1516,
+        1517,
+        1518,
+        1519
+      ],
+      "actual_steps": 6,
+      "step_distance": 0.28,
+      "all_exact_supported_no_collision": true,
+      "fixed_endpoint_requirement": 1.2239736768607052,
+      "final_distance": 1.5447438098625816,
+      "partial_existing_host_reader_passed": true,
+      "full_survival_passed": false
+    }
+  },
+  "old_policy_origin": {
+    "1072bae1fd2b072dfa4095c7ad0a41ad04da8f83": "Preferred original zero-cost native basic after one paid opening to retain the finite bank.",
+    "8b08366bbdacd794d569ab5986d408ca11890038": "Added a reachable paid opportunity before the ready free basic only for close unrooted/unslowed melee. Also retained native effective-domain choices.",
+    "distinction": "Opening accepted any eligible focus. The later literal ranged exclusion was a pilot strategy restriction, not a native admission guard. All prior opening/melee/source/resource negatives remain."
+  },
+  "candidate_policy": {
+    "input_reason": "observed_attacking_ranged_once",
+    "maximum_supplemental_paid_inputs_per_original_ranged_body": 1,
+    "no_reset_on": [
+      "focus change",
+      "LOS change",
+      "world change",
+      "native cooldown expiry"
+    ],
+    "radius": 18,
+    "radius_owner": "Existing pilot combat steering radius, not a new native projectile range.",
+    "actual_body_custody": [
+      "First actual Mob/ServerPlayer/ServerLevel object references retained from the existing native active-attempt scan.",
+      "The same original references must still match, with the exact body in the current level registry and current bounded mob list.",
+      "Native JobChangeQuestManager.matchesActiveAttempt must still pass; no UUID/tag-only admission."
+    ],
+    "new_record_map_bound": "Subset of the unchanged256 cumulative native enemy identities; unchanged64 live scan.",
+    "payment": [
+      "One original learned non-fire projectile through HunterAbilityRegistry.cast.",
+      "Exact existing positive native quote, unborrowed original actor receipt, exact debit and original cooldown.",
+      "Supplement quota consumed only after the original genuine paid receipt/debit.",
+      "No predicted damage, invented hit, refund, recast credit or direct damage input."
+    ],
+    "preserved": [
+      "Original12-tick spacing shared with the free native basic.",
+      "Original native hurt window, ray and first-contact checks.",
+      "Original current effective ready-domain quote reserve.",
+      "Original free basic remains available after the one supplement or a refusal.",
+      "Original melee-only reason retains its close/unrooted/unslowed conditions.",
+      "Original5000-tick deadline, original bodies/AI/collision, class/stats/health/mana/items, original native quest and six-chamber/claim requirements."
+    ],
+    "budget_limits": "At the final original snapshot7650MP funds17 quotes of440, or16 after one currently ready440 domain. Fifteen original ranged bodies remained but only two were currently attacking/clear. This candidate permits a single supplement only when each original body is actually engaged, rather than an unrestricted paid rotation. It supplies no mana and asserts no numeric Igris reserve or victory."
+  },
+  "source_files_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSansRangedJourneyServer.java": "80e085aae4a81f06f5bb7ebabb5ff55fd030fc7e5c18a8b66ecfc56a197df82e",
+    "tools/run_sans_native_journey.py": "484a28e2503d94d72cc256d3016b22c0c5175b3122ad03a665797d212cabd69b",
+    "tests/test_sans_native_journey.py": "addc8706d80c5942febf4d9e0da0e9847ebf293d6c9bb3834f293d5aa97f5077"
+  },
+  "unchanged_original_methods_sha256": {
+    "void tick()throws Exception": "8e8e3c3e0499bfa17465c2ca4d551cb9081ac8bbd480b2a6b5bb1e4bcaa35c16",
+    "void equipNativeBasic(ServerPlayer p)": "824d820e820cdbdfe624fb4b2ce4568b127e7adeea4a517a627d8fd265dac84a",
+    "void nativeBasic(ServerPlayer p,": "58b04610ceff250a53a59aa68ddf647e0afbbec3a8cd0c071258ae5fe5b2d81e",
+    "net.minecraft.world.entity.Mob offensiveTarget(ServerPlayer p,": "be705ef1c4c35ae6314b265649c81f899d65d73e5ccd932a3eb8e643ab07d761",
+    "DomainBudget domainBudget(ServerPlayer p,": "3193ed04251acb35741fba1f6d30467443d6713d95cfef113fb909d43470b1a6",
+    "void classDomain(ServerPlayer p,": "85c5396603a0af9c275cfd595c6a80551145cb13667c974da39e9795d73ff3b0",
+    "boolean clearClassShot(ServerPlayer p,": "e5c1cf10242d0056d80933dc2343658e43c7c496be1670261b94ca2807c042fd",
+    "net.minecraft.world.entity.Mob firstClassContact(ServerPlayer p,": "c68e513b68a501725a354aa99688aa7f10a20b7c9d88159c34bebc5a394b8293",
+    "boolean clearObservedClassShot(ServerPlayer p,": "323cc4d2318cd7427d8d4a912d192a5b895cc9ffab1ce0fa429d99d34f8eda35",
+    "Vec3 retainedRetreat(ServerPlayer p,": "67ae987f6f01cd5c5293615f814567d6bf4d164e5396cda0deae68e5fbe111d4",
+    "void aim(ServerPlayer p,": "698157a9fa91ebb28615d22aa8a86f41d4fc1c344388e7e2e74e57af368f4a4b",
+    "void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach,List": "771d17d1208518f39203ae932b10a9c98eafdf5515986426850f5ba38aa71d72",
+    "void finish()throws Exception": "6335ff2b32643b28eb27e65a0b004c1ff3135c86868f782d56a28cc5f262ee06"
+  },
+  "verification": {
+    "pure_python_host_controls": {
+      "command": "python -B -m unittest discover -s tests -p test_sans_native_journey.py",
+      "tests": 335,
+      "failures": 0,
+      "errors": 0,
+      "preserved_controls": 314,
+      "new_controls": 21,
+      "original_log": "work/alpha2-first-job-ranged-host-controls.log",
+      "log_bytes": 435,
+      "log_sha256": "286a7607eb690ed4229c1750c4622c504450587ce966956de0595743c853a00c"
+    },
+    "java_compilation": "deferred; no Java process launched",
+    "native_replay": "not run; root owns runtime",
+    "source_review": {
+      "reviewer": "independent utility diagnosis agent",
+      "verdict": "no blocker",
+      "scope": "Exact original body/actor/world binding; unchanged native attempt/type/target/radius/input guards; receipt-only quota consumption; no focus/LOS reset; preserved old branches and21 added host controls.",
+      "reviewer_execution": "Read-only source review; no independent tests, Java or native replay."
+    }
+  },
+  "unproved": [
+    "Avoided death in a replay",
+    "Igris victory and later original advancement",
+    "Six actual completed chambers",
+    "Earned native claim",
+    "Natural full Survival, rendered input, release acceptance"
+  ]
+}

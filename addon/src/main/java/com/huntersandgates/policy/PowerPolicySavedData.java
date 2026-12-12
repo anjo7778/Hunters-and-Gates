@@ -15,11 +15,17 @@ public final class PowerPolicySavedData extends SavedData {
     public static final String NAME = "huntersgates_world_powers";
     static final int SCHEMA = 1;
     private PowerPolicy policy;
+    private int sharedProgressionVersion;
+    private int sansRangedVersion;
+    private CompoundTag originalFields;
+    private final java.util.Map<PowerHolder,CompoundTag> originalHolderFields = new java.util.HashMap<>();
     private final PowerOwnership ownership = new PowerOwnership();
     private long revision;
     private boolean legacyUniqueBlocked;
     private CompoundTag quarantined;
     private boolean unreadableFile;
+    private AuthorityLedger authority = AuthorityLedger.empty();
+    private boolean authorityPresent;
 
     public PowerPolicySavedData(PowerPolicy policy, boolean legacyUniqueBlocked) {
         this.policy = policy;
@@ -27,11 +33,80 @@ public final class PowerPolicySavedData extends SavedData {
         setDirty();
     }
 
+    /** Only the authenticated absent-file, new Alpha 2 world path may create this metadata. */
+    static PowerPolicySavedData newAlpha2Policy(PowerPolicy policy) {
+        var data = new PowerPolicySavedData(policy, false);
+        data.sharedProgressionVersion = com.huntersandgates.progression.SharedProgressionWorldPolicy.VERSION;
+        data.sansRangedVersion = com.huntersandgates.families.sans.ranged.RangedWorldVersion.VERSION;
+        return data;
+    }
+
+    /** Called only after the native storage lookup found no existing checkpoint.
+     * A confirmed creation choice wins even when it explicitly selects legacy
+     * rules. Authenticated fresh Alpha 2 defaults alone select the revised mode. */
+    static PowerPolicySavedData newWorldPolicy(boolean fresh,boolean authenticatedAlpha2,
+                                               java.util.Optional<PowerPolicy> creation) {
+        boolean alpha2=fresh&&authenticatedAlpha2;
+        var defaults=PowerPolicy.defaults();
+        var initial=fresh&&creation.isPresent()?PowerPolicyServer.validate(creation.orElseThrow())
+                :alpha2?defaults.withMonarchs(com.huntersandgates.monarch.MonarchRules.recommended()):defaults;
+        return alpha2?newAlpha2Policy(initial):new PowerPolicySavedData(initial,!fresh);
+    }
+
     public PowerPolicy policy() { return policy; }
+    public int sharedProgressionVersion() { return sharedProgressionVersion; }
+    /** Metadata only; every actor still needs completed native custody and migration. */
+    public int sansRangedVersion() { return sansRangedVersion; }
     public long revision() { return revision; }
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
     PowerOwnership ownership() { return ownership; }
+    public AuthorityLedger authority() { return authority; }
+
+    /** Trusted world-owner CAS only. The server facade owns native durability and physical transaction recovery. */
+    boolean changeAuthority(long expectedWorldRevision, AuthorityLedger expected, AuthorityLedger next) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority) return false;
+        if (next == expected) return false;
+        if (next == null || expected.revision() == Long.MAX_VALUE || next.revision() != expected.revision() + 1)
+            throw new IllegalArgumentException("Authority mutation must advance its exact current ledger once");
+        if (!expected.preservesLastJudgmentHistory(next))
+            throw new IllegalArgumentException("Generic Authority mutation cannot publish encounter inheritance");
+        authority = next; authorityPresent = true; changed(); return true;
+    }
+
+    /** The opaque private encounter capability is the input; no proposed ledger
+     * or caller-created certificate is accepted by this separate native path. */
+    boolean changeLastJudgment(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(), expected)) return false;
+        var next = expected.advanceLastJudgment(change);
+        authority = next; authorityPresent = true; changed(); return true;
+    }
+    boolean changeJudgmentCompletion(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(), expected)) return false;
+        authority = expected.advanceJudgmentCompletion(change); authorityPresent = true; changed(); return true;
+    }
+    boolean changeJudgmentAscension(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.families.sans.ranged.RangedAscensionTrials.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(), expected)) return false;
+        authority = expected.advanceJudgmentAscension(change); authorityPresent = true; changed(); return true;
+    }
+
+    boolean changeMonarchJourney(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.monarch.MonarchAuthorityTrials.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(),expected)) return false;
+        authority = expected.advanceMonarchJourney(change); authorityPresent = true; changed(); return true;
+    }
 
     void changePolicy(PowerPolicy next) {
         writable();
@@ -75,7 +150,7 @@ public final class PowerPolicySavedData extends SavedData {
     public static PowerPolicySavedData load(CompoundTag saved, HolderLookup.Provider registries) {
         try {
             require(saved, "schema", Tag.TAG_INT);
-            if (saved.getInt("schema") != SCHEMA) throw new IllegalArgumentException("Unknown world policy schema");
+            int ranged = com.huntersandgates.families.sans.ranged.RangedWorldVersion.read(saved);
             require(saved, "revision", Tag.TAG_LONG);
             require(saved, "legacy_unique_blocked", Tag.TAG_BYTE);
             require(saved, "policy_json", Tag.TAG_STRING);
@@ -84,6 +159,15 @@ public final class PowerPolicySavedData extends SavedData {
                     && saved.getByte("legacy_unique_blocked") != 1)) throw new IllegalArgumentException("Invalid policy metadata");
             var result = new PowerPolicySavedData(PowerPolicyCodec.read(saved.getString("policy_json")), saved.getBoolean("legacy_unique_blocked"));
             result.revision = saved.getLong("revision");
+            result.sansRangedVersion = ranged;
+            result.originalFields = saved.copy();
+            result.sharedProgressionVersion = com.huntersandgates.progression.SharedProgressionAdoption.version(saved);
+            if (saved.contains(AuthorityLedgerCodec.TAG_KEY)) {
+                require(saved, AuthorityLedgerCodec.TAG_KEY, Tag.TAG_COMPOUND);
+                result.authority = AuthorityLedgerCodec.read(saved.getCompound(AuthorityLedgerCodec.TAG_KEY));
+                if (result.authority.revision() > result.revision) throw new IllegalArgumentException("Authority revision exceeds its world save owner");
+                result.authorityPresent = true;
+            }
             var entries = (ListTag) saved.get("holdings");
             if (entries.size() > PowerOwnership.MAX_HOLDERS || (!entries.isEmpty() && entries.getElementType() != Tag.TAG_COMPOUND)) {
                 throw new IllegalArgumentException("Invalid ownership list");
@@ -94,6 +178,7 @@ public final class PowerPolicySavedData extends SavedData {
                 require(entry, "holder", Tag.TAG_STRING); require(entry, "families", Tag.TAG_LIST);
                 var holder = PowerHolder.parse(entry.getString("holder"));
                 if (!holders.add(holder)) throw new IllegalArgumentException("Duplicate power holder");
+                result.originalHolderFields.put(holder,entry.copy());
                 var families = (ListTag) entry.get("families");
                 if (families.isEmpty() || families.size() > PowerOwnership.MAX_FAMILIES_PER_HOLDER
                         || families.getElementType() != Tag.TAG_STRING) throw new IllegalArgumentException("Invalid holder families");
@@ -125,18 +210,29 @@ public final class PowerPolicySavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag saved, HolderLookup.Provider registries) {
         if (quarantined != null) return quarantined.copy();
         if (unreadableFile) throw new IllegalStateException("Do not overwrite an unreadable policy file");
-        saved.putInt("schema", SCHEMA);
+        // Preserve unrelated typed extensions; each known field is written from its validated owner.
+        if (originalFields != null) saved.merge(originalFields.copy());
+        saved.putInt("schema", sansRangedVersion > 0
+                ? com.huntersandgates.families.sans.ranged.RangedWorldVersion.RANGED_POLICY_SCHEMA : SCHEMA);
+        if (sansRangedVersion > 0) saved.putInt(
+                com.huntersandgates.families.sans.ranged.RangedWorldVersion.KEY, sansRangedVersion);
+        if (sharedProgressionVersion > 0) saved.putInt(
+                com.huntersandgates.progression.SharedProgressionWorldPolicy.SAVED_VERSION, sharedProgressionVersion);
         saved.putLong("revision", revision);
         saved.putBoolean("legacy_unique_blocked", legacyUniqueBlocked);
         saved.putString("policy_json", PowerPolicyCodec.write(policy));
         var holders = new ListTag();
         ownership.snapshot().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey(java.util.Comparator.comparing(PowerHolder::key))).forEach(entry -> {
-            var value = new CompoundTag(); value.putString("holder", entry.getKey().key());
+            var original = originalHolderFields.get(entry.getKey());
+            var value = original == null ? new CompoundTag() : original.copy();
+            value.putString("holder", entry.getKey().key());
             var families = new ListTag();
             entry.getValue().stream().sorted().forEach(family -> families.add(StringTag.valueOf(family)));
             value.put("families", families); holders.add(value);
         });
         saved.put("holdings", holders);
+        // Existing saves without this extension acquire neither a new tag nor an automatic entitlement.
+        if (authorityPresent) saved.put(AuthorityLedgerCodec.TAG_KEY, AuthorityLedgerCodec.write(authority));
         return saved;
     }
 

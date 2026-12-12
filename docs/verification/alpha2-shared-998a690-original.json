@@ -1,0 +1,2420 @@
+{
+  "schema": 1,
+  "source_commit": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+  "source_tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+  "artifact_receipts": "/workspace/scratch/ddc033a4d03e/alpha2-998-shared-download-receipts.original.json",
+  "journeys": [
+    {
+      "identity": "creation",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 2,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_creation_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(1266596, -60, 9239958) One connected vulnerable Survival body must finish; no refill or resurrection: identity=creation kind=DISCOVERY phase=1 tick=3091 health=0.0 mana=17650.0 current=null",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "huntersgates:alpha2_creation_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "creation",
+        "actor": "c3d47abf-c1c3-4224-b431-417b933ab7cc",
+        "starting": {
+          "vitality": 180,
+          "remaining_skill_points": 390,
+          "scope": "historical_job_mastery_research_license_component",
+          "historical_family_mastery": "TRANSCENDENT",
+          "initial_iron": 32,
+          "equipment": "ordinary_unenchanted_diamond",
+          "license": "S",
+          "level": 150,
+          "initial_mana": 19000,
+          "intelligence": 180,
+          "later_earned_records_supplied": false,
+          "historical_research": [],
+          "initial_credits": 0
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "creation",
+          "actor": "c3d47abf-c1c3-4224-b431-417b933ab7cc",
+          "gate": "1b784620-c742-4120-874f-7d2e300fdfc8",
+          "maximum_inputs": 39,
+          "initial": {
+            "hunter_rank_score": 6,
+            "points": 390.0,
+            "national_level": false,
+            "solo_allowed": false,
+            "target_power": 21000,
+            "resources": {
+              "previous_level": 150.0,
+              "max_health": 110.0,
+              "gold": 0.0,
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 110.0,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0
+            },
+            "power": 40910,
+            "stats": {
+              "vitality": 180.0,
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 150.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 380.0,
+              "sequence": 0,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 390.0,
+              "strength_before": 150.0,
+              "strength_after": 160.0,
+              "power_after": 41067,
+              "power_before": 40910
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 370.0,
+              "sequence": 1,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 380.0,
+              "strength_before": 160.0,
+              "strength_after": 170.0,
+              "power_after": 41223,
+              "power_before": 41067
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 360.0,
+              "sequence": 2,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 370.0,
+              "strength_before": 170.0,
+              "strength_after": 180.0,
+              "power_after": 41378,
+              "power_before": 41223
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 350.0,
+              "sequence": 3,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 360.0,
+              "strength_before": 180.0,
+              "strength_after": 190.0,
+              "power_after": 41532,
+              "power_before": 41378
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 340.0,
+              "sequence": 4,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 350.0,
+              "strength_before": 190.0,
+              "strength_after": 200.0,
+              "power_after": 41686,
+              "power_before": 41532
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 330.0,
+              "sequence": 5,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 340.0,
+              "strength_before": 200.0,
+              "strength_after": 210.0,
+              "power_after": 41838,
+              "power_before": 41686
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 320.0,
+              "sequence": 6,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 330.0,
+              "strength_before": 210.0,
+              "strength_after": 220.0,
+              "power_after": 41989,
+              "power_before": 41838
+            },
+            {
+              "solo_after": true,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 15021,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 310.0,
+              "sequence": 7,
+              "button": 0,
+              "loaded_position": [
+                1266601,
+                -57,
+                9239963
+              ],
+              "points_before": 320.0,
+              "strength_before": 220.0,
+              "strength_after": 230.0,
+              "power_after": 42140,
+              "power_before": 41989
+            }
+          ],
+          "final": {
+            "hunter_rank_score": 6,
+            "points": 310.0,
+            "national_level": false,
+            "solo_allowed": true,
+            "target_power": 21000,
+            "resources": {
+              "previous_level": 150.0,
+              "max_health": 110.0,
+              "gold": 0.0,
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 110.0,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0
+            },
+            "power": 42140,
+            "stats": {
+              "vitality": 180.0,
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 230.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "1b784620-c742-4120-874f-7d2e300fdfc8",
+          "original_case": "huntersgates:alpha2_creation_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            36000,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 3091,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 18,
+        "original_paid_mana": 30780,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "One connected vulnerable Survival body must finish; no refill or resurrection: identity=creation kind=DISCOVERY phase=1 tick=3091 health=0.0 mana=17650.0 current=null"
+      },
+      "native_exit_matches": [
+        "1"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/creation/20261212T022929558175Z-5bee95c3/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-creation.prepared.original.json",
+          "bytes": 6931,
+          "sha256": "36dad06870a0844a0ba4fdb5cded9933eb3c4d6ba9d2d1285ed4f38d52f19daf"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/creation/20261212T022929558175Z-5bee95c3/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-creation.result.original.json",
+          "bytes": 7120,
+          "sha256": "602f6c1b035be40ce3e0cd53f55b5cd43da1c40f306b623e21d603b9b51c5e21"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/creation/20261212T022929558175Z-5bee95c3/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-creation.console.original.log",
+          "bytes": 320591,
+          "sha256": "262ed423d2859b0207c83ea628071d641cffe15da526ee84ef06dda777f3ce1f"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/creation/20261212T022929558175Z-5bee95c3/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-creation.xml.original.xml",
+          "bytes": 665,
+          "sha256": "4717b6f2fe0115ea662bf36d5afac42ff88c4f5ad28936875c8562a42e992bc5"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/creation/20261212T022929558175Z-5bee95c3/runtime/shared-monarch-evidence/creation/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-creation.failure.original.json",
+          "bytes": 7712,
+          "sha256": "12d9f9d912d0c81317c67ed52127d8f60ea72e89e4832bd555f422cb24239aab"
+        }
+      }
+    },
+    {
+      "identity": "destruction",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 2,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_destruction_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(742375, -60, 7647441) Native trial failed rather than earned: Observation[monarch=destruction, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=d53414a1-fe09-49d8-b722-89335a520b08, instance=6b003237-9a3d-492f-9b4b-b41d15e4f1d3, goals=1, requiredGoals=3, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "huntersgates:alpha2_destruction_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "destruction",
+        "actor": "7c448c97-47bd-4027-b382-8ebfc5af7d6e",
+        "starting": {
+          "remaining_skill_points": 390,
+          "vitality": 180,
+          "initial_credits": 0,
+          "historical_research": [
+            "monarch_destruction_heart"
+          ],
+          "later_earned_records_supplied": false,
+          "intelligence": 180,
+          "initial_mana": 19000,
+          "level": 150,
+          "license": "S",
+          "equipment": "ordinary_unenchanted_diamond",
+          "initial_iron": 0,
+          "historical_family_mastery": "TRANSCENDENT",
+          "scope": "historical_job_mastery_research_license_component"
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "destruction",
+          "actor": "7c448c97-47bd-4027-b382-8ebfc5af7d6e",
+          "gate": "3cf08400-8156-410e-a2b2-14f38b5c5323",
+          "maximum_inputs": 39,
+          "initial": {
+            "national_level": false,
+            "points": 390.0,
+            "hunter_rank_score": 6,
+            "native_power_requirement": true,
+            "gate_rank": 6,
+            "stats": {
+              "strength": 150.0,
+              "durability": 150.0,
+              "perception": 150.0,
+              "speed": 150.0,
+              "intelligence": 180.0,
+              "vitality": 180.0
+            },
+            "power": 40910,
+            "resources": {
+              "gold": 0.0,
+              "max_health": 110.0,
+              "previous_level": 150.0,
+              "mana_capacity": 19000.0,
+              "food": 20,
+              "native_mana": 19000.0,
+              "mana_balance": 19000.0,
+              "level": 150.0,
+              "health": 110.0,
+              "saturation": 4.0,
+              "xp": 0.0,
+              "absorption": 0.0
+            },
+            "target_power": 21000,
+            "solo_allowed": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 40910,
+              "power_after": 41067,
+              "strength_after": 160.0,
+              "strength_before": 150.0,
+              "points_before": 390.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 0,
+              "points_after": 380.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 41067,
+              "power_after": 41223,
+              "strength_after": 170.0,
+              "strength_before": 160.0,
+              "points_before": 380.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 1,
+              "points_after": 370.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 41223,
+              "power_after": 41378,
+              "strength_after": 180.0,
+              "strength_before": 170.0,
+              "points_before": 370.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 2,
+              "points_after": 360.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 41378,
+              "power_after": 41532,
+              "strength_after": 190.0,
+              "strength_before": 180.0,
+              "points_before": 360.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 3,
+              "points_after": 350.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 41532,
+              "power_after": 41686,
+              "strength_after": 200.0,
+              "strength_before": 190.0,
+              "points_before": 350.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 4,
+              "points_after": 340.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 41686,
+              "power_after": 41838,
+              "strength_after": 210.0,
+              "strength_before": 200.0,
+              "points_before": 340.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 5,
+              "points_after": 330.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": false,
+              "power_before": 41838,
+              "power_after": 41989,
+              "strength_after": 220.0,
+              "strength_before": 210.0,
+              "points_before": 330.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 6,
+              "points_after": 320.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            },
+            {
+              "other_native_state_and_owners_unchanged": true,
+              "solo_after": true,
+              "power_before": 41989,
+              "power_after": 42140,
+              "strength_after": 230.0,
+              "strength_before": 220.0,
+              "points_before": 320.0,
+              "loaded_position": [
+                742380,
+                -57,
+                7647446
+              ],
+              "button": 0,
+              "sequence": 7,
+              "points_after": 310.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 221
+            }
+          ],
+          "final": {
+            "national_level": false,
+            "points": 310.0,
+            "hunter_rank_score": 6,
+            "native_power_requirement": true,
+            "gate_rank": 6,
+            "stats": {
+              "strength": 230.0,
+              "durability": 150.0,
+              "perception": 150.0,
+              "speed": 150.0,
+              "intelligence": 180.0,
+              "vitality": 180.0
+            },
+            "power": 42140,
+            "resources": {
+              "gold": 0.0,
+              "max_health": 110.0,
+              "previous_level": 150.0,
+              "mana_capacity": 19000.0,
+              "food": 20,
+              "native_mana": 19000.0,
+              "mana_balance": 19000.0,
+              "level": 150.0,
+              "health": 110.0,
+              "saturation": 4.0,
+              "xp": 0.0,
+              "absorption": 0.0
+            },
+            "target_power": 21000,
+            "solo_allowed": true,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "3cf08400-8156-410e-a2b2-14f38b5c5323",
+          "original_case": "huntersgates:alpha2_destruction_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            36256,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 117,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 1,
+        "original_paid_mana": 1710,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "Native trial failed rather than earned: Observation[monarch=destruction, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=d53414a1-fe09-49d8-b722-89335a520b08, instance=6b003237-9a3d-492f-9b4b-b41d15e4f1d3, goals=1, requiredGoals=3, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+      },
+      "native_exit_matches": [
+        "1"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/destruction/20261212T022935294071Z-d4935e9e/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-destruction.prepared.original.json",
+          "bytes": 6946,
+          "sha256": "37a97a7806a0b3a79fb05183b8d9aa734b0886a0d393fc3b0033390f9598d810"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/destruction/20261212T022935294071Z-d4935e9e/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-destruction.result.original.json",
+          "bytes": 7135,
+          "sha256": "31decc61134f372ae6d285b531f9b191d0f10f3aa1fc4d1d8018928eaac6fc29"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/destruction/20261212T022935294071Z-d4935e9e/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-destruction.console.original.log",
+          "bytes": 203527,
+          "sha256": "b54f180c5759a69f2de79ae97ad824b6d585e90ea721291f76d733a31c4c7105"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/destruction/20261212T022935294071Z-d4935e9e/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-destruction.xml.original.xml",
+          "bytes": 881,
+          "sha256": "6c7f0bfdc616ae423c15ffe81100734891475decb16d204693e2c469172fe888"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/destruction/20261212T022935294071Z-d4935e9e/runtime/shared-monarch-evidence/destruction/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-destruction.failure.original.json",
+          "bytes": 7964,
+          "sha256": "01c73dac0576a380b2708f852cf0a301b95a2bb70f715a7e287c6ebe60c54036"
+        }
+      }
+    },
+    {
+      "identity": "evolution",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 2,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_evolution_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(7655183, -60, -7256168) One connected vulnerable Survival body must finish; no refill or resurrection: identity=evolution kind=DISCOVERY phase=1 tick=3485 health=0.0 mana=18370.0 current=null",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "huntersgates:alpha2_evolution_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "evolution",
+        "actor": "3a214a10-e153-4633-a750-87cf99a7b432",
+        "starting": {
+          "vitality": 180,
+          "remaining_skill_points": 390,
+          "scope": "historical_job_mastery_research_license_component",
+          "historical_family_mastery": "TRANSCENDENT",
+          "initial_iron": 0,
+          "equipment": "ordinary_unenchanted_diamond",
+          "license": "S",
+          "level": 150,
+          "initial_mana": 19000,
+          "intelligence": 180,
+          "later_earned_records_supplied": false,
+          "historical_research": [
+            "monarch_evolution_predator"
+          ],
+          "initial_credits": 0
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "evolution",
+          "actor": "3a214a10-e153-4633-a750-87cf99a7b432",
+          "gate": "2617102b-ad9d-4e69-9e57-9323693ec171",
+          "maximum_inputs": 39,
+          "initial": {
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 390.0,
+            "national_level": false,
+            "solo_allowed": false,
+            "target_power": 21000,
+            "resources": {
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 110.0,
+              "gold": 0.0,
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 110.0,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20
+            },
+            "power": 40910,
+            "stats": {
+              "strength": 150.0,
+              "vitality": 180.0,
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0
+            },
+            "gate_rank": 6,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 380.0,
+              "sequence": 0,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 390.0,
+              "strength_before": 150.0,
+              "strength_after": 160.0,
+              "power_after": 41067,
+              "power_before": 40910
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 370.0,
+              "sequence": 1,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 380.0,
+              "strength_before": 160.0,
+              "strength_after": 170.0,
+              "power_after": 41223,
+              "power_before": 41067
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 360.0,
+              "sequence": 2,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 370.0,
+              "strength_before": 170.0,
+              "strength_after": 180.0,
+              "power_after": 41378,
+              "power_before": 41223
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 350.0,
+              "sequence": 3,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 360.0,
+              "strength_before": 180.0,
+              "strength_after": 190.0,
+              "power_after": 41532,
+              "power_before": 41378
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 340.0,
+              "sequence": 4,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 350.0,
+              "strength_before": 190.0,
+              "strength_after": 200.0,
+              "power_after": 41686,
+              "power_before": 41532
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 330.0,
+              "sequence": 5,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 340.0,
+              "strength_before": 200.0,
+              "strength_after": 210.0,
+              "power_after": 41838,
+              "power_before": 41686
+            },
+            {
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 320.0,
+              "sequence": 6,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 330.0,
+              "strength_before": 210.0,
+              "strength_after": 220.0,
+              "power_after": 41989,
+              "power_before": 41838
+            },
+            {
+              "solo_after": true,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 310.0,
+              "sequence": 7,
+              "button": 0,
+              "loaded_position": [
+                7655188,
+                -57,
+                -7256163
+              ],
+              "points_before": 320.0,
+              "strength_before": 220.0,
+              "strength_after": 230.0,
+              "power_after": 42140,
+              "power_before": 41989
+            }
+          ],
+          "final": {
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 310.0,
+            "national_level": false,
+            "solo_allowed": true,
+            "target_power": 21000,
+            "resources": {
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 110.0,
+              "gold": 0.0,
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 110.0,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20
+            },
+            "power": 42140,
+            "stats": {
+              "strength": 230.0,
+              "vitality": 180.0,
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0
+            },
+            "gate_rank": 6,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "2617102b-ad9d-4e69-9e57-9323693ec171",
+          "original_case": "huntersgates:alpha2_evolution_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            36512,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 3485,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 11,
+        "original_paid_mana": 16910,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "One connected vulnerable Survival body must finish; no refill or resurrection: identity=evolution kind=DISCOVERY phase=1 tick=3485 health=0.0 mana=18370.0 current=null"
+      },
+      "native_exit_matches": [
+        "1"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/evolution/20261212T022932307356Z-f668c20c/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-evolution.prepared.original.json",
+          "bytes": 6936,
+          "sha256": "c4a2ba5a76809a3c0cb57b4582658c96645046553f3f9e6e268ff9d61b82517a"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/evolution/20261212T022932307356Z-f668c20c/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-evolution.result.original.json",
+          "bytes": 7125,
+          "sha256": "642f7957d1cd5fb1e2ea70d343b15d68fb8dd03be412cdf93395b3a6a041ebd9"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/evolution/20261212T022932307356Z-f668c20c/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-evolution.console.original.log",
+          "bytes": 219115,
+          "sha256": "c8867bab513e1c29a8123e5fd3f09d45c3aede392cbace7ee0282c93cdaeaa7e"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/evolution/20261212T022932307356Z-f668c20c/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-evolution.xml.original.xml",
+          "bytes": 669,
+          "sha256": "d6204da81342e2ea9c3e402397bd1bf87d577273925ca5178852468527fbca8d"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/evolution/20261212T022932307356Z-f668c20c/runtime/shared-monarch-evidence/evolution/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-evolution.failure.original.json",
+          "bytes": 7747,
+          "sha256": "b672b3ad7c650321c2368e4a30f2164be8055ee398abe76ba7afdda9da8733cb"
+        }
+      }
+    },
+    {
+      "identity": "frost",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 2,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_frost_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        },
+        {
+          "name": "huntersgates:alpha2_frost_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(11661090, -60, 2134762) One connected vulnerable Survival body must finish; no refill or resurrection: identity=frost kind=DISCOVERY phase=1 tick=4160 health=0.0 mana=19000.0 current=null",
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "frost",
+        "actor": "94ca476d-25f9-4fa4-8f73-3cabed49d246",
+        "starting": {
+          "remaining_skill_points": 390,
+          "vitality": 180,
+          "initial_credits": 0,
+          "historical_research": [
+            "monarch_frost_guardians"
+          ],
+          "later_earned_records_supplied": false,
+          "intelligence": 180,
+          "initial_mana": 19000,
+          "level": 150,
+          "license": "S",
+          "equipment": "ordinary_unenchanted_diamond",
+          "initial_iron": 0,
+          "historical_family_mastery": "TRANSCENDENT",
+          "scope": "historical_job_mastery_research_license_component"
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "frost",
+          "actor": "94ca476d-25f9-4fa4-8f73-3cabed49d246",
+          "gate": "3db73c92-fec5-4bb6-9762-ae15400edfe2",
+          "maximum_inputs": 39,
+          "initial": {
+            "national_level": false,
+            "points": 390.0,
+            "hunter_rank_score": 6,
+            "native_power_requirement": true,
+            "gate_rank": 6,
+            "stats": {
+              "strength": 150.0,
+              "durability": 150.0,
+              "perception": 150.0,
+              "speed": 150.0,
+              "intelligence": 180.0,
+              "vitality": 180.0
+            },
+            "power": 40910,
+            "resources": {
+              "previous_level": 150.0,
+              "mana_capacity": 19000.0,
+              "food": 20,
+              "native_mana": 19000.0,
+              "mana_balance": 19000.0,
+              "level": 150.0,
+              "health": 110.0,
+              "saturation": 4.0,
+              "xp": 0.0,
+              "absorption": 0.0,
+              "gold": 0.0,
+              "max_health": 110.0
+            },
+            "target_power": 21000,
+            "solo_allowed": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "solo_after": false,
+              "power_before": 40910,
+              "power_after": 41067,
+              "strength_after": 160.0,
+              "strength_before": 150.0,
+              "points_before": 390.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 0,
+              "points_after": 380.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": false,
+              "power_before": 41067,
+              "power_after": 41223,
+              "strength_after": 170.0,
+              "strength_before": 160.0,
+              "points_before": 380.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 1,
+              "points_after": 370.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": false,
+              "power_before": 41223,
+              "power_after": 41378,
+              "strength_after": 180.0,
+              "strength_before": 170.0,
+              "points_before": 370.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 2,
+              "points_after": 360.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": false,
+              "power_before": 41378,
+              "power_after": 41532,
+              "strength_after": 190.0,
+              "strength_before": 180.0,
+              "points_before": 360.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 3,
+              "points_after": 350.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": false,
+              "power_before": 41532,
+              "power_after": 41686,
+              "strength_after": 200.0,
+              "strength_before": 190.0,
+              "points_before": 350.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 4,
+              "points_after": 340.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": false,
+              "power_before": 41686,
+              "power_after": 41838,
+              "strength_after": 210.0,
+              "strength_before": 200.0,
+              "points_before": 340.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 5,
+              "points_after": 330.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": false,
+              "power_before": 41838,
+              "power_after": 41989,
+              "strength_after": 220.0,
+              "strength_before": 210.0,
+              "points_before": 330.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 6,
+              "points_after": 320.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "solo_after": true,
+              "power_before": 41989,
+              "power_after": 42140,
+              "strength_after": 230.0,
+              "strength_before": 220.0,
+              "points_before": 320.0,
+              "loaded_position": [
+                11661095,
+                -57,
+                2134767
+              ],
+              "button": 0,
+              "sequence": 7,
+              "points_after": 310.0,
+              "amount": 10,
+              "solo_before": false,
+              "native_tick": 17821,
+              "other_native_state_and_owners_unchanged": true
+            }
+          ],
+          "final": {
+            "national_level": false,
+            "points": 310.0,
+            "hunter_rank_score": 6,
+            "native_power_requirement": true,
+            "gate_rank": 6,
+            "stats": {
+              "strength": 230.0,
+              "durability": 150.0,
+              "perception": 150.0,
+              "speed": 150.0,
+              "intelligence": 180.0,
+              "vitality": 180.0
+            },
+            "power": 42140,
+            "resources": {
+              "previous_level": 150.0,
+              "mana_capacity": 19000.0,
+              "food": 20,
+              "native_mana": 19000.0,
+              "mana_balance": 19000.0,
+              "level": 150.0,
+              "health": 110.0,
+              "saturation": 4.0,
+              "xp": 0.0,
+              "absorption": 0.0,
+              "gold": 0.0,
+              "max_health": 110.0
+            },
+            "target_power": 21000,
+            "solo_allowed": true,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "3db73c92-fec5-4bb6-9762-ae15400edfe2",
+          "original_case": "huntersgates:alpha2_frost_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            36768,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 4160,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 22,
+        "original_paid_mana": 37620,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "One connected vulnerable Survival body must finish; no refill or resurrection: identity=frost kind=DISCOVERY phase=1 tick=4160 health=0.0 mana=19000.0 current=null"
+      },
+      "native_exit_matches": [
+        "1"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/frost/20261212T022931651336Z-26de40fe/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-frost.prepared.original.json",
+          "bytes": 6916,
+          "sha256": "f3fcbe6333a8e7d625f4095aa43a29b93ec143b4d462b9e369ce94bab8ba8e41"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/frost/20261212T022931651336Z-26de40fe/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-frost.result.original.json",
+          "bytes": 7105,
+          "sha256": "50f5d975b446f15f208312036932de3dabf74969fe8e6f9d232dd96ee7edb692"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/frost/20261212T022931651336Z-26de40fe/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-frost.console.original.log",
+          "bytes": 286411,
+          "sha256": "307afd71673cd2ba076ec08942d7664140f63d103db0bc64bad79d8b13d52173"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/frost/20261212T022931651336Z-26de40fe/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-frost.xml.original.xml",
+          "bytes": 656,
+          "sha256": "1144924ee270be36a9d0e8d7d578640b2762248e50e7339ff91593fa45292cfd"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/frost/20261212T022931651336Z-26de40fe/runtime/shared-monarch-evidence/frost/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-frost.failure.original.json",
+          "bytes": 7744,
+          "sha256": "ae7a503f78b4fa5de830bb785b8a2d98047cd279476ae4f43f319d4aa3d499ec"
+        }
+      }
+    },
+    {
+      "identity": "iron_body",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 2,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_iron_body_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        },
+        {
+          "name": "huntersgates:alpha2_iron_body_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(8996953, -60, 7682032) Native trial failed rather than earned: Observation[monarch=iron_body, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=59271db5-2e78-4172-b024-a95cb070e932, instance=7d32012c-98fd-43fc-8920-aa1a63a93e96, goals=0, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "iron_body",
+        "actor": "9b997d2a-45b1-4a78-97d2-9ce1ebb37cb4",
+        "starting": {
+          "equipment": "ordinary_unenchanted_diamond",
+          "license": "S",
+          "level": 150,
+          "initial_mana": 19000,
+          "intelligence": 180,
+          "later_earned_records_supplied": false,
+          "historical_research": [
+            "monarch_iron_tempered_counter"
+          ],
+          "initial_credits": 0,
+          "vitality": 180,
+          "remaining_skill_points": 390,
+          "scope": "historical_job_mastery_research_license_component",
+          "historical_family_mastery": "TRANSCENDENT",
+          "initial_iron": 0
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "iron_body",
+          "actor": "9b997d2a-45b1-4a78-97d2-9ce1ebb37cb4",
+          "gate": "bc78789e-c344-46f9-8772-a9eb255eec70",
+          "maximum_inputs": 39,
+          "initial": {
+            "target_power": 21000,
+            "resources": {
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 114.4,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 114.4,
+              "gold": 0.0,
+              "absorption": 0.0
+            },
+            "power": 40910,
+            "stats": {
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 150.0,
+              "vitality": 180.0,
+              "intelligence": 180.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 390.0,
+            "national_level": false,
+            "solo_allowed": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "points_after": 380.0,
+              "sequence": 0,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 390.0,
+              "strength_before": 150.0,
+              "strength_after": 160.0,
+              "power_after": 41067,
+              "power_before": 40910,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 370.0,
+              "sequence": 1,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 380.0,
+              "strength_before": 160.0,
+              "strength_after": 170.0,
+              "power_after": 41223,
+              "power_before": 41067,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 360.0,
+              "sequence": 2,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 370.0,
+              "strength_before": 170.0,
+              "strength_after": 180.0,
+              "power_after": 41378,
+              "power_before": 41223,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 350.0,
+              "sequence": 3,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 360.0,
+              "strength_before": 180.0,
+              "strength_after": 190.0,
+              "power_after": 41532,
+              "power_before": 41378,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 340.0,
+              "sequence": 4,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 350.0,
+              "strength_before": 190.0,
+              "strength_after": 200.0,
+              "power_after": 41686,
+              "power_before": 41532,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 330.0,
+              "sequence": 5,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 340.0,
+              "strength_before": 200.0,
+              "strength_after": 210.0,
+              "power_after": 41838,
+              "power_before": 41686,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 320.0,
+              "sequence": 6,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 330.0,
+              "strength_before": 210.0,
+              "strength_after": 220.0,
+              "power_after": 41989,
+              "power_before": 41838,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            },
+            {
+              "points_after": 310.0,
+              "sequence": 7,
+              "button": 0,
+              "loaded_position": [
+                8996958,
+                -57,
+                7682037
+              ],
+              "points_before": 320.0,
+              "strength_before": 220.0,
+              "strength_after": 230.0,
+              "power_after": 42140,
+              "power_before": 41989,
+              "solo_after": true,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 421,
+              "solo_before": false,
+              "amount": 10
+            }
+          ],
+          "final": {
+            "target_power": 21000,
+            "resources": {
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 114.4,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 114.4,
+              "gold": 0.0,
+              "absorption": 0.0
+            },
+            "power": 42140,
+            "stats": {
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 230.0,
+              "vitality": 180.0,
+              "intelligence": 180.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 310.0,
+            "national_level": false,
+            "solo_allowed": true,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "bc78789e-c344-46f9-8772-a9eb255eec70",
+          "original_case": "huntersgates:alpha2_iron_body_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            37024,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 628,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 2,
+        "original_paid_mana": 3420,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "Native trial failed rather than earned: Observation[monarch=iron_body, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=59271db5-2e78-4172-b024-a95cb070e932, instance=7d32012c-98fd-43fc-8920-aa1a63a93e96, goals=0, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+      },
+      "native_exit_matches": [
+        "1"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/iron_body/20261212T022926804585Z-e29dddb9/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-iron_body.prepared.original.json",
+          "bytes": 6936,
+          "sha256": "a597413689e4d11d2bd7324ac2978e00e9da420cb0f82659483ecf73f287c511"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/iron_body/20261212T022926804585Z-e29dddb9/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-iron_body.result.original.json",
+          "bytes": 7125,
+          "sha256": "a0a61cf85706514f8322c629825548b50e7a0cf47d02134b592d37cea7e551ab"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/iron_body/20261212T022926804585Z-e29dddb9/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-iron_body.console.original.log",
+          "bytes": 212245,
+          "sha256": "2f0ffa1432401406cbf57a747f867efb88a077611efcad68687574d2df8657a2"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/iron_body/20261212T022926804585Z-e29dddb9/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-iron_body.xml.original.xml",
+          "bytes": 876,
+          "sha256": "af184bbecf70f2cd8644d6e644fb0af89228d02758f7d7c881cb2e706a2e4885"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/iron_body/20261212T022926804585Z-e29dddb9/runtime/shared-monarch-evidence/iron_body/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-iron_body.failure.original.json",
+          "bytes": 7968,
+          "sha256": "fde7b86a17f84cfe1e2e281a60f0f8511dc93a1965d984ffaa94bb9eb9c48267"
+        }
+      }
+    },
+    {
+      "identity": "plague",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 4,
+      "passed": 2,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(-4567922, -60, -10463189) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=ed8b456c-8511-4c7f-8f59-087fb657859f, instance=8f29c5af-fd0e-4062-9cd8-2a46e037128d, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+          "passed": true,
+          "outcomes": []
+        },
+        {
+          "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(-4567848, -60, -10463189) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=93dd39d6-9f44-4855-bde5-c82ff3d1e829, instance=db3b405f-ee7e-4c27-898c-0702c3706923, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "plague",
+        "actor": "00a66e74-239c-4ded-983b-6301f222b707",
+        "starting": {
+          "scope": "historical_job_mastery_research_license_component",
+          "historical_family_mastery": "TRANSCENDENT",
+          "initial_iron": 0,
+          "equipment": "ordinary_unenchanted_diamond",
+          "license": "S",
+          "level": 150,
+          "initial_mana": 19000,
+          "intelligence": 180,
+          "later_earned_records_supplied": false,
+          "historical_research": [],
+          "initial_credits": 0,
+          "vitality": 180,
+          "remaining_skill_points": 390
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "plague",
+          "actor": "00a66e74-239c-4ded-983b-6301f222b707",
+          "gate": "9d22bc2a-1df2-424e-8511-aa4932ec7fdb",
+          "maximum_inputs": 39,
+          "initial": {
+            "solo_allowed": false,
+            "target_power": 21000,
+            "resources": {
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 110.0,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 110.0,
+              "gold": 0.0
+            },
+            "power": 40910,
+            "stats": {
+              "vitality": 180.0,
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 150.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 390.0,
+            "national_level": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 380.0,
+              "sequence": 0,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 390.0,
+              "strength_before": 150.0,
+              "strength_after": 160.0,
+              "power_after": 41067,
+              "power_before": 40910,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 370.0,
+              "sequence": 1,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 380.0,
+              "strength_before": 160.0,
+              "strength_after": 170.0,
+              "power_after": 41223,
+              "power_before": 41067,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 360.0,
+              "sequence": 2,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 370.0,
+              "strength_before": 170.0,
+              "strength_after": 180.0,
+              "power_after": 41378,
+              "power_before": 41223,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 350.0,
+              "sequence": 3,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 360.0,
+              "strength_before": 180.0,
+              "strength_after": 190.0,
+              "power_after": 41532,
+              "power_before": 41378,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 340.0,
+              "sequence": 4,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 350.0,
+              "strength_before": 190.0,
+              "strength_after": 200.0,
+              "power_after": 41686,
+              "power_before": 41532,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 330.0,
+              "sequence": 5,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 340.0,
+              "strength_before": 200.0,
+              "strength_after": 210.0,
+              "power_after": 41838,
+              "power_before": 41686,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 320.0,
+              "sequence": 6,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 330.0,
+              "strength_before": 210.0,
+              "strength_after": 220.0,
+              "power_after": 41989,
+              "power_before": 41838,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true
+            },
+            {
+              "native_tick": 221,
+              "solo_before": false,
+              "amount": 10,
+              "points_after": 310.0,
+              "sequence": 7,
+              "button": 0,
+              "loaded_position": [
+                -4567917,
+                -57,
+                -10463184
+              ],
+              "points_before": 320.0,
+              "strength_before": 220.0,
+              "strength_after": 230.0,
+              "power_after": 42140,
+              "power_before": 41989,
+              "solo_after": true,
+              "other_native_state_and_owners_unchanged": true
+            }
+          ],
+          "final": {
+            "solo_allowed": true,
+            "target_power": 21000,
+            "resources": {
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 110.0,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 110.0,
+              "gold": 0.0
+            },
+            "power": 42140,
+            "stats": {
+              "vitality": 180.0,
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 230.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 310.0,
+            "national_level": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "9d22bc2a-1df2-424e-8511-aa4932ec7fdb",
+          "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            37280,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 662,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 3,
+        "original_paid_mana": 5130,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=ed8b456c-8511-4c7f-8f59-087fb657859f, instance=8f29c5af-fd0e-4062-9cd8-2a46e037128d, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+      },
+      "native_exit_matches": [
+        "2"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/plague/20261212T022932792204Z-312e8db2/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-plague.prepared.original.json",
+          "bytes": 7211,
+          "sha256": "ae062a305fe084de6f3f472bce6835d4c095a5c1bdb6e8c53c49dd632c3b350f"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/plague/20261212T022932792204Z-312e8db2/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-plague.result.original.json",
+          "bytes": 7400,
+          "sha256": "acfffc21dbab7719ed938b07af493f0a30dc1487ae676b1daac8a73bd2ab6fe7"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/plague/20261212T022932792204Z-312e8db2/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-plague.console.original.log",
+          "bytes": 337494,
+          "sha256": "089e25fe10a8e6f4e6243580f316c319405387519f8e6f7d0b018f607bee9459"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/plague/20261212T022932792204Z-312e8db2/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-plague.xml.original.xml",
+          "bytes": 1585,
+          "sha256": "4df34e15e7cc6d1f4d5fcb2ae69c62247a7fc6d40af02c80a92a8e1ad6d14a6c"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/plague/20261212T022932792204Z-312e8db2/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-plague.failure.original.json",
+          "bytes": 7937,
+          "sha256": "53db0d8dcd5ad3959fca2b99976adb67435adfefbc9ef0cc934e08a655564366"
+        }
+      }
+    },
+    {
+      "identity": "void",
+      "source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+      "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+      "source_files_verified": 37,
+      "total": 2,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_void_native_job_cannot_replace_earned_authority",
+          "passed": true,
+          "outcomes": []
+        },
+        {
+          "name": "huntersgates:alpha2_void_original_paid_authority_and_god_journey",
+          "passed": false,
+          "outcomes": [
+            {
+              "kind": "failure",
+              "message": "(4523855, -60, 5778186) One connected vulnerable Survival body must finish; no refill or resurrection: identity=void kind=DISCOVERY phase=1 tick=4142 health=0.0 mana=19000.0 current=null",
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "void",
+        "actor": "7d15cb4a-9d57-4b24-af08-b3d19222c379",
+        "starting": {
+          "scope": "historical_job_mastery_research_license_component",
+          "historical_family_mastery": "TRANSCENDENT",
+          "initial_iron": 0,
+          "equipment": "ordinary_unenchanted_diamond",
+          "license": "S",
+          "level": 150,
+          "initial_mana": 19000,
+          "intelligence": 180,
+          "later_earned_records_supplied": false,
+          "historical_research": [],
+          "initial_credits": 0,
+          "vitality": 180,
+          "remaining_skill_points": 390
+        },
+        "ordinary_s_admission": {
+          "schema": 2,
+          "scope": "original_native_available_points_for_ordinary_s_entry",
+          "identity": "void",
+          "actor": "7d15cb4a-9d57-4b24-af08-b3d19222c379",
+          "gate": "e7c2090e-0c38-498a-af27-9eabed95246d",
+          "maximum_inputs": 39,
+          "initial": {
+            "solo_allowed": false,
+            "target_power": 21000,
+            "resources": {
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 114.4,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 114.4,
+              "gold": 0.0
+            },
+            "power": 40910,
+            "stats": {
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 150.0,
+              "vitality": 180.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 390.0,
+            "national_level": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "inputs": [
+            {
+              "amount": 10,
+              "points_after": 380.0,
+              "sequence": 0,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 390.0,
+              "strength_before": 150.0,
+              "strength_after": 160.0,
+              "power_after": 41067,
+              "power_before": 40910,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 370.0,
+              "sequence": 1,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 380.0,
+              "strength_before": 160.0,
+              "strength_after": 170.0,
+              "power_after": 41223,
+              "power_before": 41067,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 360.0,
+              "sequence": 2,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 370.0,
+              "strength_before": 170.0,
+              "strength_after": 180.0,
+              "power_after": 41378,
+              "power_before": 41223,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 350.0,
+              "sequence": 3,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 360.0,
+              "strength_before": 180.0,
+              "strength_after": 190.0,
+              "power_after": 41532,
+              "power_before": 41378,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 340.0,
+              "sequence": 4,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 350.0,
+              "strength_before": 190.0,
+              "strength_after": 200.0,
+              "power_after": 41686,
+              "power_before": 41532,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 330.0,
+              "sequence": 5,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 340.0,
+              "strength_before": 200.0,
+              "strength_after": 210.0,
+              "power_after": 41838,
+              "power_before": 41686,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 320.0,
+              "sequence": 6,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 330.0,
+              "strength_before": 210.0,
+              "strength_after": 220.0,
+              "power_after": 41989,
+              "power_before": 41838,
+              "solo_after": false,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            },
+            {
+              "amount": 10,
+              "points_after": 310.0,
+              "sequence": 7,
+              "button": 0,
+              "loaded_position": [
+                4523860,
+                -57,
+                5778191
+              ],
+              "points_before": 320.0,
+              "strength_before": 220.0,
+              "strength_after": 230.0,
+              "power_after": 42140,
+              "power_before": 41989,
+              "solo_after": true,
+              "other_native_state_and_owners_unchanged": true,
+              "native_tick": 221,
+              "solo_before": false
+            }
+          ],
+          "final": {
+            "solo_allowed": true,
+            "target_power": 21000,
+            "resources": {
+              "absorption": 0.0,
+              "xp": 0.0,
+              "saturation": 4.0,
+              "health": 114.4,
+              "level": 150.0,
+              "mana_balance": 19000.0,
+              "native_mana": 19000.0,
+              "food": 20,
+              "mana_capacity": 19000.0,
+              "previous_level": 150.0,
+              "max_health": 114.4,
+              "gold": 0.0
+            },
+            "power": 42140,
+            "stats": {
+              "intelligence": 180.0,
+              "speed": 150.0,
+              "perception": 150.0,
+              "durability": 150.0,
+              "strength": 230.0,
+              "vitality": 180.0
+            },
+            "gate_rank": 6,
+            "native_power_requirement": true,
+            "hunter_rank_score": 6,
+            "points": 310.0,
+            "national_level": false,
+            "native_gate_rank": 6,
+            "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+            "assessment_state": "PROVISIONAL"
+          },
+          "active_gate_after_native_entry": "e7c2090e-0c38-498a-af27-9eabed95246d",
+          "original_case": "huntersgates:alpha2_void_original_paid_authority_and_god_journey",
+          "planned_native_gallery_origin": [
+            37536,
+            80,
+            36000
+          ]
+        },
+        "native_ticks": 4142,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 13,
+        "original_paid_mana": 21280,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "One connected vulnerable Survival body must finish; no refill or resurrection: identity=void kind=DISCOVERY phase=1 tick=4142 health=0.0 mana=19000.0 current=null"
+      },
+      "native_exit_matches": [
+        "1"
+      ],
+      "originals": {
+        "prepared": {
+          "archive_entry": "alpha2-shared-monarch/void/20261212T022928771812Z-75128f71/prepared.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-void.prepared.original.json",
+          "bytes": 6911,
+          "sha256": "29b282b668738184b229760ed6b1d68d6e1f973154376e46b30d451be8a724e0"
+        },
+        "result": {
+          "archive_entry": "alpha2-shared-monarch/void/20261212T022928771812Z-75128f71/result.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-void.result.original.json",
+          "bytes": 7100,
+          "sha256": "818eb053d3db1b9f25a07ddd1b78d11e8d139a6e2dd1cc6c68f4100ff4ce9f37"
+        },
+        "console": {
+          "archive_entry": "alpha2-shared-monarch/void/20261212T022928771812Z-75128f71/console.original.log",
+          "path": "/tmp/alpha2-ci-review-original/998a690-void.console.original.log",
+          "bytes": 230817,
+          "sha256": "fe587d2036937dd23295c7b6eb3b3dfc39a1d9b82df9e8f9cf2db9587d9c612c"
+        },
+        "xml": {
+          "archive_entry": "alpha2-shared-monarch/void/20261212T022928771812Z-75128f71/runtime/gametest-results.xml",
+          "path": "/tmp/alpha2-ci-review-original/998a690-void.xml.original.xml",
+          "bytes": 653,
+          "sha256": "1f431b58b99af22acef922cd20f61014d4e189be745996f2741e03fba66b9e14"
+        },
+        "failure": {
+          "archive_entry": "alpha2-shared-monarch/void/20261212T022928771812Z-75128f71/runtime/shared-monarch-evidence/void/journey.failure.original.json",
+          "path": "/tmp/alpha2-ci-review-original/998a690-void.failure.original.json",
+          "bytes": 7679,
+          "sha256": "4e1a36c4176b2ac48db2fa5061906a622b8e49625779c9b44c3d0955a82493ae"
+        }
+      }
+    }
+  ],
+  "all_earned_journeys_qualified": false
+}

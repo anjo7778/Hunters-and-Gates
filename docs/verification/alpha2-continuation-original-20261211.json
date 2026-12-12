@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "acceptance": "failed-native-runs-preserved",
+  "full_alpha2_qualified": false,
+  "utility_runs": [
+    {
+      "source_commit": "695998b03b01da4f4de03e0c711ba8dbbbfea628",
+      "source_tree": "2150c98364a4a1c301c123f3c7d91288761dc583",
+      "native_process_exit": 1,
+      "status": "failed",
+      "cases": [
+        {
+          "name": "originalpaideyehasfivefinitevisibleobservationwindows",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "name": "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "name": "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "name": "paidbreakfreereleasesonlyitsoriginalresistedcontrol",
+          "status": "failed",
+          "message": "(2768310, -60, 2115357) Exactly one original native receipt is mandatory; root=darkness_1 receipts=0 mana_before=0.0 mana_after=0.0 native_clock=0"
+        },
+        {
+          "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+          "status": "passed",
+          "message": null
+        }
+      ],
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "original_xml_sha256": "b50c2b82f38c5f48554ae8a30706761c27ae70f433a7c3adbb057469fbaafc44",
+      "originals": [
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T221142259976Z-9763deb1/prepared.json",
+          "bytes": 7028,
+          "sha256": "4a47711cbc28d7d1ebc81d401ef1a448297704fb46063afb6ed28f29cf1e131d"
+        },
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T221142259976Z-9763deb1/result.json",
+          "bytes": 7247,
+          "sha256": "da44704b891f3413bb55914d7070d482d830f443b3ba1f94f19a73011d3901e3"
+        },
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T221142259976Z-9763deb1/runtime.original.tar.gz",
+          "bytes": 24648498,
+          "sha256": "0ef17c46eea28637360f29ff4b8adaee3c832ee4c4bb1950a344459d53a4c29b"
+        },
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T221142259976Z-9763deb1/runtime-archive-receipt.json",
+          "bytes": 23134,
+          "sha256": "49b59c961053ddf3f4c8ddcbacdb4abb80e5bfa2b058fdb029d094f4c2a9503a"
+        }
+      ]
+    },
+    {
+      "source_commit": "3becb85d86a152436b5c9996e58f26ad909743f7",
+      "source_tree": "9234606d02bdc430995ce20416d421f758512b06",
+      "native_process_exit": 1,
+      "status": "failed",
+      "cases": [
+        {
+          "name": "originalpaideyehasfivefinitevisibleobservationwindows",
+          "status": "failed",
+          "message": "(13439906, -60, -12151022) Only the actual visible front hostile is observed; wall and invisible bodies do not expose identity or invented resistance"
+        },
+        {
+          "name": "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "name": "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "name": "paidbreakfreereleasesonlyitsoriginalresistedcontrol",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+          "status": "passed",
+          "message": null
+        }
+      ],
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "original_xml_sha256": "bdf69262d32dee4daf91d32c9e48931bc1ea295eda7110d98658e70658e7cddc",
+      "originals": [
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T222029841029Z-d510a049/prepared.json",
+          "bytes": 7028,
+          "sha256": "962f4829710647c493cda89a62666a829c653a2c8d6535b5609e81c0d8541482"
+        },
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T222029841029Z-d510a049/result.json",
+          "bytes": 7247,
+          "sha256": "f09ab35b07a4d79133b7dc743f408ade692b987a9ed500fca6057334f05259b9"
+        },
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T222029841029Z-d510a049/runtime.original.tar.gz",
+          "bytes": 22464218,
+          "sha256": "7f33579c7c1805e41d470654c366196cf4cbeb61ea6e78012cf03ebeacae8616"
+        },
+        {
+          "path": "addon/build/alpha2-utility-diagnostics/20261211T222029841029Z-d510a049/runtime-archive-receipt.json",
+          "bytes": 23305,
+          "sha256": "60a261174a31fd61f232d0c756257c3563112ff569e5149bf584448167547aa4"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "These are source-bound controlled component/native input runs, not ordinary Survival or rendered Windows acceptance.",
+    "Separate 4/5 utility runs cannot be combined into a 5/5 pass.",
+    "An operating-system process exit of zero is not a passed journey if its native assertion result failed."
+  ],
+  "first_job_run": {
+    "source_commit": "5aca41476f043088dff287cf8260a598c70c78fa",
+    "run": "30ffdf42-4aff-4880-bd9c-3f2a68e46d16",
+    "status": "failed",
+    "failure": "java.lang.AssertionError: Original native job actor must remain an ordinary living survival body",
+    "host_processes": [
+      {
+        "stage": "seed",
+        "timed_out": false,
+        "pid": 7539,
+        "exit_code": 0,
+        "wall_seconds": 24.00797696399968,
+        "log_sha256": "a724e5e85e12a781b31e456acd0b4a693e6117db663fe7715f0673194c5fb5d4",
+        "native_player_sha256": "6a85ee63d12445c78c3ea37b6d365c32fbc6490bbe16a73c40796446d7ae9e11"
+      },
+      {
+        "stage": "adopted",
+        "timed_out": false,
+        "pid": 11390,
+        "exit_code": 0,
+        "wall_seconds": 151.9790796540001,
+        "log_sha256": "1c7036cc066b41587004a2da4b490628a9fc015ffaad394302cc36374dc9ddd1"
+      }
+    ],
+    "qualification_scope": "Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.",
+    "original_player_ticks": 2618,
+    "final_mana": 7650.0,
+    "last_live_originals": 30,
+    "paid_useful_outcomes": 106,
+    "paid_damage": 766.4180574417114,
+    "basic_inputs": 101,
+    "paid_class_projectile_inputs": 1,
+    "paid_domain_inputs": 10,
+    "igris_victory": false,
+    "six_chamber_completion": false,
+    "originals": [
+      {
+        "path": "addon/build/sans-ranged-journey-native-job/prepared-source.json",
+        "bytes": 1803143,
+        "sha256": "4b5bf0e11974a26fe88637c1bc7aae4ca64941814b94dba63fb697420e5accbb"
+      },
+      {
+        "path": "addon/build/sans-ranged-journey-native-job/seed-result.json",
+        "bytes": 2186,
+        "sha256": "aede8fe0099b8cc07263a81d94f17c374ee72d860f1e54cd090ee1f5a2313f70"
+      },
+      {
+        "path": "addon/build/sans-ranged-journey-native-job/adopted-result.json",
+        "bytes": 1670426,
+        "sha256": "e03adff819efae45c63020aff81a6d32bea1cc9ba0aa45420218f86e0c6aa760"
+      },
+      {
+        "path": "addon/build/sans-ranged-journey-native-job/host-result.json",
+        "bytes": 848,
+        "sha256": "76d55363ebecf3b34db2f3ae7513c8dc88773736d3f257e971bacb7e5c338ec0"
+      },
+      {
+        "path": "addon/build/sans-ranged-journey-native-job/seed-console.log",
+        "bytes": 65763,
+        "sha256": "a724e5e85e12a781b31e456acd0b4a693e6117db663fe7715f0673194c5fb5d4"
+      },
+      {
+        "path": "addon/build/sans-ranged-journey-native-job/adopted-console.log",
+        "bytes": 71462,
+        "sha256": "1c7036cc066b41587004a2da4b490628a9fc015ffaad394302cc36374dc9ddd1"
+      }
+    ]
+  }
+}

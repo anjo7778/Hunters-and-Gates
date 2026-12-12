@@ -36,7 +36,8 @@ public final class HunterClassAccess {
         var definition=PowerCatalog.get().abilities().get(ability);
         return definition!=null&&(role(actor).filter(r -> r.permits(ability)).isPresent()
                 ||HunterAdvancements.permits(actor,definition)
-                ||actor instanceof ServerPlayer p&&com.huntersandgates.families.sans.JudgmentHall.trialSkills(p).contains(ability));
+                ||actor instanceof ServerPlayer p&&(com.huntersandgates.families.sans.JudgmentHall.trialSkills(p).contains(ability)
+                    ||com.huntersandgates.families.sans.ranged.RangedJobTrial.trialSkills(p).contains(ability)));
     }
 
     public static boolean permitsFamily(LivingEntity actor, String family) {
@@ -64,10 +65,13 @@ public final class HunterClassAccess {
                 .filter(a->HunterAdvancements.supports(job,a)&&(!(actor instanceof ServerPlayer)
                         ||!com.huntersandgates.monarch.MonarchTechniques.npcOnly(a.id())))
                 .forEach(a->result.put(a.id(),a)));
-        if(actor instanceof ServerPlayer player)
-            for(String id:com.huntersandgates.families.sans.JudgmentHall.trialSkills(player)){
+        if(actor instanceof ServerPlayer player){
+            var temporary=new LinkedHashSet<>(com.huntersandgates.families.sans.JudgmentHall.trialSkills(player));
+            temporary.addAll(com.huntersandgates.families.sans.ranged.RangedJobTrial.trialSkills(player));
+            for(String id:temporary){
                 var ability=PowerCatalog.get().abilities().get(id);if(ability!=null)result.put(id,ability);
             }
+        }
         return java.util.List.copyOf(result.values());
     }
 
@@ -106,6 +110,7 @@ public final class HunterClassAccess {
             for(String name:offClassRunes)changed|=NativeHunterAccess.clearEquippedSkill(player,name);
         if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) return changed;
         for (var ability : skills(player)) {
+            if(!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(player,ability))continue;
             if(!com.huntersandgates.platform.PowerEvolution.canUse(player,ability))continue;
             if (NativeHunterAccess.learn(player, ability.name())) {
                 NativeHunterAccess.equipFirstFree(player, ability.name());

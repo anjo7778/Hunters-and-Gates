@@ -1,0 +1,313 @@
+{
+  "schema": "huntersgates.alpha2.native-fixture-correction.v1",
+  "status": "source_review_and_direct_compile_only_native_replay_pending",
+  "case": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+  "template": "huntersgates:formation_arena",
+  "original_failure": {
+    "workflow_run": 48900251104,
+    "job": 150389155345,
+    "artifact_id": 16583023870,
+    "artifact_name": "hunter-class-native-regressions-4f76d01a61d0a142ad77ca391a4c929d7379a80e-1",
+    "pr_merge_commit": "4f76d01a61d0a142ad77ca391a4c929d7379a80e",
+    "branch_head": "61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+    "tested_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+    "identical_local_tree_commit": "011c998037258a9abdfec9386b41f839f15cb948",
+    "full_inventory": 1291,
+    "passed": 1289,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "message": "The paid ordinary sources did not earn four confirmed mastery outcomes within 120 server ticks",
+    "arena_origin": [
+      3072006,
+      -60,
+      -7297125
+    ],
+    "files": {
+      "61e9fb3-native-class-regressions.original.zip": {
+        "bytes": 588807,
+        "sha256": "30b8cf6827a17e8997b350ca04cb56177f9f86c70e3f21210d565ea32878d4a3"
+      },
+      "61e9fb3-full-class.original.xml": {
+        "bytes": 157477,
+        "sha256": "910128a111b0e53b06a8821d8d14d1e8d442095c6947cd1a6c3ba8a2b414dcd4"
+      },
+      "61e9fb3-full-class.latest.original.log": {
+        "bytes": 2933089,
+        "sha256": "77f56aed64cccb845a7aa00a4e7352df85bb669e6c94b7c240bd0186b5b3d68f"
+      },
+      "61e9fb3-pr-merge.original.json": {
+        "bytes": 2703,
+        "sha256": "4d85d4ba269d292f43e4069c4c56758441ed27614ba82d12b0473cf6a80a39c1"
+      }
+    },
+    "mastery_diagnostics_log_line": 637,
+    "mastery_diagnostics": [
+      {
+        "world_tick": 296475,
+        "owner": "main",
+        "actor": [
+          3072008.5,
+          -58.0,
+          -7297123.5
+        ],
+        "original_target": [
+          3072008.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1022.0,
+        "distance": 4.0,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 18,
+        "ready": false
+      },
+      {
+        "world_tick": 296475,
+        "owner": "rival",
+        "actor": [
+          3072033.702791047,
+          -58.0,
+          -7297124.699999988
+        ],
+        "original_target": [
+          3072032.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1024.0,
+        "distance": 5.337293900313634,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 20,
+        "ready": false
+      },
+      {
+        "world_tick": 296495,
+        "owner": "main",
+        "actor": [
+          3072008.5,
+          -58.0,
+          -7297123.5
+        ],
+        "original_target": [
+          3072008.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1020.0,
+        "distance": 4.0,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 17,
+        "ready": false
+      },
+      {
+        "world_tick": 296495,
+        "owner": "rival",
+        "actor": [
+          3072035.7071079607,
+          -58.0,
+          -7297124.699999988
+        ],
+        "original_target": [
+          3072032.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1024.0,
+        "distance": 6.109463261832882,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 21,
+        "ready": false
+      },
+      {
+        "world_tick": 296515,
+        "owner": "main",
+        "actor": [
+          3072008.5,
+          -58.0,
+          -7297123.5
+        ],
+        "original_target": [
+          3072008.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1018.0,
+        "distance": 4.0,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 17,
+        "ready": false
+      },
+      {
+        "world_tick": 296515,
+        "owner": "rival",
+        "actor": [
+          3072037.699999988,
+          -58.0,
+          -7297124.699999988
+        ],
+        "original_target": [
+          3072032.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1024.0,
+        "distance": 7.353910507481355,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 23,
+        "ready": false
+      },
+      {
+        "world_tick": 296535,
+        "owner": "main",
+        "actor": [
+          3072008.5,
+          -58.0,
+          -7297123.5
+        ],
+        "original_target": [
+          3072008.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1016.0,
+        "distance": 4.0,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 17,
+        "ready": false
+      },
+      {
+        "world_tick": 296535,
+        "owner": "rival",
+        "actor": [
+          3072037.699999988,
+          -58.0,
+          -7297124.699999988
+        ],
+        "original_target": [
+          3072032.5,
+          -58.0,
+          -7297119.5
+        ],
+        "target_hp": 1024.0,
+        "distance": 7.353910507481355,
+        "admitted": true,
+        "target_valid": true,
+        "active": [
+          "ice_2"
+        ],
+        "fatigue": 23,
+        "ready": false
+      }
+    ]
+  },
+  "source_binding": {
+    "fixture_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchCombatGameTests.java",
+    "fixture_sha256_at_failure": "42944efdd3cb1f93c77c282997671b95b6ef01f8c3b4adb7ab0da6d5d3b29fac",
+    "fixture_sha256_after_correction": "ce187800cfe70a7eb921eae491b6a7c592ff6ab8f26c0e5bf9a9c8c82befab4b",
+    "pinned_native_jar": "SLHS-1.0.11.jar",
+    "pinned_native_jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "pinned_movement_class_sha256": "068aaf60290f2b539bfc2ec8f09d3f4654a7b6391c8d331c6b3ca01fb7a90f90",
+    "ordinary_source": "ice_2",
+    "radius": 5,
+    "damage": 2,
+    "pulse_ticks": 20,
+    "duration_ticks": 120,
+    "cooldown_ticks": 160,
+    "runtime_center": "PowerRuntime.tick calls area(actor, state.spec, actor.position(), state.lease); area excludes target position distance-squared greater than radius-squared.",
+    "native_movement": "Pinned HunterCombatMovementManager selects RETREAT for a Mage target below its eight-block backline minimum; native movement methods also write direct delta movement. A zero base movement attribute and future skill-decision timestamp are not physical confinement.",
+    "observation_limit": "The original log proves actor drift and missed range, but does not identify the exact native movement branch responsible for each step. No cross-case interference is inferred."
+  },
+  "correction": {
+    "scope": "Only Frost Encounter pre-play fixture geometry and exact owned terrain restoration; no production file changes.",
+    "geometry": "Both original caster poses receive one-block-high stone boundary walls, a roof two blocks above original feet, and actual floor support. The existing body remains inside a clear one-cell interior; the eye ray to the unchanged original four-block target is asserted clear.",
+    "placement_budget": "At most18 recorded block states per caster,36 total; all inside the original32x16x32 arena, already loaded, and free of block entities.",
+    "phase": "Before every paid source; requires combatSkillsUsed0, no active source, and the original native Mage identity.",
+    "cleanup": "Every replaced BlockState is retained before placement and restored before releasing owned forced chunks. Nested finally blocks retain the original policy restoration.",
+    "unchanged": [
+      "all3 existing GameTest annotations and identities",
+      "340-tick outer case timeout",
+      "120-tick ordinary-outcome deadline",
+      "four real paid outcomes per original caster and target",
+      "original native XP award and exact level81/xp0/Master guards",
+      "original fatigue, cooldowns, target HP and native actor inputs",
+      "native AI and collision/physics",
+      "all sovereign ownership, claim, bystander, resource and cleanup assertions",
+      "Iron Encounter geometry and behavior"
+    ]
+  },
+  "verification": {
+    "direct_javac": {
+      "release": 21,
+      "heap_mib": 192,
+      "annotation_processing": false,
+      "empty_sourcepath": true,
+      "exit_code": 0,
+      "class_files": 4,
+      "native_execution": false
+    },
+    "geometry_review": {
+      "both18_block_sets_fit_original_arena": true,
+      "body_height_guard": ">1 and fits original two-block interior",
+      "conservative_max_target_distance_for_enclosed_interior": 4.636809247747852,
+      "original_radius": 5
+    },
+    "source_preservation": {
+      "annotations_unchanged": 3,
+      "unchanged_original_method_bodies": [
+        "awaitConfirmedMastery",
+        "fixture",
+        "outcome",
+        "qualify",
+        "castSovereign",
+        "rejectedSovereign",
+        "manifest",
+        "changeModes",
+        "restoreUnchangedProfile",
+        "finish"
+      ]
+    },
+    "gradle_launched": false,
+    "new_native_acceptance_claim": false,
+    "limitations": "Direct compilation and geometric/source review do not establish a corrected native pass. Both the original full1291 failure and this fixture correction require honest separate reporting.",
+    "independent_review": {
+      "reviewer": "candidate_review",
+      "scope": "Read-only candidate diff, original61e evidence, range/LOS/body confinement, later sovereign/bystander phases and cleanup",
+      "result": "No blocking issue found",
+      "native_pass_claim": false
+    },
+    "root_source_compatibility": {
+      "root_commit": "d2bb6f9e9fd8ee0d7298aa117130b3f12362fb5f",
+      "fixture_preimage_equal": true,
+      "original_011_tested_fixture_equal": true
+    }
+  }
+}

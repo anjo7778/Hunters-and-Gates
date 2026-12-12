@@ -396,10 +396,25 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"A qualified Sans opens a real native laboratory session");
             fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
             String id="sans_battle_trance";double before=net.solocraft.api.HunterMana.current(actor.player);int[] joined={0};
+            double[] externalRemainder={Double.NaN};
             java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> listener=event->{
                 if(event.getEntity() instanceof com.huntersandgates.families.sans.SansStanceController stance&&stance.ownedBy(actor.player)){
                     joined[0]++;
-                    if(drain)helper.assertTrue(net.solocraft.api.HunterMana.spend(actor.player,(int)net.solocraft.api.HunterMana.current(actor.player)),"The join callback spends the real remaining native reserve");
+                    if(drain){
+                        double reserve=net.solocraft.api.HunterMana.current(actor.player);
+                        helper.assertTrue(Double.isFinite(reserve)&&reserve>=1&&reserve<=Integer.MAX_VALUE,
+                                "The original native reserve supports one positive integer withdrawal");
+                        int debit=(int)reserve;externalRemainder[0]=reserve-debit;
+                        // The pinned native API takes an integer while its bank
+                        // is a double. Preserve its exact subtraction result;
+                        // only this fixture's one-ULP maximum-mana residue is
+                        // permitted, not a general tolerance for unpaid mana.
+                        helper.assertTrue(externalRemainder[0]>=0&&externalRemainder[0]<=Math.ulp(reserve),
+                                "The declared reserve differs from its integer withdrawal by at most one original bank ULP");
+                        helper.assertTrue(net.solocraft.api.HunterMana.spend(actor.player,debit)
+                                        &&Double.compare(net.solocraft.api.HunterMana.current(actor.player),externalRemainder[0])==0,
+                                "The join callback performs the exact native integer withdrawal without rounding or erasing its remainder");
+                    }
                 }
             };
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,listener);
@@ -409,7 +424,7 @@ public final class NativeSocietyCityLifeGameTests {
             var sources=fixture.level.getEntitiesOfClass(com.huntersandgates.families.sans.SansStanceController.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
             boolean cooldown=net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id);
             helper.assertTrue(joined[0]==1,"The actual native cast attempts exactly one counted stance admission");
-            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown; mana="+net.solocraft.api.HunterMana.current(actor.player)
+            if(drain)helper.assertTrue(Double.compare(net.solocraft.api.HunterMana.current(actor.player),externalRemainder[0])==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the exact external subtraction and leaves no stance or cast cooldown; mana="+net.solocraft.api.HunterMana.current(actor.player)
                     +", before="+before+", sources="+sources.stream().map(e->e.getUUID()+":removed="+e.isRemoved()+":pending="+e.pendingFunding()+":active="+e.fundedActive()).toList()
                     +", cooldown="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
             else helper.assertTrue(sources.size()==1&&cooldown&&Math.abs(net.solocraft.api.HunterMana.current(actor.player)-(before-Math.ceil(net.solocraft.api.HunterMana.maximum(actor.player)*.1)))<.001,"One funded stance pays its exact native ten-percent price before cooldown and laboratory evidence");

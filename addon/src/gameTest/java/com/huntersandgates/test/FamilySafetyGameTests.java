@@ -281,9 +281,25 @@ public final class FamilySafetyGameTests {
         owner.hurt(owner.damageSources().generic(),10000);
         h.assertTrue(owner.isAlive()&&owner.getHealth()==1&&!com.huntersandgates.equipment.SoulAnchorWard.armed(owner),
                 "The real otherwise-lethal native hit spends its single armed source and restores exactly one health");
-        owner.invulnerableTime=0;owner.hurt(owner.damageSources().generic(),10000);
-        h.assertTrue(!owner.isAlive()&&anchor.remaining(owner.getMainHandItem())==1,
+        var charged=owner.getMainHandItem().copy();
+        var drops=new ArrayList<net.minecraft.world.entity.item.ItemEntity>();
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDropsEvent> observeDrops=event->{
+            if(event.getEntity()==owner)drops.addAll(event.getDrops());
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.event.entity.living.LivingDropsEvent.class,observeDrops);
+        try{owner.invulnerableTime=0;owner.hurt(owner.damageSources().generic(),10000);}
+        finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observeDrops);}
+        // Native death empties the hand when keepInventory is false. Follow the
+        // actual charged item through that death transaction instead of reading
+        // an empty equipment slot as if it had consumed another artifact charge.
+        var remaining=h.getLevel().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY)
+                ?List.of(owner.getMainHandItem()):drops.stream().map(net.minecraft.world.entity.item.ItemEntity::getItem)
+                    .filter(stack->stack.is(anchor.item())).toList();
+        h.assertTrue(!owner.isAlive()&&remaining.size()==1&&anchor.remaining(remaining.getFirst())==1
+                        &&net.minecraft.world.item.ItemStack.isSameItemSameComponents(charged,remaining.getFirst()),
                 "The spent source cannot automatically resurrect again or silently spend another item charge");
+        drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
         h.succeed();
     }
 
@@ -371,7 +387,13 @@ public final class FamilySafetyGameTests {
     @GameTest(template="empty",timeoutTicks=100) public static void nativeNpcAutonomouslyCastsWithoutPlayerMana(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.fromId("fire").orElseThrow());
-        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);fixture.target.setHealth(500);fixture.allowNativeDecisions();
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);fixture.target.setHealth(500);
+        // This case observes offensive casts within fifty ticks. A random native
+        // Mage can legitimately spend that window on its own support/escape;
+        // use the same declared support deadlines as the existing offensive
+        // decision case, leaving selection, movement and payment to native AI.
+        var nativeSupport=fixture.holdNativeSupportUntil(h.getLevel().getGameTime()+51); // Includes the observation tick itself.
+        fixture.allowNativeDecisions();
         h.runAfterDelay(50,()->{try{
             var state=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
             var mage=com.huntersandgates.classes.HunterClassAccess.role(fixture.hunter).orElseThrow();
@@ -380,6 +402,9 @@ public final class FamilySafetyGameTests {
             h.assertTrue(paidClass&&fixture.target.getHealth()<500&&fixture.fatigue()>0,
                     "The actual native Mage chooses its own class skill and produces real attributed damage, saved deadlines and fatigue within the original fifty ticks; "
                             +"health="+fixture.target.getHealth()+", state="+state+fixture.diagnostic("fire_1"));
+            h.assertTrue(nativeSupport.entrySet().stream().allMatch(entry->
+                            fixture.hunter.getPersistentData().getLong(entry.getKey())==entry.getValue()),
+                    "Autonomous offensive selection preserves every declared original native support deadline");
             h.succeed();
         }finally{fixture.close();}});
     }

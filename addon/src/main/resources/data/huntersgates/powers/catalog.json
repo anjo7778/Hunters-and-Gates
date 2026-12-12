@@ -8893,6 +8893,26 @@
       ]
     },
     {
+      "id": "sans_awakened_eye",
+      "family": "sans",
+      "name": "Awakened Eye of Judgment",
+      "summary": "Pay for a finite observation of visible threats and earned combat information.",
+      "detail": "Adopted ranged worlds only after the completed native Judgment Job. Prepays at most five bounded visible observations over 100 ticks; no hidden identity or stat reveal. Ordinary Mana Sense stays free.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:ranged_utility",
+          "mode": "eye",
+          "range": 16,
+          "duration_ticks": 100
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
       "id": "sans_battle_trance",
       "family": "sans",
       "name": "Battle Trance",
@@ -9513,6 +9533,26 @@
           "radius": 0
         }
       ]
+    },
+    {
+      "id": "sans_sovereign_break_free",
+      "family": "sans",
+      "name": "Sovereign Break-Free",
+      "summary": "Pay to contest one observed supported native restraint.",
+      "detail": "Adopted ranged worlds only after the completed native Judgment Job. The original native control and resistance are checked before payment and again at release. Only that exact source is restored; suppression and unrelated effects remain intact.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:ranged_utility",
+          "mode": "break_free",
+          "range": 4,
+          "duration_ticks": 2
+        }
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "sans_spatial_exchange",

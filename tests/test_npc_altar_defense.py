@@ -37,7 +37,85 @@ def defense_record():
     return row
 
 
+def boundary_defense_record():
+    """Actual c4 overlap geometry; synthetic provenance is only a validator control."""
+    row = defense_record()
+    for name in ("first_attack", "last_attack"):
+        attack = row["native_altar_defense"][name]
+        attack["player_bounds"] = [4050, 97, 3984.403056471632, 4050.600000023842, 98.79999995231628, 3985.003056495474]
+        attack["target_bounds"] = [4050.17591547966, 97, 3984.88748057285, 4053, 100.13787174224854, 3987.71156509319]
+        attack["native_target_guard"].update(
+            same_lair=False, position=[4051.58795773983, 97, 3986.29952283302],
+            outside_lair_stationary_defense=True, original_player_exact_loaded=True, original_player_body_in_lair=True,
+            origin_marker_in_original_lair=True, original_lair_encounter=True, native_origin_body_bound=True,
+            original_runtime_factory_body=True,
+            origin_encounter="r10:lair_adds:lair_adds_wave", native_encounter="r10:lair_adds:lair_adds_wave",
+            origin_marker="lair_0_0", native_marker="lair_0_0", tracked_original_uuid=True, encounter_present=True,
+            original_lair_boundary={"min": [4036, 96, 3955], "max": [4066, 109, 3985], "origin_marker": [4051, 97, 3970]})
+    return row
+
+
 class StationaryAltarDefenseTests(unittest.TestCase):
+    def test_recorded_overlap_can_defend_without_relabelling_outside_centre(self):
+        row = boundary_defense_record()
+        self.assertEqual(verify_evidence(row), row)
+        self.assertFalse(row["native_altar_defense"]["last_attack"]["native_target_guard"]["same_lair"])
+
+    def test_boundary_exception_requires_each_original_actor_and_lair_guard(self):
+        for key, value in (("outside_lair_stationary_defense", False), ("original_player_exact_loaded", False),
+                           ("original_player_body_in_lair", False), ("origin_marker_in_original_lair", False),
+                           ("original_lair_encounter", False), ("native_origin_body_bound", False),
+                           ("original_runtime_factory_body", False),
+                           ("tracked_original_uuid", False), ("encounter_present", False),
+                           ("native_encounter", "r9:hallway"), ("native_marker", "borrowed_marker"),
+                           ("position", [4051.5, 97, 3985.5])):
+            row = boundary_defense_record()
+            for name in ("first_attack", "last_attack"):
+                row["native_altar_defense"][name]["native_target_guard"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_evidence(row)
+
+    def test_boundary_exception_recomputes_room_overlap_and_origin_geometry(self):
+        for kind in ("player_outside", "hallway_marker", "merely_adjacent"):
+            row = boundary_defense_record()
+            for name in ("first_attack", "last_attack"):
+                attack = row["native_altar_defense"][name]
+                if kind == "player_outside":
+                    attack["player_bounds"][5] = 3986.001
+                elif kind == "hallway_marker":
+                    attack["native_target_guard"]["original_lair_boundary"]["origin_marker"][2] = 3986
+                else:
+                    attack["target_bounds"][0] = attack["player_bounds"][3]
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                verify_evidence(row)
+
+    def test_boundary_defense_still_requires_original_native_attack_guards(self):
+        for key, value in (("native_reach", False), ("line_of_sight", False),
+                           ("native_selected_original_target", False), ("native_attack_strength", .9),
+                           ("stationary_player_and_unchanged_finder", False), ("reward_ledgers_unchanged", False)):
+            row = boundary_defense_record()
+            for name in ("first_attack", "last_attack"):
+                row["native_altar_defense"][name][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_evidence(row)
+
+    def test_boundary_add_needs_exact_original_successful_insertion_chain(self):
+        row = boundary_defense_record()
+        for name in ("first_attack", "last_attack"):
+            guard = row["native_altar_defense"][name]["native_target_guard"]
+            guard.update(origin_kind="observed_original_native_add", native_runtime_spawn=False, native_ability_add=True,
+                         native_instance="", native_encounter="", native_marker="", tracked_original_uuid=False,
+                         original_runtime_factory_body=False)
+            guard["native_spawn_witness"].update(observed=True, successful_original_insertion_observed=True,
+                                                exact_child_reference=True, original_insertion_outcome="returned_true")
+        self.assertEqual(verify_evidence(row), row)
+        for key in ("observed", "successful_original_insertion_observed", "exact_child_reference"):
+            changed = copy.deepcopy(row)
+            for name in ("first_attack", "last_attack"):
+                changed["native_altar_defense"][name]["native_target_guard"]["native_spawn_witness"][key] = False
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_evidence(changed)
+
     def test_native_encounter_role_is_required_for_both_real_actor_kinds(self):
         for key, value in (("boss_native_role", False), ("boss_player_authorized", False),
                            ("boss_npc_authorized", False), ("normal_native_role", True),

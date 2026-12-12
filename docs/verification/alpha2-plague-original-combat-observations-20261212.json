@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "diagnostic_candidate_no_native_replay",
+  "scope": "Preserve original Plague Discovery input, lesson and physical-body observations without altering native play or qualifying a journey.",
+  "base_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+  "original_failure": {
+    "source_commit": "505cf8d6c3d8acc85c62c65bacb5a1a48c5a1ef2",
+    "source_tree": "8738a9b9004118513e66cb0a62561d82a5532344",
+    "run": "addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811",
+    "result_sha256": "bb32142df8c90242b279423990b12f2404db2618161533d5878159adc8de5b08",
+    "console_sha256": "9703cb1caba8515dfebbb6c7b66c34444245b6a8c9dd88bc36c2e1ff0a6c9524",
+    "xml_sha256": "32c5a7bed17aeee50e616f758b830b74c08205a90ca7f9e603b6ff1d16063e02",
+    "positive_failure_sha256": "8424fd1ee171e6278b4dacae0c12f9845a3d94740856401e2e03daa1abbe550b",
+    "original_cases": 4,
+    "passes": 1,
+    "failures": 3,
+    "java_exit": 3,
+    "gradle_launcher_exit": 1,
+    "positive_actor": "33abd76c-7830-4211-949f-e4b6270b5fee",
+    "positive_attempt": "a078fe57-baa5-4656-8eb1-b6d56a0c4bcb",
+    "positive_instance": "0cd8e23c-94b0-48f2-9942-533401c216b0",
+    "positive_failure_actor_tick": 662,
+    "original_paid_casts": 3,
+    "original_paid_mana": 5130,
+    "completed_discovery_lessons": 1,
+    "required_discovery_lessons": 2,
+    "actual_failure": "The authored mechanic sequence expired. Retry with the original techniques ready.",
+    "required_missing_outcome": "An actual paid Plague Brood SUMMON_ASSIST on the same original target as the first completed INFECTION lesson, within the unchanged 600-tick maximum gap.",
+    "not_the_discovery_requirement": "The later-stage INFECTION_SPREAD lesson is not this failing second goal.",
+    "evidence_limit": "The original failure JSON retains cast count and total mana only. Session.useful is transient; its failed saved checkpoint has useful=[]. The exact first infected target, individual paid receipts and original live brood positions cannot be recovered from these artifacts. Final absence of temporary summons follows cleanup and does not prove that paid admission failed.",
+    "other_case_limit": "Both original fatal-negative drivers completed their two lessons but timed out before reaching their intended original-boss adversarial input. They do not qualify the unpaid-fatal assertions."
+  },
+  "observations_added": {
+    "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+    "scope": "Only Plague Discovery produces this diagnostic artifact, including its two original fatal-negative component owners.",
+    "original_values_reused": [
+      "The unchanged combat controller's already returned authority observation, immutable lesson list, original target list and selected original target.",
+      "Existing native cast receipt objects, serialized only as event/actor/world/root/world-clock/payment primitives.",
+      "The existing manifestation query's actual result, with its observation age.",
+      "The original melee input-spacing, native reach and native sight decisions, evaluated once each in their original short-circuit order."
+    ],
+    "additional_pure_reads": [
+      "Actual body UUID/type/world/position/chunk, health/absorption, tickCount/hurtTime/invulnerableTime, AI/physics flags and loaded exact-body lookup.",
+      "Native PlayerList simulation/view distance and ServerLevel.isPositionEntityTicking; getChunkNow never creates or forces a chunk.",
+      "Native attack recharge and before/after target health around the one unchanged original Player.attack call.",
+      "A loaded entity lookup within 32 blocks, aborted at its 129th root, retaining at most eight bodies bearing this actor's temporary-summon tags. These are explicitly candidates, not paid-lease or outcome proof.",
+      "The GameTest reads Entity's already-existing nullable persistentData field locally. It never invokes Entity.getPersistentData(), whose pinned implementation allocates missing metadata. Reflection unavailability is explicit and supplies no tag proof."
+    ],
+    "bounds": {
+      "progress_sample_minimum_ticks": 20,
+      "first_samples_retained": 8,
+      "latest_samples_retained": 8,
+      "additional_terminal_sample": "Before owned fixture cleanup only while still in Discovery; it uses the same 16-sample storage bound.",
+      "targets_per_sample": 8,
+      "lessons_per_sample": 8,
+      "loaded_roots_per_probe": 129,
+      "summon_tag_candidates_per_sample": 8,
+      "paid_receipts_retained": "First eight and last eight; truncation and original total count are explicit.",
+      "new_diagnostic_file_maximum_bytes": 196608,
+      "original_failure_json_maximum_bytes_unchanged": 65536
+    },
+    "output": "One CREATE_NEW combat-<exact-original-case>.original.json under the existing identity evidence directory, before owned cleanup. It explicitly sets combined_journey_qualified=false.",
+    "failures": "Diagnostic runtime/IO errors are reported without changing the original native result or bypassing cleanup."
+  },
+  "preserved": [
+    "Every original case identity, template, setup delay, native input and resource allocation.",
+    "The 8-tick cast spacing, 20-tick melee spacing, original cooldowns, native damage/AI/physics, same-target requirement and original 600/18000/72000/89000/90000-tick and 35-minute bounds.",
+    "No extra target predicate, LOS/interaction query, permission/portfolio/lease getter, cast, hurt, movement, production observer capability, chunk load/ticket or state write.",
+    "The exact original actor, instance, original enemies, paid fatal source and saved return requirements."
+  ],
+  "verification": {
+    "candidate_java_sha256": "377ab5fe58869ddb4ff65428ae7c847abc7493e7b78ec5b5e2bdb496aee021cd",
+    "direct_javac": "JDK 21, --release 21, -proc:none, -J-Xmx192m, prepared pinned classpath, explicit Journey source only: passed, five class files.",
+    "independent_review": "candidate_review found no blocker in original input/query order, getter purity including nullable existing-NBT reads, loaded-only abortable scanning, finite storage/output, source identity or cleanup. Native cause remains replay-pending.",
+    "gradle_launched": false,
+    "native_launched": false,
+    "native_failure_cause_proved_by_this_patch": false,
+    "native_success_claimed": false
+  }
+}

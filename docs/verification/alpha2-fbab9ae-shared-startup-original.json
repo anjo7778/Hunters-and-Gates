@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "source_commit": "fbab9aef86fde44087871bd4ad9bc1a21cfe664d",
+  "source_tree": "234190aa06e84a6afefb82794f8e49c59260b774",
+  "status": "failed-native-startup",
+  "native_tests_started": false,
+  "passed_cases": 0,
+  "native_journey_qualified": false,
+  "gradle_process_exit": 0,
+  "cause": "NativeGodFrostGuardianMixin named local capture could not find guardian. Production class has type frames but no debug LocalVariableTable. Native mod loading failed before GameTest discovery.",
+  "candidate_correction": "Capture the one live FrostConstructEntity by type ordinal 0, retaining require=1/allow=1 and every original custody check. Native startup replay still required.",
+  "originals": [
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T225546799842Z-ddf23c54/prepared.json",
+      "size": 5971,
+      "sha256": "51e5b8539bcb762d191a1dae51a592630f3307801474ae11fc9201cc66de98f6"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T225546799842Z-ddf23c54/result.json",
+      "size": 6281,
+      "sha256": "07b42e40091986b1a7170f83b6e47818795726ea59d9e8b85cd4750231a30e59"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T225546799842Z-ddf23c54/console.original.log",
+      "size": 51188,
+      "sha256": "9e18ed9e65098af984a32ad175720c7beb643b413a872927cba428936d128129"
+    }
+  ]
+}

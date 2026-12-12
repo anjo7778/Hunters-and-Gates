@@ -10,6 +10,44 @@ from verify_god_acquisition import require, integer, exact_uuid
 SCOPE = "original_native_stationary_altar_defense"
 
 
+def verify_stationary_boundary(guard: dict, player_bounds: list) -> None:
+    """Outside-centre admission is limited to actual overlap from this same lair."""
+    require(type(guard.get("same_lair")) is bool, "Missing actual target-centre room result")
+    if guard["same_lair"]:
+        require(guard.get("outside_lair_stationary_defense", False) is False,
+                "An inside-centre target cannot be relabelled as outside-centre defense")
+        return
+    for key in ("outside_lair_stationary_defense", "original_player_exact_loaded", "original_player_body_in_lair",
+                "origin_marker_in_original_lair", "original_lair_encounter", "native_origin_body_bound"):
+        require(guard.get(key) is True, "Missing exact original boundary-defense guard: " + key)
+    for key in ("origin_encounter", "origin_marker"):
+        require(type(guard.get(key)) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", guard[key]) is not None,
+                "Boundary defense requires the exact original encounter and marker")
+    boundary = guard.get("original_lair_boundary")
+    require(type(boundary) is dict, "Missing original lair boundary for stationary defense")
+    for key in ("min", "max", "origin_marker"):
+        value = boundary.get(key)
+        require(type(value) is list and len(value) == 3 and all(type(v) is int for v in value),
+                "Boundary defense needs actual original room and marker block coordinates")
+    low, high = boundary["min"], boundary["max"]
+    require(all(low[i] <= high[i] for i in range(3)), "Invalid original lair boundary")
+    require(all(low[i] <= player_bounds[i] and player_bounds[i + 3] <= high[i] + 1 for i in range(3)),
+            "The whole original entrant body must remain in its lair")
+    require(all(low[i] <= boundary["origin_marker"][i] <= high[i] for i in range(3)),
+            "A hallway origin cannot authorize outside-centre altar defense")
+    position = guard.get("position")
+    require(type(position) is list and len(position) == 3
+            and all(type(v) in (int, float) and math.isfinite(v) for v in position)
+            and not all(low[i] <= position[i] < high[i] + 1 for i in range(3)),
+            "Boundary defense must retain the actual outside target centre")
+    if guard.get("origin_kind") == "native_runtime_spawn":
+        require(guard.get("original_runtime_factory_body") is True
+                and guard.get("tracked_original_uuid") is True and guard.get("encounter_present") is True
+                and guard.get("origin_encounter") == guard.get("native_encounter")
+                and guard.get("origin_marker") == guard.get("native_marker"),
+                "An outside-centre runtime body must retain its exact native factory body, tracking and origin")
+
+
 def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str, encounter: str) -> None:
     require(type(data) is dict and data.get("schema") == 1 and data.get("scope") == SCOPE
             and data.get("fresh_world_run") == world and data.get("full_acceptance") is False,
@@ -120,8 +158,9 @@ def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str, en
                 and guard.get("origin_instance") == instance and guard.get("post_boss") is False,
                 "Stationary defense must bind a native same-instance nonboss before discovery")
         for key in ("pre_boss_altar_defense", "overlaps_original_player", "instance_matches", "origin_encounter_present",
-                    "origin_marker_unique", "nonboss", "alive", "exact_loaded", "entity_ticking", "same_lair", "native_hostile"):
+                    "origin_marker_unique", "nonboss", "alive", "exact_loaded", "entity_ticking", "native_hostile"):
             require(guard.get(key) is True, "Missing original stationary-defense target guard: " + key)
+        verify_stationary_boundary(guard, bounds[0])
         witness = guard.get("native_spawn_witness")
         require(type(witness) is dict and witness.get("scope_healthy") is True
                 and witness.get("overflowed") is False and witness.get("observer_errors") == 0,

@@ -380,6 +380,20 @@
           "role": "mobility",
           "status": "registered_pending_full_family_acceptance",
           "registered_id": "sans_infinite_corridor"
+        },
+        {
+          "name": "Awakened Eye of Judgment",
+          "mastery": "beginner",
+          "role": "utility",
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_awakened_eye"
+        },
+        {
+          "name": "Sovereign Break-Free",
+          "mastery": "beginner",
+          "role": "utility",
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_sovereign_break_free"
         }
       ],
       "weaknesses_and_limits": "Warm-up, occlusion, mana reserves and simultaneous node budgets matter; stationary victims evade blue-bone damage; dodges require a loaded collision-safe destination.",
@@ -459,7 +473,9 @@
         "sans_dimensional_shortcut",
         "sans_infinite_corridor",
         "monarch_judgment_domain",
-        "monarch_judgment_manifestation"
+        "monarch_judgment_manifestation",
+        "sans_awakened_eye",
+        "sans_sovereign_break_free"
       ],
       "authority_eligible": true,
       "fusion_paths": [

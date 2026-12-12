@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "scope": "Narrow native shared Monarch pilot input-order correction; source evidence only, native replay pending.",
+  "candidate_base": {
+    "commit": "0929ac1b377bc03e6fc612f7027965966a1f6f7e",
+    "tree": "a4680ed3b67dcc4bb7c4315d96c9a370b4475d0d",
+    "includes_all_identity_discovery_diagnostics_commit": "6d58804"
+  },
+  "candidate": {
+    "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+    "before_sha256": "7ae4c46c0324b74fd8b8fdac8d8efeea1e762f8868a242ec979e240b8a3eb913",
+    "after_sha256": "4f4052521bee54d8fa3b19522b4ea28987175af12ff9ce1921158165d34a1173",
+    "change": "Retain one original attack and one original swing, in the ordinary attack-then-swing order. Read strength before both inputs.",
+    "original_spacing_ticks": 20,
+    "original_reach_and_sight_guards_preserved": true,
+    "all_other_source_bytes_preserved_except_exact_order_and_two_comment_lines": true
+  },
+  "pinned_source_archive": {
+    "path": "/workspace/scratch/0f26b1b4b17d/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_0acb08d9414cea742306e77b2086b732d25ceb5f_output.zip",
+    "bytes": 9400903,
+    "sha256": "8fb19ff3c246ba07843cad5210d0c337ce506ec3108bd2be9ba9eecbeca2db57",
+    "members": [
+      {
+        "member": "net/minecraft/server/level/ServerPlayer.java",
+        "bytes": 92555,
+        "sha256": "8e0aef1d589ae453b70ff98d6c8be37fd80c4f9480a68c468a0876c25f2ca969",
+        "finding": "ServerPlayer.swing calls the original animation then resets attackStrengthTicker.",
+        "snippets": [
+          {
+            "first_line": 1746,
+            "last_line": 1750,
+            "text": "    @Override\n    public void swing(InteractionHand p_9031_) {\n        super.swing(p_9031_);\n        this.resetAttackStrengthTicker();\n    }"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/entity/player/Player.java",
+        "bytes": 93155,
+        "sha256": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+        "finding": "The original attack reads current strength to scale damage, and resets its charge only after the attack sequence.",
+        "snippets": [
+          {
+            "first_line": 1183,
+            "last_line": 1193,
+            "text": "    public void attack(Entity p_36347_) {\n        if (!net.neoforged.neoforge.common.CommonHooks.onPlayerAttackTarget(this, p_36347_)) return;\n        if (p_36347_.isAttackable()) {\n            if (!p_36347_.skipAttackInteraction(this)) {\n                float f = this.isAutoSpinAttack() ? this.autoSpinAttackDmg : (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);\n                ItemStack itemstack = this.getWeaponItem();\n                DamageSource damagesource = this.damageSources().playerAttack(this);\n                float f1 = this.getEnchantedDamage(p_36347_, f, damagesource) - f;\n                float f2 = this.getAttackStrengthScale(0.5F);\n                f *= 0.2F + f2 * f2 * 0.8F;\n                f1 *= f2;"
+          },
+          {
+            "first_line": 1374,
+            "last_line": 1377,
+            "text": "                }\n                this.resetAttackStrengthTicker(); // FORGE: Moved from beginning of attack() so that getAttackStrengthScale() returns an accurate value during all attack events\n            }\n        }"
+          },
+          {
+            "first_line": 2038,
+            "last_line": 2048,
+            "text": "    public float getCurrentItemAttackStrengthDelay() {\n        return (float)(1.0 / this.getAttributeValue(Attributes.ATTACK_SPEED) * 20.0);\n    }\n\n    public float getAttackStrengthScale(float p_36404_) {\n        return Mth.clamp(((float)this.attackStrengthTicker + p_36404_) / this.getCurrentItemAttackStrengthDelay(), 0.0F, 1.0F);\n    }\n\n    public void resetAttackStrengthTicker() {\n        this.attackStrengthTicker = 0;\n    }"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/client/Minecraft.java",
+        "bytes": 129073,
+        "sha256": "10bb994d90796f512da38ace6b1cc0255fbadbd0677c4af3f9d54f76dacf7fae",
+        "finding": "The ordinary entity click invokes the attack before the later swing.",
+        "snippets": [
+          {
+            "first_line": 1667,
+            "last_line": 1673,
+            "text": "                boolean flag = false;\n                var inputEvent = net.neoforged.neoforge.client.ClientHooks.onClickInput(0, this.options.keyAttack, InteractionHand.MAIN_HAND);\n                if (!inputEvent.isCanceled())\n                switch (this.hitResult.getType()) {\n                    case ENTITY:\n                        this.gameMode.attack(this.player, ((EntityHitResult)this.hitResult).getEntity());\n                        break;"
+          },
+          {
+            "first_line": 1689,
+            "last_line": 1695,
+            "text": "                        this.player.resetAttackStrengthTicker();\n                        net.neoforged.neoforge.common.CommonHooks.onEmptyLeftClick(this.player);\n                }\n\n                if (inputEvent.shouldSwingHand())\n                this.player.swing(InteractionHand.MAIN_HAND);\n                return flag;"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/client/multiplayer/MultiPlayerGameMode.java",
+        "bytes": 27588,
+        "sha256": "f92ae7b5357b1ac7dc5d5e2e0293d9ff754b929db9b1c79f5febd21db09ea863",
+        "finding": "The ordinary attack input sends ServerboundInteractPacket before client prediction.",
+        "snippets": [
+          {
+            "first_line": 412,
+            "last_line": 419,
+            "text": "    public void attack(Player p_105224_, Entity p_105225_) {\n        this.ensureHasSentCarriedItem();\n        this.connection.send(ServerboundInteractPacket.createAttackPacket(p_105225_, p_105224_.isShiftKeyDown()));\n        if (this.localPlayerMode != GameType.SPECTATOR) {\n            p_105224_.attack(p_105225_);\n            p_105224_.resetAttackStrengthTicker();\n        }\n    }"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/client/player/LocalPlayer.java",
+        "bytes": 47678,
+        "sha256": "3b2fefe879002cfe64da769ce487fbe87607f815585669721595d90a808c5308",
+        "finding": "The later original client swing sends ServerboundSwingPacket.",
+        "snippets": [
+          {
+            "first_line": 306,
+            "last_line": 310,
+            "text": "    @Override\n    public void swing(InteractionHand p_108660_) {\n        super.swing(p_108660_);\n        this.connection.send(new ServerboundSwingPacket(p_108660_));\n    }"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/network/ServerGamePacketListenerImpl.java",
+        "bytes": 96669,
+        "sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754",
+        "finding": "The original attack and animation handlers dispatch to ServerPlayer.attack and ServerPlayer.swing respectively.",
+        "snippets": [
+          {
+            "first_line": 1436,
+            "last_line": 1441,
+            "text": "    @Override\n    public void handleAnimate(ServerboundSwingPacket p_9926_) {\n        PacketUtils.ensureRunningOnSameThread(p_9926_, this, this.player.serverLevel());\n        this.player.resetLastActionTime();\n        this.player.swing(p_9926_.getHand());\n    }"
+          },
+          {
+            "first_line": 1594,
+            "last_line": 1608,
+            "text": "                        @Override\n                        public void onAttack() {\n                            label23:\n                            if (!(entity instanceof ItemEntity) && !(entity instanceof ExperienceOrb) && entity != ServerGamePacketListenerImpl.this.player) {\n                                if (entity instanceof AbstractArrow abstractarrow && !abstractarrow.isAttackable()) {\n                                    break label23;\n                                }\n\n                                ItemStack itemstack = ServerGamePacketListenerImpl.this.player.getItemInHand(InteractionHand.MAIN_HAND);\n                                if (!itemstack.isItemEnabled(serverlevel.enabledFeatures())) {\n                                    return;\n                                }\n\n                                ServerGamePacketListenerImpl.this.player.attack(entity);\n                                return;"
+          }
+        ]
+      }
+    ]
+  },
+  "reasoning": [
+    "Before this change, the pilot invoked ServerPlayer.swing immediately before Player.attack. That overload resets the attack charge regardless of the 20-tick pilot spacing.",
+    "Player.attack then evaluates getAttackStrengthScale(0.5F), multiplies base damage by 0.2F + strength*strength*0.8F, and retains the original native damage path. The pilot charge loss follows from the source sequence; no Epic Fight hook is needed to establish it.",
+    "The new input order matches the ordinary client packet order and preserves the native earned charge until the original attack reads it. No attack strength, resource, entity, cooldown, duration or stat is assigned."
+  ],
+  "verification": {
+    "exact_two_replacement_whole_file_comparison": true,
+    "one_attack_one_swing_and_order_check": true,
+    "original_three_short_circuit_guards_retained": true,
+    "java_launched": false,
+    "gradle_launched": false,
+    "native_replay_launched": false,
+    "git_diff_check": "passed",
+    "independent_review": {
+      "reviewer": "candidate_review",
+      "scope": "Exact Java diff plus pinned native source sequence",
+      "verdict": "No blocker; original one-attack/one-swing counts, guards and resources preserved; no native verification claimed."
+    }
+  },
+  "limits": [
+    "This is a pilot input-order correction, not a production Epic Fight integration change.",
+    "This record does not qualify any native Discovery, trial, returned Authority, National or God journey. The original four-case native replay must establish actual outcomes.",
+    "The source proves charge was reset by the prior pilot order; it does not prove that charge loss alone caused every observed death or failure."
+  ]
+}

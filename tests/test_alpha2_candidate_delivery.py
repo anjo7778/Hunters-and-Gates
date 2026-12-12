@@ -43,12 +43,24 @@ def marker_bytes(profile=installed.PROFILE, schema=(3, 1), extra=None):
     return nbt({"data": (10, {"schema": schema, "profile": (8, profile), **(extra or {})})})
 
 
+def power_policy_bytes(changes=None, omit=()):
+    fields = {"schema": (3, 2), "shared_progression_version": (3, 1), "sans_ranged_version": (3, 1),
+              "revision": (4, 17), "legacy_unique_blocked": (1, 0),
+              "policy_json": (8, '{"checker_only":true}'), "holdings": (9, []),
+              "unrelated_original_extension": (8, "preserve these original checker bytes")}
+    fields.update(changes or {})
+    for key in omit:
+        fields.pop(key)
+    return nbt({"data": (10, fields)})
+
+
 def saved_files(work):
     for name in compatibility.PERSISTENCE_FILES:
         path = work / compatibility.WORLD_NAME / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(("checker-only saved bytes: " + name).encode())
     (work / compatibility.WORLD_NAME / installed.MARKER).write_bytes(marker_bytes())
+    (work / compatibility.WORLD_NAME / installed.POWER_POLICY).write_bytes(power_policy_bytes())
 
 
 class Alpha2CandidateBindingTests(unittest.TestCase):
@@ -169,6 +181,49 @@ class Alpha2MarkerAndProcessTests(unittest.TestCase):
                 with self.assertRaises((packlib.PackError, ValueError, OSError)):
                     installed.profile_marker(self.work)
 
+    def test_world_power_metadata_requires_present_exact_native_types_and_versions(self):
+        saved_files(self.work)
+        original = installed.world_power_policy(self.work)
+        self.assertEqual((original["schema"], original["shared_progression_version"], original["sans_ranged_version"]), (2, 1, 1))
+        path = self.work / compatibility.WORLD_NAME / installed.POWER_POLICY
+        expected = {"schema": 2, "shared_progression_version": 1, "sans_ranged_version": 1}
+        for key, value in expected.items():
+            invalid = [power_policy_bytes(omit=(key,)), power_policy_bytes({key: (1, value)}),
+                       power_policy_bytes({key: (4, value)}), power_policy_bytes({key: (8, str(value))}),
+                       power_policy_bytes({key: (3, 0)}), power_policy_bytes({key: (3, value + 1)})]
+            for raw in invalid:
+                with self.subTest(field=key, raw=raw):
+                    path.write_bytes(raw)
+                    with self.assertRaises((packlib.PackError, ValueError)):
+                        installed.world_power_policy(self.work)
+                    self.assertEqual(path.read_bytes(), raw, "A rejected observation never repairs its input")
+        for changed in ({"revision": (4, -1)}, {"revision": (3, 17)}, {"legacy_unique_blocked": (1, 2)},
+                        {"policy_json": (8, "")}, {"holdings": (8, "not a native ownership list")}):
+            with self.subTest(changed=changed):
+                path.write_bytes(power_policy_bytes(changed))
+                with self.assertRaises((packlib.PackError, ValueError)):
+                    installed.world_power_policy(self.work)
+
+    def test_world_power_observation_requires_a_bounded_original_regular_file(self):
+        saved_files(self.work)
+        path = self.work / compatibility.WORLD_NAME / installed.POWER_POLICY
+        path.unlink()
+        with self.assertRaisesRegex(packlib.PackError, "Missing or oversized"):
+            installed.world_power_policy(self.work)
+        target = self.work / "redirected-policy.dat"
+        target.write_bytes(power_policy_bytes())
+        path.symlink_to(target)
+        with self.assertRaisesRegex(packlib.PackError, "Linked"):
+            installed.world_power_policy(self.work)
+        path.unlink()
+        path.write_bytes(target.read_bytes())
+        with patch.object(installed, "MAX_POWER_POLICY_BYTES", len(path.read_bytes()) - 1):
+            with self.assertRaisesRegex(packlib.PackError, "Missing or oversized"):
+                installed.world_power_policy(self.work)
+            with self.assertRaisesRegex(packlib.PackError, "Missing or oversized"):
+                installed.retain_world_power_policy(self.work, self.output, "initial")
+        self.assertEqual(list(self.output.iterdir()), [])
+
     def test_two_processes_keep_original_launcher_world_witness_timeout_and_marker(self):
         calls = []
         def boot(java, argfile, work, output, phase, witness, seconds, receipt, *, saved=None):
@@ -186,6 +241,71 @@ class Alpha2MarkerAndProcessTests(unittest.TestCase):
         self.assertEqual(calls[0][5:], calls[1][5:])
         self.assertEqual(calls[0][6], 600)
         self.assertEqual(result["profile_marker_after_initial_shutdown"], result["profile_marker_after_reopen_shutdown"])
+        self.assertEqual(result["world_power_policy_after_initial_shutdown"], result["world_power_policy_after_reopen_shutdown"])
+        self.assertEqual(result["stages"]["initial_world_power_policy"], "pass")
+        self.assertEqual(result["stages"]["reopened_world_power_policy"], "pass")
+        for phase in ("initial", "reopen"):
+            retained = result["retained_world_power_policy"][phase]
+            path = self.output / retained["path"]
+            self.assertEqual(path.read_bytes(), power_policy_bytes())
+            self.assertEqual(installed.installed.identity(path), {key: retained[key] for key in ("sha256", "size")})
+
+    def test_reopen_can_record_a_native_revision_advance_without_rewriting_original_evidence(self):
+        changed = power_policy_bytes({"revision": (4, 18), "unrelated_original_extension": (8, "native owner advanced")})
+        def boot(java, argfile, work, output, phase, witness, seconds, receipt, *, saved=None):
+            if phase == "initial":
+                saved_files(work)
+            else:
+                (work / compatibility.WORLD_NAME / installed.POWER_POLICY).write_bytes(changed)
+        result = {"stages": {}}
+        with patch.object(compatibility, "boot_server", side_effect=boot), patch.object(installed, "retained_world", return_value={}):
+            installed.qualify_same_profile("java", self.args, self.work, self.output, 600, result)
+        self.assertEqual(result["world_power_policy_after_initial_shutdown"]["revision"], 17)
+        self.assertEqual(result["world_power_policy_after_reopen_shutdown"]["revision"], 18)
+        self.assertEqual((self.output / result["retained_world_power_policy"]["initial"]["path"]).read_bytes(), power_policy_bytes())
+        self.assertEqual((self.output / result["retained_world_power_policy"]["reopen"]["path"]).read_bytes(), changed)
+
+    def test_release_marker_without_initial_power_checkpoint_cannot_launch_a_reopen(self):
+        def boot(java, argfile, work, output, phase, witness, seconds, receipt, *, saved=None):
+            saved_files(work)
+            (work / compatibility.WORLD_NAME / installed.POWER_POLICY).unlink()
+        result = {"stages": {}}
+        with patch.object(compatibility, "boot_server", side_effect=boot) as launch:
+            with self.assertRaisesRegex(packlib.PackError, "world-power checkpoint"):
+                installed.qualify_same_profile("java", self.args, self.work, self.output, 600, result)
+        self.assertEqual(launch.call_count, 1)
+        self.assertEqual(result["stages"]["initial_start_marker"], "pass")
+        self.assertNotIn("initial_world_power_policy", result["stages"])
+        self.assertNotIn("same_profile_reopen", result["stages"])
+
+    def test_missing_malformed_or_regressed_reopen_power_checkpoint_cannot_pass(self):
+        invalid = [None, power_policy_bytes(omit=("shared_progression_version",)),
+                   power_policy_bytes(omit=("sans_ranged_version",)), power_policy_bytes({"schema": (3, 1)}),
+                   power_policy_bytes({"shared_progression_version": (1, 1)}),
+                   power_policy_bytes({"sans_ranged_version": (8, "1")}),
+                   power_policy_bytes({"sans_ranged_version": (3, 0)}), power_policy_bytes({"revision": (4, 16)})]
+        for index, raw in enumerate(invalid):
+            with self.subTest(index=index), tempfile.TemporaryDirectory(prefix="alpha2-reopen-policy-negative-") as directory:
+                work = Path(directory).resolve()
+                output = work / "evidence"
+                output.mkdir()
+                def boot(java, argfile, work, output, phase, witness, seconds, receipt, *, saved=None):
+                    if phase == "initial":
+                        saved_files(work)
+                    else:
+                        path = work / compatibility.WORLD_NAME / installed.POWER_POLICY
+                        path.unlink() if raw is None else path.write_bytes(raw)
+                result = {"stages": {}}
+                with patch.object(compatibility, "boot_server", side_effect=boot):
+                    with self.assertRaises((packlib.PackError, ValueError, OSError)):
+                        installed.qualify_same_profile("java", self.args, work, output, 600, result)
+                self.assertEqual(result["stages"]["initial_world_power_policy"], "pass")
+                self.assertNotIn("reopened_world_power_policy", result["stages"])
+                self.assertNotIn("same_profile_reopen", result["stages"])
+                if raw is not None:
+                    retained = result["retained_world_power_policy"]["reopen"]
+                    self.assertEqual((output / retained["path"]).read_bytes(), raw,
+                                     "The failed observation retains the actual input bytes without repairing them")
 
     def test_first_process_failure_cannot_create_a_reopen_pass(self):
         result = {"stages": {}}
@@ -254,11 +374,13 @@ class Alpha2RefusalOracleTests(unittest.TestCase):
             addon = work / "mods/checker.jar"
             addon.write_bytes(b"checker-only archive")
             original = installed.profile_marker(work)
+            original_policy = installed.world_power_policy(work)
             visited = []
             result = {"stages": {}, "installed": {"files": {"mods/checker.jar": installed.installed.identity(addon)}}}
             def boot(java, argfile, copied, evidence, phase, witness, seconds, receipt, *, saved=None):
                 self.assertNotEqual(copied, work)
                 self.assertEqual(installed.profile_marker(copied), original)
+                self.assertEqual(installed.world_power_policy(copied), original_policy)
                 self.assertEqual(seconds, 600)
                 configured = installed.tomllib.loads((copied / installed.CONFIG).read_text())["profile"]
                 expected = dict((value, message) for _, value, message in installed.REFUSALS)[configured]
@@ -272,11 +394,16 @@ class Alpha2RefusalOracleTests(unittest.TestCase):
             self.assertEqual(len(set(visited)), 3)
             self.assertTrue(all(not copied.exists() for copied in visited))
             self.assertEqual(installed.profile_marker(work), original)
+            self.assertEqual(installed.world_power_policy(work), original_policy)
             self.assertTrue(all(row["status"] == "pass" and row["native_process"]["status"] == "fail"
                                 for row in result["refusal_controls"]))
+            for row in result["refusal_controls"]:
+                self.assertEqual(row["world_power_policy_before"], original_policy)
+                self.assertEqual(row["world_power_policy_after"], original_policy)
+                self.assertIn(installed.POWER_POLICY, row["preserved_saved_files"])
 
     def test_marker_witness_mutation_or_silent_profile_correction_cannot_pass_a_refusal(self):
-        for mutation in ("marker", "storage", "profile"):
+        for mutation in ("marker", "storage", "power_policy", "profile"):
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory(prefix="alpha2-refusal-negative-") as directory:
                 root = Path(directory).resolve()
                 work, output = root / "original", root / "evidence"
@@ -290,6 +417,7 @@ class Alpha2RefusalOracleTests(unittest.TestCase):
                 archive = work / "mods/checker.jar"
                 archive.write_bytes(b"checker-only archive")
                 original = installed.profile_marker(work)
+                original_policy = installed.world_power_policy(work)
                 original_world = compatibility.saved_world_snapshot(work)
                 result = {"stages": {}, "installed": {"files": {"mods/checker.jar": installed.installed.identity(archive)}}}
                 def boot(java, argfile, copied, evidence, phase, witness, seconds, receipt, *, saved=None):
@@ -302,14 +430,18 @@ class Alpha2RefusalOracleTests(unittest.TestCase):
                         path.write_bytes(gzip.compress(gzip.decompress(path.read_bytes()), mtime=1))
                     elif mutation == "storage":
                         (copied / compatibility.WORLD_NAME / installed.COMMAND_STORAGE).write_bytes(b"changed witness bytes")
+                    elif mutation == "power_policy":
+                        path = copied / compatibility.WORLD_NAME / installed.POWER_POLICY
+                        path.write_bytes(gzip.compress(gzip.decompress(path.read_bytes()), mtime=1))
                     else:
                         (copied / installed.CONFIG).write_text('profile = "legacy"\n')
                     raise packlib.PackError(PROCESS_FAILURE)
                 with patch.object(compatibility, "boot_server", side_effect=boot):
-                    with self.assertRaisesRegex(packlib.PackError, "marker bytes|witness bytes|silently corrected"):
+                    with self.assertRaisesRegex(packlib.PackError, "marker bytes|witness bytes|world-power checkpoint bytes|silently corrected"):
                         installed.qualify_refusals("java", args, work, output, 600, result)
                 self.assertNotIn("refuses_alpha1", result["stages"])
                 self.assertEqual(installed.profile_marker(work), original)
+                self.assertEqual(installed.world_power_policy(work), original_policy)
                 self.assertEqual(compatibility.saved_world_snapshot(work), original_world)
                 self.assertTrue((output / "refusal-alpha1/crash-reports/crash-checker-server.txt").is_file())
                 self.assertIn("crash-reports/crash-checker-server.txt", result["refusal_controls"][0]["native_logs"])

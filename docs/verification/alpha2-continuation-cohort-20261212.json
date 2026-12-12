@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "checkpoint_date": "2026-12-12",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/alpha2-monarch-integration-20261211",
+  "pr": 342,
+  "status": "development_integration_native_acceptance_pending",
+  "release_accepted": false,
+  "combined_compile": {
+    "source_commit": "bcf113db321ff1c8d315a95d402e5e96d29fcd9c",
+    "source_tree": "afdf185140280a25f8aee4cfd1a5e825017e7d8e",
+    "scope": "native/client fixture compilation and holder linkage; no JVM unit tests rerun",
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx1024m",
+      "-Dorg.gradle.parallel=false",
+      "-Palpha1Runtime=true",
+      "-Palpha2MonarchAdmissionTests=true",
+      "-Palpha2LastJudgmentTests=true",
+      "-Pmod_version=0.8.0-alpha.1",
+      ":compileGameTestJava",
+      ":compileClientTestJava",
+      ":verifyGameTestRuntimeIsolation"
+    ],
+    "started_utc": "2026-12-12T16:41:48.164901+00:00",
+    "parallel_native_run_context": "Iron Body original 9c32a5a session20537; separate Gradle cache",
+    "isolated_worktree": "/workspace/scratch/7d6822a478bb/rendered-training-fix-3d218d2",
+    "host_workers": 1,
+    "host_gradle_heap_mib": 1024,
+    "exit_code": 0,
+    "duration_seconds": 34.047,
+    "source_unchanged": true,
+    "jvm_results": {
+      "tests": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 0
+    }
+  },
+  "compile_console_sha256": "cbf4811832dbb7f66e755381b1b3330751259e55fdc805f42d19146e5ecc6219",
+  "linked_gametest_holders": 321,
+  "combined_host_controls": {
+    "shared_monarch": 7,
+    "last_judgment": 4,
+    "failed": 0,
+    "log_sha256": "30ec97eb4da20dc2f98311fd9d3ed2f1c1ba216f1c384a61b324b10f0b5f1170"
+  },
+  "jvm_tests_rerun": false,
+  "earlier_jvm_build": {
+    "source_commit": "03a421269887f867739497026ff20b427e044fcf",
+    "tests": 1874,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "earlier source only"
+  },
+  "original_ci_source": {
+    "commit": "1b6e6b10618953054673e96061c0f990842858f3",
+    "tree": "c10b8a653a5b14c8d12976a9611de19d217d3937"
+  },
+  "original_results": {
+    "alpha1_rendered": {
+      "run_id": 48991720402,
+      "job_id": 150689470079,
+      "status": "passed",
+      "original_validators": 2,
+      "verified_pngs": 23,
+      "referenced_file_checks": 32,
+      "development_source_execution": true,
+      "packaged_candidate_jar_executed": false,
+      "natural_progression": "not_claimed",
+      "human_acceptance": "pending"
+    },
+    "alpha1_native": {
+      "run_id": 48991720402,
+      "job_id": 150689470028,
+      "status": "blocked_before_any_case",
+      "required_cases": 78,
+      "started_cases": 0,
+      "ready_columns": 63,
+      "required_columns": 65,
+      "original_deadline_ms": 360000,
+      "elapsed_ms": 360018
+    },
+    "rare_dodge_and_native_society": {
+      "status": "passed",
+      "cases": 4,
+      "native_exit": 0,
+      "source_unchanged": true
+    },
+    "last_judgment": {
+      "run_id": 48991720427,
+      "job_id": 150687604018,
+      "cases": 32,
+      "passed": 30,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "both_failures": "Complete portfolio; before Beyond"
+    },
+    "shared_six": {
+      "identities": [
+        "creation",
+        "evolution",
+        "plague",
+        "destruction",
+        "iron_body",
+        "void"
+      ],
+      "positive_journeys_passed": 0,
+      "discovery_and_attunement_returns": true,
+      "failure": "original PARTIAL BUILD timeout"
+    },
+    "frost": {
+      "positive_journey_passed": false,
+      "discovery_goals": "1/2",
+      "returns": 0,
+      "authority_armed_at": 226,
+      "first_native_cohort_scheduled_at": 230,
+      "failure": "mechanic deadline before successful guardian assist"
+    },
+    "first_job": {
+      "run_id": 48991720397,
+      "job_id": 150687604260,
+      "positive_journey_passed": false,
+      "failure": "actual combat death",
+      "paid_outcomes": 110,
+      "intended_archer_supplements": 0,
+      "new_refusal_diagnostic_native_status": "pending"
+    },
+    "full_renderer": {
+      "run_id": 48991720424,
+      "job_id": 150687700932,
+      "status": "failed",
+      "failure": "level100 native training fixture expected XP despite original native cap",
+      "corrected_fixture_native_status": "pending"
+    },
+    "local_iron_9c32": {
+      "source_commit": "9c32a5adb4a1df78bd0c6e8e6a01f171abc66ca3",
+      "status": "terminal_subartifacts_authenticated_runner_finalization_pending",
+      "returned_stages": [
+        "DISCOVERY",
+        "ATTUNEMENT",
+        "PARTIAL"
+      ],
+      "complete_goals": "3/3",
+      "complete_confirmed_defeats": "2/5",
+      "failure": "actual actor death at age4635",
+      "chamber_timeout_observed": false,
+      "full_journey_passed": false
+    }
+  },
+  "reviewed_changes": [
+    "Require current nonempty eligible Discovery cohort before ARM, then original native-demand readiness checks",
+    "Preserve native level100 NPC training cap; ordinary level41 training still requires actual XP21",
+    "Observe actual paid territorial movement before native Last Judgment follow-up attack",
+    "Ordinary supported Iron retreat during paid-form downtime; final attacks retain manifested melee custody",
+    "Native evaluation phase observer and bounded original block-input observations with client-thread dirty publication",
+    "Timeout-only chamber queue and FULL dependency observations",
+    "Bounded first refusal observations for already attempted native First Job ranged supplements"
+  ],
+  "audit_receipts": {
+    "alpha1_rendered": {
+      "path": "ci-audit/github-1b6e6b1/alpha1-rendered-current-original-authentication.json",
+      "sha256": "3ca9a8905902660b7f8ba3da81c3dfcd72b10e768df71f9566a69b7a76a7b12c"
+    },
+    "alpha1_native_setup": {
+      "path": "ci-audit/github-1b6e6b1/alpha1-native-current-original-authentication.json",
+      "sha256": "fae81647bf2619e6d11f5c287680046f03819930bb338492586f067648ed8574"
+    },
+    "rare_dodge_and_native_society": {
+      "path": "review-notes/alpha2-reviewed-native-controls-clean-independent-verification.json",
+      "sha256": "25ab75289b9276a2123cf3c9128f2ffd458ff5cefd1a7a3dc36b17395707a55e"
+    },
+    "shared_six_originals": {
+      "path": "ci-audit/github-1b6e6b1/shared-completed-originals-authentication.json",
+      "sha256": "bca006b01e6785f88c476c7252efcfecfec4c54752cecaa3dbabd8dcaa2b2af0"
+    },
+    "frost_original": {
+      "path": "ci-audit/current1b/frost-original-readiness-audit.json",
+      "sha256": "0a758afcae72d072ebf8343ad9152e278a407f1fb81b7ffbfb1746974ea8dbc0"
+    },
+    "frost_candidate": {
+      "path": "ci-audit/current1b/frost-first-cohort-committed-review.json",
+      "sha256": "ab80d84b0fac3f1f1b2d90291a4187427d621a7e652e66eddc7acbbac37048e5"
+    },
+    "last_judgment": {
+      "path": "ci-audit/github-1b6e6b1/lastjudge-current-original-authentication.json",
+      "sha256": "1df8c25c38708f48a0aee6ae7d8a712f1d06bfd0f19638c0fdadf9a52ebac165"
+    },
+    "first_job": {
+      "path": "ci-audit/github-1b6e6b1/sans-native-job-current-original-audit.json",
+      "sha256": "c5aa27ccda7d4fdb8fbea7e7d7080015dab95bc6e1cf5c39e63cf8780434a3c1"
+    },
+    "full_renderer": {
+      "path": "ci-audit/github-1b6e6b1/rendered-client-current-original-audit.json",
+      "sha256": "e6a54d51e2f47bceb172fa9522795f32cf2b1fae333c9593e11833b068847e73"
+    },
+    "native_training_cap": {
+      "path": "review-notes/alpha2-rendered-training-cap-review.json",
+      "sha256": "9460a3fd4f37393b85b9e797ceb9c765a01d1889e5dcc29a8f16db7bc5bdde99"
+    },
+    "workshop_observer": {
+      "path": "review-notes/alpha1-workshop-observer-followup-review.json",
+      "sha256": "c2976598bb5472780c9e9b0d2c00bb59782d42b07b46b31bb70663a360ca8540"
+    },
+    "iron_original_subartifacts": {
+      "path": "review-notes/alpha2-local-iron-9c32-terminal-checkpoint-authentication.json",
+      "sha256": "a5bf2b3df8fd5aa54d4814232d80c9914023f7ad4f7b614b241adc89e6b621b5"
+    },
+    "iron_retreat": {
+      "path": "review-notes/alpha2-iron-pilot-retreat-review.json",
+      "sha256": "0dff8e5ddaf851f15928b17281e8cc0970352976b91a5ced4ab9565011d48c5b"
+    },
+    "first_job_diagnostic": {
+      "path": "ci-audit/current1b/firstjob-supplement-diagnostic-review.json",
+      "sha256": "31d7e7f6fce0744013c300df62059473f08bb726b0e35297ec95cb92631a9015"
+    },
+    "last_judgment_motion": {
+      "path": "ci-audit/current1b/lastjudge-territorial-motion-1b6e6b1-verification.json",
+      "sha256": "68455d85aa75b1d3ae9d7e23435a2fd629990d55cbdc55db21cb086479532207"
+    }
+  },
+  "remaining_acceptance": [
+    "seven complete shared Authority/God journeys",
+    "original earned First Job",
+    "ordered Beyond and Divine continuation",
+    "complete rendered baseline after native training correction",
+    "Alpha1 original78-case native regression",
+    "ordinary Survival playthrough",
+    "human visual acceptance"
+  ],
+  "evidence_identity": "Original native evidence keeps its actual source. A later build or successful component does not qualify another run or full campaign.",
+  "authorization_limits": [
+    "same approved branch and draft PR",
+    "no release/main merge",
+    "no publication or activation",
+    "no installed-pack replacement",
+    "no existing-world conversion"
+  ]
+}

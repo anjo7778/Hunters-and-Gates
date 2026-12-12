@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+from hunter_class_contract import MODEL
 from verify_native_gui_text import verify_diagnostic_pixels
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,7 +66,14 @@ def require(condition, message):
 
 
 def verify_records(result, expected):
-    require(type(result) is dict and result.get("schema") == 1 and result.get("status") == "passed"
+    schema = result.get("schema") if type(result) is dict else None
+    # Retained pre-class reports have no model field. Schema 2 requires the
+    # current model and full scope; the main reader still selects its schema
+    # from the checked-in catalogue.
+    known_schema = type(schema) is int and (
+        schema == 1 and "character_system" not in result
+        or schema == 2 and result.get("character_system") == MODEL and result.get("verification_scope") == "full")
+    require(known_schema and result.get("status") == "passed"
             and result.get("verification_scope", "full") == "full" and result.get("source_commit") == expected,
             "Diagnostic UI proof must belong to the current successful full-client source")
     checks = result.get("checks", [])

@@ -52,6 +52,15 @@ KOREAN_PRESSER_DEFINITION = {
     "injectors": {"defaultRequire": 1},
 }
 SLR_COMPAT_MIXIN_DEFINITIONS = {
+    "huntersgates.god_compat.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.monarch.god.mixin",
+        "compatibilityLevel": "JAVA_21",
+        "mixins": ["NativeGodPaidHitMixin", "NativeGodMonarchHitMixin",
+                   "NativeGodFrostGuardianMixin", "NativeGodMeleeMixin",
+                   "NativeGodHurtMixin", "NativeGodDominionMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
     "huntersgates.mca_revive.mixins.json": {
         "required": True, "minVersion": "0.8",
         "package": "com.huntersandgates.integration.revive.mixin",
@@ -85,6 +94,8 @@ SLR_COMPAT_MIXIN_DEFINITIONS = {
     },
 }
 SLR_COMPAT_MIXIN_DECLARATIONS = {
+    "huntersgates.god_compat.mixins.json": {
+        "config": "huntersgates.god_compat.mixins.json", "requiredMods": ["slrdungeons"]},
     "huntersgates.mca_revive.mixins.json": {
         "config": "huntersgates.mca_revive.mixins.json", "requiredMods": ["mcacrime", "playerrevive"]},
     "huntersgates.mca_population.mixins.json": {
@@ -115,9 +126,11 @@ REVIEWED_MIXIN_DECLARATIONS = {
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
 RECEIPT = "release.json"
-# The Phase 6 + food production archive exceeds 20 MiB; retain a bounded 21 MiB
-# limit and the independent expanded-size/content checks below.
-MAX_JAR = 21 * 1024 * 1024
+# The reviewed Alpha 2 integration produces a 22,358,996-byte production archive:
+# the retained native staff/runtime source pair plus additional owned classes.
+# Admit that growth within 22 MiB; the independent 100 MiB expanded-size,
+# 10,000-entry, 4 KiB mixin and exact provider/content checks remain unchanged.
+MAX_JAR = 22 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -238,6 +251,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "META-INF/licenses/Quaternius-Animated-Animals-CC0.txt",
                                  "META-INF/licenses/Wings-MIT.txt",
                                  "META-INF/licenses/Civic-Original.txt",
+                                 "META-INF/licenses/Monarch-Original.txt",
                                  "META-INF/licenses/Inter-OFL.txt",
                                  "META-INF/licenses/Rajdhani-OFL.txt",
                                  "META-INF/licenses/Orbitron-OFL.txt",
@@ -366,7 +380,8 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     raise ReleaseError("Unexpected Korean presser mixin configuration.")
             for name, expected in SLR_COMPAT_MIXIN_DEFINITIONS.items():
                 declarations = [entry for entry in mixins if entry["config"] == name]
-                classes = [expected["plugin"]] + [expected["package"] + "." + item for item in expected["mixins"]]
+                classes = ([expected["plugin"]] if "plugin" in expected else []) + [
+                    expected["package"] + "." + item for item in expected["mixins"]]
                 paths = [item.replace(".", "/") + ".class" for item in classes]
                 if declarations or name in archive_paths or any(path in archive_paths for path in paths):
                     if (declarations != [SLR_COMPAT_MIXIN_DECLARATIONS[name]]

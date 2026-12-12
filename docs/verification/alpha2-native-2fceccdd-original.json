@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "source_commit": "2fceccdd8d23e29371c01d96baec7160a30eb6d9",
+  "source_tree": "02dbf1ba5ef5830379f51509218a587443172794",
+  "run": "20261211T195835193604Z-65a0b462",
+  "status": "failed",
+  "native_process_exit": 1,
+  "tests": 25,
+  "passed": 21,
+  "failed": 4,
+  "skipped": 0,
+  "xml_sha256": "7dadd15e8f8ce9ffb72333cb2c1d52e34eb20e203c8eef732dca571cb814e6f5",
+  "console_sha256": "31460a1d569cb6d133ed49b63c82652745040bf61c72a1a5e6148ba1c3fb9e21",
+  "result_sha256": "ee229d9d7f971714c439e0fae521e09839d5e01fec5295d5312bb88f80fd824f",
+  "cases": [
+    {
+      "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+      "status": "passed"
+    },
+    {
+      "name": "originallowmanifestationpaysdiscountednativedodge",
+      "status": "passed"
+    },
+    {
+      "name": "realreserverefusalendsthesourcebeforedependentworkwithoutrefund",
+      "status": "passed"
+    },
+    {
+      "name": "copiedchoiceandunfundedbodycannotgrantauthorityeffects",
+      "status": "passed"
+    },
+    {
+      "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaidjudgechargecanbeevadedandretireswithoutarefund",
+      "status": "failed",
+      "original_message": "(-12723873, -60, 2368802) Didn't succeed or fail within 1800 ticks"
+    },
+    {
+      "name": "protectingnativemanaretiresonlytheoriginalflightpermission",
+      "status": "passed"
+    },
+    {
+      "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+      "status": "failed",
+      "original_message": "(-12724095, -60, 2368840) Didn't succeed or fail within 16000 ticks"
+    },
+    {
+      "name": "originallowchargeusesactualfasterserverandclientframe",
+      "status": "passed"
+    },
+    {
+      "name": "postdebitmanifestationdismissalcannotauthorizediscountedmovement",
+      "status": "passed"
+    },
+    {
+      "name": "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+      "status": "passed"
+    },
+    {
+      "name": "copiedverdictshapeandunfundedbodycannotspendorkill",
+      "status": "passed"
+    },
+    {
+      "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "status": "failed",
+      "original_message": "(-12723910, -60, 2368840) Actual prior ownership and existing resources must satisfy original gate entry: {assessmentInitialRank:3,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:255,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"680b94d6-0e4b-4a97-a55d-b9795f342ff6\",gateLabel:\"Provisional C-Rank Gate\",gateRank:3,gateRankLabel:\"C\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:1116L,hunterRank:\"E\",hunterRankScore:1,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:0b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:1116L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:3,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:0b,soloPermitAffordable:0b,soloPermitAvailable:1b,soloPermitCost:4000L,soloPowerRequirement:1b,soloReason:\"Your Hunter rank is below this Gate. A raid party is required.\",soloState:\"UNDERQUALIFIED\",targetPower:3800L,valid:1b,x:-12723905,y:-57,z:2368845}"
+    },
+    {
+      "name": "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+      "status": "passed"
+    },
+    {
+      "name": "dismissedoriginalmanifestationrestorespaidunfiredcharge",
+      "status": "passed"
+    },
+    {
+      "name": "copiedflightshapeandunfundedbodycannotgrantnativeflight",
+      "status": "passed"
+    },
+    {
+      "name": "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+      "status": "failed",
+      "original_message": "(-12724058, -60, 2368878) Didn't succeed or fail within 6000 ticks"
+    },
+    {
+      "name": "prearenaabandonmentmayretrywithoutresettingtheoriginalsession",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaiddamageaddskarmaonceandsessionretirementremovesit",
+      "status": "passed"
+    },
+    {
+      "name": "copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner",
+      "status": "passed"
+    },
+    {
+      "name": "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+      "status": "passed"
+    },
+    {
+      "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+      "status": "passed"
+    },
+    {
+      "name": "canceledoriginalnativedeathcannotgrantencounterinheritance",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaidflightusesnativemovementandrenewsbeforerelease",
+      "status": "passed"
+    }
+  ],
+  "observations": [
+    "All three paid Flight native cases pass.",
+    "The actual pending return reopens saved unloaded home after native relogin: two existing saved chunks loaded, zero generated chunks and zero retained home tickets.",
+    "The other home case reaches successful durable original return and released setup/home tickets, then times out waiting for ordinary chunk unload after the disposable move away. The original unload assertion remains required.",
+    "The evasion holder opens its original damage subscription, then the separate original BossPermit.mayAct gate refuses immediately after native entity join; the exact failing subcondition is not recorded by this source.",
+    "The Complete holder genuinely defeats Last Judge and returns with Partial, then passes the valid-boundary paid Manifestation/Domain/Gate prerequisite probe.",
+    "Complete achievement observation stops at real C-Rank Gate entry: the historical holder has E registration and zero credits, while the untouched native solo policy requires rank eligibility and a 4000-credit permit. No Complete or Final Verdict acceptance is claimed.",
+    "The separate Partial holder executes genuine paid combat but times out at6000ticks with its living original opponent; improving pilot tactics may be evaluated without changing the authored boss or deadline."
+  ],
+  "limitations": [
+    "The historical completed Job and starting character record are explicit fixtures.",
+    "This source does not run the newly prepared Ascension and utility cases.",
+    "These original results do not establish first Job completion, all nine campaigns, rendered controls, balance or ordinary Survival acceptance."
+  ]
+}

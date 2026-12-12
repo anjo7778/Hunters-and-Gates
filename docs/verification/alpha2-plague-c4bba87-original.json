@@ -1,0 +1,663 @@
+{
+  "schema": 1,
+  "kind": "original-local-plague-native-four-case-inventory",
+  "source_commit": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+  "source_tree": "d2dc7d2c6109818d54fd4d7ed7afa917d8eae0a2",
+  "run": "20261212T004220453505Z-ed589380",
+  "identity": "plague",
+  "status": "failed",
+  "accepted": false,
+  "original_run_directory": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380",
+  "source_verification": {
+    "schema": 1,
+    "kind": "immutable-original-plague-source-capture",
+    "captured_at_utc": "2026-12-12T01:00:41.538925+00:00",
+    "source_commit": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+    "source_tree": "d2dc7d2c6109818d54fd4d7ed7afa917d8eae0a2",
+    "observed_worktree_head": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+    "observed_worktree_clean": true,
+    "run": "20261212T004220453505Z-ed589380",
+    "prepared_result_source_manifests_identical": true,
+    "source_files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java",
+        "prepared_sha256": "d32e9532c00746825c50a70ff67560db8a04e03b6c705c98908a5f657435987c",
+        "worktree_sha256": "d32e9532c00746825c50a70ff67560db8a04e03b6c705c98908a5f657435987c",
+        "git_blob_sha256": "d32e9532c00746825c50a70ff67560db8a04e03b6c705c98908a5f657435987c",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+        "prepared_sha256": "ab34b029c0d7eacb514a2d57c07f74f18ff65a48c125b75179285c2b60da390c",
+        "worktree_sha256": "ab34b029c0d7eacb514a2d57c07f74f18ff65a48c125b75179285c2b60da390c",
+        "git_blob_sha256": "ab34b029c0d7eacb514a2d57c07f74f18ff65a48c125b75179285c2b60da390c",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java",
+        "prepared_sha256": "b1dab56a24c76715672ee25c5d30930e24d02400df307d8d4df56a26e07e053e",
+        "worktree_sha256": "b1dab56a24c76715672ee25c5d30930e24d02400df307d8d4df56a26e07e053e",
+        "git_blob_sha256": "b1dab56a24c76715672ee25c5d30930e24d02400df307d8d4df56a26e07e053e",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java",
+        "prepared_sha256": "d710e11e0ecb146e6e60491d1492701ff90311882e60eeb248ccf75109a38647",
+        "worktree_sha256": "d710e11e0ecb146e6e60491d1492701ff90311882e60eeb248ccf75109a38647",
+        "git_blob_sha256": "d710e11e0ecb146e6e60491d1492701ff90311882e60eeb248ccf75109a38647",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/monarch/god/gametest/NativeGodCompatibilityProbe.java",
+        "prepared_sha256": "d53bfba19dd39c9d0ebe38c8c72da34b41d57a05eff556ffeb02281b572878ac",
+        "worktree_sha256": "d53bfba19dd39c9d0ebe38c8c72da34b41d57a05eff556ffeb02281b572878ac",
+        "git_blob_sha256": "d53bfba19dd39c9d0ebe38c8c72da34b41d57a05eff556ffeb02281b572878ac",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java",
+        "prepared_sha256": "472c7160ac0d0673db91691f2b5429be9dedc5ed8c9e0dbed970e103b4daf40c",
+        "worktree_sha256": "472c7160ac0d0673db91691f2b5429be9dedc5ed8c9e0dbed970e103b4daf40c",
+        "git_blob_sha256": "472c7160ac0d0673db91691f2b5429be9dedc5ed8c9e0dbed970e103b4daf40c",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java",
+        "prepared_sha256": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a",
+        "worktree_sha256": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a",
+        "git_blob_sha256": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityArena.java",
+        "prepared_sha256": "c5e46e07e8a06f51ea5070d1309b1e0211cf6e49a2f46fc417329e7941493089",
+        "worktree_sha256": "c5e46e07e8a06f51ea5070d1309b1e0211cf6e49a2f46fc417329e7941493089",
+        "git_blob_sha256": "c5e46e07e8a06f51ea5070d1309b1e0211cf6e49a2f46fc417329e7941493089",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityDamage.java",
+        "prepared_sha256": "2ad90a997a87da894368e323970fd06b2fe7c6d81bbdb80937654c89591fdd89",
+        "worktree_sha256": "2ad90a997a87da894368e323970fd06b2fe7c6d81bbdb80937654c89591fdd89",
+        "git_blob_sha256": "2ad90a997a87da894368e323970fd06b2fe7c6d81bbdb80937654c89591fdd89",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityGate.java",
+        "prepared_sha256": "0e3c0e48ed96d27fd26ced0217df3e5cad02f3d8701165c4e04379c8480c628d",
+        "worktree_sha256": "0e3c0e48ed96d27fd26ced0217df3e5cad02f3d8701165c4e04379c8480c628d",
+        "git_blob_sha256": "0e3c0e48ed96d27fd26ced0217df3e5cad02f3d8701165c4e04379c8480c628d",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityNativeCheckpoint.java",
+        "prepared_sha256": "84bc2718d4cdc2f04c1d63c27b514576cd65564eaadbceb18e18c597165bd2b4",
+        "worktree_sha256": "84bc2718d4cdc2f04c1d63c27b514576cd65564eaadbceb18e18c597165bd2b4",
+        "git_blob_sha256": "84bc2718d4cdc2f04c1d63c27b514576cd65564eaadbceb18e18c597165bd2b4",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityHomeCustody.java",
+        "prepared_sha256": "ceafe2d3176aac49e11326f54f84ff0c3df9b22784e934dd13b86b59e1c5727c",
+        "worktree_sha256": "ceafe2d3176aac49e11326f54f84ff0c3df9b22784e934dd13b86b59e1c5727c",
+        "git_blob_sha256": "ceafe2d3176aac49e11326f54f84ff0c3df9b22784e934dd13b86b59e1c5727c",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchEndgameQualification.java",
+        "prepared_sha256": "5b4fea52a70c7e0ed68d87fc94bcf2c1b9f6bd518c2fb2a8c803aaa60827f118",
+        "worktree_sha256": "5b4fea52a70c7e0ed68d87fc94bcf2c1b9f6bd518c2fb2a8c803aaa60827f118",
+        "git_blob_sha256": "5b4fea52a70c7e0ed68d87fc94bcf2c1b9f6bd518c2fb2a8c803aaa60827f118",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/policy/MonarchAuthorityJourney.java",
+        "prepared_sha256": "b9f6cf2d0bdef495b722854b9589ee0948c3e1a34c26f4752d8c85b2ab52beeb",
+        "worktree_sha256": "b9f6cf2d0bdef495b722854b9589ee0948c3e1a34c26f4752d8c85b2ab52beeb",
+        "git_blob_sha256": "b9f6cf2d0bdef495b722854b9589ee0948c3e1a34c26f4752d8c85b2ab52beeb",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/policy/AuthorityLedger.java",
+        "prepared_sha256": "2f08fde1e04347d952c3396154b9a03052a66f486d7a3f4004a6da658df2214f",
+        "worktree_sha256": "2f08fde1e04347d952c3396154b9a03052a66f486d7a3f4004a6da658df2214f",
+        "git_blob_sha256": "2f08fde1e04347d952c3396154b9a03052a66f486d7a3f4004a6da658df2214f",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/policy/AuthorityLedgerCodec.java",
+        "prepared_sha256": "db20d0888c7f51d4c70499dd114d30dbd16a55e5c50ac09b4cb8c9c3faa85e77",
+        "worktree_sha256": "db20d0888c7f51d4c70499dd114d30dbd16a55e5c50ac09b4cb8c9c3faa85e77",
+        "git_blob_sha256": "db20d0888c7f51d4c70499dd114d30dbd16a55e5c50ac09b4cb8c9c3faa85e77",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java",
+        "prepared_sha256": "5d2f79d7eb1d833a5611172ef53fd9b170a3a80fceb9cdf78bf38a365984f5d6",
+        "worktree_sha256": "5d2f79d7eb1d833a5611172ef53fd9b170a3a80fceb9cdf78bf38a365984f5d6",
+        "git_blob_sha256": "5d2f79d7eb1d833a5611172ef53fd9b170a3a80fceb9cdf78bf38a365984f5d6",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/progression/PowerMasteryEvents.java",
+        "prepared_sha256": "6edc6eb5cec9789f26c7d58934d0337a34d55137c2c01ec3e4f1f668510eeee0",
+        "worktree_sha256": "6edc6eb5cec9789f26c7d58934d0337a34d55137c2c01ec3e4f1f668510eeee0",
+        "git_blob_sha256": "6edc6eb5cec9789f26c7d58934d0337a34d55137c2c01ec3e4f1f668510eeee0",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+        "prepared_sha256": "8c9885d0e13e5f2a8253bb6b647c4bcf39603865c81cd7486987ef3e0781131e",
+        "worktree_sha256": "8c9885d0e13e5f2a8253bb6b647c4bcf39603865c81cd7486987ef3e0781131e",
+        "git_blob_sha256": "8c9885d0e13e5f2a8253bb6b647c4bcf39603865c81cd7486987ef3e0781131e",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java",
+        "prepared_sha256": "15f66f39aef4621036415adcba825d8e4616a7081fde63362fe3a4808e73ae82",
+        "worktree_sha256": "15f66f39aef4621036415adcba825d8e4616a7081fde63362fe3a4808e73ae82",
+        "git_blob_sha256": "15f66f39aef4621036415adcba825d8e4616a7081fde63362fe3a4808e73ae82",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java",
+        "prepared_sha256": "87e6e6a6819a6d5a887d6cc14b80fb0ff6884c59fe4bf6b1ebb741a7addde980",
+        "worktree_sha256": "87e6e6a6819a6d5a887d6cc14b80fb0ff6884c59fe4bf6b1ebb741a7addde980",
+        "git_blob_sha256": "87e6e6a6819a6d5a887d6cc14b80fb0ff6884c59fe4bf6b1ebb741a7addde980",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/mixin/NativeWideStatInvestmentMixin.java",
+        "prepared_sha256": "c1c850ea85a73b65dc97553595014ec1839e3edb4ca4cf9e0abe4bb6d0698252",
+        "worktree_sha256": "c1c850ea85a73b65dc97553595014ec1839e3edb4ca4cf9e0abe4bb6d0698252",
+        "git_blob_sha256": "c1c850ea85a73b65dc97553595014ec1839e3edb4ca4cf9e0abe4bb6d0698252",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/progression/NativeStatProjectionConfig.java",
+        "prepared_sha256": "076ead206301fa9d7d25f01e89c4e935a50394ca9bcf6ff2e8d761b8159a47c1",
+        "worktree_sha256": "076ead206301fa9d7d25f01e89c4e935a50394ca9bcf6ff2e8d761b8159a47c1",
+        "git_blob_sha256": "076ead206301fa9d7d25f01e89c4e935a50394ca9bcf6ff2e8d761b8159a47c1",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/progression/UncappedStatChannels.java",
+        "prepared_sha256": "28543ab31b334c0385d4087e89a4b93265c245d43c0b1e05fd113fb7b15cbd79",
+        "worktree_sha256": "28543ab31b334c0385d4087e89a4b93265c245d43c0b1e05fd113fb7b15cbd79",
+        "git_blob_sha256": "28543ab31b334c0385d4087e89a4b93265c245d43c0b1e05fd113fb7b15cbd79",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/resources/huntersgates.mixins.json",
+        "prepared_sha256": "2a95cdf3e768d9ff673391585de03ebb4a07e53da13bd5b8da960ca5a54aa92d",
+        "worktree_sha256": "2a95cdf3e768d9ff673391585de03ebb4a07e53da13bd5b8da960ca5a54aa92d",
+        "git_blob_sha256": "2a95cdf3e768d9ff673391585de03ebb4a07e53da13bd5b8da960ca5a54aa92d",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/resources/huntersgates.god_compat.mixins.json",
+        "prepared_sha256": "e76812229e082306a29be2702b869ac7b4f347a4e5329dcb7bda8ecbb49fe1b3",
+        "worktree_sha256": "e76812229e082306a29be2702b869ac7b4f347a4e5329dcb7bda8ecbb49fe1b3",
+        "git_blob_sha256": "e76812229e082306a29be2702b869ac7b4f347a4e5329dcb7bda8ecbb49fe1b3",
+        "all_match": true
+      },
+      {
+        "path": "addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json",
+        "prepared_sha256": "26fa57935697a7c01d87896d5a59cab2ba6911df845a3c849613da5be04b08ad",
+        "worktree_sha256": "26fa57935697a7c01d87896d5a59cab2ba6911df845a3c849613da5be04b08ad",
+        "git_blob_sha256": "26fa57935697a7c01d87896d5a59cab2ba6911df845a3c849613da5be04b08ad",
+        "all_match": true
+      },
+      {
+        "path": "tools/run_alpha2_shared_monarch.py",
+        "prepared_sha256": "30276d438c48759613ee0e78243c51859dd39928385b18cdc22a0a84f0d05634",
+        "worktree_sha256": "30276d438c48759613ee0e78243c51859dd39928385b18cdc22a0a84f0d05634",
+        "git_blob_sha256": "30276d438c48759613ee0e78243c51859dd39928385b18cdc22a0a84f0d05634",
+        "all_match": true
+      },
+      {
+        "path": "tools/alpha2_last_judgment_inventory.json",
+        "prepared_sha256": "f8986b6a12d78a9de71e577f5b283961c972ac78d85cf70e283015f3d4b983f6",
+        "worktree_sha256": "f8986b6a12d78a9de71e577f5b283961c972ac78d85cf70e283015f3d4b983f6",
+        "git_blob_sha256": "f8986b6a12d78a9de71e577f5b283961c972ac78d85cf70e283015f3d4b983f6",
+        "all_match": true
+      },
+      {
+        "path": "docs/alpha2/sans-native-inventory.json",
+        "prepared_sha256": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6",
+        "worktree_sha256": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6",
+        "git_blob_sha256": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6",
+        "all_match": true
+      },
+      {
+        "path": "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml",
+        "prepared_sha256": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69",
+        "worktree_sha256": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69",
+        "git_blob_sha256": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69",
+        "all_match": true
+      }
+    ],
+    "original_files": {
+      "prepared.json": {
+        "bytes": 6383,
+        "sha256": "5a2a3bbb34c11797f68162da955af40f66273fb5b2c2bfd630d14a5b874ed351"
+      },
+      "result.json": {
+        "bytes": 6571,
+        "sha256": "ac9acc696db7fa08204837832d1b9caf39de48c0500f2499d4089c36bcb53258"
+      },
+      "console.original.log": {
+        "bytes": 295569,
+        "sha256": "cff0aaa0ceaebb6747a5e4f81323c7382054cc6240d23bfd571747c3e4e550c4"
+      }
+    }
+  },
+  "source_capture_file": {
+    "path": "/workspace/scratch/ddc033a4d03e/alpha2-plague-c4bba87-source-capture.json",
+    "bytes": 13529,
+    "sha256": "3a749c9ffe0089a435a5a5f3d0b3c0b793cf4d113f4b69a4ef2dc200910fce26"
+  },
+  "originals": {
+    "prepared": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380/prepared.json",
+      "bytes": 6383,
+      "sha256": "5a2a3bbb34c11797f68162da955af40f66273fb5b2c2bfd630d14a5b874ed351"
+    },
+    "result": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380/result.json",
+      "bytes": 6571,
+      "sha256": "ac9acc696db7fa08204837832d1b9caf39de48c0500f2499d4089c36bcb53258"
+    },
+    "console": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380/console.original.log",
+      "bytes": 295569,
+      "sha256": "cff0aaa0ceaebb6747a5e4f81323c7382054cc6240d23bfd571747c3e4e550c4"
+    },
+    "xml": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380/runtime/gametest-results.xml",
+      "bytes": 3359,
+      "sha256": "59abaf0078b42af13fff912500140d0fc8f0aecb6e8d649cc1ac258eddc757d7"
+    },
+    "journey_failure": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "bytes": 7566,
+      "sha256": "2925e9475ab6b7d76ee02e5a6e0c8db576bc52e6389c2faebc25aa8515d2bd33"
+    },
+    "resource_observation": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-c4bba87-resource.original.json",
+      "bytes": 1286,
+      "sha256": "853468854593e99e5560db08bcaa252e9a94a24a77f4e4a727757f36f52c894e"
+    },
+    "generated_native_vmargs": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-c4bba87-native-vmargs.original.txt",
+      "bytes": 3000,
+      "sha256": "1ac32b9231eae3eb109f052d60671b267a9df8a58fe42d41bdfc4142df028bc4"
+    },
+    "host_replay_console": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-c4bba87-replay.original.log",
+      "bytes": 505,
+      "sha256": "2c1ee3dfafb935f8dd13533de39362f432ca2c4e65d183defa7febd6f24c604f"
+    }
+  },
+  "case_count": 4,
+  "passed": 1,
+  "failed": 3,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "issues": [
+        {
+          "type": "failure",
+          "message": "(9083813, -60, 1872113) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=3f98a7b5-c2d9-4f06-83d0-de1e5dcaf5f6, instance=8e048aab-6dc0-4fbf-a451-5aef4f92743b, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+        }
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "issues": [
+        {
+          "type": "failure",
+          "message": "(9083850, -60, 1872113) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=39bd02c4-311a-4da3-bde1-fc828a02739f, instance=39aae2db-bd5f-42d6-a44a-1367979e3455, goals=0, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter, participant or paid session custody changed.]"
+        }
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "issues": [
+        {
+          "type": "failure",
+          "message": "(9083887, -60, 1872113) Only the unchanged original ordinary S Gate and native power requirement own this assessment: {assessmentInitialRank:6,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:2,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"706c6277-c4d0-4e06-bab9-57834b6ea1c0\",gateLabel:\"Provisional S-Rank Gate\",gateRank:6,gateRankLabel:\"S\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:40910L,hunterRank:\"S\",hunterRankScore:6,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:1b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:40910L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:5,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:1b,soloPermitAffordable:0b,soloPermitAvailable:0b,soloPermitCost:60000L,soloPowerRequirement:1b,soloReason:\"Your personal combat power exceeds the S-Rank raid threshold. Solo entry authorized.\",soloState:\"STRATEGIC_SOLO\",targetPower:21000L,valid:1b,x:9083893,y:-57,z:1872119}"
+        }
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "final_native_suite_footer": [
+    {
+      "line": 2264,
+      "text": "[19:48:40] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE IN 3.496 min ======================"
+    },
+    {
+      "line": 2265,
+      "text": "[19:48:40] [Server thread/INFO] [minecraft/GameTestServer]: 3 required tests failed :("
+    }
+  ],
+  "process_exits": {
+    "native_java_exit": 3,
+    "native_java_exit_original_line": {
+      "line": 2363,
+      "text": "> Process 'command '/workspace/scratch/0f26b1b4b17d/toolchain/jdk-21.0.13.1+2/bin/java'' finished with non-zero exit value 3",
+      "exit": 3
+    },
+    "gradle_launcher_exit": 1,
+    "host_result_field_name": "native_process_exit",
+    "host_result_field_value": 1,
+    "interpretation": "The host field records its Gradle launcher process. The original Gradle log separately records native Java exit 3, matching three failed GameTests. This was a completed failing suite, not an interrupted startup."
+  },
+  "declared_start": {
+    "scope": "historical_job_mastery_research_license_component",
+    "historical_family_mastery": "TRANSCENDENT",
+    "initial_iron": 0,
+    "equipment": "ordinary_unenchanted_diamond",
+    "license": "S",
+    "level": 150,
+    "initial_mana": 19000,
+    "intelligence": 180,
+    "later_earned_records_supplied": false,
+    "historical_research": [],
+    "initial_credits": 0,
+    "vitality": 180,
+    "remaining_skill_points": 390
+  },
+  "ordinary_s_admission": [
+    {
+      "case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "actor": "9b94789d-b4b2-4492-a8d2-fa9333ce57cb",
+      "gate": "2eb0f6c9-f2e6-4b1d-86ca-72d8f175dd50",
+      "console_line": 887,
+      "input": "PanelRework2ButtonMessage.handleButtonAction strength button 0, amount 10",
+      "input_count": 8,
+      "initial_power": 40910,
+      "final_power": 42140,
+      "initial_points": 390.0,
+      "final_points": 310.0,
+      "initial_strength": 150.0,
+      "final_strength": 230.0,
+      "initial_solo_allowed": false,
+      "final_solo_allowed": true,
+      "national_before": false,
+      "national_after": false,
+      "resources_equal_before_and_after": true,
+      "each_input_other_native_state_and_owners_unchanged": true,
+      "planned_native_gallery_origin": [
+        37280,
+        80,
+        36000
+      ]
+    },
+    {
+      "case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "actor": "1dce873e-8080-4d26-a887-18c981fb36e2",
+      "gate": "3fbf7ad0-2f75-443d-98fb-7326eb605d77",
+      "console_line": 1952,
+      "input": "PanelRework2ButtonMessage.handleButtonAction strength button 0, amount 10",
+      "input_count": 8,
+      "initial_power": 40910,
+      "final_power": 42140,
+      "initial_points": 390.0,
+      "final_points": 310.0,
+      "initial_strength": 150.0,
+      "final_strength": 230.0,
+      "initial_solo_allowed": false,
+      "final_solo_allowed": true,
+      "national_before": false,
+      "national_after": false,
+      "resources_equal_before_and_after": true,
+      "each_input_other_native_state_and_owners_unchanged": true,
+      "planned_native_gallery_origin": [
+        37280,
+        80,
+        36512
+      ]
+    }
+  ],
+  "positive_discovery": {
+    "case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+    "actor": "9b94789d-b4b2-4492-a8d2-fa9333ce57cb",
+    "native_ticks": 18027,
+    "phase": 1,
+    "current_kind": "DISCOVERY",
+    "paid_casts": 11,
+    "paid_mana": 18810,
+    "goals": 2,
+    "required_goals": 2,
+    "confirmed_defeats": 0,
+    "trace_count": 91,
+    "first_trace": {
+      "console_line": 904,
+      "identity": "plague",
+      "kind": "DISCOVERY",
+      "phase": 1,
+      "tick": 200,
+      "health": 20.0,
+      "mana": 15580.0,
+      "step": "COMBAT",
+      "checkpoint": "ARMED",
+      "attempt": "3f98a7b5-c2d9-4f06-83d0-de1e5dcaf5f6",
+      "instance": "8e048aab-6dc0-4fbf-a451-5aef4f92743b",
+      "goals": 1,
+      "requiredGoals": 2,
+      "confirmedDefeats": 0,
+      "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+    },
+    "first_two_goal_trace": {
+      "console_line": 926,
+      "identity": "plague",
+      "kind": "DISCOVERY",
+      "phase": 1,
+      "tick": 600,
+      "health": 26.0,
+      "mana": 10450.0,
+      "step": "COMBAT",
+      "checkpoint": "ARMED",
+      "attempt": "3f98a7b5-c2d9-4f06-83d0-de1e5dcaf5f6",
+      "instance": "8e048aab-6dc0-4fbf-a451-5aef4f92743b",
+      "goals": 2,
+      "requiredGoals": 2,
+      "confirmedDefeats": 0,
+      "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+    },
+    "last_trace": {
+      "console_line": 1923,
+      "identity": "plague",
+      "kind": "DISCOVERY",
+      "phase": 1,
+      "tick": 18027,
+      "health": 56.0,
+      "mana": 190.0,
+      "step": "RETURN",
+      "checkpoint": "FAILED_RETURN_PENDING",
+      "attempt": "3f98a7b5-c2d9-4f06-83d0-de1e5dcaf5f6",
+      "instance": "8e048aab-6dc0-4fbf-a451-5aef4f92743b",
+      "goals": 2,
+      "requiredGoals": 2,
+      "confirmedDefeats": 0,
+      "reason": "Original encounter time expired."
+    },
+    "returned_stages": [],
+    "completed_return_checkpoints": 0,
+    "god_component_started": false,
+    "combined_journey_qualified": false,
+    "failure_message": "Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=3f98a7b5-c2d9-4f06-83d0-de1e5dcaf5f6, instance=8e048aab-6dc0-4fbf-a451-5aef4f92743b, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+  },
+  "reused_source_negative_custody": {
+    "case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+    "observation": {
+      "schema": 1,
+      "scope": "read_only_after_original_combat_refusal",
+      "monarch": "plague",
+      "kind": "DISCOVERY",
+      "step": "COMBAT",
+      "actor": "1dce873e-8080-4d26-a887-18c981fb36e2",
+      "attempt": "39bd02c4-311a-4da3-bde1-fc828a02739f",
+      "native_tick": 18154,
+      "world_tick": 18154,
+      "tick_entry_physical_eligible_ledger_checks_passed": true,
+      "active_session_owner": true,
+      "closed": false,
+      "captured_cast_session": "434ec2ab-ee97-4403-a2e1-bb59211c17d0",
+      "captured_cast_session_current": true,
+      "checkpoint_state": "ARMED",
+      "checkpoint_session": "434ec2ab-ee97-4403-a2e1-bb59211c17d0",
+      "checkpoint_instance": "39aae2db-bd5f-42d6-a44a-1367979e3455",
+      "armed_at": 18151,
+      "actual_dimension": "sololeveling:dungeon_dimension_s",
+      "captured_dimension": "sololeveling:dungeon_dimension_s",
+      "same_world_reference": true,
+      "saved_owner_present": true,
+      "instance": "39aae2db-bd5f-42d6-a44a-1367979e3455",
+      "same_saved_instance_reference": true,
+      "instance_dimension_matches": true,
+      "participant_count": 1,
+      "owner_is_participant": true,
+      "native_instance_tag": "39aae2db-bd5f-42d6-a44a-1367979e3455",
+      "native_instance_tag_truncated": false,
+      "native_instance_tag_matches": true,
+      "position": [
+        37294.5,
+        81.0,
+        36514.5
+      ],
+      "feet": [
+        37294,
+        81,
+        36514
+      ],
+      "current_chunk_present": false,
+      "original_room_member": true,
+      "rooms_sampled": 1,
+      "rooms_truncated": false,
+      "changing_dimension": false,
+      "connected_original_actor": true,
+      "tracked_original_actor": true,
+      "_console_line": 1955
+    },
+    "scope_limit": "This row belongs to this c4 reused-source negative actor only. It does not diagnose the positive c4 actor or any older 736-source failure."
+  },
+  "reentrant_negative_s_admission": {
+    "case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+    "national_level": true,
+    "native_power": 40910,
+    "native_target_power": 21000,
+    "native_solo_allowed": true,
+    "failed_before_fault_injection": true,
+    "scope": "The ordinary-S fixture assertion rejects the observed National assessment before the intended negative combat mechanic. This is not a native denial of the displayed solo entry."
+  },
+  "resource_scope": {
+    "source_commit": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+    "source_tree": "d2dc7d2c6109818d54fd4d7ed7afa917d8eae0a2",
+    "purpose": "original four-case Plague replay after distinct original component placements; positive custody observation remains diagnostic only",
+    "environment": {
+      "ORG_GRADLE_PROJECT_foodHeap": "3G",
+      "ORG_GRADLE_PROJECT_mod_version": "0.8.0-alpha.1"
+    },
+    "expected_native_heap": "-Xmx3G",
+    "actual_native_heap_observed": true,
+    "gradle_daemon_heap": "1536m",
+    "host_timeout_seconds": 2400,
+    "minimum_free_bytes": 4294967296,
+    "initial_free_bytes": 4471382016,
+    "source_or_host_changes": false,
+    "gameplay_or_case_bound_changes": false,
+    "prepared_utc": "2026-12-12T00:42:20.313375+00:00",
+    "generated_native_vmargs_original": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-c4bba87-native-vmargs.original.txt",
+      "bytes": 3000,
+      "sha256": "1ac32b9231eae3eb109f052d60671b267a9df8a58fe42d41bdfc4142df028bc4",
+      "verified_arguments": [
+        "-Xmx3G",
+        "-XX:ActiveProcessorCount=2",
+        "-Dhuntersgates.alpha2MonarchAdmissionTests=true",
+        "-Dhuntersgates.alpha2LastJudgmentTests=true"
+      ],
+      "observation": "Actual generated launch argument file; not independent runtime maxMemory sampling"
+    }
+  },
+  "combined_build": {
+    "source_commit": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+    "source_tree": "d2dc7d2c6109818d54fd4d7ed7afa917d8eae0a2",
+    "original_log": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-candidates-c4bba87-combined-build.original.log",
+      "bytes": 5391,
+      "sha256": "055afaf688547f53006e9530d4b3c11fb40a4455404f092d86dfd7385a56cc88"
+    },
+    "status": "passed",
+    "reported_wall_time": "56s",
+    "reported_actionable_tasks": {
+      "executed": 11,
+      "up_to_date": 11
+    },
+    "tasks": {
+      ":compileJava": "EXECUTED",
+      ":compileTestJava": "UP-TO-DATE",
+      ":test": "EXECUTED",
+      ":compileClientTestJava": "UP-TO-DATE",
+      ":compileGameTestJava": "EXECUTED",
+      ":verifyCityFixtureWatchdog": "EXECUTED",
+      ":verifyCitySupportColumns": "EXECUTED",
+      ":verifyGameTestRuntimeIsolation": "EXECUTED",
+      ":build": "EXECUTED"
+    },
+    "jvm_tests_executed": true,
+    "jvm_xml_suites": 392,
+    "jvm_xml_totals": {
+      "tests": 1868,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "jvm_xml_timestamp_min": "2026-12-12T00:39:27.043Z",
+    "jvm_xml_timestamp_max": "2026-12-12T00:39:46.068Z",
+    "runtime_isolation_game_test_holders": 320,
+    "preserved_outputs_receipt": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-c4-build-original-preservation.json",
+      "bytes": 176706,
+      "sha256": "35d862f0971c76c2a7edba2fe8091153aae947f17107bcc06a26135360533667"
+    },
+    "preserved_output_files_verified": 396,
+    "preserved_output_bytes_verified": 23638926,
+    "preserved_jar_bytes_only": [
+      {
+        "original_path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/libs/huntersgates-0.8.0-alpha.1.jar",
+        "preserved_path": "/tmp/alpha2-c4-build-original/addon/build/libs/huntersgates-0.8.0-alpha.1.jar",
+        "bytes": 22918561,
+        "sha256": "5d6b4f3ce735577e2f1dc9f21c7df273fe69431ab58ff8a2519e869bba0901ca"
+      }
+    ],
+    "scope": "Production and GameTest Java compilation and JVM tests executed; client-test compilation was UP-TO-DATE. City watchdog/support-column checks and runtime holder isolation ran. This is not rendered client, native combat acceptance, release publication or new artifact qualification."
+  },
+  "limitations": [
+    "This exact completed c4 four-case run has one pass and three failures; it is not accepted.",
+    "The passing native-Job prerequisite negative is not a successful paid Authority/God journey.",
+    "The positive original Discovery attempt has two goals but no confirmed boss defeat, no completed return checkpoint and no God component start.",
+    "The c4 negative custody diagnostic cannot establish the cause of the positive c4 timeout or the earlier 736 positive failure.",
+    "The National-level entry assertion failure happens before the intended reentrant fatal input and does not test that negative combat protection.",
+    "Historical Job, mastery/research, S license and finite starting resources are declared inputs; no naturally earned first-Job or rendered Survival campaign is qualified.",
+    "The generated -Xmx3G argument is preserved evidence of launch configuration, not an independent runtime maxMemory measurement.",
+    "All 31 prepared source-file comparisons were captured while root HEAD was clean c4bba877, before subsequent cherry-picks.",
+    "This verification performed no source mutation and launched no Gradle or native process."
+  ]
+}

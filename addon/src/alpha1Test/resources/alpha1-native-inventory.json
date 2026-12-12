@@ -2,7 +2,7 @@
   "schema": 1,
   "profile": "alpha1-awakening-v1",
   "component_only": true,
-  "expected_count": 74,
+  "expected_count": 78,
   "cases": [
     {
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
@@ -373,6 +373,26 @@
       "holder": "com.huntersandgates.test.Alpha1TransportPolicyGameTests",
       "method": "brokenNativeServiceBlocksRevokeAlphaReadinessWithoutErasingReceipts",
       "name": "brokennativeserviceblocksrevokealphareadinesswithouterasingreceipts"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeGateNavigationGameTests",
+      "method": "registrationTracksOnlyTheSelectedNativeGateWithoutChangingRights",
+      "name": "registrationtracksonlytheselectednativegatewithoutchangingrights"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeGateNavigationGameTests",
+      "method": "hiddenNativeEntranceKeepsLastKnownPositionAndRemovalNeverClaimsClear",
+      "name": "hiddennativeentrancekeepslastknownpositionandremovalneverclaimsclear"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeGateNavigationGameTests",
+      "method": "preferencesCancellationAndLogoutCannotCreateRegistrationOrRights",
+      "name": "preferencescancellationandlogoutcannotcreateregistrationorrights"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeGateNavigationGameTests",
+      "method": "nativeEntryAndRecordedClearBoundariesAdvanceOnlyTheSelectedAssignment",
+      "name": "nativeentryandrecordedclearboundariesadvanceonlytheselectedassignment"
     }
   ]
 }

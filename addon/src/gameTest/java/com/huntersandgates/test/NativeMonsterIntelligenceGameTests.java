@@ -35,6 +35,7 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -788,7 +789,17 @@ public final class NativeMonsterIntelligenceGameTests {
         // Stay inside the unchanged native 16-block follow range. At its exact
         // boundary, an ordinary initial sideways step lets SpiderTargetGoal
         // clear the real target before TargetChasingGoal first admits a path.
-        observer.setPos(Vec3.atBottomCenterOf(center.offset(0, 0, 15)));
+        Vec3 observerStart = Vec3.atBottomCenterOf(center.offset(0, 0, 15));
+        observer.setPos(observerStart);
+        // A fresh entity is initially ungrounded even when setPos puts it flush
+        // with this real floor. The first native path attempt precedes travel's
+        // support collision; its failure starts MeleeAttackGoal's 20-tick retry
+        // while ambient strolling consumes the ranged observation window.
+        // Resolve actual support as part of placement, before native admission.
+        // No ground flag, goal, target, decision clock or retry timer is assigned.
+        observer.move(MoverType.SELF, new Vec3(0, -0.01, 0));
+        helper.assertTrue(observer.onGround() && observer.verticalCollisionBelow && observer.position().equals(observerStart),
+                "The prepared observer rests on a genuine floor collision at its unchanged 15-block starting position");
         observer.setYRot(180); observer.setYHeadRot(180); observer.setYBodyRot(180);
         // A larger fixture health pool permits checking movement even if the real
         // attack still lands; the intelligence layer must preserve this baseline.

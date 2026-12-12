@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "checkpoint_date": "2026-12-12",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/alpha2-monarch-integration-20261211",
+  "pr": 342,
+  "status": "development_integration_native_acceptance_pending",
+  "release_accepted": false,
+  "fresh_build": {
+    "source_commit": "03a421269887f867739497026ff20b427e044fcf",
+    "source_tree": "b965b0c9b4448eba2072e99c66f4fd60a90a31f7",
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx1024m",
+      "-Dorg.gradle.parallel=false",
+      "-Palpha1Runtime=true",
+      "-Palpha2MonarchAdmissionTests=true",
+      "-Palpha2LastJudgmentTests=true",
+      "-Pmod_version=0.8.0-alpha.1",
+      ":build",
+      ":compileGameTestJava",
+      ":compileClientTestJava"
+    ],
+    "started_utc": "2026-12-12T15:17:33.718992+00:00",
+    "duration_seconds": 194.474,
+    "exit_code": 0,
+    "source_unchanged": true,
+    "jvm_results": {
+      "tests": 1874,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 392
+    }
+  },
+  "fresh_build_console_sha256": "8b77195961f22e6b95012c72b17f207b24fb8be9aa00f967b91d1c308ec16fea",
+  "followup_fixture_compile": {
+    "source_commit": "bd0fed8d699f84209781550eec1159092711fb2a",
+    "source_tree": "e5c3e3c68f9f6b5847cbc26f1575b162723c568c",
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx1024m",
+      "-Dorg.gradle.parallel=false",
+      "-Palpha1Runtime=true",
+      "-Palpha2MonarchAdmissionTests=true",
+      "-Palpha2LastJudgmentTests=true",
+      "-Pmod_version=0.8.0-alpha.1",
+      ":compileGameTestJava",
+      ":compileClientTestJava",
+      ":verifyGameTestRuntimeIsolation"
+    ],
+    "started_utc": "2026-12-12T15:24:58.620723+00:00",
+    "duration_seconds": 44.46,
+    "exit_code": 0,
+    "source_unchanged": true,
+    "scope": "native/client fixture compilation and holder linkage; no JVM unit tests rerun"
+  },
+  "followup_compile_console_sha256": "9f2e8a4bc8d4cf5897f35f73bce5b5131a37dbaf2953b53cea59fda3df398c40",
+  "source_changes_after_fresh_build": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionProbe.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java"
+  ],
+  "native_holder_count": 321,
+  "combined_host_controls": {
+    "source_commit": "bd0fed8d699f84209781550eec1159092711fb2a",
+    "shared_monarch_tests": 7,
+    "last_judgment_tests": 4,
+    "failed": 0,
+    "commands": [
+      "python -m unittest discover -s tests -p 'test_alpha2_shared_monarch.py'",
+      "python -m unittest discover -s tests -p 'test_alpha2_last_judgment.py'"
+    ]
+  },
+  "wind_component": {
+    "source_commit": "68389605a18be8137691b01c039421faf848d597",
+    "required_cases": 7,
+    "passed": 7,
+    "full_native_suite_qualified": false
+  },
+  "plague_original_inventory": {
+    "source_commit": "68389605a18be8137691b01c039421faf848d597",
+    "required_cases": 4,
+    "passed": 3,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "positive_returned_stages": [
+      "DISCOVERY",
+      "ATTUNEMENT"
+    ],
+    "positive_failure": "PARTIAL mechanic expiry at 1/2 objectives",
+    "god_qualified": false
+  },
+  "last_judgment_original_inventory": {
+    "source_commit": "fb1b08e30cd82b023b2716cb9ad78d642d7a36a1",
+    "source_tree": "7c77c5258f0c37bf8177b6e295113c73b303f6d3",
+    "native_process_exit": 1,
+    "hashes": {
+      "prepared.json": "c7077a98a84dbbae593970736e4d35d600c2f6d9b093fcf7d415de3880fe889d",
+      "result.json": "7e5bae98c3bbd565db68ed04f72904585eaad466f1fa4381086233676d0c6e2a",
+      "console.original.log": "29bd6ba62afcf83f67b134c3056dd5af12b70ada319f54d40652a6f48600bfeb",
+      "runtime/gametest-results.xml": "c27abbd3f4198e164a119916ae535be870f452bedb92491276bead78b66b910c",
+      "runtime/world/data/huntersgates_world_powers.dat": "b0859727be6635ecbbfffc8214a13acfcf1b516ff564db211e9872899c6d6ec9"
+    },
+    "case_count": 32,
+    "passed": 31,
+    "failed": 1
+  },
+  "last_judgment_independent_audit_sha256": "208ac732d9da180919cea6ae7428a77574b7c768184bf090454ec50d180f7f49",
+  "last_judgment_limits": {
+    "source_hashes_verified": 25,
+    "complete_gallery_returns_and_paid_verdicts": 2,
+    "positive_beyond_completed_rooms": 0,
+    "divine_reached": false,
+    "earned_first_job_qualified": false,
+    "four_trial_campaign_qualified": false
+  },
+  "rendered_original": {
+    "schema": 2,
+    "status": "failed",
+    "verification_scope": "full",
+    "character_system": "native_hunter_classes_v1",
+    "source_commit": "880dcc932f77998c448e32a93fcec6ca575ccda7",
+    "current_step": "prepare managed native NPC combat fixture",
+    "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native society reconnect fixture did not receive exactly one real training award"
+  },
+  "rendered_original_artifact": {
+    "run_id": 48985591399,
+    "job_id": 150668198154,
+    "sha256": "8e1830a7a8810ce74b6d29920dba6df8a58fdb9b400853985ef2602eb0de139a",
+    "bytes": 72815534,
+    "expected_roots": 73,
+    "actual_roots": 73,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": 0,
+    "matching_menu_pngs": 4,
+    "full_rendered_acceptance": false
+  },
+  "original_hosted_ci": {
+    "head": "97ad5e42d9b27ef9228c64e10878aa27d445a7fc",
+    "foundation_run": 48985586379,
+    "sans_run": 48985586381,
+    "alpha1_run": 48985586417,
+    "native_class_run": 48985591316,
+    "all_three_native_class_jobs": "success",
+    "seven_positive_shared_journeys": "failed",
+    "actual_first_job": "failed_native_rare_dodge_embedding",
+    "alpha1_rendered_first_failure": "actual evaluator initial phases/timers observer; separate from full-rendered training-policy fixture",
+    "snapshot_sha256": "4b6d86ca572e08394ac617fa32cbeb575f217674a27bfb4b28084ce39558648f"
+  },
+  "reviewed_corrections": [
+    "Native-demand readiness before eligible original Discovery admission",
+    "Full-body loaded collision guard around both native Rare Dodge teleport writer families",
+    "Strict native-class/full schema support without accepting focused/malformed/downgraded evidence",
+    "Zero-counter NPC fixture baseline under the active existing growth policy before real XP21 training",
+    "Bounded original chamber readiness timeout observation",
+    "Later combat admission waits for exact original stage-source cooldowns within unchanged overall clock",
+    "One failed original ascension input observation with unchanged payment assertion"
+  ],
+  "remaining_required_acceptance": [
+    "seven complete shared Authority/God journeys",
+    "original earned First Job replay",
+    "ordered Beyond and Divine continuation",
+    "complete rendered baseline",
+    "Alpha1 natural-evaluation rendered regression",
+    "ordinary Survival playthrough",
+    "human visual acceptance"
+  ],
+  "authorization_limits": [
+    "same approved Alpha2 branch and draft PR",
+    "no release/main merge",
+    "no publication or activation",
+    "no installed-pack replacement",
+    "no existing-world conversion"
+  ],
+  "evidence_identity_policy": "Original evidence retains its actual source identity. Source-equivalent GitHub metadata uploads require exact tree equality and do not relabel local runs."
+}

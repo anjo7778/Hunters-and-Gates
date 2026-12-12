@@ -32,6 +32,15 @@ public final class MonarchFields {
     private boolean seeded;
     private int repairReserve;
 
+    private static final ThreadLocal<Carrier> CURRENT_CARRIER=new ThreadLocal<>();
+    /** Opaque native carrier admission; a copied status/tag is not transmission. */
+    public static final class Carrier {
+        private final MonarchFields source;private final LivingEntity target;private final boolean transmitted;private final long tick;
+        private Carrier(MonarchFields source,LivingEntity target,boolean transmitted){this.source=source;this.target=target;this.transmitted=transmitted;tick=source.level.getGameTime();}
+        public LivingEntity actor(){return source.actor;}public LivingEntity target(){return target;}public PowerEngine.StepLease lease(){return source.lease;}public boolean transmitted(){return transmitted;}
+        public boolean current(){return CURRENT_CARRIER.get()==this&&source.live()&&source.level.getGameTime()==tick&&source.target(target.getUUID())==target
+                &&source.carriers.containsKey(target.getUUID())&&PowerRuntime.ownsStatus(source.actor,target,MobEffects.POISON,source.lease);}
+    }
     private MonarchFields(LivingEntity actor,PowerEngine.StepLease lease){
         this.actor=actor;this.lease=lease;level=(ServerLevel)actor.level();
         repairReserve=MonarchTechniques.CREATION_WORKSHOP.equals(lease.abilityId())
@@ -107,6 +116,9 @@ public final class MonarchFields {
             float confirmed=Math.max(0,before-candidate.getHealth()-candidate.getAbsorptionAmount());
             if(confirmed>0&&PowerRuntime.ownsStatus(actor,candidate,MobEffects.POISON,lease)){
                 carriers.put(candidate.getUUID(),true);admitted++;actual+=confirmed;
+                var observation=new Carrier(this,candidate,seeded);
+                var previous=CURRENT_CARRIER.get();CURRENT_CARRIER.set(observation);
+                try{PowerMasteryEvents.plagueCarrier(observation);}finally{if(previous==null)CURRENT_CARRIER.remove();else CURRENT_CARRIER.set(previous);}
                 var from=spreadFrom.isEmpty()?actor:spreadFrom.getFirst();
                 com.huntersandgates.entity.PowerEffectEntity.spawn(actor,lease.abilityId(),com.huntersandgates.entity.PowerEffectEntity.TETHER,
                         from.getEyePosition(),candidate.getEyePosition(),.06f,12);

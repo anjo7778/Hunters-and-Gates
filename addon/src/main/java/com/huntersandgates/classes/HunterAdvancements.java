@@ -102,6 +102,27 @@ public final class HunterAdvancements {
         return next;
     }
 
+    /** Read only an existing checkpoint belonging to the actor's actual native
+     * Vessel and claim. Historical research remains displayable below today's
+     * cast-level threshold; this never initializes, certifies or writes progress.
+     * Admission and progression writers still require definition(player). */
+    public static Optional<PowerPortfolio> savedPortfolio(ServerPlayer player) {
+        if (player == null || player.getServer() == null || !player.getServer().isSameThread()
+                || !NativeHunterAccess.isSystemPlayer(player) || HunterClassAccess.role(player).isEmpty()
+                || !player.hasData(PowerProfiles.CLASS_ADVANCEMENTS)) return Optional.empty();
+        var job = MonarchNativeAccess.definition(player).filter(definition -> MonarchNativeAccess.claimKey(definition)
+                .filter(key -> MonarchNativeAccess.holdsClaim(player.server, player.getUUID(), key)).isPresent()).orElse(null);
+        if (job == null) return Optional.empty();
+        var saved = player.getData(PowerProfiles.CLASS_ADVANCEMENTS);
+        if (!valid(saved)) return Optional.empty();
+        var jobs = saved.getCompound("jobs");
+        if (!jobs.contains(job.nativeVesselId(), Tag.TAG_COMPOUND)) return Optional.empty();
+        try {
+            var value = PowerPortfolioNbt.read(jobs.getCompound(job.nativeVesselId()));
+            return value.families().keySet().equals(job.supportedFamilies()) ? Optional.of(value) : Optional.empty();
+        } catch (RuntimeException unknown) { return Optional.empty(); }
+    }
+
     /** Separate versioned checkpoint: legacy family/progression attachments are never rewritten. */
     public static Optional<PowerPortfolio> portfolio(ServerPlayer player) {
         var job = definition(player).orElse(null);

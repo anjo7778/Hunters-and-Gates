@@ -178,8 +178,14 @@ public final class NativeSocietyPowerRuntimeGameTests {
         try (Fixture fixture = fixture(helper, PowerFamily.fromId("super_speed").orElseThrow())) {
             var movement = fixture.hunter.getAttribute(Attributes.MOVEMENT_SPEED);
             double originalMovement = movement.getValue();
-            var buff = PowerCatalog.get().abilities().get("super_speed_2").steps().getFirst();
-            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "super_speed_2", buff)
+            var afterimage=PowerCatalog.get().abilities().get("super_speed_2").steps().getFirst();
+            helper.assertTrue(afterimage.type()==PowerCatalog.Operator.DECOY
+                            &&!PowerRuntime.buff(fixture.hunter,"super_speed_2",afterimage)
+                            &&PowerRuntime.activeCount(fixture.hunter)==0&&movement.getValue()==originalMovement,
+                    "Afterimage Rush's actual decoy step cannot be relabeled as an attribute buff");
+            var velocity=PowerCatalog.get().abilities().get("super_speed_1");
+            var buff=velocity.steps().stream().filter(step->step.type()==PowerCatalog.Operator.BUFF).findFirst().orElseThrow();
+            helper.assertTrue(PowerRuntime.buff(fixture.hunter, velocity.id(), buff)
                             && movement.getValue() > originalMovement,
                     "Managed hunter receives the temporary native attribute modifier");
             setFixtureClass(fixture,"Fighter");
@@ -190,9 +196,9 @@ public final class NativeSocietyPowerRuntimeGameTests {
 
             LivingEntity target = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2)));
             fixture.hunter.setTarget(target);
-            helper.assertTrue(!PowerRuntime.buff(fixture.hunter, "super_speed_2", buff), "An off-class Assassin buff cannot bypass the current native Fighter");
+            helper.assertTrue(!PowerRuntime.buff(fixture.hunter, velocity.id(), buff), "An off-class Assassin buff cannot bypass the current native Fighter");
             setFixtureClass(fixture,"Assassin");
-            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "super_speed_2", buff), "Second permitted fixture effect begins");
+            helper.assertTrue(PowerRuntime.buff(fixture.hunter, velocity.id(), buff), "Second permitted fixture effect begins");
             UUID buffSession = PowerCombat.castSession(fixture.hunter);
             fixture.profile.status = HunterLifeStatus.RETIRED;
             PowerCombat.npcTick(new EntityTickEvent.Post(fixture.hunter));

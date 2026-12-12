@@ -88,6 +88,10 @@ public final class MonarchVessels {
         var state = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null);
         if (state == null || state.isEmpty() || !Double.isFinite(state.get().JOB) || state.get().JOB != 0
                 || state.get().vesselIdentity == null || !state.get().vesselIdentity.isBlank()) return false;
+        if (com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
+                && (state.get().vesselType == null || !state.get().vesselType.isBlank()
+                    || player.server.getPlayerList().getPlayer(player.getUUID()) != player
+                    || player.serverLevel().getEntity(player.getUUID()) != player)) return false;
         if (MonarchNativeAccess.hasAnyClaim(player.server, player.getUUID())
                 && !MonarchNativeAccess.holdsClaim(player.server, player.getUUID(), "vessel:" + entry.vessel().id())) return false;
         return MonarchNativeAccess.selectionDenial(player, Vessel.Kind.MONARCH.legacyType(), entry.vessel().id().toString()).isEmpty();

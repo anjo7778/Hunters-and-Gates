@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from family_evidence import (catalog_at,verify_gameplay,PLAYER_ONLY_ADDITIONS,NATIVE_QUALIFICATION_DENIALS,
                              MONARCH_QUALIFICATION_ROOTS,NPC_ONLY_CAPABILITIES,npc_only_capabilities)
 from monarch_evidence_fixtures import lineages,materials,routes
+from hunter_class_contract import ADOPTED_ONLY_PLAYER_SKILLS
 
 
 class FamilyEvidenceTests(unittest.TestCase):
@@ -15,6 +16,9 @@ class FamilyEvidenceTests(unittest.TestCase):
         # Retain the historical schema-one rejection/upgrade contract. Current
         # class receipts have a separate strict schema-two test inventory.
         self.catalog.pop('character_system',None)
+        # These two new version-one utilities never existed in the historical
+        # full-kit contract. Every prior registered ID remains in this fixture.
+        self.catalog['abilities']=[a for a in self.catalog['abilities'] if a['id'] not in ADOPTED_ONLY_PLAYER_SKILLS]
         families=[f["id"] for f in self.catalog["families"] if f["enabled"]]
         eligible=[f['id'] for f in self.catalog['families'] if f['enabled'] and f.get('authority_eligible',False)]
         self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":eligible}
@@ -40,6 +44,18 @@ class FamilyEvidenceTests(unittest.TestCase):
         for mutation in (lambda e:e["players"]["fire"].pop(),lambda e:e["npcs"].pop("fire"),lambda e:e["npc_authority_denied"].remove("sans"),lambda e:e["npcs"]["fire"].append("sans_authority")):
             e=deepcopy(self.evidence);mutation(e)
             with self.assertRaises(ValueError):verify_gameplay(self.catalog,e,"test")
+
+    def test_current_adopted_utilities_cannot_be_added_as_historical_positive_gameplay(self):
+        from family_evidence import NATIVE_ADOPTED_MODE_DENIALS
+        catalog=deepcopy(self.catalog);evidence=deepcopy(self.evidence)
+        for key in ADOPTED_ONLY_PLAYER_SKILLS:
+            catalog['abilities'].append({'id':key,'family':'sans','tier':'awakening'})
+            evidence['players']['sans'].append(key)
+        with self.assertRaisesRegex(ValueError,'adopted-only utility'):
+            verify_gameplay(catalog,evidence,'test')
+        evidence['players']['sans']=[key for key in evidence['players']['sans'] if key not in ADOPTED_ONLY_PLAYER_SKILLS]
+        evidence['player_native_qualification_denied']=dict(NATIVE_ADOPTED_MODE_DENIALS)
+        self.assertEqual(verify_gameplay(catalog,evidence,'test')['player_native_qualification_denied'],2)
 
     def test_monarch_casts_require_exact_native_qualification_without_claiming_a_playthrough(self):
         key = 'monarch_frost_domain'

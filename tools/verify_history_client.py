@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import struct
+from hunter_class_contract import MODEL
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "addon/build/client-test-world/client-evidence"
 FRAMES = {
@@ -44,7 +45,15 @@ CHECKS = {
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
-    if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
+    schema = result.get("schema") if type(result) is dict else None
+    # Retained pre-class reports have no model field. Schema 2 requires the
+    # current model and full scope; the main reader still selects its schema
+    # from the checked-in catalogue.
+    known_schema = type(schema) is int and (
+        schema == 1 and "character_system" not in result
+        or schema == 2 and result.get("character_system") == MODEL and result.get("verification_scope") == "full")
+    if (not known_schema or result.get("status") != "passed" or result.get("source_commit") != expected
+            or result.get("verification_scope", "full") != "full"):
         raise ValueError("History evidence is not from the current successful rendered client.")
     history = result.get("world_history", {})
     if any(history.get(key) is not True for key in FLAGS) or history.get("publications_archived") != 18:

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "source_commit": "8b08366bbdacd794d569ab5986d408ca11890038",
+  "status": "failed",
+  "failure": "java.lang.AssertionError: Original native job actor must remain an ordinary living survival body",
+  "source_scope": "Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.",
+  "native_startup_succeeded": true,
+  "processes": [
+    {
+      "stage": "seed",
+      "timed_out": false,
+      "pid": 7589,
+      "exit_code": 0,
+      "wall_seconds": 23.987127668999165,
+      "log_sha256": "f9abd97e135c4d6b93478a78afc0b92b33627a4bc190db58aeb6a4d022b1a93f",
+      "native_player_sha256": "7b80891d5c82027ebb571f2f394f72cc44c974ee82106031696e97e0be1ef9dd"
+    },
+    {
+      "stage": "adopted",
+      "timed_out": false,
+      "pid": 11467,
+      "exit_code": 0,
+      "wall_seconds": 150.2619986719983,
+      "log_sha256": "7472a56f9b09afeb0c7539a3aca707586530eeff933c519015f7b63423133a95"
+    }
+  ],
+  "player_ticks": 2565,
+  "final_mana": 4790.0,
+  "remaining_originals": 32,
+  "paid_projectiles": 8,
+  "paid_domains": 9,
+  "native_basics": 98,
+  "paid_useful_outcomes": 113,
+  "paid_damage": 806.2460148334503,
+  "igris_victory": false,
+  "six_chamber_completion": false,
+  "reopened_stage_ran": false,
+  "originals": [
+    {
+      "path": "addon/build/sans-ranged-journey-native-job/prepared-source.json",
+      "size": 1819631,
+      "sha256": "0e9a232a718ecce8973b8f556540378877525eb9fc139d33bf9b62dbb1a49268"
+    },
+    {
+      "path": "addon/build/sans-ranged-journey-native-job/seed-result.json",
+      "size": 2186,
+      "sha256": "893542b65cedf7edff19e5ef62fd30989e325cad6957c237c1f6666c4aa403ff"
+    },
+    {
+      "path": "addon/build/sans-ranged-journey-native-job/adopted-result.json",
+      "size": 1569961,
+      "sha256": "94d250e6aa8b4bd62f686f9f15f0229f45f795b04e9df6e0c7f4425445294a72"
+    },
+    {
+      "path": "addon/build/sans-ranged-journey-native-job/host-result.json",
+      "size": 849,
+      "sha256": "925c4977f49fee26d48d572e951834b833dc165467928ade9c1a8e7db8d7c4ec"
+    },
+    {
+      "path": "addon/build/sans-ranged-journey-native-job/seed-console.log",
+      "size": 66156,
+      "sha256": "f9abd97e135c4d6b93478a78afc0b92b33627a4bc190db58aeb6a4d022b1a93f"
+    },
+    {
+      "path": "addon/build/sans-ranged-journey-native-job/adopted-console.log",
+      "size": 71046,
+      "sha256": "7472a56f9b09afeb0c7539a3aca707586530eeff933c519015f7b63423133a95"
+    }
+  ]
+}

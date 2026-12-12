@@ -49,6 +49,13 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     public final boolean pendingFunding(){return funding!=null&&funding.pending();}
     public final boolean fundedActive(){return funding!=null&&funding.active();}
     protected final int committedPlayerMana(){return funding==null?0:funding.committedPlayerMana(this);}
+    /** A source may receive its first entity tick in the debit's own server
+     * tick. New ranged charge clocks use elapsed real native ticks, rather
+     * than treating that same-tick callback as a completed charge tick. */
+    protected final int elapsedNativePaidTicks(){
+        if(funding==null||getServer()==null||!getServer().isSameThread())return -1;
+        int paid=funding.committedPlayerNativeTick(this),now=getServer().getTickCount();return paid<0||now<paid?-1:now-paid;
+    }
     /** Native admission only: neither a family nor a client can present a still-pending token. */
     public final boolean admitFundedPresentation(com.huntersandgates.power.NativeCastCommits.Funding token){
         if(token==null||funding!=token||!token.active()||!leaseValid())return false;

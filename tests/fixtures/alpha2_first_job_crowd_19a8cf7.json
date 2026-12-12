@@ -1,0 +1,474 @@
+{
+  "scope": "Frozen original body points plus a declared model of later saved local full walls; no historical loaded/collision or Survival proof.",
+  "original_source": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+  "original_result_sha256": "192cfb9ce82ce7fc6e03db81dc4d70189bee5275ad099946e47d605cee42c6e2",
+  "original_tick": 1446,
+  "recorded_origin": {
+    "x": 4118.0900957289705,
+    "y": 98.0,
+    "z": 4101.70810356782
+  },
+  "recorded_first_after_packet": {
+    "x": 4117.811789931328,
+    "y": 98.0,
+    "z": 4101.738858778744
+  },
+  "modeled_second_after_packet": {
+    "x": 4118.080674080107,
+    "y": 98.0,
+    "z": 4101.8169696905015
+  },
+  "model_note": "The second greedy input and all later positions are frozen-body model outputs, not original native observations. Modeled headings retain both float multiplications and the float +16384 cosine index from pinned Mth/Vec3.",
+  "native_step": 0.28,
+  "body_half_width": 0.30000001192092896,
+  "body_height": 1.79999995231628,
+  "later_region_sha256": "fe02752089dd963b2a778fd4212bd60249ef8f4ab1fe9b451e5fc33e9272d7d0",
+  "later_region_member": "sans-ranged-journey-native-job/native-world/dimensions/sololeveling/dungeon_dimension_igris/region/r.8.8.mca",
+  "declared_local_full_wall_model": "x-half >=4117 && (z-half >=4101 || x-half >=4119); segments use the entire swept AABB. Floor at y97 is solid in this local model.",
+  "original_candidate_directions": [
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.10984003901208453,
+        "y": 0.0,
+        "z": -0.9939492772922689
+      },
+      "inspected_steps": 1,
+      "direction": 0
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.48184688937867715,
+        "y": 0.0,
+        "z": -0.8762554280551379
+      },
+      "inspected_steps": 1,
+      "direction": 1
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.7804969105600714,
+        "y": 0.0,
+        "z": -0.6251596376975915
+      },
+      "inspected_steps": 1,
+      "direction": 2
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.9603233553673296,
+        "y": 0.0,
+        "z": -0.2788889620189973
+      },
+      "inspected_steps": 1,
+      "direction": 3
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.28,
+      "heading": {
+        "x": -0.9939492772922691,
+        "y": 0.0,
+        "z": 0.10984003901208443
+      },
+      "inspected_steps": 2,
+      "direction": 4
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.8762621980645756,
+        "y": 0.0,
+        "z": 0.4818345776747852
+      },
+      "inspected_steps": 1,
+      "direction": 5
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.6251596376975915,
+        "y": 0.0,
+        "z": 0.7804969105600714
+      },
+      "inspected_steps": 1,
+      "direction": 6
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": -0.2789675419928741,
+        "y": 0.0,
+        "z": 0.9603005313517503
+      },
+      "inspected_steps": 1,
+      "direction": 7
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.10984003901208443,
+        "y": 0.0,
+        "z": 0.9939492772922691
+      },
+      "inspected_steps": 1,
+      "direction": 8
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.48184688937867715,
+        "y": 0.0,
+        "z": 0.8762554280551379
+      },
+      "inspected_steps": 1,
+      "direction": 9
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.780436964117058,
+        "y": 0.0,
+        "z": 0.6252344720500862
+      },
+      "inspected_steps": 1,
+      "direction": 10
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.9602966171353534,
+        "y": 0.0,
+        "z": 0.278981015695327
+      },
+      "inspected_steps": 1,
+      "direction": 11
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.9939492772922689,
+        "y": 0.0,
+        "z": -0.10984003901208453
+      },
+      "inspected_steps": 1,
+      "direction": 12
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.8762554280551379,
+        "y": 0.0,
+        "z": -0.48184688937867715
+      },
+      "inspected_steps": 1,
+      "direction": 13
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.6251970702457543,
+        "y": 0.0,
+        "z": -0.7804669264972892
+      },
+      "inspected_steps": 1,
+      "direction": 14
+    },
+    {
+      "stopped_by": "no_clearance_gain",
+      "accepted_prefix_travel": 0.0,
+      "heading": {
+        "x": 0.2789675419928741,
+        "y": 0.0,
+        "z": -0.9603005313517503
+      },
+      "inspected_steps": 1,
+      "direction": 15
+    }
+  ],
+  "modeled_headings": [
+    {
+      "x": 0.9603005313517503,
+      "y": 0.0,
+      "z": 0.2789675419928743
+    },
+    {
+      "x": 0.9939582619059574,
+      "y": 0.0,
+      "z": -0.10975870620997784
+    },
+    {
+      "x": 0.8762948583699718,
+      "y": 0.0,
+      "z": -0.48177517702176303
+    },
+    {
+      "x": 0.6252235096890539,
+      "y": 0.0,
+      "z": -0.7804457463091855
+    },
+    {
+      "x": 0.27896754199287443,
+      "y": 0.0,
+      "z": -0.9603005313517503
+    },
+    {
+      "x": -0.10974474078205652,
+      "y": 0.0,
+      "z": -0.9939598039511855
+    },
+    {
+      "x": -0.48177517702176303,
+      "y": 0.0,
+      "z": -0.8762948583699718
+    },
+    {
+      "x": -0.7803945831882311,
+      "y": 0.0,
+      "z": -0.6252873695593626
+    },
+    {
+      "x": -0.9603005313517503,
+      "y": 0.0,
+      "z": -0.27896754199287443
+    },
+    {
+      "x": -0.9939582619059574,
+      "y": 0.0,
+      "z": 0.10975870620997784
+    },
+    {
+      "x": -0.8763410489101724,
+      "y": 0.0,
+      "z": 0.4816911520829698
+    },
+    {
+      "x": -0.6252983190136129,
+      "y": 0.0,
+      "z": 0.780385809865063
+    },
+    {
+      "x": -0.2789675419928743,
+      "y": 0.0,
+      "z": 0.9603005313517503
+    },
+    {
+      "x": 0.10975870620997784,
+      "y": 0.0,
+      "z": 0.9939582619059574
+    },
+    {
+      "x": 0.481733148652934,
+      "y": 0.0,
+      "z": 0.8763179636917929
+    },
+    {
+      "x": 0.7803945831882311,
+      "y": 0.0,
+      "z": 0.6252873695593626
+    }
+  ],
+  "bodies": [
+    {
+      "id": "e7a3d349-f2fc-4686-adf0-dce56c3b2376",
+      "position": {
+        "x": 4121.921217137038,
+        "y": 98.0,
+        "z": 4108.137499988079
+      }
+    },
+    {
+      "id": "ff6f3c42-65d4-4081-9971-ff0b0c119b32",
+      "position": {
+        "x": 4117.30692413157,
+        "y": 98.0,
+        "z": 4102.659808745973
+      }
+    },
+    {
+      "id": "6b426c17-0061-4151-a7f4-ea20343e2beb",
+      "position": {
+        "x": 4120.253746048609,
+        "y": 98.630483459295,
+        "z": 4105.898686934558
+      }
+    },
+    {
+      "id": "9671d841-61bf-47a1-a3de-42838c84bcc3",
+      "position": {
+        "x": 4118.021788043655,
+        "y": 98.0,
+        "z": 4103.35759677342
+      }
+    },
+    {
+      "id": "b0f949a9-3710-448e-9f36-931aec5a788a",
+      "position": {
+        "x": 4117.86002160833,
+        "y": 98.0,
+        "z": 4101.300000011921
+      }
+    },
+    {
+      "id": "9f36aae7-dd3e-4e37-99dd-99de298092c6",
+      "position": {
+        "x": 4117.300000011921,
+        "y": 98.0,
+        "z": 4101.802094697351
+      }
+    },
+    {
+      "id": "f9bc9d3f-fe2f-4b15-a0b0-286e35534a2c",
+      "position": {
+        "x": 4125.074670546376,
+        "y": 98.0,
+        "z": 4107.205000142457
+      }
+    },
+    {
+      "id": "56fc12db-1f7f-462a-bf09-6c48160fab96",
+      "position": {
+        "x": 4121.221345496958,
+        "y": 98.0,
+        "z": 4107.892659842298
+      }
+    },
+    {
+      "id": "35b330f0-9bfa-4eda-b30d-e0621003ddc0",
+      "position": {
+        "x": 4118.944565254841,
+        "y": 98.0,
+        "z": 4102.187169776765
+      }
+    },
+    {
+      "id": "ecc5e0b6-25a2-4a20-9dac-8a12afe3f910",
+      "position": {
+        "x": 4124.699999988079,
+        "y": 98.0,
+        "z": 4108.1322958659475
+      }
+    },
+    {
+      "id": "598beb7b-ef4d-4fad-a81a-df5b7ad1af8e",
+      "position": {
+        "x": 4117.8552263507545,
+        "y": 98.0,
+        "z": 4102.244156345023
+      }
+    },
+    {
+      "id": "99f802cc-d6c9-4123-9828-986ec5cd2703",
+      "position": {
+        "x": 4121.306760947774,
+        "y": 98.0,
+        "z": 4106.341462143851
+      }
+    },
+    {
+      "id": "bf9d30fe-9724-4cd7-baf0-f414b9467fd5",
+      "position": {
+        "x": 4118.381317743849,
+        "y": 98.0,
+        "z": 4102.27957724624
+      }
+    },
+    {
+      "id": "155f8cf5-605f-40bb-a8b6-938d6bb90520",
+      "position": {
+        "x": 4119.6072120283725,
+        "y": 98.0,
+        "z": 4102.776401035121
+      }
+    },
+    {
+      "id": "635ec35f-f5f9-4bba-930e-51a424d292a8",
+      "position": {
+        "x": 4121.727372139108,
+        "y": 98.0,
+        "z": 4104.15946097745
+      }
+    },
+    {
+      "id": "7ac2b716-d53e-44f1-8995-56f1b0d9b0f2",
+      "position": {
+        "x": 4118.466274030263,
+        "y": 98.0,
+        "z": 4101.500971457832
+      }
+    },
+    {
+      "id": "9676c896-6d9b-400e-94cb-721ab6d595d4",
+      "position": {
+        "x": 4122.165997916198,
+        "y": 98.0,
+        "z": 4107.273508278627
+      }
+    },
+    {
+      "id": "cc42e46a-0e18-4cfe-b210-90084ac8279c",
+      "position": {
+        "x": 4119.572957655381,
+        "y": 98.0,
+        "z": 4101.98776306038
+      }
+    },
+    {
+      "id": "22756513-a4d5-49c0-a081-44686e0fe264",
+      "position": {
+        "x": 4122.803570505293,
+        "y": 98.0,
+        "z": 4108.137499988079
+      }
+    },
+    {
+      "id": "29b94367-6a2a-4d9a-9990-c410bf5ec6be",
+      "position": {
+        "x": 4119.507031995568,
+        "y": 98.0,
+        "z": 4103.456200028861
+      }
+    },
+    {
+      "id": "d9b0e048-6ff3-44df-84d6-dcb793cf4497",
+      "position": {
+        "x": 4118.763729401532,
+        "y": 98.0,
+        "z": 4102.817229476844
+      }
+    },
+    {
+      "id": "2e530437-280f-4c98-ab40-f4bb1af28fe4",
+      "position": {
+        "x": 4123.79182936139,
+        "y": 98.0,
+        "z": 4108.409971279135
+      }
+    },
+    {
+      "id": "b63cb970-01cb-4d01-b03d-402bca0aa99f",
+      "position": {
+        "x": 4123.270963327266,
+        "y": 98.0,
+        "z": 4109.063330733188
+      }
+    }
+  ]
+}

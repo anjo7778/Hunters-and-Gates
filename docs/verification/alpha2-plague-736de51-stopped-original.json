@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "scope": "original stopped shared Monarch replay; positive S-admission observation only, failed expedition",
+  "source_commit": "736de51d29865e52fe6de5b12b0d30b536f4c598",
+  "source_tree": "e1823595d84e64b5378f99aba7b290dff4d77af0",
+  "run": "20261212T002147929952Z-d05bb559",
+  "status": "stopped-after-original-positive-failure",
+  "accepted": false,
+  "complete_four_case_inventory": false,
+  "partial_xml_completed_cases": 1,
+  "partial_xml_failed_cases": 1,
+  "remaining_cases_unqualified": 3,
+  "native_process_exit": "not_observed",
+  "tool_command_exit": 130,
+  "source_and_supporting_hashes_unchanged": true,
+  "ordinary_s_admission_validation": "passed exact original host checks against preserved positive JSON and unique positive console record",
+  "ordinary_s_admission": {
+    "schema": 1,
+    "scope": "original_native_available_points_for_ordinary_s_entry",
+    "identity": "plague",
+    "actor": "fc4a8af9-b544-43d8-ae6f-68c6eee2b3d5",
+    "gate": "222e8006-fa60-4d9c-a181-6ce3a71433e0",
+    "maximum_inputs": 39,
+    "initial": {
+      "resources": {
+        "health": 20.0,
+        "level": 150.0,
+        "mana_balance": 19000.0,
+        "native_mana": 19000.0,
+        "food": 20,
+        "mana_capacity": 19000.0,
+        "previous_level": 150.0,
+        "max_health": 20.0,
+        "gold": 0.0,
+        "absorption": 0.0,
+        "xp": 0.0,
+        "saturation": 5.0
+      },
+      "power": 40910,
+      "stats": {
+        "durability": 150.0,
+        "strength": 150.0,
+        "vitality": 180.0,
+        "intelligence": 180.0,
+        "speed": 150.0,
+        "perception": 150.0
+      },
+      "gate_rank": 6,
+      "native_power_requirement": true,
+      "hunter_rank_score": 6,
+      "points": 390.0,
+      "national_level": false,
+      "solo_allowed": false,
+      "target_power": 21000
+    },
+    "inputs": [
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 390.0,
+        "strength_before": 150.0,
+        "strength_after": 160.0,
+        "power_after": 41067,
+        "power_before": 40910,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 380.0,
+        "sequence": 0
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 380.0,
+        "strength_before": 160.0,
+        "strength_after": 170.0,
+        "power_after": 41223,
+        "power_before": 41067,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 370.0,
+        "sequence": 1
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 370.0,
+        "strength_before": 170.0,
+        "strength_after": 180.0,
+        "power_after": 41378,
+        "power_before": 41223,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 360.0,
+        "sequence": 2
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 360.0,
+        "strength_before": 180.0,
+        "strength_after": 190.0,
+        "power_after": 41532,
+        "power_before": 41378,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 350.0,
+        "sequence": 3
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 350.0,
+        "strength_before": 190.0,
+        "strength_after": 200.0,
+        "power_after": 41686,
+        "power_before": 41532,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 340.0,
+        "sequence": 4
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 340.0,
+        "strength_before": 200.0,
+        "strength_after": 210.0,
+        "power_after": 41838,
+        "power_before": 41686,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 330.0,
+        "sequence": 5
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 330.0,
+        "strength_before": 210.0,
+        "strength_after": 220.0,
+        "power_after": 41989,
+        "power_before": 41838,
+        "solo_after": false,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 320.0,
+        "sequence": 6
+      },
+      {
+        "button": 0,
+        "loaded_position": [
+          5268629,
+          -57,
+          11396156
+        ],
+        "points_before": 320.0,
+        "strength_before": 220.0,
+        "strength_after": 230.0,
+        "power_after": 42140,
+        "power_before": 41989,
+        "solo_after": true,
+        "other_native_state_and_owners_unchanged": true,
+        "native_tick": 83,
+        "solo_before": false,
+        "amount": 10,
+        "points_after": 310.0,
+        "sequence": 7
+      }
+    ],
+    "final": {
+      "resources": {
+        "health": 20.0,
+        "level": 150.0,
+        "mana_balance": 19000.0,
+        "native_mana": 19000.0,
+        "food": 20,
+        "mana_capacity": 19000.0,
+        "previous_level": 150.0,
+        "max_health": 20.0,
+        "gold": 0.0,
+        "absorption": 0.0,
+        "xp": 0.0,
+        "saturation": 5.0
+      },
+      "power": 42140,
+      "stats": {
+        "durability": 150.0,
+        "strength": 230.0,
+        "vitality": 180.0,
+        "intelligence": 180.0,
+        "speed": 150.0,
+        "perception": 150.0
+      },
+      "gate_rank": 6,
+      "native_power_requirement": true,
+      "hunter_rank_score": 6,
+      "points": 310.0,
+      "national_level": false,
+      "solo_allowed": true,
+      "target_power": 21000
+    },
+    "active_gate_after_native_entry": "222e8006-fa60-4d9c-a181-6ce3a71433e0"
+  },
+  "positive_failure": {
+    "actor": "fc4a8af9-b544-43d8-ae6f-68c6eee2b3d5",
+    "native_ticks": 29,
+    "phase": 1,
+    "current_kind": "DISCOVERY",
+    "god_component_started": false,
+    "completed_return_checkpoints": 0,
+    "original_paid_casts": 0,
+    "original_paid_mana": 0,
+    "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+    "failure_message": "Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=640bce71-ed7b-490e-b7b8-097d299b128b, instance=fedbde99-58a5-4493-be4b-ee304449456f, goals=0, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter, participant or paid session custody changed.]"
+  },
+  "negative_generation_failure": [
+    "[19:26:57] [Server thread/ERROR] [ne.so.SololevelingMod/]: Datapack gate 088e9275-2ba9-4578-a356-9850556d0f0c failed to generate huntersgates:aetherium_vault_trial: The planned dungeon (rooms, passages, or protective shell) overlaps existing instance fedbde99-58a5-4493-be4b-ee304449456f. Choose another origin."
+  ],
+  "limits": [
+    "The exact failed ownership predicate remains unproved; no production admission requirement is waived.",
+    "The later negative Gate overlaps the retained positive dungeon; this is a distinct fixture placement defect.",
+    "The run was stopped after these original failures; three cases remain unqualified, not passed or silently skipped.",
+    "Original native failure, partial XML, world, launch arguments and stopped host lock are retained."
+  ],
+  "resource_override": {
+    "source_commit": "736de51d29865e52fe6de5b12b0d30b536f4c598",
+    "source_tree": "e1823595d84e64b5378f99aba7b290dff4d77af0",
+    "purpose": "original four-case Plague replay with existing native point investment",
+    "environment": {
+      "ORG_GRADLE_PROJECT_foodHeap": "3G",
+      "ORG_GRADLE_PROJECT_mod_version": "0.8.0-alpha.1"
+    },
+    "expected_native_heap": "-Xmx3G",
+    "actual_native_heap_observed": true,
+    "gradle_daemon_heap": "1536m",
+    "host_timeout_seconds": 2400,
+    "minimum_free_bytes": 4294967296,
+    "initial_free_bytes": 4555956224,
+    "source_or_host_changes": false,
+    "gameplay_or_case_bound_changes": false,
+    "prepared_utc": "2026-12-12T00:21:47.821044+00:00",
+    "generated_native_vmargs_original": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-736de51-native-vmargs.original.txt",
+      "sha256": "7c1ae8c2b61b3bfbec1a49d405b8200aa94453e23ab9cde3c6a72982623abc71",
+      "bytes": 3000,
+      "native_heap": "-Xmx3G",
+      "processors": 2,
+      "observation": "actual generated native launch arguments; not independent runtime maxMemory sampling"
+    }
+  },
+  "original_files": [
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559/prepared.json",
+      "bytes": 6383,
+      "sha256": "2e95bc71c6552055c47460017f1d89cccd8524b01f8a4f8851aa2bd7412d79fe"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559/console.original.log",
+      "bytes": 180363,
+      "sha256": "c56cba4f5df8ef6315c7a23acc9e88209924add990ea9513ea4e5c719a09380d"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559/runtime/gametest-results.partial.xml",
+      "bytes": 694,
+      "sha256": "8b6a4d66322154c690f45d21eb598600b554623202aa48d432dba2253711a407"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "bytes": 7426,
+      "sha256": "d330b6d02b6bfa9e3ece72a67578c53d052a69f6f3deb3918ac7d193666e1674"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559/interruption-observation.original.json",
+      "bytes": 1963,
+      "sha256": "df153b1559d7f062adc1807cae901dec0d820980b98f1cd2ace4c672e6fe66f6"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261212T002147929952Z-d05bb559/host-lock.original.txt",
+      "bytes": 32,
+      "sha256": "998b8e138eaa4672fbb709b50be3c5276ea62606cff7479ce78a6a34728cd35b"
+    }
+  ]
+}

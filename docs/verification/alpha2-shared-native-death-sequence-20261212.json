@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "kind": "native-unpaid-physical-death-versus-notification-oracle-correction",
+  "status": "source-reviewed-candidate-native-replay-pending",
+  "base_source_commit": "a84b3ae89b6d065834c9559cf66ae848ad730f7a",
+  "base_source_tree": "93baf6009aeb10243826216c53f103ca7581b1cf",
+  "original_run": "20261212T020907681700Z-73cec33c",
+  "original_counts": {
+    "total": 4,
+    "passed": 1,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_record": "/workspace/scratch/ddc033a4d03e/alpha2-plague-a84b3ae-original.json",
+  "original_record_sha256": "fa95af0c9b4eaadd3805eec8b52ad468e040c20fae7a4c84cb444d17f4ec4121",
+  "original_evidence": {
+    "root": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T020907681700Z-73cec33c",
+    "file": "runtime/shared-monarch-evidence/plague/damage-sequence-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+    "bytes": 10947,
+    "sha256": "afb80645b33062ec314459f148c677b6c4b72eacb4801e37606885fb31fcc6ac",
+    "actor": "afda1e74-9b1e-4d93-85f2-28692c783a43",
+    "original_boss": "d0e31ccd-24e7-4856-b9fb-8c433103ac21",
+    "attempt": "7d31da13-6c58-4309-b75e-af1225f563cc",
+    "paid_cast": "e5163c45-2c9c-463a-a369-c90dbf86f996",
+    "same_source_object": false,
+    "native_hurt_tick": 16560,
+    "driver_age_at_injection": 1760,
+    "paid_post_damage": 1.3358622,
+    "health_after_paid_hit": 388.5476,
+    "unpaid_nested_amount": 25152.0,
+    "observation_count": 7,
+    "observation_error": "",
+    "observations_truncated": false,
+    "original_credit_assertions_reached": false,
+    "ordered_phases": [
+      {
+        "phase": "before_original_nested_hurt",
+        "native_tick": 16560,
+        "inside_original_nested_hurt": true,
+        "nested_hurt_returned": false,
+        "nested_hurt_accepted": false,
+        "death_listener_count": 0,
+        "exact_nested_source": true,
+        "exact_outer_source": false,
+        "native_dead": false,
+        "health": 388.5476,
+        "alive": true,
+        "pose": "STANDING"
+      },
+      {
+        "phase": "original_nested_incoming",
+        "native_tick": 16560,
+        "inside_original_nested_hurt": true,
+        "nested_hurt_returned": false,
+        "nested_hurt_accepted": false,
+        "death_listener_count": 0,
+        "exact_nested_source": true,
+        "exact_outer_source": false,
+        "native_dead": false,
+        "health": 388.5476,
+        "alive": true,
+        "pose": "STANDING"
+      },
+      {
+        "phase": "original_native_death_listener",
+        "native_tick": 16560,
+        "inside_original_nested_hurt": true,
+        "nested_hurt_returned": false,
+        "nested_hurt_accepted": false,
+        "death_listener_count": 1,
+        "exact_nested_source": true,
+        "exact_outer_source": false,
+        "native_dead": false,
+        "health": 0.0,
+        "alive": false,
+        "pose": "STANDING"
+      },
+      {
+        "phase": "after_original_nested_hurt",
+        "native_tick": 16560,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "death_listener_count": 1,
+        "exact_nested_source": true,
+        "exact_outer_source": false,
+        "native_dead": true,
+        "health": 0.0,
+        "alive": false,
+        "pose": "DYING"
+      },
+      {
+        "phase": "original_native_death_listener",
+        "native_tick": 16560,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "death_listener_count": 2,
+        "exact_nested_source": false,
+        "exact_outer_source": true,
+        "native_dead": true,
+        "health": 0.0,
+        "alive": false,
+        "pose": "DYING"
+      },
+      {
+        "phase": "before_original_death_guard",
+        "native_tick": 16561,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "death_listener_count": 2,
+        "exact_nested_source": false,
+        "exact_outer_source": true,
+        "native_dead": true,
+        "health": 0.0,
+        "alive": false,
+        "pose": "DYING"
+      },
+      {
+        "phase": "before_original_negative_cleanup",
+        "native_tick": 16561,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "death_listener_count": 2,
+        "exact_nested_source": false,
+        "exact_outer_source": true,
+        "native_dead": true,
+        "health": 0.0,
+        "alive": false,
+        "pose": "DYING"
+      }
+    ],
+    "events_before_cleanup": [
+      {
+        "source": {
+          "exact_original_direct_actor": true,
+          "exact_nested_source": true,
+          "exact_original_causing_actor": true,
+          "present": true,
+          "causing_entity": "afda1e74-9b1e-4d93-85f2-28692c783a43",
+          "type": "mage",
+          "exact_outer_source": false,
+          "direct_entity": "afda1e74-9b1e-4d93-85f2-28692c783a43",
+          "identity_hint": 127527318
+        },
+        "exact_last_original_event": false,
+        "canceled_before_cleanup": false,
+        "event_identity_hint": 1299349746
+      },
+      {
+        "source": {
+          "exact_original_direct_actor": true,
+          "exact_nested_source": false,
+          "exact_original_causing_actor": true,
+          "present": true,
+          "causing_entity": "afda1e74-9b1e-4d93-85f2-28692c783a43",
+          "type": "mage",
+          "exact_outer_source": true,
+          "direct_entity": "afda1e74-9b1e-4d93-85f2-28692c783a43",
+          "identity_hint": 817877289
+        },
+        "exact_last_original_event": true,
+        "canceled_before_cleanup": false,
+        "event_identity_hint": 1762896361
+      }
+    ]
+  },
+  "original_saved_native_stats": {
+    "file": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T020907681700Z-73cec33c/runtime/world/stats/afda1e74-9b1e-4d93-85f2-28692c783a43.json",
+    "sha256": "4a616b9dca05bf5a0ad243c13e7693687931a1edf26a5cd6ac3e9c04aef87cdf",
+    "bytes": 546,
+    "entity_killed": {
+      "sololeveling:cerberus": 1,
+      "sololeveling:demon_knight": 2
+    },
+    "mob_kills": 3,
+    "limit": "These are final original counters. The new immediate pre-hurt and post-hurt counter deltas were not recorded by the failed original and require the next native replay."
+  },
+  "source_explanation": [
+    "Pinned LivingEntity.actuallyHurt changes health and invokes LivingDamageEvent.Post. The original paid Post callback calls exactly one raw nested hurt, which completes the physical death before returning.",
+    "LivingEntity.die invokes CommonHooks.onLivingDeath before checking its existing dead flag. The resumed original outer hurt therefore emits another uncanceled LivingDeathEvent for the already-dead body; its physical death, loot and kill-credit branch is refused by the unchanged dead flag.",
+    "The original a84 first callback has the exact nested source, inside-hurt=true and native dead=false. The accepted nested return has dead=true and health zero. The distinct second callback has the exact outer source, inside-hurt=false and native dead=true in the same hurt tick.",
+    "The old next-tick assertion fails both its single-notification count and latest-source operand. It does not show a second physical death. The original stopped before its three-tick no-paid-credit checks, so their native outcome is unproved.",
+    "Player.killedEntity awards the entity-type kill counter inside the native physical-death branch; ServerPlayer.awardKillScore awards MOB_KILLS once in that branch. StatsCounter.getValue(type,value) first checks existing metadata and reads its stored counter, avoiding StatType.get on an absent entry."
+  ],
+  "candidate": {
+    "source_file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java",
+    "base_sha256": "d95741a919c851cfeadd03443fdb2b25a0899f8b299f1c29b64960933c84c3d3",
+    "candidate_sha256": "58392a1e0c4bb1f4d8aab5c7e7ac6eec167defdbf22bfabf8c0b4aeff5cb73fd",
+    "exact_nested_notice": "Same original boss; exact nested source; original hurt tick; inside nested hurt before its return; native dead=false, not alive and health<=0; uncanceled both at callback and later observation.",
+    "exact_outer_resume_notice": "Exactly one distinct second event object for the same original boss; exact outer source in the same hurt tick; outside nested hurt after its accepted return; native dead=true, not alive and health<=0; uncanceled both at callback and later observation.",
+    "physical_death_and_native_kills": "Require the single original nested incoming event and accepted hurt; native dead=true after that call and through the original three-tick barrier; typed boss kills and general native mob kills must each rise exactly once immediately after the nested call and remain at that delta throughout observation.",
+    "different_and_reused_sources": "The same source-object relation remains controlled only by the original reuseSource case. When the object is reused, nesting phase, native dead state and distinct event identity still distinguish the two required callbacks.",
+    "no_arbitrary_count_waiver": true,
+    "preserved": [
+      "Original single body.hurt input, amount and source construction",
+      "Original paid colony and capture identity requirements",
+      "Original injected receipt absence and unchanged mana assertion",
+      "Original event priorities and listener scope",
+      "Original three-tick observation barrier",
+      "All original no-paid-fatal, DEFEAT, saved-return, returned-victory, Fragment and later-Authority assertions",
+      "Original four-case inventory, templates, resources, native enemies, AI, clocks and deadlines",
+      "Original cleanup order and separate 65,536-byte (64 KiB) diagnostic bound"
+    ],
+    "evidence_names": "Successful component output distinguishes two native_death_notifications from one native_physical_deaths and retains both native kill deltas; old count/source diagnostic operands are explicitly labeled legacy."
+  },
+  "pinned_native_source_archive": "/workspace/scratch/0f26b1b4b17d/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_0acb08d9414cea742306e77b2086b732d25ceb5f_output.zip",
+  "pinned_native_source_entries_sha256": {
+    "net/minecraft/world/entity/LivingEntity.java": "1bbe1b37d6f73eadefdcdfe6f5822106e410fbc80d20c163a4eb5feefb317731",
+    "net/neoforged/neoforge/common/CommonHooks.java": "6239d5436eed6a6f8631a3029a6a4e8408bb7ee28295ea2d9bb3df814bfb88d2",
+    "net/minecraft/world/entity/player/Player.java": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+    "net/minecraft/server/level/ServerPlayer.java": "8e0aef1d589ae453b70ff98d6c8be37fd80c4f9480a68c468a0876c25f2ca969",
+    "net/minecraft/stats/StatsCounter.java": "84b1c8673c6d353849b61574229f8992a493ca4d03132e51ce967cd63ec82290",
+    "net/minecraft/stats/StatType.java": "a66ae8dc7e4dd58e7f0988b39d8a9441c86bb038e2f9089faa03570236dc98d3"
+  },
+  "review_and_validation": {
+    "independent_reviewer": "judge_review",
+    "verdict": "No source blocker: exact event ordering, identities, late cancellation, before/after kill-count ownership, three-tick no-credit assertions and cleanup preserved.",
+    "original_hash_and_sequence_checks": "Passed bounded read-only Python comparisons against the retained original; not a native replay or compiled candidate result.",
+    "host_consumer_check": "No tools/tests consumer of the replaced ambiguous native_deaths success-field name was found.",
+    "git_diff_check": "passed",
+    "java_javap_gradle_or_native_launched_for_candidate": false,
+    "candidate_compilation": "Deferred to parent serial build",
+    "candidate_native_replay": "pending",
+    "source_preservation_check": {
+      "original_assertions": 11,
+      "byte_identical_original_assertions": 10,
+      "replaced_invalid_notification_assertion": 1,
+      "new_exact_sequence_assertions": 2,
+      "single_original_hurt_input": "unchanged",
+      "three_tick_barrier": "unchanged"
+    }
+  },
+  "qualification": {
+    "candidate_native_pass": false,
+    "negative_credit_qualified": false,
+    "earned_journey_qualified": false,
+    "limit": "The corrected observation oracle is source-reviewed and supported by the actual a84 event trace. The retained no-credit assertions may reveal a separate production defect on replay; no passing credit result or duplicate external reward audit is invented."
+  }
+}

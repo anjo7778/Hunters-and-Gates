@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import hashlib
+from hunter_class_contract import ADOPTED_ONLY_PLAYER_SKILLS
 
 
 PLAYER_ONLY_ADDITIONS = frozenset({
@@ -17,7 +18,7 @@ PLAYER_ONLY_ADDITIONS = frozenset({
     "sans_dimensional_shortcut", "sans_battle_trance", "sans_causality_lock",
     "sans_gaster_constellation", "sans_absolute_dominion", "sans_final_judgment",
     "sans_infinite_corridor", "sans_gaster_armageddon",
-})
+}) | ADOPTED_ONLY_PLAYER_SKILLS
 
 # These four authored roots require unavailable pinned native qualifications.
 # Negative admission evidence is separate from successfully executed gameplay.
@@ -30,7 +31,16 @@ NATIVE_QUALIFICATION_DENIALS = {
 NATIVE_ROUTE_DENIALS = {
     "sans_dimensional_shortcut": "native discovered route unavailable in fixture",
 }
-NATIVE_ADMISSION_DENIALS = {**NATIVE_QUALIFICATION_DENIALS, **NATIVE_ROUTE_DENIALS}
+NATIVE_ADOPTED_MODE_DENIALS = {
+    key: "native adopted ranged utility unavailable in legacy fixture" for key in ADOPTED_ONLY_PLAYER_SKILLS
+}
+NATIVE_ADMISSION_DENIALS = {**NATIVE_QUALIFICATION_DENIALS, **NATIVE_ROUTE_DENIALS, **NATIVE_ADOPTED_MODE_DENIALS}
+
+
+def require_legacy_mode_denials(present, denied):
+    """A legacy matrix cannot turn adopted-only additions into positive casts."""
+    if not ADOPTED_ONLY_PLAYER_SKILLS.intersection(present) <= set(denied):
+        raise ValueError('Every adopted-only utility needs actual unavailable-mode denial in the legacy fixture.')
 
 MONARCH_QUALIFICATION_ROOTS = {
     "monarch_frost_domain": "frost",
@@ -194,6 +204,7 @@ def verify_gameplay(catalog, evidence, source, expected_catalog=None, *, with_np
     if not isinstance(denied,dict) or any(key not in catalog_ids or key not in NATIVE_ADMISSION_DENIALS
             or reason!=NATIVE_ADMISSION_DENIALS[key] for key,reason in denied.items()):
         raise ValueError("Native qualification denials must identify exact supported unavailable gates.")
+    require_legacy_mode_denials(catalog_ids,denied)
     for family in families:
         abilities = {a["id"] for a in catalog["abilities"] if a["family"] == family}
         starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority" and a["id"] not in PLAYER_ONLY_ADDITIONS}
@@ -239,6 +250,7 @@ def verify_class_gameplay(catalog,evidence,source,expected_catalog=None,*,with_n
     if type(denied) is not dict or any(key not in active or key not in NATIVE_ADMISSION_DENIALS
             or reason!=NATIVE_ADMISSION_DENIALS[key] for key,reason in denied.items()):
         raise ValueError('Native qualification denials must retain the exact reviewed unavailable gates.')
+    require_legacy_mode_denials(active,denied)
     authority_families={f['id'] for f in catalog['families'] if f['enabled'] and f.get('authority_eligible',False)}
     expected_authority=authority_families if with_npcs else set()
     authority=evidence.get('npc_authority_denied')

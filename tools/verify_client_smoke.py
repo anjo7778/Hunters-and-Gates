@@ -16,7 +16,8 @@ from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteofor
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
 from family_evidence import (NATIVE_ADMISSION_DENIALS, MONARCH_QUALIFICATION_ROOTS, NPC_ONLY_CAPABILITIES,
                              LINEAGE_CERTIFICATES, verify_monarch_qualification_fixtures,
-                             verify_npc_only_capabilities, verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures)
+                             verify_npc_only_capabilities, verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures,
+                             NATIVE_ADOPTED_MODE_DENIALS, require_legacy_mode_denials)
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 from monarch_development_evidence import MONARCH_DEVELOPMENT_FRAMES, verify_monarch_development_frames
@@ -605,6 +606,7 @@ def verify_native_qualification_denials(catalog, result):
     denied=result.get('family_native_qualification_denied',{})
     abilities={ability['id']:ability for ability in catalog['abilities']}
     if not isinstance(denied,dict):raise ValueError('Invalid native qualification denial receipt.')
+    require_legacy_mode_denials(abilities,denied)
     for key,receipt in denied.items():
         if key not in NATIVE_ADMISSION_DENIALS or key not in abilities or abilities[key].get('family')!='sans' or not isinstance(receipt,dict):
             raise ValueError('Unsupported native qualification denial: '+str(key))
@@ -614,6 +616,10 @@ def verify_native_qualification_denials(catalog, result):
                 or receipt.get('cooldown_started') is not False or receipt.get('native_qualification_available') is not False
                 or receipt.get('native_state_preserved') is not True or receipt.get('screen_capture')!=name):
             raise ValueError('Native denial lacks an actual unchanged, rejected admission: '+key)
+        if key in NATIVE_ADOPTED_MODE_DENIALS and (type(receipt.get('world_sans_ranged_version')) is not int
+                or receipt['world_sans_ranged_version']!=0 or receipt.get('automatic_learning_available') is not False
+                or receipt.get('no_effects') is not True):
+            raise ValueError('Adopted-only utilities require the actual legacy mode, learning refusal and no-effect observation: '+key)
         before=receipt.get('mana_before');after=receipt.get('mana_after')
         if any(type(value) not in (int,float) or not math.isfinite(value) or value<=0 for value in (before,after)) or before!=after:
             raise ValueError('Denied native admission changed mana: '+key)
@@ -624,7 +630,7 @@ def verify_native_qualification_denials(catalog, result):
                 or type(screen.get('committed_casts')) is not int or screen['committed_casts']!=0
                 or type(screen.get('drawn_frames')) is not int or screen['drawn_frames']<2):
             raise ValueError('Unavailable native gate lacks its actual rendered denial screen: '+key)
-        if key in result.get('family_native_casts',[]) or key in result.get('family_render_audit',{}):
+        if key in result.get('family_native_casts',[]) or key in result.get('family_render_audit',{}) or key in result.get('family_gameplay',{}):
             raise ValueError('A denied native root cannot also claim successful gameplay or attack rendering: '+key)
     return set(denied)
 
@@ -1170,8 +1176,10 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     active_catalog=dict(CATALOG,abilities=[a for a in CATALOG['abilities'] if a['id'] in CLASS_ACTIVE]) if class_model else CATALOG
     if "sans_gaster_constellation" in GALLERY:
         verify_sans_remote_cues(result)
-    verify_family_probes(active_catalog,result)
     denied=verify_native_qualification_denials(active_catalog,result)
+    # A denied extension has an actual native-gate screen above, not positive
+    # controller/render gameplay. All other extension probes remain mandatory.
+    verify_family_probes(dict(active_catalog,abilities=[a for a in active_catalog['abilities'] if a['id'] not in denied]),result)
     verify_qualification_fixtures(active_catalog,result)
     verify_lineage_fixtures(active_catalog,result.get('family_lineage_fixtures',{}),advanced=True)
     verify_material_fixtures(active_catalog,result.get('family_material_fixtures',{}))

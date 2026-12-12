@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "aed347231d794c8f7b74d7017cbc5644c901fded",
+  "scenario": "native-job",
+  "status": "failed",
+  "run": "e81b88f1-cd7c-4b48-a454-c98bfc173757",
+  "failure": "java.lang.AssertionError: Original native job actor must remain an ordinary living survival body",
+  "original_report_root": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/sans-ranged-journey-native-job",
+  "original_files": {
+    "host-result.json": {
+      "sha256": "3b13bc13db3359a16bd5ced8134fe4743a7c9ddf1359bc613cd05167393147d1",
+      "bytes": 848
+    },
+    "seed-result.json": {
+      "sha256": "72b5ea8988b55ea3fd018e0a64c05e0262d4bd5f52862121d5eadfffa3ccbf7c",
+      "bytes": 2186
+    },
+    "adopted-result.json": {
+      "sha256": "2b670e83516be2627a772e3091779dbbae00a26b719c719525940e41812434ed",
+      "bytes": 598952
+    },
+    "seed-console.log": {
+      "sha256": "ffcf7bdfed3016ed7fa5e25ccabb3568c3696c25b5256d686e7d5113abb0db07",
+      "bytes": 62462
+    },
+    "adopted-console.log": {
+      "sha256": "dc8dc66a0c41cc32914c3afab2b18670af5331b1ad47295cc7d370f9941a0dea",
+      "bytes": 63788
+    },
+    "prepare.log": {
+      "sha256": "a6e59d40328208831839ff7155fe7468f0a96479b1311ae19f3ecd35e93a098f",
+      "bytes": 32431
+    },
+    "prepared-source.json": {
+      "sha256": "373dc628ea81306680f0f24e69621d6a4a297bd6b1e7f74c6e6eaed9e1b3cbb5",
+      "bytes": 1802834
+    }
+  },
+  "original_result": {
+    "actor_native_tick_at_fatal_hit": 1538,
+    "actor_player_ticks": 1515,
+    "mana_at_failure": 3310.0,
+    "paid_outcomes": 60,
+    "paid_damage": 481.06598949432373,
+    "observed_mining_interruptions": 1,
+    "last_retained_retreat": {
+      "native_tick": 1444,
+      "origin": {
+        "x": 4125.361447788992,
+        "y": 98.0,
+        "z": 4107.917979057341
+      },
+      "supported_goal": {
+        "x": 4125.640575916545,
+        "y": 98.0,
+        "z": 4107.940058197024
+      },
+      "travel": 0.2799999999999208,
+      "nearest_original_enemy_squared": 4.232448619507207,
+      "heading": {
+        "x": 0.9968861698297381,
+        "y": 0.0,
+        "z": 0.07885407029567203
+      },
+      "previous_heading": {
+        "x": 0.9968861698297381,
+        "y": 0.0,
+        "z": 0.07885407029567203
+      },
+      "continued_tangent": false,
+      "native_step": 0.28,
+      "maximum_directions": 16,
+      "maximum_supported_steps": 8,
+      "observed_original_bodies": 13
+    }
+  },
+  "diagnosis": "The original mining interruption executes without moving, healing, or funding the actor. Current enemy clearance shrinks until safe-retreat candidates are all rejected; unscored lateral fallback oscillates near the original doorway before repeated native melee damage kills the actor. This is a pilot-input failure, not proof that the production quest is impossible.",
+  "candidate_change": "Use the same bounded direction/step search for an already crowded body to request supported native walking that improves current observed clearance. Record requested and actual motion and unchanged health/mana separately from safe-retreat evidence. No production game balance or quest state changes.",
+  "acceptance": "Candidate requires a new exact-source strict native-job replay. The original failure remains a failure; no completed quest/chambers/claim is established."
+}

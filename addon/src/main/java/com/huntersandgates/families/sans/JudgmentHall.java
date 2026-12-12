@@ -86,6 +86,7 @@ public final class JudgmentHall {
         return ability!=null&&PowerEvolution.canUse(p,ability)&&NativeHunterAccess.hasLearned(p,ability.name());
     }
     static String enter(ServerPlayer p){
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p))return enter(p,Trial.JOB_CHANGE);
         var saved=JudgmentTrialStore.read(p).orElse(null);
         Trial chosen=saved!=null&&saved.activeTrial()!=null?saved.activeTrial():
                 saved!=null&&!saved.certified(Trial.TRANSCENDENCE)&&SansQualification.mayEnterTranscendent(p)?Trial.TRANSCENDENCE:Trial.JOB_CHANGE;
@@ -97,6 +98,11 @@ public final class JudgmentHall {
         if (!com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment")
                 && !com.huntersandgates.monarch.MonarchNativeAccess.identity(p).filter("judgment"::equals).isPresent())
             return "The Trial of Judgment is reserved for a later release. Your existing trial records are preserved.";
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)){
+            if(trial!=Trial.JOB_CHANGE)return "The redesigned higher Judgment trials are not yet available.";
+            if(practice)return "The redesigned first Job trial currently supports earned certification. A repeat practice encounter is not yet available.";
+            return com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p);
+        }
         if(trial!=Trial.JOB_CHANGE&&trial!=Trial.TRANSCENDENCE)return SansQualification.lockReason(p,trial);
         if(!eligible(p)||p.isPassenger()||!p.level().dimension().equals(Level.OVERWORLD))return "Enter from supported Overworld ground as a survival hunter with a native class.";
         String reason=SansQualification.lockReason(p,trial);if(!practice&&!reason.isEmpty())return reason;
@@ -125,6 +131,9 @@ public final class JudgmentHall {
         }catch(RuntimeException failure){LOG.log(System.Logger.Level.ERROR,"Judgment arena admission failed",failure);finish(s,true);return "Arena admission failed; return recovery retained.";}
     }
     static String leave(ServerPlayer p,boolean abandon){
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)
+                &&com.huntersandgates.families.sans.RangedLegacyHallCustody.inspect(p).status()==com.huntersandgates.families.sans.RangedLegacyHallCustody.Status.NONE)
+            return com.huntersandgates.families.sans.ranged.RangedJobTrial.leave(p,abandon);
         var s=session(p);
         if(s==null||s.owner!=p){
             if(hall(p.level())||JudgmentReturnStore.pending(p))JudgmentReturnStore.recover(p);
@@ -138,6 +147,7 @@ public final class JudgmentHall {
         finish(s,true);return abandon?"Trial abandoned.":"Returned; completed chamber checkpoints preserved.";
     }
     static String status(ServerPlayer p){
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p))return com.huntersandgates.families.sans.ranged.RangedJobTrial.status(p);
         var s=session(p);return s==null||s.owner!=p?"No active hall encounter.":s.status();
     }
     private static void finish(Session s,boolean recover){
@@ -146,7 +156,7 @@ public final class JudgmentHall {
         if(recover&&s.owner.isAlive())JudgmentReturnStore.recover(s.owner);
         com.huntersandgates.power.PowerProfiles.ensureAwakening(s.owner);
     }
-    public static boolean isTrialEntity(Entity entity){return entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG);}
+    public static boolean isTrialEntity(Entity entity){return com.huntersandgates.families.sans.ranged.RangedJobTrial.isTrialEntity(entity)||entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG);}
     private static Vec3 position(Cell c){return new Vec3(c.x()+.5,c.y(),c.z()+.5);}
     static void build(ServerLevel level,int room){
         if(!hall(level))throw new IllegalArgumentException("Judgment geometry is restricted to its own dimension");

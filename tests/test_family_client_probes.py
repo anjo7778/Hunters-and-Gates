@@ -8,7 +8,8 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from verify_client_smoke import (verify,verify_family_probes,formation_steps,verify_native_qualification_denials,
                                  verify_qualification_fixtures,verify_npc_monarch_gallery)
-from family_evidence import verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures
+from family_evidence import (verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures,
+                             NATIVE_ADOPTED_MODE_DENIALS)
 from monarch_evidence_fixtures import add_npc_gallery,lineages,materials,routes
 
 
@@ -161,6 +162,42 @@ class FamilyClientProbeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_native_qualification_denials({'abilities':[{'id':'bone_barrage','family':'sans'}]},
                 {'family_native_qualification_denied':{'bone_barrage':{}}})
+
+    def test_adopted_only_utilities_need_two_actual_legacy_denials_with_no_positive_substitute(self):
+        catalog={'abilities':[{'id':key,'family':'sans','operators':[{'type':'extension'}]}
+                              for key in NATIVE_ADOPTED_MODE_DENIALS]}
+        valid={'family_native_qualification_denied':{},'screenshots':{}}
+        for key,reason in NATIVE_ADOPTED_MODE_DENIALS.items():
+            name='probe_'+key+'_native_gate'
+            valid['family_native_qualification_denied'][key]={'reason':reason,'native_dispatch_recognized':True,
+                'committed_casts':0,'mana_before':100,'mana_after':100,'cooldown_started':False,
+                'native_qualification_available':False,'native_state_preserved':True,'screen_capture':name,
+                'world_sans_ranged_version':0,'automatic_learning_available':False,'no_effects':True}
+            valid['screenshots'][name]={'source_ability':key,'render_frame':42,'family_screen':{
+                'ability':key,'reason':reason,'committed_casts':0,'native_qualification_available':False,'drawn_frames':3}}
+        self.assertEqual(verify_native_qualification_denials(catalog,valid),set(NATIVE_ADOPTED_MODE_DENIALS))
+        with self.assertRaisesRegex(ValueError,'adopted-only utility'):
+            verify_native_qualification_denials(catalog,{'family_native_casts':list(NATIVE_ADOPTED_MODE_DENIALS)})
+        for key in NATIVE_ADOPTED_MODE_DENIALS:
+            name='probe_'+key+'_native_gate'
+            for mutate in (
+                lambda e:e['family_native_qualification_denied'].pop(key),
+                lambda e:e['family_native_qualification_denied'][key].update(world_sans_ranged_version=1),
+                lambda e:e['family_native_qualification_denied'][key].update(world_sans_ranged_version=False),
+                lambda e:e['family_native_qualification_denied'][key].update(automatic_learning_available=True),
+                lambda e:e['family_native_qualification_denied'][key].update(no_effects=False),
+                lambda e:e['family_native_qualification_denied'][key].update(committed_casts=1),
+                lambda e:e['family_native_qualification_denied'][key].update(mana_after=99),
+                lambda e:e['family_native_qualification_denied'][key].update(cooldown_started=True),
+                lambda e:e['screenshots'].pop(name),
+                lambda e:e['screenshots'][name]['family_screen'].update(drawn_frames=0),
+                lambda e:e.update(family_native_casts=[key]),
+                lambda e:e.update(family_gameplay={key:{'mana_before':100,'mana_after':90}}),
+                lambda e:e.update(family_render_audit={key:['sans:effect_4']}),
+            ):
+                changed=deepcopy(valid);mutate(changed)
+                with self.subTest(key=key,mutation=mutate),self.assertRaises(ValueError):
+                    verify_native_qualification_denials(catalog,changed)
 
     def test_new_transcendent_render_fixture_cannot_claim_earned_progression_or_future_native_permission(self):
         catalog={'abilities':[{'id':'sans_causality_lock'},{'id':'sans_gaster_constellation'},{'id':'sans_final_judgment'}]}

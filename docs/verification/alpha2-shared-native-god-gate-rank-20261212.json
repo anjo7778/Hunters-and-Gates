@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "source_reviewed_candidate_compilation_and_native_replay_pending",
+  "parent_commit": "fb9a33a101bd4e4ef09b97cbed049b5ca79d9a3d",
+  "scope": "Separate shared GOD opener correction: actual native rank identity must not be inferred from a provisional public estimate.",
+  "source_proof": {
+    "related_original_failure": "The authenticated19a Plague reused-source negative reported public A5 while the original native S6 owner still enforced42000 power. That original case did not reach GOD.",
+    "related_record": "docs/verification/alpha2-shared-native-s-gate-rank-20261212.json",
+    "same_projection": "GateAssessmentMixin runs at native buildSnapshot RETURN. GateAssessmentService.project overwrites public rank/labels independently of the actual native admission owner.",
+    "applies_to_god": "The unchanged initialAssessment method covers actual ranks2 through9 inclusive; its deterministic underestimate returns actualRank-1. Thus an actual GOD9 Gate can legitimately display provisional8. This is a source finding, not an observed native GOD admission.",
+    "actual_owner": "Pinned SLHS GateEntryManager.buildSnapshot and handleAction use DungeonExpansionCompatibility.gateRank(gate) for the actual solo assessment.",
+    "native_donor_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+  },
+  "change": {
+    "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java",
+    "method": "open",
+    "guard": "Require nativeGateRank==9 from the same authoritative native owner, alongside the unchanged native soloAllowed and hunterRankScore==6 conditions.",
+    "observation": "The existing HG_SHARED_GOD_ENTRY row retains its entire original snapshot and additionally reports the actual native rank/source, displayed rank and assessment state.",
+    "preserved": [
+      "The same original surviving earned actor and completed Divine/Authority/return prerequisites.",
+      "The unchanged GOD dungeon identifier, native public GateOpener input, exact original Gate, Society entry and participant checks.",
+      "Native National/non-National power requirements, mana/HP/stats, resource guards, cooldowns and finite deadlines.",
+      "All donor encounter/factory-body identity, protected native damage route, paid-source, movement and compatibility assertions."
+    ],
+    "extra_input_or_inspection": false,
+    "display_rewrite_or_reroll": false,
+    "permit_bypass_or_stat_resource_grant": false,
+    "production_owner_changed": false
+  },
+  "verification": {
+    "source_diff": "Only one import and the existing open() rank guard/observation changed.",
+    "direct_compilation": "Deferred: root paused all direct Java, javap, Gradle and native launches after the separate diagnostic process exited137 before its first batch.",
+    "gradle_launched": false,
+    "native_launched": false,
+    "actual_god_admission_observed": false,
+    "actual_god_journey_qualified": false,
+    "source_review_is_not_native_acceptance": true,
+    "independent_review": "candidate_review approved the exact source/record diff with no blocker; native rank owner, original solo/hunter/earned-parent/donor/resource/deadline checks and unchanged inputs were reviewed. No Java or native execution was performed.",
+    "candidate_java_sha256": "013218e2ca5d6da0ee600059517bfa4d26a130a68e37344a31857f0d75862abc"
+  }
+}

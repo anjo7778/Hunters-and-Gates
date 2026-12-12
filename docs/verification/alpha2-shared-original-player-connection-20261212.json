@@ -1,0 +1,55 @@
+{
+  "schema": "huntersgates.alpha2.original-native-player-loop.v1",
+  "status": "source_proved_fixture_gap_corrected_native_replay_pending",
+  "finding": "Shared Journey logged in its original TestHunters ServerPlayer but never registered its mock Connection with ServerConnectionListener. Pinned ServerPlayer.tick does not call Player.tick; the original ServerGamePacketListenerImpl.tick invokes player.doTick, which advances ordinary living updates and attack recharge. Neither PlayerList.placeNewPlayer nor NeoForge configureMockConnection supplies that native transport registration.",
+  "correction": "Opt in only Shared Journey to the exact original native Connection list after ordinary Survival restoration. Native server ownership performs all later connection/player ticks. Remove only this fixture-owned transport before existing close actions.",
+  "native_ownership_guards": [
+    "server thread",
+    "already logged-in original fixture",
+    "connected transport",
+    "transport current listener equals original player connection",
+    "reject existing foreign/duplicate registration owner",
+    "ongoing exact registration/current listener required by Journey",
+    "positive observed native attack recharge after unchanged20tick warmup"
+  ],
+  "unchanged_controller_methods": [
+    "void combat(",
+    "boolean cast(",
+    "void melee(",
+    "void face(",
+    "void approach(",
+    "void moveToward(",
+    "void openGallery(",
+    "CompoundTag investExistingPointsForOrdinaryS("
+  ],
+  "unchanged": [
+    "same original actor and connection objects",
+    "original finite resources and native regeneration",
+    "original initial health preparation before admission",
+    "original native20tick warmup",
+    "all original case identities and deadlines",
+    "cast and attack spacing",
+    "movement packet and collision logic",
+    "other TestHunters callers remain unregistered by default"
+  ],
+  "excluded": [
+    "manual doTick or connection tick",
+    "synthetic attack recharge",
+    "additional actor",
+    "resource supply",
+    "boss or guardian unpaid fatal waiver"
+  ],
+  "validation": {
+    "direct_javac_heap": "192m",
+    "exit": 0,
+    "classes": 9,
+    "independent_review": "candidate_review: no blocking issue; independently verified native call chain, opt-in owner registration and exact cleanup",
+    "native_or_gradle_launched": false
+  },
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "03d772ebc18aa53d7873ea7d5946620401f7f99be8d8180b1a374cc6260917ba",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java": "ac5b39c707790fd5a899933d8bf26b10bca54bbd1073ae1d45837fe99da40855"
+  },
+  "limitation": "This repairs a source-proved missing native fixture lifecycle. It does not yet establish native journey completion or quantify which original c4 combat outcomes change.",
+  "native_qualification": false
+}

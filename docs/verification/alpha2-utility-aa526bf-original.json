@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "original_utility_diagnostic_subset",
+  "source_commit": "aa526bf50822957cb76219101c6f573963300a3f",
+  "source_tree": "29d40ce087dae9d13e178723a7793d8a2d0a74af",
+  "status": "passed_diagnostic_subset",
+  "native_process_exit": 0,
+  "cases": {
+    "required_cases": [
+      "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+      "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+      "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+      "originalpaideyehasfivefinitevisibleobservationwindows",
+      "paidbreakfreereleasesonlyitsoriginalresistedcontrol"
+    ],
+    "actual_cases": [
+      "originalpaideyehasfivefinitevisibleobservationwindows",
+      "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+      "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+      "paidbreakfreereleasesonlyitsoriginalresistedcontrol",
+      "originalconfiguredalpha2worldownsthelastjudgmentcomponents"
+    ],
+    "xml_sha256": "98cbb9961b4ebdf79ed7266177b9c756e6c27efa98348d20932ff955b1070b26"
+  },
+  "original_profile": {
+    "actual_profile": "alpha2-age-of-monarchs-v1",
+    "fresh_world": true,
+    "shared_progression_version": 1,
+    "sans_ranged_version": 1,
+    "monarch_mode": "LIVING_WORLD",
+    "native_seed": 9,
+    "historical_job_starting_records": true,
+    "first_job_qualified": false,
+    "four_trial_campaign_qualified": false
+  },
+  "observations": [
+    {
+      "component": "paid_eye_finite_visible_observation",
+      "declared_start": {
+        "scope": "synthetic_prior_job_component_not_earned_campaign",
+        "remaining_points": 7,
+        "historical_native_license": "E",
+        "initial_skill_points": 120,
+        "allocated_intelligence": 60,
+        "start": "PILOT40",
+        "initial_mana": 11000,
+        "level": 40,
+        "automatic_each_stat": 40,
+        "armor": "none",
+        "allocated_vitality": 53,
+        "initial_gold": 0
+      },
+      "entry_mana": 100,
+      "native_elapsed": 100,
+      "final_observation": {
+        "source": "b310a3ef-285e-485a-9185-b327d5b7191b",
+        "mode": "EYE",
+        "nativePaidTick": 101,
+        "manaPaid": 100,
+        "samples": 5,
+        "visibleTargets": 1,
+        "threatKnown": true,
+        "imminentThreat": false,
+        "observedKarma": 2.0964894827886402,
+        "observedImpact": "13.5 / 13.5",
+        "released": false,
+        "active": false
+      },
+      "actual_paid_hits": 1,
+      "observed_useful_impact": true
+    },
+    {
+      "component": "paid_eye_native_dismissal",
+      "declared_start": {
+        "scope": "synthetic_prior_job_component_not_earned_campaign",
+        "remaining_points": 7,
+        "historical_native_license": "E",
+        "initial_skill_points": 120,
+        "allocated_intelligence": 60,
+        "start": "PILOT40",
+        "initial_mana": 11000,
+        "level": 40,
+        "automatic_each_stat": 40,
+        "armor": "none",
+        "allocated_vitality": 53,
+        "initial_gold": 0
+      },
+      "remaining_clock": 119,
+      "final_observation": {
+        "source": "eac3c2c6-d02a-4e5a-8184-6d044923b51f",
+        "mode": "EYE",
+        "nativePaidTick": 8333,
+        "manaPaid": 100,
+        "samples": 1,
+        "visibleTargets": 0,
+        "threatKnown": true,
+        "imminentThreat": false,
+        "observedKarma": 0.0,
+        "observedImpact": "unobserved",
+        "released": false,
+        "active": false
+      },
+      "entry_mana": 100
+    },
+    {
+      "component": "exact_paid_resisted_release",
+      "declared_start": {
+        "scope": "synthetic_prior_job_component_not_earned_campaign",
+        "remaining_points": 390,
+        "historical_native_license": "E",
+        "initial_skill_points": 450,
+        "allocated_intelligence": 30,
+        "start": "ENDGAME_COMPONENT",
+        "initial_mana": 19000,
+        "level": 150,
+        "automatic_each_stat": 150,
+        "armor": "native_unenchanted_diamond_before_admission",
+        "allocated_vitality": 30,
+        "initial_gold": 0
+      },
+      "changed_source": {
+        "source": "3d3879ef-269c-4e5f-a7e5-36258758d9ae",
+        "mode": "BREAK_FREE",
+        "nativePaidTick": 9196,
+        "manaPaid": 200,
+        "samples": 0,
+        "visibleTargets": 0,
+        "threatKnown": false,
+        "imminentThreat": false,
+        "observedKarma": 0.0,
+        "observedImpact": "unobserved",
+        "released": false,
+        "active": false
+      },
+      "second_debit": 200,
+      "replacement_survived": true,
+      "first_debit": 200,
+      "replacement_debit": 440,
+      "released_source": {
+        "source": "83ca79d5-21df-4526-b442-075ae4375442",
+        "mode": "BREAK_FREE",
+        "nativePaidTick": 9296,
+        "manaPaid": 200,
+        "samples": 0,
+        "visibleTargets": 0,
+        "threatKnown": false,
+        "imminentThreat": false,
+        "observedKarma": 0.0,
+        "observedImpact": "unobserved",
+        "released": true,
+        "active": false
+      },
+      "opponent_setup": "synthetic native Shadow selector prerequisites; level100/base_stats100/300 unspent/11000 native capacity and initial MP"
+    }
+  ],
+  "original_result": {
+    "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-utility-diagnostics/20261211T232831951623Z-5c489580/result.json",
+    "bytes": 9252,
+    "sha256": "ec5079aa8b1b1f01fc4b5f1c26265f391cb1e1667669adb776f90575fb66a6e7"
+  },
+  "original_console": {
+    "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-utility-diagnostics/20261211T232831951623Z-5c489580/console.original.log",
+    "bytes": 167275,
+    "sha256": "5fc52a7e75383eea35a983608baed639ade4baa4f91e5ebcc403b36ec3f3efa0"
+  },
+  "original_xml": {
+    "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-utility-diagnostics/20261211T232831951623Z-5c489580/runtime/gametest-results.xml",
+    "bytes": 794,
+    "sha256": "98cbb9961b4ebdf79ed7266177b9c756e6c27efa98348d20932ff955b1070b26"
+  },
+  "runtime": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-utility-diagnostics/20261211T232831951623Z-5c489580/runtime",
+  "native_heap": "3G",
+  "disk_reserve_bytes": 4294967296,
+  "full32_qualified": false,
+  "natural_campaign_qualified": false,
+  "rendered_survival_qualified": false,
+  "prior_inconclusive_attempts": [
+    {
+      "source_commit": "bc43a1a138cd1716297e16e2e71010153f251c07",
+      "run": "20261211T231107544951Z-6381794a",
+      "reason": "Native Java exit137 before XML",
+      "status": "inconclusive"
+    },
+    {
+      "source_commit": "67f111aea079e5e31ae878655ceda5ad3d998ab2",
+      "run": "20261211T232238744051Z-9618eb41",
+      "reason": "Host enforced original4GiB disk reserve after unrelated temporary checkout consumed space",
+      "status": "inconclusive"
+    }
+  ]
+}

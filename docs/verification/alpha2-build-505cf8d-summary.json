@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "source_commit": "505cf8d6c3d8acc85c62c65bacb5a1a48c5a1ef2",
+  "source_tree": "8738a9b9004118513e66cb0a62561d82a5532344",
+  "status": "passed",
+  "scope": "Combined production, client and configured GameTest build; actual JVM task ran. No full native inventory or ordinary Survival qualification.",
+  "build_log": {
+    "path": "/workspace/scratch/ddc033a4d03e/alpha2-candidates-505cf8d-combined-build.original.log",
+    "sha256": "ae862bb7bd44186877725e7a9970351e6ff5d0e844dade3d5f7dcb46d7cd60bc"
+  },
+  "elapsed_seconds": 57,
+  "tasks": {
+    "executed": 9,
+    "up_to_date": 13
+  },
+  "jvm_test_task_actually_executed": true,
+  "test_suites": 392,
+  "jvm": {
+    "tests": 1868,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "linked_native_holders": 320,
+  "original_output_manifest": {
+    "file": "alpha2-build-505cf8d-original.json",
+    "sha256": "a485036f243cf785356877006ca008fb278d1396883774e480ead8afea7679d6",
+    "files": 396,
+    "bytes": 23639110,
+    "scope": "Original complete manifest retained with the original build outputs in the evidence archive."
+  },
+  "actual_original_addon": {
+    "original": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/libs/huntersgates-0.8.0-alpha.1.jar",
+    "preserved": "/tmp/alpha2-505-build-original/addon/build/libs/huntersgates-0.8.0-alpha.1.jar",
+    "bytes": 22918738,
+    "sha256": "c85397b8ef911b1843110e4fc0dced1a27f5c6311883cb2376fefc9f9530643f"
+  },
+  "actual_addon_is_release_qualified": false
+}

@@ -19,7 +19,7 @@ import zipfile
 import packlib
 
 PROFILE = "alpha1-awakening-v1"
-VERSION = "0.7.0-alpha.1"
+VERSION = "0.7.1-alpha.1"
 LOCK = "addon/alpha1-waystones.lock.json"
 CONFIGS = "profiles/alpha1-awakening/overrides"
 TRANSPORT_PROJECTS = frozenset({266707, 658286, 388908})

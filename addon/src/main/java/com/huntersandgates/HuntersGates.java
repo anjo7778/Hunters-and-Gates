@@ -27,6 +27,10 @@ public final class HuntersGates {
                 com.huntersandgates.release.Alpha1Profile.SPEC, com.huntersandgates.release.Alpha1Profile.FILE);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
                 com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
+                com.huntersandgates.progression.NativeStatProjectionConfig.SPEC,
+                com.huntersandgates.progression.NativeStatProjectionConfig.FILE);
+        modBus.addListener(com.huntersandgates.progression.SharedProgressionWorldPolicy::register);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         com.huntersandgates.monarch.MonarchVessels.register();
         com.huntersandgates.destruction.DestructionBlocks.BLOCKS.register(modBus);
@@ -47,6 +51,8 @@ public final class HuntersGates {
         com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);
         modBus.addListener(com.huntersandgates.phone.PhoneNetwork::register);
+        com.huntersandgates.navigation.GateNavigationService.ATTACHMENTS.register(modBus);
+        modBus.addListener(com.huntersandgates.navigation.GateNavigationNetwork::register);
         com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
         com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);
@@ -81,6 +87,7 @@ public final class HuntersGates {
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.SUMMON.get(),com.huntersandgates.entity.PowerSummonEntity.attributes().build()));
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.FROST_CONSTRUCT.get(),com.huntersandgates.entity.FrostConstructEntity.attributes().build()));
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.LAST_JUDGE.get(),com.huntersandgates.families.sans.ranged.RangedLastJudgeBossEntity.attributes().build()));
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);

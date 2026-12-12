@@ -6,7 +6,9 @@ import com.huntersandgates.currency.WorldCreditsSavedData;
 import com.huntersandgates.currency.WorldCurrencyConfig;
 import com.huntersandgates.currency.compat.LightmanCredits;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.navigation.GateNavigationService;
 import com.huntersandgates.release.Alpha1Profile;
+import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -24,6 +26,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -41,6 +44,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.solocraft.api.vessel.VesselRegistry;
 import net.solocraft.network.SololevelingModVariables;
 import net.solocraft.util.CartenonProgressSavedData;
+import net.solocraft.util.GateCompletionTokens;
 import net.solocraft.util.JobChangeQuestManager;
 
 /** Optional read-only witness in the Alpha 1 client test source set only.
@@ -53,6 +57,7 @@ public final class Alpha1NaturalJourneyObservation {
     private static final Map<String, Trace> TRACES = new LinkedHashMap<>();
     private static final int MAX_EVENTS = 4_000;
     private static final int MAX_PAYOUT_RECEIPTS_PER_SAMPLE = 32;
+    private static final int MAX_OBSERVED_GATE_IDS = 64;
     private static final SavedData.Factory<WorldCreditsSavedData> EXISTING_CREDITS =
             new SavedData.Factory<>(WorldCreditsSavedData::unreadableFile, WorldCreditsSavedData::load, null);
     private static final String CARTENON_OWNER = "sololeveling_cartenon_progress";
@@ -106,6 +111,16 @@ public final class Alpha1NaturalJourneyObservation {
         trace.event(player, "native_player_respawn", Map.of());
         trace.sample(player, true);
         trace.write();
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void changedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        var trace = TRACES.get(key(player));
+        if (trace == null) return;
+        trace.event(player, "native_player_changed_dimension", Map.of(
+                "from", event.getFrom().location().toString(), "to", event.getTo().location().toString()));
+        trace.sample(player, true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -169,7 +184,7 @@ public final class Alpha1NaturalJourneyObservation {
         return player.server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize() + ":" + player.getUUID();
     }
 
-    private static Map<String, Object> state(ServerPlayer player) {
+    private static Map<String, Object> state(ServerPlayer player, Set<UUID> observedGates) {
         var nativeState = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null)
                 .orElseThrow(() -> new IllegalStateException("Actual SLR capability missing during the survival observation"));
         var evaluation = player.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
@@ -191,6 +206,7 @@ public final class Alpha1NaturalJourneyObservation {
         result.put("native_vessel", VesselRegistry.of(player).map(vessel -> vessel.id().toString()).orElse(""));
         result.put("native_dungeoning", NativeHunterAccess.isInDungeon(player));
         result.put("native_dungeon_instance", player.getPersistentData().getString("slr_dungeon_instance"));
+        result.put("native_gate_journey", gateJourney(player, observedGates));
         result.put("cartenon_observation", EXISTING_CARTENON == null ? "native_factory_unavailable"
                 : cartenon == null ? "no_readable_saved_owner" : "existing_saved_owner");
         if (cartenon != null) {
@@ -207,6 +223,101 @@ public final class Alpha1NaturalJourneyObservation {
         result.put("inventory_sha256", digest(player.getInventory().save(new ListTag()).toString()));
         result.put("dimension", player.level().dimension().location().toString());
         return result;
+    }
+
+    /** Read original fields only. Never call finder snapshots, navigation projections,
+     * readiness checks, registration actions or lazy native saved-data owners. */
+    private static Map<String, Object> gateJourney(ServerPlayer player, Set<UUID> observedGates) {
+        var result = new LinkedHashMap<String, Object>();
+        var data = player.getPersistentData();
+        var candidates = new LinkedHashSet<>(observedGates);
+        for (String field : List.of("hs_raid_finder_gate", "hs_active_gate")) {
+            result.put(field + "_present", data.contains(field));
+            if (!data.hasUUID(field)) continue;
+            UUID id = data.getUUID(field);
+            result.put(field, id.toString());
+            candidates.add(id);
+            if (observedGates.size() < MAX_OBSERVED_GATE_IDS) observedGates.add(id);
+        }
+        boolean enteredPresent = data.contains("hs_active_gate_entered", Tag.TAG_BYTE);
+        result.put("entered_flag_observed", enteredPresent);
+        if (enteredPresent) result.put("hs_active_gate_entered", data.getBoolean("hs_active_gate_entered"));
+        if (data.contains("dungeon_tag", Tag.TAG_STRING)) {
+            String tag = data.getString("dungeon_tag");
+            if (tag.length() <= 160) result.put("dungeon_tag", tag);
+            else result.put("dungeon_tag_observation", "native_value_exceeds_160_characters");
+        }
+        boolean preferencePresent = player.hasData(GateNavigationService.HUD_ENABLED);
+        result.put("hud_preference_observed", preferencePresent);
+        if (preferencePresent) result.put("hud_enabled", player.getData(GateNavigationService.HUD_ENABLED));
+        result.put("remembered_gate_ids", observedGates.size());
+        result.put("remembered_gate_capacity", MAX_OBSERVED_GATE_IDS);
+        result.put("current_gate_ids_not_retained", candidates.stream().filter(id -> !observedGates.contains(id)).count());
+
+        // The native field contract has terms and an acceptance cycle, not a
+        // unique contract UUID or a payout receipt. Preserve only present fields.
+        var contract = new LinkedHashMap<String, Object>();
+        if (data.contains("hs_ranker_field_contract_type", Tag.TAG_STRING))
+            contract.put("type", data.getString("hs_ranker_field_contract_type"));
+        for (String field : List.of("target_rank", "fame", "reputation")) {
+            String key = "hs_ranker_field_contract_" + field;
+            if (data.contains(key, Tag.TAG_INT)) contract.put(field, data.getInt(key));
+        }
+        for (String field : List.of("accepted_cycle", "expires_cycle", "reward")) {
+            String key = "hs_ranker_field_contract_" + field;
+            if (data.contains(key, Tag.TAG_LONG)) contract.put(field, data.getLong(key));
+        }
+        result.put("field_contract_fields", contract);
+        result.put("field_contract_type_observed", contract.containsKey("type"));
+
+        Object storage = player.server.overworld().getDataStorage();
+        if (!(storage instanceof WorkshopDataStorageAccessor access)) {
+            result.put("completion_tokens", Map.of("status", "loaded_owner_cache_unavailable"));
+            result.put("society_progress", Map.of("status", "loaded_owner_cache_unavailable"));
+            return result;
+        }
+        var cache = access.huntersgates$cachedData();
+        var completion = new LinkedHashMap<String, Object>();
+        var mapOwner = cache.get(SololevelingModVariables.MapVariables.DATA_NAME);
+        if (mapOwner instanceof SololevelingModVariables.MapVariables original && original.GatesCleared != null) {
+            completion.put("status", "existing_loaded_native_owner");
+            completion.put("gate_tokens", candidates.stream().map(id -> Map.of(
+                    "gate_uuid", id.toString(),
+                    "exact_token_present", GateCompletionTokens.contains(original.GatesCleared, id.toString()))).toList());
+        } else completion.put("status", mapOwner == null ? "native_owner_not_loaded_or_unreadable" : "native_owner_or_field_unavailable");
+        result.put("completion_tokens", completion);
+        result.put("society_progress", ModList.get().isLoaded("hunter_society")
+                ? ExistingSocietyProgress.read(player, cache.get("hunter_society"))
+                : Map.of("status", "native_society_absent"));
+        return result;
+    }
+
+    /** Link optional Society classes only behind the provider guard. The pinned
+     * getPlayerProfile is a plain map lookup; getOrCreate/reconcile are not used. */
+    private static final class ExistingSocietyProgress {
+        private static Map<String, Object> read(ServerPlayer player, SavedData existing) {
+            var result = new LinkedHashMap<String, Object>();
+            if (!(existing instanceof com.nexshey.huntersociety.data.HunterSocietySavedData owner)) {
+                result.put("status", "native_owner_not_loaded_or_unreadable");
+                return result;
+            }
+            var profile = owner.getPlayerProfile(player.getUUID());
+            if (profile == null) {
+                result.put("status", "no_existing_player_profile");
+                return result;
+            }
+            result.put("status", "existing_loaded_player_profile");
+            result.put("simulation_cycle", owner.getSimulationCycle());
+            result.put("solo_gate_clears", profile.soloGateClears);
+            result.put("party_gate_clears", profile.partyGateClears);
+            result.put("ranker_raids", profile.rankerRaids);
+            result.put("ranker_raid_successes", profile.rankerRaidSuccesses);
+            result.put("ranker_career_earnings", profile.rankerCareerEarnings);
+            if (profile.careerPath != null) result.put("career_path", profile.careerPath.name());
+            if (profile.rankerContractGuildId != null)
+                result.put("ranker_contract_guild_uuid", profile.rankerContractGuildId.toString());
+            return result;
+        }
     }
 
     /** SLR 1.3.3 exposes only a creating get(). Read its original factory once,
@@ -324,6 +435,7 @@ public final class Alpha1NaturalJourneyObservation {
         private final Map<String, Object> initial;
         private final List<Map<String, Object>> events = new ArrayList<>();
         private final Set<String> fixtureInputs = new LinkedHashSet<>(), commandRoots = new LinkedHashSet<>();
+        private final Set<UUID> observedGates = new LinkedHashSet<>();
         private MinecraftServer server;
         private Map<String, Object> previous;
         private int sessions, droppedEvents;
@@ -333,14 +445,14 @@ public final class Alpha1NaturalJourneyObservation {
         Trace(ServerPlayer player) {
             playerId = player.getUUID(); server = player.server; seed = player.server.overworld().getSeed();
             initiallyUnawakened = !NativeHunterAccess.isAwakened(player) && !NativeHunterAccess.isSystemPlayer(player);
-            worldFingerprint = digest(key(player)); initial = state(player); previous = initial;
+            worldFingerprint = digest(key(player)); initial = state(player, observedGates); previous = initial;
             // Unique output is outside the save; never overwrite an earlier run or native player data.
             file = Minecraft.getInstance().gameDirectory.toPath().resolve("alpha1-natural-evidence")
                     .resolve("observation-" + UUID.randomUUID() + ".json");
         }
 
         void sample(ServerPlayer player, boolean force) {
-            var next = state(player);
+            var next = state(player, observedGates);
             if (!"survival".equals(next.get("game_mode"))) observedNonSurvival = true;
             if (!force && next.equals(previous)) return;
             event(player, "native_state_observed", next);
@@ -379,6 +491,7 @@ public final class Alpha1NaturalJourneyObservation {
             report.put("observed_non_survival", observedNonSurvival); report.put("dropped_events", droppedEvents);
             report.put("events", events);
             report.put("public_currency_observation_scope", "Existing builtin or pinned Lightman personal-account public Credits balance and up to 32 owner-matched native payout receipts per sample. These receipt identities cover only payouts recorded by that owner, not every trade, Gate reward or source of funds. Missing, inaccessible or legacy wallet balances are not inferred; a bank balance does not certify payment availability.");
+            report.put("gate_journey_observation_scope", "Original finder/active UUIDs, entered flag, existing HUD attachment, present native contract terms and already-loaded completion/career owners only. Exact completion tokens are checked for at most 64 remembered UUIDs actually observed for this player, plus current finder/active UUIDs. No target, registration, readiness, saved owner or profile is created. Twenty-tick samples and real lifecycle/dimension events can miss short-lived tokens; token absence is not a failed-run verdict. Native field-contract terms have no unique contract/payout receipt ID; clear counters and earnings do not prove a particular reward transaction.");
             report.put("acceptance_still_required", List.of(
                     "Independently inspect fresh normal Survival world and all actual inputs; final state is insufficient",
                     "Native Gate entry, normal combat, boss/drop/quest reward and permitted return with causal evidence",

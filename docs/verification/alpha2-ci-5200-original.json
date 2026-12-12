@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source_commit": "5200da5fe8c46d05ffef12bbc21da7585e6a705e",
+  "source_tree": "7296be45e43e92269932ff0f42250df84a28a44d",
+  "same_content_local_commit": "e2ae4b21d87885bcde431e04f2c34b7b33ed60f4",
+  "foundation_run": 48854183945,
+  "sans_run": 48854184589,
+  "whole_alpha2_accepted": false,
+  "successful_jobs": ["foundation", "controlled_progression_and_authority_39", "native_monarch_selection_22", "sans_native_components_46", "sans_unit", "beginner", "advanced", "gravity", "lifecycle", "post_job_learning"],
+  "original_failures": [
+    {
+      "scope": "actual_last_judgment_components",
+      "job": 150227374385,
+      "artifact": 16560018960,
+      "artifact_zip_sha256": "08024ec6987c87202ad15addadc8a6a7110ed6d540783970b906137de9aa3678",
+      "tests": 12,
+      "passed": 7,
+      "failed": 5,
+      "skipped": 0,
+      "native_exit": 1,
+      "profile_assertion_passed": true,
+      "failure_summary": "Positive fight and both boss combat cases time out; two lifecycle/death controls fail original return assertions. The prior missing-dimension error is resolved. No successful fight or later stage acceptance is inferred."
+    },
+    {
+      "scope": "actual_first_job_journey",
+      "job": 150227377151,
+      "artifact": 16559453315,
+      "artifact_zip_sha256": "192ed5591c07be89f2c8cd3ab3212f702eaa9efcfc5310f312ce4edb1cdc784e",
+      "failure_summary": "Original Survival pilot dies near native tick1870 before Igris and the six ranged chambers;101 positive paid outcomes, about868.43 damage,14 native recorded kills,110 MP. Advancement0/50 precedes Igris and is not a zero-kill observation."
+    },
+    {
+      "scope": "actual_melee_journey",
+      "job": 150227377240,
+      "artifact": 16559897397,
+      "artifact_zip_sha256": "30171fcb6578bc1824280e0343817f22a70b7e19bd0a8e08fe2a4f6c670408b0",
+      "failure_summary": "Adopted/reopened original paid STEP dodges and disabled-defense damage controls pass. Reopen fails its subsequent180-tick ordinary paid Bone/mastery-hit assertion with original target still20HP; an automatic color/contact explanation is an inference, not retained proof."
+    }
+  ],
+  "later_local_build": {
+    "commit": "03667ce67b652adc37cda3745104b90b8bc8e18a",
+    "production_compilation": "passed",
+    "client_compilation": "passed",
+    "configured_gametest_compilation": "passed",
+    "jvm_tests": 1810,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "native_gameplay": "pending_original_run",
+    "scope": "Build/JVM evidence only; later source and later native tests do not inherit this result."
+  }
+}

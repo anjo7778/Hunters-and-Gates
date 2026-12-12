@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "scope": "test-only passive original Brood damage and removal notifications; no native acceptance claim",
+  "base_source_commit": "a84b3ae89b6d065834c9559cf66ae848ad730f7a",
+  "base_source_tree": "93baf6009aeb10243826216c53f103ca7581b1cf",
+  "original_run": "20261212T020907681700Z-73cec33c",
+  "original_record": "/workspace/scratch/ddc033a4d03e/alpha2-plague-a84b3ae-original.json",
+  "original_record_sha256": "fa95af0c9b4eaadd3805eec8b52ad468e040c20fae7a4c84cb444d17f4ec4121",
+  "original_runtime": "/tmp/alpha2-completed-native-originals-a84b3ae/addon/build/alpha2-shared-monarch/plague/20261212T020907681700Z-73cec33c/runtime",
+  "original_counts": {
+    "total": 4,
+    "passed": 1,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_native_java_exit": 3,
+  "original_gradle_launcher_exit": 1,
+  "original_source_hash_count": 37,
+  "original_combat_files": [
+    {
+      "file": "runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+      "sha256": "ebf9760268a7bf921d7d3a4c8ae59b347252e2c7f0157e29c0f7acbde3d3c432",
+      "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "last_age": 662,
+      "lessons": 1,
+      "view_distance": 10,
+      "simulation_distance": 10,
+      "original_paid_casts": 3,
+      "original_paid_mana": 5130
+    },
+    {
+      "file": "runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+      "sha256": "b016b5ded40aecf3ed18a4c208617fe9920c7d54f9cad1926917264264d707e3",
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "last_age": 1760,
+      "lessons": 2,
+      "view_distance": 10,
+      "simulation_distance": 10,
+      "original_paid_casts": 11,
+      "original_paid_mana": 18810
+    },
+    {
+      "file": "runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal.original.json",
+      "sha256": "fe3a08f41424046e246adf6e04c6e0fc60839c6540ae76ecf07e8ad213022c5d",
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "last_age": 662,
+      "lessons": 1,
+      "view_distance": 10,
+      "simulation_distance": 10,
+      "original_paid_casts": 3,
+      "original_paid_mana": 5130
+    }
+  ],
+  "reason": [
+    "Original a84 applies configured view/simulation distances10/10 and the original guards tick, but positive and reused-source cases still retain only the infection lesson at age662. Bootstrap parity alone does not explain the missing same-target Brood assist.",
+    "The earlier original6a positive record retained healthy16HP candidate cave spiders at body ticks10 and30, then no candidates in its complete bounded loaded scene by age111. Their configured220tick lifetime and the original paid receipts do not identify the removal path or prove a native outgoing hurt.",
+    "Production PowerRuntime.defeatedSummon handles a native LivingDeathEvent at HIGHEST, cancels it and discards the body. EntityLeaveLevel can therefore be emitted reentrantly before a LOWEST receiveCanceled death observer. Production lease cleanup separately discards remaining summons.",
+    "PowerRuntime.tickSummons attributes native outgoing hurt to the original actor through PowerTargets.hit, rather than to the cave spider. Source-body-only filtering would miss those original notifications."
+  ],
+  "change": {
+    "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+    "sha256": "71b178115d0eaa0ce76494eec77f64152141a56c0b065ff588a75b4a5bc058fb",
+    "listeners": [
+      "LivingIncomingDamageEvent LOWEST receiveCanceled=true",
+      "LivingDamageEvent.Post LOWEST",
+      "LivingDeathEvent LOWEST receiveCanceled=true",
+      "EntityLeaveLevelEvent LOWEST"
+    ],
+    "scope": "Only the original Plague Journey instances during DISCOVERY. Exact original actor/source and existing encounter-body object identity are required for outgoing observations.",
+    "candidate_identity": "Existing nonallocating Entity.persistentData reflection, original actor UUID tag, temporary-summon tag and cave-spider type identify at most8 candidates. Retained UUIDs cannot be replaced with another body. These are tag candidates, not proof of a paid lease.",
+    "source_identity": "Up to64 original DamageSource object identities receive stable local ordinals; later unretained sources are explicitly marked. No source or death is synthesized.",
+    "call_path": "At most64 existing frames are inspected, plus one truncation sentinel; at most8 frames of160characters are retained. Exact PowerRuntime tickSummons/cleanup/defeatedSummon frame presence is recorded, not invoked.",
+    "observed_fields": "Original event notification order, actor age, native/world ticks, subject health/absorption/damage windows/removal reason, original damage source, canceled status at the passive listener and bounded call-path context.",
+    "cleanup": "Four original instance listeners unregister before existing actor/fixture cleanup and on constructor failure. Existing God cleanup and original actor cleanup retain their order. Diagnostic failures do not bypass cleanup or change the original test result.",
+    "artifact": "shared-monarch-evidence/plague/brood-events-<original_case>.original.json, CREATE_NEW; separate from the unchanged original combat and failure artifacts.",
+    "bounds": {
+      "first_rows": 16,
+      "latest_rows": 16,
+      "maximum_rows": 32,
+      "maximum_row_bytes": 3072,
+      "maximum_artifact_bytes": 131072,
+      "candidate_bodies": 8,
+      "original_source_identities": 64,
+      "call_path_scanned_frames": 64,
+      "call_path_retained_frames": 8,
+      "frame_characters": 160
+    },
+    "limits": "Only emitted original native events are observed. Plans or early hurt refusals that emit no event remain unobserved. Notifications are not independent death counts; no lease, capability, eligibility, target, LOS or cooldown owner is queried."
+  },
+  "preservation": {
+    "unchanged_original_method_sha256": {
+      "boolean tick(){": "bc46a9127695444b0834ce4fe65b8a668822c36e34f90158aaa4d20c9ba1d1ef",
+      "void combat(": "f53b0896aa3daa98e0ef5007ac23783f1be9478bc85966a9d7a40dae28c80687",
+      "boolean cast(String root){": "aa4ae4ac5185c0d9c3cf64b5eebaa358a705523081f5a39b4240b3a5e585b80e",
+      "void melee(": "45b2d0843c88509a3c19966d8755de78a56dce964b593748303a6704cd134a1a",
+      "void approach(": "643ff6f4d926985af72b8f8055d7b89f476619f9200f8f68cdc941d542c49dfb",
+      "void face(": "b8baaaa173f3c2ab89d5041e3c19b3a9dfe632b9aa173fde9226ce9c81ec8a63",
+      "boolean transformed(": "4fd5c1f4c37289c87afa62263ce34e0940207dda63e2f865a2a710ae968ee8eb",
+      "List<LivingEntity> targets(": "ff7ae18ce18d1d9a4b54367566dbd938f300a8a56b97469fd35076996421912d"
+    },
+    "production_sources_changed": false,
+    "case_identities_templates_and_inventories_changed": false,
+    "resources_ai_admission_paid_outcomes_deadlines_changed": false,
+    "additional_cast_or_movement_input": false,
+    "source_inventory": "Existing shared host SUPPORTING already hashes the edited Journey;37-source inventory and exact4-case Plague selection are unchanged."
+  },
+  "validation": {
+    "existing_python_command": "python -m unittest tests.test_alpha2_monarch_acquisition tests.test_alpha2_last_judgment tests.test_alpha2_shared_monarch",
+    "python_tests": 15,
+    "python_failures": 0,
+    "python_errors": 0,
+    "python_elapsed_seconds": 0.046,
+    "git_diff_check": "passed",
+    "independent_review": "judge_review approved source scope, callback order, identity, finite bounds and cleanup with no blocker; root independently reviewed the source with no blocker.",
+    "java": "Not launched. Root owns the next serial combined compilation and native replay.",
+    "native_observer_output_observed": false,
+    "brood_failure_cause_established": false,
+    "shared_journey_qualified": false
+  }
+}

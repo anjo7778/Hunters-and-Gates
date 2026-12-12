@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "candidate_base": "cda248c",
+  "original_ci_source": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+  "original_ci_tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+  "original_log": {
+    "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.console.original.log",
+    "sha256": "9339dd6c98d61cfa375e0bb1b88bcc9f0f48eb08f70e3a6391ebed70d6fc1a7f"
+  },
+  "candidate_file": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionProbe.java",
+  "candidate_file_sha256": "e044436dfd1c7225ff69c192c6c8f14b37348e46cd16121fc80442fc7d1ef731",
+  "candidate_diff_sha256": "c4cff959dfb124ef0a6be280eff99c58618cddb28fa671afac0b88da4ce5d142",
+  "verified_original_obstruction": [
+    {
+      "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+      "ordinary_guard_deaths": [
+        {
+          "target": "3126f7b0-9704-4158-8ec7-40663f72973f",
+          "age": 837
+        },
+        {
+          "target": "ceb7a9f9-e4b0-41a6-b91c-06ac267e6e00",
+          "age": 1493
+        }
+      ],
+      "original_phase": 2,
+      "phase3_only_hit_target": "51400907-cd37-4efa-86e5-b94deb3d4a37"
+    },
+    {
+      "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+      "ordinary_guard_deaths": [
+        {
+          "target": "81e2902e-6aaf-46c8-a1c1-cce202771b58",
+          "age": 814
+        },
+        {
+          "target": "83227aea-30ee-4b9d-ae24-e0a745cb889d",
+          "age": 814
+        }
+      ],
+      "original_phase": 2,
+      "phase3_only_hit_target": "88741c4a-0634-414a-989d-cd3522ca1ae8"
+    }
+  ],
+  "original_phase_mapping": {
+    "2": "territorial_control",
+    "3": "gate_coordination",
+    "4": "sustained_manifestation",
+    "5": "original_boss_clear"
+  },
+  "candidate_phase_mapping": {
+    "2": "gate_coordination",
+    "3": "territorial_control",
+    "4": "sustained_manifestation",
+    "5": "original_boss_clear"
+  },
+  "change": "Swap the two existing pilot stage selectors so the two-target Gate objective begins before one-target territorial practice can exhaust both original guards. Production achievement policy has no ordering requirement.",
+  "preserved": [
+    "exact three original native enemies",
+    "ordinary paid cast path and exact debit checks",
+    "original selected output and capacity",
+    "native cooldowns and finite Gate lifetime",
+    "three distinct body portfolio requirement",
+    "per-mechanic 3000-tick and whole 10000-tick bounds",
+    "original earned Authority and clear assertions"
+  ],
+  "review": "Independent exact-diff review found no blocker; native success remains unproved.",
+  "unproved_hypothesis": "No original completion-Gate cast age/upkeep/wave snapshot was recorded; no Gate timing cause or production timing correction is claimed.",
+  "candidate_compiled": false,
+  "candidate_native_replay_qualified": false,
+  "earned_complete_authority_qualified": false
+}

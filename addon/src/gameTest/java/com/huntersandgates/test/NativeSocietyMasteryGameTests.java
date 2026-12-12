@@ -79,7 +79,10 @@ public final class NativeSocietyMasteryGameTests {
             var beam=PowerCatalog.get().abilities().get("gaster_blaster");
             var shortcut=PowerCatalog.get().abilities().get("shortcut");
             var start=fixture.hunter().position();
-            helper.assertTrue(!PowerEngine.castNpc(fixture.hunter(),beam)
+            helper.assertTrue(!NativeSocietyPowerBridge.canUseAbility(fixture.hunter(),beam)
+                            &&!PowerCombat.canUseAbility(fixture.hunter(),beam.id())
+                            &&!NativeSocietyPowerBridge.canUseAbility(fixture.hunter(),shortcut)
+                            &&!PowerEngine.castNpc(fixture.hunter(),beam)
                             &&!PowerEngine.execute(fixture.hunter(),beam)
                             &&!PowerRuntime.teleport(fixture.hunter(),6)
                             &&!PowerRuntime.teleport(fixture.hunter(),shortcut.id(),shortcut.steps().getFirst()),
@@ -97,6 +100,13 @@ public final class NativeSocietyMasteryGameTests {
                     "Rejected higher-stage actions change neither resources, saved progress nor position");
             helper.assertTrue(PowerEngine.castNpc(fixture.hunter(),PowerCatalog.get().abilities().get("bone_barrage")),
                     "A lower-stage ability remains usable under the same family cap");
+            var paid=NativePowerStorage.state(fixture.hunter()).orElseThrow();int fatigue=fixture.profile().combatFatigue;
+            policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+            helper.assertTrue(NativeSocietyPowerBridge.canUseAbility(fixture.hunter(),beam)
+                            &&NativeSocietyPowerBridge.canUseAbility(fixture.hunter(),shortcut)
+                            &&paid.equals(NativePowerStorage.state(fixture.hunter()).orElseThrow())
+                            &&fixture.profile().combatFatigue==fatigue,
+                    "Restoring the cap reopens already earned job techniques without granting progress or refunding the lower cast");
         }
         helper.succeed();
     }

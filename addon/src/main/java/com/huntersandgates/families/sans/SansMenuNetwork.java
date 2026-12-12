@@ -128,6 +128,8 @@ public final class SansMenuNetwork {
         return "Requires "+a.requiredMastery().displayName()+" mastery and the original native learned-skill qualification.";
     }
     public static boolean send(ServerPlayer p,boolean open){
+        if(p!=null&&p.server.isSameThread()&&com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(p.server)==1)
+            return open&&com.huntersandgates.monarch.input.MonarchInputHost.openSettings(p);
         if(p==null||!p.server.isSameThread()||!PowerCombat.eligible(p,PowerFamily.SANS)||p.connection==null||!p.connection.hasChannel(State.TYPE.id()))return false;
         long now=p.level().getGameTime();Long previous=LAST.get(p);if(previous!=null&&now>=previous&&now-previous<4)return false;
         LAST.put(p,now);PacketDistributor.sendToPlayer(p,snapshot(p,open));return true;

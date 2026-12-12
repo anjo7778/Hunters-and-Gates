@@ -1,0 +1,245 @@
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import uuid
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import run_alpha2_shared_monarch as runner
+
+
+def starting(identity='frost'):
+    research={'destruction':['monarch_destruction_heart'],'frost':['monarch_frost_guardians'],
+              'evolution':['monarch_evolution_predator'],'iron_body':['monarch_iron_tempered_counter']}.get(identity,[])
+    return {'identity':identity,'alpha2':True,'fresh':True,'shared':1,'ranged':1,'mode':'LIVING_WORLD','seed':9,
+            'start':{'scope':'historical_job_mastery_research_license_component','level':150,'intelligence':180,
+                     'vitality':180,'initial_mana':19000,'remaining_skill_points':390,'license':'S','initial_credits':0,
+                     'equipment':'ordinary_unenchanted_diamond','historical_family_mastery':'TRANSCENDENT',
+                     'historical_research':research,'initial_iron':32 if identity=='creation' else 0,
+                     'later_earned_records_supplied':False}}
+
+
+def donor(row):
+    identity=row['identity'];divine=row['returned_stages'][-1]
+    routes=['NATIVE_MELEE','PAID_MANIFESTATION_MELEE' if identity=='iron_body' else 'PAID_MONARCH']
+    if identity=='frost':routes.append('FROST_GUARDIAN')
+    manifestation='monarch_'+('iron' if identity=='iron_body' else identity)+'_manifestation'
+    abilities=list(dict.fromkeys((manifestation,runner.PAID_ATTACKS[identity])))
+    return {'schema':1,'status':'passed','identity':identity,'actor':row['actor'],
+            'scope':'actual_protected_donor_GOD_combat_routes_not_God_victory_or_loot',
+            'divine_attempt':divine['attempt'],'divine_return':divine['return'],
+            'gate':str(uuid.uuid4()),'instance':str(uuid.uuid4()),'boss':str(uuid.uuid4()),
+            'original_factory_body':True,'native_god_protection':True,'native_shadow_identity':False,'native_divine_blade':False,
+            'boss_defeated':False,'public_scope_rejected':True,'original_paid_lease_replay_rejected':True,
+            'initial_boss_health':1000,'initial_boss_max':1000,'final_boss_health':900,'final_boss_max':1000,
+            'native_ticks':200,'maximum_ticks':6000,'routes':{r:{'hits':1,'damage':20.0} for r in routes},'required_routes':routes,
+            'paid_inputs':[{'ability':a,'receipt':str(uuid.uuid4()),'native_tick':100+i*24,'paid':10,
+                            'mana_before':1000-i*10,'mana_after':990-i*10} for i,a in enumerate(abilities)]}
+
+
+def s_admission(actor,identity='frost'):
+    # Synthetic verifier input, never native qualification. The expected power
+    # steps are fixed from the pinned S/150 formula rather than this verifier.
+    powers=(40910,41067,41223,41378,41532,41686,41838,41989,42140)
+    initial={'points':390,'stats':{'strength':150,'vitality':180,'intelligence':180,'speed':150,'perception':150,'durability':150},
+             'resources':{'health':20,'max_health':20,'absorption':0,'level':150,'previous_level':150,'xp':0,
+                          'mana_capacity':19000,'mana_balance':19000,'native_mana':19000,'gold':0,'food':20,'saturation':5},
+             'power':40910,'solo_allowed':False,'target_power':21000,'gate_rank':6,'hunter_rank_score':6,
+             'native_gate_rank':6,'native_gate_rank_source':'DungeonExpansionCompatibility.gateRank',
+             'assessment_state':'PROVISIONAL','native_power_requirement':True,'national_level':False}
+    final=deepcopy(initial);final.update({'points':310,'power':42140,'solo_allowed':True});final['stats']['strength']=230
+    gate=str(uuid.uuid4())
+    inputs=[{'sequence':i,'native_tick':100,'button':0,'amount':10,'loaded_position':[100,80,100],
+             'points_before':390-10*i,'points_after':380-10*i,'strength_before':150+10*i,'strength_after':160+10*i,
+             'power_before':powers[i],'power_after':powers[i+1],'solo_before':False,'solo_after':i==7,
+             'other_native_state_and_owners_unchanged':True} for i in range(8)]
+    return {'schema':2,'scope':'original_native_available_points_for_ordinary_s_entry','identity':identity,'actor':actor,
+            'gate':gate,'maximum_inputs':39,'initial':initial,'inputs':inputs,'final':final,'active_gate_after_native_entry':gate}
+
+
+class SharedMonarchEvidenceChecks(unittest.TestCase):
+    def test_native_clock_requires_one_original_normal_server_schedule(self):
+        row={'schema':1,'scope':'shared_monarch_entire_native_process',
+             'wait_owner':'net.minecraft.server.MinecraftServer#waitUntilNextTick',
+             'tick_rate':20.0,'nanoseconds_per_tick':50_000_000}
+        line=runner.CLOCK_PREFIX+json.dumps(row)
+        self.assertEqual(row,runner.native_clock(line))
+        for bad in ('',line+'\n'+line,line.replace('MinecraftServer#','GameTestServer#'),
+                    line.replace('20.0','100.0'),line.replace('50000000','10000000'),
+                    line.replace('entire_native_process','build_wait_only')):
+            with self.subTest(observation=bad):
+                with self.assertRaises(ValueError):runner.native_clock(bad)
+        for key,value in [('schema',True),('schema',1.0),('nanoseconds_per_tick',50_000_000.0),
+                          ('nanoseconds_per_tick',True),('tick_rate',True)]:
+            changed=deepcopy(row);changed[key]=value
+            with self.subTest(field=key,value=value):
+                with self.assertRaises(ValueError):runner.native_clock(runner.CLOCK_PREFIX+json.dumps(changed))
+
+    def test_original_source_inventory_binds_paid_brood_runtime_hook_and_registration(self):
+        hook='addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java'
+        registration='addon/src/main/resources/huntersgates.mixins.json'
+        self.assertEqual(len(runner.SUPPORTING),len(set(runner.SUPPORTING)))
+        self.assertTrue({hook,registration,'addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java'}
+                        <=set(runner.SUPPORTING))
+        self.assertTrue(all((ROOT/path).is_file() for path in runner.SUPPORTING))
+        config=json.loads((ROOT/registration).read_bytes())
+        self.assertEqual(1,config['mixins'].count('NativePaidBroodPurityMixin'))
+
+    def test_every_identity_requires_both_negative_guard_and_actual_positive_journey(self):
+        self.assertEqual({'destruction','frost','evolution','plague','iron_body','creation','void'},set(runner.IDENTITIES))
+        all_cases=[case for identity in runner.IDENTITIES for case in runner.cases(identity)]
+        self.assertEqual(16,len(all_cases));self.assertEqual(16,len(set(all_cases)))
+        self.assertEqual(4,len(runner.cases('plague')))
+        for identity in set(runner.IDENTITIES)-{'plague'}:self.assertEqual(2,len(runner.cases(identity)))
+        for unknown in ('shadow','judgment','frost ',None):
+            with self.assertRaises(ValueError):runner.cases(unknown)
+        for identity in runner.IDENTITIES:
+            required=runner.cases(identity)
+            xml=('<testsuite>'+''.join('<testcase name="'+c+'"/>' for c in required)+'</testsuite>').encode()
+            runner.validate_report(xml,required,0)
+            for replacement in (required[:-1],required+required[:1],[required[0],'copied_campaign']):
+                replaced=('<testsuite>'+''.join('<testcase name="'+c+'"/>' for c in replacement)+'</testsuite>').encode()
+                with self.assertRaises(ValueError):runner.validate_report(replaced,required,0)
+            with self.assertRaises(ValueError):runner.validate_report(xml,required,1)
+
+    def test_profile_rejects_copied_world_scope_or_changed_resources(self):
+        for identity in runner.IDENTITIES:
+            row=starting(identity);line=runner.PREFIX+json.dumps(row)
+            self.assertEqual(row,runner.profile(line,identity))
+            for changed in ('',line+'\n'+line,line+'\n'+runner.PREFIX+'{}'):
+                with self.assertRaises(ValueError):runner.profile(changed,identity)
+            for key,value in [('alpha2',False),('fresh',False),('shared',0),('ranged',0),('mode','LEGACY'),('seed',0),('identity','shadow')]:
+                bad=deepcopy(row);bad[key]=value
+                with self.assertRaises(ValueError):runner.profile(runner.PREFIX+json.dumps(bad),identity)
+            for key,value in [('initial_mana',19001),('later_earned_records_supplied',True),('level',500),
+                              ('historical_research',['invented_research']),('initial_credits',1),('license','GOD')]:
+                bad=deepcopy(row);bad['start'][key]=value
+                with self.assertRaises(ValueError):runner.profile(runner.PREFIX+json.dumps(bad),identity)
+
+    def test_native_s_entry_conserves_initial_bank_and_stops_at_first_real_qualification(self):
+        actor=str(uuid.uuid4());row=s_admission(actor,'plague')
+        self.assertEqual(row,runner.validate_s_admission(row,'plague',actor))
+        self.assertEqual((310,230,42140),(row['final']['points'],row['final']['stats']['strength'],row['final']['power']))
+        mutations=[lambda r:r.update({'scope':'fixture_stat_refill'}),lambda r:r.update({'actor':str(uuid.uuid4())}),
+                   lambda r:r.update({'gate':actor}),lambda r:r.update({'active_gate_after_native_entry':str(uuid.uuid4())}),
+                   lambda r:r.update({'maximum_inputs':40}),lambda r:r.update({'inputs':[]}),
+                   lambda r:r['initial'].update({'points':400}),lambda r:r['initial']['stats'].update({'strength':230}),
+                   lambda r:r['initial'].update({'native_power_requirement':False}),lambda r:r['initial'].update({'national_level':True}),
+                   lambda r:r['initial'].update({'target_power':20000}),lambda r:r['final']['resources'].update({'mana_balance':19001}),
+                   lambda r:r['final']['resources'].update({'health':21,'max_health':21}),
+                   lambda r:r['final']['resources'].update({'xp':1}),lambda r:r['final']['stats'].update({'vitality':181}),
+                   lambda r:r['inputs'][0].update({'points_after':390}),lambda r:r['inputs'][0].update({'strength_after':170}),
+                   lambda r:r['inputs'][1].update({'sequence':0}),lambda r:r['inputs'][1].update({'native_tick':99}),
+                   lambda r:r['inputs'][0].update({'button':4}),lambda r:r['inputs'][0].update({'amount':80}),
+                   lambda r:r['inputs'][0].update({'other_native_state_and_owners_unchanged':False}),
+                   lambda r:r['inputs'][0].update({'solo_after':True}),lambda r:r['inputs'][0].update({'power_after':42000}),
+                   lambda r:r['inputs'][1].update({'loaded_position':[101,80,100]}),
+                   lambda r:r['inputs'][1].update({'points_before':390}),lambda r:r['inputs'][0].update({'points_after':float('nan')}),
+                   lambda r:r['final'].update({'points':390}),lambda r:r['final'].update({'solo_allowed':False})]
+        for mutate in mutations:
+            bad=deepcopy(row);mutate(bad)
+            with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        # A ninth genuine-sized transaction is still invalid once input eight
+        # already made native solo entry available. More spending is not proof.
+        bad=deepcopy(row);extra=deepcopy(bad['inputs'][-1]);extra.update({'sequence':8,'points_before':310,'points_after':300,
+                'strength_before':230,'strength_after':240,'power_before':42140,'power_after':42289,'solo_before':True})
+        bad['inputs'].append(extra)
+        with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+
+    def test_positive_native_s_input_log_must_match_and_cannot_borrow_negative_input_evidence(self):
+        row=s_admission(str(uuid.uuid4()),'plague');line=runner.ADMISSION_PREFIX+json.dumps(row)
+        self.assertEqual(row,runner.admission_console(line,row))
+        negative='HG_ALPHA2_SHARED_MONARCH_NEGATIVE_S_ADMISSION '+json.dumps(row)
+        for console in ('',negative,line+'\n'+line,line.replace('42140','42141')):
+            with self.assertRaises(ValueError):runner.admission_console(console,row)
+        self.assertEqual(row,runner.admission_console(negative+'\n'+line,row))
+
+    def test_native_s_identity_is_independent_of_the_original_provisional_display(self):
+        actor=str(uuid.uuid4());row=s_admission(actor,'plague')
+        for state in ('initial','final'):row[state]['gate_rank']=5
+        before=deepcopy(row)
+        self.assertEqual(row,runner.validate_s_admission(row,'plague',actor))
+        self.assertEqual(before,row,'Validation cannot upgrade or reroll the public A estimate')
+        for state in ('initial','final'):
+            for native_rank in (1,5,7,9,6.0,'6',None):
+                bad=s_admission(actor,'plague');bad[state]['native_gate_rank']=native_rank
+                self.assertEqual(6,bad[state]['gate_rank'])
+                with self.subTest(state=state,native_rank=native_rank):
+                    with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+            for key in ('native_gate_rank','native_gate_rank_source'):
+                bad=s_admission(actor,'plague');bad[state].pop(key)
+                with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+            bad=s_admission(actor,'plague');bad[state]['native_gate_rank_source']='public_snapshot'
+            with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        bad=deepcopy(row);bad['schema']=1
+        with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        bad=deepcopy(row);bad['final']['gate_rank']=6
+        with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        for state in ('initial','final'):
+            bad=deepcopy(row);bad[state]['assessment_state']='FIELD_VERIFIED'
+            with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+
+    def test_earned_journey_requires_every_distinct_return_exact_native_files_and_same_actor_god_observation(self):
+        # Example bytes exercise host rejection only. They cannot be used as
+        # native passing evidence because an actual source-bound process/XML,
+        # profile and native saved-policy validation are separately mandatory.
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);identity='frost';directory=root/'shared-monarch-evidence'/identity;directory.mkdir(parents=True)
+            stages=[]
+            for kind in runner.KINDS:
+                stage={'kind':kind,'attempt':str(uuid.uuid4()),'return':str(uuid.uuid4())}
+                for source in ('player','world'):
+                    path=directory/(kind.lower()+'-'+source+'.original.nbt');data=(kind+' '+source).encode();path.write_bytes(data)
+                    stage[source+'_file']=str(path.relative_to(root));stage[source+'_sha256']=hashlib.sha256(data).hexdigest()
+                stages.append(stage)
+            row={'schema':1,'identity':identity,'status':'passed','starting':starting()['start'],'actor':str(uuid.uuid4()),
+                 'original_paid_casts':10,'original_paid_mana':100,'native_ticks':2000,'returned_stages':stages,
+                 'real_donor_god_continuation':True,'natural_first_job_qualified':False,'rendered_survival_qualified':False}
+            row['ordinary_s_admission']=s_admission(row['actor'],identity)
+            path=directory/'journey.original.json';god=directory/'god.original.json'
+            native_god=donor(row);god.write_text(json.dumps(native_god))
+            def check(value):
+                path.write_text(json.dumps(value));return runner.evidence(root,identity,starting())
+            self.assertEqual('passed',check(row)['journey']['status'])
+            mutations=[lambda r:r['returned_stages'].pop(),
+                       lambda r:r['returned_stages'].reverse(),
+                       lambda r:r['returned_stages'][1].update({'attempt':r['returned_stages'][0]['attempt']}),
+                       lambda r:r['returned_stages'][1].update({'return':r['returned_stages'][0]['return']}),
+                       lambda r:r['returned_stages'][0].update({'return':r['returned_stages'][0]['attempt']}),
+                       lambda r:r['returned_stages'][0].update({'player_file':'../foreign.nbt'}),
+                       lambda r:r['returned_stages'][0].update({'player_file':r['returned_stages'][1]['player_file']}),
+                       lambda r:r['returned_stages'][0].update({'world_sha256':'0'*64}),
+                       lambda r:r.update({'original_paid_mana':0}),lambda r:r.update({'original_paid_casts':0}),
+                       lambda r:r.update({'original_paid_casts':True}),lambda r:r.update({'actor':str(uuid.UUID(int=0))}),
+                       lambda r:r.pop('ordinary_s_admission'),lambda r:r['ordinary_s_admission']['final'].update({'points':390}),
+                       lambda r:r.update({'real_donor_god_continuation':False}),lambda r:r.update({'natural_first_job_qualified':True})]
+            for mutate in mutations:
+                bad=deepcopy(row);mutate(bad)
+                with self.assertRaises(ValueError):check(bad)
+            mutations=[lambda r:r.update({'actor':str(uuid.uuid4())}),lambda r:r.update({'scope':'god_victory'}),
+                       lambda r:r.update({'divine_attempt':str(uuid.uuid4())}),lambda r:r.update({'divine_return':str(uuid.uuid4())}),
+                       lambda r:r.update({'original_factory_body':False}),lambda r:r.update({'native_god_protection':False}),
+                       lambda r:r.update({'native_shadow_identity':True}),lambda r:r.update({'native_divine_blade':True}),
+                       lambda r:r.update({'original_paid_lease_replay_rejected':False}),lambda r:r.update({'public_scope_rejected':False}),
+                       lambda r:r.update({'final_boss_max':1}),lambda r:r.update({'boss_defeated':True}),
+                       lambda r:r.update({'native_ticks':6001}),lambda r:r.update({'boss':r['gate']}),
+                       lambda r:r['routes']['PAID_MONARCH'].update({'hits':0}),
+                       lambda r:r['routes']['FROST_GUARDIAN'].update({'damage':0}),
+                       lambda r:r['required_routes'].remove('FROST_GUARDIAN'),
+                       lambda r:r.update({'paid_inputs':[]}),
+                       lambda r:r['paid_inputs'][0].update({'paid':0}),
+                       lambda r:r['paid_inputs'][0].update({'mana_after':0}),
+                       lambda r:r['paid_inputs'][1].update({'receipt':r['paid_inputs'][0]['receipt']}),
+                       lambda r:r['paid_inputs'][1].update({'ability':'ice_1'})]
+            for mutate in mutations:
+                bad=deepcopy(native_god);mutate(bad);god.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):check(row)
+            god.unlink()
+            with self.assertRaises(ValueError):check(row)
+
+
+if __name__=='__main__':unittest.main()

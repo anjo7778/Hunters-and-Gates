@@ -1,0 +1,215 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.power.PowerCombat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Native loaded placement/trajectory preparation for an exact requested batch.
+ * No cost, cooldown, capacity reservation, earned-stage check, effect lease,
+ * spawn or hit is issued here. The future shared director must select only
+ * actually unlocked options, quote the same immutable output, reserve shared
+ * capacity and obtain original native funding before presentation/activation.
+ * Staged only; this is not the full adaptive combat director. */
+public final class RangedBlasterGeometryPlan {
+    public enum Kind {
+        STANDARD(RangedDevelopmentLimits.STANDARD_BLASTER_WEIGHT,RangedDevelopmentLimits.STANDARD_BEAM_WIDTH,
+                .35,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
+        TITAN(RangedDevelopmentLimits.TITAN_BLASTER_WEIGHT,RangedDevelopmentLimits.TITAN_BEAM_WIDTH,
+                .35*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
+        public final int points,chargeTicks;
+        public final double beamWidth,skullRadius;
+        Kind(int points,double width,double radius,int charge){this.points=points;beamWidth=width;skullRadius=radius;chargeTicks=charge;}
+    }
+    public enum Denial { NONE,BAD_CONTEXT,STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED,
+        INVALID_BATCH,OUT_OF_REACH,NO_CLEAR_MUZZLE,NODE_OVERLAP,OBSTRUCTED_TARGET,WORK_BUDGET }
+    /** Read-only placement intent; every origin still passes the original
+     * loaded, collision, reach, muzzle, target and work checks below. */
+    record Placement(List<Vec3> fixed,boolean pursue){Placement{if(fixed!=null)fixed=List.copyOf(fixed);}}
+    public record Node(int index,Kind kind,UUID originalTarget,Vec3 origin,Vec3 committedAim,Vec3 terrainEnd){}
+    public record Result(Denial denial,Optional<Plan> plan){}
+    public static final class Plan {
+        private final LivingEntity owner;
+        private final ServerLevel world;
+        private final UUID session;
+        private final Vec3 ownerPosition;
+        private final RangedCombatObservation observation;
+        private final RangedPreferences.Gaster requested;
+        private final RangedPreferences.Formation actualFormation;
+        private final List<Node> nodes;
+        private final Map<UUID,LivingEntity> originalBodies;
+        private Plan(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster requested,
+                     RangedPreferences.Formation formation,List<Node> nodes,Map<UUID,LivingEntity> originalBodies){
+            this.owner=owner;world=(ServerLevel)owner.level();session=PowerCombat.castSession(owner);
+            ownerPosition=owner.position();this.observation=observation;
+            this.requested=requested;actualFormation=formation;this.nodes=List.copyOf(nodes);
+            this.originalBodies=Map.copyOf(originalBodies);
+        }
+        public List<Node> nodes(){return nodes;}
+        public RangedPreferences.Gaster requested(){return requested;}
+        public RangedPreferences.Formation actualFormation(){return actualFormation;}
+        public int weightedPoints(){return nodes.stream().mapToInt(node->node.kind().points).sum();}
+        /** Observation freshness only; it can never stand in for native cast
+         * admission, paid source ownership or permission to apply a hit. */
+        public boolean currentObservation(LivingEntity actor){
+            return actor==owner&&owner.position().distanceToSqr(ownerPosition)<1e-4&&observation.belongsTo(owner)
+                    &&originalBodies.keySet().stream().allMatch(id->sameBody(id).isPresent());
+        }
+        private Optional<LivingEntity> sameBody(UUID id){
+            var body=originalBodies.get(id);
+            return body!=null&&owner.level()==world&&world.getServer().isSameThread()
+                    &&owner.isAlive()&&!owner.isRemoved()&&PowerCombat.isCurrentSession(owner,session)
+                    &&body.level()==world&&body.isAlive()&&!body.isRemoved()&&world.getEntity(id)==body
+                    ?Optional.of(body):Optional.empty();
+        }
+        /** Identity only, including after the charge exceeds observation TTL.
+         * Actual native hostile/LOS/encounter and paid effect admission remain
+         * mandatory at a hit. A replacement body with the same UUID is denied. */
+        public Optional<LivingEntity> originalTarget(int nodeIndex){
+            return nodeIndex<0||nodeIndex>=nodes.size()?Optional.empty():sameBody(nodes.get(nodeIndex).originalTarget());
+        }
+        public boolean originalFocus(LivingEntity body){return body!=null&&sameBody(body.getUUID()).filter(original->original==body).isPresent()
+                &&observation.targets().stream().anyMatch(t->t.id().equals(body.getUUID())&&t.focused());}
+    }
+    private RangedBlasterGeometryPlan(){}
+    private static Result denied(Denial reason){return new Result(reason,Optional.empty());}
+    private static boolean finite(Vec3 point){return point!=null&&Double.isFinite(point.lengthSqr());}
+    private static Vec3 flat(Vec3 vector){
+        var horizontal=new Vec3(vector.x,0,vector.z);
+        return horizontal.lengthSqr()<1e-8?new Vec3(0,0,1):horizontal.normalize();
+    }
+    /** kinds is the exact future director selection, not a capacity/skill grant.
+     * Manual quantity/type/targeting must agree; no manual value becomes Auto. */
+    public static Result prepare(LivingEntity owner,RangedCombatObservation observation,
+                                 RangedPreferences.Gaster settings,List<Kind> kinds,double nativeReach){
+        return prepare(owner,observation,settings,kinds,nativeReach,null);
+    }
+    /** An exact target assignment is still restricted to original genuinely
+     * observed bodies. It cannot introduce a new target or bypass a focus. */
+    static Result prepare(LivingEntity owner,RangedCombatObservation observation,
+                           RangedPreferences.Gaster settings,List<Kind> kinds,double nativeReach,List<UUID> assigned){
+        return prepare(owner,observation,settings,kinds,nativeReach,assigned,null);
+    }
+    static Result prepare(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
+            List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement){
+        var result=prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,placement,null);
+        if(settings==null||settings.formation()!=RangedPreferences.Formation.AUTO||placement!=null&&placement.fixed()!=null)return result;
+        // At most two alternatives, charged to the same original work budget.
+        // Explicit formations and already stationed origins are never moved.
+        for(var alternative:List.of(RangedPreferences.Formation.WALL,RangedPreferences.Formation.CROSSFIRE)){
+            if(result.plan().isPresent()||!retryGeometry(result.denial()))return result;
+            result=prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,placement,alternative);
+        }
+        return result;
+    }
+    private static boolean retryGeometry(Denial denial){return denial==Denial.NO_CLEAR_MUZZLE||denial==Denial.NODE_OVERLAP||denial==Denial.OBSTRUCTED_TARGET||denial==Denial.OUT_OF_REACH;}
+    private static Result prepareFormation(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
+            List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement,RangedPreferences.Formation automaticAlternative){
+        if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||!owner.isAlive()||owner.isRemoved()||settings==null)return denied(Denial.BAD_CONTEXT);
+        if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
+        if(kinds==null||kinds.isEmpty()||kinds.size()>72||kinds.stream().anyMatch(kind->kind==null)
+                ||!Double.isFinite(nativeReach)||nativeReach<=0||nativeReach>128
+                ||settings.quantity()!=0&&settings.quantity()!=kinds.size())return denied(Denial.INVALID_BATCH);
+        if(kinds.stream().mapToInt(kind->kind.points).sum()>72)return denied(Denial.INVALID_BATCH);
+        if(assigned!=null&&(assigned.size()!=kinds.size()||assigned.stream().anyMatch(id->id==null)))return denied(Denial.INVALID_BATCH);
+        if(placement!=null&&placement.fixed()!=null&&(placement.pursue()||placement.fixed().size()<kinds.size()
+                ||placement.fixed().size()>72||placement.fixed().stream().anyMatch(point->!finite(point))))return denied(Denial.INVALID_BATCH);
+        boolean standard=kinds.contains(Kind.STANDARD),titan=kinds.contains(Kind.TITAN);
+        if(settings.type()==RangedPreferences.BlasterType.STANDARD&&titan
+                ||settings.type()==RangedPreferences.BlasterType.TITAN&&standard
+                ||settings.type()==RangedPreferences.BlasterType.MIXED&&!(standard&&titan))return denied(Denial.INVALID_BATCH);
+        var targets=observation.targets();
+        if(targets.isEmpty())return denied(Denial.NO_TARGET);
+        if(settings.targeting()!=RangedPreferences.Targeting.AUTO||targets.stream().anyMatch(RangedCombatObservation.Target::focused)){
+            targets=targets.stream().filter(RangedCombatObservation.Target::focused).toList();
+            if(targets.isEmpty())return denied(Denial.FOCUS_REQUIRED);
+        }
+        var formation=settings.formation();
+        if(formation==RangedPreferences.Formation.AUTO){
+            formation=automaticAlternative!=null?automaticAlternative:kinds.size()<=(titan?4:8)||owner.position().distanceTo(targets.getFirst().position())>nativeReach-4
+                    ?RangedPreferences.Formation.WING:RangedPreferences.Formation.CIRCLE;
+        }
+        var chosen=new ArrayList<Node>(kinds.size());var hulls=new ArrayList<AABB>(kinds.size());
+        var bodies=new HashMap<UUID,LivingEntity>();
+        Vec3 forward=flat(owner.getLookAngle()),right=new Vec3(-forward.z,0,forward.x);
+        for(int i=0;i<kinds.size();i++){
+            Kind kind=kinds.get(i);var target=targets.get(i%targets.size());
+            if(assigned!=null){
+                UUID targetId=assigned.get(i);target=targets.stream().filter(candidate->candidate.id().equals(targetId)).findFirst().orElse(null);
+                if(target==null)return denied(Denial.NO_TARGET);
+            }
+            // No native callbacks occur between these read-only preparations;
+            // observe each original physical body's LOS once per batch rather
+            // than repeating the identical query for every node aimed at it.
+            var body=bodies.get(target.id());
+            if(body==null)body=observation.resolve(target.id()).orElse(null);
+            if(body==null)return denied(Denial.STALE_OBSERVATION);
+            bodies.put(target.id(),body);
+            Vec3 center=placement!=null&&placement.pursue()?target.position():owner.position();
+            Vec3 origin=placement!=null&&placement.fixed()!=null?placement.fixed().get(i):origin(owner,center,target,formation,titan,i,kinds.size(),forward,right);
+            if(!finite(origin)||owner.getEyePosition().distanceToSqr(origin)>nativeReach*nativeReach)
+                return denied(Denial.OUT_OF_REACH);
+            if(placement==null&&(formation==RangedPreferences.Formation.WING||formation==RangedPreferences.Formation.WALL)
+                    &&owner.getEyePosition().distanceToSqr(origin)>9)return denied(Denial.NO_CLEAR_MUZZLE);
+            var hull=new AABB(origin,origin).inflate(kind.skullRadius);
+            if(hulls.stream().anyMatch(other->other.intersects(hull)))return denied(Denial.NODE_OVERLAP);
+            if(!RangedWorldWorkBudget.tryUse(owner,new AABB(owner.getEyePosition(),origin),
+                    8+3*(int)Math.ceil(owner.getEyePosition().distanceTo(origin))))return denied(Denial.WORK_BUDGET);
+            var space=RangedLoadedSpace.inspect(owner,hull);
+            if(space==RangedLoadedSpace.Result.WORK_BUDGET)return denied(Denial.WORK_BUDGET);
+            if(space!=RangedLoadedSpace.Result.CLEAR
+                    ||PowerCombat.blockedEnd(level,owner,owner.getEyePosition(),origin).distanceToSqr(origin)>1e-8)
+                return denied(Denial.NO_CLEAR_MUZZLE);
+            // Prediction uses at most four ticks of already observed velocity.
+            // No future ability, concealed identity or future input is known.
+            double lead=Math.min(4,kind.chargeTicks/4.0);
+            Vec3 aim=target.eye().add(target.observedVelocity().scale(lead));
+            if(kind==Kind.TITAN)aim=new Vec3(aim.x,Math.max(aim.y,target.position().y+2.35),aim.z);
+            if(!finite(aim)||origin.distanceToSqr(aim)>nativeReach*nativeReach
+                    ||owner.getEyePosition().distanceToSqr(aim)>nativeReach*nativeReach)return denied(Denial.OUT_OF_REACH);
+            var clipped=RangedLoadedBeamTrace.clip(owner,origin,aim,kind.beamWidth);
+            if(clipped.trace().isEmpty())return denied(clipped.denial()==RangedLoadedBeamTrace.Denial.WORK_BUDGET
+                    ?Denial.WORK_BUDGET:Denial.NO_CLEAR_MUZZLE);
+            var ray=clipped.trace().orElseThrow();
+            var predicted=target.body().move(target.observedVelocity().scale(lead));
+            if(!RangedBeamGeometry.intersects(origin,ray.end(),kind.beamWidth,predicted))return denied(Denial.OBSTRUCTED_TARGET);
+            hulls.add(hull);chosen.add(new Node(i,kind,target.id(),origin,aim,ray.end()));
+        }
+        if(!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
+        return new Result(Denial.NONE,Optional.of(new Plan(owner,observation,settings,formation,chosen,bodies)));
+    }
+    private static Vec3 origin(LivingEntity owner,Vec3 center,RangedCombatObservation.Target target,
+                               RangedPreferences.Formation formation,boolean largeGrid,int index,int total,Vec3 forward,Vec3 right){
+        // One physical grid for the entire immutable batch. Giving Standard
+        // and Titan nodes different row/column systems can overlap a later
+        // Standard with an already placed Titan in a Mixed formation.
+        double height=largeGrid?2.8:1.8;
+        double spacing=largeGrid?1.9:.8;
+        Vec3 targetForward=flat(target.position().subtract(owner.position()));
+        Vec3 targetRight=new Vec3(-targetForward.z,0,targetForward.x);
+        int columns=Math.min(largeGrid?4:7,total),row=index/columns,column=index%columns;
+        double across=(column-(columns-1)*.5)*spacing;
+        double angle=2*Math.PI*column/columns;
+        return switch(formation){
+            case WING -> center.add(right.scale((index%2==0?-1:1)*1.6))
+                    .add(forward.scale(-(index/2)*spacing)).add(0,height,0);
+            case WALL -> center.add(forward.scale(1.5)).add(right.scale(across)).add(0,height+row*spacing,0);
+            case OVERHEAD -> target.position().add(right.scale(Math.cos(angle)*2.5))
+                    .add(forward.scale(Math.sin(angle)*2.5)).add(0,height+2+row*spacing,0);
+            case CIRCLE,ENCIRCLEMENT -> target.position().add(targetRight.scale(Math.cos(angle)*3))
+                    .add(targetForward.scale(Math.sin(angle)*3)).add(0,height+row*spacing,0);
+            case CROSSFIRE -> target.position().add(targetRight.scale((index%2==0?-1:1)*3))
+                    .add(targetForward.scale(((index/2)%3-1)*spacing)).add(0,height+(index/6)*spacing,0);
+            case AMBUSH -> target.position().add(targetForward.scale(3)).add(targetRight.scale(across)).add(0,height+row*spacing,0);
+            case AUTO -> throw new IllegalArgumentException("Automatic formation must be resolved before geometry");
+        };
+    }
+}

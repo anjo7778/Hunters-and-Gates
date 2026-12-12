@@ -1,0 +1,386 @@
+"""Qualify one original shared Monarch Authority/God component in a fresh world.
+
+The prior native Job, Transcendent/research and S-licence are declared starts.
+S expedition, physical Fragment/consumption, every trial/return and actual donor
+God compatibility must run natively. This is not a natural first-Job campaign.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+import run_alpha2_monarch_acquisition as original
+from run_alpha2_native_components import validate_report
+
+ROOT=original.ROOT
+IDENTITIES=('destruction','frost','evolution','plague','iron_body','creation','void')
+KINDS=('DISCOVERY','ATTUNEMENT','PARTIAL','COMPLETE','DIVINE')
+REENTRANT_CASES=('huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal',
+                 'huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal')
+PAID_ATTACKS={'destruction':'monarch_destruction_breath','frost':'monarch_frost_domain',
+              'evolution':'monarch_evolution_pack','plague':'monarch_plague_domain',
+              'iron_body':'monarch_iron_manifestation','creation':'monarch_creation_construct',
+              'void':'monarch_void_domain'}
+SUPPORTING=(
+    'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2SharedMonarchNativeClockMixin.java',
+    'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
+    'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
+    'addon/build.gradle',
+    'addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java',
+    'addon/src/gameTest/java/com/huntersandgates/monarch/god/gametest/NativeGodCompatibilityProbe.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityArena.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityDamage.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityGate.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityNativeCheckpoint.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityHomeCustody.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchEndgameQualification.java',
+    'addon/src/main/java/com/huntersandgates/policy/MonarchAuthorityJourney.java',
+    'addon/src/main/java/com/huntersandgates/policy/AuthorityLedger.java',
+    'addon/src/main/java/com/huntersandgates/policy/AuthorityLedgerCodec.java',
+    'addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java',
+    'addon/src/main/java/com/huntersandgates/progression/PowerMasteryEvents.java',
+    'addon/src/main/java/com/huntersandgates/platform/PowerTargets.java',
+    'addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java',
+    'addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java',
+    'addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java',
+    'addon/src/main/java/com/huntersandgates/mixin/NativeSenseDodgeSafetyMixin.java',
+    'addon/src/main/java/com/huntersandgates/mixin/NativeWideStatInvestmentMixin.java',
+    'addon/src/main/java/com/huntersandgates/progression/NativeStatProjectionConfig.java',
+    'addon/src/main/java/com/huntersandgates/progression/UncappedStatChannels.java',
+    'addon/src/main/resources/huntersgates.mixins.json',
+    'addon/src/main/resources/huntersgates.god_compat.mixins.json',
+    'addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json',
+    'tools/run_alpha2_shared_monarch.py',
+    'tools/alpha2_last_judgment_inventory.json',
+    'docs/alpha2/sans-native-inventory.json',
+    original.PROFILE_FILE,
+)
+PREFIX='HG_ALPHA2_SHARED_MONARCH_START '
+ADMISSION_PREFIX='HG_ALPHA2_SHARED_MONARCH_S_ADMISSION '
+CLOCK_PREFIX='HG_ALPHA2_SHARED_NATIVE_CLOCK '
+require=original.require
+digest=original.digest
+
+
+def native_clock(console: str) -> dict:
+    lines=[line.split(CLOCK_PREFIX,1)[1] for line in console.splitlines() if CLOCK_PREFIX in line]
+    require(len(lines)==1,'One original native scheduling observation is required for the whole shared process')
+    row=json.loads(lines[0])
+    require(isinstance(row,dict) and type(row.get('schema')) is int
+            and type(row.get('nanoseconds_per_tick')) is int and type(row.get('tick_rate')) in (int,float)
+            and row=={'schema':1,'scope':'shared_monarch_entire_native_process',
+                  'wait_owner':'net.minecraft.server.MinecraftServer#waitUntilNextTick',
+                  'tick_rate':20.0,'nanoseconds_per_tick':50_000_000},
+            'Shared component qualification requires the unchanged ordinary native 20 TPS schedule')
+    return row
+
+
+def original_uuid(value: object,description: str) -> str:
+    require(isinstance(value,str) and re.fullmatch('[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',value) is not None,
+            description+' must retain its original UUID')
+    require(uuid.UUID(value).int!=0,description+' cannot use the empty UUID')
+    return value
+
+
+def original_file(path: Path,maximum: int) -> bool:
+    return (path.is_file() and not path.is_symlink() and path.resolve()==path.absolute()
+            and 0<path.stat().st_size<=maximum)
+
+
+def finite(value: object) -> bool:
+    return type(value) in (int,float) and math.isfinite(value)
+
+
+def cases(identity: str) -> list[str]:
+    require(identity in IDENTITIES,'Unknown original Monarch identity')
+    return [f'huntersgates:alpha2_{identity}_native_job_cannot_replace_earned_authority',
+            f'huntersgates:alpha2_{identity}_original_paid_authority_and_god_journey']+(
+                list(REENTRANT_CASES) if identity=='plague' else [])
+
+
+def profile(console: str,identity: str) -> dict:
+    lines=[line.split(PREFIX,1)[1] for line in console.splitlines() if PREFIX in line]
+    require(len(lines)==1,'Exactly one original fresh-profile starting record is required')
+    row=json.loads(lines[0])
+    require(row.get('identity')==identity and row.get('alpha2') is True and row.get('fresh') is True
+            and row.get('shared')==1 and row.get('ranged')==1 and row.get('mode')=='LIVING_WORLD' and row.get('seed')==9,
+            'Original Alpha2 normal world/profile/identity did not match')
+    start=row.get('start',{})
+    require(start.get('scope')=='historical_job_mastery_research_license_component'
+            and start.get('level')==150 and start.get('intelligence')==180 and start.get('vitality')==180
+            and start.get('initial_mana')==19000 and start.get('remaining_skill_points')==390
+            and start.get('license')=='S' and start.get('initial_credits')==0
+            and start.get('equipment')=='ordinary_unenchanted_diamond'
+            and start.get('historical_family_mastery')=='TRANSCENDENT'
+            and start.get('initial_iron')==(32 if identity=='creation' else 0)
+            and start.get('later_earned_records_supplied') is False,
+            'Declared historical component inputs changed or included later earned records')
+    expected_research={'destruction':['monarch_destruction_heart'],'frost':['monarch_frost_guardians'],
+                       'evolution':['monarch_evolution_predator'],'iron_body':['monarch_iron_tempered_counter']}.get(identity,[])
+    require(sorted(start.get('historical_research',[]))==sorted(expected_research),
+            'Pre-Authority component research changed')
+    return row
+
+
+def ordinary_s_power(stats: dict) -> int:
+    # Exact pinned native S-rank/level-150 leaderboard formula. Durability is
+    # not one of its five input attributes; a reported power cannot replace
+    # the real conserved point/attribute observations below.
+    total=sum(stats[k] for k in ('strength','vitality','intelligence','speed','perception'))
+    return math.floor(4400*(.85+.015*150+.9*1.5**1.35)*(1+.55*math.log1p(total/250)+total/4000)+.5)
+
+
+def validate_s_admission(row: object,identity: str,actor: str) -> dict:
+    require(isinstance(row,dict) and row.get('schema')==2
+            and row.get('scope')=='original_native_available_points_for_ordinary_s_entry'
+            and row.get('identity')==identity and row.get('actor')==actor and row.get('maximum_inputs')==39,
+            'Original same-actor S readiness must retain its bounded native input scope')
+    gate=original_uuid(row.get('gate'),'Original S Gate')
+    require(gate!=actor and row.get('active_gate_after_native_entry')==gate,
+            'The original native solo entry must own this exact distinct S Gate')
+    initial=row.get('initial',{});final=row.get('final',{});inputs=row.get('inputs')
+    stats={'strength':150,'vitality':180,'intelligence':180,'speed':150,'perception':150,'durability':150}
+    resource_keys={'health','max_health','absorption','level','previous_level','xp','mana_capacity',
+                   'mana_balance','native_mana','gold','food','saturation'}
+    for state in (initial,final):
+        require(isinstance(state,dict) and isinstance(state.get('stats'),dict) and set(state['stats'])==set(stats)
+                and all(finite(v) and v>=0 for v in state['stats'].values()) and finite(state.get('points'))
+                and state['points']>=0 and isinstance(state.get('resources'),dict)
+                and set(state['resources'])==resource_keys and all(finite(v) and v>=0 for v in state['resources'].values()),
+                'Native S input observations must retain every bounded stat, bank and resource')
+        require(type(state.get('native_gate_rank')) is int and state['native_gate_rank']==6
+                and state.get('native_gate_rank_source')=='DungeonExpansionCompatibility.gateRank'
+                and state.get('hunter_rank_score')==6
+                and state.get('native_power_requirement') is True and state.get('national_level') is False
+                and state.get('target_power')==21000 and type(state.get('power')) is int
+                and state['power']==ordinary_s_power(state['stats'])
+                and state.get('solo_allowed') is (state['power']>=42000),
+                'Unchanged original ordinary S power assessment is mandatory')
+        # Native admission owns actual rank. The existing public assessment
+        # intentionally under-reports some fresh gates until real entry.
+        require(type(state.get('gate_rank')) is int
+                and ((state.get('assessment_state')=='PROVISIONAL' and state['gate_rank'] in (5,6))
+                     or (state.get('assessment_state') in ('','FIELD_VERIFIED') and state['gate_rank']==6)),
+                'The original public estimate cannot replace or fabricate the native S Gate')
+    require(initial['points']==390 and initial['stats']==stats and initial['solo_allowed'] is False
+            and final['solo_allowed'] is True and initial['resources']==final['resources'],
+            'Readiness spends the original bank only and preserves every other observed resource')
+    require(initial['gate_rank']==final['gate_rank'] and initial['assessment_state']==final['assessment_state'],
+            'Pre-entry stat inputs cannot reroll or rewrite the original public gate assessment')
+    resources=initial['resources']
+    require(resources['level']==resources['previous_level']==150 and resources['gold']==0
+            and resources['mana_capacity']==resources['mana_balance']==resources['native_mana']==19000
+            and 0<resources['health']<=resources['max_health'],
+            'Original S investment cannot inflate the declared actor level, health or mana')
+    require(isinstance(inputs,list) and 0<len(inputs)<=39,'Finite actual native Strength button inputs are required')
+    points=390;strength=150;power=initial['power'];previous_tick=-1;position=None
+    for sequence,item in enumerate(inputs):
+        require(isinstance(item,dict) and type(item.get('sequence')) is int and item['sequence']==sequence
+                and type(item.get('native_tick')) is int and item['native_tick']>=previous_tick
+                and item.get('button')==0 and type(item['button']) is int
+                and item.get('amount')==10 and type(item['amount']) is int
+                and item.get('other_native_state_and_owners_unchanged') is True,
+                'Every original S input must be one ordered native Strength button with unchanged other owners')
+        where=item.get('loaded_position')
+        require(isinstance(where,list) and len(where)==3 and all(type(v) is int for v in where)
+                and abs(where[0])<=30000000 and -2048<=where[1]<=4096 and abs(where[2])<=30000000
+                and (position is None or where==position),'Original S inputs require the same bounded loaded actor position')
+        for field in ('points_before','points_after','strength_before','strength_after'):
+            require(finite(item.get(field)),'Native point and Strength observations must be finite')
+        require(item['points_before']==points and item['points_after']==points-10>=0
+                and item['strength_before']==strength and item['strength_after']==strength+10
+                and type(item.get('power_before')) is int and item['power_before']==power and power<42000
+                and item.get('solo_before') is False,'Original points cannot be refilled, reused or spent after native entry becomes available')
+        points-=10;strength+=10;stats['strength']=strength;power=ordinary_s_power(stats)
+        require(type(item.get('power_after')) is int and item['power_after']==power
+                and item.get('solo_after') is (power>=42000)
+                and (sequence==len(inputs)-1 or item['solo_after'] is False),
+                'The original loop stops at its first actual qualifying native S snapshot')
+        previous_tick=item['native_tick'];position=where
+    require(final['points']==points and final['stats']==stats and final['power']==power,
+            'Final S readiness must conserve exactly its original input chain')
+    return row
+
+
+def admission_console(console: str,expected: dict) -> dict:
+    lines=[line.split(ADMISSION_PREFIX,1)[1] for line in console.splitlines() if ADMISSION_PREFIX in line]
+    require(len(lines)==1 and json.loads(lines[0])==expected,
+            'One original positive S-admission console observation must match the same journey inputs')
+    return expected
+
+
+def evidence(runtime: Path,identity: str,starting: dict) -> dict:
+    directory=runtime/'shared-monarch-evidence'/identity
+    path=directory/'journey.original.json'
+    require(original_file(path,1024*1024),'Missing bounded original journey evidence')
+    row=json.loads(path.read_text(encoding='utf-8'))
+    require(row.get('schema')==1 and row.get('identity')==identity and row.get('status')=='passed'
+            and row.get('starting')==starting['start'] and row.get('real_donor_god_continuation') is True
+            and row.get('natural_first_job_qualified') is False and row.get('rendered_survival_qualified') is False,
+            'Native component scope or completed donor God continuation is absent')
+    require(type(row.get('original_paid_casts')) is int and 0<row['original_paid_casts']<=1024
+            and type(row.get('original_paid_mana')) is int and row['original_paid_mana']>0
+            and type(row.get('native_ticks')) is int and 0<row['native_ticks']<=89000,
+            'Actual bounded paid work and native elapsed ticks are required')
+    original_uuid(row['actor'],'Original actor')
+    validate_s_admission(row.get('ordinary_s_admission'),identity,row['actor'])
+    stages=row.get('returned_stages',[])
+    require([s.get('kind') for s in stages]==list(KINDS),'Every exact original returned stage is required in order')
+    require(len({s['attempt'] for s in stages})==5 and len({s['return'] for s in stages})==5,
+            'Original attempts and returns cannot be duplicated')
+    require(not {s['attempt'] for s in stages}&{s['return'] for s in stages},
+            'An original attempt cannot be reused as a native return receipt')
+    for stage in stages:
+        original_uuid(stage['attempt'],'Original stage attempt');original_uuid(stage['return'],'Original stage return')
+        for source in ('player','world'):
+            relative=Path(stage[source+'_file'])
+            require(relative==Path('shared-monarch-evidence',identity,stage['kind'].lower()+'-'+source+'.original.nbt'),
+                    'Original native checkpoint must remain inside this exact campaign evidence directory')
+            artifact=runtime/relative
+            require(original_file(artifact,64*1024*1024)
+                    and digest(artifact)==stage[source+'_sha256'],'Original saved '+source+' checkpoint is missing or changed')
+    for source in ('player','world'):
+        require(len({s[source+'_sha256'] for s in stages})==5,'Each original '+source+' return must retain its own changed native checkpoint')
+    god=directory/'god.original.json'
+    require(original_file(god,1024*1024),
+            'Separate actual donor God original observations are required')
+    donor=json.loads(god.read_text(encoding='utf-8'))
+    require(donor.get('schema')==1 and donor.get('status')=='passed' and donor.get('identity')==identity and donor.get('actor')==row['actor'],
+            'God observations must be from the same original earned actor and identity')
+    require(donor.get('scope')=='actual_protected_donor_GOD_combat_routes_not_God_victory_or_loot'
+            and donor.get('divine_attempt')==stages[-1]['attempt'] and donor.get('divine_return')==stages[-1]['return']
+            and donor.get('original_factory_body') is True and donor.get('native_god_protection') is True
+            and donor.get('native_shadow_identity') is False and donor.get('native_divine_blade') is False
+            and donor.get('boss_defeated') is False and donor.get('public_scope_rejected') is True
+            and donor.get('original_paid_lease_replay_rejected') is True,
+            'Protected donor observations require the exact earned Divine parent and original negative controls')
+    for key in ('gate','instance','boss'):original_uuid(donor.get(key),'Original donor '+key)
+    require(len({donor['gate'],donor['instance'],donor['boss'],row['actor']})==4,
+            'The original donor gate, instance, body and actor remain distinct')
+    maximum=donor.get('initial_boss_max');health=donor.get('final_boss_health')
+    require(finite(maximum) and maximum>0 and donor.get('initial_boss_health')==maximum
+            and donor.get('final_boss_max')==maximum and finite(health) and 0<health<=maximum
+            and type(donor.get('native_ticks')) is int and 0<donor['native_ticks']<=6000
+            and donor.get('maximum_ticks')==6000,
+            'An actual surviving original God keeps its unchanged native maximum inside the original time bound')
+    required={'NATIVE_MELEE','PAID_MANIFESTATION_MELEE' if identity=='iron_body' else 'PAID_MONARCH'}
+    if identity=='frost':required.add('FROST_GUARDIAN')
+    routes=donor.get('routes',{});declared=donor.get('required_routes',[])
+    require(isinstance(declared,list) and len(declared)==len(required) and set(declared)==required
+            and isinstance(routes,dict) and required<=routes.keys()
+            and set(routes)<= {'NATIVE_MELEE','PAID_MANIFESTATION_MELEE','PAID_MONARCH','FROST_GUARDIAN'},
+            'Each exact claimed protected donor route needs its own original observations')
+    for route,observed in routes.items():
+        require(isinstance(observed,dict) and type(observed.get('hits')) is int and observed['hits']>0
+                and finite(observed.get('damage')) and observed['damage']>0,
+                'Original protected donor hit count and actual warded damage are missing: '+route)
+    paid=donor.get('paid_inputs',[])
+    require(isinstance(paid,list) and 0<len(paid)<=128,'Actual finite native paid donor inputs are required')
+    manifestation='monarch_'+('iron' if identity=='iron_body' else identity)+'_manifestation'
+    allowed={manifestation,PAID_ATTACKS[identity]}
+    identities=set();previous=-1
+    for item in paid:
+        require(isinstance(item,dict) and isinstance(item.get('ability'),str)
+                and item['ability'] in allowed
+                and type(item.get('paid')) is int and item['paid']>0
+                and type(item.get('native_tick')) is int and item['native_tick']>=previous
+                and finite(item.get('mana_before')) and finite(item.get('mana_after')) and item['mana_after']>=0
+                and item['mana_before']-item['mana_after']==item['paid'],
+                'Every actual donor input must keep its exact positive native resource withdrawal')
+        receipt=original_uuid(item.get('receipt'),'Original donor payment')
+        require(receipt not in identities,'Original native donor payments cannot be duplicated')
+        identities.add(receipt);previous=item['native_tick']
+    require({manifestation,PAID_ATTACKS[identity]}<={item['ability'] for item in paid},
+            'The original manifestation replay control and actual paid kit input are both required')
+    return {'journey_sha256':digest(path),'god_sha256':digest(god),'journey':row,'god':donor}
+
+
+def main() -> int:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
+    parser.add_argument('--identity',choices=IDENTITIES,required=True)
+    parser.add_argument('--gradle',default='gradlew.bat' if os.name=='nt' else './gradlew')
+    parser.add_argument('--timeout',type=int,default=2400)
+    args=parser.parse_args();require(60<=args.timeout<=2700,'One native component process remains bounded')
+    source=original.git('rev-parse','HEAD')
+    require(re.fullmatch('[a-f0-9]{40}',args.source) is not None and args.source==source,'Exact committed source is required')
+    require(not original.git('status','--porcelain','--untracked-files=all'),'Native evidence requires clean committed source')
+    hashes={p:digest(ROOT/p) for p in SUPPORTING};selected=cases(args.identity)
+    build=ROOT/'addon/build';require(not build.is_symlink(),'Native build cannot be linked');build.mkdir(exist_ok=True)
+    run=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]
+    output=build/'alpha2-shared-monarch'/args.identity/run;output.mkdir(parents=True,exist_ok=False)
+    free=original.reserve(build);lock=build/'.alpha2-shared-monarch.lock'
+    with lock.open('x',encoding='utf-8') as stream:stream.write(run+'\n')
+    world=build/'alpha2-last-judgment-world';prior=output/'prior-runtime';owns=False;process=None
+    expression='^(?:'+'|'.join(re.escape(n) for n in selected)+')$'
+    command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
+             '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',
+             '-Palpha2SharedMonarchNativeClock=true',
+             '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
+    record={'schema':1,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
+            'status':'failed','source_files':hashes,'required_cases':selected,'command':command,'native_process_exit':None,
+            'initial_free_bytes':free,'natural_first_job_qualified':False,'rendered_survival_qualified':False,
+            'limitations':['Historical Job, native class, Transcendent/research, S licence and finite initial resources are explicit inputs.',
+                           'Ordinary native 20 TPS scheduling applies to this whole process; the unchanged 35-minute wall bound can expire before the 89,000-tick ceiling.',
+                           'Every S encounter, physical Fragment, later trial/return and donor God interaction must run through actual native owners.',
+                           'Component success is not a natural first-Job campaign or rendered/ordinary Survival acceptance.']}
+    try:
+        require(not world.is_symlink(),'Original native runtime cannot be linked')
+        if world.exists():require(world.is_dir(),'Native runtime must be a directory');world.rename(prior)
+        owns=True;(output/'prepared.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+        print('Running original '+args.identity+' shared Authority/God journey: '+str(output),flush=True)
+        with (output/'console.original.log').open('xb') as log:
+            env=os.environ.copy();env['GITHUB_SHA']=source
+            process=subprocess.Popen(command,cwd=ROOT/'addon',env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=os.name!='nt')
+            deadline=time.monotonic()+args.timeout
+            try:
+                while process.poll() is None:
+                    original.reserve(build);require(time.monotonic()<deadline,'Bounded native process timeout');time.sleep(1)
+            finally:original.stop(process,log)
+        record['native_process_exit']=process.returncode
+        xml=world/'gametest-results.xml';require(xml.stat().st_size<=4*1024*1024,'Native XML exceeds its bound')
+        record['native']=validate_report(xml.read_bytes(),selected,process.returncode)
+        console=output/'console.original.log';require(console.stat().st_size<=64*1024*1024,'Native console exceeds its bound')
+        original_console=console.read_text(encoding='utf-8',errors='replace')
+        record['original_native_clock']=native_clock(original_console)
+        record['original_profile']=profile(original_console,args.identity)
+        record['original_journey']=evidence(world,args.identity,record['original_profile'])
+        record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])
+        record['saved_policy']=original.observe_saved(world,original.PHASES[1])
+        require(original.git('rev-parse','HEAD')==source and not original.git('status','--porcelain','--untracked-files=all')
+                and {p:digest(ROOT/p) for p in SUPPORTING}==hashes,'Original source changed during native qualification')
+        record['status']='passed'
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as failure:
+        record['failure']=type(failure).__name__+': '+str(failure)
+    finally:
+        if process is not None:record['native_process_exit']=process.returncode
+        if owns and world.exists():world.rename(output/'runtime')
+        if prior.exists():prior.rename(world)
+        if (output/'console.original.log').is_file():record['console_sha256']=digest(output/'console.original.log')
+        lock.unlink();record['final_free_bytes']=shutil.disk_usage(build).free
+        (output/'result.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({'status':record['status'],'identity':args.identity,'source':source,'evidence':str(output),'failure':record.get('failure')},indent=2),flush=True)
+    return 0 if record['status']=='passed' else 1
+
+
+if __name__=='__main__':
+    try:sys.exit(main())
+    except (OSError,ValueError,KeyError) as failure:print(str(failure),file=sys.stderr);sys.exit(1)

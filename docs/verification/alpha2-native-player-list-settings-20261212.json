@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "scope": "native GameTest PlayerList bootstrap parity candidate; original settings, actor and chunk owners",
+  "base_source_commit": "6a8891361dcee2e79316939a3957f4a2dd74489e",
+  "original_source_tree": "6d78e0d9c7ee22a80c1e79e27d0b7aecd224f7c1",
+  "original_run": "20261212T015519228849Z-eb6ee8ec",
+  "original_record": "/workspace/scratch/ddc033a4d03e/alpha2-plague-6a88913-retry-original.json",
+  "original_record_sha256": "da67bf8637b059eb24afbfe2bacb6095e15c2c0e7a6af5d4a2a1a026ad86142f",
+  "original_counts": {
+    "total": 4,
+    "passed": 1,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_native_java_exit": 3,
+  "original_gradle_launcher_exit": 1,
+  "original_runtime": "/tmp/alpha2-completed-native-originals-6a88913/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime",
+  "original_server_properties_sha256": "6659cf1fd2db1b7342f1b2576d3fdc0235ce8a9f56b8d9a1e38811025f30c1f1",
+  "original_configured_distances": {
+    "view_distance": 10,
+    "simulation_distance": 10
+  },
+  "original_combat_observations": [
+    {
+      "file": "runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+      "sha256": "9600e3f1c3e9e8d7c8663c5fafe55187985d8cd3ba65f421474f8c19502e79a4",
+      "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "final_pair": [
+        {
+          "age": 651,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "bd3e30ed-c598-42f9-96cd-13bc2281d6f6",
+            "chunk": [
+              2330,
+              2250
+            ],
+            "body_ticks": 650,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false
+          },
+          "lesson_targets": [
+            "1173903c-302c-4707-9fcd-1f9d0a84135d"
+          ],
+          "original_targets": [
+            {
+              "id": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+              "chunk": [
+                2330,
+                2250
+              ],
+              "body_ticks": 621,
+              "entity_ticking": true,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false
+            },
+            {
+              "id": "6eb263bc-c4ce-4cbd-8727-7e9df60288e7",
+              "chunk": [
+                2331,
+                2250
+              ],
+              "body_ticks": 0,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false
+            }
+          ]
+        },
+        {
+          "age": 662,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "bd3e30ed-c598-42f9-96cd-13bc2281d6f6",
+            "chunk": [
+              2330,
+              2250
+            ],
+            "body_ticks": 661,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false
+          },
+          "lesson_targets": [
+            "1173903c-302c-4707-9fcd-1f9d0a84135d"
+          ],
+          "original_targets": [
+            {
+              "id": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+              "chunk": [
+                2330,
+                2250
+              ],
+              "body_ticks": 632,
+              "entity_ticking": true,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false
+            },
+            {
+              "id": "6eb263bc-c4ce-4cbd-8727-7e9df60288e7",
+              "chunk": [
+                2331,
+                2250
+              ],
+              "body_ticks": 0,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+      "sha256": "e0ced3306f16beab6cd6d2a4a74f51dd65272c5f0eb10dfbfa2b3647554c7590",
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "final_pair": [
+        {
+          "age": 18011,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "b0d11581-83d4-4397-abd9-8a437669855e",
+            "chunk": [
+              2331,
+              2266
+            ],
+            "body_ticks": 18010,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false
+          },
+          "lesson_targets": [
+            "400f54ab-a87f-44f5-972e-a43f4643e07a",
+            "400f54ab-a87f-44f5-972e-a43f4643e07a"
+          ],
+          "original_targets": [
+            {
+              "id": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+              "chunk": [
+                2330,
+                2266
+              ],
+              "body_ticks": 654,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false
+            }
+          ]
+        },
+        {
+          "age": 18028,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "b0d11581-83d4-4397-abd9-8a437669855e",
+            "chunk": [
+              2331,
+              2266
+            ],
+            "body_ticks": 18027,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false
+          },
+          "lesson_targets": [
+            "400f54ab-a87f-44f5-972e-a43f4643e07a",
+            "400f54ab-a87f-44f5-972e-a43f4643e07a"
+          ],
+          "original_targets": [
+            {
+              "id": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+              "chunk": [
+                2330,
+                2266
+              ],
+              "body_ticks": 654,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal.original.json",
+      "sha256": "d9df12b2eed678073de6f5aadd9e735fa08f6ad36a15eaa5082cc11142ee35b5",
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "final_pair": [
+        {
+          "age": 651,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "7c18309b-5a2a-4263-b933-e9fc0e138ab9",
+            "chunk": [
+              2331,
+              2282
+            ],
+            "body_ticks": 650,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false
+          },
+          "lesson_targets": [
+            "667a3833-ef8c-4350-8734-388a93eb18fd"
+          ],
+          "original_targets": [
+            {
+              "id": "667a3833-ef8c-4350-8734-388a93eb18fd",
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 47,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false
+            },
+            {
+              "id": "9c6e4e5d-506d-4574-b0e1-89233b3c9b70",
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 19,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false
+            }
+          ]
+        },
+        {
+          "age": 662,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "7c18309b-5a2a-4263-b933-e9fc0e138ab9",
+            "chunk": [
+              2331,
+              2282
+            ],
+            "body_ticks": 661,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false
+          },
+          "lesson_targets": [
+            "667a3833-ef8c-4350-8734-388a93eb18fd"
+          ],
+          "original_targets": [
+            {
+              "id": "667a3833-ef8c-4350-8734-388a93eb18fd",
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 47,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false
+            },
+            {
+              "id": "9c6e4e5d-506d-4574-b0e1-89233b3c9b70",
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 19,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_proof": [
+    "Main reads and force-saves original server.properties before the GameTestServer branch. MinecraftServer.getFile resolves the same server working directory.",
+    "GameTestServer.initServer constructs the original bare PlayerList, calls setPlayerList, then lifecycle hook and loadLevel. The bare PlayerList constructor leaves viewDistance and simulationDistance at Java default zero.",
+    "DedicatedPlayerList applies the two public setters using DedicatedServerProperties. The properties parser owns both configured values and native defaults; this patch provides no numeric distance constant or property rewrite.",
+    "ServerLevel passes the PlayerList distances into ServerChunkCache; its DistanceManager receives simulation distance zero. The actual original6a observations show FULL, tracked original neighboring entities whose entity-ticking flag is false and whose body/damage-window clocks do not advance while the original actor advances."
+  ],
+  "pinned_native_source_archive": "/workspace/scratch/0f26b1b4b17d/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_0acb08d9414cea742306e77b2086b732d25ceb5f_output.zip",
+  "pinned_native_source_entries_sha256": {
+    "net/minecraft/gametest/framework/GameTestServer.java": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+    "net/minecraft/server/Main.java": "5459739817bb3d7936330015e6bcfce1de78c72773322acb6bf43ea1944e2499",
+    "net/minecraft/server/MinecraftServer.java": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+    "net/minecraft/server/players/PlayerList.java": "4bb1f33bbf4c056e4435d789d4b9eff9bc9010603ae325cc9f650833102fdf14",
+    "net/minecraft/server/dedicated/DedicatedPlayerList.java": "5e6162870e197859d827fb1109c7bae1272ba04d55a9289206c0ee005d51043a",
+    "net/minecraft/server/dedicated/DedicatedServerProperties.java": "547a78d002c2d73d6d1895c2e7e26a62af6c0cf24c72fd69e21a0602139c6678",
+    "net/minecraft/server/level/ServerLevel.java": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+    "net/minecraft/server/level/ServerChunkCache.java": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+    "net/minecraft/server/level/DistanceManager.java": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760"
+  },
+  "injection_target": {
+    "method": "GameTestServer.initServer",
+    "invoke": "GameTestServer.setPlayerList(PlayerList):void",
+    "argument": 0,
+    "bytecode_owner_review": "Judge independently read the pinned Methodref #250 and invocation at offset19 before the Java pause; lifecycle hook is offset23 and loadLevel offset27."
+  },
+  "change": [
+    "Only existing alpha2MonarchAdmissionTests-enabled GameTestServer instances read the actual native properties and call the original public setters before any level or actor exists. The same original PlayerList is returned.",
+    "One bounded HG_ALPHA2_NATIVE_PLAYER_LIST_SETTINGS startup record retains configured, previous and applied distances plus the native property owner.",
+    "Last Judgment, shared Monarch and configured Alpha2 acquisition hosts now hash the bootstrap class, GameTest mixin registration JSON, GameTest mod registration TOML and Gradle profile/settings owner."
+  ],
+  "scope_review": {
+    "enabled_profiles": [
+      "configured Alpha2 acquisition",
+      "original Last Judgment32",
+      "original shared Monarch components"
+    ],
+    "unaffected_profiles": [
+      "ordinary full1291 GameTests without Alpha2 flag",
+      "legacy component phase without Alpha2 flag",
+      "ordinary Main First Job server"
+    ],
+    "zero_distance_dependency": "No declared distance-zero setter, configuration or assertion was found in generated GameTest fixtures. This is not a claim that every emergent fixture interaction has been replayed.",
+    "home_custody": "Original Home fixtures are 80 chunks from their initial tracked position and use separate batches. Original production custody tickets retain FULL home chunks without forcing ticks. The unchanged pre-admission SETUP ticket explicitly forces ticks until its ordinary release. Actual configured distance 10 does not reach that home after native departure; original unload/return assertions remain.",
+    "shared_case_isolation": "Plague case origins remain 256 blocks (16 chunks) apart before admission. Original S rooms span 29 blocks; an actor at the next original start with configured distance 10 does not keep the previous original rooms entity-ticking.",
+    "preserved": "All case identities/templates/inventories, resources, AI, paid-source requirements, inputs, movement, admission, clocks, native cooldowns, encounter/campaign deadlines and cleanup assertions are unchanged."
+  },
+  "validation": {
+    "python_command": "python -m unittest tests.test_alpha2_monarch_acquisition tests.test_alpha2_last_judgment tests.test_alpha2_shared_monarch",
+    "python_tests": 14,
+    "python_failures": 0,
+    "python_errors": 0,
+    "python_elapsed_seconds": 0.044,
+    "git_diff_check": "passed",
+    "java_compilation": "Deferred to the parent serial combined build; no Java, javap, Gradle or native process launched for this candidate.",
+    "independent_source_review": "candidate_review and judge_review independently approved the bootstrap/order/ownership/source-inventory scope with no blocking finding; neither ran Java or native. candidate_review additionally matched the original property/combat hashes and retained fields, all candidate source hashes, and all pinned source-entry hashes.",
+    "case_inventory_comparison": "Last Judgment and acquisition JSON are identical to base after excluding only the added Last Judgment supporting_sources entries; original counts remain32 and13+4."
+  },
+  "candidate_source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java": "51abcf80774c39825f61645d8af2903908893bfd10cb8978cff88ce428871fab",
+    "tools/alpha2_last_judgment_inventory.json": "27f17dc4df489db33612707ee432f231ff73d908b1dbee3b983db97077fa9c86",
+    "tools/run_alpha2_shared_monarch.py": "d464983822d755a8e847439ccd68404809d18a77302b5cdca361b8387dd5b604",
+    "tools/run_alpha2_monarch_acquisition.py": "cedabdebf2af02ceccfd7e8bcc6ba92605ec4d5833fd7ce4d93739afa5f29b2e",
+    "tests/test_alpha2_monarch_acquisition.py": "0d6b97476a18e29404e646c7a05b7cd0b3cbb32697f5c7ab79ed0e502f3711e4"
+  },
+  "qualification": {
+    "bootstrap_native_replay_pass": false,
+    "shared_journey_qualified": false,
+    "all_brood_failures_explained": false,
+    "limit": "The positive first infected carrier 1173903c ticks 621\u2192632 in its actor chunk while another original guard stays at 0 in the adjacent chunk. Correcting the proven bootstrap mismatch does not establish why the positive carrier lacked the required same-target Brood assist or prove the next native outcome."
+  }
+}

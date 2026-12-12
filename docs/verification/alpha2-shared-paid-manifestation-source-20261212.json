@@ -1,0 +1,53 @@
+{
+  "schema": "huntersgates.alpha2.original-paid-manifestation-source.v1",
+  "status": "source_proved_gap_corrected_native_replay_pending",
+  "finding": "Active.nativePaid defaults false; its sole assignment previously registered afterCommit only for Frost Domain/Manifestation and Iron Rebuke/Manifestation. paidMonarchManifestationLease requires nativePaid, so the other five shared paid Manifestations could not attribute an original native melee hit.",
+  "added_scope": "Exactly the seven shared Monarch authored TRANSFORMATION roots on ServerPlayer; five newly supported roots require the original positive PLAYER_MANA receipt.",
+  "manifestation_roots": [
+    "monarch_destruction_manifestation",
+    "monarch_frost_manifestation",
+    "monarch_evolution_manifestation",
+    "monarch_plague_manifestation",
+    "monarch_iron_manifestation",
+    "monarch_creation_manifestation",
+    "monarch_void_manifestation"
+  ],
+  "preserved_receipt_checks": [
+    "actual original afterCommit delivery",
+    "actor UUID",
+    "current level",
+    "ability root",
+    "exact native cast event",
+    "current game tick",
+    "positive paid amount",
+    "not borrowed",
+    "valid original lease",
+    "same ACTIVE list and exact state still present",
+    "state remains valid in original level and lifetime"
+  ],
+  "unchanged_existing_owners": [
+    "Frost Domain",
+    "Frost Manifestation",
+    "Iron Rebuke",
+    "Iron Manifestation",
+    "Frost/Iron native protective indexing"
+  ],
+  "excluded": [
+    "Shadow",
+    "Judgment",
+    "unpaid native melee",
+    "synthetic receipts",
+    "unconditional paid-state assignment",
+    "new domains or managed-fatigue routes"
+  ],
+  "validation": {
+    "direct_javac_heap": "192m",
+    "exit": 0,
+    "classes": 7,
+    "independent_review": "candidate_review: no blocking issue; independently confirmed the sole-assignment gap and all preserved receipt/current-state guards",
+    "native_or_gradle_launched": false
+  },
+  "source_sha256": "6c1057c5c55487808b008f8615c8bcba3668ed28ba1ad745eca556acd5edd416",
+  "limitation": "Does not establish a successful native journey or explain all weak guard damage in the c4 run. That fixture also omitted ordinary native Connection ticking.",
+  "native_qualification": false
+}

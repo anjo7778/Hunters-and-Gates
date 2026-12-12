@@ -33,6 +33,9 @@ final class CivicCodec {
             } else if (schema == 3) {
                 fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
                         "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights", "nationalAwards");
+            } else if (schema == 4) {
+                fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
+                        "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights", "nationalAwards", "authorityDisclosures");
             } else throw new IllegalArgumentException("Unsupported civil checkpoint schema");
             ints(root, "schema", "crimeIntensity", "cursor", "untrackedPopulation"); longs(root, "revision", "eventFloor", "completedCycle", "workCycle");
             for (JsonElement raw : array(root, "laws", 32)) {
@@ -144,6 +147,13 @@ final class CivicCodec {
                 uuid(required(value,"hunter")); ints(value,"country"); strings(value,"rank");
                 longs(value,"cycle","clears","rescues");
                 for (JsonElement voter : array(value,"voters",5)) uuid(voter);
+            }
+            if (schema < 4) {
+                root.add("authorityDisclosures", new JsonArray()); root.addProperty("schema", 4);
+            } else for (JsonElement raw : array(root, "authorityDisclosures", CivicState.MAX_AUTHORITY_DISCLOSURES)) {
+                JsonObject value = raw.getAsJsonObject();
+                fields(value, "event", "subject", "cycle");
+                uuid(required(value, "event")); uuid(required(value, "subject")); longs(value, "cycle");
             }
             return CivicState.restore(CivicState.JSON.fromJson(root, CivicState.Saved.class));
         } catch (Exception invalid) {

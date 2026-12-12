@@ -1,0 +1,78 @@
+name: Alpha 2 Sans components and Job journey
+
+on:
+  push:
+    branches: ['feature/alpha2-monarch-integration-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sans-ranged-components-${{ github.ref }}
+  cancel-in-progress: false
+
+# Component and controlled native Job journeys are separate evidence scopes.
+# The Job journey must earn the original quest and all six chamber outcomes;
+# its controlled starting class/level/resources are not natural progression.
+# See docs/ALPHA2_INTEGRATION_STATUS.md. No pass here grants release acceptance.
+jobs:
+  components:
+    if: ${{ github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/feature/alpha2-monarch-integration-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [unit, native, journey, journey-advanced, journey-lifecycle, journey-gravity, journey-post-job-learning, journey-melee, journey-native-job]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise Sans player components and require original reports
+        run: |
+          if [[ '${{ matrix.mode }}' == journey* ]]; then
+            development=beginner
+            scenario=combat
+            if [ '${{ matrix.mode }}' = 'journey-advanced' ]; then development=advanced; fi
+            if [ '${{ matrix.mode }}' = 'journey-lifecycle' ]; then development=advanced; scenario=lifecycle; fi
+            if [ '${{ matrix.mode }}' = 'journey-gravity' ]; then development=advanced; scenario=gravity; fi
+            if [ '${{ matrix.mode }}' = 'journey-post-job-learning' ]; then scenario=post-job-learning; fi
+            if [ '${{ matrix.mode }}' = 'journey-melee' ]; then scenario=melee; fi
+            if [ '${{ matrix.mode }}' = 'journey-native-job' ]; then scenario=native-job; fi
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development "$development" --scenario "$scenario"
+          else
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_component_checks.py '${{ matrix.mode }}'
+            if [ '${{ matrix.mode }}' = 'unit' ]; then
+              python -m unittest discover -s tests -p test_sans_native_journey.py -v > addon/build/sans-ranged-evidence/journey-evidence-controls.log 2>&1
+              python -m unittest discover -s tests -p test_sans_control_localization.py -v > addon/build/sans-ranged-evidence/localization-controls.log 2>&1
+              python -m unittest discover -s tests -p 'test_asset*.py' -v > addon/build/sans-ranged-evidence/asset-provenance-regressions.log 2>&1
+            fi
+          fi
+      - name: Retain exact source component evidence and failures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: sans-ranged-${{ matrix.mode }}-${{ github.sha }}
+          path: |
+            addon/build/sans-ranged-evidence/
+            addon/build/sans-ranged-journey*/
+            addon/build/sans-ranged-prepared/
+            addon/build/resources/main/
+            addon/build/resources/gameTest*/
+            addon/build/classes/java/main/
+            addon/build/classes/java/gameTest*/
+            addon/build/test-results/test/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 14

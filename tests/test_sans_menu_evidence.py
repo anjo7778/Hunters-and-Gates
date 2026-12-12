@@ -1,13 +1,35 @@
-"""Synthetic contract tests; these never claim that Minecraft ran or rendered."""
+"""Source and synthetic contract tests; these never claim that Minecraft ran or rendered."""
 from copy import deepcopy
 from pathlib import Path
 import json
 import hashlib
+import re
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from sans_menu_evidence import FLAGS, PAGES, PREFIX, RESTORED_CHECK, verify_colossus_menu
+
+
+class SansControlRosterSourceTests(unittest.TestCase):
+    def test_explicit_rendered_roster_matches_authored_and_packaged_roots(self):
+        root = Path(__file__).resolve().parents[1]
+        probe = root / "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansMenuClientProbe.java"
+        declaration = re.search(r"EXPECTED_ROOT_IDS\s*=\s*Set\.of\((.*?)\);", probe.read_text(encoding="utf-8"), re.S)
+        self.assertIsNotNone(declaration, "The rendered probe needs an independent explicit expected roster")
+        expected = re.findall(r'"([a-z][a-z0-9_]*)"', declaration[1])
+        self.assertEqual(len(expected), 73)
+        self.assertEqual(len(set(expected)), len(expected), "Expected roots must be unique")
+        self.assertTrue({"sans_awakened_eye", "sans_sovereign_break_free"}.issubset(expected))
+        # Compare independent authoring and shipped resources. The runtime probe
+        # still checks the actual decoded packet against its explicit roster.
+        for relative in ("powers/families/sans/abilities.json",
+                         "addon/src/main/resources/data/huntersgates/powers/catalog.json"):
+            with self.subTest(resource=relative):
+                abilities = json.loads((root / relative).read_text(encoding="utf-8"))["abilities"]
+                actual = [ability["id"] for ability in abilities if ability["family"] == "sans"]
+                self.assertEqual(len(actual), len(expected))
+                self.assertEqual(set(actual), set(expected))
 
 
 class SansMenuEvidenceTests(unittest.TestCase):

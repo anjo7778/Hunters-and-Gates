@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "original-full-native-regression",
+  "status": "failed",
+  "accepted": false,
+  "head_commit": "61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+  "executed_pr_merge": "4f76d01a61d0a142ad77ca391a4c929d7379a80e",
+  "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "identical_local_source": "011c998037258a9abdfec9386b41f839f15cb948",
+  "workflow_run": 48900251104,
+  "job": 150389155345,
+  "artifact": {
+    "id": 16583023870,
+    "bytes": 588807,
+    "sha256": "30b8cf6827a17e8997b350ca04cb56177f9f86c70e3f21210d565ea32878d4a3"
+  },
+  "xml": {
+    "member": "gametest-results.xml",
+    "sha256": "910128a111b0e53b06a8821d8d14d1e8d442095c6947cd1a6c3ba8a2b414dcd4"
+  },
+  "case_count": 1291,
+  "passed": 1289,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "failures": [
+    {
+      "name": "normalnativeaidealsrealdamagetoitsdrawnopponent",
+      "template": "huntersgates:empty",
+      "message": "(3071869, -60, -7297699) Normal ticking native AI must produce actual attributed damage, beyond target assignment; event=RUNNING; matches=[pending]; ticking=9/9; NPC c80fc317 alive=true removed=false profileStatus=ACTIVE presenceMatches=true anchored=true sameLoadedBody=true position=(3071868.293629009, -58.0, -7297650.911054638) health=40.0 noGravity=false ground=true intent=PROBE license=ACTIVE equipment=; NPC 65ed8ff5 alive=true removed=false profileStatus=ACTIVE presenceMatches=true anchored=true sameLoadedBody=true position=(3071869.8372679744, -58.0, -7297649.852811099) health=40.0 noGravity=false ground=true intent=STRAFE license=ACTIVE equipment=; playerPosition=(3071869.5, -58.0, -7297639.5) playerEquipment="
+    },
+    {
+      "name": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+      "template": "huntersgates:formation_arena",
+      "message": "(3072006, -60, -7297125) The paid ordinary sources did not earn four confirmed mastery outcomes within 120 server ticks"
+    }
+  ],
+  "scope": "All1291 original native cases ran. The three corrected menu/research/gravity cases and Wind passed in the separate local7case subset; in this full original run tournament damage failed again and Frost earned progression also failed. Full-suite acceptance remains false. No source changes or longer deadlines are inferred from isolated success.",
+  "now_passing_original_cases": [
+    "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments",
+    "compressedcapsexposeexactlegacyprerequisiteswithoutchangingearnedstate",
+    "huntersgates:family_npc_wind"
+  ]
+}

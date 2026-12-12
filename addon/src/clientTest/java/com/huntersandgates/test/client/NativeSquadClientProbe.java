@@ -56,6 +56,7 @@ public final class NativeSquadClientProbe {
     private static NativeAction healAction,customAction;
     private static int customFatigueBefore=-1;
     private static volatile Map<String, Object> evidence = Map.of();
+    private static NativeNpcJobPolicyFixture npcPolicy;
 
     private NativeSquadClientProbe() {}
 
@@ -107,6 +108,7 @@ public final class NativeSquadClientProbe {
         carrier.hg$setGrowth(new com.huntersandgates.society.NativeGrowthState(growth.hunterId(),growth.growth(),growth.curve(),
                 growth.baseAwakeningPower(),growth.basePowerCeiling(),100,growth.trainingSessions(),growth.raids(),growth.wins(),
                 growth.lastEvaluationCycle(),growth.sequence(),growth.boundedProgress()));
+        npcPolicy=NativeNpcJobPolicyFixture.open(player,healer.getUUID());
         var nativeJob=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.qualify(healer,"judgment");
         require(com.huntersandgates.classes.HunterAdvancements.definition(healer).filter(job->job.id().equals("judgment")).isPresent()
                         &&com.huntersandgates.classes.HunterClassAccess.role(healer).filter(role->role==com.huntersandgates.classes.HunterRole.HEALER).isPresent(),
@@ -121,11 +123,13 @@ public final class NativeSquadClientProbe {
             if (!skill.name().equals("Heal Beam")) healer.getPersistentData().putLong(cooldownKey(skill), Long.MAX_VALUE);
         }
         ally.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
-        NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
         var held=new LinkedHashMap<String,Long>();
         for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(healer))
             if(!ability.id().equals("gaster_blaster")&&com.huntersandgates.platform.PowerEvolution.canUse(healer,ability))held.put(ability.id(),Long.MAX_VALUE);
         require(held.size()<=NativePowerState.MAX_COOLDOWNS,"Class/job fixture cannot exceed original bounded native cooldown inventory");
+        // Checking the earned job's abilities may update its saved portfolio.
+        // Keep that current progression when installing fixture cooldowns.
+        NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
         NativePowerStorage.setState(healer,new NativePowerState(state.hunterId(),state.familyId(),0,held,state.earnedMastery(),state.portfolio()));
 
         ally.setHealth(ally.getMaxHealth() * .10f);
@@ -326,7 +330,9 @@ public final class NativeSquadClientProbe {
         require(!com.huntersandgates.monarch.MonarchNativeAccess.hasAnyClaim(player.server,healerProfile.hunterId)
                         &&data.getHunterProfile(healerProfile.hunterId)==null&&data.getHunterProfile(allyProfile.hunterId)==null,
                 "Finished disposable squad cleanup removes only its own two profiles and native job claim");
-        var receipt=new LinkedHashMap<String,Object>(evidence);receipt.put("fixture_profiles_and_claim_removed",true);evidence=Map.copyOf(receipt);
+        npcPolicy.close();
+        var receipt=new LinkedHashMap<String,Object>(evidence);receipt.put("fixture_profiles_and_claim_removed",true);
+        receipt.put("npc_eligibility_fixture",npcPolicy.evidence());evidence=Map.copyOf(receipt);npcPolicy=null;
         healer = ally = null;
         enemy = null;
         loot = null;

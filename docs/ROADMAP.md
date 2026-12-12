@@ -16,6 +16,18 @@ are not the new release numbers.
 | Alpha 4 - Living World | Regional production, utilities, autonomous construction/upgrades, reconstruction and dynamic history. |
 | Beta - Complete Experience | Combined enabled systems, long-running simulation, balancing, performance, visual polish and ordinary gameplay qualification. |
 
+### Alpha 1 Hunter experience revision — started 2026-12-10
+
+The owner authorized starting a focused Alpha 1 overhaul on
+`feature/alpha1-hunter-experience-20261210`, based on the preserved Alpha 1
+candidate `a89f47c6b653d4cc88a5a9d4824aea2809e4c234`. The first increment connects
+the existing native registered Gate to direction/distance guidance and a
+current-assignment page. The [staged overhaul plan](ALPHA1_HUNTER_EXPERIENCE_OVERHAUL.md)
+separates this implementation from later gameplay corrections and optional
+encounter/event additions. Development version `0.7.1-alpha.1` is unpublished;
+source work does not qualify a release, change active pack pins or complete
+the other alpha milestones.
+
 Alpha 1 replaces mandatory physical transportation with Waystones. Cars, buses,
 trains, aircraft, ferries, traffic/tickets and physical freight are not Alpha 1
 requirements. Keep existing development, IDs and compatible saved data intact.
@@ -32,6 +44,14 @@ The active implementation target is the isolated branch
 The first Alpha 2 increment establishes an explicit development profile, exact
 save identity and candidate qualification; its other new Monarch campaigns
 remain closed until their native progression is integrated and verified.
+
+The continuation on `feature/alpha2-monarch-integration-20261211` retains the
+Alpha 1 Hunter-experience revision and selectively integrates shared numerical
+progression, the newer Sans ranged core and physical Authority Fragment custody.
+See [the current integration status](ALPHA2_INTEGRATION_STATUS.md) for actual
+implementation, original failures and uncompleted campaign gates. The
+[newer ranged specification](SANS_RANGED_REDESIGN_SPEC.md) determines Sans trial
+ordering; source integration alone does not complete the Alpha 2 milestone.
 
 The existing `release/alpha1-awakening` branch and its
 [Alpha 1 scope and handoff](ALPHA1_AWAKENING_HANDOFF.md) remain separate. The full

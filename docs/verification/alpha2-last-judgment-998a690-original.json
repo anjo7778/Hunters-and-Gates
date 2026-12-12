@@ -1,0 +1,1393 @@
+{
+  "schema": 1,
+  "status": "complete_original_native_failure_retained",
+  "qualification": false,
+  "observed_utc": "2026-12-12T02:51:14.253168+00:00",
+  "source_identity": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "push_commit": "998a69030aa12ffe91f436edb3c8a781174d6f5f",
+    "tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+    "equal_local_commit": "b5ad940470b971139b4ae7f0b31c774735a3664b",
+    "prepared_and_result_source_identity_match": true,
+    "source_file_count": 25,
+    "all_prepared_and_result_hashes_match_immutable_local_commit_blobs": true,
+    "source_files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionGameTests.java",
+        "sha256": "56a79bce8fa7e1fa4d22802b2d1af985024e7ddb595ac4328b2fb1b31c6b797e",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentBossGameTests.java",
+        "sha256": "d953dc47b98bbb0cce21c4c8e04da3c02d33e025cb2c1527dbfaa5b508b6103e",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionGameTests.java",
+        "sha256": "e97c35b8ea50c3ad0414718a72dc0d84124199461462e8279a24620ccffa435e",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFlightGameTests.java",
+        "sha256": "8853461f963c7f54545a490616a52488b860e6a010e60390e00a115f2a2f1c95",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentGameTests.java",
+        "sha256": "bf57fdd5b41ffe68dacd01609969de1f43cd3aaeb8059bf7d55647b8eadd3f5d",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentHomeGameTests.java",
+        "sha256": "c80cd4b42ebcbbbbd4b685533d0daab3dd1c265763c672bcfe2fb656e95034e6",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentKarmaGameTests.java",
+        "sha256": "550e5f1593715b992921b329f6615d7679ffaac5e9d392d0ee9bdc9873d87dc7",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentProfileGameTests.java",
+        "sha256": "9637fe174c5adf8a5327e35b9e00a0fa1b6f83aaddb2fda9687ac5ed78f60af9",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedAuthorityGameTests.java",
+        "sha256": "b3f8739a95d2a7ce2bfb05ebc1666eef5eac374766e6999e75fbc7a2ac746a10",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedManifestationBenefitGameTests.java",
+        "sha256": "0bd0c49f24c610c7cb5a7156de2ece001d7be9fd4ec1744daf920c812ad2b31f",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedManifestationTimingGameTests.java",
+        "sha256": "fb55e2311ae77d92204a53f262f27c2a9e61647ea59000c371eee5362e34b116",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedUtilityGameTests.java",
+        "sha256": "4574c14c58baac1b86098ed3e93eeed6ea4a0ee2f0d48d2b10880af5ee695d07",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "sha256": "03d772ebc18aa53d7873ea7d5946620401f7f99be8d8180b1a374cc6260917ba",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java",
+        "sha256": "18ebae28fdb8b3cb679d6aca8989c08a4026fb417d82ec1c43ce41247e1f7466",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java",
+        "sha256": "fa80b856b15ff8f92de815738b4e0f8f30037abca8063f2b6b41caf7ee7f037d",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+        "sha256": "51abcf80774c39825f61645d8af2903908893bfd10cb8978cff88ce428871fab",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+        "sha256": "03e1b56c2a3c9c399a5f04851b91f9ce304dfbe273836e2fff71ba41c85e3fef",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "sha256": "49b4b7832c0d71b6eb268afef3a82be08f9d8b45cd5ce6253198b4e351e0b14d",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/build.gradle",
+        "sha256": "e4dfbdac73ccf1f2d14be53f85f64c0de2600fc52338e5b66783506705aa54fb",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "tools/run_alpha2_last_judgment.py",
+        "sha256": "e87e3be6c5432e2fd52d45ce0910759cf804d361ad96b92c8aea3fd728a2c536",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionProbe.java",
+        "sha256": "1dc0804a183b204ed25df3396f0aed788c745a0575a8466229f823b3cdd2687c",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentVerdictProbe.java",
+        "sha256": "57c2e21be4f57ef36ffd2ddf35915daab5f2f68b10e52c36b725b151f93870cb",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionProbe.java",
+        "sha256": "75898387c80d9dbb83133b2bc72134b7b292abbb79dc6c178d2ecca2a39f3e50",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "tools/alpha2_last_judgment_inventory.json",
+        "sha256": "27f17dc4df489db33612707ee432f231ff73d908b1dbee3b983db97077fa9c86",
+        "committed_blob_matches": true
+      },
+      {
+        "path": "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml",
+        "sha256": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69",
+        "committed_blob_matches": true
+      }
+    ],
+    "scope": "No later foundation test correction, Gate-first pilot correction or native Brood compatibility fix is included in this original result."
+  },
+  "workflow": {
+    "run_id": 48919439906,
+    "job_id": 150454655373,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48919439906/job/150454655373",
+    "status": "completed",
+    "conclusion": "failure",
+    "artifact_id": 16592229327,
+    "artifact_name": "alpha2-native-last-judgment-998a69030aa12ffe91f436edb3c8a781174d6f5f-1",
+    "artifact_bytes": 52763358,
+    "authenticated_digest": "sha256:29970528eef5ca85682fae295805f08c07534440353c22b8de67ff6d92aab1d4",
+    "download_digest_matches": true
+  },
+  "native_run": {
+    "run": "20261212T022932202149Z-a23d4e20",
+    "status": "failed",
+    "final_xml_complete": true,
+    "tests": 32,
+    "passed": 30,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "all_required_names_present_once": true,
+    "native_java_exit": 2,
+    "gradle_launcher_exit": 1,
+    "host_exit": 1,
+    "host_failure": "ValueError: Native process did not exit successfully",
+    "native_suite_duration": "7.249 min",
+    "gradle_duration": "10m 37s",
+    "historical_job_starting_records": true,
+    "first_job_qualified": false,
+    "four_trial_campaign_qualified": false,
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=2",
+      "-Dorg.gradle.jvmargs=-Xmx1536m",
+      "-Dorg.gradle.parallel=false",
+      "-Palpha1Runtime=true",
+      "-Palpha2MonarchAdmissionTests=true",
+      "-Palpha2LastJudgmentTests=true",
+      "-PgameTestFilter=^(?:actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns|actualpaidnativedefeatanddurablereturngrantonlypartialauthority|actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority|actualreturnedpartialcannotskiptheoriginalcompleteachievements|canceledoriginalnativedeathcannotgrantencounterinheritance|copiedchoiceandunfundedbodycannotgrantauthorityeffects|copiedflightshapeandunfundedbodycannotgrantnativeflight|copiedlatertrialreceiptscannotupgradehistoricalnativejobowner|copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner|copiedutilitynamesandunfundedbodycannotcreateaneffect|copiedverdictshapeandunfundedbodycannotspendorkill|dismissedoriginalmanifestationrestorespaidunfiredcharge|earlierpaidchipcannotauthorizeanunpaidplayerfatalhit|freemanasenseandeyedismissalpreserveoriginalnativepayment|originalconfiguredalpha2worldownsthelastjudgmentcomponents|originalhomesurvivesabsentplayerandunloadsafteritsrealreturn|originallowchargeusesactualfasterserverandclientframe|originallowmanifestationpaysdiscountednativedodge|originalpaiddamageaddskarmaonceandsessionretirementremovesit|originalpaideyehasfivefinitevisibleobservationwindows|originalpaidflightusesnativemovementandrenewsbeforerelease|originalpaidjudgechargeactuallydamagesanexposednativebody|originalpaidjudgechargecanbeevadedandretireswithoutarefund|originalpendingreturnreopenssavedunloadedhomeafternativerelogin|paidbreakfreereleasesonlyitsoriginalresistedcontrol|postdebitmanifestationdismissalcannotauthorizediscountedmovement|prearenaabandonmentmayretrywithoutresettingtheoriginalsession|protectingnativemanaretiresonlytheoriginalflightpermission|realrenewalprecedesolderpersistentworkusingbonuscapacity|realreserverefusalendsthesourcebeforedependentworkwithoutrefund|retiredoriginalactorsessionreturnswithoutrespawningoraward|unownedlastjudgebodycannotacquireprivateresourceorcastingrights)$",
+      ":verifyPinnedDependencies",
+      ":verifyGameTestRuntimeIsolation",
+      ":runGameTestServer"
+    ],
+    "footer_lines": [
+      {
+        "line": 5155,
+        "text": "[02:40:06] [Server thread/INFO] [minecraft/GameTestServer]: ========= 32 GAME TESTS COMPLETE IN 7.249 min ======================"
+      },
+      {
+        "line": 5156,
+        "text": "[02:40:06] [Server thread/INFO] [minecraft/GameTestServer]: 2 required tests failed :("
+      },
+      {
+        "line": 5216,
+        "text": "> Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 2"
+      },
+      {
+        "line": 5230,
+        "text": "BUILD FAILED in 10m 37s"
+      }
+    ]
+  },
+  "original_files": {
+    "zip": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.original.zip",
+      "bytes": 52763358,
+      "sha256": "29970528eef5ca85682fae295805f08c07534440353c22b8de67ff6d92aab1d4"
+    },
+    "prepared": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.prepared.original.json",
+      "bytes": 9077,
+      "sha256": "09eb1ec42e4d77e239da0f7ce32838691225b703314b179ba6d713d5515bddfe"
+    },
+    "result": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.result.original.json",
+      "bytes": 9297,
+      "sha256": "69b8bce8e8f20556d66b69ca49cbb3832c38d974b346b9c391fdfaa625d388be"
+    },
+    "final_xml": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.original.xml",
+      "bytes": 5626,
+      "sha256": "6ae8e680cf1eb3734f73ff146345ffe296b3900231549e68ab1ca24b21007f12"
+    },
+    "native_console": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.console.original.log",
+      "bytes": 1114192,
+      "sha256": "9339dd6c98d61cfa375e0bb1b88bcc9f0f48eb08f70e3a6391ebed70d6fc1a7f"
+    },
+    "decoded_github_job_log": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.job.original.log",
+      "bytes": 162978,
+      "sha256": "d8c5c2e68bddf0e09a4c23612b00e74959689c6f3e0a5f2ef09476b248c17b62"
+    },
+    "source_checks": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.source-checks.original.json",
+      "bytes": 6062,
+      "sha256": "e94a4280b1dc5a20ab86e8e7bf1df86c8caa9a631170f19791334fa9c6de3868"
+    },
+    "completion_extract": {
+      "path": "/tmp/alpha2-ci-review-original/998a690-last-judgment.completion-extract.json",
+      "bytes": 61230,
+      "sha256": "f5b0ace3d7589d7287c4c48c29db06a6526bfe02e259471ae569d0387d84d3ca"
+    }
+  },
+  "extraction_scope": "Original archive retained intact; only prepared/result/final XML/console copied. Completion extraction contains selected original log lines, not additional runtime observations. No whole-world extraction.",
+  "native_playerlist_observation": [
+    {
+      "line": 1159,
+      "marker": "HG_ALPHA2_NATIVE_PLAYER_LIST_SETTINGS",
+      "data": {
+        "previous_view_distance": 0,
+        "configured_view_distance": 10,
+        "configured_simulation_distance": 10,
+        "actual_simulation_distance": 10,
+        "properties_owner": "DedicatedServerProperties.fromFile",
+        "schema": 1,
+        "properties_file": "server.properties",
+        "previous_simulation_distance": 0,
+        "actual_view_distance": 10
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "originallowmanifestationpaysdiscountednativedodge",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "copiedchoiceandunfundedbodycannotgrantauthorityeffects",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "actualreturnedpartialcannotskiptheoriginalcompleteachievements",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "protectingnativemanaretiresonlytheoriginalflightpermission",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originallowchargeusesactualfasterserverandclientframe",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "paidbreakfreereleasesonlyitsoriginalresistedcontrol",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "copiedverdictshapeandunfundedbodycannotspendorkill",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+      "classname": "huntersgates:formation_arena",
+      "status": "failure",
+      "message": "(-8021203, -60, -3558634) A mechanic must finish within its bounded original combat attempt; phase=3, ticks=4783, casts=15, positiveHits=10, originalBodies=3, mana=18839.0, progress=Complete Authority progress — sustained Manifestation: land Gaster and Bone hits while sustaining Medium Manifestation; territorial control: complete; Gate coordination: have one sustained Gate land both Gaster and Bone attacks on different hostiles; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles.",
+      "text": null
+    },
+    {
+      "name": "copiedflightshapeandunfundedbodycannotgrantnativeflight",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaideyehasfivefinitevisibleobservationwindows",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "prearenaabandonmentmayretrywithoutresettingtheoriginalsession",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaiddamageaddskarmaonceandsessionretirementremovesit",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "canceledoriginalnativedeathcannotgrantencounterinheritance",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaidflightusesnativemovementandrenewsbeforerelease",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "copiedlatertrialreceiptscannotupgradehistoricalnativejobowner",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "realreserverefusalendsthesourcebeforedependentworkwithoutrefund",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalpaidjudgechargecanbeevadedandretireswithoutarefund",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "postdebitmanifestationdismissalcannotauthorizediscountedmovement",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "classname": "huntersgates:formation_arena",
+      "status": "failure",
+      "message": "(-8021166, -60, -3558558) Native clear cannot substitute for the original paid portfolio; phase=3, ticks=2560, casts=11, positiveHits=11, originalBodies=3, mana=19000.0, progress=Complete Authority progress — sustained Manifestation: land Gaster and Bone hits while sustaining Medium Manifestation; territorial control: complete; Gate coordination: have one sustained Gate land both Gaster and Bone attacks on different hostiles; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles.",
+      "text": null
+    },
+    {
+      "name": "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "dismissedoriginalmanifestationrestorespaidunfiredcharge",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    },
+    {
+      "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+      "classname": "huntersgates:formation_arena",
+      "status": "passed"
+    }
+  ],
+  "current_failure_evidence": [
+    {
+      "case": "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+      "actor": "57c19131-243b-4cac-805d-561e5b724b9f",
+      "failure_kind": "mechanic_timeout",
+      "completion_probe_age": 4783,
+      "actual_native_casts": 15,
+      "positive_hit_records": 10,
+      "original_bodies": 3,
+      "original_phase": 3,
+      "phase_meaning_at_this_source": "Gate coordination",
+      "phase2_guard_fatal_hit_records": [
+        {
+          "line": 4079,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "3126f7b0-9704-4158-8ec7-40663f72973f",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "e2767a73-2d39-4d32-8b16-2a71b745ceca",
+            "damage": 9.840335845947266,
+            "cast": "f385c7be-bee3-4af1-a2f9-a8e729d76436",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 837
+          }
+        },
+        {
+          "line": 4117,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "ceb7a9f9-e4b0-41a6-b91c-06ac267e6e00",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "58335cff-8f4d-4e9e-9a1d-93c54d946e5a",
+            "damage": 9.840335845947266,
+            "cast": "345443d0-0ac4-44bc-880b-58b81f8a07b4",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 1493
+          }
+        }
+      ],
+      "phase3_original_target_ids": [
+        "51400907-cd37-4efa-86e5-b94deb3d4a37"
+      ],
+      "phase3_hit_records": [
+        {
+          "line": 4168,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 26.820168,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "757c3db2-9274-47f8-befd-cd3ba12b9d88",
+            "damage": 11.97983169555664,
+            "cast": "6aae03f6-7bd0-4d52-b528-76b23672faa7",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 2401
+          }
+        },
+        {
+          "line": 4170,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 20.272017,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "4aaebba2-25fd-41fd-939b-6505214c7e64",
+            "damage": 6.54815149307251,
+            "cast": "c9a14c06-b81e-4f61-ba4c-c225a9b4f608",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "bone_barrage",
+            "age": 2422
+          }
+        },
+        {
+          "line": 4176,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 13.7238655,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "0053af0f-a366-4dc1-b1bc-b508596cb861",
+            "damage": 6.54815149307251,
+            "cast": "c51206d2-8405-4c6f-8f28-6a11de62feee",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "bone_barrage",
+            "age": 2502
+          }
+        },
+        {
+          "line": 4181,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 7.175714,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "6fb5e942-9ca7-46a3-ba8d-a54247d7936a",
+            "damage": 6.54815149307251,
+            "cast": "829ed32f-cd01-4440-8d5c-f4101ea28e06",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "bone_barrage",
+            "age": 2582
+          }
+        }
+      ],
+      "all_positive_hit_records": [
+        {
+          "line": 4048,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "3126f7b0-9704-4158-8ec7-40663f72973f",
+            "health_after": 21.820168,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "e02a8ce5-b0d1-4306-af94-b1dd0823eb5a",
+            "damage": 11.97983169555664,
+            "cast": "eeb92ef8-a6ae-46ac-a13f-0fbacd8cc706",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 357
+          }
+        },
+        {
+          "line": 4062,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "ceb7a9f9-e4b0-41a6-b91c-06ac267e6e00",
+            "health_after": 21.820168,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "64c9d39d-09fd-4eb8-87f6-406b940370a1",
+            "damage": 11.97983169555664,
+            "cast": "9759a339-28a7-46d9-8acb-e16f76c72ac0",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 597
+          }
+        },
+        {
+          "line": 4063,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "3126f7b0-9704-4158-8ec7-40663f72973f",
+            "health_after": 9.840336,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "a7801bea-8a00-402c-a7f0-3ccdeea5c430",
+            "damage": 11.97983169555664,
+            "cast": "9759a339-28a7-46d9-8acb-e16f76c72ac0",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 597
+          }
+        },
+        {
+          "line": 4077,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "ceb7a9f9-e4b0-41a6-b91c-06ac267e6e00",
+            "health_after": 9.840336,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "9816e21c-4840-412d-bfb8-add868837933",
+            "damage": 11.97983169555664,
+            "cast": "f385c7be-bee3-4af1-a2f9-a8e729d76436",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 837
+          }
+        },
+        {
+          "line": 4079,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "3126f7b0-9704-4158-8ec7-40663f72973f",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "e2767a73-2d39-4d32-8b16-2a71b745ceca",
+            "damage": 9.840335845947266,
+            "cast": "f385c7be-bee3-4af1-a2f9-a8e729d76436",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 837
+          }
+        },
+        {
+          "line": 4117,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "ceb7a9f9-e4b0-41a6-b91c-06ac267e6e00",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "58335cff-8f4d-4e9e-9a1d-93c54d946e5a",
+            "damage": 9.840335845947266,
+            "cast": "345443d0-0ac4-44bc-880b-58b81f8a07b4",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 1493
+          }
+        },
+        {
+          "line": 4168,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 26.820168,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "757c3db2-9274-47f8-befd-cd3ba12b9d88",
+            "damage": 11.97983169555664,
+            "cast": "6aae03f6-7bd0-4d52-b528-76b23672faa7",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "gaster_blaster",
+            "age": 2401
+          }
+        },
+        {
+          "line": 4170,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 20.272017,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "4aaebba2-25fd-41fd-939b-6505214c7e64",
+            "damage": 6.54815149307251,
+            "cast": "c9a14c06-b81e-4f61-ba4c-c225a9b4f608",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "bone_barrage",
+            "age": 2422
+          }
+        },
+        {
+          "line": 4176,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 13.7238655,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "0053af0f-a366-4dc1-b1bc-b508596cb861",
+            "damage": 6.54815149307251,
+            "cast": "c51206d2-8405-4c6f-8f28-6a11de62feee",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "bone_barrage",
+            "age": 2502
+          }
+        },
+        {
+          "line": 4181,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "51400907-cd37-4efa-86e5-b94deb3d4a37",
+            "health_after": 7.175714,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "6fb5e942-9ca7-46a3-ba8d-a54247d7936a",
+            "damage": 6.54815149307251,
+            "cast": "829ed32f-cd01-4440-8d5c-f4101ea28e06",
+            "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+            "root": "bone_barrage",
+            "age": 2582
+          }
+        }
+      ],
+      "original_fixture_cleanup": {
+        "line": 4303,
+        "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+        "tick": 6706,
+        "native_tick": 54795,
+        "dimension": "sololeveling:dungeon_dimension_c",
+        "position": "(34008.60637852671, 81.0, 34009.12467898121)",
+        "health": "81.9091",
+        "mana": "18839.0",
+        "native_connection_ticking": true,
+        "native_attack_strength": 1.0,
+        "changing_dimension": false,
+        "actor_custody": "Sans actor custody and original saved migration record verified.",
+        "original_return_pending": false
+      },
+      "caution": "The cleanup trace boss fields describe the prior Last Judge, not the current native C-gallery boss; they are not used as current-gallery health evidence."
+    },
+    {
+      "case": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "actor": "86d2f918-cc96-47c2-b683-5640a26464aa",
+      "failure_kind": "native_clear_before_portfolio",
+      "completion_probe_age": 2560,
+      "actual_native_casts": 11,
+      "positive_hit_records": 11,
+      "original_bodies": 3,
+      "original_phase": 3,
+      "phase_meaning_at_this_source": "Gate coordination",
+      "phase2_guard_fatal_hit_records": [
+        {
+          "line": 4970,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "81e2902e-6aaf-46c8-a1c1-cce202771b58",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "2d52b5d8-8394-48db-896a-28fbf1bcf50c",
+            "damage": 9.840335845947266,
+            "cast": "6eccaff4-b2ea-46a0-8b38-5b459b849152",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 814
+          }
+        },
+        {
+          "line": 4972,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "83227aea-30ee-4b9d-ae24-e0a745cb889d",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "14fecc1d-5bcb-43c7-b6cb-0a1bb79dc91b",
+            "damage": 9.840335845947266,
+            "cast": "6eccaff4-b2ea-46a0-8b38-5b459b849152",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 814
+          }
+        }
+      ],
+      "phase3_original_target_ids": [
+        "88741c4a-0634-414a-989d-cd3522ca1ae8"
+      ],
+      "phase3_hit_records": [
+        {
+          "line": 5061,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 14.840336,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "d45907ad-4168-457c-aa1b-f41836f316cc",
+            "damage": 11.97983169555664,
+            "cast": "3d74f153-8b0b-4a28-8d16-cbca263406d8",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 2378
+          }
+        },
+        {
+          "line": 5063,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 8.292185,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "1fb45b98-b00b-4de7-a5fc-01e6e8cb2f2c",
+            "damage": 6.54815149307251,
+            "cast": "06504a8b-38e0-4fa1-a954-129fac2f9293",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "bone_barrage",
+            "age": 2400
+          }
+        },
+        {
+          "line": 5069,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 1.7440333,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "d02a0725-b94c-4b3b-beb1-b081aef38082",
+            "damage": 6.54815149307251,
+            "cast": "a9a5b51f-d48f-4e08-a6a1-6476f863a0aa",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "bone_barrage",
+            "age": 2479
+          }
+        },
+        {
+          "line": 5076,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 0.0,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "c65ecf87-2614-412d-8f63-8a50d671b850",
+            "damage": 1.7440333366394043,
+            "cast": "f5d49150-f2c8-4f72-8ace-2a9ea3a30d29",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "bone_barrage",
+            "age": 2559
+          }
+        }
+      ],
+      "all_positive_hit_records": [
+        {
+          "line": 4939,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "81e2902e-6aaf-46c8-a1c1-cce202771b58",
+            "health_after": 21.820168,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "85232baf-0977-4374-9da3-bf06f40e8e2f",
+            "damage": 11.97983169555664,
+            "cast": "dce66a71-091e-40e8-adf1-3bd386ea91d4",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 334
+          }
+        },
+        {
+          "line": 4940,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "83227aea-30ee-4b9d-ae24-e0a745cb889d",
+            "health_after": 21.820168,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "d9015f4c-2fb8-46b6-8a1f-c5b517d089a8",
+            "damage": 11.97983169555664,
+            "cast": "dce66a71-091e-40e8-adf1-3bd386ea91d4",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 334
+          }
+        },
+        {
+          "line": 4954,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "81e2902e-6aaf-46c8-a1c1-cce202771b58",
+            "health_after": 9.840336,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "3656e22c-c4cb-41d3-8153-f7ea4fecc2e3",
+            "damage": 11.97983169555664,
+            "cast": "51c06374-176e-4ba0-9b9c-69ac65d53171",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 574
+          }
+        },
+        {
+          "line": 4955,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "83227aea-30ee-4b9d-ae24-e0a745cb889d",
+            "health_after": 9.840336,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "114e8e74-a944-41f2-91ec-4cc480164fd2",
+            "damage": 11.97983169555664,
+            "cast": "51c06374-176e-4ba0-9b9c-69ac65d53171",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 574
+          }
+        },
+        {
+          "line": 4970,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "81e2902e-6aaf-46c8-a1c1-cce202771b58",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "2d52b5d8-8394-48db-896a-28fbf1bcf50c",
+            "damage": 9.840335845947266,
+            "cast": "6eccaff4-b2ea-46a0-8b38-5b459b849152",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 814
+          }
+        },
+        {
+          "line": 4972,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "83227aea-30ee-4b9d-ae24-e0a745cb889d",
+            "health_after": 0.0,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "14fecc1d-5bcb-43c7-b6cb-0a1bb79dc91b",
+            "damage": 9.840335845947266,
+            "cast": "6eccaff4-b2ea-46a0-8b38-5b459b849152",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 814
+          }
+        },
+        {
+          "line": 4986,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 26.820168,
+            "phase": 2,
+            "mana_paid": 20,
+            "event": "354d3530-7f18-4d21-b51f-fd1ecd4194f7",
+            "damage": 11.97983169555664,
+            "cast": "37083494-41ef-4d4c-9492-f10d043d0099",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 1054
+          }
+        },
+        {
+          "line": 5061,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 14.840336,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "d45907ad-4168-457c-aa1b-f41836f316cc",
+            "damage": 11.97983169555664,
+            "cast": "3d74f153-8b0b-4a28-8d16-cbca263406d8",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "gaster_blaster",
+            "age": 2378
+          }
+        },
+        {
+          "line": 5063,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 8.292185,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "1fb45b98-b00b-4de7-a5fc-01e6e8cb2f2c",
+            "damage": 6.54815149307251,
+            "cast": "06504a8b-38e0-4fa1-a954-129fac2f9293",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "bone_barrage",
+            "age": 2400
+          }
+        },
+        {
+          "line": 5069,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 1.7440333,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "d02a0725-b94c-4b3b-beb1-b081aef38082",
+            "damage": 6.54815149307251,
+            "cast": "a9a5b51f-d48f-4e08-a6a1-6476f863a0aa",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "bone_barrage",
+            "age": 2479
+          }
+        },
+        {
+          "line": 5076,
+          "marker": "HG_LAST_JUDGMENT_COMPLETE_HIT",
+          "data": {
+            "manifestation": false,
+            "target": "88741c4a-0634-414a-989d-cd3522ca1ae8",
+            "health_after": 0.0,
+            "phase": 3,
+            "mana_paid": 20,
+            "event": "c65ecf87-2614-412d-8f63-8a50d671b850",
+            "damage": 1.7440333366394043,
+            "cast": "f5d49150-f2c8-4f72-8ace-2a9ea3a30d29",
+            "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+            "root": "bone_barrage",
+            "age": 2559
+          }
+        }
+      ],
+      "original_fixture_cleanup": {
+        "line": 5077,
+        "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+        "tick": 4651,
+        "native_tick": 65544,
+        "dimension": "sololeveling:dungeon_dimension_c",
+        "position": "(34264.782609742055, 81.0, 34003.69738833256)",
+        "health": "96.88141",
+        "mana": "19000.0",
+        "native_connection_ticking": true,
+        "native_attack_strength": 1.0,
+        "changing_dimension": false,
+        "actor_custody": "Sans actor custody and original saved migration record verified.",
+        "original_return_pending": false
+      },
+      "caution": "The cleanup trace boss fields describe the prior Last Judge, not the current native C-gallery boss; they are not used as current-gallery health evidence."
+    }
+  ],
+  "material_observations": {
+    "guard_exhaustion": "For each failed actor, two distinct original guards have paid phase2 hit records at health_after=0 before any phase3 hit. Every retained phase3 hit belongs to the one remaining original encounter target. That phase cannot satisfy the two-different-hostiles Gate requirement.",
+    "different_failures_preserved": "The full Complete/Beyond/Divine chain times out in phase3; the standalone Complete continuation instead reaches native clear before its required portfolio. These are distinct final failures.",
+    "medium_manifestation": "All retained completion hits are from phases2/3, before the pilot schedules sustained Medium in phase4. Their manifestation=false values do not prove a lost Medium source.",
+    "gate_timing_limit": "No current completion-Gate source cast age, paid continuation, paid-wave or child-receipt snapshot was emitted. Earlier HG_LAST_JUDGMENT_AUTHORITY_RESULT Gate records are pre-gallery Partial component probes and cannot certify the failing gallery Gate. The first-wave/upkeep timing hypothesis is not established by these originals.",
+    "phase5_refusal_marker_count": 0,
+    "phase5_scope": "Neither failed continuation reached phase5. No result for the older phase5 refusal issue is claimed.",
+    "genuine_partial_results": [
+      {
+        "line": 1575,
+        "marker": "HG_LAST_JUDGMENT_NATIVE_RESULT",
+        "data": {
+          "scope": "Prepared historical native Job holder; actual Last Judge admission/combat/return mechanisms only. No earned first-Job or four-trial campaign claim.",
+          "case": "paid_fatal_return",
+          "declared_start": {
+            "start": "ENDGAME_COMPONENT",
+            "allocated_intelligence": 30,
+            "initial_skill_points": 450,
+            "historical_native_license": "E",
+            "remaining_points": 390,
+            "scope": "synthetic_prior_job_component_not_earned_campaign",
+            "initial_gold": 0,
+            "allocated_vitality": 30,
+            "armor": "native_unenchanted_diamond_before_admission",
+            "automatic_each_stat": 150,
+            "level": 150,
+            "initial_mana": 19000
+          },
+          "owner": "f9b58fb2-916c-471f-8641-4926c549db62",
+          "attempt": "d3a845d9-27b8-4bb3-9b6f-9587c4ab6ba2",
+          "boss": "957967d3-491f-4e70-a884-68e85fa6d578",
+          "paid_cast": "8ed38b65-5a43-4d1a-b09b-3002c6806a63",
+          "paid_event": "c8b2f4f3-b4aa-4f5c-9124-33d53589e4a2",
+          "death_event": "722ccb99-4450-47b7-b774-37158957e4a1",
+          "return_receipt": "84060a5f-93b4-45b3-a22a-6030805cd02e",
+          "stage": "PARTIAL",
+          "native_casts": 35,
+          "actual_entry_mana_spent": 8782.0,
+          "fatal_actual_damage": 19.335418701171875,
+          "boss_reserve_spent": 18885,
+          "boss_reserve_remaining": 115,
+          "observed_phases": [
+            "JUDGMENT",
+            "EXHAUSTION"
+          ],
+          "observed_paid_boss_actions": [
+            "GASTER",
+            "EVASION",
+            "BONES"
+          ],
+          "native_disk_reopened": true,
+          "elapsed_native_ticks": 2085,
+          "original_paid_player_authority_probe": true,
+          "post_partial_continuation": true
+        }
+      },
+      {
+        "line": 4463,
+        "marker": "HG_LAST_JUDGMENT_NATIVE_RESULT",
+        "data": {
+          "scope": "Prepared historical native Job holder; actual Last Judge admission/combat/return mechanisms only. No earned first-Job or four-trial campaign claim.",
+          "case": "paid_fatal_return",
+          "declared_start": {
+            "start": "ENDGAME_COMPONENT",
+            "allocated_intelligence": 30,
+            "initial_skill_points": 450,
+            "historical_native_license": "E",
+            "remaining_points": 390,
+            "scope": "synthetic_prior_job_component_not_earned_campaign",
+            "initial_gold": 0,
+            "allocated_vitality": 30,
+            "armor": "native_unenchanted_diamond_before_admission",
+            "automatic_each_stat": 150,
+            "level": 150,
+            "initial_mana": 19000
+          },
+          "owner": "72d9a5a6-9b93-4d2b-b8e6-81495de25d57",
+          "attempt": "8a7c28af-4f52-4421-b92d-5b9370b06415",
+          "boss": "8d229b93-4d5a-4f40-a1f4-fea1bd148a87",
+          "paid_cast": "086807d0-9c04-4232-8e09-e0c8478f5050",
+          "paid_event": "cd205676-9352-453c-afe2-4d3873787890",
+          "death_event": "e1822ee8-67f2-4414-bd64-bb649d940d34",
+          "return_receipt": "95ffcb11-9ecc-4c0a-b244-5bd2e5423de2",
+          "stage": "PARTIAL",
+          "native_casts": 33,
+          "actual_entry_mana_spent": 8250.0,
+          "fatal_actual_damage": 42.77674102783203,
+          "boss_reserve_spent": 18885,
+          "boss_reserve_remaining": 115,
+          "observed_phases": [
+            "JUDGMENT",
+            "NO_MERCY",
+            "EXHAUSTION"
+          ],
+          "observed_paid_boss_actions": [
+            "GASTER",
+            "EVASION",
+            "BONES",
+            "GRAVITY"
+          ],
+          "native_disk_reopened": true,
+          "elapsed_native_ticks": 1940,
+          "original_paid_player_authority_probe": true
+        }
+      }
+    ],
+    "pre_gallery_partial_authority_component_results": [
+      {
+        "line": 1574,
+        "marker": "HG_LAST_JUDGMENT_AUTHORITY_RESULT",
+        "data": {
+          "owner": "f9b58fb2-916c-471f-8641-4926c549db62",
+          "observed_gate_ticks": 18,
+          "gate_wave_mana": 200,
+          "manifestation_entry_mana": 23.0,
+          "manifestation": "MEDIUM",
+          "stage": "PARTIAL",
+          "actual_paid_hits": 1,
+          "gate_entry_mana": 179.0,
+          "domain_upkeep_mana": 40,
+          "domain_entry_mana": 40.0,
+          "scope": "post_return_paid_authority_component_not_ordinary_travel",
+          "original_return_position": "(-8021198.5, -57.0, -3558667.5)",
+          "declared_component_position": "(-8021198.5, -48.0, -3558667.5)",
+          "component_territory_loaded": true
+        }
+      },
+      {
+        "line": 4023,
+        "marker": "HG_LAST_JUDGMENT_AUTHORITY_RESULT",
+        "data": {
+          "owner": "57c19131-243b-4cac-805d-561e5b724b9f",
+          "observed_gate_ticks": 18,
+          "gate_wave_mana": 200,
+          "manifestation_entry_mana": 23.0,
+          "manifestation": "MEDIUM",
+          "stage": "PARTIAL",
+          "actual_paid_hits": 1,
+          "gate_entry_mana": 179.0,
+          "domain_upkeep_mana": 40,
+          "domain_entry_mana": 40.0,
+          "scope": "post_return_paid_authority_component_not_ordinary_travel",
+          "original_return_position": "(-8021198.5, -57.0, -3558629.5)",
+          "declared_component_position": "(-8021198.5, -48.0, -3558629.5)",
+          "component_territory_loaded": true
+        }
+      },
+      {
+        "line": 4462,
+        "marker": "HG_LAST_JUDGMENT_AUTHORITY_RESULT",
+        "data": {
+          "owner": "72d9a5a6-9b93-4d2b-b8e6-81495de25d57",
+          "observed_gate_ticks": 46,
+          "gate_wave_mana": 266,
+          "manifestation_entry_mana": 23.0,
+          "manifestation": "MEDIUM",
+          "stage": "PARTIAL",
+          "actual_paid_hits": 1,
+          "gate_entry_mana": 179.0,
+          "domain_upkeep_mana": 40,
+          "domain_entry_mana": 40.0,
+          "scope": "post_return_paid_authority_component_not_ordinary_travel",
+          "original_return_position": "(-8021124.5, -57.0, -3558629.5)",
+          "declared_component_position": "(-8021124.5, -48.0, -3558629.5)",
+          "component_territory_loaded": true
+        }
+      },
+      {
+        "line": 4917,
+        "marker": "HG_LAST_JUDGMENT_AUTHORITY_RESULT",
+        "data": {
+          "owner": "86d2f918-cc96-47c2-b683-5640a26464aa",
+          "observed_gate_ticks": 41,
+          "gate_wave_mana": 266,
+          "manifestation_entry_mana": 23.0,
+          "manifestation": "MEDIUM",
+          "stage": "PARTIAL",
+          "actual_paid_hits": 1,
+          "gate_entry_mana": 179.0,
+          "domain_upkeep_mana": 40,
+          "domain_entry_mana": 40.0,
+          "scope": "post_return_paid_authority_component_not_ordinary_travel",
+          "original_return_position": "(-8021161.5, -57.0, -3558553.5)",
+          "declared_component_position": "(-8021161.5, -48.0, -3558553.5)",
+          "component_territory_loaded": true
+        }
+      }
+    ],
+    "home_results": [
+      {
+        "line": 4632,
+        "marker": "HG_LAST_JUDGMENT_HOME_RESULT",
+        "data": {
+          "held_native_tickets_after_return": 0,
+          "declared_start": {
+            "start": "PILOT40",
+            "allocated_intelligence": 60,
+            "initial_skill_points": 120,
+            "historical_native_license": "E",
+            "remaining_points": 7,
+            "scope": "synthetic_prior_job_component_not_earned_campaign",
+            "initial_gold": 0,
+            "allocated_vitality": 53,
+            "armor": "none",
+            "automatic_each_stat": 40,
+            "level": 40,
+            "initial_mana": 11000
+          },
+          "new_chunk_loads": 0,
+          "relogin_recovery": true,
+          "scope": "Prepared historical Job holder; original native home retention/unload/return only, no earned campaign or victory.",
+          "original_saved_chunk_loads": 1,
+          "home_chunks": [
+            -955247971771897
+          ],
+          "attempt": "c848ea79-0ab4-4ee3-a1b3-6a95b73c2747",
+          "owner": "86a0b786-2a51-456a-aa40-f1456dda4f38"
+        }
+      },
+      {
+        "line": 4776,
+        "marker": "HG_LAST_JUDGMENT_HOME_RESULT",
+        "data": {
+          "held_native_tickets_after_return": 0,
+          "declared_start": {
+            "start": "PILOT40",
+            "allocated_intelligence": 60,
+            "initial_skill_points": 120,
+            "historical_native_license": "E",
+            "remaining_points": 7,
+            "scope": "synthetic_prior_job_component_not_earned_campaign",
+            "initial_gold": 0,
+            "allocated_vitality": 53,
+            "armor": "none",
+            "automatic_each_stat": 40,
+            "level": 40,
+            "initial_mana": 11000
+          },
+          "new_chunk_loads": 0,
+          "relogin_recovery": false,
+          "scope": "Prepared historical Job holder; original native home retention/unload/return only, no earned campaign or victory.",
+          "original_saved_chunk_loads": 0,
+          "home_chunks": [
+            -955239381837312
+          ],
+          "attempt": "0f4dfed0-eafd-43b4-9f7a-d2f3b8ad1b3e",
+          "owner": "d9b8679a-8b4a-4a2b-a826-cf58dd2de514"
+        }
+      }
+    ],
+    "eye_gaster_input": [
+      {
+        "line": 4475,
+        "marker": "HG_RANGED_EYE_GASTER_INPUT",
+        "data": {
+          "scope": "single_original_native_input",
+          "root": "gaster_blaster",
+          "owner": "e2f33005-ad68-4ecc-9994-27d188bcd9d8",
+          "native_tick": 57127,
+          "native_returned": true,
+          "original_native_feedback": [],
+          "feedback_truncated": false,
+          "position": "(-8021087.5, -33.0, -3558629.5)",
+          "bounded_outbound_before": 0,
+          "bounded_outbound_after": 0,
+          "mana_before": 10900.0,
+          "mana_after": 10880.0,
+          "clock_before": 0,
+          "clock_after": 240,
+          "clock_deadline_key": "cd_huntersgates:gaster_blaster",
+          "clock_deadline_before": 0,
+          "clock_deadline_after": 57367,
+          "clock_world_tick_before": 57127,
+          "clock_world_tick_after": 57127,
+          "look": "(0.0, 0.03115394338965416, 0.9995115995407104)"
+        }
+      }
+    ],
+    "marker_counts": {
+      "HG_ALPHA2_NATIVE_PLAYER_LIST_SETTINGS": 1,
+      "HG_LAST_JUDGMENT_NATIVE_TRACE": 153,
+      "HG_LAST_JUDGMENT_AUTHORITY_RESULT": 4,
+      "HG_LAST_JUDGMENT_NATIVE_RESULT": 6,
+      "HG_RANGED_UTILITY_NATIVE": 3,
+      "HG_RANGED_UTILITY_ROOT_INPUT": 3,
+      "HG_LAST_JUDGMENT_COMPLETE_ENTRY": 2,
+      "HG_PHASE6_NATIVE_TRIAL": 2,
+      "HG_LAST_JUDGMENT_COMPLETE_HIT": 21,
+      "HG_NATIVE_FAILURE": 2,
+      "HG_RANGED_EYE_GASTER_INPUT": 1,
+      "HG_LAST_JUDGMENT_HOME_RESULT": 2,
+      "HG_LAST_JUDGMENT_HOME_SETUP": 2,
+      "HG_LAST_JUDGMENT_HOME_DEPARTURE": 1,
+      "HG_ALPHA2_LAST_JUDGMENT_PROFILE": 1
+    }
+  },
+  "comparison_to_original_19a8cf7": {
+    "prior_source": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "prior_xml": {
+      "path": "/tmp/alpha2-ci-review-original/19a8cf7-last-judgment.original.xml",
+      "bytes": 5242,
+      "sha256": "5822dd0106f2be9ea23967ed0965ae697e68bb199abbc98e65ccec8649ba716b"
+    },
+    "same32_case_identities": true,
+    "prior_passed": 29,
+    "prior_failed": 3,
+    "current_passed": 30,
+    "current_failed": 2,
+    "recovered_cases": [
+      "actualpaidnativedefeatanddurablereturngrantonlypartialauthority"
+    ],
+    "newly_failing_cases": [],
+    "continuing_failed_cases": [
+      "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+      "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority"
+    ],
+    "scope": "This compares outcomes at distinct source trees; it does not isolate which source change caused a recovery or remaining failure."
+  },
+  "limits": [
+    "30 of32 original native components is not a passing complete suite.",
+    "No Complete, Beyond or Divine positive result is established.",
+    "The genuine paid-fatal durable Partial returns remain scoped to declared historical Job components, not an earned first-Job or four-trial campaign.",
+    "No sources, targets, health, mana, clocks, source ownership or deadlines were modified during evidence inspection.",
+    "No remote rerun, Java/Gradle/native launch or extra planner/cooldown query was performed for this artifact review."
+  ]
+}

@@ -24,7 +24,10 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     public String familyId(){return "sans";}
     public boolean supports(PowerCatalog.Ability ability){return monarch.supports(ability)||SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id())||techniques.supports(ability)||refinements.supports(ability);}
     @Override public boolean runAfterOriginalGameplay(PowerCatalog.Ability ability){
-        return refinements.supports(ability)&&refinements.runAfterOriginalGameplay(ability);
+        // Finish the original caster's assertions before the host releases its
+        // unique job claim for Constellation's independent remote caster.
+        return ability.id().equals("sans_gaster_constellation")
+                ||refinements.supports(ability)&&refinements.runAfterOriginalGameplay(ability);
     }
     @Override public void beforeNativeInput(Host host,PowerCatalog.Ability ability){
         if(techniques.supports(ability))techniques.beforeNativeInput(host,ability);

@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from family_evidence import (catalog_at, verify_gameplay, NATIVE_ADMISSION_DENIALS,
     MONARCH_QUALIFICATION_ROOTS, PLAYER_ONLY_ADDITIONS, npc_only_capabilities)
-from hunter_class_contract import MODEL, CLASS_SKILLS, JOB_VESSELS, inventory
+from hunter_class_contract import MODEL, CLASS_SKILLS, JOB_VESSELS, ADOPTED_ONLY_PLAYER_SKILLS, inventory
 from monarch_evidence_fixtures import lineages, materials, routes
 
 
@@ -62,14 +62,32 @@ class NativeClassCatalogueEvidenceTests(unittest.TestCase):
 
     def test_complete_inventory_requires_positive_gameplay_and_all_retired_denials(self):
         active,retired=inventory(self.catalog)
-        self.assertEqual(len(active),167)
+        self.assertEqual(ADOPTED_ONLY_PLAYER_SKILLS,{'sans_awakened_eye','sans_sovereign_break_free'})
+        self.assertTrue(ADOPTED_ONLY_PLAYER_SKILLS<=set(active))
+        self.assertEqual(len(set(active)-ADOPTED_ONLY_PLAYER_SKILLS),167)
+        self.assertEqual(len(active),169)
         self.assertEqual(len(retired),176)
         self.assertEqual(sum(map(len,CLASS_SKILLS.values())),19)
         proof=self.verify()
         self.assertEqual(proof['families'],74)
         self.assertEqual(proof['player_retired_denied'],176)
+        self.assertEqual(proof['player_abilities'],160)
+        self.assertEqual(proof['player_native_qualification_denied'],7)
         self.assertGreater(proof['npc_retired_denied'],0)
         self.assertEqual(proof['character_system'],MODEL)
+
+    def test_adopted_only_utilities_cannot_be_reported_as_legacy_positive_or_retired(self):
+        for key in ADOPTED_ONLY_PLAYER_SKILLS:
+            with self.subTest(key=key):
+                changed=deepcopy(self.evidence)
+                changed['player_native_qualification_denied'].pop(key)
+                changed['players']['sans'].append(key)
+                changed['class_admission']['players'][key]=deepcopy(changed['class_admission']['players']['bone_barrage'])
+                with self.assertRaisesRegex(ValueError,'adopted-only utility'):
+                    self.verify(changed)
+                self.rejected(lambda e:e['player_native_qualification_denied'].update({key:'native true Authority qualification unavailable'}))
+                self.rejected(lambda e:e['npcs']['sans'].append(key))
+                self.rejected(lambda e:e['retired_class_denied']['players'].update({key:deepcopy(e['retired_class_denied']['players']['arc_lightning'])}))
 
     def test_current_class_catalogue_rejects_legacy_or_stale_receipts(self):
         for mutate in (lambda e:e.update(schema=1),lambda e:e.pop('character_system'),

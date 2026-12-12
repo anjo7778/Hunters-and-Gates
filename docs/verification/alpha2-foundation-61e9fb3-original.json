@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "scope": "original installed Alpha 2 foundation; not natural campaign or release acceptance",
+  "source_commit": "61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+  "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "identical_local_source": "011c998037258a9abdfec9386b41f839f15cb948",
+  "workflow_run": 48900245009,
+  "job_id": 150389822772,
+  "artifact": {
+    "id": 16583044191,
+    "bytes": 45472170,
+    "sha256": "8751a41a4ca9ff6e0079186dab479d15fcf1229da301a3b10f1d617242af7583"
+  },
+  "original_result": {
+    "member": "addon/build/alpha2-installed/result.json",
+    "sha256": "16299c5cf2be552d76b00606e24bec63d8c2759b7150cf4dd2c143765102c695"
+  },
+  "candidate": {
+    "member": "addon/build/alpha2-candidate/candidate.json",
+    "sha256": "65c7a1b9ccccdd5a55b01756a70eabbf98b1f2284d443e2004b0b3c227a42b1a",
+    "status": "prepared-not-accepted",
+    "local_addon": {
+      "path": "local-addon/huntersgates-0.8.0-alpha.1.jar",
+      "sha256": "c500d3d400b4b28852a47a03e55c468d3623a3c4d8a61dd2c211ae64deb450de",
+      "size": 22916999
+    }
+  },
+  "jvm_test_xml_files": 392,
+  "jvm_totals": {
+    "tests": 1868,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "pass",
+  "stages": {
+    "exact_installed_artifacts": "pass",
+    "loader_install": "pass",
+    "initial_start_marker": "pass",
+    "initial_world_power_policy": "pass",
+    "reopened_world_power_policy": "pass",
+    "same_profile_reopen": "pass",
+    "refuses_alpha1": "pass",
+    "refuses_legacy": "pass",
+    "refuses_unknown": "pass",
+    "unchanged_installed_archives": "pass"
+  },
+  "server_passes": [
+    {
+      "phase": "initial",
+      "world": "disposable-ci-world",
+      "timeout_seconds": 600,
+      "tick_seconds": 15,
+      "storage": "huntersgates_release:published_pack_reopen",
+      "witness": "812e497580752de0903f2e6167121b0a",
+      "log": "server-console.log",
+      "status": "pass",
+      "process_id": 6657,
+      "startup": true,
+      "commands": [
+        "list",
+        "data modify storage huntersgates_release:published_pack_reopen witness set value \"812e497580752de0903f2e6167121b0a\"",
+        "data get storage huntersgates_release:published_pack_reopen witness",
+        "save-all flush",
+        "stop"
+      ],
+      "native_storage_write": true,
+      "native_witness_confirmed": true,
+      "native_save_confirmed": true,
+      "native_replies": [
+        "Modified storage huntersgates_release:published_pack_reopen",
+        "Storage huntersgates_release:published_pack_reopen has the following contents: \"812e497580752de0903f2e6167121b0a\"",
+        "Saved the game"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8f67d9eb8e000e58fbf8a1387bcc2eda791fe6ce9d522541b16013bb946a9258"
+    },
+    {
+      "phase": "reopen",
+      "world": "disposable-ci-world",
+      "timeout_seconds": 600,
+      "tick_seconds": 15,
+      "storage": "huntersgates_release:published_pack_reopen",
+      "witness": "812e497580752de0903f2e6167121b0a",
+      "log": "server-reopen-console.log",
+      "status": "pass",
+      "saved_world_before_spawn": {
+        "level.dat": {
+          "size": 6416,
+          "sha256": "cdb8a58aaa3d8e7780b9a82e42e0627e96e29c2087bd7c1a8e3ef0b71c38748f"
+        },
+        "data/command_storage_huntersgates_release.dat": {
+          "size": 125,
+          "sha256": "e3e35558d3be12d7fda0970e44ba1c433f1a720bfc464b4a0eda590d5581f494"
+        }
+      },
+      "process_id": 6815,
+      "startup": true,
+      "commands": [
+        "list",
+        "data get storage huntersgates_release:published_pack_reopen witness",
+        "save-all flush",
+        "stop"
+      ],
+      "native_storage_write": false,
+      "native_witness_confirmed": true,
+      "native_save_confirmed": true,
+      "native_replies": [
+        "Storage huntersgates_release:published_pack_reopen has the following contents: \"812e497580752de0903f2e6167121b0a\"",
+        "Saved the game"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a171dde0fc28388826c9d4e868fa2a5c58958126ba1cda609e5297dbce6bb60c"
+    }
+  ],
+  "refusal_controls": [
+    {
+      "case": "alpha1",
+      "status": "pass",
+      "expected_refusal": "This save requires Alpha 2: Age of Monarchs. Reopen it with the matching candidate profile."
+    },
+    {
+      "case": "legacy",
+      "status": "pass",
+      "expected_refusal": "This save requires Alpha 2: Age of Monarchs. Reopen it with the matching candidate profile."
+    },
+    {
+      "case": "unknown",
+      "status": "pass",
+      "expected_refusal": "Unknown Hunters & Gates release profile. Use its exact supported identifier."
+    }
+  ],
+  "independent_checks": [
+    "Archive SHA-256 equals original GitHub artifact digest",
+    "Both original JVM console hashes match; saved native witness observed again without writing it in reopened JVM",
+    "Three original refusal console hashes and expected refusal messages match; saved profile and policy retained",
+    "Actual candidate addon bytes match descriptor SHA-256 and length",
+    "All 392 original JVM XML files total 1868 tests and zero failures, errors or skips"
+  ],
+  "limitations": {
+    "client_gameplay": "not-tested",
+    "natural_survival": "not-tested",
+    "rendered": "not-tested",
+    "advanced_alpha2_gameplay": "not-tested",
+    "windows_singleplayer": "not-tested",
+    "release_acceptance": "pending",
+    "publication_allowed": false,
+    "studio_activation_allowed": false
+  }
+}

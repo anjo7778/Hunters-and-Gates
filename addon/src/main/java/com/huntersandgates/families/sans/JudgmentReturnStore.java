@@ -32,8 +32,20 @@ final class JudgmentReturnStore {
         tag.putFloat("yaw",p.getYRot());tag.putFloat("pitch",p.getXRot());p.setData(RETURN,tag);return true;
     }
     static boolean pending(ServerPlayer p){return p.hasData(RETURN);}
+    /** Read the complete existing record without creating a missing attachment
+     * or exposing its mutable owner. No migration or recovery is performed. */
+    static java.util.Optional<CompoundTag> rangedSnapshot(ServerPlayer p){
+        if(p==null||p.getServer()==null||!p.getServer().isSameThread())
+            throw new IllegalStateException("Native return journal reads require the owning server thread");
+        return p.hasData(RETURN)?java.util.Optional.of(p.getData(RETURN).copy()):java.util.Optional.empty();
+    }
     static boolean recover(ServerPlayer p){
         if(p==null||p.getServer()==null||!p.getServer().isSameThread()||!p.isAlive())return false;
+        // The existing login/logout/respawn/tick paths also reach this owner.
+        // Preserve unknown/foreign journals in adopted or quarantined worlds
+        // before the legacy outside-hall branch could remove the attachment.
+        if(p.hasData(RETURN)&&RangedLegacyHallCustody.protectUnknownRecords(p)
+                &&!RangedLegacyHallCustody.validRecord(p,p.getData(RETURN)))return false;
         if(!p.level().dimension().equals(JudgmentHall.DIMENSION)){
             // A native death/respawn or other legitimate exit stays where it put the player.
             p.removeData(RETURN);return true;

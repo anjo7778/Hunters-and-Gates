@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from family_evidence import catalog_at
+from hunter_class_contract import ADOPTED_ONLY_PLAYER_SKILLS
 from hunter_class_rendered_contract import verify, LEGACY_ACTIVE
 from test_hunter_class_family_evidence import synthetic_class_receipt
 
@@ -33,6 +34,7 @@ class NativeClassRenderedInventoryTests(unittest.TestCase):
         # the complete rendered reader, which must validate both independently.
         value=self.verify()
         self.assertEqual((value['player_admission'],value['retired_denied'],value['gallery_paid_gameplay']),(160,176,156))
+        self.assertEqual(value['native_qualification_denied'],7)
         for field in ('class_admission','retired_class_denied','family_gameplay'):
             self.reject(lambda r:r[field].pop(next(iter(r[field]))))
 
@@ -67,6 +69,18 @@ class NativeClassRenderedInventoryTests(unittest.TestCase):
     def test_only_original_native_qualification_denials_are_allowed(self):
         self.reject(lambda r:r['family_native_qualification_denied'].update(fire_1={'reason':'missing class'}))
         self.reject(lambda r:r['family_native_qualification_denied']['sans_gaster_armageddon'].update(reason='unsupported'))
+
+    def test_adopted_only_roots_require_denials_even_with_a_claimed_legacy_job(self):
+        for key in ADOPTED_ONLY_PLAYER_SKILLS:
+            with self.subTest(key=key):
+                changed=deepcopy(self.result)
+                changed['family_native_qualification_denied'].pop(key)
+                changed['class_admission'][key]=deepcopy(changed['class_admission']['bone_barrage'])
+                changed['family_native_casts'].append(key)
+                changed['family_gameplay'][key]={'mana_before':1000,'mana_after':900}
+                with self.assertRaisesRegex(ValueError,'adopted-only utility'):
+                    self.verify(changed)
+                self.reject(lambda r:r['family_native_qualification_denied'][key].update(reason='retired skill'))
 
     def test_retired_techniques_cannot_claim_successful_gallery_frames(self):
         for prefix in ('family_','firing_','active_','flight_'):

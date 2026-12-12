@@ -23,6 +23,7 @@ import com.huntersandgates.tournament.TournamentState.*;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.nexshey.huntersociety.combat.HunterThreatRules;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -376,6 +377,11 @@ public final class NativeSocietyTournamentGameTests {
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, fixture.aiDamage);
             for (int i = 0; i < 2; i++) {
                 var hunter = fixture.hunter(i);
+                // The shared mechanics fixture freezes gravity. A normal native
+                // bout needs it back: ground navigation rejects airborne path
+                // updates, and a native evade's upward impulse otherwise leaves
+                // the original body floating above its supported arena floor.
+                hunter.setNoGravity(false);
                 hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
                 hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, fixture.level.getGameTime() - 20);
                 hunter.setNoAi(false);
@@ -677,6 +683,7 @@ public final class NativeSocietyTournamentGameTests {
         int dependencyChunks;
         Consumer<LivingDamageEvent.Post> aiDamage;
         boolean observedAiDamage;
+        int aiObservations;
 
         Fixture(GameTestHelper helper, int count) {
             this.helper = helper; this.count = count; level = helper.getLevel(); server = level.getServer();
@@ -906,8 +913,11 @@ public final class NativeSocietyTournamentGameTests {
         void observeNativeAttack(int ticksLeft) {
             if (closed) return;
             try {
+                observeNativeDecisionState(ticksLeft);
                 helper.assertTrue(first.isAlive() && second.isAlive(),
                         "Normal native AI keeps both contestants alive while exchanging sanctioned attacks" + diagnostics());
+                helper.assertTrue(!first.isNoGravity()&&!second.isNoGravity()&&!first.noPhysics&&!second.noPhysics,
+                        "The original contestants keep ordinary native gravity and collision throughout the observed bout" + diagnostics());
                 if (observedAiDamage) {
                     // This test never calls hurt, score, resolve or a selected skill.
                     // A positive native Post event proves normal AI produced damage.
@@ -917,6 +927,58 @@ public final class NativeSocietyTournamentGameTests {
                         "Normal ticking native AI must produce actual attributed damage, beyond target assignment" + diagnostics());
                 helper.runAfterDelay(1, () -> observeNativeAttack(ticksLeft - 1));
             } catch (Throwable failure) { close(); throw failure; }
+        }
+
+        void observeNativeDecisionState(int ticksLeft) {
+            if (aiObservations >= 10 || ticksLeft % 20 != 0 && !observedAiDamage) return;
+            aiObservations++;
+            // The isolated original case passes while the full inventory can
+            // finish with two healthy PROBE/STRAFE actors. Retain only their
+            // already-owned state; do not ask the native AI to decide again,
+            // force a tactic, cast, attack, reset recovery or extend the window.
+            var row = new java.util.LinkedHashMap<String, Object>();
+            row.put("scope", "read_only_original_native_tournament_observation");
+            row.put("event", eventId.toString()); row.put("native_tick", server.getTickCount());
+            row.put("world_tick", level.getGameTime()); row.put("ticks_remaining", ticksLeft);
+            row.put("original_damage_observed", observedAiDamage);
+            var actors = new ArrayList<java.util.Map<String, Object>>();
+            for (var fixture : hunters) {
+                var actor = fixture.hunter(); var profile = fixture.profile();
+                var tag = actor.getPersistentData(); var target = actor.getTarget();
+                var detail = new java.util.LinkedHashMap<String, Object>();
+                detail.put("body", actor.getStringUUID()); detail.put("profile", profile.hunterId.toString());
+                detail.put("class", profile.hunterClass); detail.put("level", profile.level);
+                detail.put("position", actor.position().toString()); detail.put("health", actor.getHealth());
+                detail.put("ground", actor.onGround()); detail.put("no_ai", actor.isNoAi());
+                detail.put("native_body_ticks", actor.tickCount);
+                detail.put("target", target == null ? "none" : target.getStringUUID());
+                detail.put("target_distance_squared", target == null ? -1 : actor.distanceToSqr(target));
+                detail.put("initialized", tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED));
+                detail.put("fatigue", tag.getInt(HunterCombatAIManager.TAG_FATIGUE));
+                detail.put("global_ready", tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
+                detail.put("combat_started", tag.getLong(HunterCombatAIManager.TAG_COMBAT_STARTED));
+                detail.put("last_decision", tag.getLong(HunterCombatAIManager.TAG_LAST_DECISION));
+                detail.put("native_skills_used", profile.combatSkillsUsed);
+                for (var key : List.of(HunterCombatAIManager.TAG_LAST_SKILL, HunterCombatMovementManager.TAG_INTENT,
+                        "hs_ai_personality", "hs_ai_strategy", "hs_ai_skills")) {
+                    String value = tag.getString(key);
+                    detail.put(key, value.length() <= 512 ? value : value.substring(0, 512));
+                }
+                actors.add(detail);
+            }
+            row.put("actors", actors);
+            LOGGER.info("TOURNAMENT_NATIVE_AI_OBSERVATION {}", new com.google.gson.Gson().toJson(row));
+            // Keep the same already-read facts in the existing bounded passive
+            // transcript. The full JSON line is neither an allowlisted prefix
+            // nor guaranteed to fit its unchanged 1,024-byte line bound.
+            var summary = new java.util.LinkedHashMap<String, Object>(row);
+            summary.remove("actors");
+            String observation = "tournament_native_ai/" + aiObservations;
+            new NativeFailureObservation(observation + "/summary", LOGGER::info).capture(() -> summary);
+            for (int index = 0; index < actors.size(); index++) {
+                var detail = actors.get(index);
+                new NativeFailureObservation(observation + "/actor/" + index, LOGGER::info).capture(() -> detail);
+            }
         }
 
         void hit(LivingEntity attacker, LivingEntity target, float amount) {
@@ -955,6 +1017,8 @@ public final class NativeSocietyTournamentGameTests {
                         .append(" anchored=").append(profile.presenceAnchored)
                         .append(" sameLoadedBody=").append(level.getEntity(actor.getUUID()) == actor)
                         .append(" position=").append(actor.position()).append(" health=").append(actor.getHealth())
+                        .append(" noGravity=").append(actor.isNoGravity()).append(" ground=").append(actor.onGround())
+                        .append(" intent=").append(actor.getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT))
                         .append(" license=").append(license == null ? "none" : license.status())
                         .append(" equipment=").append(TournamentSuppression.equipmentIssue(actor, Rank.E));
             }

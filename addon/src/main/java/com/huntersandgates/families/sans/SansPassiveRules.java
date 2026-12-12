@@ -20,10 +20,34 @@ public final class SansPassiveRules {
     }
 
     private static boolean nativeQualified(ServerPlayer player, int originalLevel, PowerMastery mastery) {
+        return nativeQualified(player, originalLevel, mastery, false);
+    }
+
+    /** Recheck an already captured rescue during its actual native death event.
+     * Health has reached zero here; the caller still owns the original source,
+     * tick and nonretiring cast-session checks before any native payment. */
+    static boolean qualifiedAtDeath(ServerPlayer player, int originalLevel, PowerMastery mastery) {
+        return nativeQualified(player, originalLevel, mastery, true)
+                && !com.huntersandgates.tournament.TournamentSuppression.limited(player);
+    }
+
+    private static boolean nativeQualified(ServerPlayer player, int originalLevel, PowerMastery mastery,
+                                           boolean deathEvent) {
         return player != null && player.getServer() != null && player.getServer().isSameThread()
-                && PowerCombat.eligible(player, PowerFamily.SANS) && !PowerOperations.suppressed(player)
+                && com.huntersandgates.policy.PowerPolicyServer.healthy(player.getServer())
+                && com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(player.getServer())==0
+                && (deathEvent ? terminalOwner(player) : PowerCombat.eligible(player, PowerFamily.SANS))
+                && !PowerOperations.suppressed(player)
                 && NativeHunterAccess.level(player) >= SansQualification.effectiveLevel(player, originalLevel)
                 && PowerProgression.earned(player, "sans").ordinal() >= mastery.ordinal();
+    }
+
+    private static boolean terminalOwner(ServerPlayer player) {
+        return !player.isSpectator() && !player.isRemoved()
+                && !com.huntersandgates.platform.EntityDepartureCleanup.pending(player)
+                && PowerCombat.familyAdmissionOpen(player, PowerFamily.SANS)
+                && NativeHunterAccess.isAwakened(player)
+                && com.huntersandgates.classes.HunterClassAccess.permitsFamily(player, "sans");
     }
 
     public static boolean awakened(ServerPlayer player) {

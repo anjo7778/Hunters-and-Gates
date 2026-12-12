@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "original-shared-monarch-native-failed-replay",
+  "source_commit": "011c998037258a9abdfec9386b41f839f15cb948",
+  "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "status": "failed",
+  "accepted": false,
+  "identity": "plague",
+  "run": "20261211T235141602494Z-08ed2ba5",
+  "case_count": 4,
+  "passed": 1,
+  "failed": 3,
+  "errors": 0,
+  "skips": 0,
+  "cases": [
+    {
+      "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failure": [
+        "(12192627, -60, 1921893) Declared S licence qualifies through normal original solo entry: {assessmentInitialRank:6,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:3,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"ec0cfeac-d7c0-4c28-b38c-d0e7a0508a04\",gateLabel:\"Provisional S-Rank Gate\",gateRank:6,gateRankLabel:\"S\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:40910L,hunterRank:\"S\",hunterRankScore:6,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:0b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:40910L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:5,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:0b,soloPermitAffordable:0b,soloPermitAvailable:1b,soloPermitCost:60000L,soloPowerRequirement:1b,soloReason:\"S-Rank Gate: team required until your personal power reaches roughly 42000.\",soloState:\"RAID_FORCE_REQUIRED\",targetPower:21000L,valid:1b,x:12192633,y:-57,z:1921899}"
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failure": [
+        "(12192664, -60, 1921893) Declared S licence qualifies through normal original solo entry: {assessmentInitialRank:6,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:3,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"03d6dfff-c736-4635-82f0-461a2dda2323\",gateLabel:\"Provisional S-Rank Gate\",gateRank:6,gateRankLabel:\"S\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:40910L,hunterRank:\"S\",hunterRankScore:6,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:0b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:40910L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:5,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:0b,soloPermitAffordable:0b,soloPermitAvailable:1b,soloPermitCost:60000L,soloPowerRequirement:1b,soloReason:\"S-Rank Gate: team required until your personal power reaches roughly 42000.\",soloState:\"RAID_FORCE_REQUIRED\",targetPower:21000L,valid:1b,x:12192670,y:-57,z:1921899}"
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failure": [
+        "(12192701, -60, 1921893) Declared S licence qualifies through normal original solo entry: {assessmentInitialRank:6,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:3,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"0dd0536b-4984-4be2-9cae-eac14d57e56c\",gateLabel:\"Provisional S-Rank Gate\",gateRank:6,gateRankLabel:\"S\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:40910L,hunterRank:\"S\",hunterRankScore:6,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:0b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:40910L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:5,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:0b,soloPermitAffordable:0b,soloPermitAvailable:1b,soloPermitCost:60000L,soloPowerRequirement:1b,soloReason:\"S-Rank Gate: team required until your personal power reaches roughly 42000.\",soloState:\"RAID_FORCE_REQUIRED\",targetPower:21000L,valid:1b,x:12192707,y:-57,z:1921899}"
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failure": []
+    }
+  ],
+  "gradle_exit": 1,
+  "native_java_exit": 3,
+  "resource_override": {
+    "source_commit": "011c998037258a9abdfec9386b41f839f15cb948",
+    "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+    "purpose": "Original four-case Plague native replay with resource-only local heap override",
+    "environment": {
+      "ORG_GRADLE_PROJECT_foodHeap": "3G"
+    },
+    "expected_native_heap": "-Xmx3G",
+    "actual_native_heap_observed": true,
+    "gradle_daemon_heap": "1536m",
+    "host_timeout_seconds": 2400,
+    "minimum_free_bytes": 4294967296,
+    "initial_free_bytes": 4464013312,
+    "source_or_host_changes": false,
+    "gameplay_or_case_bound_changes": false,
+    "prepared_utc": "2026-12-11T23:51:37.255164+00:00",
+    "generated_native_vmargs_original": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-011c998-native-vmargs.original.txt",
+      "sha256": "3d71359644853693b8e0b8ab827a152a258a404c4a19df0b1b8d07d2c8a42f00",
+      "bytes": 3000,
+      "native_heap": "-Xmx3G",
+      "processors": 2
+    }
+  },
+  "original_files": [
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T235141602494Z-08ed2ba5/prepared.json",
+      "bytes": 5915,
+      "sha256": "e6010e7de45cfbd4842264838c60fba0c4a2187ee12eb5c3640abdfbf34158ed"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T235141602494Z-08ed2ba5/result.json",
+      "bytes": 6103,
+      "sha256": "78084d39e0159cfa14880579b690771932783aa41154d3d43691b0f00269345e"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T235141602494Z-08ed2ba5/console.original.log",
+      "bytes": 263640,
+      "sha256": "02487ea346d1eeba1706634c597da6392a018627658467c99c03c5a802ba807d"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T235141602494Z-08ed2ba5/runtime/gametest-results.xml",
+      "bytes": 6174,
+      "sha256": "71fe4ad56c49410c4d645b2ea23c3eac67476b9ae612d67d9771df97384e02b0"
+    },
+    {
+      "path": "addon/build/alpha2-shared-monarch/plague/20261211T235141602494Z-08ed2ba5/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "bytes": 2589,
+      "sha256": "46a334ea216c3f701a5deef187b74df359424ccc2dfe1883037553e045326027"
+    }
+  ],
+  "failure_diagnostic": {
+    "schema": 1,
+    "status": "failed",
+    "scope": "diagnostic_only_original_return_checkpoints",
+    "combined_journey_qualified": false,
+    "identity": "plague",
+    "actor": "77e40833-5b65-442a-b20e-80e541a006e2",
+    "starting": {
+      "initial_mana": 19000,
+      "level": 150,
+      "license": "S",
+      "equipment": "ordinary_unenchanted_diamond",
+      "initial_iron": 0,
+      "historical_family_mastery": "TRANSCENDENT",
+      "scope": "historical_job_mastery_research_license_component",
+      "remaining_skill_points": 390,
+      "vitality": 180,
+      "initial_credits": 0,
+      "historical_research": [],
+      "later_earned_records_supplied": false,
+      "intelligence": 180
+    },
+    "native_ticks": 21,
+    "phase": 1,
+    "current_kind": "DISCOVERY",
+    "god_component_started": false,
+    "completed_return_checkpoints": 0,
+    "returned_stages": [],
+    "original_paid_casts": 0,
+    "original_paid_mana": 0,
+    "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+    "failure_message": "Declared S licence qualifies through normal original solo entry: {assessmentInitialRank:6,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:3,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"ec0cfeac-d7c0-4c28-b38c-d0e7a0508a04\",gateLabel:\"Provisional S-Rank Gate\",gateRank:6,gateRankLabel:\"S\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:40910L,hunterRank:\"S\",hunterRankScore:6,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:0b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:40910L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:5,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:0b,soloPermitAffordable:0b,soloPermitAvailable:1b,soloPermitCost:60000L,soloPowerRequirement:1b,soloReason:\"S-Rank Gate: team required until your personal power reaches roughly 42000.\",soloState:\"RAID_FORCE_REQUIRED\",targetPower:21000L,valid:1b,x:12192633,y:-57,z:1921899}"
+  },
+  "scope": "All four original cases completed; one admission negative passed and three S-route cases failed at native S solo admission, before any expedition fight, paid fatal input or returned Authority. The original protected entry snapshot reads power40910 and required approximately42000. The declared390 points remain unspent. This result does not qualify Plague progression, other identities, native God readiness or ordinary Survival.",
+  "followup": "Use bounded native stat-investment inputs from the existing point bank and re-read actual original entry; no direct resource/stat writes or permit is justified. The separate much larger God strength gap remains open."
+}

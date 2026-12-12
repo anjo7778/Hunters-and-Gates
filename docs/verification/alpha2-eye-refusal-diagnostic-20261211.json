@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "record_kind": "source_bound_refusal_diagnostic_candidate",
+  "recorded_date": "2026-12-11",
+  "status": "compiled_not_native_replayed",
+  "case": "originalpaideyehasfivefinitevisibleobservationwindows",
+  "known_original_failure": {
+    "source_commit": "eef920de6cd64a2dee6a3aa27c4891e1daf0b337",
+    "source_tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+    "artifact_filename": "eef920d-last-judgment.original.zip",
+    "artifact_sha256": "d56133707c5d135bfd766c25662c19e9908819d56b3c3b964503e0d3da46beb1",
+    "xml_sha256": "97ef0d23e3d6b1df54475cc95c55986d5386727f8a784c39cc0ce58216f3d608",
+    "console_sha256": "f559be97e126e938cfe8758f08f221723419fe37ed64ecf047eb6368399f3e68",
+    "observation": "The original paid Eye and first visibility predicates completed; the following single native gaster_blaster input had zero receipts, 10900 mana before and after, and zero native cooldown.",
+    "exact_refusal_reason_retained": false
+  },
+  "passing_comparison": {
+    "scope": "five_case_utility_diagnostic_only",
+    "source_commit": "aa526bf50822957cb76219101c6f573963300a3f",
+    "source_tree": "29d40ce087dae9d13e178723a7793d8a2d0a74af",
+    "run": "20261211T232831951623Z-5c489580",
+    "xml_sha256": "98cbb9961b4ebdf79ed7266177b9c756e6c27efa98348d20932ff955b1070b26",
+    "does_not_establish_original_failure_cause": true
+  },
+  "diagnostic_scope": {
+    "marker": "HG_RANGED_EYE_GASTER_INPUT",
+    "original_native_input_count": 1,
+    "additional_planning_queries": 0,
+    "outbound_packet_window_limit": 128,
+    "feedback_message_limit": 16,
+    "feedback_characters_per_message": 512,
+    "transport_drained_flushed_or_acknowledged": false,
+    "original_native_return_and_new_feedback_only": true,
+    "scene_probe": "After native false return OR absence of a positive original mana debit and positive native clock: inspect at most129 original native spatial roots in the exact128-block Gaster box, count first128 types and identify original fixture targets within that prefix.",
+    "scene_probe_does_not_call_target_predicates_los_or_work_budget_owners": true,
+    "scene_observation_label": "after_original_unpaid_or_refused_input",
+    "native_boolean_is_not_payment_proof": true,
+    "additional_resource_observation": "Read only original native mana and gaster_blaster cooldown immediately before and after the single input; a recognized-but-refused true return cannot suppress scene evidence.",
+    "outbound_window_note": "The fixture already drains outbound packets through its ordinary teleport acknowledgements at the start of each tick. This observer does not drain them; both capped window sizes and an explicit truncation flag are retained."
+  },
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "972bb3744a4d6e53de64655f4996b28f44c21408f0d3fc0156d4deecb47ae839",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java": "c0f19223ed4904e8616a6bc34499d97f0753f3a69e0d7530bc64ac22957fb501",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedUtilityGameTests.java": "a207cb61bc3808251a4cbd4325836426efaa5c0b521e8c7649c85aac982f53f7"
+  },
+  "verification": {
+    "direct_javac": "passed",
+    "java_release": 21,
+    "compiler_heap_mib": 192,
+    "changed_java_files": 3,
+    "emitted_classes": 13,
+    "prepared_dependency_source": "011c998037258a9abdfec9386b41f839f15cb948",
+    "gradle_launched": false,
+    "native_replay_performed": false,
+    "pinned_registry_boolean_review": "Verified original SLR1.3.3 bytecode: recognized missing-learning, cooldown and insufficient-mana refusals return true."
+  },
+  "limitations": [
+    "This adds evidence only. Native payment, effect, visibility and receipt assertions; target predicates; query limits; case inventory; and all native deadlines remain unchanged.",
+    "The final original saved world contains a large nearby entity population, but was saved much later than the refusal. It does not prove the cast-time entity prefix or a specific cause.",
+    "The existing 35-by-36 disposable pad is above the 32-by-16-by-32 template and is not explicitly restored by the utility fixture. That is contextual cleanup information, not proof that it caused this refusal; no terrain or cleanup behavior is changed here.",
+    "A successful isolated comparison does not qualify all32 original Last Judgment cases or identify an original full-suite failure cause."
+  ]
+}

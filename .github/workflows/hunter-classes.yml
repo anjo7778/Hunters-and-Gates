@@ -93,8 +93,18 @@ jobs:
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :test :clientTestClasses :gameTestClasses
       - name: Exercise actual native classes and retired-skill migration
-        working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=^(?:actualea|actualmagea|actualmagec|actualmaged|actualmagef|ai|alle|allth|ami|ane|appe|appl|archived|arec|aur|authore|bar|blasterm|bonep|canceledd|canceledn|canceli|chargedb|classc|classreconciliationu|cleanuppreservesl|cleanuppreservess|cleanupr|confi|constructs|counte|cra|creations|cro|del|depe|diagn|disa|earnedcl|earnede|earneds|edito|ena|eng|everyord|exactcont|exacte|exceptionals|exe|existings|explicitnativer|ey|failedcontrola|failedcontroll|failedse|failedsp|firsttrialb|firstu|freshnativec|guardo|heal|incompatiblen|invalido|invalidt|ir|lear|legacyf|leve|losingn|lowa|managednp|met|missingg|monsterintelligenced|monsterintelligencelearnsact|monsterintelligencer|nativeab|nativebon|nativeclassan|nativeclassk|nativedas|nativedeb|nativedec|nativedod|nativefighters|nativefro|nativehealerres|nativel|nativemageci|nativemaged|nativemagefirep|nativemagefires|nativemageh|nativemager|nativemages|nativenpcs|nativerea|nativereco|nativeresourcew|nativese|nativetankg|nativetankpa|nativetankpreventioncannotrevivearchivedc|nativetankpreventioncannotrevivearchivede|nativetankpro|nativetanks|natu|nestednativec|nestednativeh|nop|npcp|ob|ope|orb|overl|ownedsummonintelligenced|ownedsummonintelligencel|ownercon|paido|pendingb|pendingm|plag|plan|prisonc|prisond|qualifiedobserva|qualifiedobserve|rangerc|rangers|rar|realnativebo|realnativec|realpa|repeatedr|resi|restora|retireda|retiredc|retiredf|retiredk|retiredskilla|retiredskills|retiredtreasuryn|retiredtreasuryr|reviewedm|revokedd|run|sele|seq|set|shortcutc|shortcutrequiress|ske|sourcec|sourcer|statuse|statusp|sub|sum|survi|tac|transfo|tru|une|unknownst|unreadablem|voids|wallc|wallu|z)' :runGameTestServer
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from verify_hunter_classes import diagnostic_filter
+          # Derive selection against this exact source. The raw XML validator
+          # below still requires the unchanged 170 cases exactly once.
+          selected = diagnostic_filter(Path.cwd())
+          subprocess.run(['./gradlew', '--no-daemon', '-PfullPackRuntime=true',
+                          '-PgameTestFilter=' + selected, ':runGameTestServer'],
+                         cwd='addon', check=True, timeout=1800)
       - name: Require every original raw class component case
         run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/hunter-classes/component.json
       - name: Preserve successful and failed component evidence

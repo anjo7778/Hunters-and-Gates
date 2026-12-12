@@ -1,3 +1,4 @@
 # Development foundation for newly created Alpha 2 worlds. Existing saves are refused.
-# Advanced Monarch, Authority and God routes remain closed pending implementation and qualification.
+# Native Monarch selection retains its original class, System, quest and claim guards.
+# Later Authority and God routes remain closed pending implementation and qualification.
 profile = "alpha2-age-of-monarchs-v1"

@@ -1,7 +1,8 @@
 """Qualify an actual unpublished Alpha 2 foundation in a disposable installed server.
 
 Reuse the original native startup, fifteen-second tick, save and process-reopen
-observer. Read the real saved release marker after each successful shutdown.
+observer. Read the real saved release marker and world-power versions after
+each successful shutdown, retaining bounded copies of the original policy.
 Profile refusal controls use separate copies of that genuinely saved world.
 This does not qualify advanced gameplay, a client, natural Survival or a release.
 """
@@ -31,6 +32,9 @@ PROFILE = "alpha2-age-of-monarchs-v1"
 VERSION = "0.8.0-alpha.1"
 MARKER = "data/huntersgates_release_profile.dat"
 COMMAND_STORAGE = "data/command_storage_huntersgates_release.dat"
+POWER_POLICY = "data/huntersgates_world_powers.dat"
+MAX_POWER_POLICY_BYTES = 16 * 1024 * 1024
+MAX_POWER_POLICY_NBT_BYTES = 64 * 1024 * 1024
 CONFIG = "config/huntersgates-release.toml"
 SAVED_REFUSAL = "This save requires Alpha 2: Age of Monarchs. Reopen it with the matching candidate profile."
 UNKNOWN_REFUSAL = "Unknown Hunters & Gates release profile. Use its exact supported identifier."
@@ -60,6 +64,48 @@ def profile_marker(work: Path) -> dict:
     return {"schema": 1, "profile": PROFILE, **installed.identity(path)}
 
 
+def world_power_policy(work: Path) -> dict:
+    """Observe persisted activation metadata, without claiming any earned stage."""
+    path = packlib.inside(work, work / compatibility.WORLD_NAME / POWER_POLICY)
+    delivery.require(path.is_file() and 0 < path.stat().st_size <= MAX_POWER_POLICY_BYTES,
+                     "Missing or oversized original Alpha 2 world-power checkpoint.")
+    original = installed.identity(path)
+    saved = tag(read_nbt(path, limit=MAX_POWER_POLICY_NBT_BYTES), "data", 10)
+    versions = {name: tag(saved, name, 3) for name in
+                ("schema", "shared_progression_version", "sans_ranged_version")}
+    delivery.require(versions == {"schema": 2, "shared_progression_version": 1, "sans_ranged_version": 1},
+                     "The actual Alpha 2 world-power checkpoint must retain schema 2 and both version-1 markers.")
+    revision = tag(saved, "revision", 4)
+    holdings = tag(saved, "holdings", 9)
+    delivery.require(revision >= 0 and tag(saved, "legacy_unique_blocked", 1) in (0, 1)
+                     and 0 < len(tag(saved, "policy_json", 8)) <= 262_144
+                     and len(holdings) <= 100_000 and all(row.kind == 10 for row in holdings),
+                     "The original native world-power owner is incomplete or malformed.")
+    delivery.require(installed.identity(path) == original,
+                     "Original Alpha 2 world-power bytes changed while being observed.")
+    return {**versions, "revision": revision, "ownership_records": len(holdings),
+            "authority_extension_present": "authority_v1" in saved, **original}
+
+
+def retain_world_power_policy(work: Path, output: Path, phase: str) -> dict:
+    """Copy selected original bytes after shutdown; never reconstruct an NBT file."""
+    delivery.require(phase in ("initial", "reopen"), "Unknown original world-power observation phase.")
+    source = packlib.inside(work, work / compatibility.WORLD_NAME / POWER_POLICY)
+    delivery.require(source.is_file() and 0 < source.stat().st_size <= MAX_POWER_POLICY_BYTES,
+                     "Missing or oversized original Alpha 2 world-power checkpoint.")
+    original = installed.identity(source)
+    with source.open("rb") as stream:
+        raw = stream.read(MAX_POWER_POLICY_BYTES + 1)
+    delivery.require(0 < len(raw) <= MAX_POWER_POLICY_BYTES and len(raw) == original["size"],
+                     "Original world-power checkpoint changed during bounded retention.")
+    target = packlib.inside(output, output / "saved-world-power-policy" / (phase + ".dat"))
+    delivery.require(not target.exists(), "Preserve the previously retained original world-power checkpoint.")
+    packlib.atomic(target, raw)
+    delivery.require(installed.identity(target) == original and installed.identity(source) == original,
+                     "Retained world-power bytes differ from the original native checkpoint.")
+    return {"path": target.relative_to(output).as_posix(), **original}
+
+
 def retained_world(work: Path) -> dict:
     world = packlib.inside(work, work / compatibility.WORLD_NAME)
     level_file = world / "level.dat"
@@ -79,7 +125,8 @@ def retained_world(work: Path) -> dict:
                      and waystones.get("inventoryButton", {}).get("inventoryButton") == "NONE",
                      "Native-expanded release and Waystones configs must retain the reviewed Alpha 2 policy.")
     return {"world": compatibility.WORLD_NAME, "level": installed.identity(level_file),
-            "profile_marker": profile_marker(work), "seed": 9, "generator": "minecraft:noise",
+            "profile_marker": profile_marker(work), "world_power_policy": world_power_policy(work),
+            "seed": 9, "generator": "minecraft:noise",
             "settings": "minecraft:overworld", "gametype": "survival",
             "runtime_config_identity": {name: installed.identity(work / name) for name in
                                         (CONFIG, "config/waystones-common.toml")}}
@@ -95,17 +142,29 @@ def qualify_same_profile(java: str, argfile: Path, work: Path, output: Path, sec
     marker = profile_marker(work)
     result["profile_marker_after_initial_shutdown"] = marker
     result["stages"]["initial_start_marker"] = "pass"
+    retained = result["retained_world_power_policy"] = {}
+    retained["initial"] = retain_world_power_policy(work, output, "initial")
+    policy = world_power_policy(work)
+    result["world_power_policy_after_initial_shutdown"] = policy
+    result["stages"]["initial_world_power_policy"] = "pass"
     saved = compatibility.saved_world_snapshot(work)
     result["saved_world_after_initial_shutdown"] = saved
     # Observation only: no copied/replaced world, reset, install or config change
     # occurs between these two actual production JVMs.
     delivery.require(profile_marker(work) == marker, "Original Alpha 2 marker changed before reopen.")
+    delivery.require(world_power_policy(work) == policy, "Original Alpha 2 world-power checkpoint changed before reopen.")
     reopened = {}
     result["server_passes"].append(reopened)
     compatibility.boot_server(java, argfile, work, output, "reopen", witness, seconds, reopened, saved=saved)
     after = profile_marker(work)
     delivery.require(after == marker, "The original Alpha 2 marker bytes changed across same-profile reopen.")
     result["profile_marker_after_reopen_shutdown"] = after
+    retained["reopen"] = retain_world_power_policy(work, output, "reopen")
+    reopened_policy = world_power_policy(work)
+    delivery.require(reopened_policy["revision"] >= policy["revision"],
+                     "The original world-power revision regressed across same-profile reopen.")
+    result["world_power_policy_after_reopen_shutdown"] = reopened_policy
+    result["stages"]["reopened_world_power_policy"] = "pass"
     result["saved_world_after_reopen_shutdown"] = compatibility.saved_world_snapshot(work)
     result["retained_world"] = retained_world(work)
     result["stages"]["same_profile_reopen"] = "pass"
@@ -139,6 +198,7 @@ def retain_native_logs(work: Path, output: Path) -> dict:
 
 def qualify_refusals(java: str, argfile: Path, work: Path, output: Path, seconds: int, result: dict) -> None:
     original_marker = profile_marker(work)
+    original_policy = world_power_policy(work)
     original_world = compatibility.saved_world_snapshot(work)
     original_config = installed.identity(work / CONFIG)
     cases = result["refusal_controls"] = []
@@ -159,9 +219,12 @@ def qualify_refusals(java: str, argfile: Path, work: Path, output: Path, seconds
                              "Copied native loader arguments differ from the positive installation.")
             delivery.verify_archives(copied, result["installed"])
             before = profile_marker(copied)
-            delivery.require(before == original_marker and compatibility.saved_world_snapshot(copied) == original_world,
+            policy_before = world_power_policy(copied)
+            delivery.require(before == original_marker and policy_before == original_policy
+                             and compatibility.saved_world_snapshot(copied) == original_world,
                              "Refusal control must begin with an exact copy of the genuinely saved Alpha 2 world.")
             record["profile_marker_before"] = before
+            record["world_power_policy_before"] = policy_before
             record["saved_world_before_refusal"] = original_world
             packlib.atomic(copied / CONFIG, ('profile = ' + json.dumps(configured) + '\n').encode("utf-8"))
             process = record["native_process"] = {}
@@ -178,6 +241,9 @@ def qualify_refusals(java: str, argfile: Path, work: Path, output: Path, seconds
                 require_refusal(process, failure, console_path.read_text(encoding="utf-8"), expected)
                 after = profile_marker(copied)
                 delivery.require(after == before, "Refused startup changed the original saved profile marker bytes.")
+                policy_after = world_power_policy(copied)
+                delivery.require(policy_after == policy_before,
+                                 "Refused startup changed the original world-power checkpoint bytes.")
                 saved_after = compatibility.saved_world_snapshot(copied)
                 delivery.require(saved_after[COMMAND_STORAGE] == original_world[COMMAND_STORAGE],
                                  "Refused startup changed the original command-storage witness bytes.")
@@ -186,19 +252,22 @@ def qualify_refusals(java: str, argfile: Path, work: Path, output: Path, seconds
                                  "The requested refusal profile was silently corrected or replaced.")
                 delivery.verify_archives(copied, result["installed"])
                 record.update(profile_marker_after=after, actual_configured_profile=actual,
+                              world_power_policy_after=policy_after,
                               saved_world_after_refusal=saved_after,
-                              preserved_saved_files=[MARKER, COMMAND_STORAGE], status="pass")
+                              preserved_saved_files=[MARKER, COMMAND_STORAGE, POWER_POLICY], status="pass")
             finally:
                 record["native_logs"] = retain_native_logs(copied, evidence)
         result["stages"]["refuses_" + name] = "pass"
     delivery.require(profile_marker(work) == original_marker
+                     and world_power_policy(work) == original_policy
                      and compatibility.saved_world_snapshot(work) == original_world
                      and installed.identity(work / CONFIG) == original_config,
                      "Refusal controls changed the original successful installation or world.")
 
 
 def junit(result: dict) -> Element:
-    names = ("exact_installed_artifacts", "initial_start_marker", "same_profile_reopen",
+    names = ("exact_installed_artifacts", "initial_start_marker", "initial_world_power_policy",
+             "reopened_world_power_policy", "same_profile_reopen",
              *("refuses_" + name for name, _, _ in REFUSALS), "unchanged_installed_archives")
     failures = sum(result.get("stages", {}).get(name) != "pass" for name in names)
     suite = Element("testsuite", name="Alpha 2 installed profile foundation", tests=str(len(names)), failures=str(failures))
@@ -224,6 +293,7 @@ def run(root: Path, folder: Path, output: Path, source: str, *, eula: bool = Fal
               "scope": "installed production Alpha 2 foundation; two native JVMs in one new world and three refusal controls on copies",
               "client_gameplay": "not-tested", "natural_survival": "not-tested", "rendered": "not-tested",
               "advanced_alpha2_gameplay": "not-tested", "windows_singleplayer": "not-tested", "release_acceptance": "pending",
+              "advanced_alpha2_gameplay_qualified": False, "progression_metadata_is_gameplay_evidence": False,
               "publication_allowed": False, "studio_activation_allowed": False,
               "runtime_directory": str(work), "runtime_must_not_be_uploaded": True,
               "tool_sha256": {name: packlib.file_hash(Path(__file__).resolve().with_name(name)) for name in

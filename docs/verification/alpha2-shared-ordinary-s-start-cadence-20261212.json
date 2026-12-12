@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "scope": "fixture_start_cadence_for_the_original_pre_recognition_ordinary_s_route",
+  "status": "independently_reviewed_and_direct_compiled_native_replay_pending",
+  "original_source": {
+    "commit": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+    "tree": "d2dc7d2c6109818d54fd4d7ed7afa917d8eae0a2"
+  },
+  "original_failed_run": {
+    "directory": "addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380",
+    "result_sha256": "ac9acc696db7fa08204837832d1b9caf39de48c0500f2499d4089c36bcb53258",
+    "console_sha256": "cff0aaa0ceaebb6747a5e4f81323c7382054cc6240d23bfd571747c3e4e550c4",
+    "final_xml_sha256": "59abaf0078b42af13fff912500140d0fc8f0aecb6e8d649cc1ac258eddc757d7",
+    "saved_hunter_society_sha256": "a9b4b4fb5c62cd31045be8e1ee9e83db2ec0b4fe677273bc86c718edfd742cfb",
+    "case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+    "actor": "a77aeec0-2a2f-4c9d-9efa-6b0a3626c681",
+    "gate": "706c6277-c4d0-4e06-bab9-57834b6ea1c0",
+    "failure_stage": "original_ordinary_s_assessment_before_stat_inputs_or_gate_entry",
+    "assessment": {
+      "hunter_level": 150,
+      "hunter_rank_score": 6,
+      "hunter_power": 40910,
+      "gate_rank": 6,
+      "target_power": 21000,
+      "solo_power_requirement": true,
+      "national_level": true,
+      "solo_allowed": true
+    },
+    "saved_native_profile": {
+      "national_level": true,
+      "national_recognized_cycle": 1,
+      "national_recognition_world_rank": 6,
+      "last_world_power": 40910,
+      "solo_gate_clears": 0,
+      "party_gate_clears": 0
+    },
+    "run_qualification": "Original run remains failed: one of four cases passed and three failed. This fixture change claims no replacement result."
+  },
+  "native_owner_evidence": {
+    "jar": "addon/.runtime-libs/SLHS-1.0.11.jar",
+    "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "gate_reader": "GateEntryManager.isNationalLevel reads SocietyPlayerProfile.nationalLevel for the actor UUID.",
+    "recognition_owner": "HunterSocietyEvents ServerTickEvent.Post calls PlayerNationalRecognition.tick. At Overworld gameTime modulo 200 equal to zero, calculate qualifies S rank, level at least 100, power at least 8500 and world rank 1 through 10; evaluate writes the native profile flag.",
+    "finding": "The historical level-150 S checkpoint legitimately qualified for native National recognition during the existing 20-tick warmup. Native recognition is preserved. The fixture specifically isolates its original pre-recognition ordinary-S admission route.",
+    "independent_metadata_finding": "DungeonExpansionCompatibility.gateInfo deliberately projects dungeonExpansion=false and empty expansion metadata when the binding namespace is not slrdungeons. The unchanged gallery is huntersgates:aetherium_vault_trial; those fields do not prove a missing binding or initialization failure."
+  },
+  "fixture_change": {
+    "files": [
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java"
+    ],
+    "affected_components": "Seven original shared positive journeys and the two original Plague fatal-source negatives.",
+    "clock": "actual_overworld_game_time",
+    "recognition_period_ticks": 200,
+    "actor_construction_phase": 1,
+    "maximum_pre_actor_delay_ticks": 199,
+    "minimum_pre_actor_delay_ticks": 0,
+    "owned_state_during_delay": "No Journey, Negative, TestHunters actor or supplied actor state has been constructed.",
+    "scheduling": "Register the original onEachTick callbacks and null-safe cleanup listeners before task iteration. Construct the one original actor only at the verified phase; add no task-map entries from a delayed callback.",
+    "assertions": "Delayed readiness, construction and subsequent original ticks remain inside retainAssertions. Existing constructor cleanup and exact-owner pass/failure/rerun cleanup are retained.",
+    "unchanged_warmup_ticks": 20,
+    "ordinary_entry": "Retain !nationalLevel, the native solo power requirement, the original 42000-power ordinary-S threshold and the original finite available-point input loop. Original qualifying observations used eight native ten-point Strength inputs, spending 80 of 390 available points and reaching power 42140.",
+    "deadlines": "The new start gate counts its delay against the original 89000-native-tick and 35-minute campaign budgets from the initial run callback. Existing Journey budgets, 90000-tick outer tests, native encounter deadlines and host deadlines remain unchanged.",
+    "recognition_after_start": "The original periodic native recognition continues normally; no profile flag is cleared, no recognition owner is disabled and no National admission exemption is used."
+  },
+  "verification": {
+    "independent_review": "utility_diagnosis: no blocking issue; verified pinned GameTestHelper.onEachTick includes the current tick and GameTestInfo.startTest precedes task-map iteration, including zero-delay construction.",
+    "direct_compile": {
+      "status": "passed",
+      "owner": "utility_diagnosis",
+      "sources": 2,
+      "heap_mib": 192,
+      "generated_classes": 8,
+      "only_diagnostic": "existing deprecation note",
+      "gradle_launched": false,
+      "native_server_launched": false
+    },
+    "timing_probe": {
+      "status": "passed",
+      "method": "extracted actual ordinarySStartDelay method",
+      "cases": 800,
+      "coverage": "Every modulo-200 phase at four native-clock ranges, including long-valued clocks; delay 0 through 199; construction phase 1; unchanged warmup and age-21 admission before the next recognition tick.",
+      "javac_heap_mib": 128,
+      "java_heap_mib": 64,
+      "probe_source_sha256": "f819e8c3d00236ed1d7faf5a49b25f6ec46df585a984bafa3038395af9e856cb"
+    },
+    "source_controls": {
+      "entire_original_journey_class_byte_identical": true,
+      "original_journey_class_body_sha256": "1d207114b373cccd2c06ee58cc249a9fae66c4c62910a31d7a4ae3e3c754bebb",
+      "entire_original_negative_class_byte_identical": true,
+      "original_negative_class_body_sha256": "40aeebeffe01ac4b2df594e5a82b219561c791e9960d5c89a48731479196d90e",
+      "both_generators_byte_identical": true,
+      "native_job_admission_negative_file_byte_identical": true,
+      "native_job_admission_negative_sha256": "d32e9532c00746825c50a70ff67560db8a04e03b6c705c98908a5f657435987c",
+      "journey_candidate_sha256": "31553a7adecd514667c58fc355b6733127b9087b95caa2a4b4e9e31c6bb023ef",
+      "fatal_negative_candidate_sha256": "deceb8082418e046ec5190bdff248e2b21ca5c03cdadad2a0df7a5a7c91bc662"
+    },
+    "native_qualification": "Not established. Direct compilation, timing arithmetic and source review do not qualify either the positive journey or the original fatal-source negative mechanics."
+  }
+}

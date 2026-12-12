@@ -302,6 +302,7 @@ public final class NativeSocietySquadGameTests {
                 + (helper.getTick() - preparationTick));
         try (var hunter = fixture(helper, "Fighter"); var cover = fixture(helper, "Tanker");
              var lane = longRangeLane(helper, hunter)) {
+            earnedJudgmentKit(helper,hunter);
             team(hunter, cover);
             // Keep the cover inside the template's already tracked chunk footprint.
             // Loading the longer attack lane does not immediately expose a moved ally to the native team query.
@@ -351,6 +352,7 @@ public final class NativeSocietySquadGameTests {
     @GameTest(template = "empty", batch = "class_job_squad_tankprotectionandbacklinespacingrejectoffensiveshortcut", timeoutTicks = 40)
     public static void tankProtectionAndBacklineSpacingRejectOffensiveShortcut(GameTestHelper helper) {
         try (var tank = fixture(helper, "Tanker"); var healer = fixture(helper, "Healer")) {
+            earnedJudgmentKit(helper,tank);
             team(tank, healer);
             // Keep the actual team query inside the template's already tracked chunks.
             // This diagonal still exceeds Shortcut's six-block range plus its two-block margin.
@@ -372,6 +374,7 @@ public final class NativeSocietySquadGameTests {
         }
         for (String role : List.of("Mage", "Ranger", "Healer")) {
             try (var backliner = fixture(helper, role); var lane = longRangeLane(helper, backliner)) {
+                earnedJudgmentKit(helper,backliner);
                 HunterCombatMovementManager.tick(backliner.hunter());
                 assertShortcutRejected(helper, backliner, "Native " + role + " spacing is not replaced by a forward blink");
             }
@@ -382,6 +385,7 @@ public final class NativeSocietySquadGameTests {
     @GameTest(template = "empty", batch = "class_job_squad_freshnativefrontlineapproachcanuseshortcut", timeoutTicks = 40)
     public static void freshNativeFrontlineApproachCanUseShortcut(GameTestHelper helper) {
         try (var hunter = fixture(helper, "Fighter"); var lane = longRangeLane(helper, hunter)) {
+            earnedJudgmentKit(helper,hunter);
             HunterCombatMovementManager.tick(hunter.hunter());
             helper.assertTrue(intent(hunter).equals(HunterCombatMovementManager.Intent.CHASE.name()),
                     "The native frontline goal authorizes an approach to the distant target");
@@ -570,7 +574,10 @@ public final class NativeSocietySquadGameTests {
 
     private static void assertCastReady(GameTestHelper helper,
             NativeSocietyCombatGameTests.Fixture fixture, String abilityId) {
-        earnedJudgmentKit(helper,fixture);
+        // Qualification changes saved career, portfolio and isolated readyAt
+        // records. It must finish before a movement decision or refusal snapshot.
+        helper.assertTrue(com.huntersandgates.monarch.MonarchNativeAccess.identity(fixture.hunter()).filter("judgment"::equals).isPresent(),
+                "The actual native job fixture is complete before observing movement and cast admission");
         var hunter = fixture.hunter();
         var state = NativePowerStorage.state(hunter).orElseThrow();
         long now = helper.getLevel().getGameTime();

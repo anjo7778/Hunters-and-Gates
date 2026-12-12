@@ -1,0 +1,830 @@
+{
+  "schema": 1,
+  "kind": "original-ci-last-judgment-native-inventory",
+  "source_commit": "61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+  "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "equivalent_local_commit": "011c998037258a9abdfec9386b41f839f15cb948",
+  "status": "failed",
+  "accepted": false,
+  "workflow_run": 48900245009,
+  "job": 150389823266,
+  "authenticated_source": {
+    "workflow_head": "61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+    "artifact_digest": "sha256:904d28dba5c64fade9fe551b2f2a3d4d45643ffe62d17ad796351e7943bd6eee",
+    "checkout_evidence": [
+      "2026-12-12T00:05:43.8571260Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-12T00:05:43.8594182Z 61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+      "2026-12-12T00:05:56.4009707Z ##[group]Run python tools/run_alpha2_last_judgment.py --source '61e9fb3e4ac7fc2b885c8ca689019c01987d5a70'",
+      "2026-12-12T00:05:56.4010306Z python tools/run_alpha2_last_judgment.py --source '61e9fb3e4ac7fc2b885c8ca689019c01987d5a70'"
+    ],
+    "job_conclusion": "failure",
+    "job_steps": [
+      {
+        "name": "Verify exact encounter inventory and evidence rejection controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Observe original Last Judge and earned returned Authority components",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 7
+      },
+      {
+        "name": "Preserve original encounter worlds, XML and native observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      }
+    ],
+    "local_tree_matches_host_result": true,
+    "recorded_source_files_matched_against_local_commit": 22,
+    "source_files": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionGameTests.java": "56a79bce8fa7e1fa4d22802b2d1af985024e7ddb595ac4328b2fb1b31c6b797e",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentBossGameTests.java": "d953dc47b98bbb0cce21c4c8e04da3c02d33e025cb2c1527dbfaa5b508b6103e",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionGameTests.java": "e97c35b8ea50c3ad0414718a72dc0d84124199461462e8279a24620ccffa435e",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFlightGameTests.java": "8853461f963c7f54545a490616a52488b860e6a010e60390e00a115f2a2f1c95",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentGameTests.java": "bbd635a9075cd21c0abb212679ddf14c4ccde6b2fa25300445cc9f113637cb66",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentHomeGameTests.java": "5fc47b02b2d3da36d0d19a819a13f8c6c56be78c540d28c4df34cb236c100fb2",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentKarmaGameTests.java": "550e5f1593715b992921b329f6615d7679ffaac5e9d392d0ee9bdc9873d87dc7",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentProfileGameTests.java": "9637fe174c5adf8a5327e35b9e00a0fa1b6f83aaddb2fda9687ac5ed78f60af9",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedAuthorityGameTests.java": "b3f8739a95d2a7ce2bfb05ebc1666eef5eac374766e6999e75fbc7a2ac746a10",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedManifestationBenefitGameTests.java": "0bd0c49f24c610c7cb5a7156de2ece001d7be9fd4ec1744daf920c812ad2b31f",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedManifestationTimingGameTests.java": "fb55e2311ae77d92204a53f262f27c2a9e61647ea59000c371eee5362e34b116",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedUtilityGameTests.java": "e083db413859ea27326965d62a6611093b6c41676545758509566c6a15cf5a0f",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java": "f7d48f13e5e3462b41997f543c80f1541e97b08f0b5c7e972b0481553d34f597",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java": "fa80b856b15ff8f92de815738b4e0f8f30037abca8063f2b6b41caf7ee7f037d",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java": "cc3ca44d3f4ddb7efc1059ab6df40dd8d7f9a2be1ebd5bc8cb4f75d6829583cc",
+      "addon/build.gradle": "e4dfbdac73ccf1f2d14be53f85f64c0de2600fc52338e5b66783506705aa54fb",
+      "tools/run_alpha2_last_judgment.py": "e87e3be6c5432e2fd52d45ce0910759cf804d361ad96b92c8aea3fd728a2c536",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionProbe.java": "af257eef8d29c5a9123de6e90bc947f34d63e5ce61679b051d00206175487193",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentVerdictProbe.java": "57c2e21be4f57ef36ffd2ddf35915daab5f2f68b10e52c36b725b151f93870cb",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionProbe.java": "75898387c80d9dbb83133b2bc72134b7b292abbb79dc6c178d2ecca2a39f3e50",
+      "tools/alpha2_last_judgment_inventory.json": "f8986b6a12d78a9de71e577f5b283961c972ac78d85cf70e283015f3d4b983f6",
+      "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69"
+    }
+  },
+  "artifact": {
+    "id": 16586066769,
+    "name": "alpha2-native-last-judgment-61e9fb3e4ac7fc2b885c8ca689019c01987d5a70-1",
+    "bytes": 103634697,
+    "sha256": "904d28dba5c64fade9fe551b2f2a3d4d45643ffe62d17ad796351e7943bd6eee",
+    "preserved_local_path": "/tmp/alpha2-ci-review-original/61e9fb3-last-judgment.original.zip"
+  },
+  "original_result": {
+    "member": "alpha2-last-judgment/20261212T000557212033Z-d79fa52f/result.json",
+    "sha256": "05f64c623433fcf307a1b800d48f8b4366e07795c090f263dc71b7dba98418eb"
+  },
+  "original_xml": {
+    "member": "alpha2-last-judgment/20261212T000557212033Z-d79fa52f/runtime/gametest-results.xml",
+    "sha256": "9adfacb28119d553c4e86066cfeb421ea381197a39d3034ae30cc2aee6a06047"
+  },
+  "original_console": {
+    "member": "alpha2-last-judgment/20261212T000557212033Z-d79fa52f/console.original.log",
+    "sha256": "c536244f4216ea8ace5971ff9996c81415d4508e87efd2c8b27b635d13186b94"
+  },
+  "run": "20261212T000557212033Z-d79fa52f",
+  "native_process_exit": 1,
+  "final_native_suite_footer": [
+    {
+      "line": 33483,
+      "text": "[00:26:25] [Server thread/INFO] [minecraft/GameTestServer]: ========= 32 GAME TESTS COMPLETE IN 16.41 min ======================"
+    },
+    {
+      "line": 33484,
+      "text": "[00:26:25] [Server thread/INFO] [minecraft/GameTestServer]: 4 required tests failed :("
+    }
+  ],
+  "case_count": 32,
+  "passed": 28,
+  "failed": 4,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "originallowmanifestationpaysdiscountednativedodge",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedchoiceandunfundedbodycannotgrantauthorityeffects",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualreturnedpartialcannotskiptheoriginalcompleteachievements",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(-8240482, -60, 13204975) The original body and capability retire before a completed real safe return"
+      ]
+    },
+    {
+      "name": "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "protectingnativemanaretiresonlytheoriginalflightpermission",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originallowchargeusesactualfasterserverandclientframe",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "paidbreakfreereleasesonlyitsoriginalresistedcontrol",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedverdictshapeandunfundedbodycannotspendorkill",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(-8240482, -60, 13205013) A mechanic must finish within its bounded original combat attempt; phase=5, ticks=5662, casts=7, positiveHits=7, originalBodies=3, mana=10010.0, progress=Complete Authority progress \u2014 sustained Manifestation: complete; territorial control: complete; Gate coordination: complete; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles."
+      ]
+    },
+    {
+      "name": "copiedflightshapeandunfundedbodycannotgrantnativeflight",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaideyehasfivefinitevisibleobservationwindows",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "prearenaabandonmentmayretrywithoutresettingtheoriginalsession",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaiddamageaddskarmaonceandsessionretirementremovesit",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "canceledoriginalnativedeathcannotgrantencounterinheritance",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaidflightusesnativemovementandrenewsbeforerelease",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "copiedlatertrialreceiptscannotupgradehistoricalnativejobowner",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(-8240408, -60, 13205051) Didn't succeed or fail within 16000 ticks"
+      ]
+    },
+    {
+      "name": "realreserverefusalendsthesourcebeforedependentworkwithoutrefund",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalpaidjudgechargecanbeevadedandretireswithoutarefund",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "postdebitmanifestationdismissalcannotauthorizediscountedmovement",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "template": "huntersgates:formation_arena",
+      "passed": false,
+      "failures": [
+        "(-8240445, -60, 13205089) A mechanic must finish within its bounded original combat attempt; phase=5, ticks=5899, casts=9, positiveHits=9, originalBodies=3, mana=9654.0, progress=Complete Authority progress \u2014 sustained Manifestation: complete; territorial control: complete; Gate coordination: complete; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles."
+      ]
+    },
+    {
+      "name": "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "dismissedoriginalmanifestationrestorespaidunfiredcharge",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+      "template": "huntersgates:formation_arena",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "comparison_to_eef920d": {
+    "same_exact_32_case_inventory": true,
+    "previous_passed": 25,
+    "previous_failed": 7,
+    "previous_failed_now_passing": [
+      "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+      "originalpaideyehasfivefinitevisibleobservationwindows",
+      "originalpaidjudgechargeactuallydamagesanexposednativebody"
+    ],
+    "previous_failed_still_failing": [
+      "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+      "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+      "originalpendingreturnreopenssavedunloadedhomeafternativerelogin"
+    ],
+    "previous_passing_now_failed": [
+      "actualreturnedpartialcannotskiptheoriginalcompleteachievements"
+    ],
+    "previous_seven": [
+      {
+        "name": "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+        "now_passed": false,
+        "current_failures": [
+          "(-8240482, -60, 13205013) A mechanic must finish within its bounded original combat attempt; phase=5, ticks=5662, casts=7, positiveHits=7, originalBodies=3, mana=10010.0, progress=Complete Authority progress \u2014 sustained Manifestation: complete; territorial control: complete; Gate coordination: complete; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles."
+        ]
+      },
+      {
+        "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+        "now_passed": false,
+        "current_failures": [
+          "(-8240445, -60, 13205089) A mechanic must finish within its bounded original combat attempt; phase=5, ticks=5899, casts=9, positiveHits=9, originalBodies=3, mana=9654.0, progress=Complete Authority progress \u2014 sustained Manifestation: complete; territorial control: complete; Gate coordination: complete; qualifying clear: after those achievements, defeat a native dungeon boss with a paid attack and complete its dungeon. Use at least three different dungeon hostiles."
+        ]
+      },
+      {
+        "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+        "now_passed": true,
+        "current_failures": []
+      },
+      {
+        "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+        "now_passed": true,
+        "current_failures": []
+      },
+      {
+        "name": "originalpaideyehasfivefinitevisibleobservationwindows",
+        "now_passed": true,
+        "current_failures": []
+      },
+      {
+        "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+        "now_passed": true,
+        "current_failures": []
+      },
+      {
+        "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+        "now_passed": false,
+        "current_failures": [
+          "(-8240408, -60, 13205051) Didn't succeed or fail within 16000 ticks"
+        ]
+      }
+    ]
+  },
+  "diagnosis": {
+    "new_negative_case": {
+      "case": "actualreturnedpartialcannotskiptheoriginalcompleteachievements",
+      "owner": "2e08216f-d5da-47a7-9366-6d689aca850f",
+      "failure_stage": "JOIN before any combat or boss permit",
+      "trace": [
+        {
+          "line": 2248,
+          "event": "tick",
+          "tick": 62,
+          "native_tick": 15640,
+          "encounter": {
+            "step": "BUILD",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "RESERVED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": ""
+          },
+          "dimension": "minecraft:overworld",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2252,
+          "event": "tick",
+          "tick": 110,
+          "native_tick": 15688,
+          "encounter": {
+            "step": "CUSTODY",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "RESERVED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": ""
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2256,
+          "event": "tick",
+          "tick": 170,
+          "native_tick": 15748,
+          "encounter": {
+            "step": "JOIN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Waiting for the original Judge's native entity tracking."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2267,
+          "event": "tick",
+          "tick": 370,
+          "native_tick": 15948,
+          "encounter": {
+            "step": "JOIN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Waiting for the original Judge's native entity tracking."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2278,
+          "event": "tick",
+          "tick": 570,
+          "native_tick": 16148,
+          "encounter": {
+            "step": "JOIN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Waiting for the original Judge's native entity tracking."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2289,
+          "event": "tick",
+          "tick": 770,
+          "native_tick": 16348,
+          "encounter": {
+            "step": "JOIN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Waiting for the original Judge's native entity tracking."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2300,
+          "event": "tick",
+          "tick": 970,
+          "native_tick": 16548,
+          "encounter": {
+            "step": "JOIN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Waiting for the original Judge's native entity tracking."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2311,
+          "event": "tick",
+          "tick": 1170,
+          "native_tick": 16748,
+          "encounter": {
+            "step": "JOIN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Waiting for the original Judge's native entity tracking."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2319,
+          "event": "tick",
+          "tick": 1311,
+          "native_tick": 16889,
+          "encounter": {
+            "step": "RETURN",
+            "attempt": "ec7c5baf-93f4-48ed-a957-104c960d87ca",
+            "boss": "e629d8b5-4a2c-4339-812a-42db01ddcc96",
+            "checkpoint": "ARMED",
+            "paidDamage": false,
+            "deathObserved": false,
+            "originalBodyPresent": false,
+            "reason": "Native encounter custody did not settle."
+          },
+          "dimension": "huntersgates:sans_judgment_dungeon",
+          "original_return_pending": true,
+          "boss_observed": false
+        },
+        {
+          "line": 2320,
+          "event": "tick",
+          "tick": 1312,
+          "native_tick": 16890,
+          "encounter": null,
+          "dimension": "minecraft:overworld",
+          "original_return_pending": false,
+          "boss_observed": false
+        },
+        {
+          "line": 2321,
+          "event": "cleanup",
+          "tick": 1312,
+          "native_tick": 16890,
+          "encounter": null,
+          "dimension": "minecraft:overworld",
+          "original_return_pending": false,
+          "boss_observed": false
+        }
+      ]
+    },
+    "home_recovery_setup": {
+      "_console_line": 11148,
+      "phase": 0,
+      "ticks": 16000,
+      "recovery": true,
+      "setup_held": true,
+      "native_setup_tickets": 1,
+      "actor_custody": "Sans migration has not completed native custody checks.",
+      "departure_position_sent": false,
+      "native_player_section": "SectionPos{x=-515026, y=-4, z=825315}",
+      "actor_dimension": "minecraft:overworld",
+      "actor_position": "(-8240403.5, -57.0, 1.32050555E7)",
+      "missing_full_chunk_count": 25
+    },
+    "qualifying_clear_attempts": [
+      {
+        "case": "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns",
+        "owner": "5a005798-67e5-4801-87e1-457a2c719d97",
+        "phase": 5,
+        "completion_probe_age": 5662,
+        "successful_casts": 7,
+        "positive_hits": 7,
+        "original_distinct_bodies": 3,
+        "remaining_mana": 10010.0,
+        "mechanics_complete": [
+          "SUSTAINED_MANIFESTATION",
+          "TERRITORIAL_CONTROL",
+          "GATE_COORDINATION"
+        ],
+        "qualifying_clear_complete": false,
+        "fixture_final_tick": 8956,
+        "final_health": "20.0",
+        "final_position": "(34009.34462977037, 81.0, 34004.52769019007)",
+        "identical_pose_and_mana_samples": 16,
+        "first_identical_sample_tick": 5967,
+        "last_identical_sample_tick": 8956,
+        "source_inference": "The pinned phase-5 expression (casts & 1) == 0 ? GASTER : BONES selects BONES at final odd counts 7 and 9. The original cast helper does not retain the refused input reason; cooldown, admission and actual source clearance are not distinguished by this archive."
+      },
+      {
+        "case": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+        "owner": "fdf30288-6393-4c92-9895-68bdf6093ab3",
+        "phase": 5,
+        "completion_probe_age": 5899,
+        "successful_casts": 9,
+        "positive_hits": 9,
+        "original_distinct_bodies": 3,
+        "remaining_mana": 9654.0,
+        "mechanics_complete": [
+          "SUSTAINED_MANIFESTATION",
+          "TERRITORIAL_CONTROL",
+          "GATE_COORDINATION"
+        ],
+        "qualifying_clear_complete": false,
+        "fixture_final_tick": 9600,
+        "final_health": "5.279335",
+        "final_position": "(34265.00716154246, 81.0, 34004.9151766329)",
+        "identical_pose_and_mana_samples": 16,
+        "first_identical_sample_tick": 6774,
+        "last_identical_sample_tick": 9600,
+        "source_inference": "The pinned phase-5 expression (casts & 1) == 0 ? GASTER : BONES selects BONES at final odd counts 7 and 9. The original cast helper does not retain the refused input reason; cooldown, admission and actual source clearance are not distinguished by this archive."
+      }
+    ]
+  },
+  "positive_original_evidence": {
+    "standalone_paid_fatal_durable_partial_return": {
+      "scope": "Prepared historical native Job holder; actual Last Judge admission/combat/return mechanisms only. No earned first-Job or four-trial campaign claim.",
+      "case": "paid_fatal_return",
+      "declared_start": {
+        "armor": "native_unenchanted_diamond_before_admission",
+        "automatic_each_stat": 150,
+        "level": 150,
+        "initial_mana": 19000,
+        "start": "ENDGAME_COMPONENT",
+        "allocated_intelligence": 30,
+        "initial_skill_points": 450,
+        "historical_native_license": "E",
+        "remaining_points": 390,
+        "scope": "synthetic_prior_job_component_not_earned_campaign",
+        "initial_gold": 0,
+        "allocated_vitality": 30
+      },
+      "owner": "73fe702b-e1f1-4ae9-947e-3f2930879263",
+      "attempt": "8d9483d6-608b-4b1f-bff5-0bf8ad6d929e",
+      "boss": "cef200ea-3b99-4e58-904a-bf8c21c5d9dc",
+      "paid_cast": "20ca0b6d-1e2e-4c61-a129-8fa97b8e6e32",
+      "paid_event": "d3a1b3bb-1562-4905-9f6b-3740cf81bbb4",
+      "death_event": "46d515bc-fd10-4794-be9b-51807349d8b1",
+      "return_receipt": "305eaa00-413a-41ee-8977-ae8aa34cd66f",
+      "stage": "PARTIAL",
+      "native_casts": 28,
+      "actual_entry_mana_spent": 6854.0,
+      "fatal_actual_damage": 7.894050598144531,
+      "boss_reserve_spent": 18944,
+      "boss_reserve_remaining": 56,
+      "observed_phases": [
+        "JUDGMENT",
+        "EXHAUSTION"
+      ],
+      "observed_paid_boss_actions": [
+        "GASTER",
+        "BONES",
+        "EVASION"
+      ],
+      "native_disk_reopened": true,
+      "elapsed_native_ticks": 3165,
+      "original_paid_player_authority_probe": true,
+      "_console_line": 8052
+    },
+    "partial_authority_result_rows": [
+      {
+        "actual_paid_hits": 1,
+        "gate_entry_mana": 179.0,
+        "domain_upkeep_mana": 40,
+        "domain_entry_mana": 40.0,
+        "owner": "5a005798-67e5-4801-87e1-457a2c719d97",
+        "observed_gate_ticks": 46,
+        "gate_wave_mana": 266,
+        "manifestation_entry_mana": 23.0,
+        "manifestation": "MEDIUM",
+        "stage": "PARTIAL",
+        "scope": "post_return_paid_authority_component_not_ordinary_travel",
+        "original_return_position": "(-8240477.5, -57.0, 1.32050175E7)",
+        "declared_component_position": "(-8240477.5, -48.0, 1.32050175E7)",
+        "component_territory_loaded": true,
+        "_console_line": 7446
+      },
+      {
+        "actual_paid_hits": 1,
+        "gate_entry_mana": 179.0,
+        "domain_upkeep_mana": 40,
+        "domain_entry_mana": 40.0,
+        "owner": "73fe702b-e1f1-4ae9-947e-3f2930879263",
+        "observed_gate_ticks": 45,
+        "gate_wave_mana": 266,
+        "manifestation_entry_mana": 23.0,
+        "manifestation": "MEDIUM",
+        "stage": "PARTIAL",
+        "scope": "post_return_paid_authority_component_not_ordinary_travel",
+        "original_return_position": "(-8240403.5, -57.0, 1.32050175E7)",
+        "declared_component_position": "(-8240403.5, -48.0, 1.32050175E7)",
+        "component_territory_loaded": true,
+        "_console_line": 8051
+      },
+      {
+        "actual_paid_hits": 2,
+        "gate_entry_mana": 179.0,
+        "domain_upkeep_mana": 40,
+        "domain_entry_mana": 40.0,
+        "owner": "fdf30288-6393-4c92-9895-68bdf6093ab3",
+        "observed_gate_ticks": 46,
+        "gate_wave_mana": 266,
+        "manifestation_entry_mana": 23.0,
+        "manifestation": "MEDIUM",
+        "stage": "PARTIAL",
+        "scope": "post_return_paid_authority_component_not_ordinary_travel",
+        "original_return_position": "(-8240440.5, -57.0, 1.32050935E7)",
+        "declared_component_position": "(-8240440.5, -48.0, 1.32050935E7)",
+        "component_territory_loaded": true,
+        "_console_line": 32964
+      }
+    ],
+    "eye_five_windows": {
+      "component": "paid_eye_finite_visible_observation",
+      "declared_start": {
+        "armor": "none",
+        "automatic_each_stat": 40,
+        "level": 40,
+        "initial_mana": 11000,
+        "start": "PILOT40",
+        "allocated_intelligence": 60,
+        "initial_skill_points": 120,
+        "historical_native_license": "E",
+        "remaining_points": 7,
+        "scope": "synthetic_prior_job_component_not_earned_campaign",
+        "initial_gold": 0,
+        "allocated_vitality": 53
+      },
+      "observed_useful_impact": true,
+      "actual_paid_hits": 1,
+      "final_observation": {
+        "source": "a19b0ae7-3315-4270-8d42-de94e30d468c",
+        "mode": "EYE",
+        "nativePaidTick": 130201,
+        "manaPaid": 100,
+        "samples": 5,
+        "visibleTargets": 1,
+        "threatKnown": true,
+        "imminentThreat": false,
+        "observedKarma": 2.0964894827886402,
+        "observedImpact": "13.5 / 13.5",
+        "released": false,
+        "active": false
+      },
+      "native_elapsed": 100,
+      "entry_mana": 100,
+      "_console_line": 8180
+    },
+    "home_absent_player_result": [
+      {
+        "home_chunks": [
+          3544718113252471
+        ],
+        "attempt": "4c21323c-e479-4edd-8b37-b0d2b34e9739",
+        "owner": "b8ff7bb9-c3a7-4bca-9285-329b84dd4494",
+        "held_native_tickets_after_return": 0,
+        "declared_start": {
+          "armor": "none",
+          "automatic_each_stat": 40,
+          "level": 40,
+          "initial_mana": 11000,
+          "start": "PILOT40",
+          "allocated_intelligence": 60,
+          "initial_skill_points": 120,
+          "historical_native_license": "E",
+          "remaining_points": 7,
+          "scope": "synthetic_prior_job_component_not_earned_campaign",
+          "initial_gold": 0,
+          "allocated_vitality": 53
+        },
+        "new_chunk_loads": 0,
+        "relogin_recovery": false,
+        "scope": "Prepared historical Job holder; original native home retention/unload/return only, no earned campaign or victory.",
+        "original_saved_chunk_loads": 0,
+        "_console_line": 31151
+      }
+    ],
+    "unpaid_fatal_rejected": {
+      "scope": "Prepared historical native Job holder; actual Last Judge admission/combat/return mechanisms only. No earned first-Job or four-trial campaign claim.",
+      "attempt": "914436e0-c8da-4caa-80fd-c7e0861c8da6",
+      "case": "UNPAID_FATAL",
+      "owner": "611cabae-844b-4110-99f2-303389785d4c",
+      "actual_native_death_events": 1,
+      "declared_start": {
+        "armor": "native_unenchanted_diamond_before_admission",
+        "automatic_each_stat": 150,
+        "level": 150,
+        "initial_mana": 19000,
+        "start": "ENDGAME_COMPONENT",
+        "allocated_intelligence": 30,
+        "initial_skill_points": 450,
+        "historical_native_license": "E",
+        "remaining_points": 390,
+        "scope": "synthetic_prior_job_component_not_earned_campaign",
+        "initial_gold": 0,
+        "allocated_vitality": 30
+      },
+      "actual_prior_paid_hit": true,
+      "canceled_native_deaths": 0,
+      "stage": "NONE",
+      "return_receipt": "654ca30f-6033-4f52-b634-50b7cbd79ab7",
+      "_console_line": 27685
+    }
+  },
+  "limitations": [
+    "The final original inventory has 28 passes and 4 failures and is not accepted.",
+    "This run tests the exact 61e9fb3/80e4ee81 source, equivalent to local 011c998. Later Home, Gate, steering, Eye and JOIN diagnostic changes are not qualified by this run.",
+    "Both positive completion cases reach a complete paid portfolio but fail before the required qualifying native boss clear and completion. Complete, Beyond and Divine are not established.",
+    "The new failed negative case never reaches original combat or earns Partial; its final assertion cannot diagnose the negative mechanic itself.",
+    "The source-confirmed Bone branch at the clear stall does not establish the native refusal reason. Original feedback or source-owned denial evidence is needed before choosing a correction.",
+    "Passing Eye and charge cases in this completed run do not erase the earlier eef failures or prove that intermittent cross-case lifecycle causes have been fixed.",
+    "Historical native Job/class/claim/certificate and starting statistics are explicitly supplied. This does not qualify first Job, a naturally earned complete campaign, equal-development balance or rendered ordinary Survival play.",
+    "No source was modified and no native process or Gradle task was launched during this review."
+  ]
+}

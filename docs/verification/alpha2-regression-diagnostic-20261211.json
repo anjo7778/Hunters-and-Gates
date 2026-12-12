@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "record_kind": "source_bound_original_native_diagnostic_subset",
+  "status": "passed_diagnostic_subset",
+  "recorded_date": "2026-12-11",
+  "source_commit": "011c998037258a9abdfec9386b41f839f15cb948",
+  "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "source_and_original_evidence_unchanged": true,
+  "scope": {
+    "full_suite_qualified": false,
+    "alpha2_profile_qualified": false,
+    "campaign_qualified": false,
+    "release_qualified": false,
+    "source_visible_original_case_count": 1291,
+    "native_registry_selections": [
+      {
+        "selected": 7,
+        "registered": 1291
+      }
+    ],
+    "selected_case_count": 7
+  },
+  "host": {
+    "kind": "temporary_outside_git",
+    "path": "/workspace/scratch/ddc033a4d03e/alpha2_regression_diagnostic.py",
+    "sha256": "b1a9c01c75e09c4c050d95ec3b247298db53afbe9478b748146be350d221d8b5",
+    "runtime_flags": [
+      "-PfullPackRuntime=true"
+    ],
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx1536m",
+      "-Dorg.gradle.parallel=false",
+      "-PfullPackRuntime=true",
+      "-PgameTestFilter=^(?:compressedcapsexposeexactlegacyprerequisiteswithoutchangingearnedstate|huntersgates:family_npc_wind|movementretriesreacquirethevalidtrialtargetandreallycast|normalnativeaidealsrealdamagetoitsdrawnopponent|rangerclassslipstreamfollowsfreshnativemovementandpaysonce|rangerslipstreamrejectsstaleorforeignnativeintentwithoutpayment|sansmenureadoutpreservesnativestateandmatchesactualprofilepayments)$",
+      ":verifyPinnedDependencies",
+      ":verifyGameTestRuntimeIsolation",
+      ":runGameTestServer"
+    ],
+    "timeout_seconds": 1800,
+    "minimum_free_bytes": 4294967296,
+    "initial_free_bytes": 4522221568,
+    "final_free_bytes": 4495106048,
+    "fresh_owned_runtime": true,
+    "prior_runtime_preserved_and_restored": true
+  },
+  "original_native_evidence": {
+    "directory": "addon/build/alpha2-regression-diagnostics/20261211T234350206364Z-069d872b",
+    "native_process_exit": 0,
+    "result_sha256": "2bb44ff75b64d6f8b74f59754aec2a88643a9200c34a6476cdb87572d028bd00",
+    "prepared_sha256": "98beee7eea481f522bb6f7de0c31f7e20e909d1dfce63fbc8deb1b56a5b640e0",
+    "source_input_hash_count": 3725,
+    "xml": {
+      "path": "addon/build/alpha2-regression-diagnostics/20261211T234350206364Z-069d872b/runtime/gametest-results.xml",
+      "sha256": "df4f5be315aa42d783015ed4291d8db532f123d289e7d8191ef61076ff106fd2",
+      "bytes": 1040,
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "console": {
+      "path": "addon/build/alpha2-regression-diagnostics/20261211T234350206364Z-069d872b/console.original.log",
+      "sha256": "b9815d4618a716a7e56568e5ffe512657b77d57db92ded060e5d6a0955d54f58",
+      "bytes": 71901
+    },
+    "family_evidence": {
+      "path": "addon/build/alpha2-regression-diagnostics/20261211T234350206364Z-069d872b/runtime/family-evidence.json",
+      "sha256": "5c94f9d6316ab561d5580f8c4b28728241a4869be23111de432b63bee60ed190"
+    }
+  },
+  "cases": [
+    {
+      "name": "compressedcapsexposeexactlegacyprerequisiteswithoutchangingearnedstate",
+      "template": "huntersgates:formation_arena",
+      "status": "passed",
+      "time_seconds": 0.203
+    },
+    {
+      "name": "huntersgates:family_npc_wind",
+      "template": "huntersgates:formation_arena",
+      "status": "passed",
+      "time_seconds": 0.522
+    },
+    {
+      "name": "movementretriesreacquirethevalidtrialtargetandreallycast",
+      "template": "huntersgates:formation_arena",
+      "status": "passed",
+      "time_seconds": 0.831
+    },
+    {
+      "name": "normalnativeaidealsrealdamagetoitsdrawnopponent",
+      "template": "huntersgates:empty",
+      "status": "passed",
+      "time_seconds": 1.115
+    },
+    {
+      "name": "rangerclassslipstreamfollowsfreshnativemovementandpaysonce",
+      "template": "huntersgates:retreat_lane",
+      "status": "passed",
+      "time_seconds": 0.029
+    },
+    {
+      "name": "rangerslipstreamrejectsstaleorforeignnativeintentwithoutpayment",
+      "template": "huntersgates:retreat_lane",
+      "status": "passed",
+      "time_seconds": 0.029
+    },
+    {
+      "name": "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments",
+      "template": "huntersgates:formation_arena",
+      "status": "passed",
+      "time_seconds": 0.357
+    }
+  ],
+  "preserved_failing_baseline": {
+    "source_tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+    "full_original_case_count": 1291,
+    "artifact_id": 16580188767,
+    "artifact_filename": "eef920d-native-class-regressions.original.zip",
+    "artifact_sha256": "82fd7911730551508805ce63c0a89795ed69cb66d33aa504900d00a108955eef",
+    "xml_filename": "eef920d-full-class-1291.original.xml",
+    "xml_sha256": "35d776d264db6d787ee2453f5c33c422953f542068503e6d4c7b28149cfe0e6f",
+    "failed_case_names": [
+      "compressedcapsexposeexactlegacyprerequisiteswithoutchangingearnedstate",
+      "huntersgates:family_npc_wind",
+      "normalnativeaidealsrealdamagetoitsdrawnopponent",
+      "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments"
+    ],
+    "superseded_or_erased": false
+  },
+  "observations": [
+    "Every selected case retains its original identity and template. The six annotated cases retain their original native annotations, batches and timeouts; the FamilyKit generated case source/deadline owner is unchanged from the original CI tree.",
+    "The actual native registry retained 1291 registered cases and selected exactly seven. Source preflight resolved all 1291 original identities and hashed 3725 native inputs; raw per-file hashes are retained in prepared.json and result.json.",
+    "Wind completed both wind_1 and wind_2 in this isolated diagnostic. Its refusal-only before/after movement-token diagnostic was not emitted, so this result does not establish the cause or correction of the original full-suite Wind failure.",
+    "The temporary host did not change native case assertions, case deadlines, resources, payment, movement intent or geometry."
+  ],
+  "limitations": [
+    "Seven selected original regressions passed; the other 1284 original cases did not execute in this run. This is not a full-suite pass.",
+    "This uses the original full-pack regression runtime, not the separately configured Alpha2 profile or a naturally earned campaign.",
+    "The earlier authenticated full-suite failures remain preserved. Isolated Wind success alone does not prove batch interference, a production repair or deterministic reliability."
+  ]
+}

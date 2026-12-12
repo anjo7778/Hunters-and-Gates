@@ -28,6 +28,17 @@ public final class MonarchCommands {
                 .then(Commands.literal("roster").executes(c -> roster(c.getSource())))
                 .then(Commands.literal("inspect").executes(c -> inspect(c.getSource())))
                 .then(Commands.literal("development").executes(c -> development(c.getSource())))
+                .then(Commands.literal("authority").executes(c -> authority(c.getSource()))
+                        .then(Commands.literal("status").executes(c -> authority(c.getSource())))
+                        .then(Commands.literal("expedition").executes(c -> beginAuthority(c.getSource(),com.huntersandgates.policy.MonarchAuthorityJourney.Kind.DISCOVERY)))
+                        .then(Commands.literal("attune").executes(c -> beginAuthority(c.getSource(),com.huntersandgates.policy.MonarchAuthorityJourney.Kind.ATTUNEMENT)))
+                        .then(Commands.literal("partial").executes(c -> beginAuthority(c.getSource(),com.huntersandgates.policy.MonarchAuthorityJourney.Kind.PARTIAL)))
+                        .then(Commands.literal("complete").executes(c -> beginAuthority(c.getSource(),com.huntersandgates.policy.MonarchAuthorityJourney.Kind.COMPLETE)))
+                        .then(Commands.literal("divine").executes(c -> beginAuthority(c.getSource(),com.huntersandgates.policy.MonarchAuthorityJourney.Kind.DIVINE)))
+                        .then(Commands.literal("return").executes(c -> {
+                            var result=MonarchAuthorityTrials.leave(c.getSource().getPlayerOrException());
+                            c.getSource().sendSuccess(()->Component.literal(result),false);return 1;
+                        })))
                 .then(Commands.literal("routes").executes(c -> routes(c.getSource()))
                         .then(Commands.literal("select").then(Commands.argument("slot",IntegerArgumentType.integer(1,4))
                                 .executes(c->{
@@ -58,6 +69,14 @@ public final class MonarchCommands {
                                         .executes(c -> change(c.getSource(), r -> r.withCandidateChance(IntegerArgumentType.getInteger(c, "per_million"))))))));
     }
 
+    private static int authority(CommandSourceStack source) throws CommandSyntaxException {
+        for(var line:MonarchAuthorityTrials.status(source.getPlayerOrException()))source.sendSuccess(()->Component.literal(line),false);
+        return 1;
+    }
+    private static int beginAuthority(CommandSourceStack source,com.huntersandgates.policy.MonarchAuthorityJourney.Kind kind) throws CommandSyntaxException {
+        var result=MonarchAuthorityTrials.begin(source.getPlayerOrException(),kind);source.sendSuccess(()->Component.literal(result),false);return 1;
+    }
+
     private static boolean mayEdit(CommandSourceStack source) {
         return source.getEntity() instanceof ServerPlayer player && PowerPolicyServer.canEdit(player);
     }
@@ -79,7 +98,7 @@ public final class MonarchCommands {
         source.sendSuccess(() -> Component.literal(monarch.map(d -> d.name() + " lineage. Native level: " + NativeHunterAccess.level(player)
                 + ". Authority, trial stages and abilities retain their earned requirements.")
                 .orElse("No registered Monarch lineage. Complete the native Job Change requirements and your power's trial before selection.")), false);
-        source.sendSuccess(() -> Component.literal("Use /huntermonarch development, /huntermonarch roster, /huntermonarch selection, /huntermonarch inspect or /huntermonarch world."), false);
+        source.sendSuccess(() -> Component.literal("Use /huntermonarch authority, /huntermonarch development, /huntermonarch roster, /huntermonarch selection, /huntermonarch inspect or /huntermonarch world."), false);
         return 1;
     }
 

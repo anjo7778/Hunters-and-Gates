@@ -1,0 +1,789 @@
+{
+  "schema": 1,
+  "source_commit": "6a8891361dcee2e79316939a3957f4a2dd74489e",
+  "source_tree": "6d78e0d9c7ee22a80c1e79e27d0b7aecd224f7c1",
+  "original_run": "20261212T015519228849Z-eb6ee8ec",
+  "complete_original_inventory": true,
+  "counts": {
+    "total": 4,
+    "passed": 1,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_java_exit": 3,
+  "gradle_launcher_exit": 1,
+  "cases": [
+    {
+      "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "seconds": "9.495",
+      "outcome": "failed",
+      "failure": "(-13423937, -60, 5372581) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=bc0f434f-d41f-4981-b043-b96e4585594e, instance=560db301-f9fd-4da6-a067-a22e6c3490db, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "seconds": "5.329",
+      "outcome": "failed",
+      "failure": "(-13423900, -60, 5372581) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=a66119b1-660a-4117-b919-9b862ac83c1f, instance=1193b328-144d-467e-afaa-9bef77b573fe, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "seconds": "65.721",
+      "outcome": "failed",
+      "failure": "(-13423863, -60, 5372581) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=1f2ce37c-e220-4e63-93c2-250fdf18e823, instance=5a6e03bf-8b43-448c-a9e1-9d2089479fd1, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+    },
+    {
+      "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+      "seconds": "0.033",
+      "outcome": "passed",
+      "failure": null
+    }
+  ],
+  "source_verification": {
+    "all_prepared_worktree_git_hashes_match": true,
+    "count": 33,
+    "capture": "/workspace/scratch/ddc033a4d03e/alpha2-plague-6a88913-retry-source-capture.json"
+  },
+  "combat_observations": [
+    {
+      "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "sample_count": 33,
+      "observation_error": "",
+      "final_pair": [
+        {
+          "age": 651,
+          "native_tick": 851,
+          "world_tick": 851,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "bd3e30ed-c598-42f9-96cd-13bc2281d6f6",
+            "type": "minecraft:player",
+            "world": "sololeveling:dungeon_dimension_s",
+            "position": [
+              37292.76851236834,
+              81.0,
+              36005.9747136947
+            ],
+            "chunk": [
+              2330,
+              2250
+            ],
+            "body_ticks": 650,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "alive": true,
+            "removed": false,
+            "health": 101.210236,
+            "absorption": 0.0,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false,
+            "no_physics": false,
+            "distance_squared_to_actor": 0.0
+          },
+          "selected_original_target": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+          "original_lessons": [
+            {
+              "event": "a6a6a129-5f55-42b9-a8ae-474136e51d1a",
+              "target": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+              "cast": "e692e098-d925-4c85-a36f-560245932297",
+              "ability": "monarch_plague_domain",
+              "mechanic": "INFECTION",
+              "magnitude": 1.0,
+              "mana": 1710,
+              "at": 260,
+              "fatal": false
+            }
+          ],
+          "original_targets": [
+            {
+              "id": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37292.43748183337,
+                81.0,
+                36005.18028470815
+              ],
+              "chunk": [
+                2330,
+                2250
+              ],
+              "body_ticks": 621,
+              "entity_ticking": true,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 122.930626,
+              "absorption": 0.0,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 0.740698629752606
+            },
+            {
+              "id": "6eb263bc-c4ce-4cbd-8727-7e9df60288e7",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37298.5,
+                81.0,
+                36013.5
+              ],
+              "chunk": [
+                2331,
+                2250
+              ],
+              "body_ticks": 0,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 180.5,
+              "absorption": 0.0,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 89.4798844486453
+            }
+          ],
+          "original_paid_casts": 3,
+          "original_paid_mana": 5130,
+          "melee_inputs": 0,
+          "melee_health_decreases": 0,
+          "last_melee_decision": "not_visited",
+          "last_melee_input": {}
+        },
+        {
+          "age": 662,
+          "native_tick": 862,
+          "world_tick": 862,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "bd3e30ed-c598-42f9-96cd-13bc2281d6f6",
+            "type": "minecraft:player",
+            "world": "sololeveling:dungeon_dimension_s",
+            "position": [
+              37292.76851236834,
+              81.0,
+              36005.9747136947
+            ],
+            "chunk": [
+              2330,
+              2250
+            ],
+            "body_ticks": 661,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "alive": true,
+            "removed": false,
+            "health": 101.210236,
+            "absorption": 0.0,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false,
+            "no_physics": false,
+            "distance_squared_to_actor": 0.0
+          },
+          "selected_original_target": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+          "original_lessons": [
+            {
+              "event": "a6a6a129-5f55-42b9-a8ae-474136e51d1a",
+              "target": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+              "cast": "e692e098-d925-4c85-a36f-560245932297",
+              "ability": "monarch_plague_domain",
+              "mechanic": "INFECTION",
+              "magnitude": 1.0,
+              "mana": 1710,
+              "at": 260,
+              "fatal": false
+            }
+          ],
+          "original_targets": [
+            {
+              "id": "1173903c-302c-4707-9fcd-1f9d0a84135d",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37292.43748183337,
+                81.0,
+                36005.18028470815
+              ],
+              "chunk": [
+                2330,
+                2250
+              ],
+              "body_ticks": 632,
+              "entity_ticking": true,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 122.930626,
+              "absorption": 0.0,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 0.740698629752606
+            },
+            {
+              "id": "6eb263bc-c4ce-4cbd-8727-7e9df60288e7",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37298.5,
+                81.0,
+                36013.5
+              ],
+              "chunk": [
+                2331,
+                2250
+              ],
+              "body_ticks": 0,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 180.5,
+              "absorption": 0.0,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 89.4798844486453
+            }
+          ],
+          "original_paid_casts": 3,
+          "original_paid_mana": 5130,
+          "melee_inputs": 0,
+          "melee_health_decreases": 0,
+          "last_melee_decision": "not_visited",
+          "last_melee_input": {}
+        }
+      ]
+    },
+    {
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "sample_count": 901,
+      "observation_error": "",
+      "final_pair": [
+        {
+          "age": 18011,
+          "native_tick": 34811,
+          "world_tick": 34811,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "b0d11581-83d4-4397-abd9-8a437669855e",
+            "type": "minecraft:player",
+            "world": "sololeveling:dungeon_dimension_s",
+            "position": [
+              37296.76865146747,
+              81.0,
+              36267.96971763673
+            ],
+            "chunk": [
+              2331,
+              2266
+            ],
+            "body_ticks": 18010,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "alive": true,
+            "removed": false,
+            "health": 114.4,
+            "absorption": 0.0,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false,
+            "no_physics": false,
+            "distance_squared_to_actor": 0.0
+          },
+          "selected_original_target": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+          "original_lessons": [
+            {
+              "event": "c7558bb8-b42b-4ee2-b16d-c73460ff1f89",
+              "target": "400f54ab-a87f-44f5-972e-a43f4643e07a",
+              "cast": "4b12e75d-9146-4492-b30e-cd3a00617aa5",
+              "ability": "monarch_plague_domain",
+              "mechanic": "INFECTION",
+              "magnitude": 1.0,
+              "mana": 1710,
+              "at": 16860,
+              "fatal": false
+            },
+            {
+              "event": "b7d54d4d-574f-45f2-9890-75cf7a58ea67",
+              "target": "400f54ab-a87f-44f5-972e-a43f4643e07a",
+              "cast": "64579573-8c8f-4817-9f4c-2fff18801bab",
+              "ability": "monarch_plague_brood",
+              "mechanic": "SUMMON_ASSIST",
+              "magnitude": 5.708669662475586,
+              "mana": 1710,
+              "at": 17260,
+              "fatal": false
+            }
+          ],
+          "original_targets": [
+            {
+              "id": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37295.908207933244,
+                81.0,
+                36266.74710331236
+              ],
+              "chunk": [
+                2330,
+                2266
+              ],
+              "body_ticks": 654,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 31.092073,
+              "absorption": 0.0,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 2.2351488617615622
+            }
+          ],
+          "original_paid_casts": 96,
+          "original_paid_mana": 164160,
+          "melee_inputs": 396,
+          "melee_health_decreases": 27,
+          "last_melee_decision": "input_spacing",
+          "last_melee_input": {
+            "strength_after": 0.0,
+            "age": 17821,
+            "absorption_before": 0.0,
+            "target": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+            "health_before": 31.092073,
+            "health_after": 31.092073,
+            "absorption_after": 0.0,
+            "strength_before": 0.0
+          }
+        },
+        {
+          "age": 18028,
+          "native_tick": 34828,
+          "world_tick": 34828,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "b0d11581-83d4-4397-abd9-8a437669855e",
+            "type": "minecraft:player",
+            "world": "sololeveling:dungeon_dimension_s",
+            "position": [
+              37296.76865146747,
+              81.0,
+              36267.96971763673
+            ],
+            "chunk": [
+              2331,
+              2266
+            ],
+            "body_ticks": 18027,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "alive": true,
+            "removed": false,
+            "health": 114.4,
+            "absorption": 0.0,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false,
+            "no_physics": false,
+            "distance_squared_to_actor": 0.0
+          },
+          "selected_original_target": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+          "original_lessons": [
+            {
+              "event": "c7558bb8-b42b-4ee2-b16d-c73460ff1f89",
+              "target": "400f54ab-a87f-44f5-972e-a43f4643e07a",
+              "cast": "4b12e75d-9146-4492-b30e-cd3a00617aa5",
+              "ability": "monarch_plague_domain",
+              "mechanic": "INFECTION",
+              "magnitude": 1.0,
+              "mana": 1710,
+              "at": 16860,
+              "fatal": false
+            },
+            {
+              "event": "b7d54d4d-574f-45f2-9890-75cf7a58ea67",
+              "target": "400f54ab-a87f-44f5-972e-a43f4643e07a",
+              "cast": "64579573-8c8f-4817-9f4c-2fff18801bab",
+              "ability": "monarch_plague_brood",
+              "mechanic": "SUMMON_ASSIST",
+              "magnitude": 5.708669662475586,
+              "mana": 1710,
+              "at": 17260,
+              "fatal": false
+            }
+          ],
+          "original_targets": [
+            {
+              "id": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37295.908207933244,
+                81.0,
+                36266.74710331236
+              ],
+              "chunk": [
+                2330,
+                2266
+              ],
+              "body_ticks": 654,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 31.092073,
+              "absorption": 0.0,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 2.2351488617615622
+            }
+          ],
+          "original_paid_casts": 96,
+          "original_paid_mana": 164160,
+          "melee_inputs": 396,
+          "melee_health_decreases": 27,
+          "last_melee_decision": "input_spacing",
+          "last_melee_input": {
+            "strength_after": 0.0,
+            "age": 17821,
+            "absorption_before": 0.0,
+            "target": "f511f0cb-4cc7-42fc-b4db-5eb3c519eb41",
+            "health_before": 31.092073,
+            "health_after": 31.092073,
+            "absorption_after": 0.0,
+            "strength_before": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "sample_count": 33,
+      "observation_error": "",
+      "final_pair": [
+        {
+          "age": 651,
+          "native_tick": 10051,
+          "world_tick": 10051,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "7c18309b-5a2a-4263-b933-e9fc0e138ab9",
+            "type": "minecraft:player",
+            "world": "sololeveling:dungeon_dimension_s",
+            "position": [
+              37296.7965133839,
+              81.0,
+              36520.815411805845
+            ],
+            "chunk": [
+              2331,
+              2282
+            ],
+            "body_ticks": 650,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "alive": true,
+            "removed": false,
+            "health": 114.4,
+            "absorption": 0.0,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false,
+            "no_physics": false,
+            "distance_squared_to_actor": 0.0
+          },
+          "selected_original_target": "667a3833-ef8c-4350-8734-388a93eb18fd",
+          "original_lessons": [
+            {
+              "event": "af548699-44db-42d5-bfb9-6761c14adba0",
+              "target": "667a3833-ef8c-4350-8734-388a93eb18fd",
+              "cast": "50001f6b-6a93-49c9-a0f0-c6836a47fb8f",
+              "ability": "monarch_plague_domain",
+              "mechanic": "INFECTION",
+              "magnitude": 1.0,
+              "mana": 1710,
+              "at": 9460,
+              "fatal": false
+            }
+          ],
+          "original_targets": [
+            {
+              "id": "667a3833-ef8c-4350-8734-388a93eb18fd",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37295.99323721132,
+                81.0,
+                36520.45341108191
+              ],
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 47,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 164.77615,
+              "absorption": 0.0,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 0.7762971335727894
+            },
+            {
+              "id": "9c6e4e5d-506d-4574-b0e1-89233b3c9b70",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37290.5,
+                81.0,
+                36525.5
+              ],
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 19,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 180.5,
+              "absorption": 0.0,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 61.591447342483065
+            }
+          ],
+          "original_paid_casts": 3,
+          "original_paid_mana": 5130,
+          "melee_inputs": 0,
+          "melee_health_decreases": 0,
+          "last_melee_decision": "not_visited",
+          "last_melee_input": {}
+        },
+        {
+          "age": 662,
+          "native_tick": 10062,
+          "world_tick": 10062,
+          "simulation_distance": 0,
+          "view_distance": 0,
+          "actor": {
+            "id": "7c18309b-5a2a-4263-b933-e9fc0e138ab9",
+            "type": "minecraft:player",
+            "world": "sololeveling:dungeon_dimension_s",
+            "position": [
+              37296.7965133839,
+              81.0,
+              36520.815411805845
+            ],
+            "chunk": [
+              2331,
+              2282
+            ],
+            "body_ticks": 661,
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "tracked_exact_body": true,
+            "alive": true,
+            "removed": false,
+            "health": 114.4,
+            "absorption": 0.0,
+            "hurt_time": 0,
+            "invulnerable_time": 0,
+            "native_no_ai": false,
+            "no_physics": false,
+            "distance_squared_to_actor": 0.0
+          },
+          "selected_original_target": "667a3833-ef8c-4350-8734-388a93eb18fd",
+          "original_lessons": [
+            {
+              "event": "af548699-44db-42d5-bfb9-6761c14adba0",
+              "target": "667a3833-ef8c-4350-8734-388a93eb18fd",
+              "cast": "50001f6b-6a93-49c9-a0f0-c6836a47fb8f",
+              "ability": "monarch_plague_domain",
+              "mechanic": "INFECTION",
+              "magnitude": 1.0,
+              "mana": 1710,
+              "at": 9460,
+              "fatal": false
+            }
+          ],
+          "original_targets": [
+            {
+              "id": "667a3833-ef8c-4350-8734-388a93eb18fd",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37295.99323721132,
+                81.0,
+                36520.45341108191
+              ],
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 47,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 164.77615,
+              "absorption": 0.0,
+              "hurt_time": 10,
+              "invulnerable_time": 20,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 0.7762971335727894
+            },
+            {
+              "id": "9c6e4e5d-506d-4574-b0e1-89233b3c9b70",
+              "type": "sololeveling:demon_knight",
+              "world": "sololeveling:dungeon_dimension_s",
+              "position": [
+                37290.5,
+                81.0,
+                36525.5
+              ],
+              "chunk": [
+                2330,
+                2282
+              ],
+              "body_ticks": 19,
+              "entity_ticking": false,
+              "full_chunk_present": true,
+              "tracked_exact_body": true,
+              "alive": true,
+              "removed": false,
+              "health": 180.5,
+              "absorption": 0.0,
+              "hurt_time": 0,
+              "invulnerable_time": 0,
+              "native_no_ai": false,
+              "no_physics": false,
+              "distance_squared_to_actor": 61.591447342483065
+            }
+          ],
+          "original_paid_casts": 3,
+          "original_paid_mana": 5130,
+          "melee_inputs": 0,
+          "melee_health_decreases": 0,
+          "last_melee_decision": "not_visited",
+          "last_melee_input": {}
+        }
+      ]
+    }
+  ],
+  "observed_bootstrap_defect": "Actual native PlayerList simulation_distance and view_distance are both0. Original neighboring guards are FULL/tracked/native-AI-enabled yet entity_ticking=false; in failed controls their body_ticks, hurt_time10 and invulnerable_time20 remain frozen while the original actor advances.",
+  "causal_limit": "This confirms incorrect native GameTest distance initialization and frozen neighboring bodies. It does not establish that every brood failure, attack input, paid-fatal negative, returned Authority stage or GOD continuation will pass after bootstrap correction. The positive original infected target itself still ticks.",
+  "original_files": [
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/prepared.json",
+      "bytes": 6666,
+      "sha256": "ee159516b7e681eb88d109fe298a62e29131e25dcdf178c2cb5fe3038e1bde57"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/result.json",
+      "bytes": 6854,
+      "sha256": "dd4f86e49f8ba231b72ac5d6afa6f5a6988603c541f6f69ad3a424184b7b881c"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/console.original.log",
+      "bytes": 331170,
+      "sha256": "ca914dda6acbd42de7bd33f1dd69db18ae14364a5c492faf8fccb8f3064ee157"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime/gametest-results.xml",
+      "bytes": 1963,
+      "sha256": "09003c4f77d5f0a6860ff1bee6402d5f0984193d0e8b030f3c8f4b22569746db"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-plague-6a88913-retry-source-capture.json",
+      "bytes": 12881,
+      "sha256": "b9c822cb03be813e98338d46be9d35445c03d1ba212a0c91f446b2c745b16afe"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-6a88913-retry.original.log",
+      "bytes": 505,
+      "sha256": "11d1e5cf5cbea56a41a004d37446a93e11644396ddbda3a5775cecd25ae205f0"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-6a88913-retry-resource.original.json",
+      "bytes": 2178,
+      "sha256": "a0119011b8cbfbb49312621533457f5abf27385af220f33c186f36dad01a89ae"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-6a88913-retry-native-vmargs.original.txt",
+      "bytes": 3000,
+      "sha256": "4bebdf2451bd7843f7429c31286ebfcea8017001845b76fc998931036be47c38"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime/server.properties",
+      "bytes": 1386,
+      "sha256": "6659cf1fd2db1b7342f1b2576d3fdc0235ce8a9f56b8d9a1e38811025f30c1f1"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+      "bytes": 72543,
+      "sha256": "9600e3f1c3e9e8d7c8663c5fafe55187985d8cd3ba65f421474f8c19502e79a4"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+      "bytes": 78078,
+      "sha256": "e0ced3306f16beab6cd6d2a4a74f51dd65272c5f0eb10dfbfa2b3647554c7590"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal.original.json",
+      "bytes": 71020,
+      "sha256": "d9df12b2eed678073de6f5aadd9e735fa08f6ad36a15eaa5082cc11142ee35b5"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T015519228849Z-eb6ee8ec/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "bytes": 7639,
+      "sha256": "184c5bf4b5b653e0991b01ab772cb28338a624ea15ed8e866fb0b2da731d5283"
+    }
+  ],
+  "natural_first_job_qualified": false,
+  "rendered_survival_qualified": false,
+  "returned_authority_qualified": false,
+  "god_continuation_qualified": false
+}

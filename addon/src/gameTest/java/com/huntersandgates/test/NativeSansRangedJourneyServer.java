@@ -92,6 +92,16 @@ public final class NativeSansRangedJourneyServer {
         row.put("source",damage.getEntity()==null?"none":damage.getEntity().getType().toString()+":"+damage.getEntity().getUUID());
         row.put("direct",damage.getDirectEntity()==null?"none":damage.getDirectEntity().getType().toString()+":"+damage.getDirectEntity().getUUID());
         row.put("bone_cast_native_tick",s.boneNativeTick);row.put("bone_observed_paid_facts",s.boneFacts.size());row.put("health_before",victim.getHealth());row.put("actual_position",victim.position());
+        if(s.jobJourney!=null&&victim==s.player.p){
+            // Original incoming attempt, not a confirmed damage fact. Preserve
+            // its exact existing defensive bookkeeping and actual facing now,
+            // rather than inferring these from a later twenty-tick sample.
+            row.put("actual_owner_look",victim.getLookAngle());
+            if(damage.getEntity()!=null){row.put("actual_attacker_position_at_incoming",damage.getEntity().position());row.put("actual_attacker_velocity_at_incoming",damage.getEntity().getDeltaMovement());}
+            if(damage.getDirectEntity()!=null)row.put("actual_direct_position_at_incoming",damage.getDirectEntity().position());
+            try{runtimeObservation(s.player.p).ifPresent(observation->row.put("actual_existing_ranged_runtime_at_incoming",observation));}
+            catch(ReflectiveOperationException unavailable){row.put("existing_runtime_diagnostic_unavailable",unavailable.toString());}
+        }
         row.put("stack",StackWalker.getInstance().walk(frames->frames.limit(36).map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList()));
         s.damageTraces.add(row);
     }
@@ -667,6 +677,22 @@ public final class NativeSansRangedJourneyServer {
                 existing.frame().ifPresent(frame->s.report.put("native_job_last_actual_gaster_source",Map.of("native_tick",s.server.getTickCount(),"actual_source",existing.getUUID(),
                         "actual_source_position",existing.position(),"actual_owner_position",p.position(),"actual_saved_mode",RangedPreferencesStore.read(p).preferences().orElseThrow().gaster().persistence().name(),
                         "actual_persistent",existing.persistent(),"actual_paused",existing.paused(),"actual_source_age",existing.controllerAge(),"actual_frame",frame)));
+                var runtime=RangedCombatRuntime.current(p).orElseThrow();runtime.capacity().tick(s.server.getTickCount());
+                var occupied=runtime.capacity().occupied();var earned=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans"));
+                if(existing.persistent()&&!existing.paused()&&ticks%20==0&&occupied.blasters()<earned.blasterPoints){
+                    // Keep the original paid group and explicitly request an
+                    // ordinary temporary cast in genuinely spare earned space.
+                    // The root's normal native cooldown/capacity/mana/geometry
+                    // may refuse; this never expands a retained paid lease.
+                    double mana=HunterMana.current(p);long gesture=++sequence;
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Input(s.player.controls.session(),gesture,1,MonarchInputArbiter.Kind.HOLD_BEGIN.ordinal(),gesture)));
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Input(s.player.controls.session(),++sequence,1,MonarchInputArbiter.Kind.HOLD_END.ordinal(),gesture)));
+                    s.report.put("native_job_last_ordinary_spare_capacity_request",Map.of("native_tick",s.server.getTickCount(),"original_persistent_source",existing.getUUID(),
+                            "actual_earned_point_limit",earned.blasterPoints,"actual_occupied_before",occupied,"actual_occupied_after_request",runtime.capacity().occupied(),
+                            "actual_native_mana_before",mana,"actual_native_mana_after",HunterMana.current(p)));
+                }
                 return;
             }
             if(ticks%20!=0)return;long input=++sequence;

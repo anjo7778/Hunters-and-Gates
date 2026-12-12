@@ -91,10 +91,27 @@ def verify_capture_io(result):
                 'Original readback/PNG timing must remain finite and inside the unchanged ninety-second step bound')
     return True
 
+def verify_dodge_setting(result):
+    """A normal preference edit cannot supply learned roots or native resources."""
+    edit=result['automatic_dodge_setting_edit'];before,after=edit['actual_before'],edit['actual_after']
+    require(type(before['automaticDodge']) is bool and after['automaticDodge'] is True,'Actual native saved dodge choice required')
+    clicks=edit['actual_native_ui_clicks']
+    require(type(clicks) is int and clicks==(0 if before['automaticDodge'] else 1)
+            and after['revision']==before['revision']+clicks,'Only one acknowledged original UI toggle when disabled is permitted')
+    for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','blasterType'):
+        require(before[field]==after[field],'Dodge preference changed original native custody: '+field)
+    for name in ('before_settings','after_settings','after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline','reopened'):
+        require(result[name]['automaticDodge'] is True,'Original automatic dodge preference must survive all actual actions and native reopen')
+    baseline=result.get('titan_type_edit',{}).get('actual_before',result['before_settings'])
+    for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','blasterType','revision','automaticDodge'):
+        require(baseline[field]==after[field],'The actual pre-type/quantity baseline changed after the acknowledged dodge choice: '+field)
+    return True
+
 def verify(directory,source,marker):
     result=native.read_json(directory/'sans-ranged-client-evidence/result.json')
     require(result['status']=='passed' and result['source']==source and result['owner']==marker['owner'],'Original exact-source client must actually pass')
     require(result['input']==marker and result['gui_scale']==2 and result['framebuffer']==[1280,720] and result['scaled']==[640,360],'Original input and GUI2 profile changed')
+    verify_dodge_setting(result)
     require(result['first_nonce']!=result['reopened_nonce'],'Actual READY nonce must change after normal disconnect/reopen')
     require(result['input_release_client_tick']-result['input_press_client_tick']>=2,'Physical key must span actual client polls')
     require(result.get('input_press_native_screen')=='none','Actual native gameplay must be unobstructed before physical casting; menus cannot be bypassed')
@@ -143,7 +160,7 @@ def verify_gaster_frames(result,marker):
         edit=result['titan_type_edit'];before,after=edit['actual_before'],edit['actual_after']
         require(type(edit['actual_native_ui_clicks']) is int and 0<=edit['actual_native_ui_clicks']<=3 and after['revision']==before['revision']+edit['actual_native_ui_clicks'],
                 'Every native Titan type edit must receive its real original revision')
-        for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity'):
+        for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','automaticDodge'):
             require(before[field]==after[field],'Native Titan type setting changed custody: '+field)
         require(edit['actual_native_type']=='TITAN' and after['blasterType']=='TITAN','Actual acknowledged native Titan selection required')
     for name,phase in (('gaster-charging','CHARGING'),('gaster-firing','FIRING')):

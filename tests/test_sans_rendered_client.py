@@ -173,7 +173,7 @@ class OriginalTitanVisualControls(unittest.TestCase):
     """Synthetic negative schema controls only; never Titan gameplay or images."""
     def fixture(self,titan=True):
         variant='titan' if titan else 'standard';kind='TITAN' if titan else 'STANDARD';charge=24 if titan else 8
-        prior=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Gaster,',quantity=1,revision=13,blasterType='STANDARD')
+        prior=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Gaster,',quantity=1,revision=13,blasterType='STANDARD',automaticDodge=True)
         after=copy.deepcopy(prior);after['revision']=14;after['blasterType']='TITAN'
         marker=dict(visual_variant=variant,native_development='advanced' if titan else 'beginner',original_native_titan_entry_price=116)
         result=dict(visual_variant=variant,receipts=[dict(paid=116 if titan else 39)],captures={},
@@ -210,5 +210,38 @@ class OriginalTitanVisualControls(unittest.TestCase):
     def test_unbounded_native_type_cycle_is_rejected(self):self.reject(lambda r,m:r['titan_type_edit'].update(actual_native_ui_clicks=5))
     def test_boolean_cannot_be_a_native_click_count(self):self.reject(lambda r,m:r['titan_type_edit'].update(actual_native_ui_clicks=True))
     def test_actual_saved_type_must_also_be_titan(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(blasterType='STANDARD'))
+    def test_type_selection_cannot_change_dodge_preference(self):self.reject(lambda r,m:r['titan_type_edit']['actual_after'].update(automaticDodge=False))
+
+class OriginalDodgeSettingControls(unittest.TestCase):
+    """Synthetic custody controls only; no native edit, grant or gameplay."""
+    def fixture(self,enabled=False,titan=False):
+        before=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,
+                    learned='.Gaster,Emergency,',quantity=0,revision=21,blasterType='AUTO',automaticDodge=enabled)
+        after=copy.deepcopy(before);after.update(automaticDodge=True,revision=21+(0 if enabled else 1))
+        data=dict(automatic_dodge_setting_edit=dict(actual_before=before,actual_after=after,actual_native_ui_clicks=0 if enabled else 1))
+        for name in ('before_settings','after_settings','after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline','reopened'):
+            data[name]=copy.deepcopy(after)
+        if titan:
+            data['titan_type_edit']=dict(actual_before=copy.deepcopy(after));data['before_settings'].update(revision=after['revision']+2,blasterType='TITAN')
+        return data
+    def reject(self,change):
+        data=self.fixture();change(data)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_dodge_setting(data)
+    def test_disabled_original_choice_needs_one_acknowledged_click(self):self.assertTrue(rendered.verify_dodge_setting(self.fixture()))
+    def test_enabled_original_choice_needs_no_click(self):self.assertTrue(rendered.verify_dodge_setting(self.fixture(True)))
+    def test_titan_baseline_precedes_its_separate_native_type_edit(self):self.assertTrue(rendered.verify_dodge_setting(self.fixture(titan=True)))
+    def test_missing_choice_evidence_is_rejected(self):self.reject(lambda d:d.pop('automatic_dodge_setting_edit'))
+    def test_unacknowledged_choice_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(revision=21))
+    def test_extra_toggle_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit'].update(actual_native_ui_clicks=2))
+    def test_boolean_click_count_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit'].update(actual_native_ui_clicks=True))
+    def test_disabled_choice_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(automaticDodge=False))
+    def test_mana_grant_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(mana=12000))
+    def test_root_grant_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(learned='.Unearned,'))
+    def test_points_grant_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(points=99))
+    def test_body_substitution_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(body=43))
+    def test_quantity_edit_in_choice_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(quantity=1))
+    def test_unrelated_type_edit_is_rejected(self):self.reject(lambda d:d['automatic_dodge_setting_edit']['actual_after'].update(blasterType='TITAN'))
+    def test_stale_pre_quantity_baseline_is_rejected(self):self.reject(lambda d:d['before_settings'].update(revision=21))
+    def test_native_reopen_must_preserve_enabled_choice(self):self.reject(lambda d:d['reopened'].update(automaticDodge=False))
 
 if __name__=='__main__':unittest.main()

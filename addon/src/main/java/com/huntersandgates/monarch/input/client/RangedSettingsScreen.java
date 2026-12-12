@@ -41,13 +41,20 @@ public final class RangedSettingsScreen extends Screen {
     private void wheel(RangedWheelFields field){
         int y=row(text("field."+field.name().toLowerCase(Locale.ROOT)));int x=left+panel/2;
         var b=button(Component.literal(readable(field.label(field.selected(saved)))),x,y,panel/2-8,()->save(field.ordinal(),(field.selected(saved)+1)%field.size()));b.active=waiting<0;
+        if(field==RangedWheelFields.BONES)b.setTooltip(Tooltip.create(text("help.bones")));
+        if(field==RangedWheelFields.GRAVITY)b.setTooltip(Tooltip.create(text("help.gravity")));
     }
     private void manual(RangedManualFields field){
         int y=row(text("field."+field.name().toLowerCase(Locale.ROOT))),x=left+panel/2;
         if(field.selection()){
-            var b=button(Component.literal(readable(field.text(saved))),x,y,panel/2-8,()->save(field.wireId(),(field.selected(saved)+1)%field.choiceCount()));b.active=waiting<0;return;
+            var b=button(Component.literal(readable(field.text(saved))),x,y,panel/2-8,()->save(field.wireId(),(field.selected(saved)+1)%field.choiceCount()));b.active=waiting<0;
+            if(field==RangedManualFields.BLASTER_TYPE)b.setTooltip(Tooltip.create(text("help.blaster_type")));
+            if(field==RangedManualFields.BONE_SIZE)b.setTooltip(Tooltip.create(text("help.bone_size")));
+            if(field==RangedManualFields.BONE_COLOR)b.setTooltip(Tooltip.create(text("help.bone_color")));
+            return;
         }
         var box=addRenderableWidget(new EditBox(font,x,y,panel/2-67,20,text("field."+field.name().toLowerCase(Locale.ROOT))));box.setMaxLength(32);box.setValue(field.text(saved));box.setEditable(waiting<0);
+        if(field==RangedManualFields.BLASTER_QUANTITY)box.setTooltip(Tooltip.create(text("help.blaster_quantity")));
         var b=button(text("save"),left+panel-63,y,55,()->{
             try{save(field.wireId(),field.parse(box.getValue()));}
             catch(IllegalArgumentException invalid){notice="invalid";}

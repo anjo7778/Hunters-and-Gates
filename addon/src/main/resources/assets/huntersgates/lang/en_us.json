@@ -693,5 +693,11 @@
   "gui.huntersgates.sans.settings.field.gravity_duration": "Gravity duration",
   "gui.huntersgates.sans.settings.field.spending": "Spending strategy",
   "gui.huntersgates.sans.settings.field.reserve": "Emergency reserve",
-  "gui.huntersgates.sans.settings.field.automatic_dodge": "Automatic dodge"
+  "gui.huntersgates.sans.settings.field.automatic_dodge": "Automatic dodge",
+  "gui.huntersgates.sans.settings.help.blaster_type": "Titan requires Advanced Sans mastery and uses 3 capacity points. Raising your level alone does not grant mastery.",
+  "gui.huntersgates.sans.settings.help.blaster_quantity": "0 = Automatic. Other values request an exact number of blasters. One Titan counts as one blaster and uses 3 capacity points.",
+  "gui.huntersgates.sans.settings.help.bone_color": "White damages on contact; blue checks actual movement; orange checks stillness. Blue and orange require completed Job Change.",
+  "gui.huntersgates.sans.settings.help.bone_size": "Heavy: Advanced Sans mastery, 3 capacity points. Colossal: Expert Sans mastery (Master combat stage), 8 capacity points.",
+  "gui.huntersgates.sans.settings.help.bones": "Barrage: Beginner mastery. Eruption and Wave: Intermediate. Prison and Orbit: Advanced. Adaptive chooses among unlocked patterns.",
+  "gui.huntersgates.sans.settings.help.gravity": "Choose Well, Crush, Repulsion or directional Grip. The saved action is deliberate; target resistance, fatigue, capacity and mana still apply."
 }

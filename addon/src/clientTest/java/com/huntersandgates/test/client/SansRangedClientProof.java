@@ -78,10 +78,12 @@ public final class SansRangedClientProof {
     private int titanTypeClicks;
     private long originalTitanPrice;
     private Sample titanTypeBefore;
+    private Sample dodgeSettingBefore;
+    private int dodgeSettingClicks;
     private NativeCastCommits.Subscription subscription;
     private record Step(String name,BooleanSupplier action){}
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
-                          double level,double job,double points,String learned,long revision,int quantity,String blasterType){}
+                          double level,double job,double points,String learned,long revision,int quantity,String blasterType,boolean automaticDodge){}
 
     public SansRangedClientProof(){
         try{
@@ -137,7 +139,7 @@ public final class SansRangedClientProof {
         var nativeState=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
         return new Sample(p.getUUID(),System.identityHashCode(p),p.tickCount,HunterMana.current(p),HunterMana.maximum(p),FamilyConstructs.count(p),
-                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity(),preferences.gaster().type().name());
+                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity(),preferences.gaster().type().name(),preferences.automaticDodge());
     }
     private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
     private boolean settingsOpened(){
@@ -233,6 +235,31 @@ public final class SansRangedClientProof {
         server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
         action("request production settings by normal client command",()->{menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("production settings visible",this::settingsOpened);
+        server("observe original custody before optional automatic dodge choice",p->{dodgeSettingBefore=sample(p);return true;});
+        action("open original Resources page for automatic dodge choice",()->tab(3));
+        waitFor("actual Resources page selected",()->{screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.get(3).active&&buttons.getFirst().active;});
+        waitFor("enable automatic dodge through original native button only when disabled",()->{
+            screen();var choices=preferences();if(choices==null)return false;
+            if(choices.automaticDodge())return choices.revision()==dodgeSettingBefore.revision()+dodgeSettingClicks;
+            if(choices.revision()!=dodgeSettingBefore.revision()+dodgeSettingClicks||dodgeSettingClicks!=0)return false;
+            var reserve=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).findFirst().orElseThrow();
+            var button=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                    .filter(b->b.getY()==reserve.getY()+23&&b.getX()==reserve.getX()).findFirst().orElseThrow();
+            if(!button.active)return false;click(button);dodgeSettingClicks++;return false;
+        });
+        server("original dodge choice preserves resources skills and progression",p->{
+            var actual=sample(p);evidence.put("automatic_dodge_setting_edit",Map.of("actual_before",dodgeSettingBefore,"actual_after",actual,"actual_native_ui_clicks",dodgeSettingClicks));
+            require(actual.automaticDodge()&&actual.revision()==dodgeSettingBefore.revision()+dodgeSettingClicks
+                    &&dodgeSettingClicks==(dodgeSettingBefore.automaticDodge()?0:1)
+                    &&actual.owner().equals(dodgeSettingBefore.owner())&&actual.body()==dodgeSettingBefore.body()
+                    &&actual.mana()==dodgeSettingBefore.mana()&&actual.maximum()==dodgeSettingBefore.maximum()&&actual.sources()==dodgeSettingBefore.sources()
+                    &&actual.level()==dodgeSettingBefore.level()&&actual.job()==dodgeSettingBefore.job()&&actual.points()==dodgeSettingBefore.points()
+                    &&actual.learned().equals(dodgeSettingBefore.learned())&&actual.quantity()==dodgeSettingBefore.quantity()&&actual.blasterType().equals(dodgeSettingBefore.blasterType()),
+                    "A native automatic dodge preference cannot grant skills resources or progression");before=actual;return true;
+        });
+        action("return to original Gaster page after dodge choice",()->tab(0));
+        waitFor("actual Gaster page before type and quantity",()->{screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.getFirst().active&&buttons.get(3).active;});
+        action("record original post-dodge quantity baseline",()->beforeSettings=preferences());
         if(titan){
             server("observe original custody before native Titan type edit",p->{titanTypeBefore=sample(p);return true;});
             waitFor("select Titan through actual native type button",()->{

@@ -12,12 +12,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class NativeSansSkillSerializationObservationMixin {
     @Inject(method="syncJobSkills(Lnet/minecraft/world/entity/Entity;)V",at=@At("HEAD"),remap=false,require=1)
     private static void huntersgatesTest$originalBefore(Entity entity,CallbackInfo callback){
-        if(Boolean.getBoolean("huntersgates.sansLevitationJourney")&&entity instanceof ServerPlayer player)
+        if((Boolean.getBoolean("huntersgates.sansLevitationJourney")||Boolean.getBoolean("huntersgates.sansMeleeJourney"))&&entity instanceof ServerPlayer player)
             com.huntersandgates.test.NativeSansRangedJourneyServer.observeOriginalNativeSkillSerializer(player,true);
     }
     @Inject(method="syncJobSkills(Lnet/minecraft/world/entity/Entity;)V",at=@At("RETURN"),remap=false,require=1)
     private static void huntersgatesTest$originalAfter(Entity entity,CallbackInfo callback){
-        if(Boolean.getBoolean("huntersgates.sansLevitationJourney")&&entity instanceof ServerPlayer player)
+        if((Boolean.getBoolean("huntersgates.sansLevitationJourney")||Boolean.getBoolean("huntersgates.sansMeleeJourney"))&&entity instanceof ServerPlayer player)
             com.huntersandgates.test.NativeSansRangedJourneyServer.observeOriginalNativeSkillSerializer(player,false);
     }
 }

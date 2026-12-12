@@ -250,7 +250,9 @@ def verify_native_job_results(output,host):
 def verify_melee_results(output,host):
     rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
     require(host['status']=='passed' and host['development']=='beginner' and host['scenario']=='melee' and len(host['processes'])==3,'Separate actual native melee proof requires three completed original processes')
-    require(len({(r['pid'],r['process_started']) for r in rows})==3 and len({r['owner'] for r in rows})==len({r['world'] for r in rows})==len({r['learned'] for r in rows})==1,'Original owner/world/learned list must persist across separate native melee processes')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3 and len({r['owner'] for r in rows})==len({r['world'] for r in rows})==1,'Original owner/world must persist across separate native melee processes')
+    from verify_sans_melee_raw_custody import verify_raw_processes
+    verify_raw_processes(rows)
     historical=None;enemies=set()
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong original melee process identity/source')

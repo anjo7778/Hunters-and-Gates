@@ -330,6 +330,12 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
                 'post_join_format':'.'+serialized,'saved_format':'.'+serialized,'post_join_skills':skills.copy()}
         for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
             row['learned']='.'+serialized
+            first=dict(owner=row['owner'],body=400+index,world='minecraft:overworld',nativeTick=80,playerTick=0,
+                       learned=serialized if stage=='seed' else '.'+serialized,level=10,job=0,points=7,mana=800,maximum=1100,sources=0,revision=0)
+            joined=dict(first,learned='.'+serialized)
+            saved=dict(joined,nativeTick=180,playerTick=100)
+            row.update(melee_native_before_join=first,melee_original_join_serialization=dict(originalOwner='net.minecraft.server.players.PlayerList.placeNewPlayer',before=first.copy(),after=joined),
+                       melee_original_skill_serializations=[],melee_native_before_save=saved,melee_native_after_save_and_close=saved.copy())
             enemy=str(__import__('uuid').UUID(int=900+index));log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-melee-'+stage).encode());process['log_sha256']=gate.digest(log)
             row.update(melee_actual_defense_tick_phase='BEFORE_WORLD',qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
@@ -349,6 +355,35 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def rejected(self):
         self.base.save()
         with self.assertRaises(ValueError):gate.verify_results(self.output,self.host)
+    def observed_raw_removal(self):
+        row=self.rows['adopted'];raw=row['learned'];a=dict(row['melee_native_before_save'],nativeTick=160,playerTick=80)
+        b=dict(a,learned=raw[1:]);row['melee_original_skill_serializations']=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=a,after=b)]
+        row['melee_native_before_save']['learned']=raw[1:];row['melee_native_after_save_and_close']['learned']=raw[1:]
+        reopened=self.rows['reopened'];reopened['learned']=raw[1:];reopened['melee_native_before_join']['learned']=raw[1:];reopened['melee_original_join_serialization']['before']['learned']=raw[1:]
+        return row
+    def test_observed_native_raw_removal_and_exact_next_load(self):
+        self.observed_raw_removal();self.base.save();self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'melee')
+    def test_unobserved_native_raw_removal_is_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations']=[];self.rejected()
+    def test_formatter_caller_string_is_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations'][0]['originalOwner']='caller';self.rejected()
+    def test_formatter_foreign_body_is_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations'][0]['after']['body']=999;self.rejected()
+    def test_formatter_resource_change_is_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations'][0]['after']['mana']+=1;self.rejected()
+    def test_formatter_skill_grant_is_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations'][0]['after']['learned']+='Foreign,';self.rejected()
+    def test_formatter_skill_reordering_is_rejected(self):
+        row=self.observed_raw_removal();row['melee_original_skill_serializations'][0]['after']['learned']='Hunter Shortcut,Bone Barrage,';self.rejected()
+    def test_formatter_point_change_is_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations'][0]['after']['points']=8;self.rejected()
+    def test_formatter_future_clock_is_rejected(self):
+        row=self.observed_raw_removal();tx=row['melee_original_skill_serializations'][0];tx['before']['nativeTick']=tx['after']['nativeTick']=200;self.rejected()
+    def test_formatter_nonperiodic_player_clock_is_rejected(self):
+        tx=self.observed_raw_removal()['melee_original_skill_serializations'][0];tx['before']['playerTick']=tx['after']['playerTick']=79;self.rejected()
+    def test_formatter_multiple_sentinels_are_rejected(self):self.observed_raw_removal()['melee_original_skill_serializations'][0]['before']['learned']='..Foreign,';self.rejected()
+    def test_save_close_raw_change_is_rejected(self):self.rows['adopted']['melee_native_after_save_and_close']['learned']='foreign';self.rejected()
+    def test_next_load_cannot_normalize_predecessor_bytes(self):
+        self.observed_raw_removal();self.rows['reopened']['melee_native_before_join']['learned']=self.rows['seed']['learned'];self.rejected()
+    def test_missing_actual_join_evidence_is_rejected(self):self.rows['adopted']['melee_original_join_serialization']['originalOwner']='caller';self.rejected()
+    def test_native_loaded_baseline_cannot_be_replaced_with_later_raw(self):
+        row=self.observed_raw_removal();row['learned']=row['melee_native_before_save']['learned'];self.rejected()
+    def test_replayed_formatter_clock_is_rejected(self):
+        row=self.observed_raw_removal();row['melee_original_skill_serializations']*=2;self.rejected()
     def test_complete_synthetic_melee_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'melee')
     def test_seed_formatting_cannot_come_from_a_caller_string_rewrite(self):self.rows['seed']['native_seed_skill_canonicalization']['original_owner']='caller';self.rejected()
     def test_seed_formatting_cannot_add_or_remove_a_native_skill(self):self.rows['seed']['native_seed_skill_canonicalization']['after_skills'].append('unearned');self.rejected()

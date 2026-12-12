@@ -61,7 +61,7 @@ public final class NativeSansRangedJourneyServer {
     }
     public static void observeOriginalNativeSkillSerializer(ServerPlayer p,boolean before){
         var scenario=active;
-        if(scenario==null||!scenario.levitationRequested||scenario.stage.equals("seed")||scenario.finished||scenario.player==null||scenario.player.p!=p
+        if(scenario==null||!(scenario.levitationRequested||scenario.meleeRequested)||scenario.stage.equals("seed")||scenario.finished||scenario.player==null||scenario.player.p!=p
                 ||!p.server.isSameThread()||p.server.getPlayerList().getPlayer(p.getUUID())!=p)return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(frame->
                 frame.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&frame.getMethodName().equals("syncJobSkills"))))return;
@@ -188,7 +188,7 @@ public final class NativeSansRangedJourneyServer {
             survival();acknowledge();
         }
         void join(){
-            var observed=active!=null&&active.levitationRequested&&active.player==this?nativeSkillSample(p):null;
+            var observed=active!=null&&(active.levitationRequested||active.meleeRequested)&&active.player==this?nativeSkillSample(p):null;
             p.server.getPlayerList().placeNewPlayer(transport,p,cookie);
             if(observed!=null)active.nativeJoinSerialization=new NativeSkillSerialization("net.minecraft.server.players.PlayerList.placeNewPlayer",observed,nativeSkillSample(p));
             joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
@@ -1526,8 +1526,8 @@ public final class NativeSansRangedJourneyServer {
         NativeSkillSerialization nativeJoinSerialization;NativeSkillSample nativeSerializerBefore;int nativeSerializationOverflow;
         boolean originalRawSkillCustody(String baseline,String actual){
             check(nativeSerializationOverflow==0,"Original native serializer observations must remain bounded");
-            report.put("utility_original_skill_serializations",List.copyOf(nativeSkillSerializations));
-            report.put("utility_original_join_serialization",nativeJoinSerialization);
+            report.put((meleeRequested?"melee":"utility")+"_original_skill_serializations",List.copyOf(nativeSkillSerializations));
+            report.put((meleeRequested?"melee":"utility")+"_original_join_serialization",nativeJoinSerialization);
             var p=player.p;
             for(var tx:nativeSkillSerializations){
                 var a=tx.before();var b=tx.after();
@@ -1626,7 +1626,7 @@ public final class NativeSansRangedJourneyServer {
             check(item.is(Items.IRON_SWORD)&&item.getDamageValue()==37&&marker!=null&&marker.copyTag().getUUID("original").equals(owner),"Exact original native item custody must survive");
             if(!jobRequested)check(state(p).JOB==0&&state(p).SkillPoints==7&&state(p).HunterRank==0,"No native job, rank or skill points are granted by migration");
             else check(Double.isFinite(state(p).SkillPoints)&&state(p).SkillPoints>=0&&(state(p).JOB==0||net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()),"Only the actual original native quest/selection owners can advance this native Job Change actor");
-            if(levitationRequested)check(originalRawSkillCustody(learned,state(p).Plist),"Utility raw custody requires exact original load/join/formatter evidence; never normalize or rewrite native skills");
+            if(levitationRequested||meleeRequested)check(originalRawSkillCustody(learned,state(p).Plist),"Raw custody requires exact original load/join/formatter evidence; never normalize or rewrite native skills");
             else if(!learningRequested&&!jobRequested)check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
             else {
                 var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
@@ -1706,7 +1706,7 @@ public final class NativeSansRangedJourneyServer {
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
                 learned=state(p).Plist;report.put("raw_loaded_mana",state(p).MP);report.put("raw_loaded_journal",journal(p).toString());
-                if(levitationRequested)report.put("utility_native_before_join",nativeSkillSample(player.p));
+                if(levitationRequested||meleeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_join",nativeSkillSample(player.p));
                 custody();player.join();if(!jobRequested&&!meleeRequested&&!levitationRequested)player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
@@ -2428,11 +2428,11 @@ public final class NativeSansRangedJourneyServer {
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
             if(stage.equals("seed")&&(meleeRequested||levitationRequested))seedSkillSerialization.put("saved_format",state(player.p).Plist);
             custody();
-            if(levitationRequested)report.put("utility_native_before_save",nativeSkillSample(player.p));
+            if(levitationRequested||meleeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_save",nativeSkillSample(player.p));
             storage(server).save(player.p);player.close();
-            if(levitationRequested){
-                var actual=nativeSkillSample(player.p);report.put("utility_native_after_save_and_close",actual);
-                check(((NativeSkillSample)report.get("utility_native_before_save")).learned().equals(actual.learned()),"Keep exact raw native skill bytes through actual save/close, without replacing the pre-save snapshot");
+            if(levitationRequested||meleeRequested){
+                var actual=nativeSkillSample(player.p);report.put((meleeRequested?"melee":"utility")+"_native_after_save_and_close",actual);
+                check(((NativeSkillSample)report.get((meleeRequested?"melee":"utility")+"_native_before_save")).learned().equals(actual.learned()),"Keep exact raw native skill bytes through actual save/close, without replacing the pre-save snapshot");
             }
             server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
             report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());

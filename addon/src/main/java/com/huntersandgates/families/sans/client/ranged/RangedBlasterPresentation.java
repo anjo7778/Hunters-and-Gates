@@ -92,7 +92,9 @@ public final class RangedBlasterPresentation {
             // Native autonomous animation mode switches on the server's actual
             // beam state; client age cannot cause an unpaid/early fire animation.
             proxy.presentAutonomous(true);
-            float scale=node.kind()==RangedBlasterGeometryPlan.Kind.TITAN?1.5f:.6f;
+            // Rendering and native clearance share the exact kind. The old
+            // raw donor-model scales exceeded the validated skull envelope.
+            float scale=node.kind().modelScale;
             scale*=visibility;
             var offset=node.origin().subtract(source.position());pose.pushPose();pose.translate(offset.x,offset.y,offset.z);
             pose.pushPose();pose.translate(0,-6.5/16*scale,0);pose.scale(scale,scale,scale);

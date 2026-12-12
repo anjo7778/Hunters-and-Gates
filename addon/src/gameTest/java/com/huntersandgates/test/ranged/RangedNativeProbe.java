@@ -83,4 +83,6 @@ final class RangedNativeProbe {
         return (Boolean)call("RangedEyePerception","meleeWarning",new Class<?>[]{net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,double.class,double.class,boolean.class},
                 body.getEyePosition().subtract(owner.getEyePosition()),owner.getLookAngle(),actual,Math.min(48,8+Math.sqrt(actual)),body.isSilent());
     }
+    static boolean consumeMuzzleWork(LivingEntity owner,AABB bounds){return (Boolean)call("RangedWorldWorkBudget","tryUse",new Class<?>[]{LivingEntity.class,AABB.class,int.class},owner,bounds,32);}
+    static String muzzleStatus(com.huntersandgates.families.sans.ranged.RangedBlasterGeometryPlan.Plan plan){return invoke(plan,plan.getClass(),"muzzleStatus",new Class<?>[0]).toString();}
 }

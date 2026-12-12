@@ -177,6 +177,17 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                 boolean started=nextVolley(paidAge);nextVolleyAttempt=paidAge+20;if(isRemoved())return;if(started)age=0;
             }
         }
+        // Recheck the complete skull volume before publishing or firing.
+        // A skipped frame never extends the native lifetime or replays damage.
+        var muzzle=volley.geometry().muzzleStatus();
+        if(muzzle==RangedLoadedSpace.Result.WORK_BUDGET){
+            entityData.set(FRAME,new CompoundTag());
+            // Refusing an unverifiable frame cannot extend a temporary
+            // program's original expiry or occupied capacity.
+            if(!persistent()&&age>=program.expiresAtTick())discard();
+            return;
+        }
+        if(muzzle!=RangedLoadedSpace.Result.CLEAR){discard();return;}
         var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=program.shots();
         for(int i=0;i<shots.size();i++){
             var shot=shots.get(i);if(age!=shot.fireTick()||!emitted.add(i))continue;

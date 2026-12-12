@@ -1,6 +1,7 @@
 package com.huntersandgates.families.sans.client.ranged;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.families.sans.client.music.LocalSoundtrackFile;
 import com.huntersandgates.families.sans.ranged.RangedHudSnapshot;
 import java.io.IOException;
 import java.io.InputStream;
@@ -140,23 +141,18 @@ public final class RangedLocalSoundtrack {
      * this never retains an entire normal-length track in a heap buffer. */
     private static final class LocalStream implements AudioStream {
         private final LocalSound owner;
-        private final Path path;
-        private final long size,modified;
+        private final LocalSoundtrackFile track;
         private JOrbisAudioStream decoded;
         private final AudioFormat format;
         private boolean closed;
         LocalStream(LocalSound owner,String name,double resume)throws IOException{
             this.owner=owner;Path directory=RangedPresentationConfig.audioDirectory();
             if(Files.isSymbolicLink(directory))throw new IOException("Local audio directory must be a real directory");
-            Path root=directory.toRealPath();path=root.resolve(name).normalize();
+            Path root=directory.toRealPath();Path path=root.resolve(name).normalize();
             if(!path.getParent().equals(root)||Files.isSymbolicLink(path)||!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS))
                 throw new IOException("Local OGG file is unavailable");
-            size=Files.size(path);modified=Files.getLastModifiedTime(path,LinkOption.NOFOLLOW_LINKS).toMillis();
-            if(size<1||size>64L*1024*1024)throw new IOException("Local OGG exceeds the streaming bound");
+            track=LocalSoundtrackFile.inspect(path);
             decoded=open();format=decoded.getFormat();
-            if(format.getChannels()<1||format.getChannels()>2||format.getSampleRate()<8000||format.getSampleRate()>192000){
-                close();throw new IOException("Unsupported local OGG audio format");
-            }
             long skip=(long)(Math.max(0,Math.min(1800,resume))*format.getFrameRate())*format.getFrameSize();
             try{
                 while(skip>0&&!owner.cancelled){var block=decoded.read((int)Math.min(65536,skip));if(!block.hasRemaining()){
@@ -165,10 +161,15 @@ public final class RangedLocalSoundtrack {
             }catch(IOException|RuntimeException failure){close();throw failure;}
         }
         private JOrbisAudioStream open()throws IOException{
-            if(Files.isSymbolicLink(path)||Files.size(path)!=size||Files.getLastModifiedTime(path,LinkOption.NOFOLLOW_LINKS).toMillis()!=modified)
-                throw new IOException("Local OGG changed during playback");
-            InputStream input=Files.newInputStream(path,LinkOption.NOFOLLOW_LINKS);
-            try{return new JOrbisAudioStream(input);}catch(IOException|RuntimeException failure){input.close();throw failure;}
+            InputStream input=track.open();
+            try{
+                var opened=new JOrbisAudioStream(input);
+                var actual=opened.getFormat();
+                if(actual.getChannels()!=track.channels()||actual.getSampleRate()!=track.sampleRate()){
+                    opened.close();throw new IOException("Local Vorbis format changed");
+                }
+                return opened;
+            }catch(IOException|RuntimeException failure){input.close();throw failure;}
         }
         @Override public AudioFormat getFormat(){return format;}
         @Override public synchronized ByteBuffer read(int requested)throws IOException{

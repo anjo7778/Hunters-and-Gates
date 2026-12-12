@@ -1,0 +1,61 @@
+package com.huntersandgates.families.sans.ranged;
+import static org.junit.jupiter.api.Assertions.*;
+import net.minecraft.world.phys.Vec3;
+import org.junit.jupiter.api.Test;
+
+final class RangedFlightProgramTest {
+    @Test void idleHoverHasPositiveWorkAndDoesNotCreateVerticalMotion(){
+        var m=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        assertEquals(Vec3.ZERO,m.desired());assertEquals(Vec3.ZERO,m.next());assertEquals(2,m.work());
+    }
+    @Test void nativeAxesYawAndOpposingVerticalInputsRemainDistinct(){
+        var a=RangedFlightProgram.propose(Vec3.ZERO,.08,90,0,1,true,false,false,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        assertTrue(a.desired().x<0&&Math.abs(a.desired().z)<1e-6&&a.desired().y>0);
+        var both=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,0,true,true,false,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        assertEquals(0,both.desired().y);
+        var down=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,0,false,true,false,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        assertTrue(down.desired().y<0);
+    }
+    @Test void diagonalAndSprintAreBoundedAndHigherEarnedDevelopmentIsGradual(){
+        var straight=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,1,false,false,true,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        var diagonal=RangedFlightProgram.propose(Vec3.ZERO,.08,0,1,1,false,false,true,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        assertEquals(straight.desired().length(),diagonal.desired().length(),1e-8);
+        assertEquals(1.5*RangedFlightProgram.speed(RangedDevelopmentLimits.ADVANCED),straight.desired().length(),1e-8);
+        assertTrue(RangedFlightProgram.speed(RangedDevelopmentLimits.BEGINNER)<RangedFlightProgram.speed(RangedDevelopmentLimits.MONARCH));
+        assertTrue(diagonal.work()>=Math.ceil(20*diagonal.desired().length()));
+    }
+    @Test void realIncomingMotionHasBoundedCounterforceAndCannotBecomeFreeWork(){
+        var incoming=new Vec3(.5,-.08,0);
+        var m=RangedFlightProgram.propose(incoming,.08,0,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).orElseThrow();
+        assertEquals(incoming,m.before());assertTrue(m.next().x>0);
+        assertTrue(m.next().subtract(incoming).length()<=.140000001);
+        assertTrue(m.work()>=Math.ceil(20*incoming.length()));
+        assertTrue(RangedFlightProgram.propose(new Vec3(2.01,0,0),.08,0,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
+    }
+    @Test void repeatedOriginalMoveThenGravityOrderDoesNotCreateVerticalDrift(){
+        // Pure arithmetic control of the pinned ordinary-air order only.
+        // No native/client/frame synchronization or physical hover evidence.
+        for(double gravity:new double[]{.04,.08,.12}){
+            var velocity=Vec3.ZERO;double height=0;
+            for(int tick=0;tick<100;tick++){
+                var m=RangedFlightProgram.propose(velocity,gravity,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER).orElseThrow();
+                height+=m.next().y; // original native move precedes gravity
+                velocity=new Vec3(m.next().x,(m.next().y-gravity)*(double).98f,m.next().z);
+                assertEquals(0,height,1e-9);assertTrue(m.work()>=Math.ceil(20*gravity));
+            }
+        }
+    }
+    @Test void strongerActualGravityDoesNotGrantUnboundedCounterforce(){
+        var incoming=new Vec3(0,-.98,0);
+        var m=RangedFlightProgram.propose(incoming,1,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER).orElseThrow();
+        assertTrue(m.next().y<0);assertTrue(m.next().subtract(incoming).length()<=.160000001);assertTrue(m.work()>=20);
+    }
+    @Test void malformedOrUnboundedNativeInputsCannotProduceMotion(){
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,Float.NaN,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,0,2,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
+        assertTrue(RangedFlightProgram.propose(new Vec3(Double.NaN,0,0),.08,0,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,0,false,false,false,null).isEmpty());
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,0,0,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
+        assertTrue(RangedFlightProgram.propose(Vec3.ZERO,Double.NaN,0,0,0,false,false,false,RangedDevelopmentLimits.ADVANCED).isEmpty());
+    }
+}

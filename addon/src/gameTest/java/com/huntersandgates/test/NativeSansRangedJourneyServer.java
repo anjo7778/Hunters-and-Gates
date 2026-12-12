@@ -71,7 +71,7 @@ public final class NativeSansRangedJourneyServer {
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(active==null||active.finished||active.server!=e.getServer())return;
         if(active.jobJourney!=null)return;
-        try{if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+        try{if(active.levitationJourney!=null)active.levitationJourney.tick();else if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
     /** Native tickCount has already advanced at this event. Submit the Job
      * driver's ordinary user packets before world/controller/passive work,
@@ -1340,8 +1340,106 @@ public final class NativeSansRangedJourneyServer {
         }
     }
 
+    /** Original native root/upkeep/custody proof only. Server-side force
+     * observations are NOT real client translation or physical hover proof. */
+    private static final class LevitationJourney {
+        final Scenario s;final ServerPlayer original;final UUID nonce;final String raw;final long initialRevision;
+        final List<Map<String,Object>> roots=new ArrayList<>(),motions=new ArrayList<>(),debits=new ArrayList<>();
+        final Set<UUID> debitEvents=new HashSet<>();NativeCastCommits.Subscription watcher;
+        RangedFlightController source;int ticks,sequence=30000,phase,requestedAt,lastMotionTick=-1;double dismissMana;
+        LevitationJourney(Scenario scenario){
+            s=scenario;original=s.player.p;nonce=s.player.controls.session();raw=state(original).Plist;
+            initialRevision=RangedPreferencesStore.read(original).preferences().orElseThrow().revision();s.custody();
+            check(s.master&&s.levitationRequested&&PowerCombat.eligible(original,PowerFamily.SANS),"Explicit controlled original Sans fixture required");
+            var ability=PowerCatalog.get().abilities().get("sans_soul_levitation");
+            check(HunterSkills.hasLearned(original,ability.name())&&com.huntersandgates.platform.PowerEvolution.canUse(original,ability),"Actual original learned native available levitation root required");
+            check(!RangedCombatRuntime.supportsPaidPersonalFlight(original)&&FamilyConstructs.count(original)==0,"No paid personal force entitlement before actual original root payment");
+            s.report.put("levitation_native_roots",roots);s.report.put("levitation_native_motions",motions);s.report.put("levitation_native_upkeep",debits);
+            s.report.put("levitation_initial",sample());s.report.put("controls_session",nonce.toString());
+            watcher=NativeCastCommits.observe(original,180,receipt->{
+                check(receipt.actorId().equals(original.getUUID())&&receipt.ability()==ability&&receipt.abilityId().equals("sans_soul_levitation")
+                        &&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!receipt.borrowed()&&receipt.paidAmount()>0,
+                        "Only the actual original native player-mana utility root may enter this proof");
+                check(roots.isEmpty(),"Replay cannot fund a duplicate native utility root");
+                roots.add(Map.of("event",receipt.eventId(),"actor",receipt.actorId(),"source_ability",receipt.abilityId(),"actual_paid_mana",receipt.paidAmount(),"native_tick",s.server.getTickCount()));
+            }).orElseThrow();
+        }
+        Map<String,Object> sample(){
+            var p=s.player.p;var result=new LinkedHashMap<String,Object>();
+            result.put("owner",p.getUUID());result.put("body",System.identityHashCode(p));result.put("native_tick",s.server.getTickCount());result.put("player_tick",p.tickCount);
+            result.put("position",p.position());result.put("velocity",p.getDeltaMovement());result.put("mana",HunterMana.current(p));result.put("maximum",HunterMana.maximum(p));
+            result.put("sources",FamilyConstructs.count(p));result.put("level",state(p).Level);result.put("job",state(p).JOB);result.put("points",state(p).SkillPoints);
+            result.put("learned",state(p).Plist);result.put("revision",RangedPreferencesStore.read(p).preferences().orElseThrow().revision());
+            result.put("gravity",p.getGravity());result.put("no_gravity",p.isNoGravity());result.put("no_physics",p.noPhysics);result.put("flying",p.getAbilities().flying);result.put("may_fly",p.mayFly());
+            return result;
+        }
+        void input(MonarchControlPacket.Input request){original.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(request));}
+        MonarchControlPacket.Input tap(){long gesture=++sequence;return new MonarchControlPacket.Input(nonce,sequence,10,MonarchInputArbiter.Kind.TAP.ordinal(),gesture);}
+        void tick()throws Exception{
+            ticks++;check(ticks<180,"Separate native personal utility proof must remain bounded");s.player.acknowledge();var p=s.player.p;
+            check(p==original&&s.ready.current(p)&&p.connection.player==p&&nonce.equals(s.player.controls.session()),"Same real current PlayerList body/connection/controls required");
+            check(p.isAlive()&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.mayFly()&&!p.isInvulnerable()
+                    &&p.getGravity()>0&&p.getGravity()<=1,"Personal paid force must never grant free flight, altered gravity, collision or immunity flags");
+            check(state(p).Level==80&&state(p).JOB==0&&state(p).SkillPoints==7&&state(p).Plist.equals(raw),"Native utility cannot rewrite progression or raw original learned skills");
+            if(phase==0){
+                var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();double bank=HunterMana.current(p);
+                if(preferences.utility()!=RangedPreferences.Utility.LEVITATION){
+                    long gesture=++sequence;input(new MonarchControlPacket.Input(nonce,sequence,10,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture));
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,++sequence,10,gesture,preferences.revision(),RangedWheelFields.UTILITY.ordinal(),RangedPreferences.Utility.LEVITATION.ordinal())));
+                    var actual=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                    check(actual.utility()==RangedPreferences.Utility.LEVITATION&&actual.revision()==preferences.revision()+1,"Original utility wheel must select exactly one real saved choice");
+                    s.report.put("levitation_actual_utility_edits",1);
+                }else s.report.put("levitation_actual_utility_edits",0);
+                check(HunterMana.current(p)==bank&&FamilyConstructs.count(p)==0,"Settings-only native wheel cannot fund or create personal force");phase=1;return;
+            }
+            if(phase==1){
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation")>0)return;
+                s.report.put("levitation_actual_before_root",sample());
+                double bank=HunterMana.current(p);var request=tap();input(request);
+                check(roots.size()==1&&bank-HunterMana.current(p)==((Number)roots.getFirst().get("actual_paid_mana")).doubleValue(),"Exact original root debit must follow actual utility tap");
+                check(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation")>0,"Original native root recovery must remain active");
+                double after=HunterMana.current(p);input(request);
+                check(roots.size()==1&&HunterMana.current(p)==after&&FamilyConstructs.count(p)==1,"Original input sequence replay cannot toggle, duplicate or debit the funded source");
+                s.report.put("levitation_replayed_root_input_rejected",true);s.report.put("levitation_after_root",sample());requestedAt=s.server.getTickCount();phase=2;return;
+            }
+            if(phase==2){
+                var actual=p.serverLevel().getEntitiesOfClass(RangedFlightController.class,p.getBoundingBox().inflate(8),body->body.ownedBy(p)&&body.fundedActive()&&body.leaseValid());
+                check(actual.size()==1&&FamilyConstructs.count(p)==1,"One original paid native personal source must remain owned");
+                if(source==null)source=actual.getFirst();check(actual.getFirst()==source,"A replacement controller cannot inherit original paid custody");
+                var motion=source.lastMotion().orElse(null);if(motion==null)return;
+                if(motion.nativeTick()!=lastMotionTick){check(motions.size()<128,"Bounded original native force samples required");motions.add(Map.of("motion",motion,"owner",sample()));lastMotionTick=motion.nativeTick();}
+                check(motion.work()>0&&motion.work()<=40&&!motion.noGravity()&&!motion.flying()&&!motion.noPhysics()
+                        &&RangedCombatRuntime.supportsPaidPersonalFlight(p),"Original current paid workload alone may support the same recent real body");
+                for(var debit:source.continuingDebits())if(debitEvents.add(debit.event())){
+                    check(debits.size()<32&&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana(),"Original opaque upkeep must be a unique exact positive native debit");
+                    debits.add(Map.of("event",debit.event(),"native_tick",debit.nativeTick(),"actual_paid_mana",debit.paidMana(),"before",debit.beforeMana(),"after",debit.afterMana()));
+                }
+                if(s.server.getTickCount()-requestedAt<26)return;
+                check(!debits.isEmpty()&&motions.size()>=20,"Actual later native upkeep and repeated original force observations required");
+                var debit=source.continuingDebits().getLast();var forgery=new RangedFlightController(RangedFlightRegistration.TYPE.get(),p.level());
+                check(debit.supports(source,motion.work(),s.server.getTickCount())&&!debit.supports(forgery,motion.work(),s.server.getTickCount())
+                        &&!debit.supports(source,41,s.server.getTickCount())&&!debit.supports(source,motion.work(),s.server.getTickCount()+1),"Opaque paid service cannot transfer body, enlarge work or pretend a future native clock");
+                s.report.put("levitation_original_service_forgery_rejected",true);s.report.put("levitation_before_dismiss",sample());
+                var position=p.position();var velocity=p.getDeltaMovement();
+                int nativeRecovery=AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation");
+                double bank=HunterMana.current(p);input(tap());dismissMana=HunterMana.current(p);
+                check(position.equals(p.position())&&velocity.equals(p.getDeltaMovement())&&nativeRecovery==AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation"),
+                        "Dismissing original paid utility cannot teleport, erase current momentum or reset native recovery");
+                s.report.put("levitation_immediate_after_dismiss",sample());s.report.put("levitation_native_recovery_at_dismiss",nativeRecovery);
+                check(bank==dismissMana&&source.isRemoved()&&FamilyConstructs.count(p)==0&&!RangedCombatRuntime.supportsPaidPersonalFlight(p),"Actual native utility toggle retires only this original paid source without refund or extra debit");
+                requestedAt=s.server.getTickCount();phase=3;return;
+            }
+            check(source.isRemoved()&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().manaDemands().isEmpty()
+                    &&!RangedCombatRuntime.supportsPaidPersonalFlight(p)&&HunterMana.current(p)==dismissMana,"Original source cleanup cannot retain demand, force recognition or delayed native debit");
+            if(s.server.getTickCount()-requestedAt<3||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_levitation")>0)return;
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().revision()==initialRevision+((Number)s.report.get("levitation_actual_utility_edits")).longValue(),"Only the original acknowledged settings edit changes revision");
+            s.report.put("levitation_after_cleanup",sample());s.report.put("levitation_original_cleanup_and_recovery",true);
+            s.report.put("levitation_no_real_client_or_hover_claim",true);watcher.close();s.finish();
+        }
+    }
+
     private static final class Scenario {
-        final MinecraftServer server;final int startedNativeTick;final Path directory,world;final String run,source,stage,development;final boolean advanced;final UUID owner;
+        final MinecraftServer server;final int startedNativeTick;final Path directory,world;final String run,source,stage,development;final boolean advanced,master;final UUID owner;
         final Map<String,Object> report=new LinkedHashMap<>();
         final List<Map<String,Object>> damageTraces=new ArrayList<>();int omittedDamageTraces;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
@@ -1356,6 +1454,7 @@ public final class NativeSansRangedJourneyServer {
         final boolean jobRequested=Boolean.getBoolean("huntersgates.sansNativeJobJourney");
         final boolean meleeRequested=Boolean.getBoolean("huntersgates.sansMeleeJourney");MeleeJourney meleeJourney;
         JobJourney jobJourney;
+        final boolean levitationRequested=Boolean.getBoolean("huntersgates.sansLevitationJourney");LevitationJourney levitationJourney;
         Lifecycle lifecycle;
         final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
         boolean retainedPlanningObserved;
@@ -1390,23 +1489,25 @@ public final class NativeSansRangedJourneyServer {
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
-            development=System.getProperty("huntersgates.sansRangedJourneyDevelopment","beginner");check(List.of("beginner","advanced").contains(development),"Explicit controlled development fixture required");advanced=development.equals("advanced");
+            development=System.getProperty("huntersgates.sansRangedJourneyDevelopment","beginner");check(List.of("beginner","advanced","master").contains(development),"Explicit controlled development fixture required");advanced=development.equals("advanced");master=development.equals("master");
+            check(master==levitationRequested,"Controlled Master fixture is exclusive to the personal Sans utility profile");
             check(UUID.fromString(run).toString().equals(run)&&source.matches("[0-9a-f]{40}")&&List.of("seed","adopted","reopened").contains(stage),"Exact native Sans run/source/stage required");
             check(world.getParent().equals(directory)&&world.getFileName().toString().equals("native-world")&&Files.readString(directory.resolve("sans-ranged-journey.marker")).trim().equals(run),"Only this explicitly marked new disposable world is in scope");
             check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
             owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
-            check((lifecycleRequested?1:0)+(gravityRequested?1:0)+(learningRequested?1:0)+(jobRequested?1:0)<=1,"One separate native scenario at a time");
+            check((lifecycleRequested?1:0)+(gravityRequested?1:0)+(learningRequested?1:0)+(jobRequested?1:0)+(levitationRequested?1:0)<=1,"One separate native scenario at a time");
             check(!learningRequested||!advanced,"Learning journey uses ordinary Beginner mastery only");
             check(!jobRequested||!advanced,"Actual native Job Change uses no seeded earned mastery");
             check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
-            report.put("qualification_scenario",meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
+            report.put("qualification_scenario",levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));
-            report.put("development",development);report.put("controlled_mastery_fixture",advanced);
+            report.put("development",development);report.put("controlled_mastery_fixture",advanced||master);
             report.put("scope","Controlled native Sans migration, original saved custody and paid source proof. Advanced variant seeds explicit level50/advanced mastery only in its fresh seed process; NOT earned mastery, Job Change, Authority, trials, rendered or full redesign acceptance.");
+            if(levitationRequested)report.put("scope","Controlled fresh native level80/Expert personal Sans utility fixture, not earned progression, Job, Authority, trial, real-client input or physical hover proof. Actual native root/opaque upkeep/controller/cleanup only; original server connection ticks the player.");
             if(jobRequested)report.put("scope","Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.");
             check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
             prepareArena(server.overworld());report.put("native_source_arena_real_enclosure",true);report.put("native_source_arena_feet_y",ARENA_FEET);
@@ -1433,7 +1534,7 @@ public final class NativeSansRangedJourneyServer {
                 player=new Player(server,owner);var p=player.p;var file=world.resolve("playerdata").resolve(owner+".dat");
                 if(stage.equals("seed")){
                     check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled native class fixture");PowerProfiles.assignForTest(p,PowerFamily.SANS);
-                    var s=state(p);s.Player=true;s.Level=jobRequested?40:advanced?50:10;s.prevLevel=s.Level;s.Intelligence=100;s.Mana=jobRequested?10000:advanced?10000:1000;s.MP=jobRequested?8000:advanced?5000:800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
+                    var s=state(p);s.Player=true;s.Level=jobRequested?40:master?80:advanced?50:10;s.prevLevel=s.Level;s.Intelligence=100;s.Mana=jobRequested?10000:(advanced||master)?10000:1000;s.MP=jobRequested?8000:(advanced||master)?5000:800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
                     if(jobRequested){
                         // Controlled starting level remains explicit, but its
                         // real automatic stats/point budget must come from the
@@ -1471,7 +1572,13 @@ public final class NativeSansRangedJourneyServer {
                         check(RangedPreferencesStore.update(p,preferences.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled original manual Barrage selection");
                     }
                     }
-                    if(meleeRequested){
+                    if(master){
+                        var portfolio=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow();
+                        var fixture=com.huntersandgates.progression.FamilyProgress.BEGINNER.preserveLegacy(com.huntersandgates.policy.PowerMastery.EXPERT,List.of());
+                        check(com.huntersandgates.progression.PowerProgression.updatePlayer(p,portfolio.revision(),portfolio.progress("sans",fixture)),"Explicit fresh controlled Expert fixture; never earned Authority");
+                        HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_soul_levitation").name());
+                    }
+                    if(meleeRequested||levitationRequested){
                         // Both original native APIs own valid serializations:
                         // HunterSkills writes a leading '.', native job-skill
                         // synchronization removes it every40ticks. Observe
@@ -1492,10 +1599,10 @@ public final class NativeSansRangedJourneyServer {
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
                 learned=state(p).Plist;report.put("raw_loaded_mana",state(p).MP);report.put("raw_loaded_journal",journal(p).toString());
-                custody();player.join();if(!jobRequested&&!meleeRequested)player.p.setNoGravity(true);
+                custody();player.join();if(!jobRequested&&!meleeRequested&&!levitationRequested)player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
-                    if(meleeRequested){seedSkillSerialization.put("post_join_format",learned);seedSkillSerialization.put("post_join_skills",List.copyOf(HunterSkills.learned(player.p)));}
+                    if(meleeRequested||levitationRequested){seedSkillSerialization.put("post_join_format",learned);seedSkillSerialization.put("post_join_skills",List.copyOf(HunterSkills.learned(player.p)));}
                     if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
                     check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");return;
                 }
@@ -1528,6 +1635,7 @@ public final class NativeSansRangedJourneyServer {
                 if(player.controls==null||player.controls.status()!=MonarchControlStatePacket.Status.READY||player.controls.session().toString().equals(report.get("controls_session")))return;
                 report.put("replacement_controls_fresh_nonce_before_settings",true);finish();return;
             }
+            if(levitationRequested){if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)levitationJourney=new LevitationJourney(this);return;}
             if(meleeRequested){if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)meleeJourney=new MeleeJourney(this);return;}
             if(jobRequested){jobJourney=new JobJourney(this);return;}
             if(learningRequested){tickLearning();return;}
@@ -2206,11 +2314,11 @@ public final class NativeSansRangedJourneyServer {
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
-            if(!stage.equals("seed")&&!meleeRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
+            if(!stage.equals("seed")&&!meleeRequested&&!levitationRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
                     &&!Boolean.getBoolean("huntersgates.sansGasterLifecycle")&&!Boolean.getBoolean("huntersgates.sansGravityJourney"))manualSettings();
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
-            if(stage.equals("seed")&&meleeRequested)seedSkillSerialization.put("saved_format",state(player.p).Plist);
+            if(stage.equals("seed")&&(meleeRequested||levitationRequested))seedSkillSerialization.put("saved_format",state(player.p).Plist);
             custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
             report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());
             Files.writeString(directory.resolve(stage+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");finished=true;server.halt(false);

@@ -21,7 +21,15 @@ public final class RangedExecutionDefinitions {
             "handler",new JsonPrimitive("sans:ranged_shortcut"),"range",new JsonPrimitive(128),"duration_ticks",new JsonPrimitive(4)));
     public static final PowerCatalog.Step EVASION=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_evasion"),"range",new JsonPrimitive(8),"duration_ticks",new JsonPrimitive(4)));
+    public static final PowerCatalog.Step FLIGHT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_flight"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability flight(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.LEVITATION)
+            throw new IllegalArgumentException("Original registered learned personal levitation alias required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(FLIGHT),original.requiredMastery());
+    }
     static PowerCatalog.Ability evasion(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.AUTOMATIC_EVASION)

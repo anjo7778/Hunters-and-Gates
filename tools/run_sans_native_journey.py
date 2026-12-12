@@ -312,6 +312,9 @@ def verify_melee_results(output,host):
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
 def verify_results(output,host):
+    if host.get('scenario')=='levitation':
+        import verify_sans_personal_levitation as levitation
+        return levitation.verify(output,host)
     for stage in STAGES:
         row=read_json(output/(stage+'-result.json'))
         require(row.get('native_connection_registered') is True and row.get('native_connection_current_listener') is True and row.get('native_actual_player_ticks',0)>=2,'Original native server connection/current listener must actually tick the physical player body in every process')
@@ -410,10 +413,11 @@ def verify_results(output,host):
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job','melee'],default='combat');args=parser.parse_args()
-    require(args.scenario in ('combat','learning','native-job','melee') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced','master'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job','melee','levitation'],default='combat');args=parser.parse_args()
+    require(args.scenario in ('combat','learning','native-job','melee','levitation') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
     require(args.scenario not in ('learning','native-job','melee') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-melee' if args.scenario=='melee' else '-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    require((args.development=='master')==(args.scenario=='levitation'),'Controlled Master fixture is exclusive to original personal Sans utility proof')
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-levitation' if args.scenario=='levitation' else '-melee' if args.scenario=='melee' else '-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
@@ -436,7 +440,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansMeleeJourney='+str(args.scenario=='melee').lower(),'-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansLevitationJourney='+str(args.scenario=='levitation').lower(),'-Dhuntersgates.sansMeleeJourney='+str(args.scenario=='melee').lower(),'-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

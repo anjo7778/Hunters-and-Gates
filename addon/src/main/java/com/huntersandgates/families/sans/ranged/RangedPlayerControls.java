@@ -19,7 +19,7 @@ public final class RangedPlayerControls {
     private record Notice(int tick,String reason){}
     private static final WeakHashMap<ServerPlayer,Notice> NOTICES=new WeakHashMap<>();
     private RangedPlayerControls(){}
-    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY;}
+    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY||field==RangedWheelFields.UTILITY;}
     public static void feedback(ServerPlayer p,String reason){
         if(p==null||!p.server.isSameThread()||reason==null||reason.isBlank())return;
         int tick=p.server.getTickCount();var old=NOTICES.get(p);
@@ -86,6 +86,18 @@ public final class RangedPlayerControls {
                 if(ability==null){feedback(p,"Learn an available native personal Shortcut before moving.");return;}
                 var mode=intent.kind()==MonarchInputArbiter.Kind.COMMIT_PRECISION?RangedMobilityIntent.Mode.PRECISE:RangedMobilityIntent.Mode.QUICK;
                 RangedMobilityIntent.invoke(p,mode,()->HunterAbilityRegistry.cast(p,ability.name()));
+            }
+            case UTILITY->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
+                var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.utility()!=RangedPreferences.Utility.LEVITATION){feedback(p,"This Judgment utility is not available yet.");return;}
+                var existing=runtime.personalFlight();
+                if(existing!=null){existing.discard();feedback(p,"Personal levitation ended.");return;}
+                var ability=PowerCatalog.get().abilities().get("sans_soul_levitation");
+                if(ability==null||!HunterSkills.hasLearned(p,ability.name())||!PowerEvolution.canUse(p,ability)){
+                    feedback(p,"Learn an available native Soul Levitation skill before taking flight.");return;
+                }
+                HunterAbilityRegistry.cast(p,ability.name());
             }
             case EMERGENCY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.PRESS)return;

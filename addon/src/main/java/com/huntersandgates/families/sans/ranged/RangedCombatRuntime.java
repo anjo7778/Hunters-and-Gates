@@ -41,6 +41,7 @@ public final class RangedCombatRuntime {
     private final java.util.ArrayDeque<RangedPreferences.BonePattern> recentBones=new java.util.ArrayDeque<>();
     private boolean closed;
     private RangedGasterController persistent;
+    private RangedFlightController flight;
     private final RangedDodgeCadence evasion=new RangedDodgeCadence();
     private final RangedKarmaLedger karma=new RangedKarmaLedger();
     /** Pure pre-damage classification captured by the private native paid
@@ -263,6 +264,23 @@ public final class RangedCombatRuntime {
             throw new IllegalStateException("Only a genuine current native paid source can join the coordinator");
         sources.put(source,work);
     }
+    /** Read-only authority for native floating detection only. No runtime,
+     * resource, flight flag or source is created; original ordinary movement
+     * and every caller without this exact paid source stay unchanged. */
+    public static boolean supportsPaidPersonalFlight(ServerPlayer owner){
+        if(owner==null||owner.server==null||!owner.server.isSameThread())return false;
+        var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;
+        var source=runtime.personalFlight();return source!=null&&source.supportsOriginalBody(owner);
+    }
+    RangedFlightController personalFlight(){
+        if(!live())return null;
+        if(flight!=null&&(flight.isRemoved()||!flight.ownedBy(owner)||!flight.pendingFunding()&&(!flight.fundedActive()||!flight.leaseValid())))flight=null;
+        return flight;
+    }
+    boolean stageFlight(RangedFlightController source){
+        if(!live()||source==null||!source.ownedBy(owner)||!source.pendingFunding()||personalFlight()!=null)return false;
+        flight=source;return true;
+    }
     RangedGasterController persistentGaster(){
         if(!live())return null;
         if(persistent!=null&&(persistent.isRemoved()||!persistent.ownedBy(owner)||!persistent.pendingFunding()&&(!persistent.fundedActive()||!persistent.leaseValid())))persistent=null;
@@ -279,10 +297,11 @@ public final class RangedCombatRuntime {
     /** End only this actor's original ranged sources at an owned trial chamber
      * boundary. No session, native resource, cooldown or recovery reset. */
     void finishTrialSources(){if(live()){
+        var personal=personalFlight();if(personal!=null)personal.discard();
         var staged=persistentGaster();if(staged!=null)staged.discard();
         for(var source:List.copyOf(sources.keySet()))source.discard();
     }}
-    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;}
+    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;if(source==flight)flight=null;}
     /** Original live source estimates only; this never grants resources,
      * continuation, a debit or a future effect. Defense may consume its reserve. */
     public List<RangedManaForecast.Demand> manaDemands(){return manaDemands(null);}
@@ -311,6 +330,7 @@ public final class RangedCombatRuntime {
     }
     private void close(){
         if(closed)return;closed=true;focused.clear();karma.clear();
+        var personal=flight;flight=null;if(personal!=null)personal.discard();
         try{
             for(var source:List.copyOf(sources.keySet()))try{source.discard();}
             catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans source cleanup remains failed",failure);}

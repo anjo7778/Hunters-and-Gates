@@ -225,6 +225,42 @@ public final class FamilyExecution {
             return new GasterDebit(this,amount,before,after,terms.nativeDamage());
         }finally{spending=false;}
     }
+    /** Opaque original native debit for at most twenty real ticks of one
+     * exact personal motion workload. No refundable or saved resource bank. */
+    public static final class FlightDebit {
+        private final FamilyExecution source;
+        private final java.util.UUID event=java.util.UUID.randomUUID();
+        private final int tick,amount,work;
+        private final double before,after;
+        private FlightDebit(FamilyExecution source,int amount,int work,double before,double after){
+            this.source=source;this.amount=amount;this.work=work;this.before=before;this.after=after;tick=source.level().getServer().getTickCount();
+        }
+        public java.util.UUID event(){return event;}
+        public int nativeTick(){return tick;}public int paidMana(){return amount;}
+        public double beforeMana(){return before;}public double afterMana(){return after;}
+        public boolean supports(LeasedFamilyController actual,int requiredWork,int now){
+            return actual==source.controller&&requiredWork>0&&requiredWork<=work&&source.paidSource()
+                    &&source.level().getServer().isSameThread()&&source.level().getServer().getTickCount()==now
+                    &&now>=tick&&now-tick<20;
+        }
+    }
+    public FlightDebit spendFlight(com.huntersandgates.families.sans.ranged.RangedFlightController.Continuation request){
+        if(request==null||spending||step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.FLIGHT
+                ||!(controller instanceof com.huntersandgates.families.sans.ranged.RangedFlightController)
+                ||!level().getServer().isSameThread()||!paidSource()||net.solocraft.api.HunterMana.isFree(actor))return null;
+        var terms=request.consume(this,controller);if(terms==null)return null;
+        double before=net.solocraft.api.HunterMana.current(actor);int amount=terms.nativeMana();
+        if(amount<1||terms.work()<1||terms.work()>40||!Double.isFinite(before)||before-amount<terms.protectedMana()
+                ||before-(before-amount)!=amount||!net.solocraft.api.HunterMana.canAfford(actor,amount))return null;
+        spending=true;
+        try{
+            if(!net.solocraft.api.HunterMana.spend(actor,amount))return null;
+            double after=net.solocraft.api.HunterMana.current(actor);
+            if(!paidSource()||!request.afterNativeDebitCurrent(this,controller)||!Double.isFinite(after)
+                    ||before-after!=amount||after<terms.protectedMana())return null;
+            return new FlightDebit(this,amount,terms.work(),before,after);
+        }finally{spending=false;}
+    }
     /** An indivisible source-owned allocation. It stores exposure accounting, never a refundable resource balance. */
     public static final class Exposure {
         private final FamilyExecution source;private final double nativeBudget;private final GasterDebit continuingDebit;

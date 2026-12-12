@@ -50,6 +50,13 @@ public final class RangedNativeAdmissionGameTests {
             var forgedEvasion=new PowerCatalog.Ability(evasion.id(),evasion.family(),evasion.name(),evasion.summary(),evasion.detail(),evasion.color(),evasion.cost(),evasion.cooldown(),evasion.tier(),List.of(RangedExecutionDefinitions.EVASION),evasion.requiredMastery());
             h.assertTrue(!PowerEngine.execute(f.player,forgedEvasion)&&f.player.position().equals(beforePosition)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
                     "Private evasion geometry cannot counterfeit original learned native payment/source or issue movement");
+            var levitation=PowerCatalog.get().abilities().get("sans_soul_levitation");
+            var originalVelocity=f.player.getDeltaMovement();boolean originalGravity=f.player.isNoGravity(),originalFlying=f.player.getAbilities().flying;
+            var forgedFlight=new PowerCatalog.Ability(levitation.id(),levitation.family(),levitation.name(),levitation.summary(),levitation.detail(),levitation.color(),levitation.cost(),levitation.cooldown(),levitation.tier(),List.of(RangedExecutionDefinitions.FLIGHT),levitation.requiredMastery());
+            h.assertTrue(!PowerEngine.execute(f.player,forgedFlight)&&f.player.position().equals(beforePosition)
+                            &&f.player.getDeltaMovement().equals(originalVelocity)&&f.player.isNoGravity()==originalGravity&&f.player.getAbilities().flying==originalFlying
+                            &&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
+                    "A forged personal levitation shape cannot supply funding, force, gravity/flying permission, resources or an original source");
             var core=new RangedPrisonCore(RangedBoneRegistration.CORE.get(),h.getLevel());float integrity=core.integrity();
             h.assertTrue(!core.hurt(f.player.damageSources().playerAttack(f.player),100)&&core.integrity()==integrity,
                     "An unbound core and copied summoner metadata cannot manufacture a paid prison");core.discard();

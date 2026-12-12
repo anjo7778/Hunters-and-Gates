@@ -12,6 +12,15 @@ final class ChamberRetreat {
         double clearance() {
             return Math.min(Math.min(x, 32 - x), Math.min(z, 32 - z)) - 1.3;
         }
+        // Forward distance to the first chamber boundary, capped at a
+        // short planning horizon. This ranks headings, never moves a body.
+        double runway(Point heading) {
+            return Math.min(9, Math.min(boundary(x, heading.x), boundary(z, heading.z)));
+        }
+        private static double boundary(double position, double direction) {
+            if (Math.abs(direction) < 1e-9) return Double.POSITIVE_INFINITY;
+            return (direction > 0 ? 30.7 - position : position - 1.3) / Math.abs(direction);
+        }
         double nearestSquared(List<Point> bodies) {
             double nearest = Double.POSITIVE_INFINITY;
             for (Point body : bodies) {
@@ -54,7 +63,8 @@ final class ChamberRetreat {
             // corner. Prefer room to turn while that option is still open.
             Point projected = origin.along(direction, LOOKAHEAD);
             double score = Math.sqrt(projected.nearestSquared(originals))
-                    + Math.min(LOOKAHEAD, projected.clearance()) * 1.4;
+                    + Math.min(LOOKAHEAD, projected.clearance()) * 1.4
+                    + origin.runway(direction) * 1.6;
             if (score > best) {
                 best = score;
                 chosen = direction;

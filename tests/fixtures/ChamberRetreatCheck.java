@@ -23,6 +23,21 @@ public final class ChamberRetreatCheck {
         require(!ChamberRetreat.breakContact(0, 20.25));
         require(!ChamberRetreat.breakContact(-1, 1));
         require(!ChamberRetreat.breakContact(1, Double.NaN));
+        // Iron Body f99387e1, age 6272. The old diagonal step drove the
+        // pilot into the corner. A turn along the wall was still possible.
+        for (int reflection = 0; reflection < 4; reflection++) {
+            final int mask = reflection;
+            java.util.function.UnaryOperator<Point> mirror = p -> new Point(
+                    (mask & 1) == 0 ? p.x() : 32 - p.x(), (mask & 2) == 0 ? p.z() : 32 - p.z());
+            Point start = mirror.apply(new Point(6.44111607984421, 8.62798652796708));
+            var live = List.of(new Point(8.02825574285008,12.4738018173122),
+                    new Point(23.2484647837717,7.61752355236494), new Point(25.4051767047767,5.5893107367745),
+                    new Point(26.491165570705,14.4430304441456), new Point(27.6742603601742,2.76027615964213))
+                    .stream().map(mirror).toList();
+            Point heading = ChamberRetreat.steer(start, live);
+            require(heading != null && start.along(heading, .24).nearestSquared(live) > start.nearestSquared(live));
+            require(start.along(heading, 9).clearance() >= 0);
+        }
         // Iron Body, original 34ed03dc5 combat observation at age 4873.
         Point actor = new Point(29.939072534645387, 1.4239470510710504);
         var enemies = List.of(new Point(25.805551171295356, 2.6300490129623073),

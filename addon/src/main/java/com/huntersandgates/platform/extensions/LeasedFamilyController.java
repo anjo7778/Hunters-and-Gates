@@ -85,4 +85,16 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     @Override protected final void addAdditionalSaveData(CompoundTag tag){}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(48);}
     @Override public final boolean shouldRenderAtSqrDistance(double distance){return renderAdmitted()&&distance<96*96;}
+    /** Keep the narrowed execution private. The committing owner can ask
+     * this exact controller to present its paid Sans action once. */
+    private boolean sansGesturePresented;
+    public final void presentPaidSansGesture(com.huntersandgates.power.NativeCastCommits.Funding token,
+            com.huntersandgates.families.sans.ranged.RangedNativeAdmission.Prepared plan){
+        if(token==null||token!=funding||plan==null||execution==null||sansGesturePresented
+                ||getServer()==null||!getServer().isSameThread()||!ownedBy(plan.owner())
+                ||!execution.family().equals("sans")||!execution.paidSource()
+                ||token.committedPlayerNativeTick(this)!=getServer().getTickCount())return;
+        sansGesturePresented=true;
+        com.huntersandgates.families.sans.SansCastMotions.paidGesture(execution,plan);
+    }
 }

@@ -2052,6 +2052,8 @@ public final class NativeSansRangedJourneyServer {
                 var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,player.p.getBoundingBox().inflate(4),s->s.ownedBy(player.p));
                 check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one original paid ranged controller must be active");
                 gasterSource=sources.getFirst();
+                check(receipts.size()==1,"A single native activation pays for the Gaster pose");
+                report.put("native_paid_aim",paidPose(player.p,"gaster_blaster",receipts.getFirst().eventId(),"AIM"));
                 report.put("gaster_activation_original_health",originalHealth);report.put("gaster_activation_actual_health",target.getHealth());report.put("gaster_activation_original_mana",beforeMana);report.put("gaster_activation_actual_mana",HunterMana.current(player.p));
                 report.put("gaster_activation_original_target",target.saveWithoutId(new CompoundTag()).toString());report.put("gaster_activation_source_age",sources.getFirst().controllerAge());report.put("gaster_activation_paid_damage_facts",facts.size());
                 check(HunterMana.current(player.p)<beforeMana&&target.getHealth()==originalHealth,"Native input/debit must precede charge and damage");
@@ -2121,6 +2123,8 @@ public final class NativeSansRangedJourneyServer {
                 check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one native funded Bone source required");
                 check(target.getHealth()==boneBeforeHealth&&HunterMana.current(p)<boneBeforeMana,"Actual Bone payment precedes its charge/damage");
                 boneSourceObserved=true;
+                check(boneReceipts.size()==1,"A single native activation pays for the Bone pose");
+                report.put("native_paid_bone_pose",paidPose(p,"bone_barrage",boneReceipts.getFirst().eventId(),"FAN"));
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(player.controls.session(),5,7,MonarchInputArbiter.Kind.TAP.ordinal(),3)));
             }
@@ -2636,5 +2640,15 @@ public final class NativeSansRangedJourneyServer {
             check(com.huntersandgates.families.sans.SansMenuNetwork.send(p,true),"Original Sans menu command must use the current adopted controls route");player.acknowledge();
             check(nonce.equals(player.settingsOpened)&&!player.legacyMenuObserved,"Actual adopted menu sends its original session and never the retired legacy controls");report.put("manual_settings_native_menu_uses_current_session",true);
         }
+    }
+    /** Observe the actual registered server cue after native payment.
+     * A controller alone does not establish a rendered client pose. */
+    private static Map<String,Object> paidPose(ServerPlayer owner,String root,UUID event,String expected){
+        var cue=com.huntersandgates.families.sans.SansCastMotions.cue(owner).orElseThrow(
+                ()->new AssertionError("Missing paid "+expected+" cue for "+root));
+        check(cue.gesture().name().equals(expected)&&cue.source().equals(root)&&cue.lease().valid(owner)
+                &&event.equals(cue.lease().nativeCastIdentity()),"Actual paid pose must name this original root, actor lease and receipt");
+        return Map.of("source",root,"event",event,"generation",cue.generation(),"gesture",cue.gesture().name(),
+                "native_tick",owner.server.getTickCount());
     }
 }

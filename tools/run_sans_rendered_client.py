@@ -30,6 +30,27 @@ def png(path):
     require(len(set(raw))>8,'Uniform/empty framebuffer cannot qualify a rendered frame')
     return hashlib.sha256(data).hexdigest()
 
+def verify_settings_native_format(result,prior,after):
+    """Unchanged raw bytes or a continuous ORIGINAL naturally observed removal."""
+    transactions=result['native_settings_serializer_samples']
+    require(isinstance(transactions,list) and len(transactions)<=64,'Bounded actual native settings serializer observations required')
+    raw=prior['learned'];previous=-1
+    for transaction in transactions:
+        require(transaction['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only original native serialization may explain settings formatting')
+        first,last=transaction['before'],transaction['after']
+        require(type(first['tick']) is int and first['tick']==last['tick'] and previous<first['tick'] and first['tick']%40==0,'Original scheduled same-tick ordered settings serializer required')
+        previous=first['tick']
+        for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
+            require(first[key]==last[key],'Native serializer changed settings custody: '+key)
+        for key in ('owner','body','level','job','points'):
+            require(first[key]==prior[key],'Native serializer changed original settings actor/progression: '+key)
+        require(first['learned']==last['learned'] or (not last['learned'].startswith('.') and first['learned']=='.'+last['learned']), 'Native serializer may only remove its one leading sentinel')
+        if prior['tick']<first['tick']<=after['tick']:
+            require(first['learned']==raw,'Every settings raw change requires the exact continuous original transaction')
+            raw=last['learned']
+    require(raw==after['learned'],'Unobserved settings raw-skill changes cannot qualify')
+    return True
+
 def verify_inter_action_native_format(result,prior,before):
     """One-dot removal needs the original bounded HEAD/RETURN transaction."""
     transactions=result['native_between_actions_serializer_samples']
@@ -136,13 +157,15 @@ def verify_dodge_setting(result):
     else:require(before==preflight,'A real setting edit must retain its exact original pre-edit sample')
     require(type(clicks) is int and clicks==(0 if before['automaticDodge'] else 1)
             and after['revision']==before['revision']+clicks,'Only one acknowledged original UI toggle when disabled is permitted')
-    for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','blasterType'):
+    for field in ('owner','body','mana','maximum','sources','level','job','points','quantity','blasterType'):
         require(before[field]==after[field],'Dodge preference changed original native custody: '+field)
+    verify_settings_native_format(result,before,after)
     for name in ('before_settings','after_settings','after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline','reopened'):
         require(result[name]['automaticDodge'] is True,'Original automatic dodge preference must survive all actual actions and native reopen')
     baseline=result.get('titan_type_edit',{}).get('actual_before',result['before_settings'])
-    for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','blasterType','revision','automaticDodge'):
+    for field in ('owner','body','mana','maximum','sources','level','job','points','quantity','blasterType','revision','automaticDodge'):
         require(baseline[field]==after[field],'The actual pre-type/quantity baseline changed after the acknowledged dodge choice: '+field)
+    verify_settings_native_format(result,after,baseline)
     return True
 
 def native_skill_format_only(a,b):
@@ -188,7 +211,7 @@ def verify_hud(result,owner):
     first,last=result['hud_native_custody_before'],result['hud_native_custody_after']
     for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
         require(first[key]==last[key],'Local display changed native custody: '+key)
-    require(native_skill_format_only(first['learned'],last['learned']),'Local display cannot change native learned skills beyond the original formatting sentinel')
+    verify_settings_native_format(result,first,last)
     idle,reopened=result['hud_idle_original_packet'],result['hud_reopened_original_packet']
     require(result['hud_idle_auto_hidden'] is True and idle['owner']==reopened['owner']==owner
             and idle['session']==result['first_nonce'] and reopened['session']==result['reopened_nonce']!=idle['session']
@@ -226,8 +249,10 @@ def verify(directory,source,marker):
     require(before['owner']==after['owner']==saved['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']==saved['body']!=reopened['body'],'Actual original native owner/body epochs required')
     require(after['revision']==before['revision']+1==saved['revision']==reopened['revision'] and after['quantity']==saved['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
     require(before['mana']==before['maximum']==after['mana']==after['maximum'] and before['sources']==after['sources']==0,'Native settings edit cannot grant mana or sources')
-    for field in ('level','job','points','learned','blasterType'):
+    verify_settings_native_format(result,before,after)
+    for field in ('level','job','points','blasterType'):
         require(before[field]==after[field],'Settings edit changed original progression: '+field)
+    for field in ('level','job','points','learned','blasterType'):
         require(saved[field]==reopened[field],'Native save/reopen changed its actual post-combat state: '+field)
     require(saved['job']==after['job'] and set(filter(None,after['learned'].replace('.',',').split(','))).issubset(set(filter(None,saved['learned'].replace('.',',').split(',')))),
             'Paid controlled visual casting cannot erase original skills or claim a Job')
@@ -262,8 +287,9 @@ def verify_gaster_frames(result,marker):
         edit=result['titan_type_edit'];before,after=edit['actual_before'],edit['actual_after']
         require(type(edit['actual_native_ui_clicks']) is int and 0<=edit['actual_native_ui_clicks']<=3 and after['revision']==before['revision']+edit['actual_native_ui_clicks'],
                 'Every native Titan type edit must receive its real original revision')
-        for field in ('owner','body','mana','maximum','sources','level','job','points','learned','quantity','automaticDodge'):
+        for field in ('owner','body','mana','maximum','sources','level','job','points','quantity','automaticDodge'):
             require(before[field]==after[field],'Native Titan type setting changed custody: '+field)
+        verify_settings_native_format(result,before,after)
         require(edit['actual_native_type']=='TITAN' and after['blasterType']=='TITAN','Actual acknowledged native Titan selection required')
     for name,phase in (('gaster-charging','CHARGING'),('gaster-firing','FIRING')):
         row=result['captures'][name]

@@ -71,7 +71,9 @@ public final class SansRangedClientProof {
     private Sample before,after,afterCombat;
     private Sample beforeAerial,afterAerial,actualBeforeSave;
     private static volatile SansRangedClientProof serializerObserver;
-    private volatile boolean observeNativeIdle,observeBetweenActions;
+    private volatile boolean observeNativeIdle,observeBetweenActions,observeSettings;
+    private boolean nativeSerializerSettings;
+    private final Queue<NativeSerialization> nativeSettingsSamples=new ConcurrentLinkedQueue<>();
     private ServerPlayer nativeSerializerBody;
     private boolean nativeSerializerBetweenActions;
     private final Queue<NativeSerialization> nativeBetweenActionSamples=new ConcurrentLinkedQueue<>();
@@ -103,7 +105,7 @@ public final class SansRangedClientProof {
 
     public static void observeOriginalSkillSerializer(ServerPlayer player,boolean before){
         var proof=serializerObserver;
-        if(proof==null||(!proof.observeNativeIdle&&!proof.observeBetweenActions)||!player.server.isSameThread()
+        if(proof==null||(!proof.observeNativeIdle&&!proof.observeBetweenActions&&!proof.observeSettings)||!player.server.isSameThread()
                 ||!player.getUUID().equals(proof.owner)||player.server.getPlayerList().getPlayer(proof.owner)!=player)return;
         // Only the original injected invocation may publish observations. This
         // never calls, reschedules or edits the native skill serializer.
@@ -111,13 +113,13 @@ public final class SansRangedClientProof {
                 frame.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&frame.getMethodName().equals("syncJobSkills"))))return;
         if(before){
             require(proof.nativeSerializerBefore==null,"No nested/replayed native serialization observation");
-            proof.nativeSerializerBody=player;proof.nativeSerializerBetweenActions=proof.observeBetweenActions;
+            proof.nativeSerializerBody=player;proof.nativeSerializerBetweenActions=proof.observeBetweenActions;proof.nativeSerializerSettings=proof.observeSettings;
             proof.nativeSerializerBefore=proof.sample(player);return;
         }
         var prior=proof.nativeSerializerBefore;proof.nativeSerializerBefore=null;
         var body=proof.nativeSerializerBody;proof.nativeSerializerBody=null;if(prior==null)return;
         require(body==player,"Original serializer HEAD/RETURN must observe the same actual player body");
-        var samples=proof.nativeSerializerBetweenActions?proof.nativeBetweenActionSamples:proof.nativeIdleSaveSamples;
+        var samples=proof.nativeSerializerSettings?proof.nativeSettingsSamples:proof.nativeSerializerBetweenActions?proof.nativeBetweenActionSamples:proof.nativeIdleSaveSamples;
         require(samples.size()<64,"Bounded actual original native formatter observations required");
         samples.add(new NativeSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(player)));
     }
@@ -127,6 +129,24 @@ public final class SansRangedClientProof {
                 &&first.level()==last.level()&&first.job()==last.job()&&first.points()==last.points()
                 &&first.revision()==last.revision()&&first.quantity()==last.quantity()
                 &&first.blasterType().equals(last.blasterType())&&first.automaticDodge()==last.automaticDodge();
+    }
+    private boolean observedSettingsFormat(Sample first,Sample last){
+        var transactions=List.copyOf(nativeSettingsSamples);evidence.put("native_settings_serializer_samples",transactions);
+        String raw=first.learned();int previous=-1;
+        for(var transaction:transactions){
+            var head=transaction.before();var tail=transaction.after();
+            require(transaction.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")
+                    &&sameSerializerCustody(head,tail)&&head.tick()>previous&&head.tick()%40==0
+                    &&head.owner().equals(first.owner())&&head.body()==first.body()
+                    &&head.level()==first.level()&&head.job()==first.job()&&head.points()==first.points()
+                    &&(head.learned().equals(tail.learned())||(!tail.learned().startsWith(".")&&head.learned().equals("."+tail.learned()))),
+                    "Only actual unchanged-custody original serializer calls may explain settings raw formatting");
+            previous=head.tick();
+            if(head.tick()>first.tick()&&head.tick()<=last.tick()){
+                require(head.learned().equals(raw),"Every settings raw change requires a continuous original serializer observation");raw=tail.learned();
+            }
+        }
+        return raw.equals(last.learned());
     }
     private boolean observedBetweenActionFormat(){
         var transactions=List.copyOf(nativeBetweenActionSamples);
@@ -313,7 +333,7 @@ public final class SansRangedClientProof {
         server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
         action("request production settings by normal client command",()->{menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("production settings visible",this::settingsOpened);
-        server("observe original custody before optional automatic dodge choice",p->{dodgeSettingBefore=sample(p);return true;});
+        server("observe original custody before optional automatic dodge choice",p->{dodgeSettingBefore=sample(p);observeSettings=true;return true;});
         action("open original Resources page for automatic dodge choice",()->{if(!dodgeSettingBefore.automaticDodge())tab(3);});
         waitFor("actual Resources page selected when an edit is needed",()->{if(dodgeSettingBefore.automaticDodge())return true;screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.get(3).active&&buttons.getFirst().active;});
         waitFor("enable automatic dodge through original native button only when disabled",()->{
@@ -339,7 +359,7 @@ public final class SansRangedClientProof {
                     &&actual.owner().equals(editBefore.owner())&&actual.body()==editBefore.body()
                     &&actual.mana()==editBefore.mana()&&actual.maximum()==editBefore.maximum()&&actual.sources()==editBefore.sources()
                     &&actual.level()==editBefore.level()&&actual.job()==editBefore.job()&&actual.points()==editBefore.points()
-                    &&actual.learned().equals(editBefore.learned())&&actual.quantity()==editBefore.quantity()&&actual.blasterType().equals(editBefore.blasterType()),
+                    &&observedSettingsFormat(editBefore,actual)&&actual.quantity()==editBefore.quantity()&&actual.blasterType().equals(editBefore.blasterType()),
                     "A native automatic dodge preference cannot grant skills resources or progression");before=actual;return true;
         });
         action("return to original Gaster page after dodge choice",()->{if(dodgeSettingClicks>0)tab(0);});
@@ -377,7 +397,7 @@ public final class SansRangedClientProof {
             evidence.put("hud_native_custody_before",hudCustodyBefore);evidence.put("hud_native_custody_after",actual);
             require(actual.owner().equals(hudCustodyBefore.owner())&&actual.body()==hudCustodyBefore.body()&&actual.mana()==hudCustodyBefore.mana()&&actual.maximum()==hudCustodyBefore.maximum()
                     &&actual.sources()==hudCustodyBefore.sources()&&actual.level()==hudCustodyBefore.level()&&actual.job()==hudCustodyBefore.job()&&actual.points()==hudCustodyBefore.points()
-                    &&sameNativeSkillFormatting(actual.learned(),hudCustodyBefore.learned())&&actual.revision()==hudCustodyBefore.revision()&&actual.quantity()==hudCustodyBefore.quantity()
+                    &&observedSettingsFormat(hudCustodyBefore,actual)&&actual.revision()==hudCustodyBefore.revision()&&actual.quantity()==hudCustodyBefore.quantity()
                     &&actual.blasterType().equals(hudCustodyBefore.blasterType())&&actual.automaticDodge()==hudCustodyBefore.automaticDodge(),"Optional local HUD edits cannot grant or change native gameplay state");return true;});
         if(titan){
             server("observe original custody before native Titan type edit",p->{titanTypeBefore=sample(p);return true;});
@@ -400,7 +420,7 @@ public final class SansRangedClientProof {
                 require(type==RangedPreferences.BlasterType.TITAN&&actual.revision()==titanTypeBefore.revision()+titanTypeClicks
                         &&actual.owner().equals(titanTypeBefore.owner())&&actual.body()==titanTypeBefore.body()&&actual.mana()==titanTypeBefore.mana()
                         &&actual.maximum()==titanTypeBefore.maximum()&&actual.sources()==titanTypeBefore.sources()&&actual.level()==titanTypeBefore.level()
-                        &&actual.job()==titanTypeBefore.job()&&actual.points()==titanTypeBefore.points()&&actual.learned().equals(titanTypeBefore.learned())
+                        &&actual.job()==titanTypeBefore.job()&&actual.points()==titanTypeBefore.points()&&observedSettingsFormat(titanTypeBefore,actual)
                         &&actual.quantity()==titanTypeBefore.quantity(),"A real Titan type setting cannot grant resources, source or progression");
                 before=actual;return true;
             });
@@ -434,8 +454,8 @@ public final class SansRangedClientProof {
             // value which actually caused rejection and cannot replace it.
             evidence.put("settings_custody_actual_before",before);evidence.put("settings_custody_actual_after",after);
             require(after.mana()==before.mana()&&after.maximum()==before.maximum()&&after.sources()==before.sources()
-                    &&after.level()==before.level()&&after.job()==before.job()&&after.points()==before.points()&&after.learned().equals(before.learned())
-                    &&after.revision()==before.revision()+1&&after.quantity()==1&&after.blasterType().equals(before.blasterType()),"Original settings acknowledgement changed gameplay custody");evidence.put("after_settings",after);return true;});
+                    &&after.level()==before.level()&&after.job()==before.job()&&after.points()==before.points()&&observedSettingsFormat(before,after)
+                    &&after.revision()==before.revision()+1&&after.quantity()==1&&after.blasterType().equals(before.blasterType()),"Original settings acknowledgement changed gameplay custody");evidence.put("after_settings",after);observeSettings=false;return true;});
         capture("settings-saved");
         action("close settings normally",()->mc.screen.onClose());
         waitFor("actual gameplay unobstructed after native welcome",()->mc.screen==null&&mc.getOverlay()==null);

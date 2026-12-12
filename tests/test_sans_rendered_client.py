@@ -206,6 +206,41 @@ class OriginalInterActionSerializationControls(unittest.TestCase):
     def test_unbounded_observations_are_rejected(self):self.reject(lambda r,p,b:r.update(native_between_actions_serializer_samples=[self.tx(r)]*65))
 
 
+class OriginalSettingsSerializationControls(unittest.TestCase):
+    """Synthetic parser controls only, never native/settings acceptance."""
+    def fixture(self):
+        prior=dict(owner='original',body=42,tick=93,mana=11000,maximum=11000,sources=0,level=10,job=0,points=7,revision=12,quantity=0,blasterType='AUTO',automaticDodge=True,learned='.Bone Barrage,Hunter Emergency Shortcut,')
+        after=dict(prior,tick=282,revision=13,quantity=1,learned=prior['learned'][1:])
+        first=dict(prior,tick=120);last=dict(first,learned=after['learned'])
+        return dict(native_settings_serializer_samples=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=first,after=last)]),prior,after
+    def tx(self,d):return d['native_settings_serializer_samples'][0]
+    def reject(self,change):
+        d,p,a=self.fixture();change(d,p,a)
+        with self.assertRaises((ValueError,TypeError,KeyError)):rendered.verify_settings_native_format(d,p,a)
+    def test_original_observed_raw_removal_is_parser_only(self):
+        d,p,a=self.fixture();self.assertTrue(rendered.verify_settings_native_format(d,p,a))
+    def test_unchanged_raw_without_serializer_is_parser_only(self):
+        d,p,a=self.fixture();d['native_settings_serializer_samples']=[];a['learned']=p['learned'];self.assertTrue(rendered.verify_settings_native_format(d,p,a))
+    def test_missing_original_observation_is_rejected(self):self.reject(lambda d,p,a:d.update(native_settings_serializer_samples=[]))
+    def test_unrelated_native_method_is_rejected(self):self.reject(lambda d,p,a:self.tx(d).update(originalOwner='addon.fake'))
+    def test_wrong_actual_original_body_is_rejected(self):self.reject(lambda d,p,a:[s.update(body=43) for s in (self.tx(d)['before'],self.tx(d)['after'])])
+    def test_mana_change_inside_callback_is_rejected(self):self.reject(lambda d,p,a:self.tx(d)['after'].update(mana=11001))
+    def test_setting_change_inside_callback_is_rejected(self):self.reject(lambda d,p,a:self.tx(d)['after'].update(revision=13))
+    def test_native_points_change_even_at_both_ends_is_rejected(self):self.reject(lambda d,p,a:[s.update(points=8) for s in (self.tx(d)['before'],self.tx(d)['after'])])
+    def test_unscheduled_native_tick_is_rejected(self):self.reject(lambda d,p,a:[s.update(tick=121) for s in (self.tx(d)['before'],self.tx(d)['after'])])
+    def test_mismatched_head_return_tick_is_rejected(self):self.reject(lambda d,p,a:self.tx(d)['after'].update(tick=121))
+    def test_old_transaction_cannot_explain_new_change(self):self.reject(lambda d,p,a:[s.update(tick=80) for s in (self.tx(d)['before'],self.tx(d)['after'])])
+    def test_future_transaction_cannot_explain_prior_change(self):self.reject(lambda d,p,a:[s.update(tick=320) for s in (self.tx(d)['before'],self.tx(d)['after'])])
+    def test_added_skill_is_rejected(self):self.reject(lambda d,p,a:self.tx(d)['after'].update(learned=a['learned']+'Unearned,'))
+    def test_reordered_skills_are_rejected(self):self.reject(lambda d,p,a:self.tx(d)['after'].update(learned='Hunter Emergency Shortcut,Bone Barrage,'))
+    def test_two_dot_removal_is_rejected(self):self.reject(lambda d,p,a:self.tx(d)['before'].update(learned='.'+p['learned']))
+    def test_dot_restoration_cannot_be_invented_in_same_body(self):self.reject(lambda d,p,a:self.tx(d)['after'].update(learned='.'+p['learned']))
+    def test_unobserved_final_raw_change_is_rejected(self):self.reject(lambda d,p,a:a.update(learned='Unearned,'))
+    def test_noncontinuous_raw_chain_is_rejected(self):self.reject(lambda d,p,a:self.tx(d)['before'].update(learned='.Other,'))
+    def test_duplicate_original_transaction_is_rejected(self):self.reject(lambda d,p,a:d['native_settings_serializer_samples'].append(copy.deepcopy(self.tx(d))))
+    def test_unbounded_original_observations_are_rejected(self):self.reject(lambda d,p,a:d.update(native_settings_serializer_samples=[self.tx(d)]*65))
+
+
 class OriginalCaptureIoControls(unittest.TestCase):
     """File-timing parser controls only; never a native image or visual claim."""
     def fixture(self):return dict(pending_original_pngs=[],captures={name:dict(capture_io='BOUNDED_ASYNC_PNG',framebuffer_readback_nanos=2_000_000,png_write_nanos=300_000_000) for name in rendered.CAPTURES})
@@ -225,10 +260,10 @@ class OriginalTitanVisualControls(unittest.TestCase):
     """Synthetic negative schema controls only; never Titan gameplay or images."""
     def fixture(self,titan=True):
         variant='titan' if titan else 'standard';kind='TITAN' if titan else 'STANDARD';charge=24 if titan else 8
-        prior=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Gaster,',quantity=1,revision=13,blasterType='STANDARD',automaticDodge=True)
+        prior=dict(owner='original',body=42,tick=100,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Gaster,',quantity=1,revision=13,blasterType='STANDARD',automaticDodge=True)
         after=copy.deepcopy(prior);after['revision']=14;after['blasterType']='TITAN'
         marker=dict(visual_variant=variant,native_development='advanced' if titan else 'beginner',original_native_titan_entry_price=116)
-        result=dict(visual_variant=variant,receipts=[dict(paid=116 if titan else 39)],captures={},
+        result=dict(native_settings_serializer_samples=[],visual_variant=variant,receipts=[dict(paid=116 if titan else 39)],captures={},
                     titan_type_edit=dict(actual_before=prior,actual_after=after,actual_native_ui_clicks=1,actual_native_type='TITAN'))
         for name,phase,age in [('gaster-charging','CHARGING',charge-1),('gaster-firing','FIRING',charge)]:
             result['captures'][name]=dict(native_screen='none',original_render_admitted=True,actual_beam_width=4 if titan else 1,
@@ -267,10 +302,10 @@ class OriginalTitanVisualControls(unittest.TestCase):
 class OriginalDodgeSettingControls(unittest.TestCase):
     """Synthetic custody controls only; no native edit, grant or gameplay."""
     def fixture(self,enabled=False,titan=False):
-        before=dict(owner='original',body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,
+        before=dict(owner='original',body=42,tick=100,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,
                     learned='.Gaster,Emergency,',quantity=0,revision=21,blasterType='AUTO',automaticDodge=enabled)
         after=copy.deepcopy(before);after.update(automaticDodge=True,revision=21+(0 if enabled else 1))
-        data=dict(automatic_dodge_choice_preflight=copy.deepcopy(before),automatic_dodge_setting_edit=dict(actual_before=before,actual_after=after,actual_native_ui_clicks=0 if enabled else 1,no_setting_edit=enabled))
+        data=dict(native_settings_serializer_samples=[],automatic_dodge_choice_preflight=copy.deepcopy(before),automatic_dodge_setting_edit=dict(actual_before=before,actual_after=after,actual_native_ui_clicks=0 if enabled else 1,no_setting_edit=enabled))
         for name in ('before_settings','after_settings','after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline','reopened'):
             data[name]=copy.deepcopy(after)
         if titan:
@@ -311,9 +346,9 @@ class OriginalHudObservationControls(unittest.TestCase):
     owner='00000000-0000-0000-0000-000000000001'
     def fixture(self,titan=False):
         before=dict(enabled=False,autoHide=True,x=1,y=.4,scale=1,opacity=.8);after=dict(before,enabled=True,x=.8,y=.5)
-        custody=dict(owner=self.owner,body=42,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Original,',revision=13,quantity=0,blasterType='AUTO',automaticDodge=True)
+        custody=dict(owner=self.owner,body=42,tick=100,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Original,',revision=13,quantity=0,blasterType='AUTO',automaticDodge=True)
         source='00000000-0000-0000-0000-000000000002';nonce='00000000-0000-0000-0000-000000000003';fresh='00000000-0000-0000-0000-000000000004';sha='0'*64
-        return dict(visual_variant='titan' if titan else 'standard',first_nonce=nonce,reopened_nonce=fresh,
+        return dict(native_settings_serializer_samples=[],visual_variant='titan' if titan else 'standard',first_nonce=nonce,reopened_nonce=fresh,
                     hud_layout_edit=dict(before=before,after=after,saved_sha256=sha,actual_native_drag=True),hud_reopened_layout=copy.deepcopy(after),hud_reopened_sha256=sha,
                     hud_native_custody_before=custody,hud_native_custody_after=copy.deepcopy(custody),hud_idle_auto_hidden=True,
                     hud_idle_original_packet=dict(owner=self.owner,session=nonce,snapshot=dict(activity=False)),hud_reopened_original_packet=dict(owner=self.owner,session=fresh),
@@ -334,8 +369,11 @@ class OriginalHudObservationControls(unittest.TestCase):
     def test_layout_cannot_grant_native_mana(self):self.reject(lambda d:d['hud_native_custody_after'].update(mana=12000))
     def test_layout_cannot_grant_native_points(self):self.reject(lambda d:d['hud_native_custody_after'].update(points=99))
     def test_layout_cannot_change_native_settings_revision(self):self.reject(lambda d:d['hud_native_custody_after'].update(revision=14))
-    def test_original_idle_formatter_may_remove_only_one_leading_sentinel(self):
-        data=self.fixture();data['hud_native_custody_after']['learned']='Original,'
+    def test_unobserved_local_display_raw_removal_is_rejected(self):self.reject(lambda d:d['hud_native_custody_after'].update(learned='Original,'))
+    def test_original_idle_formatter_requires_actual_transaction(self):
+        data=self.fixture();prior=data['hud_native_custody_before'];after=data['hud_native_custody_after'];after.update(tick=122,learned='Original,')
+        first=dict(prior,tick=120);last=dict(after,tick=120)
+        data['native_settings_serializer_samples']=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=first,after=last)]
         self.assertTrue(rendered.verify_hud(data,self.owner))
     def test_local_display_cannot_add_a_skill(self):self.reject(lambda d:d['hud_native_custody_after'].update(learned='.Original,Unearned,'))
     def test_local_display_cannot_remove_a_skill(self):self.reject(lambda d:d['hud_native_custody_after'].update(learned=''))

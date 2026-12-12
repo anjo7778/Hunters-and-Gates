@@ -2114,6 +2114,49 @@ tasks.named('jar', Jar) {
     from('src/main/resources/META-INF/jarjar/metadata.json') { into 'META-INF/jarjar' }
     from(wukongRuntimeJar.flatMap { it.archiveFile }) { into 'META-INF/jarjar' }
     from(wukongSourcesJar.flatMap { it.archiveFile }) { into 'META-INF/sources' }
+    // Retry oversized unsigned addon output with stronger DEFLATE. Retain
+    // the entire provider, its sources and all assets. The release inspector
+    // independently enforces the 22 MiB budget on the final artifact.
+    doLast {
+        File original = archiveFile.get().asFile
+        if (original.length() <= 22L * 1024 * 1024) return
+        def temporary = java.nio.file.Files.createTempDirectory(original.parentFile.toPath(), 'compact-').resolve('packed.jar')
+        try {
+            def stamp = new java.util.zip.ZipFile(original).withCloseable { it.entries().nextElement().time }
+            ant.zip(modificationtime: stamp.toString(), destfile: temporary.toFile(), level: 9, duplicate: 'fail', encoding: 'UTF-8',
+                    zip64Mode: 'never', roundup: false, preserve0permissions: true) {
+                // JarInputStream expects the manifest before the payload.
+                zipfileset(src: original, includes: 'META-INF/MANIFEST.MF', defaultexcludes: false)
+                zipfileset(src: original, excludes: 'META-INF/MANIFEST.MF', defaultexcludes: false)
+            }
+            if (temporary.toFile().length() < original.length()) {
+                new java.util.zip.ZipFile(original).withCloseable { before ->
+                    new java.util.zip.ZipFile(temporary.toFile()).withCloseable { after ->
+                        def first = after.entries()
+                        if (first.nextElement().name != 'META-INF/' || first.nextElement().name != 'META-INF/MANIFEST.MF')
+                            throw new GradleException('Misplaced JAR manifest')
+                        if (before.size() != after.size()) throw new GradleException('Entry count changed')
+                        before.entries().each { entry ->
+                            def other = after.getEntry(entry.name)
+                            if (other == null || entry.name != other.name || entry.size != other.size || entry.crc != other.crc ||
+                                    entry.time != other.time || (!entry.directory && entry.method != other.method))
+                                throw new GradleException("Archive mismatch for ${entry.name} (${entry.time} vs ${other?.time})")
+                            before.getInputStream(entry).withCloseable { left ->
+                                after.getInputStream(other).withCloseable { right ->
+                                    if (!java.util.Arrays.equals(left.readAllBytes(), right.readAllBytes()))
+                                        throw new GradleException("Changed payload for ${entry.name}")
+                                }
+                            }
+                        }
+                    }
+                }
+                java.nio.file.Files.move(temporary, original.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            }
+        } finally {
+            java.nio.file.Files.deleteIfExists(temporary)
+            java.nio.file.Files.deleteIfExists(temporary.parent)
+        }
+    }
 }
 
 // Explicit optional artifact preparation only. The normal addon/assemble/check

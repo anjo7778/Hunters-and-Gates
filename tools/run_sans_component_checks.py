@@ -5,7 +5,7 @@ import argparse,hashlib,json,os,re,subprocess,xml.etree.ElementTree as ET
 from run_alpha2_native_components import gradle_launcher
 
 # Keep the original 46-case manifest byte-identical for Last Judgment.
-MOTION_CASES = ['airborneneedsactualfeetclearanceandfreshsafenativelanding', 'auditedairenvelopecontainseightactualoriginalnativephysicsticks', 'containedforecastcannotborrowalowerenvelopefloor', 'nestedforecastsretainnativeclearancewithlessactualworkandfreshterrain', 'proposeddiagonalstillrequirestheentireoriginalloadedroute']
+MOTION_CASES = ['nativeembeddedhitvectorisnotanairbornethreatandfallingisfresh', 'airborneneedsactualfeetclearanceandfreshsafenativelanding', 'auditedairenvelopecontainseightactualoriginalnativephysicsticks', 'containedforecastcannotborrowalowerenvelopefloor', 'nestedforecastsretainnativeclearancewithlessactualworkandfreshterrain', 'proposeddiagonalstillrequirestheentireoriginalloadedroute']
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['unit','native']);args=parser.parse_args()

@@ -23,14 +23,35 @@ def read_json(path):
 def write(path,data):
     path.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
-def git(*args):
+def git(*args, input=None):
     env=os.environ.copy()
     for key in ('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE'):env.pop(key,None)
-    return subprocess.check_output(['git',*args],cwd=ROOT,env=env)
+    return subprocess.check_output(['git',*args],cwd=ROOT,env=env,input=input)
 
 def exact_source(source):
     require(re.fullmatch('[0-9a-f]{40}',source) and git('rev-parse','HEAD').decode().strip()==source,'Exact immutable committed Sans source required')
     require(not git('diff','--name-only') and not git('diff','--cached','--name-only'),'Tracked source changed during native qualification')
+
+def verify_source_blobs(source, files):
+    """Read the same immutable Git blobs in small batches, including on Windows."""
+    names = list(files)
+    for start in range(0, len(names), 32):
+        group = names[start:start+32]
+        require(all(not any(ch in name for ch in '\r\n\x00') for name in group), 'Invalid Git manifest path')
+        query = ''.join(source + ':' + name + '\n' for name in group).encode('utf-8')
+        data = git('cat-file', '--batch', input=query)
+        offset = 0
+        for name in group:
+            end = data.find(b'\n', offset)
+            require(end >= offset, 'Missing Git response for ' + name)
+            header = re.fullmatch(rb'[0-9a-f]{40} blob ([0-9]+)', data[offset:end])
+            require(header is not None, 'Missing original Git blob ' + name)
+            begin = end + 1
+            end = begin + int(header.group(1))
+            require(data[end:end+1] == b'\n' and hashlib.sha256(data[begin:end]).hexdigest() == files[name],
+                    'Prepared source differs from its exact Git blob ' + name)
+            offset = end + 1
+        require(offset == len(data), 'Unexpected extra Git output')
 
 def verify_manifest(path,source):
     exact_source(source);m=read_json(path)
@@ -40,8 +61,7 @@ def verify_manifest(path,source):
         for name,expected in m[field].items():
             relative=Path(name);require(not relative.is_absolute() and '..' not in relative.parts,'Invalid native manifest path')
             require(digest(ROOT/relative)==expected,'Changed native manifest input '+name)
-            if field=='source_files':
-                require(hashlib.sha256(git('show',source+':'+name)).hexdigest()==expected,'Prepared source differs from its exact Git blob '+name)
+    verify_source_blobs(source,m['source_files'])
     for name,expected in m['launch']['argument_files_sha256'].items():require(digest(ROOT/name)==expected,'Changed ModDev launch arguments')
     for mod in m['runtime_mods']:require(digest(ROOT/'addon/.runtime-libs'/mod['name'])==mod['sha256'],'Changed pinned native runtime')
     require(any(name.endswith('/NativeSansRangedJourneyServer.class') for name in m['compiled_files']),'Actual Sans native server was not compiled')
@@ -910,7 +930,8 @@ def main():
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
-        gradle=['./gradlew' if os.name!='nt' else 'gradlew.bat','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',':prepareSansRangedJourneyEnvironment']
+        from run_alpha2_native_components import gradle_launcher
+        gradle=[*gradle_launcher('./gradlew' if os.name!='nt' else 'gradlew.bat'),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',':prepareSansRangedJourneyEnvironment']
         with (output/'prepare.log').open('wb') as log:subprocess.run(gradle,cwd=ROOT/'addon',stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
         prepared=ROOT/'addon/build/sans-ranged-prepared/prepared-source.json';manifest=verify_manifest(prepared,args.source);launch=manifest['launch'];shutil.copy2(prepared,output/'prepared-source.json')
         require('forgeserverdev' in Path(launch['program_file']).read_text() and 'neoforge.gameTestServer' not in Path(launch['vm_file']).read_text(),'Ordinary dedicated Main required')

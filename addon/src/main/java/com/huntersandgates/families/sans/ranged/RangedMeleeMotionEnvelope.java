@@ -41,10 +41,13 @@ final class RangedMeleeMotionEnvelope {
     /** A native mob may retarget yaw before contact. Enclose every yaw of the
      * sampled original collider, and every intermediate root displacement,
      * instead of moving a frozen-facing collider by final velocity alone. */
+    // Contact can start inside the four-tick reaction window yet finish
+    // on ticks 5..8. Rejecting those later samples discarded the *entire*
+    // perceived swing until the actor had already taken the first hit.
     static AABB cover(AABB sampled, Vec3 origin, Vec3 velocity, double rootPath, int afterTicks) {
         if (sampled == null || origin == null || velocity == null || !Double.isFinite(origin.lengthSqr())
                 || !Double.isFinite(velocity.lengthSqr()) || !Double.isFinite(rootPath) || rootPath < 0
-                || rootPath > 8 || afterTicks < 1 || afterTicks > 4)
+                || rootPath > 8 || afterTicks < 1 || afterTicks > 8)
             throw new IllegalArgumentException("Bounded native melee motion required");
         double x = Math.max(Math.abs(sampled.minX - origin.x), Math.abs(sampled.maxX - origin.x));
         double z = Math.max(Math.abs(sampled.minZ - origin.z), Math.abs(sampled.maxZ - origin.z));

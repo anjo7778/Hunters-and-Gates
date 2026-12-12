@@ -35,6 +35,24 @@ final class RangedMeleeMotionEnvelopeTest {
         assertTrue(covered.contains(new Vec3(-1.2,.5,0)));
         assertTrue(covered.contains(new Vec3(0,.5,-1.2)));
     }
+    @Test void observedAttackMustNotDisappearBeforeItsLastContactTick(){
+        // Epic Fight may first touch the actor within four ticks while
+        // finishing contact later. Defense must cover the complete window.
+        var sample=new AABB(-.1,0,-.1,.1,1,.1);
+        var drift=new Vec3(.125,0,0);
+        var frames=new java.util.ArrayList<RangedThreatTrajectory.Segment>();
+        for(int tick=1;tick<=8;tick++){
+            var swept=RangedMeleeMotionEnvelope.cover(sample,Vec3.ZERO,drift,.1,tick);
+            assertTrue(swept.contains(new Vec3(.125*tick,.5,0)));
+            frames.add(RangedThreatTrajectory.Segment.volume(tick,swept));
+        }
+        var attack=new RangedThreatTrajectory(UUID.randomUUID(),frames);
+        var beyond=sample.move(1.26,0,0);
+        assertFalse(RangedThreatTrajectory.avoidsAll(List.of(attack),java.util.Collections.nCopies(8,beyond)));
+        assertFalse(RangedThreatTrajectory.avoidsAll(List.of(attack),java.util.Collections.nCopies(7,sample.move(3,0,0))));
+        assertTrue(RangedThreatTrajectory.avoidsAll(List.of(attack),java.util.Collections.nCopies(8,sample.move(3,0,0))));
+        assertThrows(IllegalArgumentException.class,()->RangedMeleeMotionEnvelope.cover(sample,Vec3.ZERO,drift,.1,9));
+    }
     @Test void oversizedOrMalformedNativeForecastStillFailsClosed(){
         var box=new AABB(-.2,0,-.2,.2,1,.2);
         assertThrows(IllegalArgumentException.class,()->RangedMeleeMotionEnvelope.cover(box,Vec3.ZERO,Vec3.ZERO,4,4));

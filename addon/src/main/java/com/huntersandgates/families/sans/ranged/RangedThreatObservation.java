@@ -25,7 +25,7 @@ public final class RangedThreatObservation {
                 &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
     }
     private record Original(AbstractArrow body,Entity shooter,Vec3 position,Vec3 velocity,AABB bounds,boolean noGravity) implements Source {
-        public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.isAlive()
+        public boolean current(ServerPlayer observer){return body.level()==observer.level()&&RangedNativeArrowFlight.airborne(body)
                 &&observer.serverLevel().getEntity(body.getUUID())==body&&body.getOwner()==shooter&&position.equals(body.position())&&velocity.equals(body.getDeltaMovement())
                 &&bounds.equals(body.getBoundingBox())&&body.isNoGravity()==noGravity&&!body.noPhysics&&!body.isInvisible()&&!body.isInWaterOrBubble()&&dangerousSource(observer,shooter);}
     }
@@ -93,14 +93,26 @@ public final class RangedThreatObservation {
         var query=RangedNativeEntities.query(owner,bounds,128);if(query.denial()!=RangedNativeEntities.Denial.NONE)return deny(Denial.WORK_BUDGET);
         if(!query.complete())return deny(Denial.CROWD);
         var originals=new ArrayList<Source>();var threats=new ArrayList<RangedThreatTrajectory>();
+        // Use the maximum across all earned developments, including the
+        // Authority and God routes. An absent forecast cannot exclude a body.
+        var possibleBodies=owner.onGround()||RangedAirborneEvasion.metadata(owner,owner.getGravity())
+                ?RangedThreatReachability.possibleBodies(owner.getBoundingBox(),owner.getDeltaMovement(),translation,owner.onGround(),owner.getGravity(),8):List.<AABB>of();
         var ordered=query.entities().stream().filter(e->e instanceof Projectile).sorted(Comparator.comparingDouble(owner::distanceToSqr)).toList();
         for(var entity:ordered){
             var projectile=(Projectile)entity;var shooter=projectile.getOwner();var motion=projectile.getDeltaMovement();
             if(projectile.isRemoved()||projectile.isInvisible()||projectile.noPhysics||!dangerousSource(owner,shooter))continue;
+            if(projectile instanceof AbstractArrow arrow&&!RangedNativeArrowFlight.airborne(arrow))continue;
             if(!Double.isFinite(motion.lengthSqr()))return deny(Denial.STALE);
             if(motion.lengthSqr()<1e-6)continue;
             var toward=projectile.position().subtract(owner.getEyePosition());
             if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
+            // Retain original current-source checks even for unreachable paths.
+            if(projectile instanceof AbstractArrow safeArrow&&motion.lengthSqr()<=256&&!projectile.isInWaterOrBubble()){
+                if(!RangedWorldWorkBudget.tryUse(owner,bounds,24))return deny(Denial.WORK_BUDGET);
+                if(!RangedThreatReachability.couldReach(possibleBodies,projectile.position(),motion,projectile.getBbWidth(),projectile.isNoGravity())){
+                    originals.add(new Original(safeArrow,shooter,projectile.position(),motion,projectile.getBoundingBox(),projectile.isNoGravity()));continue;
+                }
+            }
             var visible=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),projectile.getBoundingBox().getCenter(),.02);
             if(visible.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(visible.trace().orElseThrow().obstructed())continue;
             if(motion.lengthSqr()>256||!(projectile instanceof AbstractArrow arrow)||projectile.isInWaterOrBubble())return deny(Denial.UNKNOWN_PROJECTILE);
@@ -155,6 +167,15 @@ public final class RangedThreatObservation {
             var animated=melee==null&&net.neoforged.fml.ModList.get().isLoaded("epicfight")?RangedAnimatedMeleeThreat.capture(owner,mob):null;
             if(animated!=null&&animated.workDenied())return deny(Denial.WORK_BUDGET);
             if(melee==null&&(animated==null||animated.observation().isEmpty()))continue;
+            if(melee!=null){
+                if(!RangedWorldWorkBudget.tryUse(owner,mob.getBoundingBox(),8))return deny(Denial.WORK_BUDGET);
+                if(!RangedThreatReachability.couldReachMelee(possibleBodies,melee.trajectory())){
+                    // The original running goal, clock, reach, body, velocity,
+                    // grounding and hostility remain snapshot dependencies.
+                    // No visibility or safety is inferred for another attack.
+                    originals.add(new OriginalMelee(melee));continue;
+                }
+            }
             var sight=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),mob.getEyePosition(),.02);
             if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
             if(threats.size()>=32)return deny(Denial.TOO_MANY);

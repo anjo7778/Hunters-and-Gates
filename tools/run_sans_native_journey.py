@@ -853,7 +853,7 @@ def verify_results(output,host):
     require(host.get('scenario','combat')=='combat','Unknown native Sans qualification scenario')
     rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
     require(host['status']=='passed' and len(host['processes'])==3,'All three native processes must complete')
-    identities=set();controls=set();archive=None;learned=None
+    identities=set();controls=set();archive=None;learned=None;pose_events=set()
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==stage and row['source']==host['source'] and row['run']==host['run'],'Wrong or failed native process evidence')
         require(row.get('qualification_scenario','combat')=='combat','Lifecycle cannot replace the original combat journey')
@@ -865,6 +865,20 @@ def verify_results(output,host):
         require(row['learned']==learned,'Original native learned list changed across save/adoption/reopen')
         player=output/'player-files'/stage/(row['owner']+'.dat');require(digest(player)==process['native_player_sha256'],'Retained original native player file changed')
         if stage!='seed':
+            previous_tick=previous_generation=0
+            for key,ability,gesture in (('native_paid_aim','gaster_blaster','AIM'),('native_paid_bone_pose','bone_barrage','FAN')):
+                pose=row.get(key)
+                require(type(pose) is dict and pose.get('source')==ability and pose.get('gesture')==gesture,
+                        'The original paid Gaster and Bone inputs need their own server cues')
+                event=pose.get('event')
+                require(isinstance(event,str) and re.fullmatch(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}',event)
+                        and uuid.UUID(event).int!=0 and event not in pose_events,
+                        'A native event may back only one combat pose including across restarts')
+                pose_events.add(event)
+                require(type(pose.get('generation')) is int and pose['generation']>previous_generation
+                        and type(pose.get('native_tick')) is int and pose['native_tick']>previous_tick,
+                        'The paid Bone pose must follow Gaster in this live server process')
+                previous_tick,previous_generation=pose['native_tick'],pose['generation']
             require(row['initial_ready_tick']>0 and row['paid_native_mana']>0 and row['paid_native_debit']==row['paid_native_mana']
                     and row['native_cooldown_at_commit']>0 and row['paid_damage_facts']>0 and row['actual_health_lost']>0
                     and row['earliest_damage_after_native_ticks']>=8,'Missing native custody/payment/charge/damage proof')

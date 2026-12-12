@@ -19,6 +19,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
             player=self.output/'player-files'/stage/(self.owner+'.dat');player.parent.mkdir(parents=True);player.write_bytes(('synthetic-player-'+stage).encode())
             row={'seed_original_periodic_learning_settled':True,'seed_original_learning_native_ticks':40,'native_connection_registered':True,'native_connection_current_listener':True,'native_actual_player_ticks':40,'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
                  'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
+                 'native_paid_aim':{'source':'gaster_blaster','gesture':'AIM','event':f'722c1372-71ba-449e-932a-1300b5fe45a{i}','native_tick':15,'generation':1},
+                 'native_paid_bone_pose':{'source':'bone_barrage','gesture':'FAN','event':f'9be185f7-031f-4f69-ba4b-1300b5fe45a{i}','native_tick':70,'generation':2},
                  'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
                  'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
                  'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
@@ -106,6 +108,16 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_settings_wheel_must_have_its_own_native_revision(self):self.rows['adopted']['settings_revision_after']=0;self.rejected()
     def test_native_control_session_must_rotate_after_reopen(self):self.rows['reopened']['controls_session']=self.rows['adopted']['controls_session'];self.rejected()
     def test_bone_preparation_without_actual_pricing_cannot_pass(self):self.rows['adopted']['bone_preparation_native_price']=0;self.rejected()
+    def test_paid_controller_without_a_pose_is_insufficient(self):
+        del self.rows['adopted']['native_paid_aim'];self.rejected()
+    def test_bone_cannot_present_the_blaster_gesture(self):
+        self.rows['reopened']['native_paid_bone_pose']['gesture']='AIM';self.rejected()
+    def test_reopen_cannot_reuse_paid_pose_identity(self):
+        self.rows['reopened']['native_paid_aim']['event']=self.rows['adopted']['native_paid_aim']['event'];self.rejected()
+    def test_same_tick_cannot_cover_two_separate_full_casts(self):
+        self.rows['adopted']['native_paid_bone_pose']['native_tick']=15;self.rejected()
+    def test_pose_generation_cannot_be_a_boolean(self):
+        self.rows['adopted']['native_paid_aim']['generation']=True;self.rejected()
     def test_bone_payment_cannot_be_inferred_from_preparation(self):self.rows['adopted']['bone_paid_native_mana']=0;self.rejected()
     def test_bone_debit_must_match_its_actual_native_receipt(self):self.rows['reopened']['bone_paid_native_debit']=13;self.rejected()
     def test_bone_geometry_alone_is_not_actual_native_damage(self):self.rows['adopted']['bone_paid_damage_facts']=0;self.rejected()

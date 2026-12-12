@@ -42,8 +42,15 @@ public final class RangedUtilityController extends LeasedFamilyController implem
         if(owner==null||!owner.server.isSameThread())return false;var source=EYES.get(owner);
         if(source==null)return false;source.discard();return true;
     }
-    public static Optional<Observation> eye(ServerPlayer owner){if(owner==null||!owner.server.isSameThread())return Optional.empty();var source=EYES.get(owner);
-        return source!=null&&source.active()?Optional.of(source.observation()):Optional.empty();}
+    // Exact current controller identity for same-tick threat revalidation.
+    // A learned skill, an old observation or a replacement never pays for it.
+    static RangedUtilityController paidEyeSource(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread())return null;
+        var source=EYES.get(owner);
+        return source!=null&&source.active()?source:null;
+    }
+    public static Optional<Observation> eye(ServerPlayer owner){var source=paidEyeSource(owner);
+        return source!=null?Optional.of(source.observation()):Optional.empty();}
     public Observation observation(){return new Observation(getUUID(),plan==null?"UNBOUND":plan.utility().mode().name(),paidAt,
             paid==null?0:paid.paidAmount(),samples,visible,threatKnown,threat,karma,impact,released,active());}
     private boolean active(){return plan!=null&&paid!=null&&fundedActive()&&leaseValid()&&plan.capacityActive(getUUID())

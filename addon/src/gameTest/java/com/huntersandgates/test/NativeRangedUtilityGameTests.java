@@ -191,7 +191,13 @@ public final class NativeRangedUtilityGameTests {
                 h.assertTrue(free.isEmpty()&&HunterMana.current(p)==before&&AbilityCooldowns.remainingTicks(p,"huntersgates",RangedUtilityRules.EYE)==clock
                                 &&RangedUtilityController.eye(p).filter(s->s.source().equals(eye.getUUID())&&s.active()).isPresent(),
                         "Baseline Mana Sense remains free and neither replaces nor repays the existing Eye");
-                choose(h,p,RangedPreferences.Utility.EYE);input();
+                choose(h,p,RangedPreferences.Utility.EYE);
+                var funded=RangedThreatObservation.capture(p);
+                h.assertTrue(funded.snapshot().filter(view->view.current(p)).isPresent(),
+                        "The original paid Eye can supply a current warning snapshot before dismissal: "+funded.denial());
+                input();
+                h.assertTrue(!funded.snapshot().orElseThrow().current(p),
+                        "Dismissal retires the original paid warning snapshot within the same tick");
                 h.assertTrue(eye.isRemoved()&&RangedUtilityController.eye(p).isEmpty()&&HunterMana.current(p)==before
                                 &&AbilityCooldowns.remainingTicks(p,"huntersgates",RangedUtilityRules.EYE)==clock,
                         "The original utility toggle dismisses only its source, without refund or native clock reset");

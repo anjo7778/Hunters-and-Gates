@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "original_shared_source": "af2f6ca6f898b97c5daee42a0d31050cc422ebbf",
+  "fixture_scope": "Controlled legacy/unadopted native component fixtures. No Alpha 2 activation, earned campaign or release acceptance claim.",
+  "original_shared_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeUncappedLevelBatchGameTests.java": {
+      "sha256": "f8ee5bda57bfff7204b672fe48422ca19925f383d07cd9848dee044183c6fa0f",
+      "cases": [
+        "nativelevelbatchkeepswideawardacrosstwocommits",
+        "nativelevelbatchpassesmillionandoverflowboundary",
+        "nativelevelbatchpreservesexactrewards",
+        "nativelevelbatchrejectsunrepresentablerewards",
+        "nativelevelbatchretainsbankacrosscapchanges"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeUncappedStatChannelGameTests.java": {
+      "sha256": "709732b7617d6e0d43b5cd80a696bb349840903598642620556f871530ec6c26",
+      "cases": [
+        "independentnpcprojectionkeepsoriginalearnedrecord",
+        "projectednativeattributesretainrawandequipmentowners",
+        "projectednativemanasharesbasisandregenwithoutrewritingstats",
+        "widenativeperceptioninvestmentconservespointsanddisabledrule"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeUncappedAdoptionGameTests.java": {
+      "sha256": "f6e08771795355fc8c14e797506f481b4a236d1b356b6099156e829db38a360d",
+      "cases": [
+        "sharedprogressionruntimematchesadoptednativeworldafterrestart",
+        "sharedprogressionsavedpolicykeepslegacyandquarantinesfutureversions",
+        "sharedprogressionwirecarriesonlyknownpolicyversions"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeUncappedIntegrationGameTests.java": {
+      "sha256": "4ccafe44441523a9355e4bf9eebb72d9029d299768eed92465d15b12a5181845",
+      "cases": [
+        "sharedprogressionnativearmorstillsuppressesactualregeneration",
+        "sharedprogressionnativecheckpointspreserveawardsandxphud",
+        "sharedprogressionnativeequipmentandreservoirapplyexactlyonce",
+        "sharedprogressionnativemaximumrefreshneverrefillsmana"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeUncappedEquipmentGameTests.java": {
+      "sha256": "bb4576e7f3180982802ada6308709334b38b337ea0b513db321efb014daa9539",
+      "cases": [
+        "sharedprogressionnativeattributemodifiersandenchantmentremainseparate",
+        "sharedprogressionnativecuriospaysrealchargewithoutcreatingregeneration",
+        "sharedprogressionnativeequipmentandeffectsremainnativeatallcheckpoints",
+        "sharedprogressionnativemalformedequippedstatscannotthrowbeforeadmission"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeCheckedManaGameTests.java": {
+      "sha256": "5e8adbaced0c918931f85cbe8e2506686a0037468b3177a6e24002d4ef2610bf",
+      "cases": [
+        "checkedlegacynativehelpersdebitonceandrejectmalformedorunrepresentablebanks",
+        "checkedlegacynativeprechecksandpartialdrainsemanticsremainnative",
+        "checkednativemagequotescannothideoverflowbehindminimumfloors",
+        "checkednativemanapaysactualquotesateverycheckpoint",
+        "checkednativemanaquarantinesmalformedresolvedstatswithoutrewritingthem",
+        "checkednativemanarejectsoverflowandnegativefreecast",
+        "checkednativerangerandshadowprechecksuseactualrepresentablemp",
+        "checkednativeregenmalformedbankandcapacityarepreserved",
+        "checkednativeregenmalformedflatcannotrefillmana",
+        "checkednativeshadowquotespreserverosterandrejectextremeintegersaturation",
+        "checkednativetankercommitrechecksbeforestateandexcludesflatreservoirs"
+      ]
+    }
+  },
+  "authority_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAuthorityFragmentCustodyGameTests.java": {
+      "cases": [
+        "actualconsumptionrejectswrongownerandclonethendebitsexactlyonce",
+        "autonomousguilddonationmovesonepaidoriginalpernativecycle",
+        "cancelledauctionreturnsthesameoriginalthroughbothnativesaveowners",
+        "fundednativeauctionsettlesafterprospectivetradingisdisabled",
+        "inventedforeignandduplicatedfragmentscannotentercommerce",
+        "nativeauthoritycheckpointpreservesobservedprofilemetadata",
+        "nativediscoveryreportingusesoriginalfindersandpersistsprivacyandreplaybounds",
+        "preparedissuanceonlyreconcilesanobservednativeoriginal"
+      ]
+    }
+  },
+  "required_shared_cases": [
+    "checkedlegacynativehelpersdebitonceandrejectmalformedorunrepresentablebanks",
+    "checkedlegacynativeprechecksandpartialdrainsemanticsremainnative",
+    "checkednativemagequotescannothideoverflowbehindminimumfloors",
+    "checkednativemanapaysactualquotesateverycheckpoint",
+    "checkednativemanaquarantinesmalformedresolvedstatswithoutrewritingthem",
+    "checkednativemanarejectsoverflowandnegativefreecast",
+    "checkednativerangerandshadowprechecksuseactualrepresentablemp",
+    "checkednativeregenmalformedbankandcapacityarepreserved",
+    "checkednativeregenmalformedflatcannotrefillmana",
+    "checkednativeshadowquotespreserverosterandrejectextremeintegersaturation",
+    "checkednativetankercommitrechecksbeforestateandexcludesflatreservoirs",
+    "independentnpcprojectionkeepsoriginalearnedrecord",
+    "nativelevelbatchkeepswideawardacrosstwocommits",
+    "nativelevelbatchpassesmillionandoverflowboundary",
+    "nativelevelbatchpreservesexactrewards",
+    "nativelevelbatchrejectsunrepresentablerewards",
+    "nativelevelbatchretainsbankacrosscapchanges",
+    "projectednativeattributesretainrawandequipmentowners",
+    "projectednativemanasharesbasisandregenwithoutrewritingstats",
+    "sharedprogressionnativearmorstillsuppressesactualregeneration",
+    "sharedprogressionnativeattributemodifiersandenchantmentremainseparate",
+    "sharedprogressionnativecheckpointspreserveawardsandxphud",
+    "sharedprogressionnativecuriospaysrealchargewithoutcreatingregeneration",
+    "sharedprogressionnativeequipmentandeffectsremainnativeatallcheckpoints",
+    "sharedprogressionnativeequipmentandreservoirapplyexactlyonce",
+    "sharedprogressionnativemalformedequippedstatscannotthrowbeforeadmission",
+    "sharedprogressionnativemaximumrefreshneverrefillsmana",
+    "sharedprogressionruntimematchesadoptednativeworldafterrestart",
+    "sharedprogressionsavedpolicykeepslegacyandquarantinesfutureversions",
+    "sharedprogressionwirecarriesonlyknownpolicyversions",
+    "widenativeperceptioninvestmentconservespointsanddisabledrule"
+  ],
+  "required_authority_cases": [
+    "actualconsumptionrejectswrongownerandclonethendebitsexactlyonce",
+    "autonomousguilddonationmovesonepaidoriginalpernativecycle",
+    "cancelledauctionreturnsthesameoriginalthroughbothnativesaveowners",
+    "fundednativeauctionsettlesafterprospectivetradingisdisabled",
+    "inventedforeignandduplicatedfragmentscannotentercommerce",
+    "nativeauthoritycheckpointpreservesobservedprofilemetadata",
+    "nativediscoveryreportingusesoriginalfindersandpersistsprivacyandreplaybounds",
+    "preparedissuanceonlyreconcilesanobservednativeoriginal"
+  ]
+}

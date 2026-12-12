@@ -1093,15 +1093,31 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "f0c1c2e62ecf739190b034fc2b1d04832003106eef0e03bf99afdc5b994b080f",
+      "sha256": "5f9e7bc28b41bfd6494060346e845c22639e60f04c2a32d4e9ea00e4bbc52af3",
       "modifications": [
         "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
         "Combined project-original Phase 2 appearance and immersion localization; both license notices retained.",
         "Combined project-original appearance, Sans and smartphone localization keys; both original notices retained.",
         "Preserved every Phase 6 and Sans key/value; the independent closed key list and original input bounds remain verified.",
-        "Combined original food item labels with every accepted Phase 6 and Sans localization key and value."
+        "Combined original food item labels with every accepted Phase 6 and Sans localization key and value.",
+        "Added 49 original ranged Monarch control labels and the original Authority Fragment label under separate closed key catalogs; all previous translations and notices remain unchanged.",
+        "Added 102 project-original Judgment HUD and local OGG settings labels under their independent closed key catalog. Modified existing shared Monarch position labels 2, 3, 4, 6, 9 and 12 to Formation / primary selection, Firing / deployment selection, Persistent / deployment, Focus / commands, Mobility / precision and Emergency technique respectively; these labels now describe their per-identity roles. All other existing translation keys and values, notices and original input bounds remain unchanged; no soundtrack audio is included."
       ],
-      "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance, immersion and food localization; all original notices and existing translations are preserved."
+      "purpose": "Combined original English resources for Phase 6 equipment translations, smartphone, medical, appearance, immersion, food and Judgment HUD/local audio settings; every original key and notice is preserved, with the six revised shared Monarch labels recorded explicitly."
+    },
+    {
+      "id": "huntersgates/models/item/authority_fragment.json",
+      "source": "Hunters & Gates original Monarch resources",
+      "source_path": "Original project-authored Authority Fragment item model using an external vanilla amethyst shard texture reference.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored item definition. No donor model or texture copied; the vanilla texture remains external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/authority_fragment.json",
+      "sha256": "549e9cbc4a077c5f340b2e7432648228e8bee3f6224063739d34e126398f5a62",
+      "source_commit": "52fef3301c547f584e3fd3a98129f736bbe8ef41",
+      "provenance": "Original Authority Fragment item definition; references the existing vanilla amethyst shard texture without copying it.",
+      "purpose": "Display the unique nonstackable physical Monarch Authority Fragment through the native item inventory."
     },
     {
       "id": "huntersgates/modern/ambulance.json",

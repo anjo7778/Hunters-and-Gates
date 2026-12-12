@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "candidate_implementation_native_verification_pending",
+  "base_source": "aed347231d794c8f7b74d7017cbc5644c901fded",
+  "god_boundary_commit": "3396cf1da29b5b9bd78c9208257ca51951350f8b",
+  "scope": "Seven original player Monarch shared endgame; original Shadow and Judgment retain their owners",
+  "development_build": {
+    "compileJava": "passed",
+    "compileGameTestJava": "passed",
+    "jvm": {
+      "tests": 1868,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "classes": 392,
+    "ordered_xml_sha256": "3dd88607f5ee33907275b01c0bb59569a10c401b4fc7e4ff2a617a67eeed9690",
+    "ordered_xml_algorithm": "SHA-256 over each lexically ordered report filename, NUL, then original report bytes",
+    "console_sha256": "e02f02752d5db24269c8fc3df959596c634cf2c4d9fc48f17042f934245ec299",
+    "source_files_sha256": {
+      "addon/src/gameTest/java/com/huntersandgates/monarch/god/gametest/NativeGodCompatibilityProbe.java": "d53bfba19dd39c9d0ebe38c8c72da34b41d57a05eff556ffeb02281b572878ac",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java": "bf490a07920e66bb9c285f3f36116b367f45031a127e241e8bd889cb04acb50f",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java": "960056cb4b07e17c8fa6cbf86f5210766c40f4c9ad3441d35481dd22e8e76873",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java": "9a771431c7b75df115c7b3ad1842842c6bd51ac5fe6bbc4648f6cfeaf1e9eaa6",
+      "addon/src/main/java/com/huntersandgates/mixin/ChargedDamageCommitMixin.java": "561637de6db1c896917cd7f62e9cf5a50baf978deace973a2d968db0a9a0db9e",
+      "addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java": "87e6e6a6819a6d5a887d6cc14b80fb0ff6884c59fe4bf6b1ebb741a7addde980",
+      "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityDamage.java": "2ad90a997a87da894368e323970fd06b2fe7c6d81bbdb80937654c89591fdd89",
+      "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityGate.java": "0e3c0e48ed96d27fd26ced0217df3e5cad02f3d8701165c4e04379c8480c628d",
+      "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java": "8b0eb906b7281db8d1251d1b77a7ad1b7b02f058ef4eb6eb97dad97604ef5d37",
+      "addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java": "15f66f39aef4621036415adcba825d8e4616a7081fde63362fe3a4808e73ae82",
+      "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": "f96c4f3b611a0cf692254c0e50b4ca09b26f02c47fe2b2279ec9e0d38ba2ffe4",
+      "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java": "8c9885d0e13e5f2a8253bb6b647c4bcf39603865c81cd7486987ef3e0781131e",
+      "addon/src/main/java/com/huntersandgates/progression/PowerMasteryEvents.java": "6edc6eb5cec9789f26c7d58934d0337a34d55137c2c01ec3e4f1f668510eeee0",
+      "addon/src/main/resources/huntersgates.mixins.json": "c94371b09d117f4caca98961db1ce66e7c739c0c3d323aa687508d4be563abb0"
+    },
+    "source_qualified": false,
+    "reason": "The current production and native test source compiled and the full JVM suite passed in an isolated dirty development worktree. Only an exact clean committed native process can qualify the new shared journeys and protected donor combat."
+  },
+  "earned_campaign_qualified": false,
+  "native_shared_trial_qualified": false,
+  "native_god_combat_qualified": false,
+  "rendered_survival_qualified": false,
+  "no_release_or_merge": true,
+  "previous_development_builds": [
+    {
+      "compileJava": "passed",
+      "compileGameTestJava": "passed",
+      "jvm": {
+        "tests": 1868,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": 392,
+      "ordered_xml_sha256": "b9671d6bae59d7d3a7d0efa54f5cbbab1171d7219f5f8a00e2f5cf933d4039b9",
+      "console_sha256": "a3b91275bcf486fdb60069098b999b680baf839ef3063050fc3b5172735e7eb3",
+      "source_qualified": false,
+      "reason": "Development build used a dirty isolated worktree. Bounded JOIN, command console refusal, and native campaign additions follow that build and require current-source compilation."
+    }
+  ],
+  "host_evidence_rejection_tests": {
+    "status": "passed",
+    "all_alpha2_tests": 51,
+    "shared_tests": 3,
+    "native_case_inventory": 16
+  },
+  "native_scopes_pending": [
+    "Seven original paid S-expedition/Fragment/attunement/Partial/Complete/Divine and saved-return components",
+    "Canonical paid protected donor God combat routes",
+    "Two original reentrant unpaid fatal rejection components",
+    "Actual interrupted-process restart/rejoin qualification",
+    "Natural first-Job campaign and rendered Survival acceptance"
+  ]
+}

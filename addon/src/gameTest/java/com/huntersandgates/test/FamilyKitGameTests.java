@@ -207,27 +207,34 @@ public final class FamilyKitGameTests {
                     preparedField=index;later(110,()->run(index));return;
                 }
                 if(npc&&usesMovementLane(ability)){
+                    boolean rangerSlipstream="wind_2".equals(ability.id());
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
                     boolean dashImpact=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.DASH)
                             &&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.AREA_ATTACK);
                     if(dashImpact)distance=(int)(ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.DASH).mapToDouble(s->s.number("range",7)).sum()
                             +ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.AREA_ATTACK).mapToDouble(s->s.number("radius",5)).min().orElse(5)-1);
-                    h.assertTrue(h.getBounds().contains(h.absoluteVec(new Vec3(.5,1.5,1.5)))
-                                    &&h.getBounds().contains(h.absoluteVec(new Vec3(distance+5.5,5.5,1.5))),
+                    // Fourteen blocks is already the Ranger's native firing
+                    // distance, where HOLD_DISTANCE is legitimate and cannot
+                    // fund Slipstream. A nearby controlled threat instead asks
+                    // the original owner for a real retreat, with floor behind
+                    // the actor and on both native lateral choices.
+                    if(rangerSlipstream)distance=6;
+                    double actorX=rangerSlipstream?12.5:3.5,laneZ=rangerSlipstream?15.5:1.5;
+                    int minX=rangerSlipstream?2:0,maxX=rangerSlipstream?24:distance+5;
+                    int minZ=rangerSlipstream?11:1,maxZ=rangerSlipstream?20:1;
+                    h.assertTrue(h.getBounds().contains(h.absoluteVec(new Vec3(minX+.5,1.5,minZ+.5)))
+                                    &&h.getBounds().contains(h.absoluteVec(new Vec3(maxX+.5,5.5,maxZ+.5))),
                             "The complete native movement lane must fit its allocated GameTest arena: "+ability.id());
                     // Stay inside this test column; a long Z path crosses the
                     // next row's real GameTest block and correctly fails LOS.
-                    for(int x=0;x<=distance+5;x++){
-                        h.setBlock(new BlockPos(x,1,1),Blocks.STONE);
-                        for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,1),Blocks.AIR);
+                    for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+                        h.setBlock(new BlockPos(x,1,z),Blocks.STONE);
+                        for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,z),Blocks.AIR);
                     }
-                    // Large kits normally start at (8.5,8.5). Their movement
-                    // fixture uses the supported z=1 lane, so both participants
-                    // must share that lane: leaving the caster at the large-kit
-                    // origin turns an intended 14-block pursuit into an 11.4-block
-                    // flank decision, which the native advance gate must reject.
-                    place(actor,3.5,1.5);actor.setDeltaMovement(Vec3.ZERO);
-                    place(target,3.5+distance,1.5);
+                    // Place both participants on the same supported lane even
+                    // when a large kit normally starts at (8.5,8.5).
+                    place(actor,actorX,laneZ);actor.setDeltaMovement(Vec3.ZERO);
+                    place(target,actorX+distance,laneZ);
                     h.assertTrue(Math.abs(actor.distanceTo(target)-distance)<.01,
                             "The native movement fixture preserves its authored approach distance");
                     if(preparedTeleport!=index){preparedTeleport=index;later(2,()->run(index));return;}
@@ -303,10 +310,21 @@ public final class FamilyKitGameTests {
                 monarchQualification=MonarchQualificationFixture.prepareJob(fixture.player,job.id());
                 var portfolio=com.huntersandgates.progression.PowerProgression.get(fixture.player).orElseThrow();
                 var progress=portfolio.families().get(family);
-                h.assertTrue(progress!=null,"The actual earned native job owns the requested technique group");
-                var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
-                if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),
-                        "Explicit synthetic advanced research isolates mechanics after genuine native job selection; this is not an earning playthrough");
+                h.assertTrue(portfolio.families().keySet().equals(job.supportedFamilies())
+                                &&com.huntersandgates.classes.HunterAdvancements.definition(fixture.player).filter(job::equals).isPresent(),
+                        "The actual native job owns exactly its own research groups");
+                if(progress==null){
+                    // This stable Sans catalogue ID is an explicit Shadow
+                    // Exchange adapter. Its native owner cannot acquire Sans
+                    // research merely because the matrix is grouped by family.
+                    h.assertTrue(ability.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)
+                                    &&job.id().equals("shadow")&&!portfolio.owns("sans"),
+                            "Only the exact native Shadow route may cross the catalogue family boundary");
+                }else{
+                    var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+                    if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),
+                            "Explicit synthetic advanced research isolates mechanics after genuine native job selection; this is not an earning playthrough");
+                }
             }
             if(!npc){PowerProfiles.ensureAwakening(fixture.player);h.assertTrue(!fixture.player.hasData(PowerProfiles.FAMILY),
                     "Native class/job fixtures create no independent family assignment");}
@@ -376,6 +394,14 @@ public final class FamilyKitGameTests {
         }
         boolean unavailableNativeQualification(PowerCatalog.Ability ability){
             if(!ability.family().equals("sans"))return false;
+            if(com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(ability.id()).isPresent()){
+                h.assertTrue(PowerPolicyServer.healthy(fixture.player.server)&&PowerPolicyServer.sansRangedVersion(fixture.player.server)==0,
+                        "The legacy matrix must retain its actual healthy unadopted world for new utility denials");
+                h.assertTrue(!com.huntersandgates.families.sans.ranged.RangedUtilityPlanning.available(fixture.player,ability)
+                                &&!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(fixture.player,ability),
+                        "A legacy native Job and mastery cannot enable or automatically learn an adopted-only utility");
+                return true;
+            }
             return com.huntersandgates.families.sans.SansRoadmapRules.requiresTrueAuthority(ability.id())
                     &&!com.huntersandgates.families.sans.SansQualification.trueAuthority(fixture.player)
                     ||com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(ability.id())
@@ -390,6 +416,7 @@ public final class FamilyKitGameTests {
             NativeHunterAccess.learn(player,nativeAbility.name());
             h.assertTrue(NativeHunterAccess.hasLearned(player,nativeAbility.name()),"The unavailable-stage fixture retains its native learned root");
             double mana=HunterMana.current(player);var at=player.position();float health=player.getHealth();
+            var nativeState=fixture.state().serializeNBT(player.registryAccess());int constructs=PowerCombat.activeConstructs(player);
             h.assertTrue(!PowerEvolution.canUse(player,ability),"Actual native qualification gate must deny "+ability.id());
             var commits=new ArrayList<NativeCastCommits.Receipt>();
             h.assertTrue(HunterAbilityRegistry.byName(nativeAbility.name()).isPresent(),"Unavailable root must exist in the actual native registry");
@@ -402,8 +429,11 @@ public final class FamilyKitGameTests {
             h.assertTrue(!AbilityCooldowns.isOnCooldown(player,"huntersgates",ability.id()),"Denied qualification cannot start a cooldown: "+ability.id());
             h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(player).equals(nativeRank)
                     &&NativeHunterAccess.hunterClass(player).toString().equals(nativeClass),"Denied roots preserve actual native level, rank and class");
+            h.assertTrue(nativeState.equals(fixture.state().serializeNBT(player.registryAccess()))&&PowerCombat.activeConstructs(player)==constructs,
+                    "Denied roots preserve every original native variable and owned effect: "+ability.id());
             PLAYER_NATIVE_QUALIFICATION_DENIED.put(ability.id(),
-                    ability.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)?"native discovered route unavailable in fixture"
+                    com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(ability.id()).isPresent()?"native adopted ranged utility unavailable in legacy fixture"
+                    :ability.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)?"native discovered route unavailable in fixture"
                     :com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(ability.id())?"native God qualification unavailable":"native true Authority qualification unavailable");
         }
         void castPrepared(int index,PowerCatalog.Ability ability,boolean preservePrerequisites){

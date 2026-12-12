@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "controlled-native-acquisition-components-and-configured-closed-alpha2-owner-wiring",
+  "baseline_source": "56dcd6971abe9fc5158f84c2eda1604c5c197610",
+  "legacy_component_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/Alpha2NativeMonarchClaimsGameTests.java": [
+      "guardedbuiltinselectionusestheoriginalclaimandquestowner",
+      "guardedbuiltinselectionrejectsmissingnativeprerequisitesandforeignclaims",
+      "originalselectionscoperejectsforeigndirectforgedandreplayedassignments",
+      "actualnativereconciliationpreservesonlyexactexistingownedbuiltins",
+      "rejectedorthrowingselectioncannotleaveanauthorizationbehind",
+      "nativeclasscannotbereplacedbyselectionfieldsoralegacyfamily",
+      "nativehardclaimlimitstilldecidesanotherwisequalifiedselection"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/MonarchVesselSelectionGameTests.java": [
+      "ironbodyselectionrequiresnativeclassquestandtheoriginalnativeclaim",
+      "plagueselectionrequiresnativeclassquestandtheoriginalnativeclaim",
+      "creationselectionrequiresnativeclassquestandtheoriginalnativeclaim",
+      "voidselectionrequiresnativeclassquestandtheoriginalnativeclaim"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/Alpha2JudgmentAdmissionGameTests.java": [
+      "adoptedworldcannotuselegacyorcopiedcertificateforanewnativejob",
+      "releasescopestillrequirestheoriginaljudgmentclasstrialandclaim"
+    ]
+  },
+  "configured_profile_file": "addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchAdmissionGameTests.java",
+  "configured_profile_cases": [
+    "huntersgates:alpha2_monarch_fresh_profile_and_saved_default",
+    "huntersgates:alpha2_monarch_seven_routes_remain_closed",
+    "huntersgates:alpha2_monarch_existing_native_owner_wiring",
+    "huntersgates:alpha2_shadow_original_first_job_preserved"
+  ],
+  "preserved_source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/MonarchVesselSelectionGameTests.java": "052ce2d8a7f5cacf0cfeac7def41a23d79b1778a70821fafefb0157c598737fe",
+    "addon/src/gameTest/java/com/huntersandgates/test/Alpha2JudgmentAdmissionGameTests.java": "2e3f7b2fa12c0883c52e47a8959083bb4684e0d2753a0dd33c6264ed9e42b401"
+  },
+  "earned_campaign_qualified": false,
+  "seven_route_release_admission_open": false
+}

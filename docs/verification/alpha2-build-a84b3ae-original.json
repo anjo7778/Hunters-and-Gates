@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "source_commit": "a84b3ae89b6d065834c9559cf66ae848ad730f7a",
+  "source_tree": "93baf6009aeb10243826216c53f103ca7581b1cf",
+  "clean_exact_source": true,
+  "combined_build": {
+    "exit": 0,
+    "seconds": 22,
+    "linked_gametest_holders": 320,
+    "configured_native_compilation_executed": true,
+    "production_client_and_existing_unit_outputs": "up-to-date",
+    "jvm_test_task": "UP-TO-DATE",
+    "fresh_jvm_case_count": 0,
+    "original_log": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-candidates-a84b3ae-combined-build.original.log",
+      "bytes": 4036,
+      "sha256": "0e4d24a378ac347e75a042385c9b4b13f1b2ae1ff8fb34ca21d1948c4099deaa"
+    }
+  },
+  "focused_host_checks": {
+    "modules": [
+      "tests.test_alpha2_monarch_acquisition",
+      "tests.test_alpha2_last_judgment",
+      "tests.test_alpha2_shared_monarch"
+    ],
+    "passed": 15,
+    "failures": 0,
+    "errors": 0,
+    "exit": 0,
+    "original_log": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-candidates-a84b3ae-python.original.log",
+      "bytes": 3525,
+      "sha256": "3cc2127c11781dc7dcb9631edd610f483b904250aaa301d725e7e0e201bc571d"
+    }
+  },
+  "native_replay_qualified": false,
+  "earned_campaign_qualified": false,
+  "limitation": "Build and host controls are separate from original native combat acceptance. Cached JVM outputs are not a new unit-test execution."
+}

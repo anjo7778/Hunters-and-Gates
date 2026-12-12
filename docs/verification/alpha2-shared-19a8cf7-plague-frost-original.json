@@ -1,0 +1,488 @@
+{
+  "schema": 1,
+  "kind": "authenticated_original_ci_shared_monarch_component_failures",
+  "recorded_at_utc": "2026-12-12T01:39:40.937083+00:00",
+  "source_commit": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+  "source_tree": "a8b8b7e05b97ef8df60f8241612a93eff1533588",
+  "equal_tree_local_commit": "b1d81e709a0da8e7f2bcff1824210f99f489042b",
+  "workflow_run": 48912807670,
+  "workflow_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48912807670",
+  "status": "failed",
+  "scope": "Two completed original native jobs only: Plague and Frost. No conclusion for other identities or Last Judgment.",
+  "identities": {
+    "plague": {
+      "artifact": {
+        "job_id": 150432220218,
+        "artifact_id": 16590517068,
+        "bytes": 26069003,
+        "sha256": "641a477133385e63a83d39483f6d696a482896a78b48edde8b6d648b13f60b4c",
+        "path": "/tmp/alpha2-ci-review-original/19a8cf7-plague.original.zip",
+        "archive_sha256_verified_against_authenticated_github_digest": true
+      },
+      "run": "20261212T012701084114Z-f7fd3f3d",
+      "original_entries": {
+        "prepared": {
+          "zip_entry": "alpha2-shared-monarch/plague/20261212T012701084114Z-f7fd3f3d/prepared.json",
+          "bytes": 6667,
+          "sha256": "e4401e6d9169e67db9537048e6fe9e82873b63d736fe978fcf5e0812a1f0a2f0"
+        },
+        "result": {
+          "zip_entry": "alpha2-shared-monarch/plague/20261212T012701084114Z-f7fd3f3d/result.json",
+          "bytes": 6856,
+          "sha256": "b5eaa510be7eddf17b4fef96b858fdfa66ccbbbdb35b647c147947232851b7b9",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-plague.result.original.json"
+        },
+        "console": {
+          "zip_entry": "alpha2-shared-monarch/plague/20261212T012701084114Z-f7fd3f3d/console.original.log",
+          "bytes": 425736,
+          "sha256": "e1e0a06d327c62979304c56f45621872bb05ad0e73b8a1b01158c1b24748c343",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-plague.console.original.log"
+        },
+        "xml": {
+          "zip_entry": "alpha2-shared-monarch/plague/20261212T012701084114Z-f7fd3f3d/runtime/gametest-results.xml",
+          "bytes": 3123,
+          "sha256": "043eaaf3a010ec5665ff5112352a16b7458179ee85521e91bcc1bf0cd07a3888",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-plague.original.xml"
+        },
+        "positive_failure": {
+          "zip_entry": "alpha2-shared-monarch/plague/20261212T012701084114Z-f7fd3f3d/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+          "bytes": 7631,
+          "sha256": "5f20bfd22071342a63649708629270c684078f92d62772dd6dfe3730a7acf0e3",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-plague.journey-failure.original.json"
+        }
+      },
+      "source_verification": {
+        "prepared_and_result_manifests_identical": true,
+        "files_verified_against_exact_equal_tree_local_git_blobs": 33,
+        "all_hashes_match": true
+      },
+      "host_step": "Observe original paid S expedition, Fragment, trials, returns and donor God",
+      "host_status": "failure",
+      "setup_and_dependency_steps": "success",
+      "native_java_exit": 3,
+      "gradle_launcher_exit": 1,
+      "host_failure": "ValueError: Native process did not exit successfully",
+      "final_xml_inventory": {
+        "tests": 4,
+        "passed": 1,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+          "classname": "huntersgates:formation_arena",
+          "time_seconds": 13.869,
+          "status": "failed",
+          "message": "(12748761, -60, 9132593) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=26823909-dc24-48f5-823f-0ba09a9d393a, instance=0fd6ecd2-2b62-4c26-af90-b1b4a4c554fb, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+        },
+        {
+          "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+          "classname": "huntersgates:formation_arena",
+          "time_seconds": 1.671,
+          "status": "failed",
+          "message": "(12748798, -60, 9132593) Only the unchanged original ordinary S Gate and native power requirement own this assessment: {assessmentInitialRank:5,assessmentState:\"PROVISIONAL\",availableGuildHunters:0,availableIndependentHunters:3,bossTranslationKey:\"\",dungeonCreatureTypes:0,dungeonExpansion:0b,dungeonId:\"\",dungeonMaxLevel:0,dungeonMinLevel:0,dungeonTranslationKey:\"\",entryCompatibilityReady:1b,entryCompatibilityReason:\"\",feedback:\"\",gateKey:\"01096bae-8249-464b-857c-1096f78dded9\",gateLabel:\"Provisional A-Rank Gate\",gateRank:5,gateRankLabel:\"A\",guildName:\"\",guildPartyReady:0b,hasGuild:0b,helpers:[],hunterLevel:150,hunterPower:40910L,hunterRank:\"S\",hunterRankScore:6,joinOccupiedAllowed:0b,matchmaking:0b,nationalLevel:0b,nearbyPartyCandidates:[],occupied:0b,occupiedGuildName:\"\",occupiedJoinReason:\"\",occupiedOwnGuild:0b,occupiedPartyType:\"\",ownedByGuild:0b,partyPower:40910L,playerGold:0L,playerLobbyAccess:\"\",playerLobbyActive:0b,playerLobbyCanJoin:0b,playerLobbyCanStart:0b,playerLobbyGuildAccess:0b,playerLobbyGuildTeamInvited:0b,playerLobbyHasGuildTeam:0b,playerLobbyInvitedGuildTeam:\"\",playerLobbyLeader:0b,playerLobbyMaxPlayers:0,playerLobbyMember:0b,playerLobbyPlayers:0,playerLobbyReady:0b,playerLobbySelectedGuildTeam:\"\",playerName:\"HG_Test\",publicMinimumHunters:5,publicPartyReady:0b,publicPartySelected:0b,redGate:0b,soloAllowed:0b,soloPermitAffordable:0b,soloPermitAvailable:1b,soloPermitCost:60000L,soloPowerRequirement:1b,soloReason:\"S-Rank Gate: team required until your personal power reaches roughly 42000.\",soloState:\"RAID_FORCE_REQUIRED\",targetPower:21000L,valid:1b,x:12748804,y:-57,z:9132599}"
+        },
+        {
+          "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+          "classname": "huntersgates:formation_arena",
+          "time_seconds": 14.127,
+          "status": "failed",
+          "message": "(12748835, -60, 9132593) The unpaid death remains the single original uncanceled native death"
+        },
+        {
+          "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+          "classname": "huntersgates:formation_arena",
+          "time_seconds": 0.038,
+          "status": "passed"
+        }
+      ],
+      "native_completion_footer": [
+        {
+          "console_line": 4335,
+          "text": "[01:34:12] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE IN 2.738 min ======================"
+        },
+        {
+          "console_line": 4336,
+          "text": "[01:34:12] [Server thread/INFO] [minecraft/GameTestServer]: 3 required tests failed :("
+        },
+        {
+          "console_line": 4397,
+          "text": "> Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 3"
+        },
+        {
+          "console_line": 4411,
+          "text": "BUILD FAILED in 7m 15s"
+        }
+      ],
+      "runtime_markers": {
+        "HG_ALPHA2_SHARED_MONARCH_ACTOR_START_CADENCE": [
+          {
+            "console_line": 1478,
+            "observation": {
+              "construction_phase": 1,
+              "original_warmup_ticks": 20,
+              "recognition_period": 200,
+              "delay_ticks": 156,
+              "schema": 1,
+              "construction_world_tick": 201,
+              "requested_world_tick": 45,
+              "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+              "campaign_deadline_unchanged": true
+            }
+          },
+          {
+            "console_line": 1576,
+            "observation": {
+              "construction_phase": 1,
+              "original_warmup_ticks": 20,
+              "recognition_period": 200,
+              "delay_ticks": 196,
+              "schema": 1,
+              "construction_world_tick": 1401,
+              "requested_world_tick": 1205,
+              "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+              "campaign_deadline_unchanged": true
+            }
+          },
+          {
+            "console_line": 1687,
+            "observation": {
+              "construction_phase": 1,
+              "original_warmup_ticks": 20,
+              "recognition_period": 200,
+              "delay_ticks": 88,
+              "schema": 1,
+              "construction_world_tick": 2201,
+              "requested_world_tick": 2113,
+              "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+              "campaign_deadline_unchanged": true
+            }
+          }
+        ],
+        "HG_ALPHA2_SHARED_MONARCH_NATIVE_PLAYER": [
+          {
+            "console_line": 1485,
+            "observation": {
+              "attack_strength": 1.0,
+              "actor": "804c2b22-b8b8-4043-8862-75b691662311",
+              "player_ticks": 19,
+              "native_tick": 220,
+              "native_connection_registered": true
+            }
+          },
+          {
+            "console_line": 1582,
+            "observation": {
+              "attack_strength": 1.0,
+              "actor": "6b1a350d-3807-4598-a132-2998c5d1d6b7",
+              "player_ticks": 19,
+              "native_tick": 1420,
+              "native_connection_registered": true
+            }
+          },
+          {
+            "console_line": 1693,
+            "observation": {
+              "attack_strength": 1.0,
+              "actor": "d127bc5e-04e8-41e2-86c3-0bfc63f62fbf",
+              "player_ticks": 19,
+              "native_tick": 2220,
+              "native_connection_registered": true
+            }
+          }
+        ],
+        "HG_ALPHA2_SHARED_MONARCH_S_ADMISSION": [
+          {
+            "console_line": 1487,
+            "observation": {
+              "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+              "actor": "804c2b22-b8b8-4043-8862-75b691662311",
+              "input_count": 8,
+              "power_before": 40910,
+              "power_after": 42140,
+              "points_before": 390.0,
+              "points_after": 310.0,
+              "national_before": false,
+              "national_after": false,
+              "resources_equal": true,
+              "every_input_other_state_and_owners_unchanged": true
+            }
+          }
+        ],
+        "HG_ALPHA2_SHARED_MONARCH_NEGATIVE_S_ADMISSION": [
+          {
+            "console_line": 1695,
+            "observation": {
+              "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+              "actor": "d127bc5e-04e8-41e2-86c3-0bfc63f62fbf",
+              "input_count": 8,
+              "power_before": 40910,
+              "power_after": 42140,
+              "points_before": 390.0,
+              "points_after": 310.0,
+              "national_before": false,
+              "national_after": false,
+              "resources_equal": true,
+              "every_input_other_state_and_owners_unchanged": true
+            }
+          }
+        ]
+      },
+      "custody_refusal_marker_count": 0,
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "plague",
+        "actor": "804c2b22-b8b8-4043-8862-75b691662311",
+        "native_ticks": 662,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 3,
+        "original_paid_mana": 5130,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=26823909-dc24-48f5-823f-0ba09a9d393a, instance=0fd6ecd2-2b62-4c26-af90-b1b4a4c554fb, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+      },
+      "diagnosis": {
+        "positive": {
+          "stage": "DISCOVERY",
+          "goals": 1,
+          "required_goals": 2,
+          "pending_goal": "brood_converges",
+          "pending_mechanic": "SUMMON_ASSIST",
+          "driver_age_ticks": 662,
+          "original_paid_casts": 3,
+          "original_paid_mana": 5130,
+          "confirmed_defeats": 0,
+          "comparison": "Same positive stopping point as preserved local 505; Discovery does not require INFECTION_SPREAD."
+        },
+        "reused_source_negative": {
+          "stage": "ordinary S Gate assessment before available-point investment",
+          "snapshot_gate_rank": 5,
+          "snapshot_gate_label": "Provisional A-Rank Gate",
+          "snapshot_assessment_state": "PROVISIONAL",
+          "snapshot_national_level": false,
+          "snapshot_hunter_power": 40910,
+          "snapshot_solo_reason": "S-Rank Gate: team required until your personal power reaches roughly 42000.",
+          "admission_receipt_emitted": false,
+          "fault_injection_reached": false,
+          "interpretation": "The fixture requires snapshot gateRank 6. The original snapshot did not satisfy that requirement; this record does not decide whether the native display/assessment or fixture contract needs correction."
+        },
+        "reentrant_negative": {
+          "stage": "after original paid colony hit and nested unpaid fatal",
+          "fault_injection_reached": true,
+          "failed_assertion": "The unpaid death remains the single original uncanceled native death",
+          "source_location": "NativeSharedMonarchDamageSequenceGameTests.java:134",
+          "asserted_operands": [
+            "!originalBoss.isAlive()",
+            "originalDeath != null",
+            "!originalDeath.isCanceled()",
+            "originalDeath.getSource() == nestedSource",
+            "deathEvents == 1"
+          ],
+          "failing_operand_not_recorded": true,
+          "relevant_console": [
+            {
+              "console_line": 1815,
+              "text": "[01:33:49] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance 5af25b1a-c3d9-47ae-8363-e248b8bd15d4 (huntersgates:aetherium_vault_trial)"
+            },
+            {
+              "console_line": 1816,
+              "text": "[01:33:49] [Server thread/INFO] [minecraft/LivingEntity]: Named entity CerberusEntity['Cerberus [Lv. 70]'/151, l='ServerLevel[Test Level]', x=37294.50, y=81.00, z=36264.50] died: Cerberus [Lv. 70] died"
+            }
+          ],
+          "interpretation": "Unlike the local 505 pre-injection timeout, this case reaches the originalBoss-nonnull branch after nested hurt. No paid-fatal rejection pass is claimed."
+        }
+      }
+    },
+    "frost": {
+      "artifact": {
+        "job_id": 150432219807,
+        "artifact_id": 16589547101,
+        "bytes": 22611927,
+        "sha256": "631e288cd6a625a606530ccdb74781b9c4ed26391f936da244445ee79d268841",
+        "path": "/tmp/alpha2-ci-review-original/19a8cf7-frost.original.zip",
+        "archive_sha256_verified_against_authenticated_github_digest": true
+      },
+      "run": "20261212T012700479858Z-155e246f",
+      "original_entries": {
+        "prepared": {
+          "zip_entry": "alpha2-shared-monarch/frost/20261212T012700479858Z-155e246f/prepared.json",
+          "bytes": 6372,
+          "sha256": "16c1a7a52ceda881023afe5c82017f9ebdcb5d9daee10daf4895aa855050a446"
+        },
+        "result": {
+          "zip_entry": "alpha2-shared-monarch/frost/20261212T012700479858Z-155e246f/result.json",
+          "bytes": 6561,
+          "sha256": "9ea491f600d7528693044186fd18673d4ccff3f88aff6cc5333bffc6d6cd63a9",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-frost.result.original.json"
+        },
+        "console": {
+          "zip_entry": "alpha2-shared-monarch/frost/20261212T012700479858Z-155e246f/console.original.log",
+          "bytes": 346143,
+          "sha256": "4107305bfa65cb2511363dced0b6980f501eff49fc2b1011d1a0aeea70d7b8d0",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-frost.console.original.log"
+        },
+        "xml": {
+          "zip_entry": "alpha2-shared-monarch/frost/20261212T012700479858Z-155e246f/runtime/gametest-results.xml",
+          "bytes": 816,
+          "sha256": "e38ed5ad911ba9124d27784bb0746300ae0ea3c9907c0666c6ef05a6957ea365",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-frost.original.xml"
+        },
+        "positive_failure": {
+          "zip_entry": "alpha2-shared-monarch/frost/20261212T012700479858Z-155e246f/runtime/shared-monarch-evidence/frost/journey.failure.original.json",
+          "bytes": 7628,
+          "sha256": "c778adb81a1cf706a8fb2051ed59b60b87640b1527fb902be63e9f0635ce86fa",
+          "retained_selected_entry_path": "/tmp/alpha2-ci-review-original/19a8cf7-frost.journey-failure.original.json"
+        }
+      },
+      "source_verification": {
+        "prepared_and_result_manifests_identical": true,
+        "files_verified_against_exact_equal_tree_local_git_blobs": 33,
+        "all_hashes_match": true
+      },
+      "host_step": "Observe original paid S expedition, Fragment, trials, returns and donor God",
+      "host_status": "failure",
+      "setup_and_dependency_steps": "success",
+      "native_java_exit": 1,
+      "gradle_launcher_exit": 1,
+      "host_failure": "ValueError: Native process did not exit successfully",
+      "final_xml_inventory": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_frost_native_job_cannot_replace_earned_authority",
+          "classname": "huntersgates:formation_arena",
+          "time_seconds": 0.537,
+          "status": "passed"
+        },
+        {
+          "name": "huntersgates:alpha2_frost_original_paid_authority_and_god_journey",
+          "classname": "huntersgates:formation_arena",
+          "time_seconds": 67.929,
+          "status": "failed",
+          "message": "(-801354, -60, 3819486) Native trial failed rather than earned: Observation[monarch=frost, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=868f01e9-03cd-4b7c-a526-f04d801f24d0, instance=e30f5679-8539-4373-8f6c-3afd87d660d7, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+        }
+      ],
+      "native_completion_footer": [
+        {
+          "console_line": 3159,
+          "text": "[01:33:49] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2 GAME TESTS COMPLETE IN 2.933 min ======================"
+        },
+        {
+          "console_line": 3160,
+          "text": "[01:33:49] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :("
+        },
+        {
+          "console_line": 3219,
+          "text": "> Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 1"
+        },
+        {
+          "console_line": 3233,
+          "text": "BUILD FAILED in 6m 50s"
+        }
+      ],
+      "runtime_markers": {
+        "HG_ALPHA2_SHARED_MONARCH_ACTOR_START_CADENCE": [
+          {
+            "console_line": 2131,
+            "observation": {
+              "original_warmup_ticks": 20,
+              "recognition_period": 200,
+              "delay_ticks": 89,
+              "schema": 1,
+              "construction_world_tick": 13801,
+              "requested_world_tick": 13712,
+              "original_case": "huntersgates:alpha2_frost_original_paid_authority_and_god_journey",
+              "campaign_deadline_unchanged": true,
+              "construction_phase": 1
+            }
+          }
+        ],
+        "HG_ALPHA2_SHARED_MONARCH_NATIVE_PLAYER": [
+          {
+            "console_line": 2139,
+            "observation": {
+              "native_tick": 13820,
+              "native_connection_registered": true,
+              "attack_strength": 1.0,
+              "actor": "ef0f8350-d7d1-4815-a416-3f29e0e8cba2",
+              "player_ticks": 19
+            }
+          }
+        ],
+        "HG_ALPHA2_SHARED_MONARCH_S_ADMISSION": [
+          {
+            "console_line": 2141,
+            "observation": {
+              "original_case": "huntersgates:alpha2_frost_original_paid_authority_and_god_journey",
+              "actor": "ef0f8350-d7d1-4815-a416-3f29e0e8cba2",
+              "input_count": 8,
+              "power_before": 40910,
+              "power_after": 42140,
+              "points_before": 390.0,
+              "points_after": 310.0,
+              "national_before": false,
+              "national_after": false,
+              "resources_equal": true,
+              "every_input_other_state_and_owners_unchanged": true
+            }
+          }
+        ],
+        "HG_ALPHA2_SHARED_MONARCH_NEGATIVE_S_ADMISSION": []
+      },
+      "custody_refusal_marker_count": 0,
+      "positive_failure": {
+        "schema": 1,
+        "status": "failed",
+        "scope": "diagnostic_only_original_return_checkpoints",
+        "combined_journey_qualified": false,
+        "identity": "frost",
+        "actor": "ef0f8350-d7d1-4815-a416-3f29e0e8cba2",
+        "native_ticks": 18028,
+        "phase": 1,
+        "current_kind": "DISCOVERY",
+        "god_component_started": false,
+        "completed_return_checkpoints": 0,
+        "returned_stages": [],
+        "original_paid_casts": 95,
+        "original_paid_mana": 162450,
+        "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+        "failure_message": "Native trial failed rather than earned: Observation[monarch=frost, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=868f01e9-03cd-4b7c-a526-f04d801f24d0, instance=e30f5679-8539-4373-8f6c-3afd87d660d7, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+      },
+      "diagnosis": {
+        "positive": {
+          "stage": "DISCOVERY",
+          "goals": 2,
+          "required_goals": 2,
+          "driver_age_ticks": 18028,
+          "authored_encounter_limit_ticks": 18000,
+          "original_paid_casts": 95,
+          "original_paid_mana": 162450,
+          "confirmed_defeats": 0,
+          "original_boss_ids_at_failure": [],
+          "failure": "Original encounter time expired.",
+          "interpretation": "Both authored Discovery mechanics completed, but the original encounter did not produce the required boss defeat and saved return."
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Original archives are retained; only prepared/result/console/final XML/positive failure evidence entries were read. No native worlds were extracted.",
+    "These are completed native case failures, not startup-only or missing-result failures.",
+    "The reentrant negative failed a compound death-state assertion; the failing operand is not recorded, so no underlying cause is established.",
+    "No completed return or God component was qualified in either reviewed positive journey.",
+    "This review made no repository source edit, rerun, Gradle invocation or native launch."
+  ]
+}

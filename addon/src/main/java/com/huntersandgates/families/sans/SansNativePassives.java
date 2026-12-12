@@ -44,6 +44,17 @@ public final class SansNativePassives {
     private record Rescue(DamageSource source,long tick,UUID session,boolean immortal,int quote) {}
     private SansNativePassives() {}
 
+    /** Remove this legacy owner's named transient modifiers and pending rescue.
+     * Native MP, cooldowns, health and saved job certificates are not restored,
+     * filled or re-authored here. Its ordinary tick recalculates native maxima. */
+    public static void retireForRangedMigration(ServerPlayer p){
+        if(p==null||!p.serverLevel().getServer().isSameThread()
+                ||PowerCombat.familyAdmissionOpen(p,com.huntersandgates.power.PowerFamily.SANS))
+            throw new IllegalStateException("Legacy passive cleanup requires held Sans retirement");
+        RECOVERY.remove(p);RESCUES.remove(p);MANA_STAGE.put(p,Double.NaN);
+        modifier(p.getAttribute(Attributes.MAX_HEALTH),STAGE,0);
+        if(ModList.get().isLoaded("epicfight"))EpicAttributes.retire(p);
+    }
     public static double maximumMana(Entity actor,double original) {
         if(!(actor instanceof ServerPlayer p)||!Double.isFinite(original)||original<=0)return original;
         double result=original*(1+SansPassiveRules.stage(p).mana());
@@ -70,6 +81,12 @@ public final class SansNativePassives {
         if(Double.isFinite(next)&&next>after){state.get().MP=next;state.get().syncPlayerVariables(p);}
     }
     public static int incomingControl(LivingEntity target,String mode,int ticks) {
+        if(target instanceof ServerPlayer player&&com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(player)){
+            if(!com.huntersandgates.platform.extensions.NewControlAdmission.hard(mode)
+                    ||!com.huntersandgates.families.sans.ranged.RangedJobTrial.completedNativeJob(player))return ticks;
+            return com.huntersandgates.families.sans.ranged.RangedManifestationRules.resistedControl(ticks,
+                    com.huntersandgates.families.sans.ranged.RangedManifestationController.observedIntensity(player).orElse(null));
+        }
         return target instanceof ServerPlayer p&&com.huntersandgates.platform.extensions.NewControlAdmission.hard(mode)
                 &&SansPassiveRules.qualified(p,40,PowerMastery.INTERMEDIATE)?Math.max(1,(int)Math.floor(ticks*.85)):ticks;
     }
@@ -115,6 +132,10 @@ public final class SansNativePassives {
         com.huntersandgates.tournament.TournamentSuppression.maintain(p);
     }
     private static final class EpicAttributes {
+        static void retire(ServerPlayer p){
+            modifier(p.getAttribute(yesman.epicfight.registry.entries.EpicFightAttributes.MAX_STAMINA),STAGE,0);
+            modifier(p.getAttribute(yesman.epicfight.registry.entries.EpicFightAttributes.STAMINA_REGEN),REGEN,0);
+        }
         static void update(ServerPlayer p, SansPassiveRules.StageBonus stage) {
             modifier(p.getAttribute(yesman.epicfight.registry.entries.EpicFightAttributes.MAX_STAMINA),STAGE,stage.stamina());
             double regen=Math.min(.5,stage.regeneration()+(SansPassiveRules.qualified(p,32,PowerMastery.INTERMEDIATE)?.10:0));
@@ -133,7 +154,8 @@ public final class SansNativePassives {
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void rescue(LivingDeathEvent event) {
         if(!(event.getEntity() instanceof ServerPlayer p))return;
         var candidate=RESCUES.remove(p);
-        if(candidate==null||candidate.source()!=event.getSource()||candidate.tick()!=p.serverLevel().getGameTime()
+        if(candidate==null||!SansPassiveRules.qualifiedAtDeath(p,90,PowerMastery.MASTER)
+                ||candidate.source()!=event.getSource()||candidate.tick()!=p.serverLevel().getGameTime()
                 ||!PowerCombat.isCurrentSession(p,candidate.session())||!SansReactionPreferences.enabled(p,"survival")
                 ||p.isRemoved()||com.huntersandgates.tournament.TournamentSuppression.limited(p)
                 ||event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)

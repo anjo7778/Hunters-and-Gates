@@ -161,8 +161,15 @@ public final class NativeSocietyPowerBridge {
     }
 
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
-        return ability!=null&&PowerCatalog.get().abilities().get(ability.id())==ability&&eligible(hunter)
-                &&com.huntersandgates.classes.HunterClassAccess.permits(hunter,ability.id());
+        if(ability==null||PowerCatalog.get().abilities().get(ability.id())!=ability||!eligible(hunter)
+                ||!com.huntersandgates.classes.HunterClassAccess.permits(hunter,ability.id()))return false;
+        // The original class kit has no independent family progression. An
+        // earned job is different: its retained techniques still obey the
+        // actual family's NPC cap, including old awakening-tier techniques.
+        if(com.huntersandgates.classes.HunterClassAccess.role(hunter).filter(role->role.permits(ability.id())).isPresent())return true;
+        return effectiveMastery(hunter,ability.family()).filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent()
+                ||com.huntersandgates.progression.PowerProgression.legacyAbility(hunter,ability.id())
+                    &&maximumMastery(hunter,ability.family()).filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent();
     }
 
 

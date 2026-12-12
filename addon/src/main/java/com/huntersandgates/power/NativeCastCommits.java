@@ -2,6 +2,7 @@ package com.huntersandgates.power;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.families.sans.SansBlasterProfiles;
+import com.huntersandgates.families.sans.ranged.RangedNativeAdmission;
 import com.huntersandgates.families.sans.SansSustainedProfiles;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.platform.extensions.*;
@@ -66,6 +67,15 @@ public final class NativeCastCommits {
             return controller==value&&active()&&!frame.open&&frame.payment==PaymentKind.PLAYER_MANA
                     &&frame.spent&&frame.cooldown?frame.paid:0;
         }
+        /** Original successful native MP debit clock, exposed only after the
+         * same real controller's native payment/cooldown commit completed. */
+        public int committedPlayerNativeTick(LeasedFamilyController value){return committedPlayerMana(value)>0?frame.nativePaidTick:-1;}
+        /** Exact selected-output budget of this genuinely paid controller.
+         * Zero means this is not the private ranged path, never a fallback quote. */
+        public double rangedNativeBudget(LeasedFamilyController value){
+            return frame.ranged!=null&&committedPlayerMana(value)>0?frame.ranged.totalNativeDamage():0;
+        }
+        public boolean rangedSource(LeasedFamilyController value){return controller==value&&frame.ranged!=null;}
         /** Closing a paid source may extend only its own original native clock, even after death/revocation. */
         public void exitCooldown(LeasedFamilyController value,int ticks){
             if(controller!=value||!committed||ticks<1||ticks>2400||frame.payment!=PaymentKind.PLAYER_MANA
@@ -80,7 +90,7 @@ public final class NativeCastCommits {
                 &&source.actor()==actor&&source.lease()==root&&valid(frame)&&source.planningValid();}
         public void retire(LeasedFamilyController value){if(controller==value)state=State.RETIRED;}
         private boolean ready(){return retained(controller)&&controller.isAddedToLevel()&&controller.fundedPlanValid(this);}
-        private boolean activate(){if(!ready())return false;state=State.ACTIVE;return controller.leaseValid()&&controller.admitFundedPresentation(this);}
+        private boolean activate(){if(!ready()||frame.ranged!=null&&!frame.ranged.activateCapacity(controller.getUUID()))return false;state=State.ACTIVE;return controller.leaseValid()&&controller.admitFundedPresentation(this);}
         private void abort(){state=State.RETIRED;controller.discard();}
     }
     /** One original-root refinement source, funded by its own actual completed native admission. */
@@ -127,7 +137,9 @@ public final class NativeCastCommits {
     private static final StackWalker WALKER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final System.Logger LOG=System.getLogger(NativeCastCommits.class.getName());
     private static final class Frame {
-        final LivingEntity actor;final ServerLevel level;final PowerCatalog.Ability ability;
+        int nativePaidTick=-1;
+        final LivingEntity actor;final ServerLevel level;final PowerCatalog.Ability ability,definition;
+        final RangedNativeAdmission.Prepared ranged;
         final UUID session,eventId=UUID.randomUUID();final PowerHolder holder;final Object nativeOwner;
         final String fingerprint;final PaymentKind payment;
         final List<Watch> audience;
@@ -138,13 +150,17 @@ public final class NativeCastCommits {
         final boolean funded,profiled;final int fixedPlayerMana;Funding funding;boolean open=true,profileCommitted;
         AbilityExecutor.AbilityContext context;boolean executing,useful,executed,spent,cooldown,managedCommitted;int paid;
         Frame(LivingEntity actor,PowerCatalog.Ability ability,PowerHolder holder,Object nativeOwner,PaymentKind payment){
+            this(actor,ability,holder,nativeOwner,payment,null);
+        }
+        Frame(LivingEntity actor,PowerCatalog.Ability ability,PowerHolder holder,Object nativeOwner,PaymentKind payment,RangedNativeAdmission.Prepared ranged){
+            this.ranged=ranged;definition=ranged==null?ability:ranged.definition();
             this.actor=actor;this.level=(ServerLevel)actor.level();this.ability=ability;this.holder=holder;
             this.nativeOwner=nativeOwner;this.payment=payment;session=PowerCombat.castSession(actor);fingerprint=PowerCatalog.fingerprint();
-            funded=FamilyModules.requiresFunding(ability);
-            refinement=payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
-            blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
+            funded=ranged!=null||FamilyModules.requiresFunding(ability);
+            refinement=ranged==null&&payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
+            blasters=ranged==null&&payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
             profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&(blasters.modified()||refinement.active());
-            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:quotedPlayerMana(actor,ability,blasters,refinement,profiled);
+            fixedPlayerMana=ranged!=null?ranged.nativePrice():payment!=PaymentKind.PLAYER_MANA?-1:quotedPlayerMana(actor,ability,blasters,refinement,profiled);
             audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
                     .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
         }
@@ -214,16 +230,63 @@ public final class NativeCastCommits {
                 &&r.paymentKind()==PaymentKind.PLAYER_MANA&&r.paidAmount()>0&&!r.borrowed()&&r.level()==actor.level()
                 &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(actor,r.castSession()));
     }
+    /** The retained receipt of this exact live player lease, for a synchronous
+     * outcome observer. This read-only identity grants neither an effect nor a
+     * second payment; callers cannot supply a receipt or manufacture its key. */
+    public static Optional<Receipt> paidReceipt(LivingEntity actor,PowerEngine.StepLease lease){
+        if(!(actor instanceof ServerPlayer player)||!owningThread(player)||lease==null
+                ||lease.nativeCastIdentity()==null||!lease.valid(player))return Optional.empty();
+        var proofs=PAID_PROOFS.get(player);if(proofs==null)return Optional.empty();
+        long now=player.serverLevel().getGameTime();
+        return proofs.stream().filter(r->r.eventId().equals(lease.nativeCastIdentity())
+                &&r.abilityId().equals(lease.abilityId())&&r.actorId().equals(player.getUUID())
+                &&r.paymentKind()==PaymentKind.PLAYER_MANA&&r.paidAmount()>0&&!r.borrowed()
+                &&r.level()==player.level()&&Objects.equals(r.holder(),holder(player))
+                &&r.catalogueFingerprint().equals(PowerCatalog.fingerprint())
+                &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(player,r.castSession())).findFirst();
+    }
+    /** Adopted Sans casts use their exact private ranged definition. The stable
+     * native Shadow route and the authenticated original first-Job arena kit keep
+     * their native owners; neither exception grants ordinary pre-job abilities.
+     * The global registered alias remains the learned authorization. */
+    private static boolean rangedActor(LivingEntity actor,PowerCatalog.Ability ability){
+        return actor instanceof ServerPlayer p&&ability!=null&&ability.family().equals("sans")
+                &&!com.huntersandgates.families.sans.ranged.RangedLegacyRoutes.nativeShadowOwned(ability.id())
+                &&!com.huntersandgates.families.sans.JudgmentHall.trialSkills(p).contains(ability.id())
+                &&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1;
+    }
+    public static PowerCatalog.Ability executionDefinition(LivingEntity actor,PowerCatalog.Ability ability){
+        if(!rangedActor(actor,ability))return ability;
+        var frame=current();return frame!=null&&frame.actor==actor&&frame.ability==ability&&frame.ranged!=null
+                &&frame.open&&frame.executing&&valid(frame)?frame.definition:null;
+    }
+    public static boolean isRangedDefinition(LivingEntity actor,PowerCatalog.Ability definition){
+        var frame=current();return frame!=null&&frame.actor==actor&&frame.ranged!=null&&frame.definition==definition
+                &&frame.open&&frame.executing&&valid(frame);
+    }
+    /** Exact pending source lookup, not payment or permission to execute effects. */
+    public static RangedNativeAdmission.Prepared rangedPlan(FamilyExecution source){
+        var frame=current();return source!=null&&frame!=null&&frame.ranged!=null&&frame.actor==source.actor()
+                &&source.step()==frame.definition.steps().getFirst()&&source.lease().nativeCastIdentity()==frame.eventId
+                &&source.planningValid()&&frame.open&&frame.executing&&valid(frame)?frame.ranged:null;
+    }
+    /** Read-only actual native debit proof; neither a caller-supplied amount nor a plan can mint it. */
+    public static boolean rangedSpentFor(ServerPlayer actor,RangedNativeAdmission.Prepared plan,UUID controller){
+        var frame=current();return frame!=null&&frame.actor==actor&&frame.ranged==plan&&frame.open&&frame.spent
+                &&frame.payment==PaymentKind.PLAYER_MANA&&frame.paid==frame.fixedPlayerMana&&frame.paid>0
+                &&frame.funding!=null&&frame.funding.controller.getUUID().equals(controller)&&valid(frame);
+    }
     /** A root funded execution never obtains an effect permission, even after its controller activates. */
     public static BooleanSupplier effectPermission(LivingEntity actor,String id,PowerCatalog.Step step){
         var ability=PowerCombat.operationAbility(id);
-        if(ability!=null&&FamilyModules.requiresFunding(ability))return ()->false;
+        if(ability!=null&&(FamilyModules.requiresFunding(ability)||rangedActor(actor,ability)))return ()->false;
         var frame=current();
         return frame!=null&&frame.profiled&&frame.actor==actor&&frame.ability.id().equals(id)
                 ?()->frame.profileCommitted&&valid(frame):()->true;
     }
     /** Must run before any engine step: mixed/multiple funded paths and non-native calls fail closed. */
     public static boolean allowsFundedExecution(LivingEntity actor,PowerCatalog.Ability ability){
+        if(rangedActor(actor,ability))return executionDefinition(actor,ability)!=null;
         if(!FamilyModules.requiresFunding(ability))return true;
         var frame=current();return FamilyModules.fundedShape(ability)&&canonical(ability)&&frame!=null&&frame.actor==actor
                 &&frame.ability==ability&&frame.open&&valid(frame)
@@ -233,7 +296,7 @@ public final class NativeCastCommits {
         var frame=current();
         if(frame==null||!frame.funded||frame.funding!=null||!frame.open||source==null||controller==null
                 ||!allowsFundedExecution(source.actor(),frame.ability)||!source.planningValid()
-                ||source.step()!=frame.ability.steps().getFirst()||!source.abilityId().equals(frame.ability.id())
+                ||source.step()!=frame.definition.steps().getFirst()||!source.abilityId().equals(frame.ability.id())
                 ||!frame.ability.id().equals(PowerEngine.currentAbility(source.actor()))||controller.level()!=frame.level
                 ||controller.isRemoved()||controller.isAddedToLevel()||!controller.sourceAbility().isEmpty())return null;
         return frame.funding=new Funding(frame,source,controller);
@@ -265,10 +328,11 @@ public final class NativeCastCommits {
     public static int playerManaCost(Entity actor,int original){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cost boundary required");
         var frame=current();
-        return frame!=null&&frame.actor==actor&&(percentPriced(frame.ability)||frame.profiled)
+        return frame!=null&&frame.actor==actor&&(frame.ranged!=null||percentPriced(frame.ability)||frame.profiled)
                 ?frame.fixedPlayerMana:original;
     }
     private static boolean exactManaReady(Frame frame){
+        if(frame.ranged!=null)return frame.fixedPlayerMana>0&&frame.ranged.beforePayment();
         return !(percentPriced(frame.ability)||frame.profiled)||frame.fixedPlayerMana>0
                 &&(!percentPriced(frame.ability)||frame.fixedPlayerMana==exactPrice(frame.ability,frame.actor,frame.blasters))
                 &&(frame.refinement.admissionPercent()<=0||frame.fixedPlayerMana==NativePercentRules.quote(HunterMana.maximum(frame.actor),frame.refinement.admissionPercent()))
@@ -276,7 +340,10 @@ public final class NativeCastCommits {
     }
     private static boolean prepared(Frame frame){return frame!=null&&valid(frame)&&frame.funding!=null&&frame.funding.ready();}
     private static boolean activate(Frame frame){if(!prepared(frame)||!frame.funding.activate()){abort(frame);return false;}return true;}
-    private static void abort(Frame frame){if(frame!=null&&frame.funding!=null)frame.funding.abort();}
+    private static void abort(Frame frame){
+        if(frame==null)return;
+        try{if(frame.funding!=null)frame.funding.abort();}finally{if(frame.ranged!=null)frame.ranged.close();}
+    }
     /** Internal exact native pre-cost boundary; ordinary contributed paths remain unchanged. */
     public static boolean playerBeforePayment(AbilityExecutor.AbilityContext context){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native prepayment boundary required");
@@ -285,7 +352,8 @@ public final class NativeCastCommits {
                 &&frame.profileAllocations.stream().allMatch(a->a.entity.isAddedToLevel()&&!a.entity.isRemoved()&&a.lease.planningValid(frame.actor));
         if(frame==null||!frame.funded)return true;
         if(frame.context==context&&frame.executed&&frame.useful&&context.executionModifierUsed()>0
-                &&context.ability().cooldownTicks()>0&&!HunterMana.isFree(frame.actor)&&exactManaReady(frame)&&prepared(frame))return true;
+                &&context.ability().cooldownTicks()>0&&!HunterMana.isFree(frame.actor)&&exactManaReady(frame)&&prepared(frame)
+                &&(frame.ranged==null||frame.ranged.finalNativeGeometry()))return true;
         abort(frame);return false;
     }
     public static boolean playerMayCooldown(AbilityExecutor.AbilityContext context){
@@ -299,7 +367,15 @@ public final class NativeCastCommits {
     public static int playerCooldownTicks(AbilityExecutor.AbilityContext context,Entity actor,String namespace,String path,int ticks){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cooldown boundary required");
         var frame=current();if(frame==null||frame.actor!=actor||frame.context!=context||!namespace.equals(HuntersGates.ID)
-                ||!path.equals(frame.ability.id())||frame.refinement.minimumCooldownTicks()==0)return ticks;
+                ||!path.equals(frame.ability.id()))return ticks;
+        if(frame.ranged!=null){
+            // Only the exact newly paid private evasion sets its new recovery
+            // duration. All previously live native alias deadlines are vetoed
+            // before payment and preserved; no clock is cleared or shortened.
+            if(frame.ranged.evasionAction())return Math.max(frame.ranged.nativeCooldown(),AbilityCooldowns.remainingTicks(actor,namespace,path));
+            return Math.max(Math.max(ticks,frame.ranged.nativeCooldown()),AbilityCooldowns.remainingTicks(actor,namespace,path));
+        }
+        if(frame.refinement.minimumCooldownTicks()==0)return ticks;
         return Math.max(Math.max(ticks,frame.refinement.minimumCooldownTicks()),AbilityCooldowns.remainingTicks(actor,namespace,path));
     }
     public static boolean funded(PowerCatalog.Ability ability){return FamilyModules.requiresFunding(ability);}
@@ -320,6 +396,7 @@ public final class NativeCastCommits {
             .dropWhile(c->c==NativeCastCommits.class).findFirst().map(c->c.getName().equals(owner)).orElse(false));}
     private static boolean valid(Frame frame){return owningThread(frame.actor)&&frame.actor.level()==frame.level&&canonical(frame.ability)
             &&Objects.equals(frame.fingerprint,PowerCatalog.fingerprint())&&PowerCombat.isCurrentSession(frame.actor,frame.session)
+            &&(frame.ranged==null||frame.ranged.retained())
             &&Objects.equals(frame.holder,holder(frame.actor))&&PowerCombat.canUseAbility(frame.actor,frame.ability.id())
             &&com.huntersandgates.citylife.TrainingService.permits(frame.actor,frame.ability)
             &&frame.blasters.eligible(frame.actor)&&frame.refinement.eligible(frame.actor)
@@ -342,9 +419,14 @@ public final class NativeCastCommits {
     /** Stage only during the same real native execution; no work runs until its original useful action is paid and committed. */
     public static boolean afterCommit(LivingEntity actor,PowerEngine.StepLease lease,Consumer<Receipt> action){
         var frame=current();
-        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)
+        // Only the exact paid movement or optional utility plan may stage its
+        // private callback with this pending scoped lease. Delivery still
+        // requires that SAME lease after original positive MP/cooldown commit.
+        boolean pendingAction=frame!=null&&frame.ranged!=null&&(frame.ranged.movementAction()||frame.ranged.utilityAction())&&frame.funding!=null&&frame.funding.pending()
+                &&lease!=null&&lease.planningValid(actor)&&frame.eventId.equals(lease.nativeCastIdentity());
+        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingAction
                 ||!frame.ability.id().equals(PowerEngine.currentAbility(actor))
-                ||!frame.ability.id().equals(lease.abilityId())||frame.ability.steps().stream().noneMatch(s->s==lease.step())
+                ||!frame.ability.id().equals(lease.abilityId())||frame.definition.steps().stream().noneMatch(s->s==lease.step())
                 ||frame.deferred.size()>=MAX_DEFERRED||frame.payment==PaymentKind.PLAYER_MANA&&!frame.executing)return false;
         frame.deferred.add(new Deferred(lease,action));return true;
     }
@@ -355,16 +437,26 @@ public final class NativeCastCommits {
         try{
         var nativeAbility=HunterAbilityRegistry.byName(name).orElse(null);
         var ability=nativeAbility==null?null:PowerCatalog.get().abilities().get(nativeAbility.id().getPath());
+        if(actor instanceof LivingEntity living&&owningThread(living)&&nativeAbility!=null
+                &&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&canonical(ability)
+                &&!PowerCombat.familyAdmissionOpen(living,PowerFamily.fromId(ability.family()).orElse(null)))return false;
         if(nativeAbility!=null&&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&percentPriced(ability)){
             if(!(actor instanceof ServerPlayer player)||!owningThread(player)||!PowerEvolution.canUse(player,ability)
                     ||HunterMana.isFree(player))return false;
         }
+        RangedNativeAdmission.Prepared ranged=null;
+        if(actor instanceof ServerPlayer player&&owningThread(player)&&rangedActor(player,ability)){
+            if(depth>=MAX_DEPTH||CALLS.get().stream().anyMatch(f->f.actor==actor&&f.ranged!=null&&f.open))return false;
+            var admission=RangedNativeAdmission.prepare(player,ability);
+            ranged=admission.prepared().orElse(null);
+            if(ranged==null){com.huntersandgates.families.sans.ranged.RangedPlayerControls.feedback(player,admission.reason());return false;}
+        }
         Frame frame=actor instanceof ServerPlayer player&&owningThread(player)&&nativeAbility!=null
                 &&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&canonical(ability)&&holder(player)!=null
-                &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA):null;
+                &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA,ranged):null;
         // Even an unsupported/refused nested cast must hide its parent's context.
         if(frame==null){var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.call(actor,name);}finally{CALLS.set(hidden);}}
-        if(!frame.blasters.eligible(frame.actor)||!frame.refinement.mayBegin(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame))return false;
+        if(!frame.blasters.eligible(frame.actor)||!frame.refinement.mayBegin(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame)){abort(frame);return false;}
         return invoke(frame,()->original.call(actor,name));
         }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
     }
@@ -383,7 +475,8 @@ public final class NativeCastCommits {
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native spend boundary required");
         var frame=current();if(frame!=null&&frame.context==context&&frame.executed&&amount>0&&!HunterMana.isFree(frame.actor)){
             frame.spent=success;frame.paid=amount;
-            if(frame.funded){if(success&&(!percentPriced(frame.ability)||amount==frame.fixedPlayerMana))activate(frame);else abort(frame);}
+            frame.nativePaidTick=success?frame.level.getServer().getTickCount():-1;
+            if(frame.funded){if(success&&(!(frame.ranged!=null||percentPriced(frame.ability))||amount==frame.fixedPlayerMana))activate(frame);else abort(frame);}
         }
     }
     public static void playerCooldown(AbilityExecutor.AbilityContext context,String namespace,String path,int ticks){
@@ -400,6 +493,8 @@ public final class NativeCastCommits {
         if(!boundary("com.huntersandgates.society.NativeSocietyPowerBridge"))throw new IllegalStateException("Native managed boundary required");
         int depth=DEPTH.get();DEPTH.set(depth+1);
         try{
+            if(owningThread(actor)&&canonical(ability)
+                    &&!PowerCombat.familyAdmissionOpen(actor,PowerFamily.fromId(ability.family()).orElse(null)))return false;
             if(!owningThread(actor)||!canonical(ability)||holder(actor)==null||nativeOwner==null||depth>=MAX_DEPTH){
                 var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.getAsBoolean();}finally{CALLS.set(hidden);}
             }
@@ -427,6 +522,8 @@ public final class NativeCastCommits {
                 ?frame.context!=null&&frame.executed&&frame.useful&&frame.context.executionModifierUsed()>0&&frame.spent&&frame.cooldown
                 :frame.managedCommitted)){
             if(frame.funding!=null)frame.funding.committed=true;
+            if(frame.ranged!=null)try{frame.ranged.committed(new Receipt(frame));}
+            catch(RuntimeException failure){abort(frame);LOG.log(System.Logger.Level.ERROR,"Native Sans commit validation failed after debit; source retired without refund",failure);return false;}
             com.huntersandgates.citylife.TrainingService.executed(frame.actor,frame.ability);
             deliver(frame);
             if(frame.profileCommitted)for(var allocation:frame.profileAllocations)if(allocation.lease.valid(frame.actor)&&!allocation.entity.isRemoved())allocation.committed.run();

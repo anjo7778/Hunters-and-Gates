@@ -1,0 +1,245 @@
+"""Compile the actual God walking planner against bounded synthetic geometry.
+
+These controls exercise search and floor/step policy from the tracked Java file.
+They do not qualify Minecraft packet handling, generated worlds, God admission,
+combat, or any original native journey.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java"
+COLUMNS = SOURCE.with_name("NpcGroundColumns.java")
+PROBE_CLASS = "com.huntersandgates.test.GodWalkingProbe"
+JAVA_PROBE = r"""
+package com.huntersandgates.test;
+
+import java.util.*;
+import java.util.function.*;
+import static com.huntersandgates.test.NativeSharedMonarchGodContinuation.Walking.*;
+
+public final class GodWalkingProbe {
+    static final Box BODY=new Box(-.3,0,-.3,.3,1.8,.3);
+    static final Predicate<Point> ALL=at->true;
+    static void need(boolean condition,String message){if(!condition)throw new AssertionError(message);}
+    static final class World implements Terrain {
+        final List<Box> blocks=new ArrayList<>(),entities=new ArrayList<>(),liquids=new ArrayList<>();
+        Box loaded=new Box(-1000,-100,-1000,1000,100,1000);
+        World floor(){blocks.add(new Box(-200,0,-200,200,1,200));return this;}
+        boolean available(Box q){return q.minX()>=loaded.minX()&&q.maxX()<=loaded.maxX()
+                &&q.minY()>=loaded.minY()&&q.maxY()<=loaded.maxY()&&q.minZ()>=loaded.minZ()&&q.maxZ()<=loaded.maxZ();}
+        public List<Box> floors(Box q){return available(q)?blocks.stream().filter(q::intersects).toList():List.of();}
+        public boolean clear(Box q){return available(q)&&blocks.stream().noneMatch(q::intersects)
+                &&entities.stream().noneMatch(q::intersects)&&liquids.stream().noneMatch(q::intersects);}
+    }
+    static Plan plan(Point start,World world,Predicate<Point> allowed,Predicate<Point> goal,ToDoubleFunction<Point> distance){
+        return search(start,4096,48,at->neighbors(at,BODY,.6,world,allowed),goal,distance);
+    }
+    static void checkedPath(Point start,List<Point> points,World world,Predicate<Point> allowed){
+        for(var next:points){
+            var actual=traverse(start,next.x(),next.z(),BODY,.6,world,allowed);
+            need(next.equals(actual),"Every returned edge must still have an actual supported clear traversal");start=next;
+        }
+    }
+    static void raisedMarker(){
+        var world=new World().floor();Point start=new Point(8.5,1,13.5);
+        var marker=new Point(15.5,3,8.5);var target=new Box(15.2,3,8.2,15.8,5,8.8);
+        var room=new Box(0,0,0,31,14,31);
+        // The old squared-distance <4 goal cannot be true on this y=1 floor.
+        need(Math.pow(marker.y()-start.y(),2)==4,"Elevated-marker regression must retain its exact two-block difference");
+        var result=plan(start,world,room::contains,at->inReach(at,1.62,target,3),at->at.horizontalDistance(marker));
+        need(result.complete()&&!result.points().isEmpty(),"Raised original marker must admit an ordinary reachable floor stance");
+        need(result.points().stream().allMatch(at->at.y()==1),"Boss height cannot supply vertical travel");
+        checkedPath(start,result.points(),world,room::contains);
+        var boundary=new Point(12.2,1.38,8.5);
+        need(!inReach(boundary,1.62,target,3),"Native strict less-than interaction boundary must remain strict");
+        need(!inReach(start,1.62,target,Double.POSITIVE_INFINITY),"Invalid reach cannot authorize travel");
+    }
+    static void distantRooms(){
+        var world=new World().floor();
+        var entrance=new Region(new Box(0,0,0,17,8,17),false);
+        var lair=new Region(new Box(-2,0,-110,29,14,-79),false);
+        var corridor=new Region(new Box(7,1,-80,10,5,1),true);
+        var regions=List.of(entrance,lair,corridor);Point start=new Point(8.5,1,13.5);
+        need(regions(regions,start,Set.of(1)).equals(List.of(0,2,1)),"Read-only room graph must use the recorded carved corridor");
+        Predicate<Point> firstArea=at->entrance.bounds().contains(at)||corridor.bounds().contains(at);
+        var first=plan(start,world,firstArea,corridor.bounds()::contains,corridor.bounds()::horizontalDistance);
+        need(first.complete(),"The first nearby corridor waypoint must be reachable although the lair is over 48 blocks away");
+        var mid=first.points().getLast();
+        need(regions(regions,mid,Set.of(1)).equals(List.of(2,1)),"Entering a real corridor must advance the observed route");
+        Predicate<Point> secondArea=at->corridor.bounds().contains(at)||lair.bounds().contains(at);
+        var prefix=plan(mid,world,secondArea,lair.bounds()::contains,lair.bounds()::horizontalDistance);
+        need(!prefix.complete()&&!prefix.points().isEmpty()&&prefix.visited()<=4096,"Distant finite search must return an advancing prefix");
+        var advanced=prefix.points().getLast();
+        need(lair.bounds().horizontalDistance(advanced)<lair.bounds().horizontalDistance(mid),"Prefix must make measured progress");
+        need(prefix.points().stream().allMatch(at->Math.abs(at.x()-mid.x())<=48&&Math.abs(at.z()-mid.z())<=48),
+                "The original 48-block local bound must hold");
+        var finish=plan(advanced,world,secondArea,lair.bounds()::contains,lair.bounds()::horizontalDistance);
+        need(finish.complete(),"Replanning from supported progress must reach the next native room");
+        checkedPath(start,first.points(),world,firstArea);checkedPath(mid,prefix.points(),world,secondArea);
+        checkedPath(advanced,finish.points(),world,secondArea);
+    }
+    static void unrecordedConnections(){
+        Region a=new Region(new Box(0,0,0,10,5,10),false),b=new Region(new Box(10,0,0,20,5,10),false);
+        Point start=new Point(2.5,1,2.5);
+        need(regions(List.of(a,b),start,Set.of(1)).isEmpty(),"Adjacent room shells cannot invent a door");
+        var real=new Region(new Box(9,1,4,11,4,7),true);
+        need(regions(List.of(a,b,real),start,Set.of(1)).equals(List.of(0,2,1)),"Observed doorway must connect both original rooms");
+        var corner=new Region(new Box(10,1,10,12,4,12),true);
+        need(regions(List.of(a,b,corner),start,Set.of(1)).isEmpty(),"Corner contact alone cannot invent a doorway");
+    }
+    static void awayFromGoal(){
+        var world=new World().floor();world.blocks.add(new Box(4,1,0,5,5,6));
+        var area=new Box(0,0,0,10,8,10);Point start=new Point(3.5,1,3.5),end=new Point(7.5,1,3.5);
+        var result=plan(start,world,area::contains,end::equals,at->at.horizontalDistance(end));
+        need(result.complete(),"A complete local search must permit the initial detour away from the goal");
+        need(result.points().stream().anyMatch(at->at.z()>=6.5),"The route must actually go around the wall");
+        checkedPath(start,result.points(),world,area::contains);
+    }
+    static void unloaded(){
+        var world=new World().floor();world.loaded=new Box(-10,-10,-10,4,10,10);
+        Point start=new Point(2.5,1,.5),end=new Point(6.5,1,.5);
+        var result=plan(start,world,ALL,end::equals,at->at.horizontalDistance(end));
+        need(!result.complete(),"Unloaded terrain cannot qualify a complete route");
+        for(var at:result.points())need(world.available(BODY.move(at))&&supported(at,BODY,world),"Prefix cannot enter unavailable geometry");
+        need(traverse(new Point(3.5,1,.5),4.5,.5,BODY,.6,world,ALL)==null,"No synthetic support beyond the loaded boundary");
+        var noFloor=new World();
+        need(!supported(start,BODY,noFloor),"Clear air cannot supply floor support");
+    }
+    static void ordinaryStairs(){
+        var world=new World().floor();
+        world.blocks.add(new Box(1,1,-1,2,1.5,1));
+        world.blocks.add(new Box(1.5,1.5,-1,2,2,1));
+        world.blocks.add(new Box(2,1,-1,4,2,1));
+        Point start=new Point(.5,1,0),end=new Point(1.5,2,0);
+        need(end.equals(traverse(start,end.x(),end.z(),BODY,.6,world,ALL)),
+                "Two genuine half-block stair rises must traverse the full one-block endpoint difference");
+        var at=start;int inputs=0;
+        while(at.horizontalDistance(end)>1.0e-6){
+            var next=advance(at,end,.24,BODY,.6,world,ALL);
+            need(next!=null&&next.horizontalDistance(at)<=.240001&&Math.abs(next.y()-at.y())<=.600001,
+                    "Every actual input must retain ordinary horizontal and vertical bounds");
+            need(supported(next,BODY,world),"Every stair input must land on actual shape support");
+            at=next;need(++inputs<12,"Stair traversal must advance, not loop");
+        }
+        need(at.equals(end),"Step inputs must reach the real stair top without a supplied endpoint height");
+        need(start.equals(traverse(end,start.x(),start.z(),BODY,.6,world,ALL)),"The same loaded stairs permit supported descent");
+    }
+    static void tooHigh(){
+        var world=new World().floor();world.blocks.add(new Box(1,1,-1,4,2,1));
+        Point start=new Point(.5,1,0),end=new Point(1.5,2,0);
+        need(supported(start,BODY,world)&&supported(end,BODY,world),"Both full-block-rise endpoints must be independently valid");
+        need(traverse(start,end.x(),end.z(),BODY,.6,world,ALL)==null,"A full-block wall is not an ordinary half-step staircase");
+        need(traverse(start,end.x(),end.z(),BODY,1,world,ALL)==null,"Caller cannot introduce a larger step grant");
+        need(advance(start,end,.25,BODY,.6,world,ALL)==null,"Caller cannot increase native horizontal input speed");
+    }
+    static void sweptObstructions(){
+        var diagonal=new World().floor();diagonal.blocks.add(new Box(1,1,0,2,5,1));
+        Point start=new Point(.5,1,.5),end=new Point(1.5,1,1.5),turn=new Point(.5,1,1.5);
+        need(supported(start,BODY,diagonal)&&supported(end,BODY,diagonal),"Clear diagonal endpoints must be exercised");
+        need(traverse(start,end.x(),end.z(),BODY,.6,diagonal,ALL)==null,"The body sweep cannot clip a solid corner");
+        need(turn.equals(traverse(start,turn.x(),turn.z(),BODY,.6,diagonal,ALL))
+                &&end.equals(traverse(turn,end.x(),end.z(),BODY,.6,diagonal,ALL)),"The legal two-part route must remain available");
+        var ceiling=new World().floor();ceiling.blocks.add(new Box(1,1,-1,2,1.5,1));
+        ceiling.blocks.add(new Box(.4,3,-1,1.1,4,1));
+        Point below=new Point(.5,1,0),above=new Point(1.5,1.5,0);
+        need(supported(below,BODY,ceiling)&&supported(above,BODY,ceiling),"Low-ceiling endpoints must both remain clear");
+        need(traverse(below,above.x(),above.z(),BODY,.6,ceiling,ALL)==null,"Rise sweep must reject overhead collision");
+    }
+    static void changedTerrain(){
+        var world=new World().floor();Point start=new Point(.5,1,.5),end=new Point(2.5,1,.5);
+        var result=plan(start,world,ALL,end::equals,at->at.horizontalDistance(end));need(result.complete(),"Original clear path required");
+        var next=result.points().getFirst();world.entities.add(new Box(.8,1,0,2,4,1));
+        need(advance(start,next,.24,BODY,.6,world,ALL)==null,"An old path cannot authorize a newly obstructed body sweep");
+        world.entities.clear();world.liquids.add(new Box(.8,1,0,2,3,1));
+        need(advance(start,next,.24,BODY,.6,world,ALL)==null,"Native walking cannot silently become liquid travel");
+    }
+    static void bounds(){
+        Point start=new Point(.5,1,.5),end=new Point(500.5,1,.5);var world=new World().floor();
+        var result=search(start,32,48,at->neighbors(at,BODY,.6,world,ALL),end::equals,at->at.horizontalDistance(end));
+        need(!result.complete()&&result.visited()<=32&&!result.points().isEmpty(),"Finite exhaustion must retain only a bounded advancing prefix");
+        checkedPath(start,result.points(),world,ALL);
+        need(search(start,4097,48,at->List.of(),at->true,at->0).visited()==0,"Search cannot widen the original cell bound");
+        need(search(start,4096,49,at->List.of(),at->true,at->0).visited()==0,"Search cannot widen the original radius");
+        need(search(new Point(Double.NaN,1,0),4096,48,at->List.of(),at->true,at->0).visited()==0,"Nonfinite positions fail closed");
+        need(traverse(start,Double.POSITIVE_INFINITY,0,BODY,.6,world,ALL)==null,"Nonfinite edges fail closed");
+        try{result.points().add(start);throw new AssertionError("A verified path must be immutable");}catch(UnsupportedOperationException expected){}
+    }
+    public static void main(String[] args){
+        need(args.length==1,"One explicit control required");
+        switch(args[0]){
+            case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
+            case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
+            case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
+            default->throw new AssertionError("Unknown control");
+        }
+        System.out.println("PASS "+args[0]);
+    }
+}
+"""
+
+
+class GodWalkingJdkControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.javac, cls.java = shutil.which("javac"), shutil.which("java")
+        if not cls.javac or not cls.java:
+            raise AssertionError("JDK 21 is required; actual-planner controls cannot be skipped.")
+        raw = SOURCE.read_text(encoding="utf-8")
+        begin, end = "// BEGIN PURE WALKING PLANNER", "// END PURE WALKING PLANNER"
+        if raw.count(begin) != 1 or raw.count(end) != 1:
+            raise AssertionError("Exactly one tracked Java walking planner is required.")
+        planner = raw[raw.index("\n", raw.index(begin)) + 1:raw.index(end)]
+        wrapper = ("package com.huntersandgates.test;\nimport java.util.*;\nimport java.util.function.*;\n"
+                   "final class NativeSharedMonarchGodContinuation {\n" + planner + "\n}\n")
+        cls.temporary = tempfile.TemporaryDirectory(prefix="hg-god-walking-")
+        cls.addClassCleanup(cls.temporary.cleanup)
+        temporary = Path(cls.temporary.name)
+        cls.classes = temporary / "classes"
+        cls.classes.mkdir()
+        subject, probe = temporary / SOURCE.name, temporary / "GodWalkingProbe.java"
+        subject.write_text(wrapper, encoding="utf-8")
+        probe.write_text(JAVA_PROBE, encoding="utf-8")
+        result = subprocess.run(
+            [cls.javac, "-J-Xmx128m", "--release", "21", "-encoding", "UTF-8", "-classpath", str(cls.classes),
+             "--source-path", str(cls.classes), "-d", str(cls.classes), str(subject), str(COLUMNS), str(probe)],
+            cwd=ROOT, capture_output=True, text=True, timeout=45, check=False)
+        if result.returncode:
+            raise AssertionError("Actual walking planner compilation failed:\n" + (result.stdout + result.stderr)[-12000:])
+        print("HG_GOD_WALKING_JDK_COMPILED " + json.dumps({
+            "scope": "Actual extracted planner plus original column helper; synthetic geometry only, no native qualification.",
+            "source": SOURCE.relative_to(ROOT).as_posix(),
+            "source_sha256": hashlib.sha256(raw.encode()).hexdigest(),
+            "planner_sha256": hashlib.sha256(planner.encode()).hexdigest(),
+            "column_helper_sha256": hashlib.sha256(COLUMNS.read_bytes()).hexdigest(),
+            "declared_controls": 10,
+        }, sort_keys=True))
+
+    def control(self, name):
+        result = subprocess.run([self.java, "-Xms16m", "-Xmx64m", "-classpath", str(self.classes), PROBE_CLASS, name],
+                                cwd=ROOT, capture_output=True, text=True, timeout=20, check=False)
+        self.assertEqual(result.returncode, 0, (result.stdout + result.stderr)[-12000:])
+        self.assertEqual(result.stdout.strip(), "PASS " + name)
+
+    def test_raised_marker_uses_native_reachable_floor_stance(self): self.control("raised_marker")
+    def test_distant_rooms_use_recorded_connections_and_advancing_prefixes(self): self.control("distant_rooms")
+    def test_shell_or_corner_contact_does_not_invent_a_connection(self): self.control("unrecorded_connections")
+    def test_complete_search_allows_initial_detour_away_from_goal(self): self.control("away_from_goal")
+    def test_unloaded_terrain_or_clear_air_does_not_supply_support(self): self.control("unloaded")
+    def test_real_half_steps_traverse_without_larger_native_inputs(self): self.control("ordinary_stairs")
+    def test_full_block_wall_or_larger_movement_grant_is_rejected(self): self.control("too_high")
+    def test_clear_endpoints_do_not_authorize_corner_or_ceiling_collision(self): self.control("swept_obstructions")
+    def test_each_input_rechecks_current_entities_and_liquids(self): self.control("changed_terrain")
+    def test_finite_original_limits_and_immutable_path(self): self.control("bounds")
+
+
+if __name__ == "__main__":
+    unittest.main()

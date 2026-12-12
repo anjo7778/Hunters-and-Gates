@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "scope": "Proved original early Brood removal; narrowly authenticated production correction and additive component control. Native correction replay pending.",
+  "candidate_base": "8671b9b1865cbcdea2a1c55465a7e846e1ac40cc",
+  "original_source_commit": "b5ad940470b971139b4ae7f0b31c774735a3664b",
+  "original_source_tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+  "original_source_inventory_count": 37,
+  "original_run": "20261212T022751121088Z-07751d94",
+  "original_run_cases": [
+    {
+      "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "template": "huntersgates:formation_arena",
+      "passed": false
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "template": "huntersgates:formation_arena",
+      "passed": false
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "template": "huntersgates:formation_arena",
+      "passed": true
+    },
+    {
+      "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+      "template": "huntersgates:formation_arena",
+      "passed": true
+    }
+  ],
+  "original_artifacts": {
+    "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json": {
+      "bytes": 22409,
+      "sha256": "d507581ed883de0914c84fa7ddd88ec9acfa4688efb15fd509b6625f13a29d2d"
+    },
+    "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json": {
+      "bytes": 74578,
+      "sha256": "21e89ba8cc5bb8b660a3fbb69ba8617b9c4cf53f54fbce6c76e8951868521019"
+    },
+    "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/gametest-results.xml": {
+      "bytes": 1579,
+      "sha256": "492a354875fcc00c8dffb9f5ba5bd4cb46730db6b1e58bcafeae0488f8594bc3"
+    },
+    "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/prepared.json": {
+      "bytes": 7210,
+      "sha256": "36d9cd2a983bf13f51b16003e9662c9acf6bb3e8482a2ee3f9a2ed18eb899efe"
+    },
+    "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/result.json": {
+      "bytes": 7398,
+      "sha256": "d5614f0218db6d51ba484449f714ebb31b9f779d405f6763b5d52a88420264e4"
+    }
+  },
+  "original_actor": "64953265-d883-4841-8fd7-46103e2924dc",
+  "original_notification_count": 13,
+  "original_notification_truncation": {
+    "oversize_rows": 0,
+    "unretained_candidates": 0,
+    "observation_error": ""
+  },
+  "original_paid_inputs": [
+    {
+      "cast": "167c1bb2-ec96-4a67-beae-271e3d33c083",
+      "paid": 1710,
+      "world_tick": 647,
+      "payment": "PLAYER_MANA",
+      "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+      "borrowed": false,
+      "root": "monarch_plague_domain",
+      "world": "sololeveling:dungeon_dimension_s"
+    },
+    {
+      "cast": "5db299e4-1b18-45f3-ba29-97fa9e0dd3ba",
+      "paid": 1710,
+      "world_tick": 661,
+      "payment": "PLAYER_MANA",
+      "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+      "borrowed": false,
+      "root": "monarch_plague_brood",
+      "world": "sololeveling:dungeon_dimension_s"
+    },
+    {
+      "cast": "8f8dae46-ab18-4fb4-af79-d92b7d20133a",
+      "paid": 1710,
+      "world_tick": 1041,
+      "payment": "PLAYER_MANA",
+      "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+      "borrowed": false,
+      "root": "monarch_plague_brood",
+      "world": "sololeveling:dungeon_dimension_s"
+    }
+  ],
+  "observed_native_discards": [
+    {
+      "body": "17937573-c393-47cd-9848-a3e18b81f96c",
+      "world_tick": 720,
+      "age": 119,
+      "body_ticks": 59,
+      "health_at_leave": 16.0,
+      "removed_at_leave": true,
+      "removal_reason": "DISCARDED",
+      "runtime_cleanup_in_call_path": false,
+      "fatal_summon_discard_in_call_path": false,
+      "call_path": [
+        "net.minecraft.world.entity.Entity#setRemoved:3483",
+        "net.minecraft.world.entity.Entity#remove:359",
+        "net.minecraft.world.entity.LivingEntity#remove:688",
+        "net.minecraft.world.entity.Entity#discard:339",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#sweep:214",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#onLevelTick:90"
+      ],
+      "call_path_scan_complete": true
+    },
+    {
+      "body": "e72f22d5-7eb2-446c-ac1a-8cafe2cfb9be",
+      "world_tick": 720,
+      "age": 119,
+      "body_ticks": 59,
+      "health_at_leave": 16.0,
+      "removed_at_leave": true,
+      "removal_reason": "DISCARDED",
+      "runtime_cleanup_in_call_path": false,
+      "fatal_summon_discard_in_call_path": false,
+      "call_path": [
+        "net.minecraft.world.entity.Entity#setRemoved:3483",
+        "net.minecraft.world.entity.Entity#remove:359",
+        "net.minecraft.world.entity.LivingEntity#remove:688",
+        "net.minecraft.world.entity.Entity#discard:339",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#sweep:214",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#onLevelTick:90"
+      ],
+      "call_path_scan_complete": true
+    },
+    {
+      "body": "1bec5044-0289-45d6-bcc0-3791438840cb",
+      "world_tick": 1080,
+      "age": 479,
+      "body_ticks": 39,
+      "health_at_leave": 16.0,
+      "removed_at_leave": true,
+      "removal_reason": "DISCARDED",
+      "runtime_cleanup_in_call_path": false,
+      "fatal_summon_discard_in_call_path": false,
+      "call_path": [
+        "net.minecraft.world.entity.Entity#setRemoved:3483",
+        "net.minecraft.world.entity.Entity#remove:359",
+        "net.minecraft.world.entity.LivingEntity#remove:688",
+        "net.minecraft.world.entity.Entity#discard:339",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#sweep:214",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#onLevelTick:90"
+      ],
+      "call_path_scan_complete": true
+    },
+    {
+      "body": "9621e6c4-21bb-452a-84d2-92d69333ab42",
+      "world_tick": 1080,
+      "age": 479,
+      "body_ticks": 39,
+      "health_at_leave": 16.0,
+      "removed_at_leave": true,
+      "removal_reason": "DISCARDED",
+      "runtime_cleanup_in_call_path": false,
+      "fatal_summon_discard_in_call_path": false,
+      "call_path": [
+        "net.minecraft.world.entity.Entity#setRemoved:3483",
+        "net.minecraft.world.entity.Entity#remove:359",
+        "net.minecraft.world.entity.LivingEntity#remove:688",
+        "net.minecraft.world.entity.Entity#discard:339",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#sweep:214",
+        "fr.saruki.slrdungeons.dungeon.DungeonPurityHandler#onLevelTick:90"
+      ],
+      "call_path_scan_complete": true
+    }
+  ],
+  "cause": "The unchanged donor purity sweep directly discarded the four healthy original paid Brood cave spiders at world720/1080, before their authored220-tick deadlines881/1261. This was not a fatal-summon discard or runtime lease cleanup.",
+  "lesson_conditions": {
+    "infection_target": "cd296144-183a-47b6-972d-a68e24e80d53",
+    "infection_world_tick": 660,
+    "unchanged_minimum_damage": 1,
+    "same_prior_infection_target_required": true,
+    "original_damage_posts": [
+      {
+        "world_tick": 680,
+        "target": "cd296144-183a-47b6-972d-a68e24e80d53",
+        "actual_damage": 0.4126075804233551,
+        "same_as_infection_target": true,
+        "meets_original_minimum_one": false
+      },
+      {
+        "world_tick": 700,
+        "target": "90c648c9-df9a-4c48-9dda-f22f25893117",
+        "actual_damage": 0.4126075804233551,
+        "same_as_infection_target": false,
+        "meets_original_minimum_one": false
+      },
+      {
+        "world_tick": 1060,
+        "target": "90c648c9-df9a-4c48-9dda-f22f25893117",
+        "actual_damage": 5.708669662475586,
+        "same_as_infection_target": false,
+        "meets_original_minimum_one": true
+      }
+    ],
+    "conclusion": "None of the three retained positive posts satisfies both original conditions. There is no supported attribution/credit rewrite; preserving the correct original objective does not imply the purity correction alone completes it."
+  },
+  "pinned_donor": {
+    "jar": "slrdungeons-0.34.1-beta.jar",
+    "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "class": "fr/saruki/slrdungeons/dungeon/DungeonPurityHandler.class",
+    "class_sha256": "ae26c02447e43807ebb05b3fee420a25f1b7cb65a0ba82cb45f0e15ca1d6a469",
+    "trespasser": {
+      "descriptor": "(Lnet/minecraft/world/entity/monster/Monster;)Z",
+      "flags": 10,
+      "code_bytes": 34,
+      "code_hex": "2ab6010599001c2ab601089a00152ab6010b9a000e2ab800d599000704a7000403ac"
+    },
+    "original_predicate": "body.isAlive() && !body.hasCustomName() && !body.isPassenger() && vanilla(body)",
+    "resolved_predicate_calls": {
+      "0x105": "net/minecraft/world/entity/monster/Monster.isAlive()Z",
+      "0x108": "net/minecraft/world/entity/monster/Monster.hasCustomName()Z",
+      "0x10b": "net/minecraft/world/entity/monster/Monster.isPassenger()Z",
+      "0xd5": "fr/saruki/slrdungeons/dungeon/DungeonPurityHandler.vanilla(Lnet/minecraft/world/entity/Entity;)Z"
+    },
+    "inspection_method": "Read exact pinned class bytes with Python ZipFile/struct; no Java or javap process."
+  },
+  "correction": {
+    "hook": "NativePaidBroodPurityMixin modifies only the exact private static trespasser(Monster) return: original && !PowerRuntime.ownsPaidBroodBody(body).",
+    "paid_source": "A separate private Active.paidBroodAdmission retains only the exact original positive nonborrowed receipt supplied through the existing original afterCommit summon admission. nativePaid is unchanged.",
+    "current_custody": [
+      "exact alive tracked CAVE_SPIDER object",
+      "exact original body in private ACTIVE summons",
+      "current live tracked owner in the same original world",
+      "original ability/step and native cast identity",
+      "original receipt owner/world/current cast session",
+      "existing lease family/session/eligibility/funding guards",
+      "unchanged native lifetime expiry"
+    ],
+    "unchanged": [
+      "donor false decisions",
+      "donor gamerule, volume, nearby-player and natural-spawn checks",
+      "all other monster/summon types",
+      "Brood cost1710 in the retained case, count2, health16, damage2.5, duration220 and cooldown380",
+      "original controller inputs, resources, AI, same-target lesson and deadlines",
+      "original Plague four-case inventory and negative mechanics"
+    ]
+  },
+  "candidate_file_sha256": {
+    "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": "12862277398a5897b5685033e059cc67cb49dfbc53b871530686239b986b085c",
+    "addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java": "86b8554b135d96e46f54a93d9d85bdb18071d25ee7f1fa1a6da4edb33e989a1f",
+    "addon/src/main/resources/huntersgates.mixins.json": "1844efe6d91d45fea7c4843906ae8defb7cdc66790b52278caf79c9ffebdde12",
+    "tools/run_alpha2_shared_monarch.py": "5a33157dd02d42e055b876e49c4910bf6fa12656bb25bcd5aa0725eb979bbe75",
+    "addon/src/gameTest/java/com/huntersandgates/test/MonarchResourceAndRouteGameTests.java": "38fa8c99fd901f55227f88e93cb6c3fbfcc170b78d214274aa61add1a5a23fea",
+    "tests/test_alpha2_shared_monarch.py": "66d6cf754f3df48d40f322a8ea44e7bf72e4bdea7f522342e30b04bb9976a7cd"
+  },
+  "shared_verification_sources": {
+    "before": 37,
+    "after": 38,
+    "added": [
+      "addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java"
+    ],
+    "existing_runtime_and_registration_bound": true,
+    "selected_original_plague_cases": [
+      "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+      "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal"
+    ]
+  },
+  "new_native_control": {
+    "method": "paidBroodPurityCustodyRejectsCopiedBodiesAndExpiresWithItsOriginalSource",
+    "registered_name": "paidbroodpuritycustodyrejectscopiedbodiesandexpireswithitsoriginalsource",
+    "template": "huntersgates:formation_arena",
+    "batch": "monarch_plague_paid_purity",
+    "timeout_ticks": 430,
+    "exact_filter": "^paidbroodpuritycustodyrejectscopiedbodiesandexpireswithitsoriginalsource$",
+    "profile": "existing fullPackRuntime with gameTestFilter; separate from original Plague4",
+    "scope": "Declared historical Job/fixture warmup plus genuine native paid-source custody component, not Authority or natural progression acceptance.",
+    "checks": [
+      "two actual paid original bodies through transformed donor predicate",
+      "tracked copied-tag cave-spider denied",
+      "tracked other-type spider with copied tags denied",
+      "same-UUID unadmitted saved copy denied",
+      "original live-body expiry at LevelTick.Post220 before ServerTick.Post cleanup",
+      "original cleanup observed by221",
+      "second actual payment only after unchanged380-tick cooldown",
+      "retirement through original PowerCombat.clear",
+      "old receipts cannot revive removed bodies"
+    ],
+    "existing_three_native_cases_byte_unchanged": true,
+    "adds_one_case_to_future_full_discovery": true,
+    "full_native_count_observed": false,
+    "native_executed": false
+  },
+  "validation": {
+    "shared_host_python": {
+      "passed": 7,
+      "failed": 0,
+      "seconds": 0.034
+    },
+    "power_release_python": {
+      "passed": 40,
+      "failed": 0,
+      "seconds": 0.217
+    },
+    "main_mixin_bytes": 3692,
+    "unchanged_config_limit_bytes": 4096,
+    "git_diff_check": "passed",
+    "independent_production_review": "judge_review: no blocker; exact pinned method, receipt/body/session/expiry and donor rule verified read-only",
+    "independent_native_control_review": "candidate_review: no blocker; original casts, exact live expiry phase, counterfeit controls and cleanup reviewed read-only",
+    "java_compilation": "pending root combined build; no Java launched by this agent",
+    "native_replay": "pending; no correction/control pass claimed"
+  },
+  "qualification": {
+    "original_positive_journey_passed": false,
+    "native_correction_validated": false,
+    "full_suite_qualified": false,
+    "release_qualified": false,
+    "remote_998_run_is_separate": "The independently retained remote998 Plague2/4 has the opposite fatal-negative pass, and is not substituted for this localb5 evidence."
+  }
+}

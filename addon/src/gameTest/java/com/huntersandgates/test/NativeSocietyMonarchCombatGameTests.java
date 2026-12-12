@@ -431,6 +431,7 @@ public final class NativeSocietyMonarchCombatGameTests {
         final List<String> masteryTrace = new ArrayList<>();
         final Map<UUID,Integer> confirmedClassOutcomes=new LinkedHashMap<>();
         final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
+        final Map<BlockPos, BlockState> casterCellOriginal = new LinkedHashMap<>();
         final Consumer<LivingDamageEvent.Post> outcomes = this::outcome;
         final Consumer<MobEffectEvent.Added> bystanderEffects = this::bystanderEffect;
         final List<String> bystanderTrace = new ArrayList<>();
@@ -483,15 +484,20 @@ public final class NativeSocietyMonarchCombatGameTests {
                 rejectedSovereign(main);
 
                 // Explicit earlier native character history, before any paid
-                // combat in this scene. No independent family stage is seeded.
+                // combat in this scene. The saved native level projection owns
+                // this checkpoint; an ordinary class has no family portfolio.
+                // No independent family stage is seeded or read as permission.
                 for(var fixture:fixtures){
                     fixture.profile().level=80;
                     fixture.profile().xp=HunterProgressionRules.xpForNextLevel(80)-4;
                     com.huntersandgates.society.NativeSocietyPowerBridge.observeMastery(fixture.profile());
-                    helper.assertTrue(PowerProgression.earned(fixture.hunter(),family)==PowerMastery.EXPERT
+                    helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.EXPERT
+                                    &&PowerProgression.get(fixture.hunter()).isEmpty()
+                                    &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty()
                                     &&NativeSocietyMonarchAccess.identity(fixture.hunter()).isEmpty(),
                             "The declared earlier native checkpoint is below Master and grants no rare job");
                 }
+                if (frost()) for (var fixture : fixtures) prepareFrozenCasterCell(fixture);
                 // Pause future NPC job acquisition while the real paid sources
                 // supply the four native fixture-XP observations below.
                 policy(MonarchRules.Mode.PLAYER_EXCLUSIVE, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
@@ -525,7 +531,7 @@ public final class NativeSocietyMonarchCombatGameTests {
 
         void awaitConfirmedMastery(long firstPaidCast) {
             boolean confirmed=fixtures.stream().allMatch(fixture->confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)==4
-                    &&fixture.profile().level==81&&PowerProgression.earned(fixture.hunter(),family)==PowerMastery.MASTER);
+                    &&fixture.profile().level==81&&NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.MASTER);
             long now = server.overworld().getGameTime();
             if (!confirmed) {
                 if (now - firstPaidCast >= 120) {
@@ -583,6 +589,61 @@ public final class NativeSocietyMonarchCombatGameTests {
                             && PowerProgression.earned(actor, family) == PowerMastery.BEGINNER,
                     "A fresh native family holder begins with candidacy and unearned family mastery");
             return fixture;
+        }
+
+        void prepareFrozenCasterCell(NativeSocietyCombatGameTests.Fixture fixture) {
+            var level = helper.getLevel();
+            var caster = fixture.hunter();
+            var feet = caster.blockPosition();
+            var body = caster.getBoundingBox();
+            helper.assertTrue(frost() && fixture.profile().combatSkillsUsed == 0
+                            && PowerRuntime.activeCount(caster) == 0
+                            && "Mage".equals(caster.getEntityData().get(net.solocraft.entity.HunterEntity.DATA_HunterClass))
+                            && "Mage".equals(fixture.profile().hunterClass),
+                    "Physical Frost isolation precedes every paid source and retains the original native Mage");
+            helper.assertTrue(body.minX >= feet.getX() && body.maxX <= feet.getX() + 1
+                            && body.minZ >= feet.getZ() && body.maxZ <= feet.getZ() + 1
+                            && body.minY >= feet.getY() && body.maxY <= feet.getY() + 2 && body.getYsize() > 1,
+                    "The original caster body fits its physical cell without repositioning");
+            // A zero movement attribute and a future skill-decision timestamp do not
+            // stop the native movement owner's retreat/impulses. Real collision keeps
+            // this stationary paid-domain fixture in range while AI and physics run.
+            // The one-block wall leaves the original eye ray clear; the roof prevents
+            // jumping over that wall. No source, target or outcome is supplied by it.
+            var blocks = new ArrayList<BlockPos>();
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+                if (x != 0 || z != 0) blocks.add(feet.offset(x, 0, z));
+                blocks.add(feet.offset(x, 2, z));
+            }
+            var floor = feet.below(); blocks.add(floor);
+            var originals = new LinkedHashMap<BlockPos, BlockState>();
+            for (var position : blocks) {
+                var lower = Vec3.atLowerCornerOf(position);
+                helper.assertTrue(helper.getBounds().contains(lower)
+                                && helper.getBounds().contains(lower.add(.999999, .999999, .999999)),
+                        "Each Frost isolation block stays inside this test's reserved arena");
+                var chunk = level.getChunkSource().getChunkNow(position.getX() >> 4, position.getZ() >> 4);
+                helper.assertTrue(chunk != null, "Frost isolation uses already loaded native terrain");
+                var original = chunk.getBlockState(position);
+                if (position.equals(floor) && original.getFluidState().isEmpty()
+                        && original.isCollisionShapeFullBlock(chunk, position)) continue;
+                helper.assertTrue(chunk.getBlockEntity(position) == null && !original.hasBlockEntity(),
+                        "Frost isolation never replaces a block entity");
+                originals.put(position, original);
+            }
+            for (var entry : originals.entrySet()) {
+                casterCellOriginal.put(entry.getKey(), entry.getValue());
+                level.setBlock(entry.getKey(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                helper.assertTrue(level.getBlockState(entry.getKey()).is(Blocks.STONE),
+                        "Frost isolation is actual native stone collision");
+            }
+            double distance2 = caster.distanceToSqr(fixture.target());
+            double meleeReach = 1.25 + (caster.getBbWidth() + fixture.target().getBbWidth()) * .5;
+            helper.assertTrue(PowerCombat.isLoadedAndUnobstructed(level, caster, body)
+                            && PowerCombat.hasLoadedBlockSupport(level, caster)
+                            && Math.abs(distance2 - 16) < 1.0e-6 && distance2 > meleeReach * meleeReach && distance2 < 25
+                            && PowerCombat.hasLoadedLineOfSight(caster, fixture.target()),
+                    "Physical support and a clear eye ray preserve the original four-block hostile inside Frozen Ground's five-block radius");
         }
 
         void outcome(LivingDamageEvent.Post event) {
@@ -675,7 +736,7 @@ public final class NativeSocietyMonarchCombatGameTests {
             for (var fixture : fixtures) {
                 helper.assertTrue(confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)==4
                                 &&fixture.profile().level==81&&fixture.profile().xp==0
-                                &&PowerProgression.earned(fixture.hunter(),family)==PowerMastery.MASTER
+                                &&NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.MASTER
                                 &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty()
                                 &&!PowerCombat.canUseAbility(fixture.hunter(),sovereign)
                                 &&!PowerCombat.canUseAbility(fixture.hunter(),manifestation),
@@ -956,8 +1017,14 @@ public final class NativeSocietyMonarchCombatGameTests {
                     fixture.close();
                 }
             } finally {
-                for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
-                PowerPolicyServer.update(server, PowerPolicyServer.revision(server), original);
+                try {
+                    for (var entry : casterCellOriginal.entrySet())
+                        helper.getLevel().setBlock(entry.getKey(), entry.getValue(), Block.UPDATE_CLIENTS);
+                    casterCellOriginal.clear();
+                } finally {
+                    try { for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false); }
+                    finally { PowerPolicyServer.update(server, PowerPolicyServer.revision(server), original); }
+                }
             }
         }
     }

@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "status": "source_proved_same_tick_conflict_native_replay_pending",
+  "qualification": false,
+  "base_local": "4250844590dbaeee966d0dffda0b6527ba5237e5",
+  "remote_original": "04cf45ec6f0740670db62fcbeb75cc9a007dbe12",
+  "equal_tree": "ec62fa5cd33da50461d816ed6d3f6511ada66280",
+  "original_source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java": "51abcf80774c39825f61645d8af2903908893bfd10cb8978cff88ce428871fab",
+    "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json": "03e1b56c2a3c9c399a5f04851b91f9ce304dfbe273836e2fff71ba41c85e3fef",
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": "49b4b7832c0d71b6eb268afef3a82be08f9d8b45cd5ce6253198b4e351e0b14d",
+    "addon/build.gradle": "e4dfbdac73ccf1f2d14be53f85f64c0de2600fc52338e5b66783506705aa54fb",
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "03d772ebc18aa53d7873ea7d5946620401f7f99be8d8180b1a374cc6260917ba",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java": "d32e9532c00746825c50a70ff67560db8a04e03b6c705c98908a5f657435987c",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java": "4f4052521bee54d8fa3b19522b4ea28987175af12ff9ce1921158165d34a1173",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java": "58392a1e0c4bb1f4d8aab5c7e7ac6eec167defdbf22bfabf8c0b4aeff5cb73fd",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java": "013218e2ca5d6da0ee600059517bfa4d26a130a68e37344a31857f0d75862abc",
+    "addon/src/gameTest/java/com/huntersandgates/monarch/god/gametest/NativeGodCompatibilityProbe.java": "d53bfba19dd39c9d0ebe38c8c72da34b41d57a05eff556ffeb02281b572878ac",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java": "b0e27a1b5474d95c1068ea97ffbb0acd962356b9c3286f087ab878874592a969",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityArena.java": "c5e46e07e8a06f51ea5070d1309b1e0211cf6e49a2f46fc417329e7941493089",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityDamage.java": "2ad90a997a87da894368e323970fd06b2fe7c6d81bbdb80937654c89591fdd89",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityGate.java": "0e3c0e48ed96d27fd26ced0217df3e5cad02f3d8701165c4e04379c8480c628d",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityNativeCheckpoint.java": "84bc2718d4cdc2f04c1d63c27b514576cd65564eaadbceb18e18c597165bd2b4",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityHomeCustody.java": "ceafe2d3176aac49e11326f54f84ff0c3df9b22784e934dd13b86b59e1c5727c",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchEndgameQualification.java": "5b4fea52a70c7e0ed68d87fc94bcf2c1b9f6bd518c2fb2a8c803aaa60827f118",
+    "addon/src/main/java/com/huntersandgates/policy/MonarchAuthorityJourney.java": "b9f6cf2d0bdef495b722854b9589ee0948c3e1a34c26f4752d8c85b2ab52beeb",
+    "addon/src/main/java/com/huntersandgates/policy/AuthorityLedger.java": "2f08fde1e04347d952c3396154b9a03052a66f486d7a3f4004a6da658df2214f",
+    "addon/src/main/java/com/huntersandgates/policy/AuthorityLedgerCodec.java": "db20d0888c7f51d4c70499dd114d30dbd16a55e5c50ac09b4cb8c9c3faa85e77",
+    "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java": "5d2f79d7eb1d833a5611172ef53fd9b170a3a80fceb9cdf78bf38a365984f5d6",
+    "addon/src/main/java/com/huntersandgates/progression/PowerMasteryEvents.java": "6edc6eb5cec9789f26c7d58934d0337a34d55137c2c01ec3e4f1f668510eeee0",
+    "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java": "8c9885d0e13e5f2a8253bb6b647c4bcf39603865c81cd7486987ef3e0781131e",
+    "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": "12862277398a5897b5685033e059cc67cb49dfbc53b871530686239b986b085c",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java": "15f66f39aef4621036415adcba825d8e4616a7081fde63362fe3a4808e73ae82",
+    "addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java": "87e6e6a6819a6d5a887d6cc14b80fb0ff6884c59fe4bf6b1ebb741a7addde980",
+    "addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java": "86b8554b135d96e46f54a93d9d85bdb18071d25ee7f1fa1a6da4edb33e989a1f",
+    "addon/src/main/java/com/huntersandgates/mixin/NativeWideStatInvestmentMixin.java": "c1c850ea85a73b65dc97553595014ec1839e3edb4ca4cf9e0abe4bb6d0698252",
+    "addon/src/main/java/com/huntersandgates/progression/NativeStatProjectionConfig.java": "076ead206301fa9d7d25f01e89c4e935a50394ca9bcf6ff2e8d761b8159a47c1",
+    "addon/src/main/java/com/huntersandgates/progression/UncappedStatChannels.java": "28543ab31b334c0385d4087e89a4b93265c245d43c0b1e05fd113fb7b15cbd79",
+    "addon/src/main/resources/huntersgates.mixins.json": "1844efe6d91d45fea7c4843906ae8defb7cdc66790b52278caf79c9ffebdde12",
+    "addon/src/main/resources/huntersgates.god_compat.mixins.json": "e76812229e082306a29be2702b869ac7b4f347a4e5329dcb7bda8ecbb49fe1b3",
+    "addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json": "26fa57935697a7c01d87896d5a59cab2ba6911df845a3c849613da5be04b08ad",
+    "tools/run_alpha2_shared_monarch.py": "5a33157dd02d42e055b876e49c4910bf6fa12656bb25bcd5aa0725eb979bbe75",
+    "tools/alpha2_last_judgment_inventory.json": "27f17dc4df489db33612707ee432f231ff73d908b1dbee3b983db97077fa9c86",
+    "docs/alpha2/sans-native-inventory.json": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6",
+    "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69"
+  },
+  "originals": [
+    {
+      "identity": "creation",
+      "zip": "/tmp/alpha2-ci-review-original/04cf45e-creation.original.zip",
+      "zip_sha256": "22b931f11208501fcf112c416948c9554c9c765e334209ce27b717e679ac6933",
+      "prepared_entry": "alpha2-shared-monarch/creation/20261212T031425501425Z-576fbc99/prepared.json",
+      "matched_source_files": 38,
+      "combat_entry": "alpha2-shared-monarch/creation/20261212T031425501425Z-576fbc99/runtime/shared-monarch-evidence/creation/combat-huntersgates_alpha2_creation_original_paid_authority_and_god_journey.original.json",
+      "combat_sha256": "52b1f350bebab5be7612a795a17c29ae526ade03936ac140308946b437d1879f",
+      "failure_entry": "alpha2-shared-monarch/creation/20261212T031425501425Z-576fbc99/runtime/shared-monarch-evidence/creation/journey.failure.original.json",
+      "failure_sha256": "4305172c96ff9b54f80037ca0639234e67970e53869c10a6fb596b4f94969999",
+      "xml_entry": "alpha2-shared-monarch/creation/20261212T031425501425Z-576fbc99/runtime/gametest-results.xml",
+      "xml_sha256": "00cae55ac65e69d57a3cf16b4d5b97a7dbd3bd139634c5e230c88a412aab89f0",
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_creation_original_paid_authority_and_god_journey",
+          "template": "huntersgates:formation_arena",
+          "passed": false
+        },
+        {
+          "name": "huntersgates:alpha2_creation_native_job_cannot_replace_earned_authority",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        }
+      ],
+      "actor": "23ea2a36-bc45-4a2a-a913-07b18ee1ea5d",
+      "attack_age": 2241,
+      "attack_world_tick": 2641,
+      "failure_age": 2242,
+      "failure_world_tick": 2642,
+      "last_original_melee": {
+        "health_after": 0.0,
+        "absorption_after": 0.0,
+        "strength_before": 1.0,
+        "strength_after": 0.0,
+        "age": 2241,
+        "absorption_before": 0.0,
+        "target": "1eeba497-52ec-4b62-92c8-56d7d225e12a",
+        "health_before": 1.2052116
+      },
+      "last_manifestation_query": {
+        "root": "monarch_creation_manifestation",
+        "active": true,
+        "age": 2241
+      },
+      "last_manifestation_payment": {
+        "actor": "23ea2a36-bc45-4a2a-a913-07b18ee1ea5d",
+        "payment": "PLAYER_MANA",
+        "world_tick": 2561,
+        "paid": 1710,
+        "cast": "a2fcd708-29d5-4adb-9c7e-6b1764a72abf",
+        "world": "sololeveling:dungeon_dimension_s",
+        "root": "monarch_creation_manifestation",
+        "borrowed": false
+      },
+      "last_owner_observation": {
+        "monarch": "creation",
+        "kind": "DISCOVERY",
+        "step": "COMBAT",
+        "checkpoint": "ARMED",
+        "attempt": "4b660f44-462e-4c87-876f-327bef34e365",
+        "instance": "7c80585a-2975-48a5-b092-5d8e0c6e2a9d",
+        "goals": 2,
+        "requiredGoals": 2,
+        "originals": [
+          "1eeba497-52ec-4b62-92c8-56d7d225e12a"
+        ],
+        "confirmedDefeats": 0,
+        "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+      },
+      "failure_message": "Native trial failed rather than earned: Observation[monarch=creation, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=4b660f44-462e-4c87-876f-327bef34e365, instance=7c80585a-2975-48a5-b092-5d8e0c6e2a9d, goals=2, requiredGoals=2, originals=[1eeba497-52ec-4b62-92c8-56d7d225e12a], confirmedDefeats=0, reason=Native encounter cleared without every required personal mechanic and paid original defeat.]",
+      "private_fatals_observed": false
+    },
+    {
+      "identity": "evolution",
+      "zip": "/tmp/alpha2-ci-review-original/04cf45e-evolution.original.zip",
+      "zip_sha256": "6f9e5c29912dfe857ec27992bd11abe3987f9b1bf270740fc9106cf3e9599214",
+      "prepared_entry": "alpha2-shared-monarch/evolution/20261212T031421778356Z-9bcf14a3/prepared.json",
+      "matched_source_files": 38,
+      "combat_entry": "alpha2-shared-monarch/evolution/20261212T031421778356Z-9bcf14a3/runtime/shared-monarch-evidence/evolution/combat-huntersgates_alpha2_evolution_original_paid_authority_and_god_journey.original.json",
+      "combat_sha256": "fbc577c7c1979713208d679acb60c9abd51c8f995805ec331b4a138bfa2b4260",
+      "failure_entry": "alpha2-shared-monarch/evolution/20261212T031421778356Z-9bcf14a3/runtime/shared-monarch-evidence/evolution/journey.failure.original.json",
+      "failure_sha256": "9f2a98b7655ac88f0e7565ec9dd9a11871434deaf3b019b62fb8a70aa04b7eea",
+      "xml_entry": "alpha2-shared-monarch/evolution/20261212T031421778356Z-9bcf14a3/runtime/gametest-results.xml",
+      "xml_sha256": "56b03dfb91fab8998735cdbe4c5b23cced2e8e32b7d67be14afa58b1932c6bbd",
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_evolution_original_paid_authority_and_god_journey",
+          "template": "huntersgates:formation_arena",
+          "passed": false
+        },
+        {
+          "name": "huntersgates:alpha2_evolution_native_job_cannot_replace_earned_authority",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        }
+      ],
+      "actor": "34a5a6b2-e860-404f-8f79-b71416f80526",
+      "attack_age": 1372,
+      "attack_world_tick": 1572,
+      "failure_age": 1373,
+      "failure_world_tick": 1573,
+      "last_original_melee": {
+        "absorption_after": 0.0,
+        "strength_before": 1.0,
+        "strength_after": 0.0,
+        "age": 1372,
+        "absorption_before": 0.0,
+        "target": "50dc1485-7e8e-44f4-b5e2-f14d38077677",
+        "health_before": 11.026938,
+        "health_after": 0.0
+      },
+      "last_manifestation_query": {
+        "age": 1372,
+        "root": "monarch_evolution_manifestation",
+        "active": true
+      },
+      "last_manifestation_payment": {
+        "paid": 1710,
+        "cast": "152297d4-a561-49dc-b459-cddb06a2bf31",
+        "world": "sololeveling:dungeon_dimension_s",
+        "root": "monarch_evolution_manifestation",
+        "borrowed": false,
+        "actor": "34a5a6b2-e860-404f-8f79-b71416f80526",
+        "payment": "PLAYER_MANA",
+        "world_tick": 1472
+      },
+      "last_owner_observation": {
+        "monarch": "evolution",
+        "kind": "DISCOVERY",
+        "step": "COMBAT",
+        "checkpoint": "ARMED",
+        "attempt": "87c24af8-95d3-409e-a5dc-b8de2aec29e3",
+        "instance": "79b9a9df-8d7e-4625-b8e1-e492aefc1b53",
+        "goals": 2,
+        "requiredGoals": 2,
+        "originals": [
+          "50dc1485-7e8e-44f4-b5e2-f14d38077677"
+        ],
+        "confirmedDefeats": 0,
+        "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+      },
+      "failure_message": "Native trial failed rather than earned: Observation[monarch=evolution, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=87c24af8-95d3-409e-a5dc-b8de2aec29e3, instance=79b9a9df-8d7e-4625-b8e1-e492aefc1b53, goals=2, requiredGoals=2, originals=[50dc1485-7e8e-44f4-b5e2-f14d38077677], confirmedDefeats=0, reason=Native encounter cleared without every required personal mechanic and paid original defeat.]",
+      "private_fatals_observed": false
+    },
+    {
+      "identity": "frost",
+      "zip": "/tmp/alpha2-ci-review-original/04cf45e-frost.original.zip",
+      "zip_sha256": "d8b4062db345869d02e29ce0ad5218f6c152db8a5054effc12162b665059bdd3",
+      "prepared_entry": "alpha2-shared-monarch/frost/20261212T031429685240Z-3b20baac/prepared.json",
+      "matched_source_files": 38,
+      "combat_entry": "alpha2-shared-monarch/frost/20261212T031429685240Z-3b20baac/runtime/shared-monarch-evidence/frost/combat-huntersgates_alpha2_frost_original_paid_authority_and_god_journey.original.json",
+      "combat_sha256": "045e9c64d5bb05738cf4b14414c2cfa1966a4af92360fee174b1145e4008f9e7",
+      "failure_entry": "alpha2-shared-monarch/frost/20261212T031429685240Z-3b20baac/runtime/shared-monarch-evidence/frost/journey.failure.original.json",
+      "failure_sha256": "13539b376326bbc3139ed9782360df090b05dd086dc7e17ce71c084970ad2cf7",
+      "xml_entry": "alpha2-shared-monarch/frost/20261212T031429685240Z-3b20baac/runtime/gametest-results.xml",
+      "xml_sha256": "71b63bb1f2aa58d89eea2180ff792ee96ba073602aac7d99f253cb25e30fba6d",
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_frost_native_job_cannot_replace_earned_authority",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        },
+        {
+          "name": "huntersgates:alpha2_frost_original_paid_authority_and_god_journey",
+          "template": "huntersgates:formation_arena",
+          "passed": false
+        }
+      ],
+      "actor": "5499f4e0-5a86-450e-8824-63aed34b59b6",
+      "attack_age": 2521,
+      "attack_world_tick": 11121,
+      "failure_age": 2522,
+      "failure_world_tick": 11122,
+      "last_original_melee": {
+        "absorption_after": 0.0,
+        "strength_before": 1.0,
+        "strength_after": 0.0,
+        "age": 2521,
+        "absorption_before": 0.0,
+        "target": "3a0216a7-8585-4f28-9271-87bf440ae812",
+        "health_before": 0.52277565,
+        "health_after": 0.0
+      },
+      "last_manifestation_query": {
+        "age": 2521,
+        "root": "monarch_frost_manifestation",
+        "active": true
+      },
+      "last_manifestation_payment": {
+        "paid": 1710,
+        "cast": "af422cc0-24f5-46f4-b54f-e972b694a9a9",
+        "world": "sololeveling:dungeon_dimension_s",
+        "root": "monarch_frost_manifestation",
+        "borrowed": false,
+        "actor": "5499f4e0-5a86-450e-8824-63aed34b59b6",
+        "payment": "PLAYER_MANA",
+        "world_tick": 11061
+      },
+      "last_owner_observation": {
+        "monarch": "frost",
+        "kind": "DISCOVERY",
+        "step": "COMBAT",
+        "checkpoint": "ARMED",
+        "attempt": "a863c0bd-2526-474d-a900-e148898c0727",
+        "instance": "a9677922-cd95-47aa-ac34-f7243883ee9f",
+        "goals": 2,
+        "requiredGoals": 2,
+        "originals": [
+          "3a0216a7-8585-4f28-9271-87bf440ae812"
+        ],
+        "confirmedDefeats": 0,
+        "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+      },
+      "failure_message": "Native trial failed rather than earned: Observation[monarch=frost, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=a863c0bd-2526-474d-a900-e148898c0727, instance=a9677922-cd95-47aa-ac34-f7243883ee9f, goals=2, requiredGoals=2, originals=[3a0216a7-8585-4f28-9271-87bf440ae812], confirmedDefeats=0, reason=Native encounter cleared without every required personal mechanic and paid original defeat.]",
+      "private_fatals_observed": false
+    },
+    {
+      "identity": "plague",
+      "zip": "/tmp/alpha2-ci-review-original/04cf45e-plague.original.zip",
+      "zip_sha256": "1192acf6ee2b326af4a44f73c356cfad91b3ba099f2d1b931dcc00dd3a62625e",
+      "prepared_entry": "alpha2-shared-monarch/plague/20261212T031929908525Z-a6929da0/prepared.json",
+      "matched_source_files": 38,
+      "combat_entry": "alpha2-shared-monarch/plague/20261212T031929908525Z-a6929da0/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+      "combat_sha256": "94236453464a76b7999d0629858e227c70a6da66ef24b8db1c66d72ba4e47ea9",
+      "failure_entry": "alpha2-shared-monarch/plague/20261212T031929908525Z-a6929da0/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "failure_sha256": "2772aa9897738af055be25ca1bb69a4f18847c04abc16b5a87942a1e1126c59b",
+      "xml_entry": "alpha2-shared-monarch/plague/20261212T031929908525Z-a6929da0/runtime/gametest-results.xml",
+      "xml_sha256": "b8a86c1b97820c1b692ffd1dafea0358e6fd2f70d18de608d040a334b85f3c4a",
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+          "template": "huntersgates:formation_arena",
+          "passed": false
+        },
+        {
+          "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        },
+        {
+          "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        },
+        {
+          "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        }
+      ],
+      "actor": "6461f78b-bb5b-4236-a323-f3c268da9e55",
+      "attack_age": 3607,
+      "attack_world_tick": 3807,
+      "failure_age": 3608,
+      "failure_world_tick": 3808,
+      "last_original_melee": {
+        "health_before": 0.5677345,
+        "target": "6468b4d1-083e-45e9-9ee6-41952c3b7325",
+        "absorption_before": 0.0,
+        "age": 3607,
+        "strength_after": 0.0,
+        "strength_before": 1.0,
+        "absorption_after": 0.0,
+        "health_after": 0.0
+      },
+      "last_manifestation_query": {
+        "root": "monarch_plague_manifestation",
+        "age": 3607,
+        "active": true
+      },
+      "last_manifestation_payment": {
+        "payment": "PLAYER_MANA",
+        "actor": "6461f78b-bb5b-4236-a323-f3c268da9e55",
+        "borrowed": false,
+        "root": "monarch_plague_manifestation",
+        "world": "sololeveling:dungeon_dimension_s",
+        "cast": "0821d0d1-0618-460b-af34-ec973d6826f0",
+        "paid": 1710,
+        "world_tick": 3687
+      },
+      "last_owner_observation": {
+        "monarch": "plague",
+        "kind": "DISCOVERY",
+        "step": "COMBAT",
+        "checkpoint": "ARMED",
+        "attempt": "11096a99-268e-4571-83e1-2807566246aa",
+        "instance": "d541a7e3-71cd-442d-bcad-6349c875d363",
+        "goals": 2,
+        "requiredGoals": 2,
+        "originals": [
+          "6468b4d1-083e-45e9-9ee6-41952c3b7325"
+        ],
+        "confirmedDefeats": 0,
+        "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+      },
+      "failure_message": "Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=11096a99-268e-4571-83e1-2807566246aa, instance=d541a7e3-71cd-442d-bcad-6349c875d363, goals=2, requiredGoals=2, originals=[6468b4d1-083e-45e9-9ee6-41952c3b7325], confirmedDefeats=0, reason=Native encounter cleared without every required personal mechanic and paid original defeat.]",
+      "private_fatals_observed": false
+    },
+    {
+      "identity": "void",
+      "zip": "/tmp/alpha2-ci-review-original/04cf45e-void.original.zip",
+      "zip_sha256": "5a4233df0278600887f8a655ddae076015db49b2f50809a521fae970cfd79409",
+      "prepared_entry": "alpha2-shared-monarch/void/20261212T032026642503Z-ffdcdaa6/prepared.json",
+      "matched_source_files": 38,
+      "combat_entry": "alpha2-shared-monarch/void/20261212T032026642503Z-ffdcdaa6/runtime/shared-monarch-evidence/void/combat-huntersgates_alpha2_void_original_paid_authority_and_god_journey.original.json",
+      "combat_sha256": "28ccf6089f7ab0d11f359cca4f456bd764ce3712fe4858066f16e388cf7d9199",
+      "failure_entry": "alpha2-shared-monarch/void/20261212T032026642503Z-ffdcdaa6/runtime/shared-monarch-evidence/void/journey.failure.original.json",
+      "failure_sha256": "9868de3a26a4784d90fe9d1c850d37512d5135ad59ec51bdccf6a3504023fb70",
+      "xml_entry": "alpha2-shared-monarch/void/20261212T032026642503Z-ffdcdaa6/runtime/gametest-results.xml",
+      "xml_sha256": "fdd78994c09ad9401ebc6c3656ea6e09648133e03bb5f06ec1e5a09ddf1a6683",
+      "cases": [
+        {
+          "name": "huntersgates:alpha2_void_native_job_cannot_replace_earned_authority",
+          "template": "huntersgates:formation_arena",
+          "passed": true
+        },
+        {
+          "name": "huntersgates:alpha2_void_original_paid_authority_and_god_journey",
+          "template": "huntersgates:formation_arena",
+          "passed": false
+        }
+      ],
+      "actor": "11a5b478-4e23-40ee-8c04-3b38828185eb",
+      "attack_age": 3287,
+      "attack_world_tick": 11487,
+      "failure_age": 3288,
+      "failure_world_tick": 11488,
+      "last_original_melee": {
+        "health_before": 8.360206,
+        "target": "1c92dcd0-19f7-4d91-8f68-9ee14a3088e3",
+        "absorption_before": 0.0,
+        "age": 3287,
+        "strength_after": 0.0,
+        "strength_before": 1.0,
+        "absorption_after": 0.0,
+        "health_after": 0.0
+      },
+      "last_manifestation_query": {
+        "active": true,
+        "root": "monarch_void_manifestation",
+        "age": 3287
+      },
+      "last_manifestation_payment": {
+        "root": "monarch_void_manifestation",
+        "world": "sololeveling:dungeon_dimension_s",
+        "cast": "b47b56bf-cbd2-4f1a-884e-163dd19cecbc",
+        "paid": 1710,
+        "world_tick": 11447,
+        "payment": "PLAYER_MANA",
+        "actor": "11a5b478-4e23-40ee-8c04-3b38828185eb",
+        "borrowed": false
+      },
+      "last_owner_observation": {
+        "monarch": "void",
+        "kind": "DISCOVERY",
+        "step": "COMBAT",
+        "checkpoint": "ARMED",
+        "attempt": "cbc979ac-b6b1-4317-b3a5-50481990bc2e",
+        "instance": "9ba39eb2-0126-4892-a968-c9a0d108623f",
+        "goals": 2,
+        "requiredGoals": 2,
+        "originals": [
+          "1c92dcd0-19f7-4d91-8f68-9ee14a3088e3"
+        ],
+        "confirmedDefeats": 0,
+        "reason": "Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance."
+      },
+      "failure_message": "Native trial failed rather than earned: Observation[monarch=void, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=cbc979ac-b6b1-4317-b3a5-50481990bc2e, instance=9ba39eb2-0126-4892-a968-c9a0d108623f, goals=2, requiredGoals=2, originals=[1c92dcd0-19f7-4d91-8f68-9ee14a3088e3], confirmedDefeats=0, reason=Native encounter cleared without every required personal mechanic and paid original defeat.]",
+      "private_fatals_observed": false
+    }
+  ],
+  "pinned_tick_owners": {
+    "minecraft_sources_archive": "/workspace/scratch/0f26b1b4b17d/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_0acb08d9414cea742306e77b2086b732d25ceb5f_output.zip",
+    "entries": [
+      {
+        "entry": "net/minecraft/server/MinecraftServer.java",
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"
+      },
+      {
+        "entry": "net/minecraft/world/entity/LivingEntity.java",
+        "sha256": "1bbe1b37d6f73eadefdcdfe6f5822106e410fbc80d20c163a4eb5feefb317731"
+      },
+      {
+        "entry": "net/minecraft/gametest/framework/GameTestServer.java",
+        "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d"
+      }
+    ],
+    "native_dungeon": {
+      "archive": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/.runtime-libs/SLR1.3.3.jar",
+      "archive_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "entry": "net/solocraft/dungeon/runtime/DungeonEncounterRuntime.class",
+      "entry_sha256": "ce56ed3d9a5f16eed64c96341873da849c98bf2281ffdc044c2999e29838e0bb",
+      "methods": [
+        {
+          "name": "onLivingDeath",
+          "descriptor": "(Lnet/neoforged/neoforge/event/entity/living/LivingDeathEvent;)V",
+          "code_sha256": "e43753bdc77c0371b8bf4d9e70db0652a538b0ab38c87b7eded6a3f4c8683779",
+          "completion_calls": [
+            {
+              "offset": 214,
+              "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState.markCompleted()Z"
+            },
+            {
+              "offset": 245,
+              "member": "net/solocraft/dungeon/runtime/DungeonEncounterRuntime.completionRequirementsMet(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)Z"
+            },
+            {
+              "offset": 266,
+              "member": "net/solocraft/dungeon/runtime/DungeonEncounterRuntime.completeInstance(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V"
+            }
+          ]
+        },
+        {
+          "name": "completeInstance",
+          "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V",
+          "code_sha256": "fefebf88d25e1b817c7305c67ddb3dc18bfa97452aba9459c62a9966d18e8db5",
+          "completion_calls": [
+            {
+              "offset": 2,
+              "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setCompleted(Z)Z"
+            },
+            {
+              "offset": 408,
+              "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState.markCompleted()Z"
+            }
+          ]
+        }
+      ]
+    },
+    "verified_order": [
+      "MinecraftServer.tickServer calls tickChildren, which completes level/entity ticks before GameTestTicker.SINGLETON.tick.",
+      "The unchanged Journey invokes original Player.attack from its scheduled GameTest callback.",
+      "Pinned onLivingDeath synchronously calls completeInstance after boss completion; completeInstance sets the completed flag.",
+      "The original primary hurt capture may publish its private paid lethal outcome after hurt returns; capture validity is not newly assumed or bypassed.",
+      "MinecraftServer then emits ServerTickEvent.Post; MonarchAuthorityTrials runs Session COMBAT there.",
+      "Original confirmDeaths requires world time strictly greater than death.at and body.deathTime>0; LivingEntity increments deathTime on a later native entity tick.",
+      "The former completed-instance/all-dead branch could permanently fail on the lethal tick before those original requirements could mature."
+    ]
+  },
+  "created_utc": "2026-12-12T03:41:55.772243+00:00",
+  "correction": {
+    "files": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java",
+        "before_sha256": "b0e27a1b5474d95c1068ea97ffbb0acd962356b9c3286f087ab878874592a969",
+        "candidate_sha256": "c4e4d0eaaa87a9e64ff05cc41c2dbcdb0e0989276ca730038a74dd03b6da4b83"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java",
+        "before_sha256": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a",
+        "candidate_sha256": "a7485c41ecb14b7f32b1797a9d538cbd938fb261ae3a8733dd95238a14b56cdb"
+      },
+      {
+        "path": "addon/src/test/java/com/huntersandgates/monarch/MonarchAuthorityRulesTest.java",
+        "before_sha256": "9317295e35b9cfa1618e5157d8400e80afa73afc4136fb2d85c0669eaf27cde4",
+        "candidate_sha256": "1403235dca5a65145e4a781dfaef7480afd2b95375eaf0497046f46f9caa5d9f"
+      }
+    ],
+    "requirements": [
+      "Original COMBAT/session/claim/custody checks still pass.",
+      "All original authored lessons pass their unchanged validator.",
+      "Every unconfirmed roster body matches original, tracked, native-death and paid-damage object references.",
+      "Private hit/fatal records match event, target, cast, root, mechanic, magnitude, positive native mana and time; only fatal flag differs.",
+      "The original lethal damage source is identical to the uncanceled native death source owned by the original actor.",
+      "Original damage/death native ticks and paid/death world times equal the current native tick/time.",
+      "The body is dead and not removed.",
+      "Original encounter and lesson deadlines execute before the defer; elapsed must be strictly less than18000 to leave room for confirmation inside that bound."
+    ],
+    "result": "Only defer premature failure until the next native tick. No defeat or award is created. The next tick must pass unchanged confirmDeaths/victory or fail; it cannot defer again.",
+    "refusal_observation": {
+      "marker": "HG_MONARCH_AUTHORITY_DEFEAT_REFUSAL",
+      "maximum_bodies": 8,
+      "scope": "one refusal-only row before unchanged failure transition",
+      "fields": "Retained private map presence, source/body pairing, original payment/death time/tick, cancellation and deathTime.",
+      "extra_receipt_lease_planner_or_chunk_load_queries": false
+    },
+    "unchanged": [
+      "Native costs/cooldowns/resources/player inputs.",
+      "Primary hurt capture, receipt binding, originalLethal proof and reentrant sequence guards.",
+      "Later-tick death confirmation and victory/return/award requirements.",
+      "Original Plague4 inventory, both unpaid-fatal negatives, one physical death and3-tick negative barrier.",
+      "All native case identities and deadlines.",
+      "Existing38-file source inventory already binds both production owners."
+    ]
+  },
+  "validation": {
+    "independent_source_review": {
+      "reviewer": "judge_review",
+      "status": "approved after strict boundary correction",
+      "finding_fixed": "Initial candidate accepted MAX. It now accepts only MAX-1 or earlier so the new confirmation interval cannot extend the original deadline.",
+      "scope": "Source-only pairing/deadline/order/log-purity review; no native outcome observed."
+    },
+    "git_diff_check": "passed",
+    "existing_focused_host_controls": {
+      "command": "python -m unittest discover -s tests -p 'test_alpha2_shared_monarch.py'",
+      "passed": 7,
+      "failed": 0
+    },
+    "added_policy_controls": {
+      "count": 6,
+      "status": "written, unrun while parent reserves Java",
+      "scope": "Pure immutable timing inputs; no synthetic input is a native authority witness.",
+      "covers": [
+        "same-tick defer vs unchanged durable later-tick defeat",
+        "missing hit/death/fatal or invalid zero-payment input",
+        "same-UUID replacement body and different exact source",
+        "wrong event/target/cast/root/mechanic/magnitude/mana/time",
+        "nonlethal/canceled/alive/removed/older/future/different-tick death",
+        "MAX-1 may defer; MAX refuses"
+      ]
+    },
+    "java_compilation": "not run",
+    "native_replay": "not run",
+    "root_or_original_files_modified": false
+  },
+  "limits": [
+    "The04cf originals do not expose private fatal/damage/death maps. The source-proved timing conflict is not claimed to be the sole cause of all five failures.",
+    "Active Manifestation and health loss are observations only; neither substitutes for the private original paid lethal proof.",
+    "If capture is absent, the wait refuses and the bounded original-fact row exposes the remaining predicates.",
+    "No shared Authority or GOD journey is qualified by this source correction or policy controls."
+  ]
+}

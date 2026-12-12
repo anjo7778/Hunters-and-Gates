@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "kind": "completed_original_shared_monarch_native_component",
+  "recorded_at_utc": "2026-12-12T01:22:40.632524+00:00",
+  "status": "failed",
+  "qualified": false,
+  "source_commit": "505cf8d6c3d8acc85c62c65bacb5a1a48c5a1ef2",
+  "source_tree": "8738a9b9004118513e66cb0a62561d82a5532344",
+  "run": "20261212T010854683163Z-6c0de811",
+  "identity": "plague",
+  "run_directory": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811",
+  "source_verification": {
+    "capture": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-plague-505cf8d-source-capture.json",
+      "bytes": 14036,
+      "sha256": "b85ea806bca330f75737115e633d32d0913633324b93b214360e884e639e62a6"
+    },
+    "capture_time_utc": "2026-12-12T01:16:57.160681+00:00",
+    "capture_reports_clean_exact_worktree": true,
+    "prepared_source_files": 33,
+    "prepared_and_result_manifests_identical": true,
+    "all_33_capture_and_exact_git_blob_sha256_matches": true,
+    "captured_original_hashes_reverified": true,
+    "current_root_source_not_reclassified_as_505": true
+  },
+  "originals": {
+    "prepared": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811/prepared.json",
+      "bytes": 6666,
+      "sha256": "b915870e6be23c687b4bfb4209588056cb49daf2f4b2d7823907aa7516d784cd"
+    },
+    "result": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811/result.json",
+      "bytes": 6854,
+      "sha256": "bb32142df8c90242b279423990b12f2404db2618161533d5878159adc8de5b08"
+    },
+    "console": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811/console.original.log",
+      "bytes": 481088,
+      "sha256": "9703cb1caba8515dfebbb6c7b66c34444245b6a8c9dd88bc36c2e1ff0a6c9524"
+    },
+    "final_xml": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811/runtime/gametest-results.xml",
+      "bytes": 1919,
+      "sha256": "32c5a7bed17aeee50e616f758b830b74c08205a90ca7f9e603b6ff1d16063e02"
+    },
+    "positive_failure_evidence": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T010854683163Z-6c0de811/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "bytes": 7647,
+      "sha256": "8424fd1ee171e6278b4dacae0c12f9845a3d94740856401e2e03daa1abbe550b"
+    },
+    "resource_observation": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-505cf8d-resource.original.json",
+      "bytes": 1365,
+      "sha256": "d1effd74b9230ea6b52a410a13d49499f2ec2d36f2fbc1c7391eb9e9bac55ea9"
+    },
+    "native_vmargs": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-shared-plague-505cf8d-native-vmargs.original.txt",
+      "bytes": 3000,
+      "sha256": "a4bb3b26ed3db5722cd2325efadcaedfc89e7603c00df4fe45ff9d1ca05f0ce5"
+    }
+  },
+  "completion": {
+    "complete_final_xml": true,
+    "exact_required_inventory": true,
+    "counts": {
+      "tests": 4,
+      "passed": 1,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+        "classname": "huntersgates:formation_arena",
+        "time_seconds": 10.603,
+        "status": "failed",
+        "message": "(14421417, -60, -10211142) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=a078fe57-baa5-4656-8eb1-b6d56a0c4bcb, instance=0cd8e23c-94b0-48f2-9942-533401c216b0, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+      },
+      {
+        "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+        "classname": "huntersgates:formation_arena",
+        "time_seconds": 65.859,
+        "status": "failed",
+        "message": "(14421454, -60, -10211142) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=4a15a325-0f4a-4add-814b-13df781af5b6, instance=267a6077-6bcf-4a09-b473-428c8a4b7bde, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+      },
+      {
+        "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+        "classname": "huntersgates:formation_arena",
+        "time_seconds": 57.258,
+        "status": "failed",
+        "message": "(14421491, -60, -10211142) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=af6bfd06-1f68-479c-bd06-7d76b0bcdef4, instance=8919903a-e4c5-4316-844a-e38eb1591594, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Original encounter time expired.]"
+      },
+      {
+        "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+        "classname": "huntersgates:formation_arena",
+        "time_seconds": 0.046,
+        "status": "passed"
+      }
+    ],
+    "native_java_exit": 3,
+    "gradle_launcher_exit": 1,
+    "result_native_process_exit_field": 1,
+    "exit_field_interpretation": "result.native_process_exit records the Gradle launcher; the original console records the child GameTest Java process exit 3.",
+    "host_failure": "ValueError: Native process did not exit successfully",
+    "original_footer": [
+      {
+        "console_line": 4631,
+        "text": "[20:16:11] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE IN 4.548 min ======================"
+      },
+      {
+        "console_line": 4632,
+        "text": "[20:16:11] [Server thread/INFO] [minecraft/GameTestServer]: 3 required tests failed :("
+      },
+      {
+        "console_line": 4691,
+        "text": "> Process 'command '/workspace/scratch/0f26b1b4b17d/toolchain/jdk-21.0.13.1+2/bin/java'' finished with non-zero exit value 3"
+      },
+      {
+        "console_line": 4699,
+        "text": "BUILD FAILED in 7m 21s"
+      }
+    ]
+  },
+  "observations": {
+    "actor_start_cadence": [
+      {
+        "console_line": 882,
+        "observation": {
+          "schema": 1,
+          "construction_world_tick": 201,
+          "requested_world_tick": 90,
+          "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+          "campaign_deadline_unchanged": true,
+          "construction_phase": 1,
+          "original_warmup_ticks": 20,
+          "recognition_period": 200,
+          "delay_ticks": 111
+        }
+      },
+      {
+        "console_line": 959,
+        "observation": {
+          "schema": 1,
+          "construction_world_tick": 1001,
+          "requested_world_tick": 888,
+          "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+          "campaign_deadline_unchanged": true,
+          "construction_phase": 1,
+          "original_warmup_ticks": 20,
+          "recognition_period": 200,
+          "delay_ticks": 113
+        }
+      },
+      {
+        "console_line": 2026,
+        "observation": {
+          "schema": 1,
+          "construction_world_tick": 19201,
+          "requested_world_tick": 19054,
+          "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+          "campaign_deadline_unchanged": true,
+          "construction_phase": 1,
+          "original_warmup_ticks": 20,
+          "recognition_period": 200,
+          "delay_ticks": 147
+        }
+      }
+    ],
+    "native_player_warmup": [
+      {
+        "console_line": 889,
+        "observation": {
+          "native_connection_registered": true,
+          "attack_strength": 1.0,
+          "actor": "33abd76c-7830-4211-949f-e4b6270b5fee",
+          "player_ticks": 19,
+          "native_tick": 220
+        }
+      },
+      {
+        "console_line": 965,
+        "observation": {
+          "native_connection_registered": true,
+          "attack_strength": 1.0,
+          "actor": "fc2b4dd4-b707-4f59-8fd0-3650f829c7a7",
+          "player_ticks": 19,
+          "native_tick": 1020
+        }
+      },
+      {
+        "console_line": 2032,
+        "observation": {
+          "native_connection_registered": true,
+          "attack_strength": 1.0,
+          "actor": "7780b43c-9e56-4f0e-8c45-aa90dc0ebaf4",
+          "player_ticks": 19,
+          "native_tick": 19220
+        }
+      }
+    ],
+    "ordinary_s_admissions": [
+      {
+        "console_line": 891,
+        "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+        "actor": "33abd76c-7830-4211-949f-e4b6270b5fee",
+        "gate": "f1aa5fd8-e671-48c6-bb90-fa26de397f14",
+        "planned_native_gallery_origin": [
+          37280,
+          80,
+          36000
+        ],
+        "native_input": "PanelRework2ButtonMessage.handleButtonAction; button 0; amount 10",
+        "input_count": 8,
+        "native_tick": 221,
+        "points_before": 390.0,
+        "points_after": 310.0,
+        "strength_before": 150.0,
+        "strength_after": 230.0,
+        "power_before": 40910,
+        "power_after": 42140,
+        "solo_allowed_before": false,
+        "solo_allowed_after": true,
+        "national_before": false,
+        "national_after": false,
+        "resources_equal_before_after": true,
+        "every_input_preserved_other_native_state_and_owners": true
+      },
+      {
+        "console_line": 967,
+        "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+        "actor": "fc2b4dd4-b707-4f59-8fd0-3650f829c7a7",
+        "gate": "a298b639-4937-4fa9-9856-064d14783b29",
+        "planned_native_gallery_origin": [
+          37280,
+          80,
+          36512
+        ],
+        "native_input": "PanelRework2ButtonMessage.handleButtonAction; button 0; amount 10",
+        "input_count": 8,
+        "native_tick": 1021,
+        "points_before": 390.0,
+        "points_after": 310.0,
+        "strength_before": 150.0,
+        "strength_after": 230.0,
+        "power_before": 40910,
+        "power_after": 42140,
+        "solo_allowed_before": false,
+        "solo_allowed_after": true,
+        "national_before": false,
+        "national_after": false,
+        "resources_equal_before_after": true,
+        "every_input_preserved_other_native_state_and_owners": true
+      },
+      {
+        "console_line": 2034,
+        "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+        "actor": "7780b43c-9e56-4f0e-8c45-aa90dc0ebaf4",
+        "gate": "5693fd9d-6747-41da-9c63-187116dee2dc",
+        "planned_native_gallery_origin": [
+          37280,
+          80,
+          36256
+        ],
+        "native_input": "PanelRework2ButtonMessage.handleButtonAction; button 0; amount 10",
+        "input_count": 8,
+        "native_tick": 19221,
+        "points_before": 390.0,
+        "points_after": 310.0,
+        "strength_before": 150.0,
+        "strength_after": 230.0,
+        "power_before": 40910,
+        "power_after": 42140,
+        "solo_allowed_before": false,
+        "solo_allowed_after": true,
+        "national_before": false,
+        "national_after": false,
+        "resources_equal_before_after": true,
+        "every_input_preserved_other_native_state_and_owners": true
+      }
+    ],
+    "custody_refusal_marker_count": 0,
+    "custody_scope": "No HG_MONARCH_AUTHORITY_CUSTODY_REFUSAL row was emitted in this original completed run. This is not a general custody proof.",
+    "positive": {
+      "actor": "33abd76c-7830-4211-949f-e4b6270b5fee",
+      "phase": 1,
+      "kind": "DISCOVERY",
+      "driver_age_ticks": 662,
+      "goals": 1,
+      "required_goals": 2,
+      "original_paid_casts": 3,
+      "original_paid_mana": 5130,
+      "confirmed_defeats": 0,
+      "completed_return_checkpoints": 0,
+      "returned_stages": [],
+      "god_component_started": false,
+      "pending_authored_goal": {
+        "id": "brood_converges",
+        "mechanic": "SUMMON_ASSIST",
+        "target_reference": 0,
+        "same_target": true,
+        "maximum_gap_ticks": 600
+      },
+      "observed_failure": "The authored mechanic sequence expired. Retry with the original techniques ready.",
+      "interpretation": "Discovery reached colony_takes_hold (INFECTION) and did not complete the required subsequent brood assist. INFECTION_SPREAD is not a Discovery requirement. This record does not establish the underlying cause of the missing assist."
+    },
+    "negatives": [
+      {
+        "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+        "attempt": "4a15a325-0f4a-4add-814b-13df781af5b6",
+        "last_sampled_console_line": 1993,
+        "last_sampled_driver_tick": 18000,
+        "last_sampled_health": 114.4,
+        "last_sampled_mana": 18208.0,
+        "last_sampled_observation": "Observation[monarch=plague, kind=DISCOVERY, step=COMBAT, checkpoint=ARMED, attempt=4a15a325-0f4a-4add-814b-13df781af5b6, instance=267a6077-6bcf-4a09-b473-428c8a4b7bde, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance.]",
+        "final_xml_state": "FAILED_RETURN_PENDING",
+        "final_reason": "Original encounter time expired.",
+        "authored_encounter_limit_ticks": 18000,
+        "exact_failure_driver_tick_recorded": false,
+        "fault_injection_reached": false,
+        "injection_conclusion_basis": "The final error comes from journey.tick(); the pinned Negative.tick invokes journey.tick only while originalBoss is null. The injected branch requires a living original boss paid colony hit first.",
+        "returned_stage_qualified": false
+      },
+      {
+        "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+        "attempt": "af6bfd06-1f68-479c-bd06-7d76b0bcdef4",
+        "last_sampled_console_line": 3026,
+        "last_sampled_driver_tick": 18000,
+        "last_sampled_health": 114.4,
+        "last_sampled_mana": 18208.0,
+        "last_sampled_observation": "Observation[monarch=plague, kind=DISCOVERY, step=COMBAT, checkpoint=ARMED, attempt=af6bfd06-1f68-479c-bd06-7d76b0bcdef4, instance=8919903a-e4c5-4316-844a-e38eb1591594, goals=2, requiredGoals=2, originals=[], confirmedDefeats=0, reason=Complete the listed personal lesson and your own paid original boss defeat, then clear the whole native instance.]",
+        "final_xml_state": "FAILED_RETURN_PENDING",
+        "final_reason": "Original encounter time expired.",
+        "authored_encounter_limit_ticks": 18000,
+        "exact_failure_driver_tick_recorded": false,
+        "fault_injection_reached": false,
+        "injection_conclusion_basis": "The final error comes from journey.tick(); the pinned Negative.tick invokes journey.tick only while originalBoss is null. The injected branch requires a living original boss paid colony hit first.",
+        "returned_stage_qualified": false
+      }
+    ]
+  },
+  "source_interpretation_references": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java",
+      "sha256": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a",
+      "meaning": "MAX_TICKS=18000; default authored gap 600; Discovery Plague goals are colony_takes_hold/INFECTION then brood_converges/SUMMON_ASSIST against the prior target."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java",
+      "sha256": "deceb8082418e046ec5190bdff248e2b21ca5c03cdadad2a0df7a5a7c91bc662",
+      "meaning": "Negative.tick calls journey.tick only while originalBoss is null; fault injection requires a captured original paid colony hit on a living original boss."
+    }
+  ],
+  "combined_build": {
+    "record": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-build-505cf8d-original.json",
+      "bytes": 173706,
+      "sha256": "a485036f243cf785356877006ca008fb278d1396883774e480ead8afea7679d6"
+    },
+    "status": "passed",
+    "scope": "Combined production, client and configured GameTest build; actual JVM task ran. No full native inventory or ordinary Survival qualification.",
+    "elapsed_seconds": 57,
+    "tasks": {
+      "executed": 9,
+      "up_to_date": 13
+    },
+    "jvm_test_task_actually_executed": true,
+    "jvm": {
+      "tests": 1868,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_suites": 392,
+    "linked_native_holders": 320,
+    "original_output_files_reaudited_for_this_record": false
+  },
+  "qualification": {
+    "combined_journey": false,
+    "returned_discovery_or_later_authority": false,
+    "god_component": false,
+    "natural_first_job": false,
+    "rendered_or_ordinary_survival": false,
+    "negative_paid_fatal_injection_cases": false
+  },
+  "limitations": [
+    "Historical Job, native class/mastery, research, S licence and finite initial resources remain supplied component inputs.",
+    "The warmup observations show registered native player connections and attack strength 1.0; they do not qualify the later journey.",
+    "Both adversarial fatal cases failed before their required injection, so their security assertions were not exercised to completion.",
+    "The negative final sampled driver age is 18000; no exact subsequent failure driver age is supplied for those cases.",
+    "No return, later earned authority or God result was qualified.",
+    "The absence of a custody-refusal marker in this run does not establish or refute the cause of the older c4 or 736 failures.",
+    "This review performed no source mutation, Gradle task or native launch; it references the separately preserved 505 combined-build result."
+  ]
+}

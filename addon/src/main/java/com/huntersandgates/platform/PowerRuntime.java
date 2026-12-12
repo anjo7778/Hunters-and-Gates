@@ -46,6 +46,12 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 /** Shared world operations with bounded lifetimes, native damage/target rules and explicit cleanup. */
 public final class PowerRuntime {
     private static final Map<LivingEntity,List<Active>> ACTIVE=new WeakHashMap<>();
+    // Original owned states awaiting native settlement; never active sources.
+    // Moving an existing state here creates no new effects or private resources.
+    private static final Map<LivingEntity,List<Active>> RETIRING=new IdentityHashMap<>();
+    private static final Map<LivingEntity,Long> RETIRE_RETRY=new IdentityHashMap<>();
+    private static final System.Logger RETIRE_LOG=System.getLogger(PowerRuntime.class.getName()+".retirement");
+
     public enum StatusRelease { NONE,RELEASED,PENDING }
     private static final int MAX_STATUSES=512,MAX_STATUSES_PER_ACTOR=32,STATUS_RETRY_TICKS=10,MAX_STATUS_RESTORE_ADDS=8;
     private static final class OwnedStatus {
@@ -63,6 +69,7 @@ public final class PowerRuntime {
     private static final class Active {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
+        final NativeCastCommits.Receipt paidBroodAdmission;
         final OwnedSummonIntelligence summonIntelligence;
         final List<DebuffLease> debuffs;
         final MonarchFields monarchField;
@@ -74,9 +81,14 @@ public final class PowerRuntime {
         boolean nativePaid;
         boolean protectiveIndexed;
         Active(LivingEntity actor,String id,PowerCatalog.Step spec,long until,ServerLevel level,List<LivingEntity> summons,
-               PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs){
+               PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs,NativeCastCommits.Receipt summonReceipt){
             this.id=id;this.spec=spec;this.until=until;this.level=level;this.summons=summons;this.effect=effect;
             this.lease=lease;this.debuffs=new ArrayList<>(debuffs);
+            // This private fact is created only by the original paid summon
+            // admission. Tags, a live lease, or a later observation cannot mint it.
+            paidBroodAdmission=spec.type()==PowerCatalog.Operator.SUMMON
+                    &&MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
+                    &&paid(actor,lease,summonReceipt)?summonReceipt:null;
             monarchField=MonarchFields.create(actor,lease);
             frostState=MonarchFrostState.create(actor,lease);
             ironDefense=IronDefense.create(actor,lease);
@@ -114,6 +126,19 @@ public final class PowerRuntime {
         return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease
                 &&state.nativePaid&&valid(actor,state,level.getGameTime()));
     }
+    /** Original paid transformation attribution for an actual native melee hit.
+     * This readout supplies no new payment, source or movement permission. */
+    public static PowerEngine.StepLease paidMonarchManifestationLease(LivingEntity actor,String abilityId){
+        // A lease can drive native operators. Expose it only to the original
+        // melee capture owner, never as a public diagnostic capability.
+        if(StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass()
+                !=com.huntersandgates.monarch.MonarchAuthorityDamage.class)return null;
+        if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||MonarchTechniques.requiredIdentity(abilityId).isEmpty())return null;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().filter(state->state.nativePaid
+                &&state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&abilityId.equals(state.lease.abilityId())
+                &&valid(actor,state,level.getGameTime())).map(state->state.lease).findFirst().orElse(null);
+    }
     /** Attribution for a completed outcome, including the hit which just exhausted a paid reserve.
      * This does not authorize another effect: live effects must use ownsPaidMonarchLease. */
     public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId){
@@ -144,6 +169,32 @@ public final class PowerRuntime {
                 &&SUMMON_SESSION.equals(s.getPersistentData().getString("huntersgates_summon_session"))
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
+    }
+    /** A donor purity sweep may retain only this exact current paid Brood body.
+     * No tag, name, saved copy, or other temporary summon establishes custody. */
+    public static boolean ownsPaidBroodBody(LivingEntity body){
+        if(body==null||body.getType()!=EntityType.CAVE_SPIDER||!body.isAlive()||body.isRemoved()
+                ||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||level.getEntity(body.getUUID())!=body)return false;
+        for(var entry:ACTIVE.entrySet()){
+            var actor=entry.getKey();
+            if(actor==null||!actor.isAlive()||actor.isRemoved()||actor.level()!=level
+                    ||level.getEntity(actor.getUUID())!=actor)continue;
+            for(var state:entry.getValue()){
+                var receipt=state.paidBroodAdmission;
+                if(receipt!=null&&state.level==level&&state.spec==state.lease.step()
+                        &&state.spec.type()==PowerCatalog.Operator.SUMMON
+                        &&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())
+                        &&state.summons.stream().anyMatch(original->original==body)
+                        &&receipt.actorId().equals(actor.getUUID())&&receipt.level()==level
+                        &&receipt.abilityId().equals(state.lease.abilityId())
+                        &&receipt.eventId().equals(state.lease.nativeCastIdentity())
+                        &&receipt.paidAmount()>0&&!receipt.borrowed()
+                        &&PowerCombat.isCurrentSession(actor,receipt.castSession())
+                        &&valid(actor,state,level.getGameTime()))return true;
+            }
+        }
+        return false;
     }
     /** Read-only diagnostics remain attached to the currently valid paid summon lease. */
     public static Optional<OwnedSummonIntelligence.Snapshot> summonIntelligence(LivingEntity actor,UUID petId){
@@ -300,18 +351,32 @@ public final class PowerRuntime {
     }
     private static boolean timedWithLease(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,
             List<DebuffLease> debuffs,PowerEngine.StepLease lease){
+        return timedWithLease(actor,id,spec,summons,debuffs,lease,null);
+    }
+    private static boolean timedWithLease(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,
+            List<DebuffLease> debuffs,PowerEngine.StepLease lease,NativeCastCommits.Receipt summonReceipt){
         if(!lease.valid(actor)||!canStartTimed(actor,id))return false;
         List<Active> states=ACTIVE.computeIfAbsent(actor,key->new ArrayList<>());
         int style=switch(spec.type()){case BARRIER->PowerEffectEntity.DOME;case TRANSFORMATION->PowerEffectEntity.FORM;case DOMAIN->spec.text("mode","").equals("shrine")?PowerEffectEntity.SHRINE:PowerEffectEntity.VORTEX;default->PowerEffectEntity.SIGIL;};
         int duration=Math.max(1,Math.min(1200,spec.integer("duration_ticks",100)));
         var effect=spec.type()==PowerCatalog.Operator.DEBUFF?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
         if(effect!=null)effect.follow().mode(spec.text("mode",""));
-        var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs);
+        var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs,summonReceipt);
         states.add(state);
-        if(Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
-                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId())){
+        boolean originalPaidOwner=Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
+                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId());
+        boolean sharedPlayerManifestation=actor instanceof ServerPlayer&&spec.type()==PowerCatalog.Operator.TRANSFORMATION
+                &&Set.of(MonarchTechniques.DESTRUCTION_MANIFESTATION,MonarchTechniques.FROST_MANIFESTATION,
+                    MonarchTechniques.EVOLUTION_MANIFESTATION,MonarchTechniques.PLAGUE_MANIFESTATION,
+                    MonarchTechniques.IRON_MANIFESTATION,MonarchTechniques.CREATION_MANIFESTATION,
+                    MonarchTechniques.VOID_MANIFESTATION).contains(lease.abilityId());
+        if(originalPaidOwner||sharedPlayerManifestation){
             NativeCastCommits.afterCommit(actor,lease,receipt->{
-                if(paid(actor,lease,receipt)&&ACTIVE.get(actor)==states&&states.contains(state)
+                // Preserve the existing Frost/Iron native owners. The added
+                // shared Player melee sources require this original positive
+                // mana receipt, never merely an active transformation flag.
+                if(paid(actor,lease,receipt)&&(originalPaidOwner||receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA)
+                        &&ACTIVE.get(actor)==states&&states.contains(state)
                         &&valid(actor,state,actor.level().getGameTime())){
                     state.nativePaid=true;
                     if(!state.protectiveIndexed&&(state.ironDefense!=null
@@ -521,12 +586,12 @@ public final class PowerRuntime {
                 if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
                     prepared.forEach(p->p.body().discard());return;
                 }
-                admitSummons(actor,id,spec,lease,prepared);
+                admitSummons(actor,id,spec,lease,prepared,receipt);
             });
             if(!staged)prepared.forEach(p->p.body().discard());
             return staged;
         }
-        return admitSummons(actor,id,spec,lease,prepared);
+        return admitSummons(actor,id,spec,lease,prepared,null);
     }
     private record PreparedSummon(LivingEntity body,MonarchRetainers.Deployment deployment) {}
     private static boolean paid(LivingEntity actor,PowerEngine.StepLease lease,NativeCastCommits.Receipt receipt){
@@ -535,7 +600,8 @@ public final class PowerRuntime {
                 &&receipt.eventId().equals(lease.nativeCastIdentity())&&receipt.paidAmount()>0&&!receipt.borrowed()
                 &&receipt.tick()==actor.level().getGameTime()&&lease.valid(actor);
     }
-    private static boolean admitSummons(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease,List<PreparedSummon> prepared){
+    private static boolean admitSummons(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease,
+            List<PreparedSummon> prepared,NativeCastCommits.Receipt receipt){
         ServerLevel level=(ServerLevel)actor.level();List<LivingEntity> created=new ArrayList<>();
         for(var candidate:prepared){
             var living=candidate.body();
@@ -549,7 +615,7 @@ public final class PowerRuntime {
                 created.add(living);
             }else living.discard();
         }
-        if(!created.isEmpty()&&timedWithLease(actor,id,spec,created,List.of(),lease))return true;
+        if(!created.isEmpty()&&timedWithLease(actor,id,spec,created,List.of(),lease,receipt))return true;
         prepared.forEach(p->p.body().discard());MonarchRetainers.release(actor,lease);return false;
     }
     @SubscribeEvent public static void join(EntityJoinLevelEvent event){
@@ -639,6 +705,7 @@ public final class PowerRuntime {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         refreshStatuses(null);
+        retryRetiring(event.getServer());
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             LivingEntity actor=entry.getKey();var states=entry.getValue();long now=actor.level().getGameTime();
             for(var state:List.copyOf(states)){
@@ -747,6 +814,56 @@ public final class PowerRuntime {
         }
     }
     @SubscribeEvent public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setDroppedExperience(0);}
+    /** Retire this owner's family through the original native cleanup. A
+     * removal veto stays PENDING; neither a tick nor a callback may convert it
+     * into migration readiness. Other owners/families and incoming effects
+     * keep their original source ownership. */
+    public static StatusRelease retireFamily(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||PowerCombat.familyAdmissionOpen(actor,family))
+            throw new IllegalStateException("Runtime cleanup requires held family retirement");
+        boolean found=false;
+        var states=ACTIVE.get(actor);
+        if(states!=null)for(var state:List.copyOf(states))if(state.lease.family().equals(family)){
+            found=true;
+            var pending=RETIRING.computeIfAbsent(actor,key->new ArrayList<>());
+            if(!pending.contains(state))pending.add(state);
+            states.remove(state);
+        }
+        if(states!=null&&states.isEmpty())ACTIVE.remove(actor,states);
+        boolean pending=false;
+        RuntimeException failure=null;
+        for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))if(status.lease.family().equals(family)){
+            found=true;
+            try{if(!settleStatus(actor,status))pending=true;}
+            catch(RuntimeException ex){pending=true;if(failure==null)failure=new IllegalStateException("Original native status settlement remains pending");failure.addSuppressed(ex);}
+        }
+        try{if(!settleRetiring(actor,family))pending=true;}
+        catch(RuntimeException ex){pending=true;if(failure==null)failure=ex;else failure.addSuppressed(ex);}
+        if(failure!=null)throw failure;
+        return pending?StatusRelease.PENDING:found?StatusRelease.RELEASED:StatusRelease.NONE;
+    }
+    private static boolean settleRetiring(LivingEntity actor,PowerFamily family){
+        var states=RETIRING.get(actor);if(states==null)return true;
+        RuntimeException failure=null;boolean settled=true;
+        for(var state:List.copyOf(states))if(family==null||state.lease.family().equals(family))try{
+            if(cleanup(actor,state))states.remove(state);else settled=false;
+        }catch(RuntimeException ex){settled=false;if(failure==null)failure=new IllegalStateException("Original native runtime settlement remains pending");failure.addSuppressed(ex);}
+        if(states.isEmpty()){RETIRING.remove(actor,states);RETIRE_RETRY.remove(actor);}
+        if(failure!=null)throw failure;return settled;
+    }
+    private static void retryRetiring(MinecraftServer server){
+        long now=server.getTickCount();
+        for(var actor:List.copyOf(RETIRING.keySet()))if(actor.getServer()==server&&now>=RETIRE_RETRY.getOrDefault(actor,Long.MIN_VALUE)){
+            RETIRE_RETRY.put(actor,now+10);
+            try{settleRetiring(actor,null);}
+            catch(RuntimeException failure){
+                // Keep the actual source pending and visible instead of force
+                // removing a vetoed effect or pretending cleanup completed.
+                if(now%200<10)RETIRE_LOG.log(System.Logger.Level.WARNING,"Native family cleanup still pending for "+actor.getUUID(),failure);
+            }
+        }
+    }
     public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));retireStatuses(actor,null);PowerOperations.clear(actor);}
     public static void refreshClassSkills(ServerPlayer actor){
         if(actor==null||!actor.server.isSameThread())return;
@@ -774,19 +891,20 @@ public final class PowerRuntime {
                 &&(!MonarchTechniques.IRON_REBUKE.equals(state.lease.abilityId())||state.ironReserve>0)
                 &&(state.monarchField==null||state.monarchField.available());
     }
-    private static void cleanup(LivingEntity actor,Active state){
+    private static boolean cleanup(LivingEntity actor,Active state){
         if(state.protectiveIndexed){state.protectiveIndexed=false;protectiveSources=Math.max(0,protectiveSources-1);}
         if(state.frostState!=null)state.frostState.close();
         if(state.ironDefense!=null)state.ironDefense.close();
         PowerOperations.releaseControls(actor,state.lease);
-        retireStatuses(actor,state.lease);
+        boolean settled=retireStatuses(actor,state.lease)!=StatusRelease.PENDING;
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
         state.summonIntelligence.clear();
         state.summons.forEach(Entity::discard);
         MonarchRetainers.release(actor,state.lease);
-        state.debuffs.forEach(PowerRuntime::cleanupDebuff);
+        for(var debuff:state.debuffs)if(!cleanupDebuff(debuff))settled=false;
+        return settled;
     }
 
     /** Vanilla merges into the existing object. Preserve other sources without retaining our hidden contribution. */
@@ -915,6 +1033,11 @@ public final class PowerRuntime {
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))for(var state:List.copyOf(entry.getValue()))cleanup(entry.getKey(),state);
         ACTIVE.clear();
+        for(var actor:List.copyOf(RETIRING.keySet()))try{
+            if(!settleRetiring(actor,null))RETIRE_LOG.log(System.Logger.Level.WARNING,"Unsettled family cleanup at shutdown for "+actor.getUUID()+"; migration must remain pending");
+        }catch(RuntimeException failure){RETIRE_LOG.log(System.Logger.Level.WARNING,"Failed family cleanup at shutdown for "+actor.getUUID()+"; migration must remain pending",failure);}
+        // These transient sources cannot certify durable settlement at shutdown.
+        RETIRING.clear();RETIRE_RETRY.clear();
         protectiveSources=0;
         for(var actor:List.copyOf(STATUSES.keySet()))retireStatuses(actor,null);
         // A native veto cannot be force-removed or made durable by this transient owner.

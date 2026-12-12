@@ -11,6 +11,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class PowerEntities {
     public static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, HuntersGates.ID);
+    public static final DeferredHolder<EntityType<?>,EntityType<com.huntersandgates.families.sans.ranged.RangedLastJudgeBossEntity>> LAST_JUDGE=TYPES.register(
+            "last_judge",()->EntityType.Builder.<com.huntersandgates.families.sans.ranged.RangedLastJudgeBossEntity>of(
+                    com.huntersandgates.families.sans.ranged.RangedLastJudgeBossEntity::new,MobCategory.MONSTER)
+                    .sized(.6f,1.99f).clientTrackingRange(12).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":last_judge"));
     public static final DeferredHolder<EntityType<?>, EntityType<PowerConstructEntity>> CONSTRUCT = TYPES.register(
             "power_construct", () -> EntityType.Builder.<PowerConstructEntity>of(PowerConstructEntity::new, MobCategory.MISC)
                     .sized(.4f, .4f).clientTrackingRange(8).updateInterval(1).noSave().noSummon()

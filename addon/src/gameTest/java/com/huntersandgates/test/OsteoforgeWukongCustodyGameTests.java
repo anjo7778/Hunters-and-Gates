@@ -38,16 +38,18 @@ import yesman.epicfight.world.gamerule.EpicFightGameRules;
 
 /** Paid item custody against actual optional native containers. The stance
  * matrix seeds restoration state; the charged-release case earns its own Focus
- * through the original native input and skill lifecycle. */
+ * through the original native input and skill lifecycle. Each case owns a
+ * separate batch because its actual Judgment claim is exclusive; independent
+ * bookkeeping fixtures must not compete for one world's same native identity. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeWukongCustodyGameTests {
-    @GameTest(template="formation_arena",batch="osteoforge_wukong",setupTicks=4,timeoutTicks=420)
+    @GameTest(template="formation_arena",batch="class_job_osteoforge_wukong_stances",setupTicks=4,timeoutTicks=420)
     public static void everyNativeStaffStanceReturnsWithElapsedFocusAndOriginalDodge(GameTestHelper h){new Trial(h,false).start();}
 
-    @GameTest(template="formation_arena",batch="osteoforge_wukong",setupTicks=4,timeoutTicks=230)
+    @GameTest(template="formation_arena",batch="class_job_osteoforge_wukong_rollback",setupTicks=4,timeoutTicks=230)
     public static void changedExternalDodgeRollsBackNativeEquipmentWithoutResourceGain(GameTestHelper h){new Trial(h,true).start();}
 
-    @GameTest(template="formation_arena",batch="osteoforge_wukong",setupTicks=4,timeoutTicks=650)
+    @GameTest(template="formation_arena",batch="class_job_osteoforge_wukong_charged",setupTicks=4,timeoutTicks=650)
     public static void chargedGreatSageReturnsWithOriginalNativeBookkeeping(GameTestHelper h){new Trial(h,false,true).start();}
 
     private static final class Trial implements AutoCloseable {

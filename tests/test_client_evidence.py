@@ -13,6 +13,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
+from hunter_class_contract import ADOPTED_ONLY_PLAYER_SKILLS
 from test_sans_remote_evidence import receipt as synthetic_remote_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
@@ -43,7 +44,14 @@ class ClientEvidenceTests(unittest.TestCase):
         # complete reader gates. The real checked-in class catalogue cannot opt
         # back into this path; schema2 full integration has separate tests.
         catalog=deepcopy(client.CATALOG);catalog.pop('character_system',None)
-        self._historical_patches=[patch.object(client,key,value) for key,value in client.HISTORICAL_CAPTURE_CONTRACT.items()]
+        # New adopted-only utilities cannot be manufactured into historical
+        # successful casts. Keep every prior root/frame in the archived shape;
+        # schema-two full-reader tests add the two actual-mode denial receipts.
+        catalog['abilities']=[a for a in catalog['abilities'] if a['id'] not in ADOPTED_ONLY_PLAYER_SKILLS]
+        historical=deepcopy(client.HISTORICAL_CAPTURE_CONTRACT)
+        historical['GALLERY']={key:value for key,value in historical['GALLERY'].items() if key not in ADOPTED_ONLY_PLAYER_SKILLS}
+        historical['REQUIRED']-={prefix+key for key in ADOPTED_ONLY_PLAYER_SKILLS for prefix in ('family_','firing_','active_','flight_')}
+        self._historical_patches=[patch.object(client,key,value) for key,value in historical.items()]
         self._historical_patches.append(patch.object(client,'CATALOG',catalog))
         for change in self._historical_patches:
             change.start();self.addCleanup(change.stop)

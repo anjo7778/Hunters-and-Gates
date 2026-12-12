@@ -30,6 +30,8 @@ public final class PowerPolicyServer {
                            boolean legacyUniqueBlocked, Map<String, Integer> holders, String notice) {}
     public record Result(String status, String message, Snapshot snapshot) {}
     private static final Map<MinecraftServer, PowerPolicySavedData> ACTIVE = new WeakHashMap<>();
+    private static final Map<MinecraftServer, Boolean> AUTHORITY_CHECKPOINT_FAILURE = new WeakHashMap<>();
+    private static final long AUTHORITY_CHECKPOINT_READ_BUDGET = 512L * 1024 * 1024;
     private static final PowerPolicy.PlayerStart RANDOM = new PowerPolicy.PlayerStart(
             PowerPolicy.StartMode.RANDOM, PowerPolicy.Rarity.COMMON, "");
 
@@ -42,9 +44,162 @@ public final class PowerPolicyServer {
     }
 
     public static PowerPolicy policy(MinecraftServer server) { return data(server).policy(); }
+    public static int sharedProgressionVersion(MinecraftServer server) { return data(server).sharedProgressionVersion(); }
+    /** Read-only world metadata, never actor migration or casting permission. */
+    public static int sansRangedVersion(MinecraftServer server) { return data(server).sansRangedVersion(); }
     public static long revision(MinecraftServer server) { return data(server).revision(); }
     public static boolean healthy(MinecraftServer server) {
         return server != null && server.isSameThread() && server.overworld() != null && data(server).healthy();
+    }
+
+    /** A failed durable checkpoint suspends Authority transactions without rewriting existing earned powers. */
+    public static boolean authorityHealthy(MinecraftServer server) {
+        return healthy(server) && !AUTHORITY_CHECKPOINT_FAILURE.containsKey(server);
+    }
+
+    /** The existing world-power owner is the sole fragment, attempt and grant ledger. Reading never allocates a record. */
+    public static AuthorityLedger authorityLedger(MinecraftServer server) {
+        requireThread(server);
+        if (!authorityHealthy(server)) throw new IllegalStateException("Authority records are unavailable or awaiting save recovery.");
+        return data(server).authority();
+    }
+
+    /** Read-only original world history. A decoded DTO or a player tag is never consulted. */
+    public static java.util.Optional<LastJudgmentInheritance> lastJudgmentInheritance(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        if (owner == null || !authorityHealthy(server)) return java.util.Optional.empty();
+        return data(server).authority().lastJudgmentInheritance(PowerHolder.player(owner));
+    }
+    /** Original bounded post-Partial combat history, never player-supplied stages. */
+    public static java.util.Optional<JudgmentCompletion> judgmentCompletion(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : java.util.Optional.ofNullable(data(server).authority().judgmentCompletions().get(owner));
+    }
+    public static boolean publishJudgmentCompletion(com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.NativeChange change) {
+        if (change == null) return false;
+        var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server, expected)) return false;
+        try { return saved.changeJudgmentCompletion(saved.revision(), expected, change) && checkpointAuthority(server); }
+        catch (IllegalArgumentException | IllegalStateException denied) { return false; }
+    }
+
+    /** Separate descendant history; the original three Authority stages do not change. */
+    public static java.util.Optional<JudgmentAscension> judgmentAscension(MinecraftServer server, UUID owner, JudgmentAscension.Kind kind) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : data(server).authority().judgmentAscension(PowerHolder.player(owner), kind);
+    }
+    public static java.util.Optional<JudgmentAscension> judgmentAscension(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : data(server).authority().highestJudgmentAscension(PowerHolder.player(owner));
+    }
+    public static java.util.Optional<JudgmentAscension> pendingJudgmentAscension(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : data(server).authority().pendingJudgmentAscension(PowerHolder.player(owner));
+    }
+    public static boolean judgmentAscensionReturnPending(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server)
+                || data(server).authority().judgmentAscensionReturnPending(PowerHolder.player(owner));
+    }
+    public static boolean publishJudgmentAscension(com.huntersandgates.families.sans.ranged.RangedAscensionTrials.NativeChange change) {
+        if (change == null) return false;
+        var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server, expected)) return false;
+        try { return saved.changeJudgmentAscension(saved.revision(), expected, change) && checkpointAuthority(server); }
+        catch (IllegalArgumentException | IllegalStateException denied) { return false; }
+    }
+
+    /** Unknown custody blocks admission rather than pretending that the actor has returned. */
+    public static boolean lastJudgmentReturnPending(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server)
+                || data(server).authority().lastJudgmentReturnPending(PowerHolder.player(owner));
+    }
+
+    /** Only the real private encounter can create this one-use capability. The
+     * existing fragment publisher remains unable to import encounter history. */
+    public static boolean publishLastJudgment(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
+        if (change == null) return false;
+        var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server, expected)) return false;
+        try {
+            return saved.changeLastJudgment(saved.revision(), expected, change) && checkpointAuthority(server);
+        } catch (IllegalArgumentException | IllegalStateException denied) {
+            return false;
+        }
+    }
+
+    public static boolean publishMonarchJourney(com.huntersandgates.monarch.MonarchAuthorityTrials.NativeChange change) {
+        if (change == null) return false; var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server,expected)) return false;
+        try { return saved.changeMonarchJourney(saved.revision(),expected,change) && checkpointAuthority(server); }
+        catch (IllegalArgumentException | IllegalStateException denied) { return false; }
+    }
+
+    /** Trusted native adapters only. Client and command paths must validate their own actual actor and operation first. */
+    public static boolean updateAuthorityLedger(MinecraftServer server, long expectedWorldRevision,
+                                                AuthorityLedger expected, AuthorityLedger next) {
+        requireThread(server);
+        if (!authorityHealthy(server) || expected == null || next == null) return false;
+        var saved = data(server);
+        if (saved.revision() != expectedWorldRevision || saved.authority() != expected) return false;
+        if (next == expected) return true;
+        // This public adapter only publishes existing fragment/custody operations.
+        // A future private real encounter writer must authenticate paid death and
+        // durable return; importing decoded/copyable encounter DTOs is forbidden.
+        if (!expected.preservesLastJudgmentHistory(next)) return false;
+        try {
+            if (!saved.changeAuthority(expectedWorldRevision, expected, next)) return false;
+            // PREPARED must reach this exact native save owner before a caller changes any physical item or lot.
+            return checkpointAuthority(server);
+        } catch (IllegalArgumentException | IllegalStateException denied) {
+            return false;
+        }
+    }
+
+    /**
+     * Checkpoint through Minecraft's own save owner and verify the completed file.
+     * NeoForge queues SavedData writes, so a cleared dirty flag is not proof of persistence.
+     * This verifies this one owner only; inventory/Commerce transitions require their own native checkpoints.
+     */
+    public static boolean checkpointAuthority(MinecraftServer server) {
+        requireThread(server);
+        if (!authorityHealthy(server)) return false;
+        var saved = data(server);
+        try {
+            var expected = saved.save(new net.minecraft.nbt.CompoundTag(), server.registryAccess()).copy();
+            saved.setDirty();
+            server.overworld().getDataStorage().save();
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            var path = server.getWorldPath(LevelResource.ROOT).resolve("data").resolve(PowerPolicySavedData.NAME + ".dat");
+            try (var completed = java.nio.channels.FileChannel.open(path, java.nio.file.StandardOpenOption.WRITE)) {
+                completed.force(true);
+            }
+            var disk = net.minecraft.nbt.NbtIo.readCompressed(path,
+                    net.minecraft.nbt.NbtAccounter.create(AUTHORITY_CHECKPOINT_READ_BUDGET));
+            if (!disk.contains("data", net.minecraft.nbt.Tag.TAG_COMPOUND)
+                    || !expected.equals(disk.getCompound("data"))
+                    || !expected.equals(saved.save(new net.minecraft.nbt.CompoundTag(), server.registryAccess())))
+                throw new IllegalStateException("The persisted world-power records differ from their original checkpoint.");
+            return true;
+        } catch (Exception | LinkageError failure) {
+            AUTHORITY_CHECKPOINT_FAILURE.put(server, Boolean.TRUE);
+            saved.setDirty();
+            LogUtils.getLogger().error("Authority transactions paused after a native world-power checkpoint failure; physical reservations are preserved.", failure);
+            return false;
+        }
     }
 
     /** Pure creation/editor validation; a zero-weight pool intentionally leaves new actors unassigned. */
@@ -229,8 +384,8 @@ public final class PowerPolicyServer {
                 data = PowerPolicySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable saved policy file untouched and disabled new acquisition.");
             } else {
-                var initial = fresh && creation.isPresent() ? validate(creation.get()) : PowerPolicy.defaults();
-                data = new PowerPolicySavedData(initial, !fresh);
+                data = PowerPolicySavedData.newWorldPolicy(fresh,
+                        com.huntersandgates.release.Alpha1Profile.newMonarchsWorld(),creation);
                 storage.set(PowerPolicySavedData.NAME, data);
             }
         }
@@ -257,5 +412,8 @@ public final class PowerPolicyServer {
         }
     }
 
-    @SubscribeEvent public static void serverStopped(ServerStoppedEvent event) { ACTIVE.remove(event.getServer()); }
+    @SubscribeEvent public static void serverStopped(ServerStoppedEvent event) {
+        ACTIVE.remove(event.getServer());
+        AUTHORITY_CHECKPOINT_FAILURE.remove(event.getServer());
+    }
 }

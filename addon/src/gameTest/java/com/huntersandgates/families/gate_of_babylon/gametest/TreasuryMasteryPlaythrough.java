@@ -29,6 +29,7 @@ public final class TreasuryMasteryPlaythrough {
     }
     private static final class Trial {
         final GameTestHelper helper;FamilyTestFixture fixture;Husk witness;PowerArmamentEntity dominion;
+        net.minecraft.world.phys.Vec3 origin;
         double nativeLevel,initialMana,fixtureRecovery,spent,dominionMana;String nativeRank;boolean nativeSystem,closed;
         int outcomes;
         Trial(GameTestHelper helper){this.helper=helper;}
@@ -41,6 +42,7 @@ public final class TreasuryMasteryPlaythrough {
             helper.assertTrue(advanced.equals(owned)||PowerProgression.updatePlayer(fixture.player,owned.revision(),advanced),
                     "Explicit earlier-earned Creation research fixture uses the existing monotonic owner");
             fixture.player.setData(PowerProfiles.FAMILY,"1:gate_of_babylon");fixture.player.setData(PowerProfiles.PROGRESSION,archive());
+            origin=fixture.player.position();
             helper.onEachTick(()->{if(!closed){fixture.player.tick();fixture.player.doTick();}});
             helper.assertTrue(progress().equals(FamilyProgress.BEGINNER),"The treasury starts with no seeded stage, challenge witness or legacy technique");
             fixture.state().Intelligence=100;PowerProfiles.ensureAwakening(fixture.player);fixture.state().MP=HunterMana.maximum(fixture.player);
@@ -77,6 +79,7 @@ public final class TreasuryMasteryPlaythrough {
             HunterAbilityRegistry.cast(fixture.player,ability.name());
             int cost=HunterMana.cost(fixture.player,ability.cost());
             helper.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&HunterMana.current(fixture.player)==before-cost,"A real survival cast pays exactly one native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+cost+" alive="+fixture.player.isAlive()+" admitted="+PowerCombat.canUseAbility(fixture.player,id)+" action="+com.huntersandgates.integration.NativeActionCastGate.reason(fixture.player)
+                    +" position="+fixture.player.position()+" velocity="+fixture.player.getDeltaMovement()+" yaw="+fixture.player.getYRot()+" pitch="+fixture.player.getXRot()
                     +" mastery="+PowerProgression.effective(fixture.player,"spirit_arsenal")+" constructs="+PowerCombat.activeConstructs(fixture.player)
                     +" nearbyFormations="+helper.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,fixture.player.getBoundingBox().inflate(128)).stream().map(e->e.getUUID()+":"+e.sourceAbility()+":owned="+e.ownedBy(fixture.player)).toList());
             spent+=cost;
@@ -86,6 +89,12 @@ public final class TreasuryMasteryPlaythrough {
             // matrix. Never refill between a combination's two paid casts or
             // while observing the Transcendent upkeep/return cycle. No native
             // cooldown is cleared and no mastery witness is manufactured.
+            // Match the actual Arsenal encounter fixture: earlier native hits
+            // can displace a gravity-free actor. Re-establish this independent
+            // arena only after cleanup and all original quiet world ticks, so
+            // the later rearward wall does not inherit earlier knockback drift.
+            fixture.player.setPos(origin);fixture.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            fixture.player.setYRot(0);fixture.player.setXRot(0);
             reserve();
             opponent();
             if(outcomes<3||outcomes>=7&&outcomes<13){cast("1");}

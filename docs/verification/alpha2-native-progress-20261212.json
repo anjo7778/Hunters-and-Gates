@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/alpha2-monarch-integration-20261211",
+  "pr": 342,
+  "release_accepted": false,
+  "combined_implementation": {
+    "commit": "3faee90160a1dbef3042712c0805aa00c6ebb616",
+    "tree": "51e5122190fb055b48f95e3dd3dfd0cc463b6732",
+    "compile": {
+      "source_commit": "3faee90160a1dbef3042712c0805aa00c6ebb616",
+      "source_tree": "51e5122190fb055b48f95e3dd3dfd0cc463b6732",
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2",
+        "-Palpha1Runtime=true",
+        "-Palpha2MonarchAdmissionTests=true",
+        "-Palpha2LastJudgmentTests=true",
+        "-Pmod_version=0.8.0-alpha.1",
+        ":compileGameTestJava",
+        ":compileClientTestJava",
+        ":verifyGameTestRuntimeIsolation"
+      ],
+      "scope": "Production/native/client compilation and holder linkage; no JVM unit tests rerun",
+      "started_utc": "2026-12-12T17:45:21.563728+00:00",
+      "parallel_native_run_context": "Frost shared original on exact45b16ac in separate reviewed checkout/cache, run20261212T172524264902Z-124d2192; native test failed and original save closure still pending; only one game JVM active",
+      "exit_code": 0,
+      "duration_seconds": 21.625,
+      "source_unchanged": true,
+      "console_sha256": "562f55398e5e096ff187b7981a1a8021e085064e244a0ba42cf56a45788b7cfe"
+    },
+    "linked_game_test_holders": 321,
+    "fresh_jvm_unit_tests_rerun": false
+  },
+  "original_ci_source": {
+    "commit": "7571a0a8214c6cfad3461d4c067ee6cc4fd68991",
+    "tree": "1e0fbb9cb0b832c5cfd1fdd406e775bc1f662ddc"
+  },
+  "original_7571_outcomes": {
+    "alpha1_workflow": {
+      "run_id": 48999990377,
+      "six_jobs": "success",
+      "native_cases": 78,
+      "native_failures": 0,
+      "terrain_columns": 65,
+      "terrain_seconds": 252.963,
+      "terrain_limit_seconds": 360,
+      "rendered_baseline_frames": 12,
+      "rendered_baseline_attestations": 16,
+      "navigation_frames": 11,
+      "navigation_attestations": 23,
+      "native_purchases": 4,
+      "waystone_interactions": 2,
+      "ordinary_survival_or_human_acceptance": false
+    },
+    "legacy_classes": {
+      "passed": 170,
+      "total": 170
+    },
+    "explicit_optional_society_absence": {
+      "passed": 10,
+      "total": 10,
+      "real_absence_authenticated": true
+    },
+    "last_judgment": {
+      "run_id": 48999990446,
+      "job_id": 150714152697,
+      "artifact_id": 16628183016,
+      "passed": 32,
+      "total": 32,
+      "native_exit": 0,
+      "historical_start": true,
+      "natural_first_job_or_full_campaign": false
+    },
+    "jvm": {
+      "passed": 1874,
+      "total": 1874,
+      "suites": 392
+    },
+    "broad_native_with_society": {
+      "passed": 1294,
+      "total": 1294
+    },
+    "broad_native_without_society": {
+      "passed": 800,
+      "total": 801,
+      "failure": "NPC-only fixture resolved absent optional class before any assertion"
+    },
+    "shared_journeys": {
+      "complete_positive_passes": 0,
+      "required_identities": 7,
+      "all_positive_discovery_and_attunement_returned": true,
+      "all_positive_terminal": "PARTIAL BUILD timeout",
+      "additional_plague_reused_source_negative": "death before intended unpaid-fatal input"
+    },
+    "first_job": {
+      "status": "failed",
+      "same_original_body_first_refusals": 10,
+      "native_target_owner_first_refusals": 6,
+      "ranged_supplements": 0,
+      "lifecycle_cause_established": false
+    },
+    "full_rendered": {
+      "status": "failed",
+      "native_level100_training_assertions_crossed": true,
+      "terminal": "requested native class advancement must already be available to NPCs",
+      "npc_combat_or_reconnect_qualified": false
+    }
+  },
+  "local_native_clock_original": {
+    "source_commit": "45b16ac3cc85b6651887c748108fc1a3fd047a8c",
+    "run": "20261212T172524264902Z-124d2192",
+    "xml_cases": 2,
+    "xml_passed": 1,
+    "xml_failed": 1,
+    "returned_stages": [
+      "DISCOVERY",
+      "ATTUNEMENT",
+      "PARTIAL"
+    ],
+    "terminal_kind": "COMPLETE",
+    "terminal": "real Survival player death",
+    "terminal_age": 4436,
+    "terminal_health": 0,
+    "complete_goals": 4,
+    "required_complete_goals": 4,
+    "complete_paid_defeats": 0,
+    "required_complete_defeats": 5,
+    "final_process_record_present_at_checkpoint": false,
+    "save_closure": "pending_at_checkpoint",
+    "new_frost_retreat_executed": false,
+    "source_hashes_authenticated": 40,
+    "original_partial_domain_paid_fatal_authenticated": true
+  },
+  "reviewed_changes": {
+    "shared_clock": "entire process uses actual MinecraftServer base wait; existing20TPS configuration required; strict bounded clock observation; numeric deadlines unchanged but wall35min becomes effective before89000ticks",
+    "first_job": "passive bounded retained/current lifecycle observation only after unchanged reference refusal",
+    "optional_society": "existing absent-mod guard before NPC-only optional linkage; present-body unchanged",
+    "rendered_npc": "temporary explicit public-policy Sans opt-in for2isolated scenes, exactnormal/failure/orderly-stop restoration, foreignwriter refusal, productiondefaults unchanged",
+    "frost": "post-goal inactiveform retreat via existing5blockstandoff and0.24supportedmovement; original activeformmelee andpaidDomain/guardianroutes retained; nativeacceptance pending"
+  },
+  "review_control_groups_not_added_together": [
+    {
+      "candidate": "45b16ac and8af5c93",
+      "group": "shared source/evidence and failure-boundary",
+      "passed": 12
+    },
+    {
+      "candidate": "8da4278",
+      "group": "existing Sans host evidence",
+      "passed": 335
+    },
+    {
+      "candidate": "44613eb",
+      "group": "existing optional/class host evidence",
+      "passed": 29
+    },
+    {
+      "candidate": "4048b32",
+      "group": "existing rendered host evidence",
+      "passed": 148
+    },
+    {
+      "candidate": "3faee90",
+      "group": "existing shared host evidence and failure-boundary",
+      "passed": 12
+    }
+  ],
+  "separate_city_outcomes": [
+    {
+      "profile": "city_only",
+      "passed": 1334,
+      "total": 1335
+    },
+    {
+      "profile": "city_and_transport",
+      "passed": 1411,
+      "total": 1412
+    }
+  ],
+  "audit_files": [
+    {
+      "path": "ci-audit/github-7571a0a/alpha1-native-rendered-original-authentication.json",
+      "bytes": 32414,
+      "sha256": "fea48aa431e3c9edb2996f92b298b06c59a44f915e3e4b4b63151b68ab95a295"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/alpha1-regressions-original-authentication.json",
+      "bytes": 16850,
+      "sha256": "8bb14f28de0879cca72758c71a591283f082b77720080212899c3e96f28be87a"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/lastjudge-original-authentication.json",
+      "bytes": 19396,
+      "sha256": "73609b2ac2a2450ef0772bbfd46ed5c646446aab5c6a871e8c066f0dc7260ee6"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/lastjudge-territorial-and-continuation-independent-review.json",
+      "bytes": 49553,
+      "sha256": "4a402b0f8d2013c46d6f34e3f3acd1bb06b371f77eb6bf18309f9320633f9c60"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/powers-test-results-original-authentication.json",
+      "bytes": 10867,
+      "sha256": "c90c737abae2c9751f45699b358d1e77dcd322c1b46f16edc7b281f168499be8"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/shared-completed-originals-authentication.json",
+      "bytes": 127733,
+      "sha256": "a2ad13f84cbb32bd533e46e470deb52a795b4b492395a4ad460cba35a4aaa6e7"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/shared-build-timeout-observations.json",
+      "bytes": 70325,
+      "sha256": "b6a36550bdd247ecf73e96e36469f92c49828f359311e082adb952170cfb2422"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/firstjob-original-authentication.json",
+      "bytes": 66871,
+      "sha256": "7eb2e848dc3a3c91f4ab6d8e15cbc864dc9243fa52bf5eca1a499db1cbbe8c45"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/rendered-client-original-authentication.json",
+      "bytes": 17412,
+      "sha256": "02b64f7088918a18ae1e688e6460e8d7f9a305a12544cff6207f4e24709940fd"
+    },
+    {
+      "path": "review-notes/alpha2-local-frost-7571-final-authentication.json",
+      "bytes": 18550,
+      "sha256": "e45339c8d7b617f15921d49ee5234ccbbd1d2191ba63590fa249b4f4585c39d9"
+    },
+    {
+      "path": "review-notes/alpha2-local-iron-9c32-final-authentication.json",
+      "bytes": 17022,
+      "sha256": "d7d44c53e384baf6ecc7dcdf5915acdfd63ac4a9e4bf9a1365079d07e21088b6"
+    },
+    {
+      "path": "review-notes/alpha2-firstjob-body-lifecycle-7571-review.json",
+      "bytes": 5034,
+      "sha256": "a285490d67d9033e546f7b2d99d96e43e332ae972d69695c6ba2f9f92919e28c"
+    },
+    {
+      "path": "review-notes/alpha2-shared-native-clock-45b-independent-review.json",
+      "bytes": 7094,
+      "sha256": "ee790b5e2adecb1dde6431f50e8e51fdcd5a5bd5f111efe3dbd7d73937ff6250"
+    },
+    {
+      "path": "review-notes/alpha2-rendered-npc-policy-scope-independent-review.json",
+      "bytes": 4495,
+      "sha256": "f4a9c86936c53760dfddefa414917b9b01044cd9133f0cefd679c176caae6074"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/rendered-npc-policy-scope-source-review.json",
+      "bytes": 13647,
+      "sha256": "812fe20f89402228c2be91d7bf5db692e2ceaa8b649823c977e51cad46ff5342"
+    },
+    {
+      "path": "ci-audit/github-7571a0a/optional-society-guard-committed-review.json",
+      "bytes": 9408,
+      "sha256": "8b1195fe0bd62f16cffbd41d407da81ef273f10d4efca0bc5d17ec234158b9fa"
+    },
+    {
+      "path": "review-notes/alpha2-local-frost-45b-terminal-cause-audit.json",
+      "bytes": 61171,
+      "sha256": "11408ae5c2dd6e053cd120f295ade5429a92c4536ae2bb58bb432bab62bcc09f"
+    },
+    {
+      "path": "ci-audit/current45b/frost-canonical-kit-and-inactive-retreat-review-45b16ac.json",
+      "bytes": 14448,
+      "sha256": "ed5ec7d374be08f2868d1643db2c7025669115b3add6736803f0c684ff3d2a6e"
+    }
+  ],
+  "remaining": [
+    "source-bound complete shared Authority/God journeys for all7identities",
+    "original earned First Job",
+    "corrected full rendered regression",
+    "combined source CI",
+    "ordinary Survival progression and human visual acceptance"
+  ],
+  "release_actions": {
+    "merged": false,
+    "published": false,
+    "activated": false,
+    "installed_pack_replaced": false,
+    "existing_world_converted": false
+  }
+}

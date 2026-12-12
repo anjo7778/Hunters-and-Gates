@@ -82,16 +82,22 @@ public final class SansNativeEvade {
         var patch=EpicFightCapabilities.getServerPlayerPatch(p);float cost=staminaPrice(p);
         return patch!=null&&cost>0&&Skill.Resource.STAMINA.predicate.canExecute(patch.getSkill(SkillSlots.DODGE),patch,cost);
     }
+    private static boolean reflexQualified(ServerPlayer p){
+        // The manual Intermediate profile shares the legacy root's clock,
+        // not its Expert automatic-stance unlock. Keep the actual native job,
+        // family custody, world mode, sanctuary and tournament restrictions.
+        return SansPassiveRules.qualified(p,25,PowerMastery.INTERMEDIATE)
+                &&!com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(p.level())
+                &&com.huntersandgates.classes.HunterClassAccess.permits(p,ROOT);
+    }
     /** Explicit manual profile, sharing the existing root's actual native clock. */
     public static boolean requestReflex(ServerPlayer p) {
-        if(!SansPassiveRules.qualified(p,25,PowerMastery.INTERMEDIATE)
-                ||!com.huntersandgates.power.PowerCombat.canUseAbility(p,ROOT)||!ready(p)||!canPay(p)
+        if(!reflexQualified(p)||!ready(p)||!canPay(p)
                 ||AbilityCooldowns.isOnCooldown(p,"huntersgates",ROOT)
                 ||AbilityCooldowns.isOnCooldown(p,"huntersgates",MOVEMENT_RECOVERY))return false;
         var root=PowerCatalog.get().abilities().get(ROOT);if(root==null)return false;
         int duration=SansQualification.newTranscendent(p)?5:3;
-        if(!begin(p,UUID.randomUUID(),Profile.REFLEX,0,duration,()->SansPassiveRules.qualified(p,25,PowerMastery.INTERMEDIATE)
-                &&com.huntersandgates.power.PowerCombat.canUseAbility(p,ROOT)))return false;
+        if(!begin(p,UUID.randomUUID(),Profile.REFLEX,0,duration,()->reflexQualified(p)))return false;
         AbilityCooldowns.set(p,"huntersgates",ROOT,Math.max(160,root.cooldown()));
         AbilityCooldowns.set(p,"huntersgates",MOVEMENT_RECOVERY,160);return true;
     }

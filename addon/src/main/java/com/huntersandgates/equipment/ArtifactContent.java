@@ -23,6 +23,8 @@ public final class ArtifactContent {
         ()->new AegisFrameItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item,Item> AEGIS_CORE=ITEMS.register("aegis_core",
         ()->new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredHolder<Item,AuthorityFragmentItem> AUTHORITY_FRAGMENT=ITEMS.register("authority_fragment",
+        ()->new AuthorityFragmentItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item,EternalAegisItem> ETERNAL_AEGIS=ITEMS.register("eternal_aegis",
         ()->new EternalAegisItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static void register(IEventBus bus){ITEMS.register(bus);CatalogArtifactContent.register(bus);bus.addListener(ArtifactContent::tabs);}

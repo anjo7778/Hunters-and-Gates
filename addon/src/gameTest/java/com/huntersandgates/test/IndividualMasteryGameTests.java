@@ -20,9 +20,9 @@ public final class IndividualMasteryGameTests{
             double level=fixture.state().Level,mana=net.solocraft.api.HunterMana.current(actor);boolean system=fixture.state().Player;
             String skills=fixture.state().abilities;
             try{
-                for(String family:List.of("sans","fire")){
+                for(String family:List.of("sans","fire"))for(String control:List.of("offense true","dismiss")){
                     boolean rejected=false;
-                    try{actor.server.getCommands().getDispatcher().execute("hunterpowers automation "+family+" offense true",actor.createCommandSourceStack());}
+                    try{actor.server.getCommands().getDispatcher().execute("hunterpowers automation "+family+" "+control,actor.createCommandSourceStack());}
                     catch(com.mojang.brigadier.exceptions.CommandSyntaxException expected){rejected=true;}
                     h.assertTrue(rejected,"The retired family control command cannot mutate a class hunter or acquire a family");
                 }

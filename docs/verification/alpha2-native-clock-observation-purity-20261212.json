@@ -1,0 +1,39 @@
+{
+  "schema": "huntersgates.alpha2.native-observation-correction.v1",
+  "status": "direct_compile_and_independent_source_review_only",
+  "finding": {
+    "source": "Pinned SLR CooldownManager.getRemainingTicks",
+    "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "behavior": "On the non-Creative server path, the native getter removes slr_cd_full_<key> when computed remaining ticks are zero. Additional diagnostic calls therefore cannot be described as strictly read-only.",
+    "affected_added_observation": "Eye Gaster before/after clock reads introduced by the earlier diagnostic; judge uses the same shared correction for the new Completion observation.",
+    "native_outcome_change_proved": false
+  },
+  "correction": {
+    "shared_observer": "TestHunters.observeNativeAbilityClock(ServerPlayer, String canonicalRoot)",
+    "deadline_key": "cd_huntersgates:<canonical-root>",
+    "supported_roots": "Existing canonical lowercase roots, at most96characters; fixed huntersgates namespace.",
+    "remaining_ticks": "(int)Math.max(0L, deadline - owner.level().getGameTime())",
+    "verified_native_recipe": "AbilityCooldowns sanitises namespace/root then joins with a colon; CooldownManager prefixes cd_, reads the long deadline, subtracts current level gameTime, takes max0 and narrows to int. The observer performs only those reads/arithmetic, with none of the native expired-marker cleanup.",
+    "additional_feedback_fields": [
+      "clock_deadline_key",
+      "clock_deadline_before",
+      "clock_deadline_after",
+      "clock_world_tick_before",
+      "clock_world_tick_after"
+    ],
+    "original_paid_assertions_and_native_getters_unchanged": true,
+    "original_cast_count_retries_resources_scene_queries_unchanged": true
+  },
+  "validation": {
+    "direct_native_javac_heap": "192m",
+    "exit": 0,
+    "classes": 11,
+    "independent_review": "judge_review verified pinned key/expiry recipe and both known caller roots; no concrete issue found.",
+    "native_or_gradle_launched": false
+  },
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "f20d7b2244d4db99c5b6f3c593bc1460790d102a814f3ee19033a9601fdd1be6",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedUtilityGameTests.java": "4574c14c58baac1b86098ed3e93eeed6ea4a0ee2f0d48d2b10880af5ee695d07"
+  },
+  "native_qualification": false
+}

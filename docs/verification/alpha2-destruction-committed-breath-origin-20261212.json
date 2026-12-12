@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "scope": "controlled_native_pilot_strategy_candidate",
+  "base_commit": "8e59387e470c64cb6197b68b4b914c058b680b63",
+  "source_file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+  "source_before_sha256": "206e2d604508d074df1eac3dcf8a891ab6d396b188397733308bc350c5752a95",
+  "source_after_sha256": "1e8cf6cef18193b50ebc5958a74e9d8f84bdd48db327f60e05ef876e43d8d39e",
+  "change": "While the current authored goal is Destruction Breath BEAM, omit the existing voluntary approach input. All other movement decisions remain unchanged. Once both same-cast Breath lessons are accepted, the original next-goal movement resumes.",
+  "source_reason": "DestructionBreath.initialize locks one aim direction, but followsOwner moves its origin with the actor. Chasing one target during the committed three-volley cone can move a second original target outside that fixed cone.",
+  "exact_affected_goals": {
+    "DISCOVERY_and_PARTIAL": [
+      "ruin_front (index0)",
+      "ruin_sweep (index1; different original target, same cast, maximum gap60)"
+    ],
+    "COMPLETE_and_DIVINE": [
+      "ruin_follows (index1)",
+      "ruin_flank (index2; different original target, same cast, maximum gap60)"
+    ]
+  },
+  "original_evidence": {
+    "source_commit": "04cf45ec6f0740670db62fcbeb75cc9a007dbe12",
+    "source_tree": "ec62fa5cd33da50461d816ed6d3f6511ada66280",
+    "host_source_hashes_verified": 38,
+    "archive": {
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-destruction.original.zip",
+      "bytes": 29434741,
+      "sha256": "3398d3b1fce32d18b72510ff5ef174d64862a7dcdb7cb99363128ddb98a91340"
+    },
+    "combat": {
+      "member": "alpha2-shared-monarch/destruction/20261212T031943071900Z-2bc7f92e/runtime/shared-monarch-evidence/destruction/combat-huntersgates_alpha2_destruction_original_paid_authority_and_god_journey.original.json",
+      "bytes": 26163,
+      "sha256": "7c409c39b7e6ece41e219f48dc184ccc0d5ace1f18d91abcc846ef4bc7c5bc16"
+    },
+    "failure": {
+      "member": "alpha2-shared-monarch/destruction/20261212T031943071900Z-2bc7f92e/runtime/shared-monarch-evidence/destruction/journey.failure.original.json",
+      "bytes": 7972,
+      "sha256": "de20ab649ef0e6c92101f387ad4761f41d568a8d9d8c66a3df13c65646485139"
+    },
+    "xml": {
+      "member": "alpha2-shared-monarch/destruction/20261212T031943071900Z-2bc7f92e/runtime/gametest-results.xml",
+      "bytes": 883,
+      "sha256": "5af9fb0e12ba56d5300dc388c0e3dd7398b2a8d186e678db28522f302e96ce9c"
+    },
+    "facts": [
+      "Original two-case result: positive failure, native-job-authority negative pass.",
+      "One actual Breath receipt at world231 paid1710MP. The first west-target lesson was observed at255.",
+      "Actor moved from (36270.5,81,36002.5) toward west, then stopped at (36269.41696445623,81,36007.45349117876).",
+      "East original remained at (36274.5,81,36013.5), health180.5 and body_ticks0/entity_tickingfalse across all6 retained samples despite simulation/view10/10.",
+      "The original positive expired at Journey age117, DISCOVERY1/3. No Authority/God journey was earned."
+    ],
+    "read_only_diagnosis_sha256": "455822f32c6c724df20acaceac3e74cc30ace64e4d561de0b659ee81fd066661"
+  },
+  "evidence_limit": "The original archive did not retain actual locked aim, eye vectors or target/coverage decisions at all three volley callbacks. Frozen positional cone calculations support this ordinary-input strategy but do not prove the exact cause of the original miss. The unticked east target is an independent retained observation, not waived or claimed repaired.",
+  "preserved": [
+    "Same midpoint aim and original target selection; same existing cast call and native receipt/debit checks. The same-cast follow-up still cannot issue another paid cast.",
+    "Original24-tick charge, source-age volleys24/44/64, finite lifetime80, range24, cosine0.82, target limit8, damage and native cooldown360.",
+    "Original same-cast/different-original-target60-tick requirement, all encounter/campaign/host deadlines and success/failure assertions.",
+    "Original enemy bodies, AI, health, target validity, loaded LOS and native damage ownership; no production targeting or rule changes.",
+    "Original starting resources, native payments and inputs outside this one movement decision.",
+    "Native external motion and knockback remain active. This change omits approach packets; it never anchors, teleports or restores an actor position.",
+    "A refused cast remains refused. No new range fallback, synthetic hit or deadline extension is added."
+  ],
+  "unchanged_source_sha256": {
+    "addon/src/main/java/com/huntersandgates/families/destruction/DestructionBreath.java": "27e9a2f7abbf52e9fc9851be9e195c92e1b0f3a8a6d78c5d27c9c55035650a2c",
+    "addon/src/main/java/com/huntersandgates/families/destruction/DestructionBreathRules.java": "178008b40fdc0302a2b82880998dbef474e714ab360e57ef3442ff238e333e1d",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java": "a7485c41ecb14b7f32b1797a9d538cbd938fb261ae3a8733dd95238a14b56cdb",
+    "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java": "c4e4d0eaaa87a9e64ff05cc41c2dbcdb0e0989276ca730038a74dd03b6da4b83",
+    "powers/families/destruction/abilities.json": "07f7d2e20422f3e28b54c79b1bb8fbab9e0d2c5a875c096bebadc274d67920b3",
+    "tools/run_alpha2_shared_monarch.py": "5a33157dd02d42e055b876e49c4910bf6fa12656bb25bcd5aa0725eb979bbe75"
+  },
+  "validation": {
+    "source_diff_check": "git diff --check passed; source-bound JSON hashes match the candidate and unchanged source files",
+    "independent_source_review": {
+      "reviewer": "judge_review",
+      "result": "no source blocker",
+      "checks": [
+        "Exact substitution comparison confines Java change to the Destruction/Breath BEAM approach decision.",
+        "Six production/host files match their recorded hashes and base8e59387 blobs.",
+        "Authored goal indices, midpoint aim, target pairing, cast refusal/retention and subsequent movement remain unchanged.",
+        "Native external motion remains unanchored; original miss and native success remain unproved."
+      ],
+      "java_or_native_run": false
+    },
+    "java_compilation": "deferred; root owns coordinated Java/native window",
+    "native_replay": "pending; unchanged original two-case Destruction selector",
+    "new_source_string_test": false
+  },
+  "native_pass_claimed": false,
+  "survival_or_natural_campaign_qualified": false,
+  "release_qualified": false
+}

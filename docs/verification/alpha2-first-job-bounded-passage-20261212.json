@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "scope": "Bounded First Job ordinary-input pilot candidate and frozen-geometry controls; no native movement, survival or earned-Job qualification.",
+  "source_base": "cda248c9a36ed01cd869877c56dee2b673329db7",
+  "candidate_files_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeJobWalkPlanner.java": "084e33a91ff41b1f9d70c08eb157420e0497bc01df8bde61f111255ac9daf95b",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSansRangedJourneyServer.java": "007203510e5301dbe3b1d4f2ae8099cb6dd17a04937c293d3a68c458ebf6fc9a",
+    "tools/run_sans_native_journey.py": "c3162464e54440cfb16e427dc0a50c953703196a669059780ceaaeeb2b71dc82",
+    "tests/test_native_job_walk_planner.py": "e2c8ec3041ada9364a0c7fb881ba017768a4ea18859d4ab246c8d7d9eadb86a0",
+    "tests/test_sans_native_journey.py": "f784b636af36764c7517093e311ccaa0d32fbba183789fbaeab80aaf63d60cf1",
+    "tests/fixtures/alpha2_first_job_crowd_19a8cf7.json": "5c26dd07e470484b0036e10df7874ba8ed747258f4be17467bacd38a89f108e1"
+  },
+  "original": {
+    "source": "19a8cf7342aacaa112defaa7c7b28eeac18b3b3c",
+    "workflow": 48912807842,
+    "job": 150432221054,
+    "artifact": 16589266404,
+    "archive_sha256": "bb1d4d4cd79f9bfe5f1893823cede42a59422e6890b66e51049b2a21752a5b31",
+    "result_sha256": "192cfb9ce82ce7fc6e03db81dc4d70189bee5275ad099946e47d605cee42c6e2",
+    "full_record": "docs/verification/alpha2-first-job-19a8cf7-original.json",
+    "observed_failure": "The ordinary actor died; the last incoming original arrow was amount 3 with health_before 1.4980392, at native tick 1609. The last player tick was 1586.",
+    "observed_prefix_at_tick1446": "All 16 sampled straight prefixes reached the existing clearance-gain stop; 15 accepted no step and one accepted 0.28 before its next step was refused. This does not establish a geometric trap or absence of another supported route."
+  },
+  "frozen_model": {
+    "original_tick": 1446,
+    "original_steering_bodies": 23,
+    "recorded_origin": [
+      4118.0900957289705,
+      98.0,
+      4101.70810356782
+    ],
+    "recorded_first_after_packet": [
+      4117.811789931328,
+      98.0,
+      4101.738858778744
+    ],
+    "second_greedy_step_is_model_only": true,
+    "modeled_null_greedy_pose": [
+      4118.080674080107,
+      98.0,
+      4101.8169696905015
+    ],
+    "initial_distance": 0.48302703492814125,
+    "fixed_floor_distance": 0.20302703492814123,
+    "required_endpoint_distance": 0.7630270349281413,
+    "ray_heading": [
+      0.9939582619059574,
+      0.0,
+      -0.10975870620997784
+    ],
+    "ordinary_step": 0.28,
+    "steps": 8,
+    "continuous_minimum_distance": 0.27176610246583704,
+    "endpoint_distance": 0.8441707127840187,
+    "later_region_sha256": "fe02752089dd963b2a778fd4212bd60249ef8f4ab1fe9b451e5fc33e9272d7d0",
+    "terrain_limitation": "The local full-wall model is read from later saved terrain. It does not certify contemporaneous native chunk availability, support or entity collision. The adapter checks those current owners before every new input.",
+    "heading_model": "Pinned Mth float multiplication and float cosine-index addition are retained. These finite modeled headings and positions are a replayable regression fixture, not new original native observations.",
+    "native_source_entries_sha256": {
+      "net/minecraft/util/Mth.java": "3b16c95b68b637fb1f4c2216217b0588b73c25b5fee281628cbd932cf5ef386e",
+      "net/minecraft/world/phys/Vec3.java": "59966d577f30a6f44f0e5d465c9fcab726f651558e8e0ae9c4c978e1608819a3"
+    }
+  },
+  "policy": {
+    "admission": "Only the actual null result of the unchanged greedy choice may enter the new policy. Available greedy choices remain unchanged.",
+    "commitment": "A valid active ray is followed for at most 8 ordinary inputs before its original start + 8 tick deadline. This is explicitly a temporary non-improvement policy; it is not recorded as old greedy improvement or a qualified two-block safe retreat.",
+    "distance_units": "At admission D0 is the square root of original minimum squared foot-position clearance. Fixed floor=max(0,D0-step); required endpoint=D0+step. Every continuous segment is tested against every current observed original body.",
+    "native_geometry": "Every current remaining segment requires the original PowerCombat loaded/swept-body collision owner and native sturdy support for all crossed centre-support cells. No new chunks or floor blocks are created.",
+    "renewal": "Current body-set change, speed change, drift from the last exact waypoint, expiry or invalid remaining geometry cancels the route. Cancellation consumes this decision with a zero-displacement ordinary packet. The fixed recovery goal remains until normal movement recovers it; a new fallback cannot ratchet the approach budget downward.",
+    "work_bound": "Fresh greedy plus ray search share at most 128 segment inspections. Active continuation checks only its remaining suffix, at most 8 segments; a refused suffix is never followed by another search in that decision.",
+    "actual_input": "Only ServerboundMovePlayerPacket.PosRot is submitted. Actual speed, horizontal position, native support/collision, fixed approach floor and unchanged health/mana are checked. Partial or refused movement cannot advance a waypoint.",
+    "evidence": "Original crowd improvement rows and their strict host guard are untouched. Separate bounded passage rows retain admission decisions, immutable route identity/clock/floor/goal, full current suffix facts, actual motion and resources."
+  },
+  "preserved_source": {
+    "native_methods": {
+      "void tick()throws Exception": {
+        "byte_identical": true,
+        "sha256": "8e8e3c3e0499bfa17465c2ca4d551cb9081ac8bbd480b2a6b5bb1e4bcaa35c16"
+      },
+      "void nativeQuest(": {
+        "byte_identical": true,
+        "sha256": "baf054911f4ee314c147c2bef1a533eb9fe43d9f7e6a63777bf33d372c1dcb92"
+      },
+      "void classProjectile(": {
+        "byte_identical": true,
+        "sha256": "1dadd7175775f892304147eac0ae12641a49c5777b0f055a85eb221a43e850b4"
+      },
+      "void nativeBasic(": {
+        "byte_identical": true,
+        "sha256": "58b04610ceff250a53a59aa68ddf647e0afbbec3a8cd0c071258ae5fe5b2d81e"
+      },
+      "void classDomain(": {
+        "byte_identical": true,
+        "sha256": "85c5396603a0af9c275cfd595c6a80551145cb13667c974da39e9795d73ff3b0"
+      },
+      "Vec3 retainedRetreat(": {
+        "byte_identical": true,
+        "sha256": "67ae987f6f01cd5c5293615f814567d6bf4d164e5396cda0deae68e5fbe111d4"
+      },
+      "void observeCrowdedInput(": {
+        "byte_identical": true,
+        "sha256": "90ef3365295dc8683420f4bca8fb9cf7812eae9a5bbd48493963b6762b684d59"
+      },
+      "boolean supportedWalk(": {
+        "byte_identical": true,
+        "sha256": "cd441113fd64602ae1f04cd9c6e0bfa6fb58a974eb27f3ff3029e7047e9c4eff"
+      },
+      "crowdedEscape_after_removing_read_only_counter_and_first_step_capture": {
+        "byte_identical": true,
+        "sha256": "71efd16950ce7d6313e5df203c6566a8d5dcbc2ea9788aaefdd975327e096403"
+      }
+    },
+    "entire_old_host_without_the_additive_passage_validator_and_call_is_byte_identical": true,
+    "old_host_sha256": "472cb01ef29c3ae4b604646b39b5d90275ff563b3f1f4ca47630806509ef93aa",
+    "original_dijkstra_implementation_unchanged": true,
+    "native_case_inventory_changed": false,
+    "native_stats_resources_enemies_ai_success_and_deadlines_changed": false
+  },
+  "verification": {
+    "helper_controls": {
+      "command": "python -m unittest discover -s tests -p test_native_job_walk_planner.py",
+      "jdk": "21.0.13.1+2",
+      "compiler_heap": "128m",
+      "probe_heap": "64m",
+      "passed": 13,
+      "original_controls_retained": 7,
+      "added_controls": 6,
+      "log_sha256": "1a59a6deffa4e0ed0b0b424d4ed0e0bb05960866b5fa5e10cfd4c339b840f367",
+      "scope": "Actual pure-JDK helper against declared frozen geometry and counterfeits; no native replay."
+    },
+    "host_controls": {
+      "command": "python -m unittest discover -s tests -p test_sans_native_journey.py",
+      "passed": 314,
+      "added_passage_tests": 9,
+      "log_sha256": "74041d58538131525cf9bb0667e9f91919ee723b682f7c67dcba745e34dd7ef3",
+      "scope": "Synthetic original-evidence verifier controls; no native qualification."
+    },
+    "direct_compile": {
+      "exact_sources": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeJobWalkPlanner.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSansRangedJourneyServer.java"
+      ],
+      "command_sha256": "7bea611d54f73db627ee6dd96b1979a54eea268bba867468895f392d15c674ed",
+      "log_sha256": "be0aba6e5ac8a64405a775e506ed883e3aeef331d7adce7eee523ba8aa523b3d",
+      "heap": "192m",
+      "release": 21,
+      "exit_code": 0,
+      "classes": 23,
+      "scope": "The two exact candidate sources compiled against the existing prepared classpath. Root combined build and an original native replay remain required."
+    },
+    "independent_reviews": {
+      "judge_review": "Plan, helper math/limits and final native caller/host coupling independently reviewed; no blocker. Constructor bounds hardening was requested, implemented and tested. No native outcome inferred.",
+      "utility_diagnosis": "Final native caller and separate host integration independently reviewed; no blocker. No native outcome inferred."
+    }
+  },
+  "claims": {
+    "native_replay_performed": false,
+    "ordinary_survival_pass": false,
+    "igris_victory": false,
+    "earned_first_job": false,
+    "later_chambers_or_final_qualification": false,
+    "limitation": "A supported frozen-model ray is only a candidate input policy. Current native physics, moving enemies, attack timing and survival can still refuse or defeat it."
+  }
+}

@@ -23,9 +23,9 @@ import alpha2_profile as alpha
 import packlib
 import publish_power_release as publication
 
-# Generated definition digests at qualified Alpha 1 source a89f47c6. A new
+# Generated definition digests at verified Alpha 1 overhaul source b02eee44. A new
 # development identity must not silently repin or rewrite that definition.
-ALPHA1_MANIFEST = "400f3826c3db77f494f55c44477fe9afaed25cc0058750609083a01220192861"
+ALPHA1_MANIFEST = "f3745e19fa8727fae89dbc134300b8c0b2bb4bb7b7636050f7a4cf3c4a0213b9"
 ALPHA1_LOCK = "ab0c1e1c9d8962896d3eec4c8c70ae68472a05357bc6a380c4afbd56a9f1242b"
 ALPHA1_CONFIGS = "6f516ff2c26f30b364663946720c6d1ff935bab8c59dc9c1d7dea1ff265de953"
 ALPHA1_PINS = "b79b917622967d56c9d76d3e679781b303e8649fb10fd935da1dd9219a1367ec"
@@ -103,7 +103,7 @@ class AgeOfMonarchsDefinitionTests(unittest.TestCase):
         self.assertEqual(digest(awakening.encoded(lock)), ALPHA1_LOCK)
         self.assertEqual(digest(awakening.encoded({name: digest(data) for name, data in files.items()})), ALPHA1_CONFIGS)
         self.assertEqual(before, {name: (ROOT / name).read_bytes() for name in before})
-        self.assertEqual((awakening.PROFILE, awakening.VERSION), ("alpha1-awakening-v1", "0.7.0-alpha.1"))
+        self.assertEqual((awakening.PROFILE, awakening.VERSION), ("alpha1-awakening-v1", "0.7.1-alpha.1"))
 
     def test_generated_definition_validates_without_a_published_addon_pin(self):
         manifest, lock, files = alpha.definition(ROOT)

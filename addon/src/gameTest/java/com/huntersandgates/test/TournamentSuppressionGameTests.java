@@ -201,12 +201,13 @@ public final class TournamentSuppressionGameTests {
             fixture.state().Level = 1000;
             PowerProfiles.ensureAwakening(actor);
             helper.assertTrue(TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()), "Suppression starts");
-            var starter = PowerCatalog.get().abilities().get("super_strength_1");
+            var starter = PowerCatalog.get().abilities().get("reinforcement_1");
             var authority = PowerCatalog.get().abilities().values().stream().filter(a -> a.tier().equals("authority")).findFirst().orElseThrow();
             helper.assertTrue(TournamentSuppression.allowsAbility(actor, starter)
+                            && !TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("super_strength_1"))
                             && !TournamentSuppression.allowsAbility(actor, authority)
                             && !PowerCombat.canUseAbility(actor, authority.id()),
-                    "A God-level player retains eligible starters but cannot invoke authority under suppression");
+                    "A God-level player retains Body Reinforcement, while Seismic Blow's radius five exceeds E's unchanged radius four and Authority remains denied");
             var forged = new PowerCatalog.Step(PowerCatalog.Operator.PROJECTILE,
                     Map.of("damage", new JsonPrimitive(1024), "count", new JsonPrimitive(16)));
             helper.assertTrue(!PowerCombat.canUseStep(actor, starter.id(), forged),
@@ -264,9 +265,13 @@ public final class TournamentSuppressionGameTests {
                             && !AbilityCooldowns.isOnCooldown(actor, "huntersgates", com.huntersandgates.families.sans.SansSpatialReversal.REVERSAL),
                     "Rejected extensions and reaction inputs create no receipt, cost, movement or recovery clock");
             helper.assertTrue(!com.huntersandgates.families.sans.SansPassiveRules.awakened(actor)
-                            && !TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("bone_barrage"))
-                            &&TournamentSuppression.allowsAbility(actor,PowerCatalog.get().abilities().get("super_strength_1")),
-                    "The low division suppresses advanced-job techniques and slot-free passives while retaining this native Fighter class starter");
+                            && !TournamentSuppression.allowsAbility(actor, ability)
+                            && !TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("gaster_blaster")),
+                    "The low division suppresses unreviewed extensions, Expert techniques and slot-free passives");
+            helper.assertTrue(TournamentSuppression.allowsAbility(actor,PowerCatalog.get().abilities().get("bone_barrage"))
+                            && TournamentSuppression.allowsAbility(actor,PowerCatalog.get().abilities().get("reinforcement_1"))
+                            && !TournamentSuppression.allowsAbility(actor,PowerCatalog.get().abilities().get("super_strength_1")),
+                    "Existing Beginner projectiles and Body Reinforcement retain approval; even a native class starter must fit the division's original geometry limits");
             TournamentSuppression.end(actor);
             helper.assertTrue(com.huntersandgates.families.sans.SansPassiveRules.qualified(actor, 50,
                                 com.huntersandgates.policy.PowerMastery.ADVANCED)

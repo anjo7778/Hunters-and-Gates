@@ -1,0 +1,1880 @@
+{
+  "schema": 1,
+  "source_commit": "b5ad940470b971139b4ae7f0b31c774735a3664b",
+  "source_tree": "cb08aab6b82250e0b1a818f2f4d42dcdf290f73c",
+  "original_run": "20261212T022751121088Z-07751d94",
+  "complete_original_inventory": true,
+  "counts": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_java_exit": 2,
+  "gradle_launcher_exit": 1,
+  "host_exit": 1,
+  "cases": [
+    {
+      "name": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "seconds": 9.809,
+      "passed": false,
+      "entries": [
+        {
+          "type": "failure",
+          "message": "(-8720143, -60, 8196021) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=71839a91-344a-47ae-96d0-3146a5b83281, instance=ccb2a556-e4ab-4ab0-9d74-55ba1569e431, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "seconds": 6.139,
+      "passed": false,
+      "entries": [
+        {
+          "type": "failure",
+          "message": "(-8720106, -60, 8196021) Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=1b8d133b-4fa5-4f60-aee7-c8f47c9bc24e, instance=0a8e9797-8354-4a74-888d-59c799010c64, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "seconds": 14.21,
+      "passed": true,
+      "entries": []
+    },
+    {
+      "name": "huntersgates:alpha2_plague_native_job_cannot_replace_earned_authority",
+      "seconds": 0.053,
+      "passed": true,
+      "entries": []
+    }
+  ],
+  "source_verification": {
+    "all_prepared_worktree_git_hashes_match": true,
+    "count": 37,
+    "capture": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-plague-b5ad940-source-capture.json",
+      "bytes": 14361,
+      "sha256": "d66a472144d6e8d5c64e38927e54a9c546e660a3cda6ccb4ef2c04936962a732"
+    }
+  },
+  "original_player_list_settings": {
+    "properties_file": "server.properties",
+    "previous_simulation_distance": 0,
+    "actual_view_distance": 10,
+    "previous_view_distance": 0,
+    "configured_view_distance": 10,
+    "configured_simulation_distance": 10,
+    "actual_simulation_distance": 10,
+    "properties_owner": "DedicatedServerProperties.fromFile",
+    "schema": 1
+  },
+  "original_s_admissions": [
+    {
+      "marker": "HG_ALPHA2_SHARED_MONARCH_S_ADMISSION",
+      "row": {
+        "schema": 2,
+        "scope": "original_native_available_points_for_ordinary_s_entry",
+        "identity": "plague",
+        "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+        "gate": "0b5db535-8544-48bb-a23b-ab5e8ea02078",
+        "maximum_inputs": 39,
+        "initial": {
+          "hunter_rank_score": 6,
+          "native_power_requirement": true,
+          "gate_rank": 6,
+          "stats": {
+            "strength": 150.0,
+            "durability": 150.0,
+            "perception": 150.0,
+            "speed": 150.0,
+            "intelligence": 180.0,
+            "vitality": 180.0
+          },
+          "power": 40910,
+          "resources": {
+            "mana_capacity": 19000.0,
+            "food": 20,
+            "native_mana": 19000.0,
+            "mana_balance": 19000.0,
+            "level": 150.0,
+            "health": 110.0,
+            "saturation": 4.0,
+            "xp": 0.0,
+            "absorption": 0.0,
+            "gold": 0.0,
+            "max_health": 110.0,
+            "previous_level": 150.0
+          },
+          "target_power": 21000,
+          "solo_allowed": false,
+          "national_level": false,
+          "points": 390.0,
+          "native_gate_rank": 6,
+          "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+          "assessment_state": "PROVISIONAL"
+        },
+        "inputs": [
+          {
+            "solo_after": false,
+            "power_before": 40910,
+            "power_after": 41067,
+            "strength_after": 160.0,
+            "strength_before": 150.0,
+            "points_before": 390.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 0,
+            "points_after": 380.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41067,
+            "power_after": 41223,
+            "strength_after": 170.0,
+            "strength_before": 160.0,
+            "points_before": 380.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 1,
+            "points_after": 370.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41223,
+            "power_after": 41378,
+            "strength_after": 180.0,
+            "strength_before": 170.0,
+            "points_before": 370.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 2,
+            "points_after": 360.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41378,
+            "power_after": 41532,
+            "strength_after": 190.0,
+            "strength_before": 180.0,
+            "points_before": 360.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 3,
+            "points_after": 350.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41532,
+            "power_after": 41686,
+            "strength_after": 200.0,
+            "strength_before": 190.0,
+            "points_before": 350.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 4,
+            "points_after": 340.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41686,
+            "power_after": 41838,
+            "strength_after": 210.0,
+            "strength_before": 200.0,
+            "points_before": 340.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 5,
+            "points_after": 330.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41838,
+            "power_after": 41989,
+            "strength_after": 220.0,
+            "strength_before": 210.0,
+            "points_before": 330.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 6,
+            "points_after": 320.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": true,
+            "power_before": 41989,
+            "power_after": 42140,
+            "strength_after": 230.0,
+            "strength_before": 220.0,
+            "points_before": 320.0,
+            "loaded_position": [
+              -8720138,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 7,
+            "points_after": 310.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 621,
+            "other_native_state_and_owners_unchanged": true
+          }
+        ],
+        "final": {
+          "hunter_rank_score": 6,
+          "native_power_requirement": true,
+          "gate_rank": 6,
+          "stats": {
+            "strength": 230.0,
+            "durability": 150.0,
+            "perception": 150.0,
+            "speed": 150.0,
+            "intelligence": 180.0,
+            "vitality": 180.0
+          },
+          "power": 42140,
+          "resources": {
+            "mana_capacity": 19000.0,
+            "food": 20,
+            "native_mana": 19000.0,
+            "mana_balance": 19000.0,
+            "level": 150.0,
+            "health": 110.0,
+            "saturation": 4.0,
+            "xp": 0.0,
+            "absorption": 0.0,
+            "gold": 0.0,
+            "max_health": 110.0,
+            "previous_level": 150.0
+          },
+          "target_power": 21000,
+          "solo_allowed": true,
+          "national_level": false,
+          "points": 310.0,
+          "native_gate_rank": 6,
+          "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+          "assessment_state": "PROVISIONAL"
+        },
+        "active_gate_after_native_entry": "0b5db535-8544-48bb-a23b-ab5e8ea02078",
+        "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+        "planned_native_gallery_origin": [
+          37280,
+          80,
+          36000
+        ]
+      },
+      "strict_host_validation_passed": true
+    },
+    {
+      "marker": "HG_ALPHA2_SHARED_MONARCH_NEGATIVE_S_ADMISSION",
+      "row": {
+        "schema": 2,
+        "scope": "original_native_available_points_for_ordinary_s_entry",
+        "identity": "plague",
+        "actor": "123f31a5-51a2-4e3b-b19b-55bc45d69d22",
+        "gate": "b7328a04-9031-492b-ada3-38c34e61a341",
+        "maximum_inputs": 39,
+        "initial": {
+          "hunter_rank_score": 6,
+          "native_power_requirement": true,
+          "gate_rank": 5,
+          "stats": {
+            "strength": 150.0,
+            "durability": 150.0,
+            "perception": 150.0,
+            "speed": 150.0,
+            "intelligence": 180.0,
+            "vitality": 180.0
+          },
+          "power": 40910,
+          "resources": {
+            "mana_capacity": 19000.0,
+            "food": 20,
+            "native_mana": 19000.0,
+            "mana_balance": 19000.0,
+            "level": 150.0,
+            "health": 110.0,
+            "saturation": 4.0,
+            "xp": 0.0,
+            "absorption": 0.0,
+            "gold": 0.0,
+            "max_health": 110.0,
+            "previous_level": 150.0
+          },
+          "target_power": 21000,
+          "solo_allowed": false,
+          "national_level": false,
+          "points": 390.0,
+          "native_gate_rank": 6,
+          "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+          "assessment_state": "PROVISIONAL"
+        },
+        "inputs": [
+          {
+            "solo_after": false,
+            "power_before": 40910,
+            "power_after": 41067,
+            "strength_after": 160.0,
+            "strength_before": 150.0,
+            "points_before": 390.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 0,
+            "points_after": 380.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41067,
+            "power_after": 41223,
+            "strength_after": 170.0,
+            "strength_before": 160.0,
+            "points_before": 380.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 1,
+            "points_after": 370.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41223,
+            "power_after": 41378,
+            "strength_after": 180.0,
+            "strength_before": 170.0,
+            "points_before": 370.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 2,
+            "points_after": 360.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41378,
+            "power_after": 41532,
+            "strength_after": 190.0,
+            "strength_before": 180.0,
+            "points_before": 360.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 3,
+            "points_after": 350.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41532,
+            "power_after": 41686,
+            "strength_after": 200.0,
+            "strength_before": 190.0,
+            "points_before": 350.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 4,
+            "points_after": 340.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41686,
+            "power_after": 41838,
+            "strength_after": 210.0,
+            "strength_before": 200.0,
+            "points_before": 340.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 5,
+            "points_after": 330.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41838,
+            "power_after": 41989,
+            "strength_after": 220.0,
+            "strength_before": 210.0,
+            "points_before": 330.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 6,
+            "points_after": 320.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": true,
+            "power_before": 41989,
+            "power_after": 42140,
+            "strength_after": 230.0,
+            "strength_before": 220.0,
+            "points_before": 320.0,
+            "loaded_position": [
+              -8720101,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 7,
+            "points_after": 310.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25021,
+            "other_native_state_and_owners_unchanged": true
+          }
+        ],
+        "final": {
+          "hunter_rank_score": 6,
+          "native_power_requirement": true,
+          "gate_rank": 5,
+          "stats": {
+            "strength": 230.0,
+            "durability": 150.0,
+            "perception": 150.0,
+            "speed": 150.0,
+            "intelligence": 180.0,
+            "vitality": 180.0
+          },
+          "power": 42140,
+          "resources": {
+            "mana_capacity": 19000.0,
+            "food": 20,
+            "native_mana": 19000.0,
+            "mana_balance": 19000.0,
+            "level": 150.0,
+            "health": 110.0,
+            "saturation": 4.0,
+            "xp": 0.0,
+            "absorption": 0.0,
+            "gold": 0.0,
+            "max_health": 110.0,
+            "previous_level": 150.0
+          },
+          "target_power": 21000,
+          "solo_allowed": true,
+          "national_level": false,
+          "points": 310.0,
+          "native_gate_rank": 6,
+          "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+          "assessment_state": "PROVISIONAL"
+        },
+        "active_gate_after_native_entry": "b7328a04-9031-492b-ada3-38c34e61a341",
+        "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+        "planned_native_gallery_origin": [
+          37280,
+          80,
+          36512
+        ]
+      },
+      "strict_host_validation_passed": true
+    },
+    {
+      "marker": "HG_ALPHA2_SHARED_MONARCH_NEGATIVE_S_ADMISSION",
+      "row": {
+        "schema": 2,
+        "scope": "original_native_available_points_for_ordinary_s_entry",
+        "identity": "plague",
+        "actor": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+        "gate": "e6f4ef7a-eb14-4f47-b64f-bf545230a631",
+        "maximum_inputs": 39,
+        "initial": {
+          "hunter_rank_score": 6,
+          "native_power_requirement": true,
+          "gate_rank": 6,
+          "stats": {
+            "strength": 150.0,
+            "durability": 150.0,
+            "perception": 150.0,
+            "speed": 150.0,
+            "intelligence": 180.0,
+            "vitality": 180.0
+          },
+          "power": 40910,
+          "resources": {
+            "mana_capacity": 19000.0,
+            "food": 20,
+            "native_mana": 19000.0,
+            "mana_balance": 19000.0,
+            "level": 150.0,
+            "health": 110.0,
+            "saturation": 4.0,
+            "xp": 0.0,
+            "absorption": 0.0,
+            "gold": 0.0,
+            "max_health": 110.0,
+            "previous_level": 150.0
+          },
+          "target_power": 21000,
+          "solo_allowed": false,
+          "national_level": false,
+          "points": 390.0,
+          "native_gate_rank": 6,
+          "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+          "assessment_state": "PROVISIONAL"
+        },
+        "inputs": [
+          {
+            "solo_after": false,
+            "power_before": 40910,
+            "power_after": 41067,
+            "strength_after": 160.0,
+            "strength_before": 150.0,
+            "points_before": 390.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 0,
+            "points_after": 380.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41067,
+            "power_after": 41223,
+            "strength_after": 170.0,
+            "strength_before": 160.0,
+            "points_before": 380.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 1,
+            "points_after": 370.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41223,
+            "power_after": 41378,
+            "strength_after": 180.0,
+            "strength_before": 170.0,
+            "points_before": 370.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 2,
+            "points_after": 360.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41378,
+            "power_after": 41532,
+            "strength_after": 190.0,
+            "strength_before": 180.0,
+            "points_before": 360.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 3,
+            "points_after": 350.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41532,
+            "power_after": 41686,
+            "strength_after": 200.0,
+            "strength_before": 190.0,
+            "points_before": 350.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 4,
+            "points_after": 340.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41686,
+            "power_after": 41838,
+            "strength_after": 210.0,
+            "strength_before": 200.0,
+            "points_before": 340.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 5,
+            "points_after": 330.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": false,
+            "power_before": 41838,
+            "power_after": 41989,
+            "strength_after": 220.0,
+            "strength_before": 210.0,
+            "points_before": 330.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 6,
+            "points_after": 320.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          },
+          {
+            "solo_after": true,
+            "power_before": 41989,
+            "power_after": 42140,
+            "strength_after": 230.0,
+            "strength_before": 220.0,
+            "points_before": 320.0,
+            "loaded_position": [
+              -8720064,
+              -57,
+              8196026
+            ],
+            "button": 0,
+            "sequence": 7,
+            "points_after": 310.0,
+            "amount": 10,
+            "solo_before": false,
+            "native_tick": 25821,
+            "other_native_state_and_owners_unchanged": true
+          }
+        ],
+        "final": {
+          "hunter_rank_score": 6,
+          "native_power_requirement": true,
+          "gate_rank": 6,
+          "stats": {
+            "strength": 230.0,
+            "durability": 150.0,
+            "perception": 150.0,
+            "speed": 150.0,
+            "intelligence": 180.0,
+            "vitality": 180.0
+          },
+          "power": 42140,
+          "resources": {
+            "mana_capacity": 19000.0,
+            "food": 20,
+            "native_mana": 19000.0,
+            "mana_balance": 19000.0,
+            "level": 150.0,
+            "health": 110.0,
+            "saturation": 4.0,
+            "xp": 0.0,
+            "absorption": 0.0,
+            "gold": 0.0,
+            "max_health": 110.0,
+            "previous_level": 150.0
+          },
+          "target_power": 21000,
+          "solo_allowed": true,
+          "national_level": false,
+          "points": 310.0,
+          "native_gate_rank": 6,
+          "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+          "assessment_state": "PROVISIONAL"
+        },
+        "active_gate_after_native_entry": "e6f4ef7a-eb14-4f47-b64f-bf545230a631",
+        "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+        "planned_native_gallery_origin": [
+          37280,
+          80,
+          36256
+        ]
+      },
+      "strict_host_validation_passed": true
+    }
+  ],
+  "original_negative_pass_marker": {
+    "case": "different_source",
+    "actor": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+    "original_boss": "350f38e9-2909-485e-8004-d9f43485cf92",
+    "attempt": "1cb9c5db-e3e4-4d82-9919-8fe43a5ef0e3",
+    "paid_cast": "d0f74ef1-ca31-46c0-8efc-aa06d43a504b",
+    "original_paid_post_damage": 0.616462,
+    "original_health_after_paid_hit": 388.2832,
+    "negative_native_amount": 25152.0,
+    "native_hurt_tick": 27560,
+    "observed_native_ticks": 3,
+    "same_source_object": false,
+    "nested_native_incoming": 1,
+    "native_death_notifications": 2,
+    "native_physical_deaths": 1,
+    "native_boss_type_kill_delta": 1,
+    "native_mob_kill_delta": 1,
+    "confirmed_paid_defeats": 0,
+    "checkpoint": "FAILED_RETURN_PENDING",
+    "earned_journey_qualified": false,
+    "status": "passed"
+  },
+  "original_native_death_sequence": {
+    "schema": 1,
+    "scope": "original_unpaid_fatal_callback_observations_only",
+    "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+    "earned_journey_qualified": false,
+    "negative_pass_claimed": false,
+    "actor": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+    "original_boss": "350f38e9-2909-485e-8004-d9f43485cf92",
+    "attempt": "1cb9c5db-e3e4-4d82-9919-8fe43a5ef0e3",
+    "paid_cast": "d0f74ef1-ca31-46c0-8efc-aa06d43a504b",
+    "original_paid_post_damage": 0.616462,
+    "original_health_after_paid_hit": 388.2832,
+    "original_negative_amount": 25152.0,
+    "native_hurt_tick": 27560,
+    "same_source_object": false,
+    "native_boss_type_kills_before": 0,
+    "native_mob_kills_before": 2,
+    "native_boss_type_kills_after_nested": 1,
+    "native_mob_kills_after_nested": 3,
+    "native_boss_type_kills_at_cleanup": 1,
+    "native_mob_kills_at_cleanup": 3,
+    "exact_nested_death": true,
+    "exact_resumed_outer_death": true,
+    "nested_physical_death_completed": true,
+    "original_credit_assertions_reached": true,
+    "native_dead_field_readable": true,
+    "observation_count": 9,
+    "observations": [
+      {
+        "phase": "before_original_nested_hurt",
+        "driver_age": 1760,
+        "native_tick": 27560,
+        "world_tick": 27560,
+        "inside_original_nested_hurt": true,
+        "nested_hurt_returned": false,
+        "nested_hurt_accepted": false,
+        "nested_incoming_count": 0,
+        "death_listener_count": 0,
+        "observed_source": {
+          "exact_outer_source": false,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": true,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1746306106,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 388.2832,
+          "pose": "STANDING",
+          "absorption": 0.0,
+          "alive": true,
+          "removed": false,
+          "native_dead": false,
+          "death_time": 0,
+          "invulnerable_time": 20,
+          "hurt_time": 0
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": false,
+          "death_event_present": false,
+          "boss_not_alive": false,
+          "death_listener_count_is_one": false
+        }
+      },
+      {
+        "phase": "original_nested_incoming",
+        "driver_age": 1760,
+        "native_tick": 27560,
+        "world_tick": 27560,
+        "inside_original_nested_hurt": true,
+        "nested_hurt_returned": false,
+        "nested_hurt_accepted": false,
+        "nested_incoming_count": 0,
+        "death_listener_count": 0,
+        "observed_source": {
+          "exact_outer_source": false,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": true,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1746306106,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 388.2832,
+          "pose": "STANDING",
+          "absorption": 0.0,
+          "alive": true,
+          "removed": false,
+          "native_dead": false,
+          "death_time": 0,
+          "invulnerable_time": 20,
+          "hurt_time": 0
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": false,
+          "death_event_present": false,
+          "boss_not_alive": false,
+          "death_listener_count_is_one": false
+        }
+      },
+      {
+        "phase": "original_native_death_listener",
+        "driver_age": 1760,
+        "native_tick": 27560,
+        "world_tick": 27560,
+        "inside_original_nested_hurt": true,
+        "nested_hurt_returned": false,
+        "nested_hurt_accepted": false,
+        "nested_incoming_count": 1,
+        "death_listener_count": 1,
+        "observed_source": {
+          "exact_outer_source": false,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": true,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1746306106,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "STANDING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": false,
+          "death_time": 0,
+          "invulnerable_time": 20,
+          "hurt_time": 0
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": true,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": true
+        },
+        "event_identity_hint": 936879680,
+        "canceled_at_listener": false
+      },
+      {
+        "phase": "after_original_nested_hurt",
+        "driver_age": 1760,
+        "native_tick": 27560,
+        "world_tick": 27560,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "nested_incoming_count": 1,
+        "death_listener_count": 1,
+        "observed_source": {
+          "exact_outer_source": false,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": true,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1746306106,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "DYING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": true,
+          "death_time": 0,
+          "invulnerable_time": 20,
+          "hurt_time": 0
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": true,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": true
+        }
+      },
+      {
+        "phase": "original_native_death_listener",
+        "driver_age": 1760,
+        "native_tick": 27560,
+        "world_tick": 27560,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "nested_incoming_count": 1,
+        "death_listener_count": 2,
+        "observed_source": {
+          "exact_outer_source": true,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": false,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1617065522,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "DYING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": true,
+          "death_time": 0,
+          "invulnerable_time": 20,
+          "hurt_time": 10
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": false
+        },
+        "event_identity_hint": 300967530,
+        "canceled_at_listener": false
+      },
+      {
+        "phase": "before_original_death_guard",
+        "driver_age": 1760,
+        "native_tick": 27561,
+        "world_tick": 27561,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "nested_incoming_count": 1,
+        "death_listener_count": 2,
+        "observed_source": {
+          "exact_outer_source": true,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": false,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1617065522,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "DYING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": true,
+          "death_time": 1,
+          "invulnerable_time": 19,
+          "hurt_time": 9
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": false
+        }
+      },
+      {
+        "phase": "before_original_death_guard",
+        "driver_age": 1760,
+        "native_tick": 27562,
+        "world_tick": 27562,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "nested_incoming_count": 1,
+        "death_listener_count": 2,
+        "observed_source": {
+          "exact_outer_source": true,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": false,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1617065522,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "DYING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": true,
+          "death_time": 2,
+          "invulnerable_time": 18,
+          "hurt_time": 8
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": false
+        }
+      },
+      {
+        "phase": "before_original_death_guard",
+        "driver_age": 1760,
+        "native_tick": 27563,
+        "world_tick": 27563,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "nested_incoming_count": 1,
+        "death_listener_count": 2,
+        "observed_source": {
+          "exact_outer_source": true,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": false,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1617065522,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "DYING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": true,
+          "death_time": 3,
+          "invulnerable_time": 17,
+          "hurt_time": 7
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": false
+        }
+      },
+      {
+        "phase": "before_original_negative_cleanup",
+        "driver_age": 1760,
+        "native_tick": 27563,
+        "world_tick": 27563,
+        "inside_original_nested_hurt": false,
+        "nested_hurt_returned": true,
+        "nested_hurt_accepted": true,
+        "nested_incoming_count": 1,
+        "death_listener_count": 2,
+        "observed_source": {
+          "exact_outer_source": true,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": false,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1617065522,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "body": {
+          "health": 0.0,
+          "pose": "DYING",
+          "absorption": 0.0,
+          "alive": false,
+          "removed": false,
+          "native_dead": true,
+          "death_time": 3,
+          "invulnerable_time": 17,
+          "hurt_time": 7
+        },
+        "legacy_single_notification_guard_operands": {
+          "death_source_is_nested": false,
+          "death_event_not_canceled": true,
+          "death_event_present": true,
+          "boss_not_alive": true,
+          "death_listener_count_is_one": false
+        }
+      }
+    ],
+    "observations_truncated": false,
+    "observation_error": "",
+    "original_death_events_at_cleanup": [
+      {
+        "exact_last_original_event": false,
+        "source": {
+          "exact_outer_source": false,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": true,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1746306106,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "event_identity_hint": 936879680,
+        "canceled_before_cleanup": false
+      },
+      {
+        "exact_last_original_event": true,
+        "source": {
+          "exact_outer_source": true,
+          "type": "mage",
+          "causing_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+          "present": true,
+          "exact_original_causing_actor": true,
+          "exact_nested_source": false,
+          "exact_original_direct_actor": true,
+          "identity_hint": 1617065522,
+          "direct_entity": "411b8ab3-b626-43dc-a37a-988cd894eeff"
+        },
+        "event_identity_hint": 300967530,
+        "canceled_before_cleanup": false
+      }
+    ],
+    "death_events_truncated": false,
+    "original_death_listener_count": 2
+  },
+  "brood_event_artifacts": [
+    {
+      "file": {
+        "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+        "bytes": 22409,
+        "sha256": "d507581ed883de0914c84fa7ddd88ec9acfa4688efb15fd509b6625f13a29d2d"
+      },
+      "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+      "candidate_body_ids": [
+        "17937573-c393-47cd-9848-a3e18b81f96c",
+        "e72f22d5-7eb2-446c-ac1a-8cafe2cfb9be",
+        "1bec5044-0289-45d6-bcc0-3791438840cb",
+        "9621e6c4-21bb-452a-84d2-92d69333ab42"
+      ],
+      "notification_count": 13,
+      "existing_entity_nbt_readable": true,
+      "observation_error": "",
+      "stopped_before_original_fixture_cleanup": true,
+      "tag_candidates_are_not_paid_lease_proof": true
+    },
+    {
+      "file": {
+        "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+        "bytes": 22457,
+        "sha256": "08398b0e6ba1d085537eb51f47e9a6f15c2507288f82a02f2f5f4b4e5a444551"
+      },
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
+      "actor": "411b8ab3-b626-43dc-a37a-988cd894eeff",
+      "candidate_body_ids": [
+        "593c23cb-d808-4294-a73a-3d89376ce1f8",
+        "9ef90378-d159-41a6-ac80-92ac31559374",
+        "60ec6a9d-c021-4a06-b8c6-9e7b5f8d283d",
+        "6e81df41-da2c-4d76-964f-43a46842ef8a"
+      ],
+      "notification_count": 13,
+      "existing_entity_nbt_readable": true,
+      "observation_error": "",
+      "stopped_before_original_fixture_cleanup": true,
+      "tag_candidates_are_not_paid_lease_proof": true
+    },
+    {
+      "file": {
+        "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal.original.json",
+        "bytes": 17006,
+        "sha256": "660a451496cae41ee5b928c136ee274c5ad9f52bdaf5d58720b5277559d2bc5e"
+      },
+      "original_case": "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
+      "actor": "123f31a5-51a2-4e3b-b19b-55bc45d69d22",
+      "candidate_body_ids": [
+        "db177228-68f4-48ab-8cb9-13928dbac3ef",
+        "246f5d8f-3f09-4c12-bae2-6bd0a7c284d4",
+        "21190ccf-331b-4cd7-a752-86adf1421b00",
+        "71f2acf9-673d-4ae1-a54a-4ea97b9f57f4"
+      ],
+      "notification_count": 10,
+      "existing_entity_nbt_readable": true,
+      "observation_error": "",
+      "stopped_before_original_fixture_cleanup": true,
+      "tag_candidates_are_not_paid_lease_proof": true
+    }
+  ],
+  "original_positive_failure": {
+    "schema": 1,
+    "status": "failed",
+    "scope": "diagnostic_only_original_return_checkpoints",
+    "combined_journey_qualified": false,
+    "identity": "plague",
+    "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+    "starting": {
+      "initial_credits": 0,
+      "historical_research": [],
+      "later_earned_records_supplied": false,
+      "intelligence": 180,
+      "initial_mana": 19000,
+      "level": 150,
+      "license": "S",
+      "equipment": "ordinary_unenchanted_diamond",
+      "initial_iron": 0,
+      "historical_family_mastery": "TRANSCENDENT",
+      "scope": "historical_job_mastery_research_license_component",
+      "remaining_skill_points": 390,
+      "vitality": 180
+    },
+    "ordinary_s_admission": {
+      "schema": 2,
+      "scope": "original_native_available_points_for_ordinary_s_entry",
+      "identity": "plague",
+      "actor": "64953265-d883-4841-8fd7-46103e2924dc",
+      "gate": "0b5db535-8544-48bb-a23b-ab5e8ea02078",
+      "maximum_inputs": 39,
+      "initial": {
+        "hunter_rank_score": 6,
+        "native_power_requirement": true,
+        "gate_rank": 6,
+        "stats": {
+          "strength": 150.0,
+          "durability": 150.0,
+          "perception": 150.0,
+          "speed": 150.0,
+          "intelligence": 180.0,
+          "vitality": 180.0
+        },
+        "power": 40910,
+        "resources": {
+          "mana_capacity": 19000.0,
+          "food": 20,
+          "native_mana": 19000.0,
+          "mana_balance": 19000.0,
+          "level": 150.0,
+          "health": 110.0,
+          "saturation": 4.0,
+          "xp": 0.0,
+          "absorption": 0.0,
+          "gold": 0.0,
+          "max_health": 110.0,
+          "previous_level": 150.0
+        },
+        "target_power": 21000,
+        "solo_allowed": false,
+        "national_level": false,
+        "points": 390.0,
+        "native_gate_rank": 6,
+        "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+        "assessment_state": "PROVISIONAL"
+      },
+      "inputs": [
+        {
+          "solo_after": false,
+          "power_before": 40910,
+          "power_after": 41067,
+          "strength_after": 160.0,
+          "strength_before": 150.0,
+          "points_before": 390.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 0,
+          "points_after": 380.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": false,
+          "power_before": 41067,
+          "power_after": 41223,
+          "strength_after": 170.0,
+          "strength_before": 160.0,
+          "points_before": 380.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 1,
+          "points_after": 370.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": false,
+          "power_before": 41223,
+          "power_after": 41378,
+          "strength_after": 180.0,
+          "strength_before": 170.0,
+          "points_before": 370.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 2,
+          "points_after": 360.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": false,
+          "power_before": 41378,
+          "power_after": 41532,
+          "strength_after": 190.0,
+          "strength_before": 180.0,
+          "points_before": 360.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 3,
+          "points_after": 350.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": false,
+          "power_before": 41532,
+          "power_after": 41686,
+          "strength_after": 200.0,
+          "strength_before": 190.0,
+          "points_before": 350.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 4,
+          "points_after": 340.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": false,
+          "power_before": 41686,
+          "power_after": 41838,
+          "strength_after": 210.0,
+          "strength_before": 200.0,
+          "points_before": 340.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 5,
+          "points_after": 330.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": false,
+          "power_before": 41838,
+          "power_after": 41989,
+          "strength_after": 220.0,
+          "strength_before": 210.0,
+          "points_before": 330.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 6,
+          "points_after": 320.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        },
+        {
+          "solo_after": true,
+          "power_before": 41989,
+          "power_after": 42140,
+          "strength_after": 230.0,
+          "strength_before": 220.0,
+          "points_before": 320.0,
+          "loaded_position": [
+            -8720138,
+            -57,
+            8196026
+          ],
+          "button": 0,
+          "sequence": 7,
+          "points_after": 310.0,
+          "amount": 10,
+          "solo_before": false,
+          "native_tick": 621,
+          "other_native_state_and_owners_unchanged": true
+        }
+      ],
+      "final": {
+        "hunter_rank_score": 6,
+        "native_power_requirement": true,
+        "gate_rank": 6,
+        "stats": {
+          "strength": 230.0,
+          "durability": 150.0,
+          "perception": 150.0,
+          "speed": 150.0,
+          "intelligence": 180.0,
+          "vitality": 180.0
+        },
+        "power": 42140,
+        "resources": {
+          "mana_capacity": 19000.0,
+          "food": 20,
+          "native_mana": 19000.0,
+          "mana_balance": 19000.0,
+          "level": 150.0,
+          "health": 110.0,
+          "saturation": 4.0,
+          "xp": 0.0,
+          "absorption": 0.0,
+          "gold": 0.0,
+          "max_health": 110.0,
+          "previous_level": 150.0
+        },
+        "target_power": 21000,
+        "solo_allowed": true,
+        "national_level": false,
+        "points": 310.0,
+        "native_gate_rank": 6,
+        "native_gate_rank_source": "DungeonExpansionCompatibility.gateRank",
+        "assessment_state": "PROVISIONAL"
+      },
+      "active_gate_after_native_entry": "0b5db535-8544-48bb-a23b-ab5e8ea02078",
+      "original_case": "huntersgates:alpha2_plague_original_paid_authority_and_god_journey",
+      "planned_native_gallery_origin": [
+        37280,
+        80,
+        36000
+      ]
+    },
+    "native_ticks": 662,
+    "phase": 1,
+    "current_kind": "DISCOVERY",
+    "god_component_started": false,
+    "completed_return_checkpoints": 0,
+    "returned_stages": [],
+    "original_paid_casts": 3,
+    "original_paid_mana": 5130,
+    "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+    "failure_message": "Native trial failed rather than earned: Observation[monarch=plague, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=71839a91-344a-47ae-96d0-3146a5b83281, instance=ccb2a556-e4ab-4ab0-9d74-55ba1569e431, goals=1, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+  },
+  "original_files": [
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/console.original.log",
+      "bytes": 264119,
+      "sha256": "dd978d15a932e26bf336ae4da96ac3d7a6d03b74c4f30e19c237bf61dc6a222a"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/prepared.json",
+      "bytes": 7210,
+      "sha256": "36d9cd2a983bf13f51b16003e9662c9acf6bb3e8482a2ee3f9a2ed18eb899efe"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/result.json",
+      "bytes": 7398,
+      "sha256": "d5614f0218db6d51ba484449f714ebb31b9f779d405f6763b5d52a88420264e4"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/alpha1-runtime-inputs.json",
+      "bytes": 6168,
+      "sha256": "96b45f5f8f2a1e91562381a7d4123329d55d030fdffec085d33510a77065b417"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/alpha2-monarch-admission-inputs.json",
+      "bytes": 512,
+      "sha256": "3de1ae3fcd42bbe087bfdb6c9aeb88e1d29ddd4d0fd3219cc05c9c6fe9a4874f"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/hunter_society/skin_library.json",
+      "bytes": 603,
+      "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lightmanscurrency/MasterCoinList.json",
+      "bytes": 3601,
+      "sha256": "dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lightmanscurrency/PersistentTraders.json",
+      "bytes": 37,
+      "sha256": "95e8f6a7f8690592aef9cd84ce5d9b10ccd245ccf8e8e8ed5701c3aff7ca9fb8"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lightmanscurrency/SeasonalEvents.json",
+      "bytes": 3315,
+      "sha256": "e7e88bce64e33c2ace02d7b2c42ad147e7ce19305029fb197574417f6215956e"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/ancient.json",
+      "bytes": 6051,
+      "sha256": "fa9e00b33a10769a1bf03638c23a0a2eb47f0541ab41bd68c97b8e3faac92301"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/atlantis.json",
+      "bytes": 6120,
+      "sha256": "963e21f42dc3a0dee7fb2966b884493410a87329c7a3f23e45daab1cadae99c2"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/bio_wasteland.json",
+      "bytes": 6015,
+      "sha256": "9e4456d335e921578e063675512f8d2e4d7f338120c48d7b70b8a0ba296a27fc"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/biosphere.json",
+      "bytes": 6155,
+      "sha256": "8a950156527146f5dae8bd2267d9d6b7ebba8bdc0083feebbaf4342ca7364f2d"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/biosphere_caves.json",
+      "bytes": 6125,
+      "sha256": "971924c78534ea1c2f4001c409801f2341efa7d1e8e7cc869c0b3217b83ee1b5"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/cavern.json",
+      "bytes": 6224,
+      "sha256": "9d5679de380113746b9639b09aefa2186cada05ae9f4e8fd0614d78d268a0fa4"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/default.json",
+      "bytes": 6047,
+      "sha256": "5c24b17ca073eb936712b6af5d640cee3d53061efc8f1d95bc96b0d6daad999b"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/floating.json",
+      "bytes": 6172,
+      "sha256": "b4895de5df3d9c7a3c482a7809b1e3fd64a4a4b8659cb9e74a3b0859535c1f12"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/largecities.json",
+      "bytes": 6061,
+      "sha256": "525b0b4de8e6fad45182ed9c2493e0d6d991aa35106b26f9381b70b73794651c"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/nodamage.json",
+      "bytes": 6100,
+      "sha256": "358ff92af99e7e7958c122ccbca6c72988e0a424588c06569a08db292b6570b3"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/onlycities.json",
+      "bytes": 6030,
+      "sha256": "d502d075c950f6f1775c00e1b8019720ea4846b02c58f04b18a10ed758770e69"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/rarecities.json",
+      "bytes": 6020,
+      "sha256": "c7386dd6c6947b85911b55ca861ac6d05f2e4349e92becf424708b83b4e3c279"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/safe.json",
+      "bytes": 6044,
+      "sha256": "f5e8042fefd62c5192a4cc9b0888c3c84d38921279f933935a9497122a134d1c"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/space.json",
+      "bytes": 6196,
+      "sha256": "e1f7d622a52a4b6f88e199e7a1ac842a2d3375ff6ec595c6e28c6c8a6f602426"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/tallbuildings.json",
+      "bytes": 6051,
+      "sha256": "5d95b9ba932a23433a812be4d52d837e4ac1fe986ba551099b3fb2ea285cbe63"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/void_outside.json",
+      "bytes": 5998,
+      "sha256": "a4f8f2651e26ead1b94765bce7d22ecd877f66ab29753855e5e7ba518ed0e29b"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/config/lostcities/profiles/wasteland.json",
+      "bytes": 6096,
+      "sha256": "ffbdf4d281f7f970aa922c7b046e473a0443aadc16fc2d8de56b47646500631c"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/gametest-results.partial.xml",
+      "bytes": 1283,
+      "sha256": "936ff640d269646533ffd1a54aa8053312294eecc6a7f84e8451707807846fc5"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/gametest-results.xml",
+      "bytes": 1579,
+      "sha256": "492a354875fcc00c8dffb9f5ba5bd4cb46730db6b1e58bcafeae0488f8594bc3"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/logs/debug.log",
+      "bytes": 310369,
+      "sha256": "c67124b60dde9645cee2bd4c20cd107bd9dd7f9671d8f0a4a694af29f536443a"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/logs/latest.log",
+      "bytes": 310369,
+      "sha256": "c67124b60dde9645cee2bd4c20cd107bd9dd7f9671d8f0a4a694af29f536443a"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/server.properties",
+      "bytes": 1386,
+      "sha256": "57c81d16e9b7d1207d1bd24113c9f3623f43b46543aba1664f0a7062fd143784"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+      "bytes": 22409,
+      "sha256": "d507581ed883de0914c84fa7ddd88ec9acfa4688efb15fd509b6625f13a29d2d"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+      "bytes": 22457,
+      "sha256": "08398b0e6ba1d085537eb51f47e9a6f15c2507288f82a02f2f5f4b4e5a444551"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/brood-events-huntersgates_alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal.original.json",
+      "bytes": 17006,
+      "sha256": "660a451496cae41ee5b928c136ee274c5ad9f52bdaf5d58720b5277559d2bc5e"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_plague_original_paid_authority_and_god_journey.original.json",
+      "bytes": 74578,
+      "sha256": "21e89ba8cc5bb8b660a3fbb69ba8617b9c4cf53f54fbce6c76e8951868521019"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+      "bytes": 76673,
+      "sha256": "b467372ec713c79c88b9f42e8749bea25465875a413f1e06c7469443d21388af"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/combat-huntersgates_alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal.original.json",
+      "bytes": 71286,
+      "sha256": "b31ae0549b477c1d9720bba83e97b76576b1fc147d4497369bc1eb67a9132692"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/damage-sequence-huntersgates_alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal.original.json",
+      "bytes": 13890,
+      "sha256": "d5a3828070ff1ed61507217b54fd667946a016671a3d56caba723d665d194c92"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/shared-monarch-evidence/plague/journey.failure.original.json",
+      "bytes": 7921,
+      "sha256": "0afd6b85be85f736ba457be01f2afe3f6ec92024c93423a704e7dcf9eefab3a3"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/usernamecache.json",
+      "bytes": 214,
+      "sha256": "23bc7585a511b398e849b7d9d6906c0e415781d2d083d5bf66a5754b31b594d2"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/advancements/123f31a5-51a2-4e3b-b19b-55bc45d69d22.json",
+      "bytes": 4389,
+      "sha256": "cb30f2031ebe38001749949a74a161de04bca1745b3c9ec7a5d0429c8934c714"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/advancements/411b8ab3-b626-43dc-a37a-988cd894eeff.json",
+      "bytes": 4522,
+      "sha256": "7241f059854053523137e63ee02b1a3ffa072099b6ae4c4875a9ff3a13df53b0"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/advancements/64953265-d883-4841-8fd7-46103e2924dc.json",
+      "bytes": 4389,
+      "sha256": "9cc84ce0d7b595960e3551d07893936b853d7791a92a06db6469fc9ea70b7dea"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/advancements/cf581412-26c7-4426-81f4-2f4d2b1dd08a.json",
+      "bytes": 147,
+      "sha256": "ec642e57b28bcc70151e2423493dfd64c8b4fd4ed06673edbfcccf278fb12169"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/stats/123f31a5-51a2-4e3b-b19b-55bc45d69d22.json",
+      "bytes": 286,
+      "sha256": "a668cc2cabaec346c8bc660f81631da42ed8f31f964c49d7ccd62396c917033b"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/stats/411b8ab3-b626-43dc-a37a-988cd894eeff.json",
+      "bytes": 499,
+      "sha256": "43a878b32031978f83b1b5d169c0678e4faba3f0927d6818d00fee7bf994e865"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/stats/64953265-d883-4841-8fd7-46103e2924dc.json",
+      "bytes": 317,
+      "sha256": "3d2c6f90f6fd1542afa08e039ee6d11327ad8564941610a1ee474ec72af833d7"
+    },
+    {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-shared-monarch/plague/20261212T022751121088Z-07751d94/runtime/world/stats/cf581412-26c7-4426-81f4-2f4d2b1dd08a.json",
+      "bytes": 76,
+      "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+    }
+  ],
+  "reentrant_unpaid_fatal_credit_rejection_qualified": true,
+  "reused_source_unpaid_fatal_credit_rejection_qualified": false,
+  "returned_authority_qualified": false,
+  "god_continuation_qualified": false,
+  "natural_survival_qualified": false,
+  "interpretation": [
+    "Original four-case run executed; only reentrant unpaid fatal credit rejection and native Job-is-not-Authority guard passed.",
+    "Positive and reused-source journeys failed at the authored Discovery Brood objective with one of two goals before any returned Authority.",
+    "The exact nested death and resumed outer death are two native notifications for one native boss kill; all original credit assertions were reached.",
+    "Passive Brood event files are observations; tag candidates alone do not prove a valid paid summon lease.",
+    "A passed component negative control does not qualify the earned campaign or natural Survival."
+  ]
+}

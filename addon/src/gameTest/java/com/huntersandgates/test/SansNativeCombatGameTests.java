@@ -59,9 +59,21 @@ public final class SansNativeCombatGameTests {
             var p=t.f.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             var originalDodge=patch.getSkill(SkillSlots.DODGE).getSkill();float before=patch.getStamina(),price=patch.getMaxStamina()*.05f;
             double mana=HunterMana.current(p);float health=p.getHealth();
+            var progress=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow();
+            var learned=java.util.List.copyOf(net.solocraft.api.skill.HunterSkills.learned(p));
+            t.check(!PowerCombat.canUseAbility(p,SansNativeEvade.ROOT),"Intermediate manual qualification cannot unlock the Expert automatic stance");
+            try(var retirement=PowerCombat.retireFamilySession(p,com.huntersandgates.power.PowerFamily.SANS).orElseThrow()){
+                t.check(!SansNativeEvade.requestReflex(p)&&patch.getStamina()==before&&HunterMana.current(p)==mana
+                                &&!AbilityCooldowns.isOnCooldown(p,"huntersgates",SansNativeEvade.ROOT),
+                        "The separate manual profile still refuses retiring family custody before any payment or clock");
+            }
             t.check(SansNativeEvade.requestReflex(p),"An actual level40 Intermediate Soul Warden can explicitly request Reflex without the legacy Expert stance");
             t.check(Math.abs(patch.getStamina()-(before-price))<.0001&&HunterMana.current(p)==mana
                     &&patch.getSkill(SkillSlots.DODGE).getSkill()==originalDodge,"Real native stamina pays exactly5%; no native dodge skill is installed or replaced");
+            t.check(!PowerCombat.canUseAbility(p,SansNativeEvade.ROOT)
+                            &&progress.equals(com.huntersandgates.progression.PowerProgression.get(p).orElseThrow())
+                            &&learned.equals(net.solocraft.api.skill.HunterSkills.learned(p)),
+                    "Paid manual Reflex changes no earned research or native learned stance list");
             t.check(AbilityCooldowns.remainingTicks(p,"huntersgates",SansNativeEvade.ROOT)==220
                     &&AbilityCooldowns.remainingTicks(p,"huntersgates",SansNativeEvade.MOVEMENT_RECOVERY)==160,
                     "Manual Reflex starts actual root220tick clock and shared160tick floor");

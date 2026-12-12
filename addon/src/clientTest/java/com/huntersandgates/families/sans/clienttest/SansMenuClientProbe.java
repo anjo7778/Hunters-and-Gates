@@ -3,6 +3,8 @@ package com.huntersandgates.families.sans.clienttest;
 import com.huntersandgates.families.sans.SansMenuNetwork;
 import com.huntersandgates.families.sans.SansQualification;
 import com.huntersandgates.families.sans.client.SansControlScreen;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.test.client.extensions.FamilyClientProbe.Host;
 import java.util.*;
@@ -14,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
  * server packet. Page clicks use the actual widgets and all captures use the framebuffer. */
 final class SansMenuClientProbe {
     private static final String ID="sans_gaster_constellation",PREFIX="probe_"+ID+"_menu_";
-    // The 69 accepted Sans roots from main 83018d47 plus the two integrated Judgment roots.
+    // The 69 original Sans roots, two Judgment roots and two adopted ranged utilities.
     // Keep this explicit: comparing the packet to its own runtime catalogue would hide omissions.
     private static final Set<String> EXPECTED_ROOT_IDS = Set.of(
             "bone_barrage", "shortcut",
@@ -52,18 +54,28 @@ final class SansMenuClientProbe {
             "sans_gaster_constellation", "sans_final_judgment",
             "sans_gaster_armageddon", "sans_dimensional_shortcut",
             "sans_infinite_corridor", "monarch_judgment_domain",
-            "monarch_judgment_manifestation");
+            "monarch_judgment_manifestation", "sans_awakened_eye",
+            "sans_sovereign_break_free");
     private SansMenuClientProbe() {}
     static void plan(Host host){
         CompoundTag[] progression={null};
-        host.serverAction("retain actual qualification before opening Sans controls",p->progression[0]=p.getData(PowerProfiles.PROGRESSION).copy());
+        host.serverAction("retain actual qualification before opening Sans controls",p->{
+            host.check(PowerCombat.eligible(p,PowerFamily.SANS)&&p.connection!=null&&p.connection.hasChannel(SansMenuNetwork.State.TYPE.id()),
+                    "The original gallery's native Sans owner and compatible client precede menu capture");
+            progression[0]=p.getData(PowerProfiles.PROGRESSION).copy();
+        });
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
                 &&screen().observedState().owner().equals(Minecraft.getInstance().player.getUUID()));
         host.action("assert the native server supplied the full loadout",()->{
             var ids=screen().observedState().abilities().stream().map(SansMenuNetwork.Ability::id).toList();
-            host.check(ids.size()==EXPECTED_ROOT_IDS.size()&&new HashSet<>(ids).equals(EXPECTED_ROOT_IDS),
-                    "The production Loadout page received all 69 original Sans roots and both Judgment roots exactly once, with no unrelated row");
+            var actual=new HashSet<>(ids);
+            var missing=new TreeSet<>(EXPECTED_ROOT_IDS);missing.removeAll(actual);
+            var unexpected=new TreeSet<>(actual);unexpected.removeAll(EXPECTED_ROOT_IDS);
+            host.check(ids.size()==EXPECTED_ROOT_IDS.size()&&actual.equals(EXPECTED_ROOT_IDS),
+                    "The production Loadout page received all 73 registered Sans roots exactly once, with no unrelated row"
+                            +"; expected="+EXPECTED_ROOT_IDS.size()+", received="+ids.size()+", missing="+missing
+                            +", unexpected="+unexpected+", duplicates="+(ids.size()-actual.size()));
         });
         capture(host,SansControlScreen.Page.LOADOUT);
         page(host,SansControlScreen.Page.BLASTERS,"Blasters");

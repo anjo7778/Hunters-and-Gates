@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DiagnosticGameTestFilterMixin",
+    "Alpha2MonarchAdmissionWorldMixin",
+    "Alpha2SharedMonarchNativeClockMixin",
     "RetreatLanePreparationMixin",
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",

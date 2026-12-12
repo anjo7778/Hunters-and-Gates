@@ -27,6 +27,11 @@ JOB_FAMILIES = {
 # Exact native-route ownership takes precedence over a stable legacy family ID.
 JOB_SKILLS = {'sans_dimensional_shortcut': 'shadow'}
 
+# These new player roots belong to Judgment but are unavailable to the legacy
+# full matrix/gallery. Their positive native evidence belongs to the separately
+# configured adopted Alpha2 utility holder, not a fabricated legacy cast.
+ADOPTED_ONLY_PLAYER_SKILLS = frozenset(('sans_awakened_eye', 'sans_sovereign_break_free'))
+
 JOB_VESSELS = {
     'shadow':'sololeveling:ashborn','destruction':'sololeveling:antares',
     'judgment':'huntersgates:soul_warden','frost':'sololeveling:sillad',

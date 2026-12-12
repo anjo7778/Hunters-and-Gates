@@ -58,6 +58,26 @@ final class NpcNativeMotionObservation implements AutoCloseable {
     }
     record NativeMotion(NativeState before,NativeState after){}
 
+    /** Bounded passive returns from only the pre-submit checks actually evaluated. */
+    static final class InputGuards {
+        private static final int LIMIT=32;
+        final Map<String,Boolean> returns=new LinkedHashMap<>();
+        String phase="",firstFalse="";int errors;
+        boolean check(String name,java.util.function.BooleanSupplier original){
+            phase=name;
+            try{return observe("result",original.getAsBoolean());}finally{phase="";}
+        }
+        boolean observe(String name,boolean result){
+            try{
+                String key=phase+"."+name;
+                if(!returns.containsKey(key)&&returns.size()>=LIMIT){errors++;return result;}
+                returns.merge(key,result,(before,after)->before&&after);
+                if(!result&&firstFalse.isEmpty())firstFalse=key;
+            }catch(RuntimeException failure){errors++;}
+            return result;
+        }
+    }
+
     private NpcNativeMotionObservation(NativeSocietyNpcAegisAcquisitionGameTests.Fixture fixture){
         this.fixture=fixture;this.connection=fixture.hunter.player.connection;
         for(String name:PROTOCOL_FIELDS)try{
@@ -118,12 +138,20 @@ final class NpcNativeMotionObservation implements AutoCloseable {
         return field;
     }
     void input(long now,NativeMotion motion,NativeState before,NativeState after,boolean submitted,boolean admitted,String reason){
+        input(now,motion,before,after,submitted,admitted,reason,null);
+    }
+    void input(long now,NativeMotion motion,NativeState before,NativeState after,boolean submitted,boolean admitted,String reason,InputGuards guards){
         if(!active())return;
         if(submitted)submittedInputs++;
         if(admitted)admittedInputs++;else rejectedInputs++;
         try{
             var row=new LinkedHashMap<String,Object>();row.put("fixture_game_time",now);
             row.put("submitted",submitted);row.put("admitted",admitted);row.put("reason",reason);
+            if(guards!=null){
+                row.put("original_pre_submit_guard_returns",Map.copyOf(guards.returns));
+                row.put("first_false_pre_submit_guard",guards.firstFalse);
+                row.put("pre_submit_guard_observer_errors",guards.errors);errors+=guards.errors;
+            }
             row.put("native_pre",vector(motion.before().position()));row.put("native_post",vector(motion.after().position()));
             row.put("native_angles",Map.of("pre",List.of(motion.before().yaw(),motion.before().pitch()),
                 "post",List.of(motion.after().yaw(),motion.after().pitch())));
@@ -210,6 +238,7 @@ final class NpcNativeMotionObservation implements AutoCloseable {
             row.put("consumed_native_inputs",consumedInputs);row.put("submitted_native_inputs",submittedInputs);
             row.put("admitted_native_inputs",admittedInputs);row.put("rejected_native_inputs",rejectedInputs);
             row.put("first_native_input",firstInput);row.put("last_native_input",lastInput);
+            row.put("pre_submit_guards","original_short_circuit_order; unevaluated_guards_absent");
             byte[] bytes=(new Gson().toJson(row)+"\n").getBytes(StandardCharsets.UTF_8);
             if(bytes.length>BYTE_LIMIT)throw new IllegalStateException("native motion observation exceeds sixteen KiB");
             Files.write(Path.of("npc-native-motion-observation.json"),bytes);

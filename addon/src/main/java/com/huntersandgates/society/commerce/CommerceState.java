@@ -82,6 +82,9 @@ public final class CommerceState {
         /** Explicit ledger-backed unique custody; ordinary appraisal stays unavailable. */
         public boolean uniqueAegis;
         public long uniqueLastPaid;
+        /** The same real Fragment remains in this original lot; these are custody receipts, never stock or entitlements. */
+        public UUID authorityFragment;
+        public com.huntersandgates.monarch.AuthorityFragmentReceipt authorityReceipt;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
@@ -294,6 +297,7 @@ public final class CommerceState {
         while(iterator.hasNext()){
             Lot lot=iterator.next();
             if(lot.status!=LotStatus.CLAIMED)continue;
+            if(lot.authorityReceipt!=null)continue; // Keep an interrupted native removal until the shared journal reconciles it.
             if(lot.dungeonMaterialSource!=null){
                 if(retiredMaterialSources.size()>=MAX_MATERIAL_SOURCES
                         &&!retiredMaterialSources.contains(lot.dungeonMaterialSource))continue;
@@ -384,6 +388,8 @@ public final class CommerceState {
             if(lot.refiningFor!=null)tag.putUUID("refining_for",lot.refiningFor);
             if(lot.workshopFor!=null)tag.putUUID("workshop_for",lot.workshopFor);
             if(lot.uniqueAegis){tag.putBoolean("unique_aegis",true);tag.putLong("unique_last_paid",lot.uniqueLastPaid);}
+            if(lot.authorityFragment!=null)tag.putUUID("authority_fragment",lot.authorityFragment);
+            if(lot.authorityReceipt!=null)tag.put("authority_receipt",com.huntersandgates.monarch.AuthorityFragmentReceiptNbt.write(lot.authorityReceipt));
             lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -489,7 +495,12 @@ public final class CommerceState {
                     string(tag, "title", 160), number(tag, "created", 0, Long.MAX_VALUE));
             lot.status = LotStatus.valueOf(string(tag, "status", 24));
             lot.dungeonMaterialSource=tag.contains("dungeon_material_source")?uuid(tag,"dungeon_material_source"):null;
-            if(lot.owner.kind()==Kind.GUILD&&lot.dungeonMaterialSource==null)
+            lot.authorityFragment=tag.contains("authority_fragment")?uuid(tag,"authority_fragment"):null;
+            if(tag.contains("authority_receipt"))
+                lot.authorityReceipt=com.huntersandgates.monarch.AuthorityFragmentReceiptNbt.read(compound(tag,"authority_receipt"));
+            if(lot.authorityReceipt!=null&&!lot.authorityReceipt.fragment().equals(lot.authorityFragment))
+                throw new IllegalArgumentException("Native Authority receipt lost its original lot identity");
+            if(lot.owner.kind()==Kind.GUILD&&lot.dungeonMaterialSource==null&&lot.authorityFragment==null)
                 throw new IllegalArgumentException("Unsupported unproven guild item owner");
             lot.openedCycle = number(tag, "opened", 0, Long.MAX_VALUE); lot.endsCycle = number(tag, "ends", 0, Long.MAX_VALUE);
             // Legacy stored lots use their latest closed auction as a conservative
@@ -588,6 +599,23 @@ public final class CommerceState {
                     liveUnique=true;
                 }
             }else if(tag.contains("unique_last_paid"))throw new IllegalArgumentException("Unique paid price without custody");
+            if(lot.authorityFragment!=null){
+                if(lot.authorityFragment.equals(new UUID(0,0))||lot.owner.kind()==Kind.CIVILIAN
+                        ||lot.bidder!=null&&lot.bidder.kind()==Kind.CIVILIAN
+                        ||lot.uniqueAegis||lot.dungeonMaterialSource!=null||lot.dutyArmament||lot.equipped
+                        ||!lot.pressShop.isEmpty()||!lot.accessorySlot.isEmpty()||!lot.armorSlot.isEmpty()
+                        ||lot.armorViewEntity!=null||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null
+                        ||!java.util.Set.of(LotStatus.STORED,LotStatus.AUCTION,LotStatus.IN_TRANSIT,LotStatus.CLAIMED).contains(lot.status)
+                        ||lot.status!=LotStatus.CLAIMED&&(!"huntersgates:authority_fragment".equals(lot.stack.getString("id"))
+                            ||lot.stack.contains("count")&&(!lot.stack.contains("count",Tag.TAG_INT)||lot.stack.getInt("count")!=1)))
+                    throw new IllegalArgumentException("Invalid original Authority Fragment lot");
+                if(lot.authorityReceipt!=null){
+                    boolean removed=lot.authorityReceipt.role()==com.huntersandgates.monarch.AuthorityFragmentReceipt.Role.REMOVED
+                            ||lot.authorityReceipt.role()==com.huntersandgates.monarch.AuthorityFragmentReceipt.Role.CONSUMED;
+                    if(removed!=(lot.status==LotStatus.CLAIMED))
+                        throw new IllegalArgumentException("Native Authority receipt contradicts lot custody");
+                }
+            }
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
             if ((lot.dutyArmament||lot.dungeonMaterialSource!=null||!lot.pressShop.isEmpty())

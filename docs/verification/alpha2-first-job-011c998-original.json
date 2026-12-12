@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "original-native-first-job-failed-replay",
+  "source_commit": "011c998037258a9abdfec9386b41f839f15cb948",
+  "source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "status": "failed",
+  "accepted": false,
+  "original_root": "addon/build/sans-ranged-journey-native-job",
+  "host": {
+    "schema": 1,
+    "status": "failed",
+    "source": "011c998037258a9abdfec9386b41f839f15cb948",
+    "run": "3cfd9aec-a0db-4c84-8356-1f1209d7c3a5",
+    "processes": [
+      {
+        "stage": "seed",
+        "timed_out": false,
+        "pid": 7584,
+        "exit_code": 0,
+        "wall_seconds": 24.293904318001296,
+        "log_sha256": "d39f91aa55b89c8583b90b8737b6d1f1dc1160e96ef22688c50d14bc7459a9c2",
+        "native_player_sha256": "fc657ccbc589c8ee7a43682cd5887eed6991e4872a82b03650a582f4b04fa2fa"
+      },
+      {
+        "stage": "adopted",
+        "timed_out": false,
+        "pid": 11465,
+        "exit_code": 0,
+        "wall_seconds": 161.54897320500095,
+        "log_sha256": "6094304ffb68f39305e5b9c92a6e4bbf8250c11ec16b7c410f1bb3677c4f1ac5"
+      }
+    ],
+    "development": "beginner",
+    "scenario": "native-job",
+    "failure": "Actual native Sans assertions failed adopted"
+  },
+  "seed_status": "passed",
+  "adopted_status": "failed",
+  "original_failure": "java.lang.AssertionError: Original native job actor must remain an ordinary living survival body",
+  "observed": {
+    "player_ticks": 2775,
+    "mana": 1640.0,
+    "original_enemies_still_alive": 27,
+    "native_basic_inputs": 116,
+    "paid_class_projectiles": 13,
+    "paid_domains": 9,
+    "paid_useful_outcomes": 152,
+    "paid_damage": 1137.7959961891174,
+    "actual_pose_start_plans": 46,
+    "last_actual_pose_start_plan": {
+      "native_tick": 2138,
+      "origin": {
+        "x": 4124.64910654551,
+        "y": 98.0,
+        "z": 4108.1059640130725
+      },
+      "start_block": "4124, 98, 4108",
+      "current_center_weight": 201,
+      "maximum_start_candidates": 5,
+      "maximum_inspected_cells": 625,
+      "maximum_axis_distance": 12,
+      "maximum_connector_samples": 9,
+      "inspected_cells": 248,
+      "route_cells": 21,
+      "original_target": "4929092e-ac20-452b-9579-e7032ed8e190",
+      "original_target_current": true,
+      "original_target_is_return_portal": false,
+      "original_selection_pending": false,
+      "accepted_start_centers": [
+        {
+          "x": 4124.5,
+          "y": 98.0,
+          "z": 4107.5
+        }
+      ],
+      "normal_mining_fallback": false,
+      "first_waypoint": {
+        "x": 4124.5,
+        "y": 98.0,
+        "z": 4107.5
+      },
+      "first_connector_verified": true,
+      "goal": "4117, 98, 4120"
+    }
+  },
+  "unproven": [
+    "Original Igris victory",
+    "Original subsequent 50-kill phase",
+    "Six real replacement chambers",
+    "Native final Judgment selection and claim",
+    "Separate reopened process"
+  ],
+  "scope": "Controlled native level-40 Mage and original resource/stat allocation. Actual native quest, original enemies and ordinary paid/free native inputs; not an ordinary human Survival acceptance. Actual-position planner generated a verified clear first connector but the same run still failed Survival combat. No claim of a completed first Job or of a proved next combat fix.",
+  "original_files": {
+    "addon/build/sans-ranged-journey-native-job/prepared-source.json": {
+      "sha256": "ab3cbd088017ccc79cd50c97b6b2e4f6cbf879df3b88a53a61a6382231250c18",
+      "bytes": 1824220
+    },
+    "addon/build/sans-ranged-journey-native-job/host-result.json": {
+      "sha256": "cfaa65e1b1eefbb585841feeb415f978b574945f3a2caacaa701d099883d5ec0",
+      "bytes": 850
+    },
+    "addon/build/sans-ranged-journey-native-job/seed-result.json": {
+      "sha256": "c7886c8ba7fd3db0104f9f43453523754e29e8c110badd56ee3f9346745f4851",
+      "bytes": 2186
+    },
+    "addon/build/sans-ranged-journey-native-job/adopted-result.json": {
+      "sha256": "def9206af9d38e75ae94438aa8ae0be837e8882898f3302d52df7703dfd95c6d",
+      "bytes": 1940098
+    },
+    "/workspace/scratch/ddc033a4d03e/alpha2-first-job-replay-6.original.log": {
+      "sha256": "916dcac6fa5b6682a1cf6f1d9cbe4fbb5daff3a129b32c1c2624a964c6905371",
+      "bytes": 1259
+    }
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "actual_failure": {
+    "actor": "228316e9-9d27-4294-94c8-018e00d59e29",
+    "completed_return_checkpoints": 0,
+    "current_kind": "DISCOVERY",
+    "failure_message": "Native trial failed rather than earned: Observation[monarch=iron_body, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=1b2975ec-45ae-4318-b908-7f25e3b53a9e, instance=f0b45ffb-794b-4e55-89d3-c5f501128a29, goals=0, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]",
+    "failure_type": "net.minecraft.gametest.framework.GameTestAssertException",
+    "god_component_started": false,
+    "native_ticks": 628,
+    "original_paid_casts": 2,
+    "original_paid_mana": 3420,
+    "phase": 1
+  },
+  "bounded_observations": {
+    "observation_error": "",
+    "retained_first": 8,
+    "retained_last": 8,
+    "sample_count": 31,
+    "sample_interval_ticks": 20,
+    "samples": [
+      {
+        "accepted_original_lesson_count": 0,
+        "actor": {
+          "body_ticks": 30,
+          "chunk": [
+            2314,
+            2250
+          ],
+          "entity_ticking": true,
+          "health": 114.4,
+          "id": "228316e9-9d27-4294-94c8-018e00d59e29",
+          "position": [
+            37038.5,
+            81.0,
+            36002.5
+          ]
+        },
+        "age": 31,
+        "melee_inputs": 0,
+        "melee_visits": 0,
+        "original_targets": [
+          {
+            "body_ticks": 1,
+            "chunk": [
+              2314,
+              2250
+            ],
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "8f050fd8-4c34-476f-9669-94b9cc4aaccc",
+            "native_no_ai": false,
+            "position": [
+              37034.5,
+              81.0,
+              36013.5
+            ],
+            "tracked_exact_body": true
+          },
+          {
+            "body_ticks": 0,
+            "chunk": [
+              2315,
+              2250
+            ],
+            "entity_ticking": false,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "e31e8b82-894f-4b00-995a-5a23c09d46f4",
+            "native_no_ai": false,
+            "position": [
+              37042.5,
+              81.0,
+              36013.5
+            ],
+            "tracked_exact_body": true
+          }
+        ],
+        "phase": "before_original_controller_input",
+        "simulation_distance": 10,
+        "view_distance": 10,
+        "world_tick": 231
+      },
+      {
+        "accepted_original_lesson_count": 0,
+        "actor": {
+          "body_ticks": 130,
+          "chunk": [
+            2314,
+            2250
+          ],
+          "entity_ticking": true,
+          "health": 114.4,
+          "id": "228316e9-9d27-4294-94c8-018e00d59e29",
+          "position": [
+            37035.312045933584,
+            81.0,
+            36012.93563200239
+          ]
+        },
+        "age": 131,
+        "melee_inputs": 0,
+        "melee_visits": 0,
+        "original_targets": [
+          {
+            "body_ticks": 101,
+            "chunk": [
+              2314,
+              2250
+            ],
+            "entity_ticking": true,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "8f050fd8-4c34-476f-9669-94b9cc4aaccc",
+            "native_no_ai": false,
+            "position": [
+              37035.97680024467,
+              81.0,
+              36014.97679181118
+            ],
+            "tracked_exact_body": true
+          },
+          {
+            "body_ticks": 0,
+            "chunk": [
+              2315,
+              2250
+            ],
+            "entity_ticking": false,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "e31e8b82-894f-4b00-995a-5a23c09d46f4",
+            "native_no_ai": false,
+            "position": [
+              37042.5,
+              81.0,
+              36013.5
+            ],
+            "tracked_exact_body": true
+          }
+        ],
+        "phase": "before_original_controller_input",
+        "simulation_distance": 10,
+        "view_distance": 10,
+        "world_tick": 331
+      },
+      {
+        "accepted_original_lesson_count": 0,
+        "actor": {
+          "body_ticks": 150,
+          "chunk": [
+            2314,
+            2250
+          ],
+          "entity_ticking": true,
+          "health": 114.4,
+          "id": "228316e9-9d27-4294-94c8-018e00d59e29",
+          "position": [
+            37036.58117141,
+            81.0,
+            36014.64677721815
+          ]
+        },
+        "age": 151,
+        "melee_inputs": 0,
+        "melee_visits": 0,
+        "original_targets": [
+          {
+            "body_ticks": 120,
+            "chunk": [
+              2314,
+              2251
+            ],
+            "entity_ticking": false,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "8f050fd8-4c34-476f-9669-94b9cc4aaccc",
+            "native_no_ai": false,
+            "position": [
+              37037.99100825095,
+              81.0,
+              36016.0341632071
+            ],
+            "tracked_exact_body": true
+          },
+          {
+            "body_ticks": 0,
+            "chunk": [
+              2315,
+              2250
+            ],
+            "entity_ticking": false,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "e31e8b82-894f-4b00-995a-5a23c09d46f4",
+            "native_no_ai": false,
+            "position": [
+              37042.5,
+              81.0,
+              36013.5
+            ],
+            "tracked_exact_body": true
+          }
+        ],
+        "phase": "before_original_controller_input",
+        "simulation_distance": 10,
+        "view_distance": 10,
+        "world_tick": 351
+      },
+      {
+        "accepted_original_lesson_count": 0,
+        "actor": {
+          "body_ticks": 627,
+          "chunk": [
+            2314,
+            2250
+          ],
+          "entity_ticking": true,
+          "health": 114.4,
+          "id": "228316e9-9d27-4294-94c8-018e00d59e29",
+          "position": [
+            37036.58117141,
+            81.0,
+            36014.64677721815
+          ]
+        },
+        "age": 628,
+        "melee_inputs": 0,
+        "melee_visits": 0,
+        "original_targets": [
+          {
+            "body_ticks": 120,
+            "chunk": [
+              2314,
+              2251
+            ],
+            "entity_ticking": false,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "8f050fd8-4c34-476f-9669-94b9cc4aaccc",
+            "native_no_ai": false,
+            "position": [
+              37037.99100825095,
+              81.0,
+              36016.0341632071
+            ],
+            "tracked_exact_body": true
+          },
+          {
+            "body_ticks": 0,
+            "chunk": [
+              2315,
+              2250
+            ],
+            "entity_ticking": false,
+            "full_chunk_present": true,
+            "health": 180.5,
+            "id": "e31e8b82-894f-4b00-995a-5a23c09d46f4",
+            "native_no_ai": false,
+            "position": [
+              37042.5,
+              81.0,
+              36013.5
+            ],
+            "tracked_exact_body": true
+          }
+        ],
+        "phase": "before_original_fixture_cleanup",
+        "simulation_distance": 10,
+        "view_distance": 10,
+        "world_tick": 828
+      }
+    ],
+    "selected_sample_note": "Selected exact first, last ticking, first unticked crossing, and terminal retained samples; all16 original retained rows remain in the authenticated combat JSON."
+  },
+  "diagnostic_candidate": {
+    "base_commit": "4250844590dbaeee966d0dffda0b6527ba5237e5",
+    "base_sha256": "4f4052521bee54d8fa3b19522b4ea28987175af12ff9ce1921158165d34a1173",
+    "candidate_sha256": "206e2d604508d074df1eac3dcf8a891ab6d396b188397733308bc350c5752a95",
+    "fields": [
+      "entity_visibility_ticking: existing ServerLevel.isNaturalSpawningAllowed(BlockPos) reads entityManager.canPositionTick",
+      "distance_manager_entity_ticking: existing ChunkMap.getDistanceManager().inEntityTickingRange(chunk)",
+      "existing_chunk_holder: present and ticket_level from original visible holder, no lookup that loads or schedules",
+      "full/block/entity future state: pending, cancelled, exceptional, no_result, success, or unloaded; only isDone/isCancelled/isCompletedExceptionally/getNow and ChunkResult.isSuccess"
+    ],
+    "limitations": [
+      "Future state is a nonblocking observation of existing work, not permission to load or complete it.",
+      "This diagnostic does not prove why original chunks failed to tick, and supplies no behavioral correction or victory claim."
+    ],
+    "preserved": [
+      "All existing source lines byte-identical; exactly22 added lines confined to bodyObservation and its private pure future observer.",
+      "Existing sample interval20 ticks, first8/latest8 rings, target/summon bounds, and196608-byte artifact cap remain unchanged.",
+      "No original input, movement, target selection, resource, health, deadline, AI, custody, chunk request, promotion, force, or scheduling changed.",
+      "Original combined entity_ticking field remains intact alongside its two new observed branches."
+    ],
+    "purpose": "Component-only passive diagnosis of the exact remaining native entity-ticking predicate, not a change to or qualification of runtime behavior.",
+    "source_file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+    "verification": {
+      "exact_additions_only_source_comparison": "passed",
+      "git_diff_check": "passed",
+      "independent_review_scope": "candidate_review independently verified exact pinned predicate/getter implementations, nonblocking future reads, and unchanged inputs/sampling/bounds; no Java/native launched.",
+      "independent_source_review": "passed_no_blocker",
+      "java_compilation": "not_run_parent_owns_combined_window",
+      "native_replay": "not_run"
+    }
+  },
+  "exits": {
+    "gradle_launcher": 1,
+    "host_failure": "ValueError: Native process did not exit successfully",
+    "host_status": "failed",
+    "java_exit_evidence": "console original line1584: java finished with non-zero exit value1",
+    "java_game_test_process": 1,
+    "note": "Host native_process_exit is the launched Gradle command exit, recorded separately from its Java child."
+  },
+  "findings": [
+    {
+      "claim": "The original positive case failed Discovery0/2 at age628 after two paid Iron Rebuke casts. The native-job-cannot-replace-earned-authority negative passed.",
+      "kind": "observed"
+    },
+    {
+      "claim": "All retained samples report PlayerList simulation/view distances10/10. One original guard advances while in the actor chunk, then is at body_ticks120 with entity_ticking=false from retained age151 through628 after crossing into the neighboring z chunk. The other original guard stays at body_ticks0 with entity_ticking=false in the neighboring x chunk from retained age31 through628. Both remain original FULL/tracked bodies with native AI enabled.",
+      "kind": "observed"
+    },
+    {
+      "claim": "The actor remains alive at114.4HP and advances to body_tick627. No accepted original lesson or melee visit/input is retained. The timeout precedes Manifestation and melee, so the attack-before-swing correction is not directly exercised by this failure.",
+      "kind": "observed"
+    },
+    {
+      "claim": "ServerLevel passes PlayerList view/simulation distances to ServerChunkCache; ServerChunkCache calls DistanceManager.updateSimulationDistance with that constructor input. The present source does not prove a missed constructor propagation.",
+      "kind": "source_proved"
+    },
+    {
+      "claim": "ServerLevel.isPositionEntityTicking is entityManager.canPositionTick(position) AND DistanceManager.inEntityTickingRange(chunk). A FULL chunk alone is not the native entity-ticking condition. ChunkMap.prepareEntityTickingChunk awaits a radius2 FULL-neighbor range before promotion.",
+      "kind": "source_proved"
+    },
+    {
+      "claim": "These bounded samples do not separate failed/pending entity visibility promotion from DistanceManager ticket-range state. No live distance-manager/player-ticket/future/visibility branch observation was retained, and no specific registration/bootstrap correction is established.",
+      "kind": "limitation"
+    }
+  ],
+  "github": {
+    "artifact_digest_matches_original": true,
+    "artifact_id": 16595415534,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "workflow_run": 48923879733
+  },
+  "native_cases": {
+    "cases": [
+      {
+        "failures": [],
+        "name": "huntersgates:alpha2_iron_body_native_job_cannot_replace_earned_authority",
+        "status": "passed",
+        "time_seconds": "0.683"
+      },
+      {
+        "failures": [
+          {
+            "message": "(-4974781, -60, -5811792) Native trial failed rather than earned: Observation[monarch=iron_body, kind=DISCOVERY, step=RETURN, checkpoint=FAILED_RETURN_PENDING, attempt=1b2975ec-45ae-4318-b908-7f25e3b53a9e, instance=f0b45ffb-794b-4e55-89d3-c5f501128a29, goals=0, requiredGoals=2, originals=[], confirmedDefeats=0, reason=The authored mechanic sequence expired. Retry with the original techniques ready.]"
+          }
+        ],
+        "name": "huntersgates:alpha2_iron_body_original_paid_authority_and_god_journey",
+        "status": "failed",
+        "time_seconds": "7.775"
+      }
+    ],
+    "failed": 1,
+    "passed": 1,
+    "total": 2
+  },
+  "native_source_reference": {
+    "path": "/workspace/scratch/0f26b1b4b17d/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_0acb08d9414cea742306e77b2086b732d25ceb5f_output.zip",
+    "selected_member_hashes": {
+      "net/minecraft/gametest/framework/GameTestServer.java": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+      "net/minecraft/server/level/ChunkMap.java": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "net/minecraft/server/level/DistanceManager.java": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+      "net/minecraft/server/level/ServerChunkCache.java": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "net/minecraft/server/level/ServerLevel.java": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925"
+    },
+    "sha256": "8fb19ff3c246ba07843cad5210d0c337ce506ec3108bd2be9ba9eecbeca2db57"
+  },
+  "next_decisive_observation": "At the same existing bounded samples, distinguish native entity visibility from distance-manager in-range and inspect existing holder ticket level and completed ticking futures plus exact original player membership, without loading/forcing chunks or changing time/input.",
+  "original_paid_receipts": [
+    {
+      "actor": "228316e9-9d27-4294-94c8-018e00d59e29",
+      "borrowed": false,
+      "cast": "7273e08e-ed5c-4af2-a2b5-f6b6291564da",
+      "paid": 1710,
+      "payment": "PLAYER_MANA",
+      "root": "monarch_iron_rebuke",
+      "world": "sololeveling:dungeon_dimension_s",
+      "world_tick": 231
+    },
+    {
+      "actor": "228316e9-9d27-4294-94c8-018e00d59e29",
+      "borrowed": false,
+      "cast": "29bd149f-8c33-466f-bf18-0caec7973938",
+      "paid": 1710,
+      "payment": "PLAYER_MANA",
+      "root": "monarch_iron_rebuke",
+      "world": "sololeveling:dungeon_dimension_s",
+      "world_tick": 531
+    }
+  ],
+  "originals": {
+    "combat.original.json": {
+      "bytes": 64386,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.combat.original.json",
+      "sha256": "d0079f28d98aa36800db77e671ec8154519c497b2d1f0a425b4086d016ef684b"
+    },
+    "console.original.log": {
+      "bytes": 205816,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.console.original.log",
+      "sha256": "d07ca8f2e40ce47a90be080d6393d65b0f0a84499153d05319c849b900534f20"
+    },
+    "failure.original.json": {
+      "bytes": 7984,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.failure.original.json",
+      "sha256": "1cf0fb4c13bb711ab0e1620c4fd49a478b50efd276c5e358b8b32e6468dfe06d"
+    },
+    "original.zip": {
+      "bytes": 22780767,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.original.zip",
+      "sha256": "83eb4b784172d7035619a086591c8ce23a0df87529cfece470fa618ae7ae2eee"
+    },
+    "prepared.original.json": {
+      "bytes": 7089,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.prepared.original.json",
+      "sha256": "1e9ca9bb78f159980bd1c6698f4e481fe103e279dd350bfb82138b994101a6bb"
+    },
+    "result.original.json": {
+      "bytes": 7278,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.result.original.json",
+      "sha256": "7c89d2e5a6a6c41000ee4fb8c055d4e88299db2de0d94dd17d338cb7adbfbca8"
+    },
+    "xml.original.xml": {
+      "bytes": 878,
+      "path": "/tmp/alpha2-ci-review-original/04cf45e-iron_body.xml.original.xml",
+      "sha256": "9fd6b988d379957e6421f0f1355908ddb9044ddabb7b6c9c97b86e1e3e5882fb"
+    }
+  },
+  "qualification": {
+    "behavioral_fix_proved": false,
+    "combined_journey_qualified": false,
+    "diagnostic_candidate_only_in_isolated_worktree": true,
+    "diagnostic_source_edit": true,
+    "god_qualified": false,
+    "java_gradle_or_native_launched_by_this_review": false,
+    "natural_first_job_qualified": false,
+    "original_run_source_mutated": false,
+    "rendered_survival_qualified": false
+  },
+  "run": "20261212T031428584968Z-23b3af65",
+  "schema": 1,
+  "scope": "exact_original_ci_iron_body_failure_and_bounded_read_only_ticking_diagnosis",
+  "source": {
+    "all_prepared_sources_match_exact_commit_and_worktree": true,
+    "ci_commit": "04cf45ec6f0740670db62fcbeb75cc9a007dbe12",
+    "local_equivalent_commit": "4250844590dbaeee966d0dffda0b6527ba5237e5",
+    "prepared_source_count": 38,
+    "tree": "ec62fa5cd33da50461d816ed6d3f6511ada66280",
+    "verified_sources": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+        "sha256": "51abcf80774c39825f61645d8af2903908893bfd10cb8978cff88ce428871fab"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+        "sha256": "03e1b56c2a3c9c399a5f04851b91f9ce304dfbe273836e2fff71ba41c85e3fef"
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "sha256": "49b4b7832c0d71b6eb268afef3a82be08f9d8b45cd5ce6253198b4e351e0b14d"
+      },
+      {
+        "path": "addon/build.gradle",
+        "sha256": "e4dfbdac73ccf1f2d14be53f85f64c0de2600fc52338e5b66783506705aa54fb"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "sha256": "03d772ebc18aa53d7873ea7d5946620401f7f99be8d8180b1a374cc6260917ba"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java",
+        "sha256": "d32e9532c00746825c50a70ff67560db8a04e03b6c705c98908a5f657435987c"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+        "sha256": "4f4052521bee54d8fa3b19522b4ea28987175af12ff9ce1921158165d34a1173"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java",
+        "sha256": "58392a1e0c4bb1f4d8aab5c7e7ac6eec167defdbf22bfabf8c0b4aeff5cb73fd"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java",
+        "sha256": "013218e2ca5d6da0ee600059517bfa4d26a130a68e37344a31857f0d75862abc"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/monarch/god/gametest/NativeGodCompatibilityProbe.java",
+        "sha256": "d53bfba19dd39c9d0ebe38c8c72da34b41d57a05eff556ffeb02281b572878ac"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityTrials.java",
+        "sha256": "b0e27a1b5474d95c1068ea97ffbb0acd962356b9c3286f087ab878874592a969"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRules.java",
+        "sha256": "95cf9a384b954378eb4367becd6def6093df5c9e3703d395ad3475b22f02352a"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityArena.java",
+        "sha256": "c5e46e07e8a06f51ea5070d1309b1e0211cf6e49a2f46fc417329e7941493089"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityDamage.java",
+        "sha256": "2ad90a997a87da894368e323970fd06b2fe7c6d81bbdb80937654c89591fdd89"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityGate.java",
+        "sha256": "0e3c0e48ed96d27fd26ced0217df3e5cad02f3d8701165c4e04379c8480c628d"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityNativeCheckpoint.java",
+        "sha256": "84bc2718d4cdc2f04c1d63c27b514576cd65564eaadbceb18e18c597165bd2b4"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityHomeCustody.java",
+        "sha256": "ceafe2d3176aac49e11326f54f84ff0c3df9b22784e934dd13b86b59e1c5727c"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchEndgameQualification.java",
+        "sha256": "5b4fea52a70c7e0ed68d87fc94bcf2c1b9f6bd518c2fb2a8c803aaa60827f118"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/policy/MonarchAuthorityJourney.java",
+        "sha256": "b9f6cf2d0bdef495b722854b9589ee0948c3e1a34c26f4752d8c85b2ab52beeb"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/policy/AuthorityLedger.java",
+        "sha256": "2f08fde1e04347d952c3396154b9a03052a66f486d7a3f4004a6da658df2214f"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/policy/AuthorityLedgerCodec.java",
+        "sha256": "db20d0888c7f51d4c70499dd114d30dbd16a55e5c50ac09b4cb8c9c3faa85e77"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java",
+        "sha256": "5d2f79d7eb1d833a5611172ef53fd9b170a3a80fceb9cdf78bf38a365984f5d6"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/progression/PowerMasteryEvents.java",
+        "sha256": "6edc6eb5cec9789f26c7d58934d0337a34d55137c2c01ec3e4f1f668510eeee0"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+        "sha256": "8c9885d0e13e5f2a8253bb6b647c4bcf39603865c81cd7486987ef3e0781131e"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java",
+        "sha256": "12862277398a5897b5685033e059cc67cb49dfbc53b871530686239b986b085c"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java",
+        "sha256": "15f66f39aef4621036415adcba825d8e4616a7081fde63362fe3a4808e73ae82"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java",
+        "sha256": "87e6e6a6819a6d5a887d6cc14b80fb0ff6884c59fe4bf6b1ebb741a7addde980"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java",
+        "sha256": "86b8554b135d96e46f54a93d9d85bdb18071d25ee7f1fa1a6da4edb33e989a1f"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/mixin/NativeWideStatInvestmentMixin.java",
+        "sha256": "c1c850ea85a73b65dc97553595014ec1839e3edb4ca4cf9e0abe4bb6d0698252"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/progression/NativeStatProjectionConfig.java",
+        "sha256": "076ead206301fa9d7d25f01e89c4e935a50394ca9bcf6ff2e8d761b8159a47c1"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/progression/UncappedStatChannels.java",
+        "sha256": "28543ab31b334c0385d4087e89a4b93265c245d43c0b1e05fd113fb7b15cbd79"
+      },
+      {
+        "path": "addon/src/main/resources/huntersgates.mixins.json",
+        "sha256": "1844efe6d91d45fea7c4843906ae8defb7cdc66790b52278caf79c9ffebdde12"
+      },
+      {
+        "path": "addon/src/main/resources/huntersgates.god_compat.mixins.json",
+        "sha256": "e76812229e082306a29be2702b869ac7b4f347a4e5329dcb7bda8ecbb49fe1b3"
+      },
+      {
+        "path": "addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json",
+        "sha256": "26fa57935697a7c01d87896d5a59cab2ba6911df845a3c849613da5be04b08ad"
+      },
+      {
+        "path": "tools/run_alpha2_shared_monarch.py",
+        "sha256": "5a33157dd02d42e055b876e49c4910bf6fa12656bb25bcd5aa0725eb979bbe75"
+      },
+      {
+        "path": "tools/alpha2_last_judgment_inventory.json",
+        "sha256": "27f17dc4df489db33612707ee432f231ff73d908b1dbee3b983db97077fa9c86"
+      },
+      {
+        "path": "docs/alpha2/sans-native-inventory.json",
+        "sha256": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6"
+      },
+      {
+        "path": "profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml",
+        "sha256": "aa31372289247a4fe23f2bd0b0784823d13b13d3ba6f733c25fbd7b812522c69"
+      }
+    ]
+  }
+}

@@ -729,7 +729,7 @@ public final class NativeSansRangedJourneyServer {
             // and native sight. No unseen boss location or future attack.
             closeMiningThreat=mobs.stream().filter(m->m.getTarget()==p&&p.distanceToSqr(m)<=16&&p.hasLineOfSight(m))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
-            if(breaking!=null&&p.serverLevel().hasChunkAt(breaking)&&p.serverLevel().getBlockState(breaking).is(Blocks.IRON_BARS)&&closeCombatBeforeMining(p)){
+            if(breaking!=null&&p.serverLevel().hasChunkAt(breaking)&&nativeMiningObstacle(p.serverLevel().getBlockState(breaking))&&closeCombatBeforeMining(p)){
                 var previousBar=breaking;stopMining(p,"actual_visible_close_combat_priority");
                 var actual=Map.of("native_tick",s.server.getTickCount(),"actual_original_attacker",closeMiningThreat.getUUID(),
                         "actual_distance_squared",p.distanceToSqr(closeMiningThreat),"actual_origin",p.position(),
@@ -840,7 +840,7 @@ public final class NativeSansRangedJourneyServer {
                 // No hidden boss position or unseen target is consulted.
                 boolean forwardEscape=exploreDuringCombat&&s.stage.equals("adopted")&&corridorForward!=null&&openedGateColumn!=null
                         &&p.level().dimension().equals(openedGateWorld)&&level.hasChunkAt(openedGateColumn)
-                        &&!level.getBlockState(openedGateColumn).is(Blocks.IRON_BARS)&&!level.getBlockState(openedGateColumn.above()).is(Blocks.IRON_BARS);
+                        &&!nativeMiningObstacle(level.getBlockState(openedGateColumn))&&!nativeMiningObstacle(level.getBlockState(openedGateColumn.above()));
                 double best=-Double.MAX_VALUE,chosenClearance=-1;boolean choseForward=false;Vec3 chosen=null;var originalAway=away.normalize();
                 for(int i=0;i<16;i++){
                     var direction=originalAway.yRot((float)(i*Math.PI/8));var delta=direction.scale(range);var at=p.position().add(delta);var feet=BlockPos.containing(at);
@@ -956,6 +956,11 @@ public final class NativeSansRangedJourneyServer {
             if(ticks%20!=0)return;long input=++sequence;
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),input,4,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
         }
+        boolean nativeMiningObstacle(net.minecraft.world.level.block.state.BlockState block){
+            // Ordinary original quest blocks only. Native GameMode still owns
+            // all permission/progress/destruction; this is no terrain power.
+            return block.is(Blocks.IRON_BARS)||block.is(Blocks.DEEPSLATE_BRICK_STAIRS);
+        }
         boolean breakNativeBars(ServerPlayer p,BlockPos at){
             var level=p.serverLevel();
             // All ordinary mining entry points share this guard, including
@@ -965,7 +970,7 @@ public final class NativeSansRangedJourneyServer {
                     &&at.getY()>=openedGateColumn.getY()&&at.getY()<=openedGateColumn.getY()+1
                     &&Math.abs(at.getX()-openedGateColumn.getX())+Math.abs(at.getZ()-openedGateColumn.getZ())<=1){
                 boolean loaded=level.hasChunkAt(openedGateColumn);
-                boolean cleared=loaded&&!level.getBlockState(openedGateColumn).is(Blocks.IRON_BARS)&&!level.getBlockState(openedGateColumn.above()).is(Blocks.IRON_BARS);
+                boolean cleared=loaded&&!nativeMiningObstacle(level.getBlockState(openedGateColumn))&&!nativeMiningObstacle(level.getBlockState(openedGateColumn.above()));
                 boolean usable=cleared&&walkable(p,new Vec3(openedGateColumn.getX()+.5,openedGateColumn.getY(),openedGateColumn.getZ()+.5));
                 var actual=Map.of("native_tick",s.server.getTickCount(),"actual_previously_mined_column",openedGateColumn.toShortString(),
                         "actual_candidate_bar",at.toShortString(),"actual_origin",p.position(),"original_passage_loaded",loaded,
@@ -986,7 +991,7 @@ public final class NativeSansRangedJourneyServer {
                 s.report.putIfAbsent("native_job_first_close_combat_mining_priority",actual);
                 s.report.put("native_job_last_close_combat_mining_priority",actual);return false;
             }
-            if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(at.getCenter())>16){
+            if(!level.hasChunkAt(at)||!nativeMiningObstacle(level.getBlockState(at))||p.getEyePosition().distanceToSqr(at.getCenter())>16){
                 stopMining(p,"actual_gate_out_of_reach_or_changed");return false;
             }
             var aim=at.getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
@@ -1004,7 +1009,7 @@ public final class NativeSansRangedJourneyServer {
             // The original ServerPlayerGameMode.tick owns actual progressive
             // mining and all break vetoes. No destroyBlock/setBlock/fast tool,
             // game rule, artificial progress or through-wall cast is used.
-            if(!level.getBlockState(at).is(Blocks.IRON_BARS)){breaking=null;return false;}
+            if(!nativeMiningObstacle(level.getBlockState(at))){breaking=null;return false;}
             if(!breakStopped&&(ticks-breakingAt+1)*level.getBlockState(at).getDestroyProgress(p,level,at)>=1){
                 p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK,at,hit.getDirection(),++sequence));breakStopped=true;
                 if(blockInputs.size()<16)blockInputs.add(Map.of("native_tick",s.server.getTickCount(),"block",at.toShortString(),"action","STOP_DESTROY_BLOCK","elapsed_native_ticks",ticks-breakingAt));
@@ -1108,8 +1113,8 @@ public final class NativeSansRangedJourneyServer {
             boolean corridorCombatProgress=exploreDuringCombat&&!approach&&s.stage.equals("adopted")&&corridorForward!=null
                     &&openedGateColumn!=null&&p.level().dimension().equals(openedGateWorld)
                     &&p.serverLevel().hasChunkAt(openedGateColumn)
-                    &&!p.serverLevel().getBlockState(openedGateColumn).is(Blocks.IRON_BARS)
-                    &&!p.serverLevel().getBlockState(openedGateColumn.above()).is(Blocks.IRON_BARS);
+                    &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn))
+                    &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn.above()));
             if(!approach&&horizontal.lengthSqr()<=18*18&&p.hasLineOfSight(target)){
                 // A visible body does not establish a clear ranged muzzle.
                 // Continue ordinary lateral footwork inside casting distance;
@@ -1128,7 +1133,7 @@ public final class NativeSansRangedJourneyServer {
             if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
             double step=p.isSprinting()?.28:.18;
             var offset=direction.scale(step);var destination=p.position().add(offset);var level=p.serverLevel();var feet=BlockPos.containing(destination);
-            if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS)){
+            if(breaking!=null&&!nativeMiningObstacle(level.getBlockState(breaking))){
                 if(corridorForward==null&&ordinaryEntry!=null&&breakStopped&&level.getBlockState(breaking).isAir()){
                     // Navigation preference from this actor's actual original
                     // gate interaction, never an injected boss coordinate.
@@ -1153,7 +1158,7 @@ public final class NativeSansRangedJourneyServer {
                 BlockPos remaining=null;
                 for(int height=0;height<2;height++){
                     var at=openedGateColumn.above(height);
-                    if(level.hasChunkAt(at)&&level.getBlockState(at).is(Blocks.IRON_BARS)){remaining=at;break;}
+                    if(level.hasChunkAt(at)&&nativeMiningObstacle(level.getBlockState(at))){remaining=at;break;}
                 }
                 if(remaining!=null){
                     if(breakNativeBars(p,remaining)){
@@ -1185,7 +1190,7 @@ public final class NativeSansRangedJourneyServer {
                 if(observed==null&&openedGateColumn!=null&&level.dimension().equals(openedGateWorld)){
                     for(int height=0;height<2; height++){
                         var remaining=openedGateColumn.above(height);
-                        if(!level.hasChunkAt(remaining)||!level.getBlockState(remaining).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(remaining.getCenter())>16)continue;
+                        if(!level.hasChunkAt(remaining)||!nativeMiningObstacle(level.getBlockState(remaining))||p.getEyePosition().distanceToSqr(remaining.getCenter())>16)continue;
                         var actual=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),remaining.getCenter(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
                         if(actual.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&actual.getBlockPos().equals(remaining)){observed=remaining;break;}
                     }
@@ -1194,7 +1199,7 @@ public final class NativeSansRangedJourneyServer {
                     for(var end:List.of(p.getEyePosition().add(direction.scale(4)),p.getEyePosition().add(direction.scale(3.7)).add(0,-1.2,0))){
                         var hit=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),end,
                                 net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
-                        if(hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&level.getBlockState(hit.getBlockPos()).is(Blocks.IRON_BARS)){
+                        if(hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&nativeMiningObstacle(level.getBlockState(hit.getBlockPos()))){
                             observed=hit.getBlockPos();break;
                         }
                     }
@@ -1283,10 +1288,25 @@ public final class NativeSansRangedJourneyServer {
             if(blocked&&!visibleThreat&&direction.lengthSqr()>0){
                 var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
                 for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){
-                    var at=new BlockPos(x,y,z);if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS))continue;
+                    var at=new BlockPos(x,y,z);if(!level.hasChunkAt(at)||!nativeMiningObstacle(level.getBlockState(at)))continue;
                     for(var shape:level.getBlockState(at).getCollisionShape(level,at).toAabbs())if(shape.move(x,y,z).intersects(moved)){obstacle=at;break;}
                 }
                 if(obstacle!=null){
+                    if(breaking==null&&level.getBlockState(obstacle).is(Blocks.DEEPSLATE_BRICK_STAIRS)){
+                        // Align inside the current real walkable cell before
+                        // ordinary mining, without straddling two columns.
+                        // Same native <=.28 horizontal input and collision/
+                        // support checks; no vertical movement or flag change.
+                        var cell=p.blockPosition();var center=new Vec3(cell.getX()+.5,p.getY(),cell.getZ()+.5);var toward=center.subtract(p.position());
+                        if(toward.lengthSqr()>.01){
+                            var advance=toward.length()>step?toward.normalize().scale(step):toward;var at=p.position().add(advance);
+                            if(walkable(p,at)&&walkable(p,p.position().add(advance.scale(.5)))){
+                                var origin=p.position();p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(at.x,at.y,at.z,yaw,pitch,p.onGround()));
+                                s.report.put("native_job_last_original_stair_cell_alignment",Map.of("native_tick",s.server.getTickCount(),"actual_origin",origin,
+                                        "actual_current_cell",cell.toShortString(),"actual_blocking_stair",obstacle.toShortString(),"requested",at,"actual_after_packet",p.position(),"maximum_original_step",step));return;
+                            }
+                        }
+                    }
                     var aim=obstacle.getCenter().subtract(p.getEyePosition());yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
                     breakNativeBars(p,obstacle);
                 }

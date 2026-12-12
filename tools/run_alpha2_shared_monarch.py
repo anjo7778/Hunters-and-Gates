@@ -33,6 +33,7 @@ PAID_ATTACKS={'destruction':'monarch_destruction_breath','frost':'monarch_frost_
               'void':'monarch_void_domain'}
 SUPPORTING=(
     'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2SharedMonarchNativeClockMixin.java',
     'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
     'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
     'addon/build.gradle',
@@ -74,8 +75,20 @@ SUPPORTING=(
 )
 PREFIX='HG_ALPHA2_SHARED_MONARCH_START '
 ADMISSION_PREFIX='HG_ALPHA2_SHARED_MONARCH_S_ADMISSION '
+CLOCK_PREFIX='HG_ALPHA2_SHARED_NATIVE_CLOCK '
 require=original.require
 digest=original.digest
+
+
+def native_clock(console: str) -> dict:
+    lines=[line.split(CLOCK_PREFIX,1)[1] for line in console.splitlines() if CLOCK_PREFIX in line]
+    require(len(lines)==1,'One original native scheduling observation is required for the whole shared process')
+    row=json.loads(lines[0])
+    require(row=={'schema':1,'scope':'shared_monarch_entire_native_process',
+                  'wait_owner':'net.minecraft.server.MinecraftServer#waitUntilNextTick',
+                  'tick_rate':20.0,'nanoseconds_per_tick':50_000_000},
+            'Shared component qualification requires the unchanged ordinary native 20 TPS schedule')
+    return row
 
 
 def original_uuid(value: object,description: str) -> str:
@@ -318,11 +331,13 @@ def main() -> int:
     expression='^(?:'+'|'.join(re.escape(n) for n in selected)+')$'
     command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
              '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',
+             '-Palpha2SharedMonarchNativeClock=true',
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
     record={'schema':1,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
             'status':'failed','source_files':hashes,'required_cases':selected,'command':command,'native_process_exit':None,
             'initial_free_bytes':free,'natural_first_job_qualified':False,'rendered_survival_qualified':False,
             'limitations':['Historical Job, native class, Transcendent/research, S licence and finite initial resources are explicit inputs.',
+                           'Ordinary native 20 TPS scheduling applies to this whole process; the unchanged 35-minute wall bound can expire before the 89,000-tick ceiling.',
                            'Every S encounter, physical Fragment, later trial/return and donor God interaction must run through actual native owners.',
                            'Component success is not a natural first-Job campaign or rendered/ordinary Survival acceptance.']}
     try:
@@ -343,6 +358,7 @@ def main() -> int:
         record['native']=validate_report(xml.read_bytes(),selected,process.returncode)
         console=output/'console.original.log';require(console.stat().st_size<=64*1024*1024,'Native console exceeds its bound')
         original_console=console.read_text(encoding='utf-8',errors='replace')
+        record['original_native_clock']=native_clock(original_console)
         record['original_profile']=profile(original_console,args.identity)
         record['original_journey']=evidence(world,args.identity,record['original_profile'])
         record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])

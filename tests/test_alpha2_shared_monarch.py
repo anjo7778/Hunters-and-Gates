@@ -62,6 +62,18 @@ def s_admission(actor,identity='frost'):
 
 
 class SharedMonarchEvidenceChecks(unittest.TestCase):
+    def test_native_clock_requires_one_original_normal_server_schedule(self):
+        row={'schema':1,'scope':'shared_monarch_entire_native_process',
+             'wait_owner':'net.minecraft.server.MinecraftServer#waitUntilNextTick',
+             'tick_rate':20.0,'nanoseconds_per_tick':50_000_000}
+        line=runner.CLOCK_PREFIX+json.dumps(row)
+        self.assertEqual(row,runner.native_clock(line))
+        for bad in ('',line+'\n'+line,line.replace('MinecraftServer#','GameTestServer#'),
+                    line.replace('20.0','100.0'),line.replace('50000000','10000000'),
+                    line.replace('entire_native_process','build_wait_only')):
+            with self.subTest(observation=bad):
+                with self.assertRaises(ValueError):runner.native_clock(bad)
+
     def test_original_source_inventory_binds_paid_brood_runtime_hook_and_registration(self):
         hook='addon/src/main/java/com/huntersandgates/mixin/NativePaidBroodPurityMixin.java'
         registration='addon/src/main/resources/huntersgates.mixins.json'

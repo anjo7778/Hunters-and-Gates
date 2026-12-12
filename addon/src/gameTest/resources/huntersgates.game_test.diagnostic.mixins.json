@@ -6,6 +6,7 @@
   "mixins": [
     "DiagnosticGameTestFilterMixin",
     "Alpha2MonarchAdmissionWorldMixin",
+    "Alpha2SharedMonarchNativeClockMixin",
     "RetreatLanePreparationMixin",
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",

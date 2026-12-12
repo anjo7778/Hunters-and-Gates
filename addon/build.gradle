@@ -43,6 +43,9 @@ if (alpha2MonarchAdmissionTests && !alpha1Runtime)
 def alpha2LastJudgmentTests = providers.gradleProperty('alpha2LastJudgmentTests').map { it.toBoolean() }.getOrElse(false)
 if (alpha2LastJudgmentTests && !alpha2MonarchAdmissionTests)
     throw new GradleException('Last Judgment qualification requires the actual configured Alpha 2 normal-world harness.')
+def alpha2SharedMonarchNativeClock = providers.gradleProperty('alpha2SharedMonarchNativeClock').map { it.toBoolean() }.getOrElse(false)
+if (alpha2SharedMonarchNativeClock && !alpha2LastJudgmentTests)
+    throw new GradleException('Shared Monarch native scheduling requires its configured Alpha 2 chamber qualification.')
 def alpha1Waystones = new JsonSlurper().parse(file('alpha1-waystones.lock.json'))
 if (alpha1Waystones.schema != 1 || alpha1Waystones.profile != 'alpha1-awakening-v1'
         || alpha1Waystones.minecraft != minecraft_version || alpha1Waystones.neoforge != neo_version
@@ -798,6 +801,7 @@ neoForge {
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.alpha2MonarchAdmissionTests', alpha2MonarchAdmissionTests.toString()
             systemProperty 'huntersgates.alpha2LastJudgmentTests', alpha2LastJudgmentTests.toString()
+            systemProperty 'huntersgates.alpha2SharedMonarchNativeClock', alpha2SharedMonarchNativeClock.toString()
             systemProperty 'huntersgates.roadHandlingSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')

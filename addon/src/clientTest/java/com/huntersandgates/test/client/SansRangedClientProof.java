@@ -56,6 +56,8 @@ public final class SansRangedClientProof {
     private Step current;
     private long stepStarted;
     private int ticks,frames,holdStarted;
+    private long actualFrameStarted,lastActualFramePost;
+    private final List<Map<String,Object>> actualFrameTimings=new ArrayList<>();
     private int menuRequestedAt,menuRequests;
     private boolean finished,inTick;
     private boolean opening;
@@ -122,7 +124,7 @@ public final class SansRangedClientProof {
             evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
             serializerObserver=this;
             evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid "+(titan?"Titan":"Standard")+" Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/eleven rendered images with original HUD input and paid combat display/reopen on a verified original native copy. "+(titan?"Original controlled Advanced history, not earned Titan mastery. ":"")+"Controlled vanilla visual target and arrow; no earned level, Job/trial, full integration, flight/hover or complete Sans proof.");
-            NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::render);
+            NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::beginFrame);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
     }
@@ -571,8 +573,14 @@ public final class SansRangedClientProof {
             if(current.action().getAsBoolean()){checks.add(current.name());current=null;}
         }catch(Throwable failure){fail(failure);}finally{inTick=false;}
     }
+    private void beginFrame(RenderFrameEvent.Pre event){actualFrameStarted=System.nanoTime();}
     private void render(RenderFrameEvent.Post event){
-        if(finished)return;frames++;
+        if(finished)return;frames++;long actualPost=System.nanoTime();
+        if(watchGasterFrames&&actualFrameStarted>0&&lastActualFramePost>0&&actualFrameTimings.size()<64){
+            actualFrameTimings.add(Map.of("client_tick",ticks,"render_frame",frames,"actual_frame_pre_to_post_nanos",actualPost-actualFrameStarted,"actual_post_to_post_nanos",actualPost-lastActualFramePost));
+            evidence.put("actual_rendered_frame_timings",actualFrameTimings);
+        }
+        lastActualFramePost=actualPost;
         try{
             var moved=aerialMovement;
             if(watchAerialFrames&&moved!=null&&!captures.containsKey("aerial-dodge")&&!pendingCaptures.contains("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
@@ -655,7 +663,7 @@ public final class SansRangedClientProof {
     }
     private void report(String status,Throwable failure){
         try{
-            var result=new LinkedHashMap<String,Object>(evidence);result.put("status",status);result.put("checks",List.copyOf(checks));result.put("captures",captures);
+            var result=new LinkedHashMap<String,Object>(evidence);if(input!=null)result.put("actual_native_input_command_timings",input.commandTimings());result.put("status",status);result.put("checks",List.copyOf(checks));result.put("captures",captures);
             result.put("client_ticks",ticks);result.put("render_frames",frames);result.put("pending_original_pngs",List.copyOf(pendingCaptures));result.put("current_step",current==null?"":current.name());
             if(failure!=null)result.put("failure",failure.toString());Files.writeString(output.resolve("result.json"),JSON.toJson(result)+"\n");
         }catch(Exception error){throw new IllegalStateException("Cannot preserve original Sans rendered evidence",error);}

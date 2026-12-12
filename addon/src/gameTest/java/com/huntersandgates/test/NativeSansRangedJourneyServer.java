@@ -416,6 +416,10 @@ public final class NativeSansRangedJourneyServer {
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
         FamilyDamageObservations.Subscription damage;RangedPlayerSessions.Ready watched;
+        NativeCastCommits.Subscription manaWatch;int manaWatchAt;
+        final List<Map<String,Object>> nativeManaReceipts=new ArrayList<>(),observedGasterDebits=new ArrayList<>();
+        final Set<UUID> nativeManaEvents=new HashSet<>(),gasterDebitEvents=new HashSet<>();
+        final IdentityHashMap<RangedGasterController,Integer> gasterDebitCursors=new IdentityHashMap<>();
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
@@ -424,7 +428,9 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
             s.report.put("native_job_input_phase","ORIGINAL_SERVER_PRE_TICK");
-            this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);int empty=-1;
+            this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);
+            s.report.put("native_job_actual_root_mana_receipts",nativeManaReceipts);s.report.put("native_job_observed_continuing_gaster_debits",observedGasterDebits);
+            s.report.put("native_job_mana_observation_scope","Original opaque paid root receipts plus observed original persistent-source debit history only. No future cash, inferred regeneration, extra world query, cast or resource edit. Continuing-source history is observed-only, not complete for sources ending between samples.");int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
             s.player.p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
@@ -445,7 +451,17 @@ public final class NativeSansRangedJourneyServer {
             }
             if(PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p)&&p.getDeltaMovement().y<=.01)p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),true));
             var ready=RangedPlayerSessions.ready(p).orElse(null);
-            if(ready!=watched){if(damage!=null)damage.close();damage=null;watched=ready;}
+            if(ready!=watched){if(damage!=null)damage.close();damage=null;if(manaWatch!=null)manaWatch.close();manaWatch=null;watched=ready;}
+            if(ready!=null&&(manaWatch==null||ticks-manaWatchAt>=180)){
+                if(manaWatch!=null)manaWatch.close();manaWatchAt=ticks;
+                manaWatch=NativeCastCommits.observe(p,200,()->watched!=null&&watched.current(p),receipt->{
+                    check(receipt.actorId().equals(p.getUUID())&&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!receipt.borrowed()&&receipt.paidAmount()>0,
+                            "Mana evidence must come from this original body's actual nonborrowed native player-mana payment");
+                    check(nativeManaReceipts.size()<4096&&nativeManaEvents.add(receipt.eventId()),"Bounded unique original native cast receipts required");
+                    nativeManaReceipts.add(Map.of("event",receipt.eventId(),"actor",receipt.actorId(),"original_session",receipt.castSession(),"original_world",receipt.world().location().toString(),
+                            "native_world_time",receipt.tick(),"observed_native_server_tick",s.server.getTickCount(),"source_ability",receipt.abilityId(),"actual_paid_mana",receipt.paidAmount()));
+                }).orElseThrow();
+            }
             if(s.stage.equals("adopted")&&ready!=null&&damage==null)damage=FamilyDamageObservations.open(p,()->watched!=null&&watched.current(p),
                     target->target instanceof net.minecraft.world.entity.Mob&&nativeEnemies.contains(target.getUUID()),fact->{paidHits++;paidDamage+=fact.actualHealthAndAbsorptionLost();}).orElseThrow();
             if(ticks%20==0&&trace.size()<256){var row=new LinkedHashMap<String,Object>();row.put("tick",s.server.getTickCount());row.put("world",p.level().dimension().location().toString());row.put("player_ticks",p.tickCount);
@@ -465,6 +481,14 @@ public final class NativeSansRangedJourneyServer {
                 // No forecast is relabelled as current or used as input.
                 if(ready!=null)RangedCombatRuntime.current(p).ifPresent(runtime->{
                     var actual=runtime.observation();row.put("actual_last_automatic_evasion",actual.lastAutomaticEvasion());
+                    RangedNativeRecovery.snapshot(p).ifPresent(resource->{
+                        var net=resource.observedManaChangeLastSecond();var observed=new LinkedHashMap<String,Object>();
+                        observed.put("native_bank",resource.nativeMana());observed.put("native_maximum",resource.nativeMaximum());observed.put("complete_original_recovery_window",resource.completeRecoveryWindow());
+                        observed.put("actual_base_recovered_last_second",resource.baseRecoveredLastSecond());observed.put("actual_stage_recovered_last_second",resource.stageRecoveredLastSecond());
+                        observed.put("net_bank_change_observed",net.isPresent());if(net.isPresent())observed.put("actual_net_bank_change_last_second",net.getAsDouble());
+                        row.put("original_native_mana_observation",observed);
+                    });
+                    row.put("actual_native_root_receipts_seen",nativeManaReceipts.size());row.put("actual_continuing_debits_observed",observedGasterDebits.size());
                     s.report.put("native_job_last_ranged_observation",Map.of("runtime",actual,"actual_body",p.getBoundingBox(),"actual_velocity",p.getDeltaMovement(),"actual_xxa",p.xxa,"actual_zza",p.zza));
                 });
                 row.put("native_targets",p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8)
@@ -670,10 +694,25 @@ public final class NativeSansRangedJourneyServer {
                 s.report.put("native_job_last_defensive_shortcut",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"after_request",p.position(),"mana_before",mana,"mana_after",HunterMana.current(p),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext(),"ordinary_selected_direction",chosen,"actual_earned_quick_range",range));
             }
         }
+        void observePersistentMana(RangedGasterController persistent){
+            // Reuse the source from the original driver query; no extra scan.
+            check(gasterDebitCursors.containsKey(persistent)||gasterDebitCursors.size()<256,"Bounded actual original persistent-source histories required");
+            var history=persistent.continuingDebits();int cursor=gasterDebitCursors.getOrDefault(persistent,0);
+            check(cursor<=history.size(),"Original continuing debit history cannot silently shrink or replace its body");
+            for(int i=cursor;i<history.size();i++){
+                var debit=history.get(i);
+                check(observedGasterDebits.size()<4096&&gasterDebitEvents.add(debit.event())&&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana(),
+                        "Only bounded unique original exact-bank continuing receipts can enter mana evidence");
+                observedGasterDebits.add(Map.of("event",debit.event(),"original_source",persistent.getUUID(),"original_source_body",System.identityHashCode(persistent),
+                        "native_tick",debit.nativeTick(),"actual_paid_mana",debit.paidMana(),"actual_bank_before",debit.beforeMana(),"actual_bank_after",debit.afterMana(),"paid_firing_cycle",debit.damaging()));
+            }
+            gasterDebitCursors.put(persistent,history.size());
+        }
         void persistent(ServerPlayer p){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
             var existing=p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(128),g->g.ownedBy(p)&&g.fundedActive()&&g.leaseValid()).stream().findFirst().orElse(null);
             if(existing!=null){
+                observePersistentMana(existing);
                 existing.frame().ifPresent(frame->s.report.put("native_job_last_actual_gaster_source",Map.of("native_tick",s.server.getTickCount(),"actual_source",existing.getUUID(),
                         "actual_source_position",existing.position(),"actual_owner_position",p.position(),"actual_saved_mode",RangedPreferencesStore.read(p).preferences().orElseThrow().gaster().persistence().name(),
                         "actual_persistent",existing.persistent(),"actual_paused",existing.paused(),"actual_source_age",existing.controllerAge(),"actual_frame",frame)));
@@ -991,7 +1030,7 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext(),
                     "original_target",target.getUUID(),"actual_visible_target",visibleThreat,"actual_target_distance",p.distanceTo(target)));
         }
-        void finish()throws Exception{if(damage!=null){damage.close();damage=null;}s.finish();}
+        void finish()throws Exception{if(damage!=null){damage.close();damage=null;}if(manaWatch!=null){manaWatch.close();manaWatch=null;}s.finish();}
     }
     /** Independent four-action physics proof; no additional combat-journey
      * time or exception to native cooldown/resource/collision/control guards. */

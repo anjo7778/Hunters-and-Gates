@@ -16,6 +16,8 @@ final class SansNativeClientInput implements AutoCloseable {
     private final String window;
     private final Set<String> held=new LinkedHashSet<>();
     private boolean mouseHeld;
+    private final ArrayDeque<Map<String,Object>> timings=new ArrayDeque<>();
+    List<Map<String,Object>> commandTimings(){return List.copyOf(timings);}
     SansNativeClientInput(Minecraft mc){
         if(!"true".equals(System.getenv("CI"))||!Boolean.getBoolean("huntersgates.sansRangedClient")
                 ||!System.getProperty("os.name","").toLowerCase(Locale.ROOT).contains("linux")
@@ -31,17 +33,20 @@ final class SansNativeClientInput implements AutoCloseable {
     }
     private void command(String... arguments){
         var args=new ArrayList<String>();args.add("xdotool");args.addAll(List.of(arguments));
+        long started=System.nanoTime();boolean completed=false;
         try{
             var process=new ProcessBuilder(args).redirectErrorStream(true).start();
             if(!process.waitFor(3,TimeUnit.SECONDS)){process.destroyForcibly();throw new IllegalStateException("Native CI input exceeded its bounded wait");}
             byte[] output=process.getInputStream().readNBytes(65537);
             if(process.exitValue()!=0||output.length>65536)throw new IllegalStateException("Native CI input failed: "+new String(output,0,Math.min(output.length,1024),StandardCharsets.UTF_8));
+            completed=true;
         }catch(java.io.IOException failure){throw new IllegalStateException("Native CI input tool unavailable",failure);}
         catch(InterruptedException failure){Thread.currentThread().interrupt();throw new IllegalStateException("Native CI input interrupted",failure);}
+        finally{if(timings.size()==64)timings.removeFirst();timings.addLast(Map.of("native_operation",arguments[0],"actual_elapsed_nanos",System.nanoTime()-started,"completed",completed));}
     }
     void focus(){command("windowfocus","--sync",window);}
     void down(String value){key(value);if(held.add(value)){focus();command("keydown",value);}}
-    void up(String value){key(value);if(held.remove(value))command("keyup",value);}
+    void up(String value){key(value);if(held.contains(value)){command("keyup",value);held.remove(value);}}
     void move(double guiX,double guiY){
         double scale=mc.getWindow().getGuiScale();
         int x=(int)Math.round(guiX*scale),y=(int)Math.round(guiY*scale);

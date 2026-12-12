@@ -70,11 +70,11 @@ public final class RangedGravityController extends LeasedFamilyController implem
             }
             if(program.action()==RangedPreferences.GravityAction.CRUSH&&control.slammed&&!control.hit&&control.rose&&body.onGround()
                     &&PowerCombat.hasLoadedBlockSupport(execution.level(),body)){
-                control.hit=true;e.hitExposure(exposure,body,program.damagePerOriginalTarget()/exposure.nativeBudget());
+                control.hit=true;e.hitExposure(exposure,body,RangedSovereignResistance.receivedFraction(body)*program.damagePerOriginalTarget()/exposure.nativeBudget());
             }
             if((age-program.chargeTicks())%2!=0)continue;
             if(program.action()==RangedPreferences.GravityAction.REPULSION&&control.impulses>0)continue;
-            var delta=program.impulse(control.original,body.position(),age);if(delta.lengthSqr()<1e-8)continue;
+            var delta=program.impulse(control.original,body.position(),age).scale(RangedSovereignResistance.receivedFraction(body));if(delta.lengthSqr()<1e-8)continue;
             var previous=body.getDeltaMovement();var motion=previous.add(delta);
             // Never erase an external high velocity or silently cap ordinary
             // player movement. Deny this additional force if not representable.

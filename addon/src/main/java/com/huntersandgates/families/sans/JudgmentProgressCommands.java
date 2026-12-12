@@ -52,6 +52,9 @@ public final class JudgmentProgressCommands {
     private static int claim(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
         if(!JudgmentVesselClaim.ready(owner)){
+            if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
+                source.sendFailure(Component.literal("Soul Warden selection is unavailable. Check /hunterjudgment status and wait for any pending return or save."));return 0;
+            }
             source.sendFailure(Component.literal("Soul Warden is locked. Complete the native Job Change and the Judgment Hall trial, then return to the Overworld."));return 0;
         }
         // Open the already-authorized native selection UI. No free job command,
@@ -66,8 +69,9 @@ public final class JudgmentProgressCommands {
         }
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
             tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.status(owner));
-            JudgmentNativeAccess.view(owner).ifPresent(job->tell(source,"Native Job Change: level "+job.level()+"/"+job.jobLevel()+"; selection pending="+job.selectionPending()+"; native points met="+job.nativePointsMet()+"."));
-            tell(source,"/hunterjudgment enter job | leave | abandon | claim. Authority requires its separate earned trial; no legacy trial grants it.");return 1;
+            tell(source,"Hold the bone or gravity control to open its wheel. Release to save your choice, then tap to cast.");
+            tell(source,"Use /hunterjudgment leave or /hunterjudgment abandon to exit. Completed chambers are preserved.");
+            return 1;
         }
         var progress=PowerProgression.get(owner).map(p->p.families().get("sans"));
         var trial=JudgmentTrialStore.read(owner);

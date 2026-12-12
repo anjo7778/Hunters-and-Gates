@@ -56,6 +56,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
                  'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
             row.update(manual_settings_original_lease_without_cast=True,manual_settings_replay_and_unknown_rejected=True,manual_settings_exact_choices_restored=True,manual_settings_native_menu_uses_current_session=True,replacement_controls_fresh_nonce_before_settings=True)
+            row['basic_resistance_absent_before_job']=True
+            row['manifestation_pre_job_tap_refused']=True
             row.update(verdict_original_wheel_choice_without_entitlement=True,verdict_original_unearned_tap_rejected_without_effect=True,verdict_original_authority_choice_restored=True)
             row.update(focus_native_original_reticle_body=True,focus_native_replay_rejected=True,focus_native_clear_without_source_or_debit=True)
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
@@ -72,6 +74,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_adopted_menu_cannot_use_retired_legacy_controls(self):self.rows['reopened']['manual_settings_native_menu_uses_current_session']=False;self.rejected()
     def test_authority_selection_cannot_stand_in_for_entitlement(self):self.rows['adopted']['verdict_original_wheel_choice_without_entitlement']=False;self.rejected()
     def test_unearned_verdict_requires_actual_no_effect_refusal(self):self.rows['adopted']['verdict_original_unearned_tap_rejected_without_effect']=False;self.rejected()
+    def test_no_premature_resistance(self):self.rows['adopted']['basic_resistance_absent_before_job']=1;self.rejected()
+    def test_no_premature_manifestation(self):self.rows['reopened']['manifestation_pre_job_tap_refused']=False;self.rejected()
     def test_authority_choice_must_be_restored_by_original_input(self):self.rows['reopened']['verdict_original_authority_choice_restored']=False;self.rejected()
     def test_new_body_custody_cannot_replace_fresh_controls_nonce(self):self.rows['reopened']['replacement_controls_fresh_nonce_before_settings']=False;self.rejected()
     def test_advanced_stationary_bone_fixture_must_naturally_settle(self):self.advanced();self.rows['reopened']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
@@ -296,6 +300,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
             row.update(native_job_seed_original_level_owner=True,native_job_seed_original_point_investment=113,native_job_seed_real_stat_budget={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},qualification_scenario='native-job',native_job_weaponless=True,native_job_completed_certificate_rejected_during_custody_retirement=True,native_job_actual_claim_after_fresh_custody=True,native_job_observations=[{'points':0}],native_job_original_entry=True,native_job_original_quest_defeated=True,
                        native_job_original_return_portal=True,native_job_no_premature_claim=True,native_job_original_quest_points=30,native_job_original_required_points=30,
                        native_job_actual_paid_hits=20,native_job_actual_paid_damage=1000,native_job_original_eligibility_reopened=True,native_job_six_real_chambers=True,
+                       native_job_basic_resistance_after_claim=True,
                        native_job_original_selection_and_finish=True,native_job_no_authority_grant=True,native_job_actual_identity='huntersgates:soul_warden',native_job_actual_job=2,
                        native_job_actual_chambers=list(enemies),native_job_original_chamber_enemies=deepcopy(enemies))
         self.base.save()
@@ -313,6 +318,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_copied_chamber_enemy_cannot_certify_a_second_room(self):
         self.rows['reopened']['native_job_original_chamber_enemies']['GUARDIAN'][0]=self.rows['reopened']['native_job_original_chamber_enemies']['GRAVITY'][0];self.rejected()
     def test_actual_original_native_selection_is_required(self):self.rows['reopened']['native_job_actual_job']=0;self.rejected()
+    def test_job_requires_basic_resistance(self):del self.rows['reopened']['native_job_basic_resistance_after_claim'];self.rejected()
     def test_job_cannot_issue_last_judgment_authority(self):self.rows['reopened']['native_job_no_authority_grant']=False;self.rejected()
     def test_job_path_must_be_weaponless_without_deleting_owned_items(self):self.rows['adopted']['native_job_weaponless']=False;self.rejected()
     def test_job_inputs_must_use_the_original_native_pre_tick_phase(self):self.rows['adopted']['native_job_input_phase']='MANUAL_BODY_TICK';self.rejected()

@@ -25,6 +25,8 @@ public final class RangedExecutionDefinitions {
             "handler",new JsonPrimitive("sans:ranged_flight"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
     public static final PowerCatalog.Step EYE=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_eye"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
+    public static final PowerCatalog.Step MANIFESTATION=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_manifest"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
     public static final PowerCatalog.Step VERDICT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_verdict"),"damage",new JsonPrimitive(1),"range",new JsonPrimitive(64),"duration_ticks",new JsonPrimitive(32)));
     private RangedExecutionDefinitions(){}
@@ -33,6 +35,12 @@ public final class RangedExecutionDefinitions {
                 ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.FINAL_VERDICT)
             throw new IllegalArgumentException("Original registered learned Verdict alias required");
         return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(VERDICT),original.requiredMastery());
+    }
+    static PowerCatalog.Ability manifest(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.MANIFESTATION)
+            throw new IllegalArgumentException("Original registered learned Manifestation alias required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(MANIFESTATION),original.requiredMastery());
     }
     static PowerCatalog.Ability eye(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original

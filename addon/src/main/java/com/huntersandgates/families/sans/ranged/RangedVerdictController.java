@@ -67,7 +67,8 @@ public final class RangedVerdictController extends LeasedFamilyController implem
                 // the world's entity tick for an unrepresentable quote.
                 discard();return;
             }
-            if(amount>0&&amount<=exposure.nativeBudget())execution.hitExposure(exposure,target,amount/exposure.nativeBudget());
+            if(amount>0&&amount<=exposure.nativeBudget())execution.hitExposure(exposure,target,
+                    RangedSovereignResistance.receivedFraction(target)*amount/exposure.nativeBudget());
         }
         discard();
     }

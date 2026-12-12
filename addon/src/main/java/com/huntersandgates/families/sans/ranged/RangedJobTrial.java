@@ -86,7 +86,19 @@ public final class RangedJobTrial {
     public static String status(ServerPlayer p){
         var session=ACTIVE.get(p.server);if(session!=null&&session.owner==p)return "Judgment: "+session.step+"; "+session.checkpoint.completed()+"/6 chambers certified. "+session.reason;
         var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return "Original Judgment checkpoint is preserved read-only.";
-        var saved=journal.read(p.getUUID());return saved==null?"Replacement Judgment Job Change: not attempted.":"Replacement Judgment Job Change: "+saved.completed()+"/6; return pending="+saved.pendingReturn()+". Native selection requirements still apply.";
+        var saved=journal.read(p.getUUID());
+        if(saved!=null&&saved.pendingReturn())return "Your return is pending. "+saved.completed()+"/6 chambers complete. Wait for the return before entering again.";
+        var job=JudgmentNativeAccess.view(p).orElse(null);
+        if(job==null||!job.ownsSans())return "Your native job record is unavailable. Check again before entering.";
+        if(job.soulWarden()&&job.nativeFinished())return "Monarch of Judgment (Soul Warden). Basic Sovereign Resistance is "
+                +(RangedSovereignResistance.active(p)?"active.":"inactive.")+" The Last Judgment is still locked.";
+        if(!job.vacant()||job.nativeFinished())return "Your existing native job is preserved. Soul Warden selection is unavailable.";
+        if(!job.system())return "Soul Mage. The native Job Change quest requires the System.";
+        if(job.jobLevel()<=0)return "Soul Mage. The native Job Change level requirement is unavailable.";
+        if(job.level()<job.jobLevel())return "Soul Mage. Reach level "+job.jobLevel()+" for Job Change. You are level "+job.level()+".";
+        if(!job.selectionPending()||!job.nativePointsMet())return "Soul Mage. Finish the native Job Change quest and earn the required points before entering the six chambers.";
+        if(saved!=null&&saved.completed()==6)return "Soul Mage. All six chambers complete. Use /hunterjudgment claim in the Overworld and select Soul Warden.";
+        return "Soul Mage. "+(saved==null?0:saved.completed())+"/6 chambers complete. Learn Gaster, bones, gravity and evasion, then use /hunterjudgment enter job on safe Overworld ground.";
     }
     /** Read-only eligibility. Never writes native job, quest, points or skills. */
     public static boolean certified(ServerPlayer p){

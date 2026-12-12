@@ -676,6 +676,9 @@ public final class NativeSansRangedJourneyServer {
             check(net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()
                     &&state(p).JOB>0&&net.solocraft.util.JobChangeQuestManager.isFinished(p),"Original native selection, assignment and quest finish must issue the real stable job");
             check(!com.huntersandgates.families.sans.SansQualification.trueAuthority(p),"Job Change cannot issue Last Judgment Authority");
+            check(RangedSovereignResistance.active(p),"Actual native Soul Warden completion must activate basic resistance");
+            check(RangedJobTrial.status(p).startsWith("Monarch of Judgment (Soul Warden)."),"Display the earned title and preserve the native selection name");
+            s.report.put("native_job_basic_resistance_after_claim",true);
             check(chambers.equals(Set.of("GASTER","BONES","GRAVITY","EVASION","COMBINED","GUARDIAN")),"Every actual original replacement chamber must be observed, not inferred from a copied certificate");
             s.report.put("native_job_six_real_chambers",true);s.report.put("native_job_original_selection_and_finish",true);s.report.put("native_job_no_authority_grant",true);
             s.report.put("native_job_actual_chambers",chambers);s.report.put("native_job_original_chamber_enemies",chamberEnemies);
@@ -876,6 +879,14 @@ public final class NativeSansRangedJourneyServer {
                     "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString(),
                     "work_before",workBefore,"work_after",runtime.observation().currentWorkUnits()));
         }
+        // Before crossing, the opening is a point, not a compass heading.
+        // A parallel path several blocks to one side runs into intact bars.
+        // Use only the column this player actually opened and the original
+        // direction. This is an input preference, never route clearance.
+        Vec3 passageHeading(ServerPlayer p){
+            var toOpening=openedGateColumn.getCenter().subtract(p.position()).multiply(1,0,1);
+            return toOpening.dot(corridorForward)>.25?toOpening.normalize():corridorForward;
+        }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target,boolean exploreDuringCombat){
             defend(p,target,exploreDuringCombat,true);
         }
@@ -924,8 +935,11 @@ public final class NativeSansRangedJourneyServer {
                         &&p.level().dimension().equals(openedGateWorld)&&level.hasChunkAt(openedGateColumn)
                         &&!nativeMiningObstacle(level.getBlockState(openedGateColumn))&&!nativeMiningObstacle(level.getBlockState(openedGateColumn.above()));
                 double best=-Double.MAX_VALUE,chosenClearance=-1;boolean choseForward=false;Vec3 chosen=null;var originalAway=away.normalize();
+                var preferred=forwardEscape?passageHeading(p):originalAway;
+                int aligned=forwardEscape&&!preferred.equals(corridorForward)
+                        ?Math.floorMod((int)Math.round(Math.atan2(originalAway.z*preferred.x-originalAway.x*preferred.z,originalAway.dot(preferred))*8/Math.PI),16):-1;
                 for(int i=0;i<16;i++){
-                    var direction=originalAway.yRot((float)(i*Math.PI/8));var delta=direction.scale(range);var at=p.position().add(delta);var feet=BlockPos.containing(at);
+                    var direction=i==aligned?preferred:originalAway.yRot((float)(i*Math.PI/8));var delta=direction.scale(range);var at=p.position().add(delta);var feet=BlockPos.containing(at);
                     if(!level.hasChunkAt(feet)||!level.getWorldBorder().isWithinBounds(p.getBoundingBox().move(delta))
                             ||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(delta))
                             ||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))continue;
@@ -936,14 +950,14 @@ public final class NativeSansRangedJourneyServer {
                     // Prefer forward only with at least4m actual clearance;
                     // otherwise the original maximum-clearance escape wins.
                     boolean progressSafe=forwardEscape&&clearance>=16&&direction.dot(corridorForward)>=.25;
-                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?100+20*direction.dot(corridorForward):0);
+                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?100+20*direction.dot(preferred):0);
                     if(score>best){best=score;chosen=direction;chosenClearance=clearance;choseForward=progressSafe;}
                 }
                 if(chosen==null)return;away=chosen;
                 if(forwardEscape){
                     var actual=Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"actual_visible_bodies",threats.size(),
                             "observed_opened_gate",openedGateColumn.toShortString(),"observed_gate_direction",corridorForward,
-                            "selected_direction",chosen,"selected_visible_clearance_squared",chosenClearance,"safe_forward_preferred",choseForward);
+                            "selected_direction",chosen,"selected_visible_clearance_squared",chosenClearance,"safe_forward_preferred",choseForward,"passage_heading",preferred);
                     s.report.putIfAbsent("native_job_first_observed_forward_shortcut_choice",actual);s.report.put("native_job_last_observed_forward_shortcut_choice",actual);
                 }
                 float yaw=(float)Math.toDegrees(Math.atan2(-away.x,away.z));p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,0,p.onGround()));
@@ -1223,6 +1237,10 @@ public final class NativeSansRangedJourneyServer {
                     &&p.serverLevel().hasChunkAt(openedGateColumn)
                     &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn))
                     &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn.above()));
+            var passage=corridorCombatProgress?passageHeading(p):corridorForward;
+            if(observedForward&&corridorCombatProgress){
+                direction=passage;yaw=(float)Math.toDegrees(Math.atan2(-direction.x,direction.z));
+            }
             if(!approach&&horizontal.lengthSqr()<=18*18&&p.hasLineOfSight(target)){
                 // A visible body does not establish a clear ranged muzzle.
                 // Continue ordinary lateral footwork inside casting distance;
@@ -1236,7 +1254,7 @@ public final class NativeSansRangedJourneyServer {
                 // ordinary retreat below still observes actual hostile bodies.
                 direction=direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.7:0).add(lateral.scale(.6)).normalize();
                 if(corridorCombatProgress&&horizontal.lengthSqr()>=64)
-                    direction=direction.add(corridorForward.scale(1.25)).normalize();
+                    direction=direction.add(passage.scale(1.25)).normalize();
             }
             if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
             double step=p.isSprinting()?.28:.18;
@@ -1353,7 +1371,7 @@ public final class NativeSansRangedJourneyServer {
                         // Close unsafe space retains the original retreat
                         // score; no unseen route, extra probe or free motion.
                         boolean progressSafe=corridorCombatProgress&&clearance>=16&&clearAhead>0;
-                        double progress=progressSafe?50+10*heading.dot(corridorForward):0;
+                        double progress=progressSafe?50+10*heading.dot(passage):0;
                         double score=100*clearAhead+progress+(progressSafe?Math.min(16,clearance):clearance)+.01*candidate.dot(direction);
                         if(score>best){best=score;selected=candidate;selectedClearance=clearance;selectedClearAhead=clearAhead;}
                     }
@@ -1365,7 +1383,7 @@ public final class NativeSansRangedJourneyServer {
                             var actual=Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"ordinary_step",selected,
                                     "observed_opened_gate",openedGateColumn.toShortString(),"observed_gate_direction",corridorForward,
                                     "current_visible_clearance_squared",currentClearance,"selected_visible_clearance_squared",selectedClearance,
-                                    "original_visible_bodies",nearby.size(),"actual_clear_waypoints_ahead",selectedClearAhead);
+                                    "original_visible_bodies",nearby.size(),"actual_clear_waypoints_ahead",selectedClearAhead,"passage_heading",passage);
                             s.report.putIfAbsent("native_job_first_observed_corridor_combat_progress",actual);
                             s.report.put("native_job_last_observed_corridor_combat_progress",actual);
                         }
@@ -2892,6 +2910,9 @@ public final class NativeSansRangedJourneyServer {
             double mana=HunterMana.current(p);var capacity=runtime.capacity().occupied();int sources=FamilyConstructs.count(p);String raw=state(p).Plist;
             double level=state(p).Level,job=state(p).JOB,points=state(p).SkillPoints;var position=p.position();var velocity=p.getDeltaMovement();
             check(!com.huntersandgates.families.sans.SansQualification.trueAuthority(p),"This original baseline native journey has no genuinely earned Complete Authority");
+            check(!RangedSovereignResistance.active(p),"Original baseline player must not receive Soul Warden resistance");
+            check(RangedJobTrial.status(p).startsWith("Soul Mage."),"Original awakened player sees the pre-Job title");
+            report.put("basic_resistance_absent_before_job",true);
             int recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot);
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30000,11,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),30000)));
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,30001,11,30000,original.revision(),RangedWheelFields.AUTHORITY.ordinal(),RangedPreferences.Authority.FINAL_VERDICT.ordinal())));
@@ -2906,6 +2927,16 @@ public final class NativeSansRangedJourneyServer {
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30003,11,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),30003)));
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,30004,11,30003,selected.revision(),RangedWheelFields.AUTHORITY.ordinal(),original.authority().ordinal())));
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().equals(original.nextRevision().nextRevision()),"An actual ordinary wheel restores the exact original Authority choice and every unrelated setting");
+            check(original.authority()==RangedPreferences.Authority.MANIFESTATION,"The original player fixture must have its default Manifestation selection");
+            var root=RangedLegacyRoutes.Destination.MANIFESTATION.canonicalRoot;
+            int beforeManifest=AbilityCooldowns.remainingTicks(p,"huntersgates",root);
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30005,11,MonarchInputArbiter.Kind.TAP.ordinal(),30005)));
+            check(HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&runtime.capacity().occupied().equals(capacity)
+                    &&state(p).Plist.equals(raw)&&state(p).Level==level&&state(p).JOB==job&&state(p).SkillPoints==points
+                    &&p.position().equals(position)&&p.getDeltaMovement().equals(velocity)&&RangedPreferencesStore.read(p).preferences().orElseThrow().equals(original.nextRevision().nextRevision())
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==beforeManifest&&!RangedSovereignResistance.active(p),
+                    "Ordinary Manifestation input before the native job cannot grant a passive, activate, spend, learn or change progression");
+            report.put("manifestation_pre_job_tap_refused",true);
             report.put("verdict_original_wheel_choice_without_entitlement",true);report.put("verdict_original_unearned_tap_rejected_without_effect",true);report.put("verdict_original_authority_choice_restored",true);
         }
         void focusControlProof(UUID nonce){

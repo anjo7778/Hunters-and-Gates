@@ -114,6 +114,20 @@ public final class RangedPlayerControls {
             case AUTHORITY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.authority()==RangedPreferences.Authority.MANIFESTATION){
+                    var active=runtime.manifestation();
+                    if(active!=null){active.discard();feedback(p,"Manifestation ended.");return;}
+                    if(!RangedSovereignResistance.active(p)){feedback(p,"Complete Soul Warden Job Change to unlock Manifestation.");return;}
+                    var group=RangedLegacyRoutes.Destination.MANIFESTATION;
+                    if(RangedNativeCooldownMigration.currentGroupRemaining(p,group.canonicalRoot)>0){feedback(p,"Manifestation is recovering.");return;}
+                    var ability=java.util.stream.Stream.concat(java.util.stream.Stream.of(group.canonicalRoot),
+                            RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals(group.canonicalRoot)&&RangedLegacyRoutes.route(id).orElseThrow().destination()==group).sorted())
+                            .map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                    if(ability==null){feedback(p,"Learn Manifestation before activating it.");return;}
+                    if(HunterAbilityRegistry.cast(p,ability.name())&&RangedCombatRuntime.paidManifestIntensity(p)>0)
+                        feedback(p,"Manifestation active. Tap again to end it.");
+                    return;
+                }
                 if(choices.authority()!=RangedPreferences.Authority.FINAL_VERDICT){feedback(p,"This selected Judgment Authority is not available yet.");return;}
                 if(!RangedVerdictPlanning.qualified(p)){feedback(p,"Final Verdict is not available yet. Its earned Complete Authority path is not ready; legacy skills do not grant it.");return;}
                 var destination=RangedLegacyRoutes.Destination.FINAL_VERDICT;String root=destination.canonicalRoot;

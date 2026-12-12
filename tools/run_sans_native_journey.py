@@ -237,6 +237,7 @@ def verify_native_job_results(output,host):
             require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
             require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
         else:
+            require(row.get('native_job_basic_resistance_after_claim') is True,'Basic resistance requires an actual completed native claim')
             require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant','native_job_completed_certificate_rejected_during_custody_retirement','native_job_actual_claim_after_fresh_custody')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
             require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
             required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}
@@ -348,6 +349,8 @@ def verify_results(output,host):
                     and row['earliest_damage_after_native_ticks']>=8,'Missing native custody/payment/charge/damage proof')
             require(row.get('settings_only_native_wheel') is True and row['settings_revision_after']==row['settings_revision_before']+1,'A settings-only native wheel must complete its actual revision check without casting')
             require(all(row.get(k) is True for k in ('manual_settings_original_lease_without_cast','manual_settings_replay_and_unknown_rejected','manual_settings_exact_choices_restored','manual_settings_native_menu_uses_current_session')),'Actual manual edit/restore, replay rejection and the adopted native menu route are mandatory; no cast or retired menu may substitute')
+            require(row.get('basic_resistance_absent_before_job') is True,'Baseline character cannot have post-Job resistance')
+            require(row.get('manifestation_pre_job_tap_refused') is True,'Native Manifestation input must be refused before Job Change')
             require(all(row.get(k) is True for k in ('verdict_original_wheel_choice_without_entitlement','verdict_original_unearned_tap_rejected_without_effect','verdict_original_authority_choice_restored')),'Actual original Authority selection/tap/refusal/restore cannot grant native entitlement, payment, damage or progression')
             require(all(row.get(k) is True for k in ('focus_native_original_reticle_body','focus_native_replay_rejected','focus_native_clear_without_source_or_debit')),'Actual original native focus press, replay rejection and resource-free clear are mandatory')
             nonce=row['controls_session'];require(str(uuid.UUID(nonce))==nonce and nonce not in controls,'Native connection control nonce must rotate across processes');controls.add(nonce)

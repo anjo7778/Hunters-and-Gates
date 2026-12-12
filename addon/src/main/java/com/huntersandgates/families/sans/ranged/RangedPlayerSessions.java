@@ -62,6 +62,13 @@ public final class RangedPlayerSessions {
                 &&p.server.getPlayerList().getPlayer(p.getUUID())==p&&p.serverLevel().getEntity(p.getUUID())==p;
     }
     private static boolean adopted(ServerPlayer p){return PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1;}
+    /** Incoming effects may inspect existing custody, never initiate migration
+     * or retire another player's family session. */
+    static boolean alreadyReady(ServerPlayer player){
+        if(player==null||!player.server.isSameThread())return false;
+        var context=ACTIVE.get(player);
+        return context!=null&&context.ready!=null&&context.ready.current(player);
+    }
     public static Optional<Ready> ready(ServerPlayer p){
         if(!physical(p)||!adopted(p)||!PowerProgression.owns(p,"sans"))return Optional.empty();
         var context=ACTIVE.get(p);

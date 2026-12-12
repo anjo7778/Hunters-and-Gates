@@ -83,11 +83,29 @@ public final class RangedCombatObservation {
         return Optional.of(new RangedCombatObservation(actor,level,session,now,range,nativeEncounterBoundary,
                 List.of(observe(focus,true)),Map.of(serverFocus,focus),1));
     }
+    /** Preceding paid-volley body hints only. Order the SAME bounded native
+     * query, then apply every original current hostility/visibility/range/
+     * encounter/work guard. Hints confer no focus or paid target permission.
+     * Object identity prevents priority transfer through a replacement UUID. */
+    static Optional<RangedCombatObservation> captureForContinuation(LivingEntity actor,double range,UUID serverFocus,
+            Predicate<LivingEntity> boundary,int limit,List<LivingEntity> precedingBodies){
+        if(precedingBodies==null||precedingBodies.size()>MAX_TARGETS||precedingBodies.stream().anyMatch(java.util.Objects::isNull))return Optional.empty();
+        if(serverFocus!=null)return captureForAction(actor,range,serverFocus,boundary,limit);
+        return capture(actor,range,null,boundary,limit,precedingBodies);
+    }
+    private static int precedingIndex(List<LivingEntity> bodies,LivingEntity candidate){
+        for(int i=0;i<bodies.size();i++)if(bodies.get(i)==candidate)return i;
+        return bodies.size();
+    }
     /** Observe only the bounded number of original targets the caller can
      * actually use. This is a verified subset, never complete threat coverage.
      * Native storage inspection, focus, hostility and LOS guards stay intact. */
     public static Optional<RangedCombatObservation> capture(LivingEntity actor,double range,UUID serverFocus,
             Predicate<LivingEntity> nativeEncounterBoundary,int targetLimit){
+        return capture(actor,range,serverFocus,nativeEncounterBoundary,targetLimit,List.of());
+    }
+    private static Optional<RangedCombatObservation> capture(LivingEntity actor,double range,UUID serverFocus,
+            Predicate<LivingEntity> nativeEncounterBoundary,int targetLimit,List<LivingEntity> precedingBodies){
         if(!(actor!=null&&actor.level() instanceof ServerLevel level)||nativeEncounterBoundary==null
                 ||targetLimit<1||targetLimit>MAX_TARGETS||!Double.isFinite(range)||range<=0||range>MAX_RANGE||!usable(actor,level))return Optional.empty();
         UUID session=PowerCombat.castSession(actor);long now=level.getGameTime();
@@ -99,7 +117,7 @@ public final class RangedCombatObservation {
         // Observing a bounded verified subset is allowed; completeness is not
         // claimed. Focus remains separately validated before crowd selection.
         for(var entity:query.entities())if(entity instanceof LivingEntity living)candidates.add(living);
-        candidates.sort(Comparator.<LivingEntity>comparingDouble(actor::distanceToSqr).thenComparing(LivingEntity::getUUID));
+        candidates.sort(Comparator.<LivingEntity>comparingInt(body->precedingIndex(precedingBodies,body)).thenComparingDouble(actor::distanceToSqr).thenComparing(LivingEntity::getUUID));
         var selected=new ArrayList<Target>();
         var originalBodies=new HashMap<UUID,LivingEntity>();
         LivingEntity focus=serverFocus!=null&&level.getEntity(serverFocus) instanceof LivingEntity living?living:null;

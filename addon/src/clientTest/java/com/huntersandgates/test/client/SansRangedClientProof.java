@@ -68,7 +68,11 @@ public final class SansRangedClientProof {
     private RangedPreferences beforeSettings;
     private Sample before,after,afterCombat;
     private Sample beforeAerial,afterAerial,actualBeforeSave;
-    private final List<Sample> nativeIdleSaveSamples=new ArrayList<>();
+    private static volatile SansRangedClientProof serializerObserver;
+    private volatile boolean observeNativeIdle;
+    private Sample nativeSerializerBefore;
+    private final Queue<NativeSerialization> nativeIdleSaveSamples=new ConcurrentLinkedQueue<>();
+    private record NativeSerialization(String originalOwner,Sample before,Sample after){}
     private float aerialHealth;
     private double aerialGroundY;
     private UUID aerialArrow;
@@ -92,6 +96,14 @@ public final class SansRangedClientProof {
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
                           double level,double job,double points,String learned,long revision,int quantity,String blasterType,boolean automaticDodge){}
 
+    public static void observeOriginalSkillSerializer(ServerPlayer player,boolean before){
+        var proof=serializerObserver;
+        if(proof==null||!proof.observeNativeIdle||!player.server.isSameThread()||!player.getUUID().equals(proof.owner))return;
+        if(before){proof.nativeSerializerBefore=proof.sample(player);return;}
+        var prior=proof.nativeSerializerBefore;proof.nativeSerializerBefore=null;if(prior==null)return;
+        require(proof.nativeIdleSaveSamples.size()<64,"Bounded actual original native formatter observations required");
+        proof.nativeIdleSaveSamples.add(new NativeSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(player)));
+    }
     public SansRangedClientProof(){
         try{
             require("true".equals(System.getenv("CI"))&&Boolean.getBoolean("huntersgates.sansRangedClient"),"Dedicated CI-only profile required");
@@ -108,6 +120,7 @@ public final class SansRangedClientProof {
             evidence.put("visual_variant",visualVariant);evidence.put("pid",ProcessHandle.current().pid());
             evidence.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
+            serializerObserver=this;
             evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid "+(titan?"Titan":"Standard")+" Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/eleven rendered images with original HUD input and paid combat display/reopen on a verified original native copy. "+(titan?"Original controlled Advanced history, not earned Titan mastery. ":"")+"Controlled vanilla visual target and arrow; no earned level, Job/trial, full integration, flight/hover or complete Sans proof.");
             NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
@@ -493,21 +506,30 @@ public final class SansRangedClientProof {
             require(afterAerial.owner().equals(beforeAerial.owner())&&afterAerial.body()==beforeAerial.body()&&afterAerial.job()==beforeAerial.job()
                     &&afterAerial.revision()==beforeAerial.revision()&&afterAerial.quantity()==1&&afterAerial.level()==beforeAerial.level()
                     &&afterAerial.points()==beforeAerial.points()&&afterAerial.learned().equals(beforeAerial.learned())&&afterAerial.blasterType().equals(beforeAerial.blasterType()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
-            evidence.put("after_aerial_native_save_baseline",afterAerial);return true;
+            evidence.put("after_aerial_native_save_baseline",afterAerial);nativeIdleSaveSamples.clear();observeNativeIdle=true;return true;
         });
-        server("observe native idle serializer before actual save",p->{
-            var current=sample(p);require(nativeIdleSaveSamples.size()<64,"Bounded actual native idle observations required");
-            nativeIdleSaveSamples.add(current);evidence.put("native_idle_before_save_samples",List.copyOf(nativeIdleSaveSamples));
+        server("observe original native serializer before actual save",p->{
+            var transactions=List.copyOf(nativeIdleSaveSamples);if(transactions.isEmpty())return false;
+            evidence.put("native_idle_before_save_samples",transactions);
+            var transaction=transactions.getLast();var current=transaction.after();
+            for(var entry:transactions){
+                var first=entry.before();var last=entry.after();
+                require(first.tick()==last.tick()&&first.body()==last.body()&&first.owner().equals(last.owner())
+                        &&first.mana()==last.mana()&&first.maximum()==last.maximum()&&first.sources()==last.sources()
+                        &&first.level()==last.level()&&first.job()==last.job()&&first.points()==last.points()
+                        &&first.revision()==last.revision()&&first.quantity()==last.quantity()&&first.blasterType().equals(last.blasterType())&&first.automaticDodge()==last.automaticDodge()
+                        &&(first.learned().equals(last.learned())||first.learned().equals("."+last.learned())),"Actual original native serializer may change only its leading sentinel");
+            }
             require(current.owner().equals(afterAerial.owner())&&current.body()==afterAerial.body()
                     &&current.mana()==afterAerial.mana()&&current.maximum()==afterAerial.maximum()&&current.sources()==afterAerial.sources()
                     &&current.level()==afterAerial.level()&&current.job()==afterAerial.job()&&current.points()==afterAerial.points()
                     &&sameNativeSkillFormatting(current.learned(),afterAerial.learned())&&current.revision()==afterAerial.revision()
                     &&current.quantity()==afterAerial.quantity()&&current.blasterType().equals(afterAerial.blasterType())&&current.automaticDodge()==afterAerial.automaticDodge(),
-                    "Native idle may change only its observed formatting sentinel, without any skill, resource or preference change");
-            // Let the ORIGINAL40tick handler run naturally, without invoking it,
-            // setting Plist, manually ticking, or changing the action-time sample.
-            if(current.tick()<afterAerial.tick()+40||current.learned().startsWith("."))return false;
-            actualBeforeSave=current;evidence.put("actual_native_before_save",current);return true;
+                    "Actual native pre-save observation cannot grant or remove skills/resources/preferences");
+            // Observe the ORIGINAL handler's actual return; no periodic client
+            // polling can miss this narrow native formatter boundary.
+            if(current.tick()<=afterAerial.tick()||current.tick()%40!=0||current.learned().startsWith(".")||p.tickCount-current.tick()>4)return false;
+            actualBeforeSave=current;observeNativeIdle=false;evidence.put("actual_native_before_save",current);evidence.put("native_before_save_poll",sample(p));return true;
         });
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual integrated server stopped",()->mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);

@@ -127,20 +127,28 @@ def native_skill_format_only(a,b):
 
 def verify_native_save_boundary(result):
     action,saved,reopened=(result[k] for k in ('after_aerial_native_save_baseline','actual_native_before_save','reopened'))
-    samples=result['native_idle_before_save_samples']
-    require(1<=len(samples)<=64 and samples[-1]==saved,'Retain bounded actual idle samples and exact real save-time baseline')
+    transactions=result['native_idle_before_save_samples'];poll=result['native_before_save_poll']
+    require(1<=len(transactions)<=64 and transactions[-1]['after']==saved,'Retain bounded actual native serializer calls and exact original return snapshot')
     previous=action['tick']
-    for sample in samples:
-        require(type(sample['tick']) is int and sample['tick']>=previous,'Actual idle observations must advance in their original body')
-        previous=sample['tick']
-        for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
-            require(sample[key]==action[key],'Native idle changed custody before save: '+key)
-        require(native_skill_format_only(sample['learned'],action['learned']),'Native idle cannot grant, remove or reorder learned skills')
-    require(saved['tick']>=action['tick']+40 and not saved['learned'].startswith('.') and reopened['tick']>=80,
-            'Original native40tick formatter must run naturally before each exact raw save comparison')
-    require(result['reopened_expected_before_save']==saved and result['reopened_actual_before_assertion']==reopened,'Keep exact real assertion/save samples')
+    for transaction in transactions:
+        require(transaction['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only the pinned original native serializer can supply this observation')
+        first,last=transaction['before'],transaction['after']
+        require(type(first['tick']) is int and first['tick']==last['tick'] and first['tick']>previous,'Record the actual same-tick original native invocation')
+        previous=last['tick']
+        for sample in (first,last):
+            for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
+                require(sample[key]==action[key],'Original native formatter changed custody: '+key)
+            require(native_skill_format_only(sample['learned'],action['learned']),'Original idle formatter cannot grant, remove or reorder learned skills')
+        require(first['learned'] in (last['learned'],'.'+last['learned']),'Pinned original serializer may only remove its one leading sentinel')
+    require(saved['tick']>action['tick'] and saved['tick']%40==0 and not saved['learned'].startswith('.') and reopened['tick']>=80,
+            'Observe the naturally scheduled original40tick native serializer, without invoking or rewriting it')
+    require(0<=poll['tick']-saved['tick']<=4,'Actual pre-disconnect poll must follow the observed native return within four ticks')
+    for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
+        require(poll[key]==saved[key],'Original pre-disconnect state changed after its native observation: '+key)
+    require(native_skill_format_only(poll['learned'],saved['learned']),'Keep original raw pre-disconnect poll without normalizing or replacing it')
+    require(result['reopened_expected_before_save']==saved and result['reopened_actual_before_assertion']==reopened,'Keep exact real assertion/native-formatter samples')
     for key in ('owner','level','job','points','learned','revision','quantity','blasterType','automaticDodge'):
-        require(saved[key]==reopened[key],'Exact raw actual native save/reopen custody changed: '+key)
+        require(saved[key]==reopened[key],'Exact raw original native save/reopen custody changed: '+key)
     require(saved['body']!=reopened['body'],'Save/reopen must create a different real original body')
     return True
 

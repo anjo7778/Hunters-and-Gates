@@ -71,6 +71,14 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     }
     /** Read-only actual debit receipts; no request or new effect authority. */
     public List<FamilyExecution.GasterDebit> continuingDebits(){return List.copyOf(debitHistory);}
+    private List<LivingEntity> precedingTargetBodies(){
+        var bodies=new ArrayList<LivingEntity>();if(volley==null)return List.of();
+        for(int i=0;i<volley.geometry().nodes().size();i++){
+            var original=volley.geometry().originalTarget(i).orElse(null);
+            if(original!=null&&bodies.stream().noneMatch(body->body==original))bodies.add(original);
+        }
+        return List.copyOf(bodies);
+    }
     private boolean continuationReady(){return execution!=null&&plan!=null&&plan.persistent()&&fundedActive()&&leaseValid()
             &&committedPlayerMana()==plan.nativePrice()&&plan.capacityActive(getUUID());}
     public boolean persistent(){return plan!=null&&plan.persistent();}
@@ -96,7 +104,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         var retained=plan.retainedCapacity(getUUID()).orElse(null);if(retained==null)return Optional.empty();
         var runtime=plan.runtime();var before=runtime.capacity().occupied();
         var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
-        var observed=RangedCombatObservation.captureForAction(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,retained.blasters())).orElse(null);
+        var observed=RangedCombatObservation.captureForContinuation(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,retained.blasters()),precedingTargetBodies()).orElse(null);
         if(observed==null)return Optional.empty();int emergency=net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW);
         var next=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,development,
                 development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,128).plan().orElse(null);
@@ -130,7 +138,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         var owner=plan.owner();var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return false;
         var upkeep=maintenance(choices);var retained=plan.retainedCapacity(getUUID()).orElse(null);if(upkeep==null||retained==null)return false;
         var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
-        var runtime=plan.runtime();var observed=RangedCombatObservation.captureForAction(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,retained.blasters())).orElse(null);
+        var runtime=plan.runtime();var observed=RangedCombatObservation.captureForContinuation(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,retained.blasters()),precedingTargetBodies()).orElse(null);
         if(observed==null)return false;
         var placement=recalling?null:switch(choices.gaster().persistence()){
             case FOLLOW->null;case STATION->new RangedBlasterGeometryPlan.Placement(stationed,false);case PURSUE->new RangedBlasterGeometryPlan.Placement(null,true);

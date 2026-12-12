@@ -36,8 +36,13 @@ final class RangedHudScreen extends Screen {
     }
     @Override public boolean mouseReleased(double mx,double my,int button){if(dragging&&button==0){dragging=false;failed=!RangedCombatHud.save(preview);return true;}return super.mouseReleased(mx,my,button);}
     @Override public void onClose(){failed=!RangedCombatHud.save(preview);if(!failed)minecraft.setScreen(parent);}
+    @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){
+        // Native Screen.render blurs its background BEFORE widgets. Draw the
+        // local preview after that pass so the card stays sharp beneath them.
+        super.renderBackground(g,mx,my,partial);RangedCombatHud.draw(g,preview,true);
+    }
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
-        RangedCombatHud.draw(g,preview,true);super.render(g,mx,my,partial);g.drawCenteredString(font,title,width/2,12,0xffdceeff);
+        super.render(g,mx,my,partial);g.drawCenteredString(font,title,width/2,12,0xffdceeff);
         g.drawCenteredString(font,RangedCombatHud.text(failed?"save_failed":"drag"),width/2,27,failed?0xffff8c8c:0xffa8bdd5);
     }
 }

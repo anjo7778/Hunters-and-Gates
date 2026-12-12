@@ -68,6 +68,11 @@ final class RangedNativeProbe {
                 new Class<?>[]{LivingEntity.class,double.class,java.util.UUID.class,java.util.function.Predicate.class,int.class},owner,range,focus,boundary,limit);
     }
     @SuppressWarnings("unchecked")
+    static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation> continuationObservation(LivingEntity owner,double range,java.util.UUID focus,java.util.function.Predicate<LivingEntity> boundary,int limit,List<LivingEntity> preceding){
+        return (java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation>)call("RangedCombatObservation","captureForContinuation",
+                new Class<?>[]{LivingEntity.class,double.class,java.util.UUID.class,java.util.function.Predicate.class,int.class,List.class},owner,range,focus,boundary,limit,preceding);
+    }
+    @SuppressWarnings("unchecked")
     static List<net.minecraft.world.phys.Vec3> evasionDirections(net.minecraft.world.phys.Vec3 incoming){
         return (List<net.minecraft.world.phys.Vec3>)call("RangedEvasionPlanning","escapeDirections",new Class<?>[]{net.minecraft.world.phys.Vec3.class},incoming);
     }

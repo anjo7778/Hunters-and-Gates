@@ -46,6 +46,50 @@ public final class RangedCombatObservationGameTests {
         }
         h.succeed();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void renewedSubsetKeepsOriginalPressureButCannotBorrowFocusVisibilityOrRights(GameTestHelper h){
+        try(var f=owner(h)){
+            var near=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(5,2,10));
+            var prior=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,14));
+            var civilian=h.spawnWithNoFreeWill(EntityType.VILLAGER,new BlockPos(12,2,12));
+            try{
+                double mana=f.state().MP;var remembered=java.util.List.<net.minecraft.world.entity.LivingEntity>of(prior);
+                var normal=RangedCombatObservation.capture(f.player,24,null,body->body==near||body==prior,1).orElseThrow();
+                h.assertTrue(normal.targets().getFirst().id().equals(near.getUUID()),"Original nearest subset is the positive control");
+                var renewed=RangedNativeProbe.continuationObservation(f.player,24,null,body->body==near||body==prior,1,remembered).orElseThrow();
+                h.assertTrue(renewed.targets().size()==1&&renewed.resolve(prior.getUUID()).orElse(null)==prior&&renewed.resolve(near.getUUID()).isEmpty(),"Only the freshly validated same preceding body receives renewal priority, without extra target entitlement");
+                h.assertTrue(RangedNativeProbe.continuationObservation(f.player,24,near.getUUID(),body->true,1,remembered).orElseThrow().resolve(near.getUUID()).orElse(null)==near,"Explicit native focus still overrides renewal hints");
+                h.assertTrue(RangedNativeProbe.continuationObservation(f.player,24,null,body->body==near,1,remembered).orElseThrow().resolve(near.getUUID()).orElse(null)==near,"Current encounter rejection cannot be bypassed by a remembered body");
+                prior.setInvisible(true);
+                h.assertTrue(RangedNativeProbe.continuationObservation(f.player,24,null,body->body==near||body==prior,1,remembered).orElseThrow().resolve(prior.getUUID()).isEmpty(),"Remembered invisible body cannot receive a new observation");prior.setInvisible(false);
+                h.setBlock(new BlockPos(8,3,11),net.minecraft.world.level.block.Blocks.STONE);
+                h.assertTrue(RangedNativeProbe.continuationObservation(f.player,24,null,body->body==near||body==prior,1,remembered).orElseThrow().resolve(prior.getUUID()).isEmpty(),"A new native wall blocks the preceding target before payment");
+                h.setBlock(new BlockPos(8,3,11),net.minecraft.world.level.block.Blocks.AIR);
+                h.assertTrue(RangedNativeProbe.continuationObservation(f.player,24,null,body->true,1,java.util.List.of(civilian)).orElseThrow().resolve(civilian.getUUID()).isEmpty(),"A hint cannot turn a protected civilian into a hostile");
+                h.assertTrue(f.state().MP==mana,"Renewal observation grants no native resources, payment or damage");
+            }finally{near.discard();prior.discard();civilian.discard();}
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void renewalHintsUseObjectIdentityAndCannotExpandOriginalBounds(GameTestHelper h){
+        try(var f=owner(h)){
+            var near=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(5,2,10));
+            var original=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,14));
+            var otherBody=EntityType.HUSK.create(h.getLevel());h.assertTrue(otherBody!=null,"Separate real native body required");
+            try{
+                otherBody.setUUID(original.getUUID());otherBody.setPos(original.position());
+                var observed=RangedNativeProbe.continuationObservation(f.player,24,null,body->body==near||body==original,1,java.util.List.of(otherBody)).orElseThrow();
+                h.assertTrue(observed.resolve(near.getUUID()).orElse(null)==near&&observed.resolve(original.getUUID()).isEmpty(),"A separate object with the same UUID cannot transfer renewal priority to the live original body");
+                h.assertTrue(RangedNativeProbe.continuationObservation(f.player,24,null,body->true,0,java.util.List.of(original)).isEmpty()
+                        &&RangedNativeProbe.continuationObservation(f.player,24,null,body->true,33,java.util.List.of(original)).isEmpty()
+                        &&RangedNativeProbe.continuationObservation(f.player,24,null,body->true,1,java.util.Collections.nCopies(33,original)).isEmpty(),"Neither target nor hint lists can exceed the original32target ceiling");
+                var outOfRange=RangedNativeProbe.continuationObservation(f.player,6,null,body->body==near||body==original,1,java.util.List.of(original)).orElseThrow();
+                h.assertTrue(outOfRange.resolve(original.getUUID()).isEmpty()&&outOfRange.resolve(near.getUUID()).orElse(null)==near,"A remembered body cannot borrow extra native range");
+            }finally{near.discard();original.discard();otherBody.discard();}
+        }
+        h.succeed();
+    }
     private static TestHunters owner(GameTestHelper h){
         var f=TestHunters.unawakened(h);
         h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Actual native awakening fixture");

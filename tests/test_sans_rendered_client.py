@@ -319,18 +319,20 @@ class ActualNativeSaveBoundaryControls(unittest.TestCase):
     """Synthetic custody parser controls only; no native save/reopen proof."""
     def fixture(self):
         action=dict(owner='same',body=1,tick=288,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Original,Other,',revision=24,quantity=1,blasterType='TITAN',automaticDodge=True)
-        saved=dict(action,tick=330,learned='Original,Other,');reopened=dict(saved,body=2,tick=81)
+        saved=dict(action,tick=320,learned='Original,Other,');reopened=dict(saved,body=2,tick=81)
         return dict(after_aerial_native_save_baseline=action,actual_native_before_save=saved,reopened=reopened,
                     reopened_expected_before_save=copy.deepcopy(saved),reopened_actual_before_assertion=copy.deepcopy(reopened),
-                    native_idle_before_save_samples=[dict(action,tick=300),saved])
+                    native_idle_before_save_samples=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=dict(action,tick=320),after=saved)],native_before_save_poll=dict(saved,tick=322))
     def reject(self,change):
         data=self.fixture();change(data)
         with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_native_save_boundary(data)
     def test_explicit_original_idle_formatter_and_exact_raw_reopen(self):self.assertTrue(rendered.verify_native_save_boundary(self.fixture()))
     def test_action_time_sample_cannot_be_relabelled_as_save_time(self):self.reject(lambda d:d.update(actual_native_before_save=d['after_aerial_native_save_baseline']))
-    def test_idle_cannot_grant_resources(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(mana=12000))
-    def test_idle_cannot_grant_skills(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(learned='.Original,Other,Grant,'))
-    def test_idle_cannot_reorder_skills(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(learned='.Other,Original,'))
+    def test_idle_cannot_grant_resources(self):self.reject(lambda d:d['native_idle_before_save_samples'][0]['before'].update(mana=12000))
+    def test_idle_cannot_grant_skills(self):self.reject(lambda d:d['native_idle_before_save_samples'][0]['before'].update(learned='.Original,Other,Grant,'))
+    def test_idle_cannot_reorder_skills(self):self.reject(lambda d:d['native_idle_before_save_samples'][0]['before'].update(learned='.Other,Original,'))
+    def test_unrelated_serializer_cannot_supply_the_original_boundary(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(originalOwner='addon.fake'))
+    def test_late_native_return_cannot_be_relabelled_as_pre_disconnect(self):self.reject(lambda d:d['native_before_save_poll'].update(tick=330))
     def test_missing_original_idle_samples(self):self.reject(lambda d:d.update(native_idle_before_save_samples=[]))
     def test_reopen_raw_format_must_be_exact(self):
         def change(d):d['reopened']['learned']='.Original,Other,';d['reopened_actual_before_assertion']=copy.deepcopy(d['reopened'])
@@ -340,8 +342,8 @@ class ActualNativeSaveBoundaryControls(unittest.TestCase):
         def change(d):d['reopened']['body']=1;d['reopened_actual_before_assertion']=copy.deepcopy(d['reopened'])
         self.reject(change)
     def test_insufficient_original_formatter_interval(self):
-        def change(d):d['actual_native_before_save']['tick']=300;d['reopened_expected_before_save']=copy.deepcopy(d['actual_native_before_save'])
+        def change(d):d['actual_native_before_save']['tick']=319;d['reopened_expected_before_save']=copy.deepcopy(d['actual_native_before_save'])
         self.reject(change)
-    def test_unbounded_observation_series(self):self.reject(lambda d:d.update(native_idle_before_save_samples=d['native_idle_before_save_samples']*33))
+    def test_unbounded_observation_series(self):self.reject(lambda d:d.update(native_idle_before_save_samples=d['native_idle_before_save_samples']*65))
 
 if __name__=='__main__':unittest.main()

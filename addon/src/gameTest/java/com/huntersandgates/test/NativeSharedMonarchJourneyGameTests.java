@@ -164,7 +164,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
-        final ChamberRetreat.Approach frostApproach=new ChamberRetreat.Approach();
+        final ChamberRetreat.Approach coveredApproach=new ChamberRetreat.Approach();
         final ChamberRetreat.BreathOpening breathOpening=new ChamberRetreat.BreathOpening();
         Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of();
         final Map<UUID,LivingEntity> broodCandidates=new LinkedHashMap<>();
@@ -468,7 +468,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                 cast(manifest);if(transformed(manifest))melee(selected);
                 if(identity.equals("destruction"))cast(MonarchTechniques.DESTRUCTION_BREATH);
                 if(identity.equals("frost")&&p.hasLineOfSight(selected))cast(MonarchTechniques.FROST_DOMAIN);
-                if(identity.equals("plague"))cast(MonarchTechniques.PLAGUE_DOMAIN);
+                if(identity.equals("plague")&&p.hasLineOfSight(selected))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
                 // Once the authored lessons are confirmed, the actor still
@@ -488,10 +488,16 @@ public final class NativeSharedMonarchJourneyGameTests {
                 }
                 // Frost replay 16643132098 completed both lessons but then
                 // stood behind cover, repeatedly spending on an unseen Cerberus.
-                if(identity.equals("frost")&&active&&selected.isAlive()&&!selected.isRemoved()){
+                // Plague replay 16644395819 also spent its final eight
+                // samples with no sight of Cerberus after both lessons.
+                if((identity.equals("frost")||identity.equals("plague"))&&active&&selected.isAlive()&&!selected.isRemoved()){
+                    if(identity.equals("plague")&&MonarchAuthorityRules.combat(kind)
+                            &&ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected))){
+                        retreat(selected,4.5,targets);return;
+                    }
                     var here=p.position();boolean blind=!p.hasLineOfSight(selected);
                     if(blind||here.subtract(selected.position()).multiply(1,0,1).lengthSqr()>=2.4*2.4)
-                        frostApproach.step(age,selected,new ChamberRetreat.Point(here.x,here.z),
+                        coveredApproach.step(age,selected,new ChamberRetreat.Point(here.x,here.z),
                                 new ChamberRetreat.Point(selected.getX(),selected.getZ()),blind,
                                 step->moveToward(here.add(step.x(),0,step.z())));
                     return;
@@ -558,7 +564,10 @@ public final class NativeSharedMonarchJourneyGameTests {
                     // A live area or pack may work from outside melee. Keep
                     // the lesson's selected target and original cast reference.
                     var nearest=targets.getFirst();
-                    if((identity.equals("void")||identity.equals("evolution"))&&MonarchAuthorityRules.combat(kind)
+                    // 16644395819 lost 43 HP waiting for Brood in contact
+                    // with five originals. Keep the actual paid lesson and
+                    // target, moving while the summoned bodies do their work.
+                    if((identity.equals("void")||identity.equals("evolution")||identity.equals("plague"))&&MonarchAuthorityRules.combat(kind)
                             &&p.distanceToSqr(nearest)<16)retreat(nearest,4.5,targets);
                     else approach(selected,5.2);
                 }

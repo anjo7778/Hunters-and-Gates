@@ -114,8 +114,16 @@ final class ChamberRetreat {
     }
 
     static Point steer(Point origin, List<Point> originals) {
-        if (originals.isEmpty() || originals.size() > 8 || origin.clearance() < 0
-                || origin.clearance() > LOOKAHEAD * 2) return null;
+        if (originals.isEmpty() || originals.size() > 8 || origin.clearance() < 0) return null;
+        // The open center normally uses a straight retreat. A group already
+        // in melee range can flank that heading even far from every wall.
+        if (origin.clearance() > LOOKAHEAD * 2) {
+            int close = 0;
+            for (Point body : originals) {
+                if (Math.hypot(body.x - origin.x, body.z - origin.z) < 2.8) close++;
+            }
+            if (close < 3) return null;
+        }
         double current = origin.nearestSquared(originals);
         double best = Double.NEGATIVE_INFINITY;
         Point chosen = null;

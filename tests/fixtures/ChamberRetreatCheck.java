@@ -121,6 +121,24 @@ public final class ChamberRetreatCheck {
                 require(towards.z()>3.726 || towards.x()<28.023);
             }
         }
+        // Plague replay 16644395819. A sidestep is available at the
+        // final recorded positions. The real native checks decide passage.
+        {
+            Point here=new Point(20.818,12.781);
+            var bodies=List.of(new Point(20.732,12.149),new Point(20.028,11.903),
+                    new Point(19.195,12.320),new Point(19.786,10.799),new Point(4.570,4.646));
+            require(ChamberRetreat.steer(here,bodies.subList(0,2))==null);
+            var away=ChamberRetreat.steer(here,bodies);
+            require(away!=null && here.along(away,.24).nearestSquared(bodies)>here.nearestSquared(bodies));
+            Point start=new Point(37284.699,36259.183), cerberus=new Point(37289.846,36264.852);
+            var planner=new ChamberRetreat.Approach();
+            var steps=new java.util.ArrayList<Point>();
+            require(planner.step(18103,cerberus,start,cerberus,true,step->steps.add(step)));
+            require(steps.size()==1);
+            Point move=steps.getFirst();
+            require(Math.abs(move.x()*(cerberus.z()-start.z())-move.z()*(cerberus.x()-start.x()))>1);
+            require(start.along(move,.24).nearestSquared(List.of(cerberus))<start.nearestSquared(List.of(cerberus)));
+        }
         // Iron Body, original 34ed03dc5 combat observation at age 4873.
         Point actor = new Point(29.939072534645387, 1.4239470510710504);
         var enemies = List.of(new Point(25.805551171295356, 2.6300490129623073),

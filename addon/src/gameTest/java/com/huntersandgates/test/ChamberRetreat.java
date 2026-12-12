@@ -34,6 +34,38 @@ final class ChamberRetreat {
         }
     }
 
+    // Preserve a chosen side across repeated blocked approaches instead of
+    // alternating in place at a corner. Only accepts the real movement
+    // predicate. True means a packet was submitted, never proof of movement.
+    static final class Approach {
+        private Object target;
+        private int side=1, lastAge=-1;
+        private Point previous;
+        private boolean submitted;
+
+        boolean step(int age,Object body,Point origin,Point goal,boolean blind,
+                     java.util.function.Predicate<Point> submit) {
+            double x=goal.x-origin.x, z=goal.z-origin.z, length=Math.hypot(x,z);
+            if(body==null||!Double.isFinite(length)||length<.2)return false;
+            if(lastAge==age)return false;
+            if(target!=body||age!=lastAge+1){side=1;previous=null;submitted=false;}
+            boolean stuck=submitted&&previous!=null&&Math.hypot(origin.x-previous.x,origin.z-previous.z)<.01;
+            previous=origin;lastAge=age;target=body;submitted=false;
+            var heading=new Point(x/length,z/length);
+            if(!blind&&!stuck&&submit.test(heading))return submitted=true;
+            // Six bounded alternatives. A failed physical check issues no packet.
+            for(int sign:new int[]{side,-side}){
+                for(int i=1;i<=3;i++){
+                    double angle=sign*i*Math.PI/4;
+                    var next=new Point(heading.x*Math.cos(angle)-heading.z*Math.sin(angle),
+                            heading.x*Math.sin(angle)+heading.z*Math.cos(angle));
+                    if(submit.test(next)){side=sign;return submitted=true;}
+                }
+            }
+            return false;
+        }
+    }
+
     /** A wall can stop the player short of four blocks even with both
      * hostiles centered and stationary. Observe consecutive real ticks,
      * never extrapolate a hit or use the sample as a targeting permission. */

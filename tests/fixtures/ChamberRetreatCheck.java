@@ -8,6 +8,27 @@ public final class ChamberRetreatCheck {
         if (!condition) throw new AssertionError("retreat invariant");
     }
     public static void main(String[] args) {
+        // Replay the last Frost ray with a synthetic corner predicate.
+        // These coordinates do not certify the native floor or visibility.
+        var approach=new ChamberRetreat.Approach();
+        var caster=new Point(36795.67736315868,36002.67451799001);
+        var boss=new Point(36788.779851509964,36008.906449266586);
+        var original=new Object();
+        var submitted=new java.util.ArrayList<Point>();
+        var attempts=new java.util.ArrayList<Point>();
+        require(approach.step(1,original,caster,boss,false,submitted::add));
+        require(!approach.step(1,original,caster,boss,false,submitted::add));
+        require(submitted.size()==1);
+        require(approach.step(2,original,caster,boss,false,submitted::add));
+        require(!submitted.get(0).equals(submitted.get(1)));
+        require(!approach.step(3,original,caster,boss,true,d->{attempts.add(d);return false;}));
+        require(attempts.size()==6&&!attempts.contains(submitted.getFirst()));
+        for(var d:attempts)require(Math.abs(Math.hypot(d.x(),d.z())-1)<1e-9);
+        require(approach.step(4,original,caster,boss,true,d->d.equals(attempts.get(3))&&submitted.add(d)));
+        require(approach.step(5,original,caster,boss,true,submitted::add));
+        require(submitted.size()==4&&submitted.get(2).equals(submitted.get(3)));
+        require(!approach.step(6,original,caster,caster,true,submitted::add));
+        require(!approach.step(7,original,caster,new Point(Double.NaN,1),false,submitted::add));
         var opening = new ChamberRetreat.BreathOpening();
         Object first = new Object(), second = new Object();
         // Horizontal displacements from original Destruction run 6dc65362.

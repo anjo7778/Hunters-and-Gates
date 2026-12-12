@@ -164,6 +164,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
+        final ChamberRetreat.Approach frostApproach=new ChamberRetreat.Approach();
         final ChamberRetreat.BreathOpening breathOpening=new ChamberRetreat.BreathOpening();
         Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of();
         final Map<UUID,LivingEntity> broodCandidates=new LinkedHashMap<>();
@@ -466,7 +467,7 @@ public final class NativeSharedMonarchJourneyGameTests {
             if(goal==null){
                 cast(manifest);if(transformed(manifest))melee(selected);
                 if(identity.equals("destruction"))cast(MonarchTechniques.DESTRUCTION_BREATH);
-                if(identity.equals("frost"))cast(MonarchTechniques.FROST_DOMAIN);
+                if(identity.equals("frost")&&p.hasLineOfSight(selected))cast(MonarchTechniques.FROST_DOMAIN);
                 if(identity.equals("plague"))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
@@ -481,6 +482,16 @@ public final class NativeSharedMonarchJourneyGameTests {
                         retreat(selected,4.5,targets);
                     else if("native_reach".equals(lastMeleeDecision)||"native_sight".equals(lastMeleeDecision))
                         approach(selected,2.4);
+                    return;
+                }
+                // Frost replay 16643132098 completed both lessons but then
+                // stood behind cover, repeatedly spending on an unseen Cerberus.
+                if(identity.equals("frost")&&active&&selected.isAlive()&&!selected.isRemoved()){
+                    var here=p.position();boolean blind=!p.hasLineOfSight(selected);
+                    if(blind||here.subtract(selected.position()).multiply(1,0,1).lengthSqr()>=2.4*2.4)
+                        frostApproach.step(age,selected,new ChamberRetreat.Point(here.x,here.z),
+                                new ChamberRetreat.Point(selected.getX(),selected.getZ()),blind,
+                                step->moveToward(here.add(step.x(),0,step.z())));
                     return;
                 }
                 // These paid forms end before their native cooldowns. Ordinary

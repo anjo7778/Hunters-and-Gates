@@ -9,7 +9,7 @@
       "branch": "development/alpha2-qualification-20261212",
       "worktree": "hg-a2-lead/Hunters-and-Gates",
       "base": "34ed03dc5a947b761a82644190fac7677c1678fa",
-      "checkpoint": "911ed493e8830cc50a29c59a8024b0f4a1185b23",
+      "checkpoint": "e83b5210bad315a9af17318073a89ae4bf654608",
       "assignment": "Alpha 2, shared APIs, integration and sequential acceptance",
       "dependencies": [
         "PR #342",
@@ -21,7 +21,9 @@
         "Original archives verified in originals.json",
         "Windows Alpha 2 repository tests 71 passed, 1 symlink error, 1 skipped. Iron Body native attempt 301e6c63 on this source, see execution notes.",
         "252e664f4 native 301e6c63 failed Divine at 5626, four returns and 75 damaging swings. No God entry.",
-        "Wall and six-mob replay checks passed. Eight shared checks passed. Full new Iron run f99387e1 is separate."
+        "Wall and six-mob replay checks passed. Eight shared checks passed. Full new Iron run f99387e1 is separate.",
+        "911ed493e Windows f99387e1 died at Divine 6390. 689058bcf Windows 193a8ff7 died at Divine 5229. 415004e2e passes the prior and reflected corner regressions. Native replay still required.",
+        "e83b5210b compiles the two-ray Destruction opening following failure 16639446149. Native sweep pending."
       ],
       "blockers": [
         "first Job",
@@ -30,32 +32,33 @@
         "earned God admission",
         "integrated full qualification"
       ],
-      "tree": "c368f67cca352bf171fce66d9d6e1998f88949da"
+      "tree": "05d4ab69213ee3dae997efedb943221284d45817"
     },
     {
       "id": "sans",
       "branch": "development/sans-ranged-redesign-20261210",
       "worktree": "sans-ranged-20261210/Hunters-and-Gates",
       "base": "df8c5654e5500e818ce938dd971cae3dc9248aab",
-      "checkpoint": "cd03f9cf049f6adbc3eca1689a979c0de83c36e1",
+      "checkpoint": "ea7b388ad5b897790f4a1371593edeaccc8afb09",
       "assignment": "Implement progression and Sans redesign (independent authoritative session)",
       "dependencies": [
         "native claim and qualified God progression"
       ],
       "tests": [
-        "Earlier df8c5654e had separate component successes and a native player death. No acceptance inferred for the newer source."
+        "Earlier df8c5654e had separate component successes and a native player death. No acceptance inferred for the newer source.",
+        "ea7b388ad reviewed. Pre-Job precision and utility eligibility differ from the integrated class-first contract. Keep the earned native gate. Separate evidence only."
       ],
       "blockers": [
         "uncommitted overlay and native client evidence require reconciliation"
       ],
-      "tree": "00cb389abeeadd7accb5f5b0cef9198d0d57132d"
+      "tree": "767ffeda39349b160b62f1036c000400d1e1946d"
     },
     {
       "id": "city",
       "branch": "preparation/alpha3-city-20261212",
       "worktree": "hg-a3-city/Hunters-and-Gates",
       "base": "333183a05aac57376dc02aeb18f50bcd95f50e30",
-      "checkpoint": "1c495e6e99f719a275423274fed77e02548106f6",
+      "checkpoint": "35e2fdd3f619d900b46a400bc1857d37a40091f3",
       "assignment": "Tellus/CityWorld geographic construction and reload",
       "dependencies": [
         "PR #331",
@@ -63,14 +66,15 @@
         "System Integration"
       ],
       "tests": [
-        "5 Java files compiled, 406 Python passes and 2 Windows skips reported by worker. Earlier native height mismatches retained."
+        "5 Java files compiled, 406 Python passes and 2 Windows skips reported by worker. Earlier native height mismatches retained.",
+        "35e2fdd3f passed 88 offline checks. Two retained world records recovered matching terrain and layout across 32 sites. Fresh physical generation and restart pending."
       ],
       "blockers": [
         "isolated preparation only",
         "combined native, rendered and persistence tests outstanding",
         "22 native tests, actual terrain generation and replay over multiple seeds, cold/warm measurements"
       ],
-      "tree": "6769e90ec2057169a55f8483b3151aebe00e7c07",
+      "tree": "9238a9c3a7264711b6688e8a7b7f3100d84f2993",
       "status": "isolated checkpoint, awaiting native qualification"
     },
     {
@@ -78,7 +82,7 @@
       "branch": "preparation/alpha3-buildings-20261212",
       "worktree": "hg-a3-buildings/Hunters-and-Gates",
       "base": "339b71f1af691598b995ab5cdcff715121b7782f",
-      "checkpoint": "3730bb2be70ec928b3a6d639df37bb611d12abe5",
+      "checkpoint": "f6292c87c4972e5c0789bc401cfde8ae01241a6f",
       "assignment": "Free licensed building intake and functional template qualification",
       "dependencies": [
         "functional registry",
@@ -86,14 +90,15 @@
         "city parcel contract"
       ],
       "tests": [
-        "Kenney City Kit Suburban CC0, 21 hashed source models and three furnished home templates. 65 offline checks, prior 5 reproduced bytewise."
+        "Kenney City Kit Suburban CC0, 21 hashed source models and three furnished home templates. 65 offline checks, prior 5 reproduced bytewise.",
+        "f6292c87c corrected the negative-coordinate desk orientation. Six furnished homes, 48 placement checks, 14 building and 57 asset tests. Zero native-qualified templates."
       ],
       "blockers": [
         "isolated preparation only",
         "combined native, rendered and persistence tests outstanding",
-        "native placement, negative-X access, employment, beds, inventories, navigation and render quality"
+        "native placement, employment, beds, inventories, navigation and render quality"
       ],
-      "tree": "78ddd98273e7bfc5704ee46d68f3ea123b68fc5d",
+      "tree": "8cf192043d4833cd00853f79d8eb291f5eca98ad",
       "status": "isolated checkpoint, awaiting native qualification"
     },
     {
@@ -101,21 +106,22 @@
       "branch": "preparation/alpha3-monsters-20261212",
       "worktree": "hg-a3-monsters/Hunters-and-Gates",
       "base": "83562e17fb9e3d9db0e40a70f3bdaa21220bad2d",
-      "checkpoint": "b249431390248a14ae5abe036f33f8fed342e288",
+      "checkpoint": "92f86ebf98b26ef6dc63bcb3c309498a36ad5480",
       "assignment": "Capability-aware monster memory and intelligence",
       "dependencies": [
         "native AI",
         "Society perception and combat"
       ],
       "tests": [
-        "817eddf77 reproduced three memory regressions and fixed them. 27 Java checks on assigned source and selected-file overlay, 26 Python checks, evidence commit b24943139."
+        "817eddf77 reproduced three memory regressions and fixed them. 27 Java checks on assigned source and selected-file overlay, 26 Python checks, evidence commit b24943139.",
+        "2ccb2a470 fixed four group warning cases. 31 Java and 26 Python checks passed, evidence at 92f86ebf9."
       ],
       "blockers": [
         "isolated preparation only",
         "combined native, rendered and persistence tests outstanding",
         "native mob perception and combat, restart, rendered and performance checks"
       ],
-      "tree": "dffec5f3c1f3bcfdf6fa00c3037cf375f521a988",
+      "tree": "5f938e27ea8ff71f9510283d2d069e8d67577994",
       "status": "isolated checkpoint, awaiting native qualification"
     },
     {
@@ -124,8 +130,8 @@
       "worktree": "hg-a2-judgment/Hunters-and-Gates",
       "branch": "development/alpha2-judgment-port-20261212",
       "base": "252e664f4969d55b275330925ca4c1ce615c1dda",
-      "checkpoint": "916408ea04690202da79134823b47493514a4923",
-      "tree": "95338ebc69e92cd22acf0ff7df09207647ead603",
+      "checkpoint": "97c2435f41f59d629f14f0b2b1c70629ca461dd3",
+      "tree": "68a581314744a5c9c7f6083fb8daab31bd4d07ca",
       "dependencies": [
         "Independent Sans session",
         "earned Judgment, original Mastery, Authority, God and native funded sources"
@@ -134,15 +140,33 @@
         "24af447b1 ranged Java 92 passed. 425 Python passed before probe correction.",
         "94f513e4b all 4 source sets, 110 ranged Java passed. Native 49 of 51 passed including 5 new motion cases.",
         "de01ca02f paid pose adaptations compiled all four source sets, 283 focused Java and 425 Python passed. No rendered proof.",
-        "916408ea0 reconciles lead and Judgment locally. 425 Sans Python passed. Alpha 2 Windows 76 passed, 1 symlink error and 1 skip."
+        "916408ea0 reconciles lead and Judgment locally. 425 Sans Python passed. Alpha 2 Windows 76 passed, 1 symlink error and 1 skip.",
+        "Linux 18f6719a8 passed all 51 native cases, both symlink controls, 283 JVM and five controlled journeys. Original melee and first Job failed.",
+        "035eb11c8 passed the three-process Windows melee check after restoring eight-frame coverage. 995b110a1 compiled, 284 JVM, 343 journey verifier tests and 14 walking tests passed. Stronger eight-tick observation awaits native verification. 58ff60c38 and 38883d7aa GameTest compilation passed.",
+        "38883d7aa Windows ab8a427f failed First Job. Last ordinary walk tick 2990, HP 1.91 and MP 350 on tick 2981, 100 paid hits. No advancement or Igris claim.",
+        "38883d7aa run 4b3a8690 passed through all eight native and enemy contact ticks in both adoption and reopening. Focused Windows GameTests passed both Frost, real tournament hit and embedded arrow in the same four-case run. Tournament remains intermittent in full runs.",
+        "97c2435f4 reserves native area quotes before discretionary shots. 345 verifier tests passed. First preparation collision retained separately.",
+        "97c2435f4 run 6abbc442-9cf2-4a58-a102-31f4e1141f10 ended in Mage death. At tick 4341 there were 137 paid hits, 996.21 damage, 1.25 HP, 240 MP and zero advancement points. The last packet reached Z 4143 at 4344 without a block collision. No reopen stage. Analyze exposure and door travel before repeating."
       ],
       "blockers": [
-        "Two required symbolic link negatives failed on Windows",
+        "Windows lacks link creation. Repeat Linux native inventory on every changed source including new embedded arrow case.",
         "Actor, perception, other technique changes, presentation and earned campaigns pending",
         "Reconcile latest independent commits before adoption"
-      ]
+      ],
+      "status": "partial port, integrated client and earned campaigns pending"
     }
   ],
   "worktrees_relative_to": "<Codex worktrees>",
-  "ci_branch": "feature/alpha2-monarch-integration-20261212-judgment-pilot"
+  "ci_branch": "feature/alpha2-monarch-integration-20261212-judgment-pilot",
+  "ci_first_run": {
+    "source": "18f6719a828b8542914b21c8e69ebc6209aa7313",
+    "tree": "20ad4c00b68d61c3e6ef9fa0e842f53081dab730",
+    "runs": {
+      "sans": 49024349154,
+      "monarch": 49024349184,
+      "alpha1": 49024349144,
+      "broad": 49024349167
+    },
+    "accepted": false
+  }
 }

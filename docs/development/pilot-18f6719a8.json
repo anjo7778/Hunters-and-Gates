@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "source": "18f6719a828b8542914b21c8e69ebc6209aa7313",
+  "scope": "Selected original CI archives, including failures. No acceptance implied.",
+  "archives": [
+    {
+      "id": 16637204639,
+      "run": 49024349154,
+      "name": "sans-ranged-unit-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 12305315,
+      "digest": "sha256:1cb01308eceaca53eb7a2f13acefee6660d5381620e46339c1b21382718c0d86"
+    },
+    {
+      "id": 16637309151,
+      "run": 49024349154,
+      "name": "sans-ranged-native-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 16604397,
+      "digest": "sha256:bcc6b641734583f64231b2470161cd6ea361fab10d7156ddee94069b185b7fcb"
+    },
+    {
+      "id": 16637454886,
+      "run": 49024349184,
+      "name": "alpha2-native-components-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 2047855,
+      "digest": "sha256:e4736cff67fa6a624754914a0b60f89e34e16f9631451625ca7b563769869769"
+    },
+    {
+      "id": 16637513925,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-native-job-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 21162274,
+      "digest": "sha256:b98e989f71b7aa6661ad4d49cfac9343978018597e54d7fc2b4f68b5a3eed4b3"
+    },
+    {
+      "id": 16637628569,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-melee-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 20386927,
+      "digest": "sha256:d68eb0e51cd346cdfeac7d05516b3de48417612342b0ade13f97613090482c53"
+    },
+    {
+      "id": 16637823011,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 20600931,
+      "digest": "sha256:1fefe3ddfa6a2a56529f4fece2358337380c63739e772a126d033e66bb7691c0"
+    },
+    {
+      "id": 16637964381,
+      "run": 49024349144,
+      "name": "alpha1-installed-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 199233,
+      "digest": "sha256:59c630457a119dd024ed10187b2708782ee284dcf10b1a7368ce06e05e00150b"
+    },
+    {
+      "id": 16638088733,
+      "run": 49024349184,
+      "name": "alpha2-shared-creation-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 50531215,
+      "digest": "sha256:835ce96135643804dbfc4415b6b197fce9615ece2c4f3f121c4987bc9ac5fc4e"
+    },
+    {
+      "id": 16638291972,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-gravity-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 20802646,
+      "digest": "sha256:8b1c4e5563ab76c4c36aceac0d50966607679f97ad919a86631bad9c77ea7b41"
+    },
+    {
+      "id": 16638297287,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-lifecycle-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 20863348,
+      "digest": "sha256:4a17080f1eecc1b8d705aab13b0bc77d1ae2f7a59d87c46cba2094dda9c6fa3a"
+    },
+    {
+      "id": 16638377157,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-advanced-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 20671365,
+      "digest": "sha256:e5f5e353636ac710cc5f3a8a6d749cdbf7109114dc0f5871e07b13a2b71f341c"
+    },
+    {
+      "id": 16638383157,
+      "run": 49024349184,
+      "name": "alpha2-native-monarch-selection-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 29469616,
+      "digest": "sha256:69bd1626f68d30f601571fd38498d97a938849468f28b8f16c0ae76daca85684"
+    },
+    {
+      "id": 16638393298,
+      "run": 49024349167,
+      "name": "huntersgates-rendered-cities-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 52442,
+      "digest": "sha256:e763ee6a50e3575ff24420d7291d6e14d4728703eb447f28aabb4e97834aa078"
+    },
+    {
+      "id": 16638488029,
+      "run": 49024349184,
+      "name": "alpha2-foundation-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 45738047,
+      "digest": "sha256:8299c56c14ece0f7376da103451b110156b5056f6ded0cbb7bcc64f5c9813888"
+    },
+    {
+      "id": 16638491446,
+      "run": 49024349144,
+      "name": "alpha1-build-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 45208377,
+      "digest": "sha256:434bee6fdc02ec4b20bde4c1088c02188593b34bc02a52b925fc12fc566bca0e"
+    },
+    {
+      "id": 16638552469,
+      "run": 49024349184,
+      "name": "alpha2-shared-iron_body-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 46624196,
+      "digest": "sha256:a7b9d4b37ae6b0419da2a59c239eb3bd56bcbd565cc8da6f4c4cb4adcde93f7c"
+    },
+    {
+      "id": 16638664386,
+      "run": 49024349184,
+      "name": "alpha2-shared-void-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 37970372,
+      "digest": "sha256:5e4f0bff984ea4da52cbdc208d30f2225838350e26371ebe3d213a18b67ef0d6"
+    },
+    {
+      "id": 16638790085,
+      "run": 49024349154,
+      "name": "sans-ranged-journey-post-job-learning-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 20512579,
+      "digest": "sha256:9009ca0ef204e19fb08cdfa84d5dd727b0512e2cf6dacf6a18df69dc70d50330"
+    },
+    {
+      "id": 16638856620,
+      "run": 49024349184,
+      "name": "alpha2-shared-evolution-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 38939060,
+      "digest": "sha256:c0f5e8f0efb9480d6041734583694df470bcfc02a5df0b6baf12f426fc5d3d90"
+    },
+    {
+      "id": 16638927550,
+      "run": 49024349144,
+      "name": "alpha1-legacy-without-society-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 41071,
+      "digest": "sha256:2aae7042512d5094d1134c122468a1110f4cb75295379c433679eb117ad6bdf8"
+    },
+    {
+      "id": 16638982139,
+      "run": 49024349167,
+      "name": "huntersgates-rendered-client-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 74072277,
+      "digest": "sha256:29cf8a46b87092113480d0f96bbe97d0e0f76e103df2865f666661344746bf83"
+    },
+    {
+      "id": 16639043254,
+      "run": 49024349167,
+      "name": "huntersgates-modern-native-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 83865,
+      "digest": "sha256:c85be1e807e97a21124064fa28423f8e93d0cb0142dcc656d5d36b0b7f24a7eb"
+    },
+    {
+      "id": 16639363175,
+      "run": 49024349144,
+      "name": "alpha1-legacy-classes-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 81971,
+      "digest": "sha256:4e62221a1f9e134ff4eecb926679d6a3f76aaa7fdb8813aeeb0ea24c652633cd"
+    },
+    {
+      "id": 16639415215,
+      "run": 49024349167,
+      "name": "currency-preserved-legacy-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 80473,
+      "digest": "sha256:719f73071e4d400abc7efdd0f8b164b1cb0546d73ad1e822c7793c5d4affa7be"
+    },
+    {
+      "id": 16639446149,
+      "run": 49024349184,
+      "name": "alpha2-shared-destruction-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 25368072,
+      "digest": "sha256:5689e47e911c318beb1c281fe378946ae22a70a4c1dc4b484d1d0517305e7087"
+    },
+    {
+      "id": 16639535196,
+      "run": 49024349167,
+      "name": "huntersgates-test-results-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 3643705,
+      "digest": "sha256:21254af564ecc606d9ec358b830617d572fc772a3dc968713cbb892be47e598d"
+    },
+    {
+      "id": 16639767033,
+      "run": 49024349184,
+      "name": "alpha2-shared-frost-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 36499533,
+      "digest": "sha256:a2fe0c17d69c6ea3c6e4fe00fb5bf386756348f5ba8eae2bb47e87592fbd0f16"
+    },
+    {
+      "id": 16639885390,
+      "run": 49024349184,
+      "name": "alpha2-shared-plague-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 49230221,
+      "digest": "sha256:61f14d9f0792fc4aae175eb91f39a5fe5b3c5035dee3941918c40bce32482f1e"
+    },
+    {
+      "id": 16640072463,
+      "run": 49024349184,
+      "name": "alpha2-native-last-judgment-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 91258143,
+      "digest": "sha256:5639323f7dc391c287ea66e29d4c09a01b220849fdd7504b2c64ded5464124dd"
+    }
+  ]
+}

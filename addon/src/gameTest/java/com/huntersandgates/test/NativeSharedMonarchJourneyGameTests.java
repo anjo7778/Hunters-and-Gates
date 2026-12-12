@@ -494,7 +494,35 @@ public final class NativeSharedMonarchJourneyGameTests {
             // native cooldown still runs. Back away until a distinct paid cast
             // actually exists; approaching cannot make that cast ready sooner.
             if(waitingForRecast(goal,prior)){retreat(targets.getFirst(),5.2,targets);return;}
-            if(goal.mechanic()==MonarchAuthorityRules.Mechanic.BEAM&&targets.size()>1){
+            if(goal.ability().equals(MonarchTechniques.DESTRUCTION_BREATH)&&targets.size()>1){
+                if(goal.castReference()>=0&&goal.sameCast())return;
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates",goal.ability())>0){
+                    retreat(targets.getFirst(),5,targets);return;
+                }
+                // 16639446149 locked onto a distant target while the nearer
+                // opponent crossed behind the caster during the 24-tick charge.
+                // Aim between rays, not world positions. Do not spend the one
+                // opening cast while either original is out of the cone.
+                var eye=p.getEyePosition();
+                var first=targets.getFirst();var second=targets.get(1);
+                var near=first.getEyePosition().subtract(eye);
+                var far=second.getEyePosition().subtract(eye);
+                var aim=near.normalize().add(far.normalize()).normalize();
+                if(near.horizontalDistanceSqr()<16||far.horizontalDistanceSqr()<16
+                        ||!com.huntersandgates.families.destruction.DestructionBreathRules.covered(near.lengthSqr(),near.dot(aim))
+                        ||!com.huntersandgates.families.destruction.DestructionBreathRules.covered(far.lengthSqr(),far.dot(aim))
+                        ||!PowerCombat.hasLoadedLineOfSight(p,first)||!PowerCombat.hasLoadedLineOfSight(p,second)){
+                    if(near.horizontalDistanceSqr()<16||far.horizontalDistanceSqr()<16)retreat(first,5,targets);
+                    else if(far.lengthSqr()>24*24)approach(second,16);
+                    else{
+                        var side=new Vec3(-near.z,0,near.x).normalize();
+                        if(side.dot(far)>0)side=side.scale(-1);
+                        if(!moveToward(p.position().add(side)))moveToward(p.position().subtract(side));
+                    }
+                    return;
+                }
+                face(eye.add(aim));
+            }else if(goal.mechanic()==MonarchAuthorityRules.Mechanic.BEAM&&targets.size()>1){
                 var center=targets.get(0).getEyePosition().add(targets.get(1).getEyePosition()).scale(.5);face(center);
             }
             if(goal.mechanic()==MonarchAuthorityRules.Mechanic.TELEPORT){

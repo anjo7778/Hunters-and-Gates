@@ -655,10 +655,14 @@ public final class NativeSansRangedJourneyServer {
             // original attacking ranged body may also receive one supplemental
             // paid shot. The04cf original escaped its crowd but then died to
             // two active archers while this exception excluded every archer.
-            // The original free basic remains available after that one input;
-            // refusals spend nothing and leave the same window available.
-            classProjectile(p,target,mobs,nearest);
-            nativeBasic(p,target,mobs);
+            // A genuinely unaffordable paid input waits for native recovery.
+            // The free basic would restart mana_refresh40 in that same tick.
+            // Re-evaluate the original paid admission on every input decision;
+            // ordinary ineligible/cooling paths retain their free fallback.
+            boolean recoveryPause=classProjectile(p,target,mobs,nearest);
+            if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
+                    s.report.get("native_job_last_paid_input_recovery_pause"));
+            else nativeBasic(p,target,mobs);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
         }
         void equipNativeBasic(ServerPlayer p){
@@ -698,8 +702,8 @@ public final class NativeSansRangedJourneyServer {
                     net.solocraft.util.FireMageSpellManager.outputStage(p),net.solocraft.util.QTEResult.MISS);
             check(nativeQuote==0,"The default native basic must retain its actual original zero mana quote");
             // Native mana_refresh 40 still delays recovery after this input.
-            // A paid spell's reserve is not an admission requirement for a
-            // zero-cost attack: low MP cannot suppress the fallback.
+            // Low MP alone does not suppress this fallback. Its caller waits
+            // only after a current eligible paid input's quote/reserve refusal.
             check(nativeBasicSlot>=1&&nativeBasicSlot<=16&&NATIVE_BASIC.equals(net.solocraft.procedures.SkillSlotHelper.getSlot(state(p),nativeBasicSlot))
                     &&HunterSkills.hasLearned(p,NATIVE_BASIC)&&net.solocraft.util.MageSpellProgression.canCastLearnedSkill(p,NATIVE_BASIC),
                     "Only the actually equipped learned native basic may enter its ordinary key handler");
@@ -780,14 +784,14 @@ public final class NativeSansRangedJourneyServer {
             }
             return selected;
         }
-        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs,
+        boolean classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs,
                 net.minecraft.world.entity.Mob nearby){
             // Pinned native LivingEntity.hurt compares invulnerableTime>10:
             // overlapping equal hits are refused and stronger hits retain
             // only their difference. Observe that original window; never
             // reset it, force damage, refund a shot or skip a native cooldown.
-            int spacing=ticks-lastClassShot;if(spacing<CLASS_SHOT_SPACING)return;
-            int observedHurtWindow=target.invulnerableTime;if(observedHurtWindow>10)return;
+            int spacing=ticks-lastClassShot;if(spacing<CLASS_SHOT_SPACING)return false;
+            int observedHurtWindow=target.invulnerableTime;if(observedHurtWindow>10)return false;
             int basicCooldown=CooldownManager.getRemainingTicks(p,NATIVE_BASIC);
             boolean opening=classCastInputs.isEmpty();
             boolean rooted=PowerOperations.controlled(target,"root"),slowed=target.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
@@ -817,9 +821,10 @@ public final class NativeSansRangedJourneyServer {
                     &&supplementPredicate(diagnostic,"native_active_attempt",net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,target));
             if(!opening&&!emergency&&!rangedSupplement){
                 observeOriginalBodyMismatch(diagnostic,original,target);
-                keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return;
+                keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return false;
             }
             var rotation=emergency||rangedSupplement?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
+            boolean recoveryPause=false;
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
                 int originalCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
@@ -828,7 +833,7 @@ public final class NativeSansRangedJourneyServer {
                 var ability=PowerCatalog.get().abilities().get(id);check(HunterSkills.hasLearned(p,ability.name()),"Ordinary class projectile must remain natively learned");
                 double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;float targetHealth=target.getHealth();
                 boolean currentRay=clearObservedClassShot(p,target,mobs),targetOwner=target.getTarget()==p;
-                if(!currentRay)return;
+                if(!currentRay)return false;
                 var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();
                 int nativeQuote=HunterMana.cost(p,nativeAbility.cost());
                 check(nativeQuote>0,"The original paid class attack must retain a positive native quote");
@@ -840,6 +845,7 @@ public final class NativeSansRangedJourneyServer {
                     var pause=new LinkedHashMap<String,Object>();pause.put("native_tick",s.server.getTickCount());pause.put("ability",id);
                     pause.put("mana",before);pause.put("native_quote",nativeQuote);pause.put("native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"));
                     pause.put("domain_budget",domain);s.report.put("native_job_last_paid_input_recovery_pause",pause);
+                    recoveryPause=true;
                     continue;
                 }
                 var receipts=new ArrayList<NativeCastCommits.Receipt>();
@@ -882,8 +888,9 @@ public final class NativeSansRangedJourneyServer {
                     proof.put("native_projectile_cooldown_before",originalCooldown);input.put("ranged_supplement",proof);
                 }
                 classCastInputs.add(input);
-                lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
+                lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return false;
             }
+            return recoveryPause;
         }
         Map<String,Object> supplementDiagnostic(UUID target,int spacing,int hurtWindow,int basicCooldown,double distance){
             var row=new LinkedHashMap<String,Object>();row.put("scope","diagnostic_only_first_original_ranged_refusal");

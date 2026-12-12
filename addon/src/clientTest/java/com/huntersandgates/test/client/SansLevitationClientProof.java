@@ -61,7 +61,7 @@ public final class SansLevitationClientProof {
             double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
             boolean onGround,boolean passenger,boolean crouching,float health,double mana,double maximum,
             double level,double job,double points,String learned,long revision,String utility,int sources,
-            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted,RangedCombatRuntime.FlightRetirement retirement,long observation){}
+            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted,RangedCombatRuntime.FlightRetirement retirement,long observation,Map<String,Object> nativeMotionContext){}
     private record Serialization(String originalOwner,Body before,Body after){}
     private record Upkeep(UUID event,UUID owner,UUID source,int nativeTick,int paid,double before,double after){}
 
@@ -110,7 +110,33 @@ public final class SansLevitationClientProof {
                 p.getGravity(),p.isNoGravity(),p.noPhysics,p.getAbilities().flying,p.mayFly(),p.isInvulnerable(),p.onGround(),p.isPassenger(),p.isShiftKeyDown(),p.getHealth(),
                 HunterMana.current(p),HunterMana.maximum(p),state.Level,state.JOB,state.SkillPoints,state.Plist,preferences.revision(),preferences.utility().name(),FamilyConstructs.count(p),
                 paid==null?null:paid.getUUID(),paid==null?null:paid.lastMotion().orElse(null),paid==null?null:paid.currentAcceptedInput().orElse(null),
-                RangedCombatRuntime.lastPersonalFlightRetirement(p).orElse(null),observationSequence=Math.incrementExact(observationSequence));
+                RangedCombatRuntime.lastPersonalFlightRetirement(p).orElse(null),observationSequence=Math.incrementExact(observationSequence),nativeMotionContext(p));
+    }
+    /** Exact native read observations only, exclusive to this isolated fixture.
+     * Never start/stop an action or alter animation, input, physics or a guard. */
+    private static Map<String,Object> nativeMotionContext(ServerPlayer p){
+        require(p.server.isSameThread(),"Native motion context belongs to its actual server thread");
+        var row=new LinkedHashMap<String,Object>();row.put("native_tick",p.server.getTickCount());row.put("body",System.identityHashCode(p));
+        if(net.neoforged.fml.ModList.get().isLoaded("parcool")){
+            var ability=com.alrex.parcool.common.attachment.common.Parkourability.get(p);var actions=new ArrayList<String>();
+            if(ability!=null)for(var action:ability.getList())if(action.isDoing()){
+                require(actions.size()<64,"Bounded actual native parkour action observations required");actions.add(action.getClass().getName());
+            }
+            row.put("original_active_parkour_actions",List.copyOf(actions));
+        }
+        if(net.neoforged.fml.ModList.get().isLoaded("epicfight")){
+            var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(p);
+            if(patch!=null){
+                var state=patch.getEntityState();row.put("epicfight_vanilla_mode",patch.isVanillaMode());row.put("epicfight_stunned",patch.isStunned());row.put("epicfight_holding",patch.isHoldingAny());
+                row.put("epicfight_attacking",state.attacking());row.put("epicfight_inaction",state.inaction());row.put("epicfight_hurt",state.hurt());row.put("epicfight_knock_down",state.knockDown());row.put("epicfight_can_use_skill",state.canUseSkill());
+                var player=patch.getServerAnimator().getPlayerFor(null);
+                if(player!=null&&player.getAnimation()!=null){
+                    var animation=player.getAnimation().get();row.put("original_epicfight_animation_class",animation.getClass().getName());
+                    String nativeText=String.valueOf(animation);row.put("original_epicfight_animation_text",nativeText.substring(0,Math.min(256,nativeText.length())));row.put("original_epicfight_elapsed",player.getElapsedTime());
+                }
+            }
+        }
+        return Collections.unmodifiableMap(row);
     }
     private static void physics(Body b){require(b.gravity()>0&&b.gravity()<=1&&!b.noGravity()&&!b.noPhysics()&&!b.flying()&&!b.mayFly()&&!b.invulnerable()&&!b.passenger(),"Ordinary original gravity/collision/flight/damage and unmounted body required");}
     private void arm(ServerPlayer p){

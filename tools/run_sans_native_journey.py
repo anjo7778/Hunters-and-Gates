@@ -424,8 +424,11 @@ def verify_native_job_results(output,host):
         require(row.get('native_job_live_enemy_scan_limit')==64 and row.get('native_job_cumulative_enemy_record_limit')==256,
                 'Keep the original64 live scan while bounding the separate cumulative two-phase native identity record')
         if stage=='adopted':
-            require(row.get('native_job_input_strategy')=='paid_opening_observed_emergency_control_then_free_native_basic'
+            require(row.get('native_job_input_strategy')=='paid_opening_melee_control_once_per_attacking_ranged_then_free_native_basic'
                     and row.get('native_job_projectile_budget_controller')=='original_ready_effective_domain_quote'
+                    and row.get('native_job_ranged_supplement_controller')=='one_paid_input_per_original_attacking_ranged_body'
+                    and type(row.get('native_job_ranged_supplement_limit_per_body'))is int and row['native_job_ranged_supplement_limit_per_body']==1
+                    and type(row.get('native_job_ranged_supplement_maximum_distance'))is int and row['native_job_ranged_supplement_maximum_distance']==18
                     and row.get('native_job_retreat_controller')=='current_supported_continuous_tangent',
                     'The ordinary-input strategy candidate must retain explicit original resource and movement owners')
             require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
@@ -536,7 +539,7 @@ def verify_native_job_results(output,host):
                             'A low-health local frontline choice cannot be replaced by a fresh distant body')
                 previous_focus_tick=choice['native_tick']
             casts=row['native_job_original_class_cast_inputs'];require(row.get('native_job_class_shot_spacing')==12 and 0<len(casts)<=512,'Bounded original paid projectile timing required')
-            prior_tick=None;native_receipts=set()
+            prior_tick=None;native_receipts=set();ranged_supplement_targets=set()
             for cast in casts:
                 require(type(cast['native_basic_cooldown_before'])is int and cast['native_basic_cooldown_before']>=0
                         and (cast['input_reason']=='opening_paid_control' and prior_tick is None
@@ -544,8 +547,11 @@ def verify_native_job_results(output,host):
                              or cast['input_reason']=='observed_close_uncontrolled_melee' and prior_tick is not None
                              and cast['target_native_ranged']is False and cast['target_native_target_owner']is True
                              and 0<=cast['target_distance_squared']<16 and cast['target_native_rooted']is False
-                             and cast['target_native_slowed']is False and cast['ability']in('ice_1','wind_1','earth_1')),
-                        'After one paid opening, only a currently close uncontrolled native melee attacker may take the free basic input window')
+                             and cast['target_native_slowed']is False and cast['ability']in('ice_1','wind_1','earth_1')
+                             or cast['input_reason']=='observed_attacking_ranged_once' and prior_tick is not None
+                             and cast['target_native_ranged']is True and cast['target_native_target_owner']is True
+                             and 0<=cast['target_distance_squared']<=18*18 and cast['ability']in('ice_1','wind_1','earth_1')),
+                        'After one paid opening, only current close uncontrolled melee or one current original attacking ranged body may take the free basic window')
                 require(type(cast['native_tick'])is int and cast['native_tick']>0 and (prior_tick is None or cast['native_tick']-prior_tick>=12)
                         and cast['ability']in('ice_1','earth_1','wind_1','fire_1') and cast['target']in enemies
                         and type(cast['target_native_invulnerable_time'])is int and 0<=cast['target_native_invulnerable_time']<=10
@@ -587,6 +593,27 @@ def verify_native_job_results(output,host):
                         and cast['target_native_ranged']==preceding[-1]['target_native_ranged']
                         and isinstance(cast['target_health'],(int,float))and math.isfinite(cast['target_health'])and cast['target_health']>0,
                         'Paid input must aim at its current original visible living focus, independently of ordinary movement')
+                if cast['input_reason']=='observed_attacking_ranged_once':
+                    proof=cast.get('ranged_supplement')
+                    require(type(proof)is dict and set(proof)=={'original_target','original_actor','original_world','first_observed_tick',
+                            'same_original_body_actor_world','current_loaded_original_body','native_active_attempt','previous_supplements',
+                            'supplements_after','maximum_per_original_body','maximum_distance','native_projectile_cooldown_before'},
+                            'A supplemental ranged input needs its bounded original physical-body and native-attempt observation')
+                    first_focus=min(choice['native_tick']for choice in focus if choice['target']==cast['target'])
+                    require(proof['original_target']==cast['target']and proof['original_actor']==row['owner']
+                            and proof['original_world']==budget['world']and type(proof['first_observed_tick'])is int
+                            and 0<proof['first_observed_tick']<=first_focus<=cast['native_tick']
+                            and all(proof[k]is True for k in('same_original_body_actor_world','current_loaded_original_body','native_active_attempt')),
+                            'UUID/tag agreement alone cannot replace the same original live body, actor, world and current native attempt')
+                    require(all(type(proof[k])is int for k in('previous_supplements','supplements_after','maximum_per_original_body',
+                                'maximum_distance','native_projectile_cooldown_before'))
+                            and proof['previous_supplements']==0 and proof['supplements_after']==proof['maximum_per_original_body']==1
+                            and proof['maximum_distance']==18 and proof['native_projectile_cooldown_before']==0
+                            and cast['target']not in ranged_supplement_targets,
+                            'One genuine paid supplement per original ranged body cannot reset after focus, LOS or cooldown changes')
+                    ranged_supplement_targets.add(cast['target'])
+                else:
+                    require('ranged_supplement'not in cast,'Opening and original melee reasons cannot carry a hidden ranged supplement')
                 prior_tick=cast['native_tick']
             basics=row['native_job_original_basic_inputs'];require(0<len(basics)<=512,'Bounded original unpaid native basic inputs must be distinct from paid addon receipts')
             for basic in basics:

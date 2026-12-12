@@ -329,7 +329,9 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'position_before':{'x':4124.5,'y':98,'z':4108.1},'position_after':{'x':4124.5,'y':98,'z':4108.1},
                            'mining_active_after':False,'doorway_active_after':False}],
                        native_job_live_enemy_scan_limit=64,native_job_cumulative_enemy_record_limit=256,native_job_class_shot_spacing=12,
-                       native_job_input_strategy='paid_opening_observed_emergency_control_then_free_native_basic',
+                       native_job_input_strategy='paid_opening_melee_control_once_per_attacking_ranged_then_free_native_basic',
+                       native_job_ranged_supplement_controller='one_paid_input_per_original_attacking_ranged_body',
+                       native_job_ranged_supplement_limit_per_body=1,native_job_ranged_supplement_maximum_distance=18,
                        native_job_projectile_budget_controller='original_ready_effective_domain_quote',native_job_retreat_controller='current_supported_continuous_tangent',
                        native_job_crowd_escape_controller='original_supported_input_increases_observed_clearance',
                        native_job_crowd_passage_controller='null_greedy_fixed_floor_eight_tick_native_prefix',native_job_crowd_passage_inputs=[],
@@ -561,6 +563,74 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_paid_emergency_fire_immune_domain_reserve_remains_exact(self):
         cast=self.emergency_control();cast['domain_budget'].update(ability='ice_2',observedFireImmune=True)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def ranged_supplement(self):
+        row=self.rows['adopted'];cast=deepcopy(row['native_job_original_class_cast_inputs'][0])
+        cast.update(native_tick=112,input_reason='observed_attacking_ranged_once',ability='wind_1',
+                    target_distance_squared=121,native_receipt=str(__import__('uuid').UUID(int=504)),
+                    mana_before=1000,mana_after=560,native_quote=440,receipt_paid=440)
+        cast['domain_budget'].update(ability='fire_2',originalRotation=1,worldTick=112,priorPaidUntil=210,ready=False,reserve=0)
+        cast['ranged_supplement']={'original_target':cast['target'],'original_actor':row['owner'],
+                'original_world':cast['domain_budget']['world'],'first_observed_tick':86,
+                'same_original_body_actor_world':True,'current_loaded_original_body':True,'native_active_attempt':True,
+                'previous_supplements':0,'supplements_after':1,'maximum_per_original_body':1,'maximum_distance':18,
+                'native_projectile_cooldown_before':0}
+        row['native_job_original_class_cast_inputs'].append(cast);return cast
+    def test_one_observed_attacking_ranged_body_can_receive_a_genuine_paid_supplement(self):
+        self.ranged_supplement();self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_ranged_supplement_keeps_the_existing_eighteen_block_boundary(self):
+        self.ranged_supplement()['target_distance_squared']=18*18
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_ranged_supplement_cannot_target_a_nonattacking_body(self):self.ranged_supplement()['target_native_target_owner']=False;self.rejected()
+    def test_ranged_supplement_cannot_relabel_a_melee_body(self):self.ranged_supplement()['target_native_ranged']=False;self.rejected()
+    def test_ranged_supplement_cannot_widen_the_original_combat_radius(self):self.ranged_supplement()['target_distance_squared']=324.001;self.rejected()
+    def test_ranged_supplement_cannot_shoot_through_an_original_intercepting_body(self):
+        self.ranged_supplement()['target_first_observed_body']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_matching_uuid_cannot_replace_the_original_body_reference(self):
+        self.ranged_supplement()['ranged_supplement']['same_original_body_actor_world']=False;self.rejected()
+    def test_ranged_supplement_requires_the_original_loaded_body(self):
+        self.ranged_supplement()['ranged_supplement']['current_loaded_original_body']=False;self.rejected()
+    def test_ranged_supplement_requires_the_current_native_attempt(self):
+        self.ranged_supplement()['ranged_supplement']['native_active_attempt']=False;self.rejected()
+    def test_ranged_supplement_cannot_copy_another_actor_or_world(self):
+        for key,value in [('original_actor',str(__import__('uuid').UUID(int=999))),('original_world','minecraft:overworld')]:
+            with self.subTest(key=key):
+                cast=self.ranged_supplement();cast['ranged_supplement'][key]=value;self.rejected()
+                self.rows['adopted']['native_job_original_class_cast_inputs'].pop()
+    def test_ranged_supplement_cannot_invent_its_first_body_after_original_focus(self):
+        self.ranged_supplement()['ranged_supplement']['first_observed_tick']=88;self.rejected()
+    def test_ranged_supplement_cannot_spend_an_active_native_projectile_cooldown(self):
+        self.ranged_supplement()['ranged_supplement']['native_projectile_cooldown_before']=1;self.rejected()
+    def test_ranged_supplement_keeps_the_original_native_hurt_window(self):self.ranged_supplement()['target_native_invulnerable_time']=11;self.rejected()
+    def test_ranged_supplement_keeps_the_original_shared_input_spacing(self):self.ranged_supplement()['native_tick']=111;self.rejected()
+    def test_ranged_supplement_cannot_invent_a_free_paid_receipt(self):
+        self.ranged_supplement().update(native_quote=0,receipt_paid=0,mana_after=1000);self.rejected()
+    def test_ranged_supplement_cannot_spend_the_ready_original_domain_quote(self):
+        cast=self.ranged_supplement();cast.update(native_tick=330,mana_before=500,mana_after=60)
+        cast['domain_budget'].update(ability='ice_2',originalRotation=0,worldTick=330,priorPaidUntil=330,ready=True,reserve=440)
+        self.rejected()
+    def test_ranged_supplement_cannot_repeat_after_the_native_cooldown(self):
+        first=self.ranged_supplement();repeat=deepcopy(first)
+        repeat.update(native_tick=224,native_receipt=str(__import__('uuid').UUID(int=505)))
+        repeat['domain_budget'].update(ability='ice_2',originalRotation=0,worldTick=224,priorPaidUntil=330,nativeCooldown=26)
+        self.rows['adopted']['native_job_original_class_cast_inputs'].append(repeat);self.rejected()
+    def test_each_distinct_original_attacking_ranged_body_keeps_its_own_single_supplement(self):
+        first=self.ranged_supplement();row=self.rows['adopted'];other=str(__import__('uuid').UUID(int=999))
+        row['native_job_original_enemy_ids'].append(other)
+        focus=deepcopy(row['native_job_original_focus_inputs'][-1]);focus.update(native_tick=200,target=other,
+                target_first_observed_body=other,previous=first['target'],previous_native_ranged=True)
+        row['native_job_original_focus_inputs'].append(focus)
+        second=deepcopy(first);second.update(native_tick=224,target=other,target_first_observed_body=other,
+                native_receipt=str(__import__('uuid').UUID(int=505)))
+        second['domain_budget'].update(ability='ice_2',originalRotation=0,worldTick=224,priorPaidUntil=330,nativeCooldown=26)
+        second['ranged_supplement'].update(original_target=other,first_observed_tick=199)
+        row['native_job_original_class_cast_inputs'].append(second)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_ranged_supplement_cannot_change_its_one_body_limit(self):
+        self.ranged_supplement()['ranged_supplement']['maximum_per_original_body']=2;self.rejected()
+    def test_original_melee_reason_cannot_borrow_the_new_ranged_exception(self):
+        self.ranged_supplement()['input_reason']='observed_close_uncontrolled_melee';self.rejected()
+    def test_old_implicit_ranged_exclusion_is_not_current_policy_evidence(self):
+        self.rows['adopted']['native_job_input_strategy']='paid_opening_observed_emergency_control_then_free_native_basic';self.rejected()
     def test_native_basic_can_reuse_its_original_existing_slot(self):
         setup=self.rows['adopted']['native_job_basic_slot_setup'];setup['slots_before'][0]='Flame Weaving';setup['already_equipped']=True
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])

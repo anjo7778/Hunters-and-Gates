@@ -52,7 +52,7 @@ public final class NativeLastJudgmentAscensionGameTests {
             NativeLastJudgmentVerdictProbe verdict;NativeLastJudgmentAscensionProbe ascension;
             public boolean tick(){
                 if(verdict==null){if(!complete.tick())return false;complete.finishObservation();verdict=new NativeLastJudgmentVerdictProbe(helper,f);}
-                if(ascension==null){if(!verdict.tick())return false;verdict.close();ascension=new NativeLastJudgmentAscensionProbe(helper,f);}
+                if(ascension==null){if(!verdict.tick())return false;verdict.close();ascension=new NativeLastJudgmentAscensionProbe(helper,f,verdict);}
                 return ascension.tick();
             }
             public void close(){try{if(ascension!=null)ascension.close();}finally{try{if(verdict!=null)verdict.close();}finally{complete.close();}}}

@@ -24,6 +24,31 @@ public final class MonarchAuthorityRules {
     }
     private static Goal g(String name,String ability,Mechanic kind){return new Goal(name,ability,kind,1,-1,false,-1,false,600);}
     private MonarchAuthorityRules(){}
+    /** Pure timing facts from the session's private original damage/death maps.
+     * These values cannot supply a native witness or publish an award. */
+    record DeathTick(UUID original,Object body,Object trackedBody,Object deathBody,Object hitTarget,
+                     Object damageSource,Object deathSource,
+                     com.huntersandgates.policy.MonarchAuthorityJourney.Paid hit,
+                     com.huntersandgates.policy.MonarchAuthorityJourney.Paid fatal,
+                     long at,int nativeTick,int damageTick,boolean lethal,boolean canceled,boolean alive,boolean removed) {}
+    static boolean sameFatalOutcome(com.huntersandgates.policy.MonarchAuthorityJourney.Paid hit,
+                                    com.huntersandgates.policy.MonarchAuthorityJourney.Paid fatal){
+        return hit!=null&&fatal!=null&&!hit.fatal()&&fatal.fatal()&&hit.mana()>0
+                &&hit.event().equals(fatal.event())&&hit.target().equals(fatal.target())&&hit.cast().equals(fatal.cast())
+                &&hit.ability().equals(fatal.ability())&&hit.mechanic()==fatal.mechanic()
+                &&hit.magnitude()==fatal.magnitude()&&hit.mana()==fatal.mana()&&hit.at()==fatal.at();
+    }
+    static boolean waitingForDeathTick(DeathTick death,long now,int nativeTick,long armedAt){
+        // The required next tick must still fit inside the original encounter bound.
+        return death!=null&&armedAt>=0&&now>=armedAt&&now-armedAt<MAX_TICKS
+                &&nativeTick>=0&&death.at()==now&&death.nativeTick()==nativeTick&&death.damageTick()==nativeTick
+                &&death.original()!=null&&death.body()!=null&&death.body()==death.trackedBody()
+                &&death.body()==death.deathBody()&&death.body()==death.hitTarget()
+                &&death.damageSource()!=null&&death.damageSource()==death.deathSource()
+                &&death.lethal()&&!death.canceled()&&!death.alive()&&!death.removed()
+                &&sameFatalOutcome(death.hit(),death.fatal())&&death.hit().target().equals(death.original())
+                &&death.hit().at()==death.at();
+    }
     public static List<Goal> goals(String monarch,Kind stage){
         if(!IDENTITIES.contains(monarch)||stage==null||stage==Kind.ATTUNEMENT)return List.of();
         boolean partial=stage==Kind.PARTIAL||stage==Kind.DISCOVERY;

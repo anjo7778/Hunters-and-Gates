@@ -449,7 +449,11 @@ public final class NativeSharedMonarchJourneyGameTests {
                 case CONTROL->{cast(manifest);if(transformed(manifest))melee(selected);approach(selected,2.2);}
                 case REPAIR->approach(selected,2.2);
                 case DOMAIN,INFECTION,INFECTION_SPREAD,SUMMON_ASSIST->approach(selected,5.2);
-                case BEAM->approach(selected,8);
+                case BEAM->{
+                    // Breath fixes its direction but follows the actor. Withhold approach inputs
+                    // through its two same-cast cone lessons; the next lesson resumes normal movement.
+                    if(!identity.equals("destruction")||!goal.ability().equals(MonarchTechniques.DESTRUCTION_BREATH))approach(selected,8);
+                }
                 case TELEPORT,HIT->{}
             }
         }
@@ -623,12 +627,34 @@ public final class NativeSharedMonarchJourneyGameTests {
             row.put("world",level.dimension().location().toString());row.put("position",List.of(body.getX(),body.getY(),body.getZ()));
             row.put("chunk",List.of(body.chunkPosition().x,body.chunkPosition().z));row.put("body_ticks",body.tickCount);
             row.put("entity_ticking",level.isPositionEntityTicking(body.blockPosition()));
+            // Component diagnostics distinguish the two original ticking
+            // predicates. Read existing holders/futures only; never request,
+            // promote, schedule, or force a chunk for an observed body.
+            var chunkMap=level.getChunkSource().chunkMap;
+            row.put("entity_visibility_ticking",level.isNaturalSpawningAllowed(body.blockPosition()));
+            row.put("distance_manager_entity_ticking",chunkMap.getDistanceManager().inEntityTickingRange(body.chunkPosition().toLong()));
+            var holder=chunkMap.getVisibleChunkIfPresent(body.chunkPosition().toLong());
+            var chunk=new LinkedHashMap<String,Object>();chunk.put("present",holder!=null);
+            if(holder!=null){
+                chunk.put("ticket_level",holder.getTicketLevel());
+                chunk.put("full_future",observeChunkFuture(holder.getFullChunkFuture()));
+                chunk.put("block_ticking_future",observeChunkFuture(holder.getTickingChunkFuture()));
+                chunk.put("entity_ticking_future",observeChunkFuture(holder.getEntityTickingChunkFuture()));
+            }
+            row.put("existing_chunk_holder",chunk);
             row.put("full_chunk_present",level.getChunkSource().getChunkNow(body.chunkPosition().x,body.chunkPosition().z)!=null);
             row.put("tracked_exact_body",level.getEntity(body.getUUID())==body);row.put("alive",body.isAlive());row.put("removed",body.isRemoved());
             row.put("health",body.getHealth());row.put("absorption",body.getAbsorptionAmount());
             row.put("hurt_time",body.hurtTime);row.put("invulnerable_time",body.invulnerableTime);
             row.put("native_no_ai",body instanceof Mob mob&&mob.isNoAi());row.put("no_physics",body.noPhysics);
             row.put("distance_squared_to_actor",body.distanceToSqr(p));return row;
+        }
+        private static String observeChunkFuture(java.util.concurrent.CompletableFuture<? extends net.minecraft.server.level.ChunkResult<?>> future){
+            if(!future.isDone())return "pending";
+            if(future.isCancelled())return "cancelled";
+            if(future.isCompletedExceptionally())return "exceptional";
+            var result=future.getNow(null);
+            return result==null?"no_result":result.isSuccess()?"success":"unloaded";
         }
         /** Passive original notifications only. Tags identify candidates, not
          * a paid lease. Remember exact bodies so their later removal remains

@@ -382,6 +382,10 @@ public final class NativeSansRangedJourneyServer {
         final Scenario s;final List<Map<String,Object>> trace=new ArrayList<>();
         int ticks,entryAt,trialAt,claimAt,sequence;boolean entered,questComplete,ordinaryControlsStarted;
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
+        record OriginalJobBody(net.minecraft.world.entity.Mob body,ServerPlayer actor,
+                net.minecraft.server.level.ServerLevel level,int firstObservedTick){}
+        final Map<UUID,OriginalJobBody> originalJobBodies=new HashMap<>();
+        final Set<UUID> rangedSupplementTargets=new HashSet<>();
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
         NativeJobDamageProbe damage;
         net.minecraft.server.level.ServerLevel watchedWorld;UUID watchedSession;
@@ -423,7 +427,10 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_original_domain_inputs",domainInputs);
             s.report.put("native_job_live_enemy_scan_limit",LIVE_ENEMY_LIMIT);s.report.put("native_job_cumulative_enemy_record_limit",ORIGINAL_ENEMY_RECORD_LIMIT);
             s.report.put("native_job_class_shot_spacing",CLASS_SHOT_SPACING);
-            s.report.put("native_job_input_strategy","paid_opening_observed_emergency_control_then_free_native_basic");
+            s.report.put("native_job_input_strategy","paid_opening_melee_control_once_per_attacking_ranged_then_free_native_basic");
+            s.report.put("native_job_ranged_supplement_controller","one_paid_input_per_original_attacking_ranged_body");
+            s.report.put("native_job_ranged_supplement_limit_per_body",1);
+            s.report.put("native_job_ranged_supplement_maximum_distance",18);
             s.report.put("native_job_projectile_budget_controller","original_ready_effective_domain_quote");
             s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_crowd_escape_controller","original_supported_input_increases_observed_clearance");
@@ -590,7 +597,14 @@ public final class NativeSansRangedJourneyServer {
                     &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,m)&&!(m instanceof net.solocraft.entity.Portal12Entity)
                     &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.SpawnerPortalEntity)
                     &&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
-            check(mobs.size()<=LIVE_ENEMY_LIMIT,"Original native quest observation remains bounded");mobs.forEach(m->nativeEnemies.add(m.getUUID()));
+            check(mobs.size()<=LIVE_ENEMY_LIMIT,"Original native quest observation remains bounded");
+            for(var mob:mobs){
+                nativeEnemies.add(mob.getUUID());
+                // Retain the actual body, actor and world from the original
+                // native active-attempt scan. A copied UUID/tag or replacement
+                // body cannot replace this first physical observation.
+                originalJobBodies.computeIfAbsent(mob.getUUID(),ignored->new OriginalJobBody(mob,p,p.serverLevel(),s.server.getTickCount()));
+            }
             // The pinned original template owns55 knights+Igris before the
             // separate50-kill advancement phase. Keep the original64 live
             // scan guard; cumulative identity history has its own finite cap.
@@ -617,8 +631,11 @@ public final class NativeSansRangedJourneyServer {
             // unchanged12-tick input spacing. A paid fallback after that basic
             // was unreachable. Give an actually close, unrooted, unslowed
             // melee attacker one normal paid control opportunity first. Every
-            // other shot remains the original free native basic; refusals
-            // spend nothing and leave that same input window available.
+            // original attacking ranged body may also receive one supplemental
+            // paid shot. The04cf original escaped its crowd but then died to
+            // two active archers while this exception excluded every archer.
+            // The original free basic remains available after that one input;
+            // refusals spend nothing and leave the same window available.
             classProjectile(p,target,mobs,nearest);
             nativeBasic(p,target,mobs);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
@@ -755,11 +772,19 @@ public final class NativeSansRangedJourneyServer {
             double distance=p.distanceToSqr(target);
             boolean emergency=!(target instanceof net.minecraft.world.entity.monster.RangedAttackMob)&&target.getTarget()==p
                     &&distance<16&&!rooted&&!slowed;
-            if(!opening&&!emergency)return;
-            var rotation=emergency?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
+            var original=originalJobBodies.get(target.getUUID());
+            boolean rangedSupplement=!opening&&target instanceof net.minecraft.world.entity.monster.RangedAttackMob
+                    &&target.getTarget()==p&&distance<=18*18&&!rangedSupplementTargets.contains(target.getUUID())
+                    &&original!=null&&original.body()==target&&original.actor()==p&&original.level()==p.serverLevel()
+                    &&target.level()==original.level()&&original.level().getEntity(target.getUUID())==target
+                    &&target.isAlive()&&!target.isRemoved()&&mobs.stream().anyMatch(body->body==target)
+                    &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,target);
+            if(!opening&&!emergency&&!rangedSupplement)return;
+            var rotation=emergency||rangedSupplement?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
-                if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)continue;
+                int originalCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
+                if(originalCooldown>0)continue;
                 if(id.equals("fire_1")&&target.fireImmune())continue;
                 var ability=PowerCatalog.get().abilities().get(id);check(HunterSkills.hasLearned(p,ability.name()),"Ordinary class projectile must remain natively learned");
                 double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;float targetHealth=target.getHealth();
@@ -796,11 +821,19 @@ public final class NativeSansRangedJourneyServer {
                 input.put("target_first_observed_body",target.getUUID());input.put("native_quote",nativeQuote);input.put("native_receipt",receipts.getFirst().eventId());
                 input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
                 input.put("domain_budget",domain);
-                input.put("input_reason",opening?"opening_paid_control":"observed_close_uncontrolled_melee");
+                input.put("input_reason",opening?"opening_paid_control":rangedSupplement?"observed_attacking_ranged_once":"observed_close_uncontrolled_melee");
                 input.put("target_distance_squared",distance);input.put("target_native_rooted",rooted);input.put("target_native_slowed",slowed);
                 input.put("target_native_fire_immune",target.fireImmune());
                 input.put("native_basic_cooldown_before",basicCooldown);
                 check(after>=domain.reserve(),"An optional ordinary projectile cannot spend the current ready domain's original native quote");
+                if(rangedSupplement){
+                    check(rangedSupplementTargets.add(target.getUUID()),"An original ranged body cannot receive a second supplemental paid input");
+                    var proof=new LinkedHashMap<String,Object>();proof.put("original_target",target.getUUID());proof.put("original_actor",original.actor().getUUID());
+                    proof.put("original_world",original.level().dimension().location().toString());proof.put("first_observed_tick",original.firstObservedTick());
+                    proof.put("same_original_body_actor_world",true);proof.put("current_loaded_original_body",true);proof.put("native_active_attempt",true);
+                    proof.put("previous_supplements",0);proof.put("supplements_after",1);proof.put("maximum_per_original_body",1);proof.put("maximum_distance",18);
+                    proof.put("native_projectile_cooldown_before",originalCooldown);input.put("ranged_supplement",proof);
+                }
                 classCastInputs.add(input);
                 lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
             }

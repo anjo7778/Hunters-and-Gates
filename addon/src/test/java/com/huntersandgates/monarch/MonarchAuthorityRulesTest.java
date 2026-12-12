@@ -132,6 +132,95 @@ final class MonarchAuthorityRulesTest {
         }
     }
 
+    @Test void originalPaidDeathMayWaitOnlyForItsFirstNativeConfirmationTick() {
+        var facts=new DeathFacts();
+        assertTrue(MonarchAuthorityRules.waitingForDeathTick(facts.read(),facts.at,facts.tick,ARMED));
+        assertThrows(IllegalArgumentException.class,()->new MonarchAuthorityJourney.Defeat(
+                facts.original,id(803),facts.hit.event(),facts.at,facts.at),
+                "The existing durable defeat still rejects the killing tick");
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(facts.read(),facts.at+1,facts.tick+1,ARMED),
+                "The following tick must confirm through the original owner or fail; it cannot wait again");
+        assertDoesNotThrow(()->new MonarchAuthorityJourney.Defeat(
+                facts.original,id(803),facts.hit.event(),facts.at,facts.at+1));
+    }
+
+    @Test void absentUnpaidOrUnconfirmedFatalFactsCannotDelayRefusal() {
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(null,2_000,80,ARMED));
+        refusesDeathWait(f->f.hit=null);refusesDeathWait(f->f.fatal=null);
+        refusesDeathWait(f->f.fatal=f.hit);
+        refusesDeathWait(f->f.lethal=false);
+        assertThrows(IllegalArgumentException.class,()->new Paid(id(801),id(700),id(802),
+                PLAGUE_MANIFESTATION,TRANSFORMATION,4,0,2_000,true),
+                "A zero-payment record is not even a valid immutable paid fact");
+    }
+
+    @Test void equalIdentifiersCannotReplaceOriginalBodyOrNativeDamageSource() {
+        var facts=new DeathFacts();var replacement=new BodyMark(facts.original);
+        assertEquals(facts.body,replacement);assertNotSame(facts.body,replacement);
+        refusesDeathWait(f->f.trackedBody=new BodyMark(f.original));
+        refusesDeathWait(f->f.deathBody=new BodyMark(f.original));
+        refusesDeathWait(f->f.hitTarget=new BodyMark(f.original));
+        refusesDeathWait(f->f.body=null);refusesDeathWait(f->f.original=id(999));
+        refusesDeathWait(f->f.damageSource=null);refusesDeathWait(f->f.deathSource=new Object());
+    }
+
+    @Test void overwrittenOrForeignPaidFatalCannotBorrowAnEarlierHit() {
+        refusesDeathWait(f->f.fatal=new Paid(id(999),f.original,f.hit.cast(),f.hit.ability(),
+                f.hit.mechanic(),f.hit.magnitude(),f.hit.mana(),f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),id(999),f.hit.cast(),f.hit.ability(),
+                f.hit.mechanic(),f.hit.magnitude(),f.hit.mana(),f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),f.original,id(999),f.hit.ability(),
+                f.hit.mechanic(),f.hit.magnitude(),f.hit.mana(),f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),f.original,f.hit.cast(),FROST_MANIFESTATION,
+                f.hit.mechanic(),f.hit.magnitude(),f.hit.mana(),f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),f.original,f.hit.cast(),f.hit.ability(),
+                SUMMON_ASSIST,f.hit.magnitude(),f.hit.mana(),f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),f.original,f.hit.cast(),f.hit.ability(),
+                f.hit.mechanic(),f.hit.magnitude()+1,f.hit.mana(),f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),f.original,f.hit.cast(),f.hit.ability(),
+                f.hit.mechanic(),f.hit.magnitude(),f.hit.mana()+1,f.at,true));
+        refusesDeathWait(f->f.fatal=new Paid(f.hit.event(),f.original,f.hit.cast(),f.hit.ability(),
+                f.hit.mechanic(),f.hit.magnitude(),f.hit.mana(),f.at-1,true));
+    }
+
+    @Test void canceledReplacedOrOlderDeathsCannotKeepTheEncounterOpen() {
+        refusesDeathWait(f->f.canceled=true);refusesDeathWait(f->f.alive=true);refusesDeathWait(f->f.removed=true);
+        refusesDeathWait(f->f.at--);refusesDeathWait(f->f.at++);
+        refusesDeathWait(f->f.deathTick--);refusesDeathWait(f->f.deathTick++);
+        refusesDeathWait(f->f.damageTick--);refusesDeathWait(f->f.damageTick++);
+        var facts=new DeathFacts();
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(facts.read(),facts.at,facts.tick+1,ARMED),
+                "A held world clock does not extend the same-native-tick allowance");
+    }
+
+    @Test void theExistingEncounterDeadlineAlsoBoundsTheOneTickWait() {
+        var boundary=new DeathFacts();boundary.at(ARMED+MonarchAuthorityRules.MAX_TICKS-1);
+        assertTrue(MonarchAuthorityRules.waitingForDeathTick(boundary.read(),boundary.at,boundary.tick,ARMED));
+        var expired=new DeathFacts();expired.at(ARMED+MonarchAuthorityRules.MAX_TICKS);
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(expired.read(),expired.at,expired.tick,ARMED));
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(boundary.read(),boundary.at,boundary.tick,boundary.at+1));
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(boundary.read(),boundary.at,boundary.tick,-1));
+    }
+
+    /** Synthetic policy inputs only: none can enter the session's private maps. */
+    private record BodyMark(UUID id) {}
+    private static final class DeathFacts {
+        UUID original=id(700);Object body=new BodyMark(original),trackedBody=body,deathBody=body,hitTarget=body;
+        Object damageSource=new Object(),deathSource=damageSource;
+        long at=2_000;int tick=80,deathTick=tick,damageTick=tick;
+        boolean lethal=true,canceled,alive,removed;
+        Paid hit,fatal;
+        DeathFacts(){at(at);}
+        void at(long value){at=value;hit=new Paid(id(801),original,id(802),PLAGUE_MANIFESTATION,TRANSFORMATION,4,1710,at,false);
+            fatal=new Paid(hit.event(),hit.target(),hit.cast(),hit.ability(),hit.mechanic(),hit.magnitude(),hit.mana(),at,true);}
+        MonarchAuthorityRules.DeathTick read(){return new MonarchAuthorityRules.DeathTick(original,body,trackedBody,deathBody,hitTarget,
+                damageSource,deathSource,hit,fatal,at,deathTick,damageTick,lethal,canceled,alive,removed);}
+    }
+    private static void refusesDeathWait(java.util.function.Consumer<DeathFacts> alteration){
+        var facts=new DeathFacts();alteration.accept(facts);
+        assertFalse(MonarchAuthorityRules.waitingForDeathTick(facts.read(),2_000,80,ARMED));
+    }
+
     private static void assertSequence(String monarch,Kind kind,List<Paid> trace){
         var goals=MonarchAuthorityRules.goals(monarch,kind);assertEquals(goals.size(),trace.size(),monarch+" "+kind);
         for(int i=0;i<trace.size();i++)assertTrue(MonarchAuthorityRules.accepts(monarch,kind,trace.subList(0,i),trace.get(i),ARMED),monarch+" "+kind+" step "+i);

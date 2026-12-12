@@ -384,9 +384,63 @@ public final class MonarchAuthorityTrials {
                     defeats.put(body.getUUID(),new Defeat(body.getUUID(),d.event(),p.event(),d.at(),now));
             }
         }
+        boolean waitingForOriginalDeathTick(long now){
+            if(roster.isEmpty()||!completeGoals())return false;
+            boolean waiting=false;
+            for(var body:roster){
+                var id=body.getUUID();if(defeats.containsKey(id))continue;
+                var death=deaths.get(id);var hit=damage.get(id);var fatal=fatals.get(id);
+                if(death==null||hit==null||fatal==null||originals.get(id)!=body
+                        ||hit.source().actor()!=owner||death.nativeEvent().getSource().getEntity()!=owner)return false;
+                var facts=new MonarchAuthorityRules.DeathTick(id,body,world.getEntity(id),death.body(),hit.source().target(),
+                        hit.source().damageSource(),death.nativeEvent().getSource(),hit.paid(),fatal,
+                        death.at(),death.tick(),hit.tick(),hit.source().originalLethal(),death.nativeEvent().isCanceled(),body.isAlive(),body.isRemoved());
+                if(!MonarchAuthorityRules.waitingForDeathTick(facts,now,server.getTickCount(),checkpoint.armedAt()))return false;
+                waiting=true;
+            }
+            return waiting;
+        }
+        /** Refusal-only observations of already retained facts. No receipt,
+         * lease, target, planner or chunk-loading query is performed here. */
+        void traceDefeatRefusal(long now){
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);
+                row.put("scope","read_only_after_original_cleared_encounter_refusal");
+                row.put("actor",owner.getStringUUID());row.put("attempt",attempt.toString());row.put("monarch",monarch);
+                row.put("world_tick",now);row.put("native_tick",server.getTickCount());row.put("armed_at",checkpoint.armedAt());
+                row.put("goals",useful.size());row.put("required_goals",MonarchAuthorityRules.goals(monarch,kind).size());
+                var bodies=new ArrayList<Map<String,Object>>();
+                for(var body:roster){
+                    if(bodies.size()>=8)break;
+                    var id=body.getUUID();var death=deaths.get(id);var hit=damage.get(id);var fatal=fatals.get(id);
+                    var detail=new LinkedHashMap<String,Object>();detail.put("body",id.toString());
+                    detail.put("original_body",originals.get(id)==body);detail.put("tracked_body",world.getEntity(id)==body);
+                    detail.put("alive",body.isAlive());detail.put("removed",body.isRemoved());detail.put("death_time",body.deathTime);
+                    detail.put("death_present",death!=null);detail.put("damage_present",hit!=null);detail.put("fatal_present",fatal!=null);
+                    detail.put("defeat_present",defeats.containsKey(id));
+                    if(death!=null){detail.put("death_body_matches",death.body()==body);detail.put("death_at",death.at());
+                        detail.put("death_tick",death.tick());detail.put("death_canceled",death.nativeEvent().isCanceled());
+                        detail.put("death_owner_matches",death.nativeEvent().getSource().getEntity()==owner);}
+                    if(hit!=null){detail.put("damage_body_matches",hit.source().target()==body);detail.put("damage_owner_matches",hit.source().actor()==owner);
+                        detail.put("damage_tick",hit.tick());detail.put("paid_at",hit.paid().at());detail.put("paid_cast",hit.paid().cast().toString());
+                        detail.put("paid_root",hit.paid().ability());detail.put("original_lethal",hit.source().originalLethal());
+                        detail.put("same_death_source",death!=null&&hit.source().damageSource()!=null&&hit.source().damageSource()==death.nativeEvent().getSource());
+                        detail.put("same_fatal_outcome",MonarchAuthorityRules.sameFatalOutcome(hit.paid(),fatal));}
+                    if(fatal!=null){detail.put("fatal_at",fatal.at());detail.put("fatal_cast",fatal.cast().toString());}
+                    bodies.add(detail);
+                }
+                row.put("originals",bodies);row.put("roster_truncated",roster.size()>bodies.size());
+                LOG.log(System.Logger.Level.WARNING,"HG_MONARCH_AUTHORITY_DEFEAT_REFUSAL "+new com.google.gson.Gson().toJson(row));
+            }catch(RuntimeException diagnostic){
+                LOG.log(System.Logger.Level.WARNING,"HG_MONARCH_AUTHORITY_DEFEAT_REFUSAL_UNAVAILABLE "+diagnostic.getClass().getSimpleName());
+            }
+        }
         boolean victory(){
             if(!combatCurrent()||roster.isEmpty()||defeats.size()!=roster.size()||fatals.size()!=roster.size()||!instance.completed())return false;
             if(kind!=Kind.DISCOVERY&&(arena==null||!arena.completedOriginal()||roster.size()!=MonarchAuthorityRules.opponents(kind)))return false;
+            return completeGoals();
+        }
+        boolean completeGoals(){
             try{MonarchAuthorityJourney.validateGoals(monarch,kind,useful,checkpoint.armedAt(),server.overworld().getGameTime());return true;}
             catch(IllegalArgumentException incomplete){return false;}
         }
@@ -446,7 +500,14 @@ public final class MonarchAuthorityTrials {
                     if(now-checkpoint.armedAt()>MonarchAuthorityRules.MAX_TICKS){returning("Original encounter time expired.");return;}
                     var goals=MonarchAuthorityRules.goals(monarch,kind);long previous=useful.isEmpty()?checkpoint.armedAt():useful.getLast().at();
                     if(useful.size()<goals.size()&&now-previous>goals.get(useful.size()).maximumGap()){returning("The authored mechanic sequence expired. Retry with the original techniques ready.");return;}
-                    if(instance.completed()&&roster.stream().allMatch(b->!b.isAlive()))returning("Native encounter cleared without every required personal mechanic and paid original defeat.");
+                    if(instance.completed()&&roster.stream().allMatch(b->!b.isAlive())){
+                        // Native completion can occur inside the original hurt
+                        // after entity ticks. Only its already paired paid fatal
+                        // may wait for the unchanged later-tick death check.
+                        if(waitingForOriginalDeathTick(now))return;
+                        traceDefeatRefusal(now);
+                        returning("Native encounter cleared without every required personal mechanic and paid original defeat.");
+                    }
                 }
                 case RETURN->settleReturn();
             }

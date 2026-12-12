@@ -13,10 +13,8 @@ import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.*;
-import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Husk;
@@ -29,14 +27,13 @@ import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 import net.solocraft.api.skill.HunterSkills;
-import net.solocraft.entity.Portal12Entity;
 import net.solocraft.util.VesselClaimSavedData;
 
 /** Continues the same actually earned Complete actor after its real Verdict
  * mechanism. No later history, opponent capability, HP/MP or skill is seeded.
  * Deliberately unpaid damage belongs only to the explicit negative attempt. */
 final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTests.Continuation {
-    private enum Step { EXIT, ABANDON_ENTER, ABANDON_RETURN, FAULT_ENTER, FAULT_COMBAT, FAULT_RETURN,
+    private enum Step { ABANDON_ENTER, ABANDON_RETURN, FAULT_ENTER, FAULT_COMBAT, FAULT_RETURN,
         BEYOND_ENTER, BEYOND_COMBAT, BEYOND_RETURN, DIVINE_ENTER, DIVINE_COMBAT, DIVINE_RETURN }
     private static final String GASTER=RangedLegacyRoutes.Destination.GASTER_DOMINION.canonicalRoot;
     private static final String BONES=RangedLegacyRoutes.Destination.BONE_DOMINION.canonicalRoot;
@@ -51,12 +48,12 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     private final Set<UUID> actualDeaths=new HashSet<>();
     private final Consumer<LivingDeathEvent> deaths=this::died;
     private NativeCastCommits.Subscription watch;private ServerLevel watchedWorld;private UUID watchedSession;
-    private Step step=Step.EXIT;private int age,stepAt,lastCastAt=-20,watchUntil,lastTrace=-500,room=-1,casts;
+    private Step step=Step.ABANDON_ENTER;private int age,stepAt,lastCastAt=-20,watchUntil,lastTrace=-500,room=-1,casts;
     private UUID attempt,abandoned,failed,beyondAttempt,divineAttempt,preSession;
     private Mob target;private JudgmentAscension beyond,divine;private double output=-1,committedMana;
-    private long gesture;private boolean closed,done,fault,exitRequested;
+    private long gesture;private boolean closed,done,fault;
 
-    NativeLastJudgmentAscensionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture){
+    NativeLastJudgmentAscensionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture,NativeLastJudgmentVerdictProbe verdict){
         h=helper;f=fixture;var server=f.player.server;
         completion=PowerPolicyServer.judgmentCompletion(server,f.player.getUUID()).orElseThrow();
         inherited=PowerPolicyServer.lastJudgmentInheritance(server,f.player.getUUID()).orElseThrow();
@@ -66,6 +63,10 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
                         &&RangedLastJudgmentQualification.earnedStage(f.player).orElse(null)==AuthorityLedger.Stage.COMPLETE
                         &&RangedAscensionQualification.earned(f.player).isEmpty(),
                 "Only the same original completed native dungeon achievement actor starts the ordered ascension continuation");
+        // The same native exit was moved before the ordinary Ravager probe.
+        // Consume its observed return, and retain its time in this original
+        // 82,000-tick budget; an Overworld position alone is not exit proof.
+        age=verdict.assertOriginalReturn(f,completion);stepAt=age;
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDeathEvent.class,deaths);
     }
     @Override public boolean tick(){
@@ -76,7 +77,6 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
                         &&PowerPolicyServer.judgmentCompletion(f.player.server,f.player.getUUID()).orElse(null)==completion
                         &&PowerPolicyServer.lastJudgmentInheritance(f.player.server,f.player.getUUID()).orElse(null)==inherited,
                 "No later trial can replace either original earned parent");
-        if(step==Step.EXIT){exitDungeon();trace();return false;}
         if(!f.ready())return false;watchPayments();trace();
         switch(step){
             case ABANDON_ENTER->{
@@ -124,25 +124,6 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
         String reason=RangedAscensionTrials.enter(f.player,kind);var state=RangedAscensionTrials.observe(f.player).orElse(null);
         h.assertTrue(state!=null&&state.kind()==kind&&state.step().equals("BUILD"),"Real ordered admission must reserve its own attempt: "+reason);
         attempt=state.attempt();target=null;room=-1;
-    }
-    private void exitDungeon(){
-        h.assertTrue(age-stepAt<=2400,"The real cleared native dungeon must expose and honor its own exit; "+diagnostic());
-        if(f.player.serverLevel()==f.player.server.overworld()){
-            h.assertTrue(exitRequested,"Only the actual original native portal interaction may return this completed actor");
-            if(!f.ready()||!PowerCombat.hasLoadedBlockSupport(f.player.serverLevel(),f.player))return;
-            next(Step.ABANDON_ENTER);return;
-        }
-        var world=f.player.serverLevel();var fatal=completion.victory().orElseThrow().fatal();
-        h.assertTrue(world.dimension().location().toString().equals(fatal.dimension())
-                        &&f.player.getPersistentData().getString("slr_dungeon_instance").equals(fatal.instance().toString()),
-                "The original same cleared instance retains the actual actor until native exit");
-        var exits=world.getEntitiesOfClass(Portal12Entity.class,f.player.getBoundingBox().inflate(96),
-                portal->portal.getPersistentData().getString("slr_dungeon_instance").equals(fatal.instance().toString()));
-        h.assertTrue(exits.size()<=1,"Only the original scoped native return portal may be used");
-        if(exits.isEmpty())return;var exit=exits.getFirst();
-        if(f.player.distanceToSqr(exit)>2.5*2.5){moveToward(exit.position(),exit);return;}
-        face(exit);
-        if(age%20==0){f.player.connection.handleInteract(ServerboundInteractPacket.createInteractionPacket(exit,false,InteractionHand.MAIN_HAND));exitRequested=true;}
     }
     private void watchPayments(){
         var world=f.player.serverLevel();var session=PowerCombat.castSession(f.player);

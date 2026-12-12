@@ -504,7 +504,7 @@
         "Added 49 original ranged Monarch control labels and the original Authority Fragment label under separate closed key catalogs; all previous translations and notices remain unchanged.",
         "Added 102 project-original Judgment HUD and local OGG settings labels under their independent closed key catalog. Modified existing shared Monarch position labels 2, 3, 4, 6, 9 and 12 to Formation / primary selection, Firing / deployment selection, Persistent / deployment, Focus / commands, Mobility / precision and Emergency technique respectively; these labels now describe their per-identity roles. All other existing translation keys and values, notices and original input bounds remain unchanged; no soundtrack audio is included."
       ],
-      "purpose": "Combined original English resources for Phase 6 equipment, smartphone, medical, appearance, immersion, food and Judgment HUD/local audio settings; every original key and notice is preserved, with the six revised shared Monarch labels recorded explicitly."
+      "purpose": "Combined original English resources for Phase 6 equipment translations, smartphone, medical, appearance, immersion, food and Judgment HUD/local audio settings; every original key and notice is preserved, with the six revised shared Monarch labels recorded explicitly."
     },
     {
       "id": "typography/inter/font",

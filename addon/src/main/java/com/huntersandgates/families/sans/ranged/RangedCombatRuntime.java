@@ -184,6 +184,12 @@ public final class RangedCombatRuntime {
     boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
     boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
     int evasionWeight(){return evasion.weightMultiplier(owner.server.getTickCount());}
+    /** Read the existing body's actual heat only; never create a runtime,
+     * movement, threat observation or evasion entitlement for a quote. */
+    static int currentEvasionWeight(ServerPlayer owner){
+        var runtime=ACTIVE.get(owner);
+        return runtime!=null&&runtime.live()?runtime.evasionWeight():1;
+    }
     java.util.Optional<net.minecraft.world.phys.Vec3> observedTranslation(){return live()?motion.observe(owner.server.getTickCount(),owner.position()):java.util.Optional.empty();}
     void evaded(LeasedFamilyController source,net.minecraft.world.phys.Vec3 origin){
         personallyMoved(source,origin);

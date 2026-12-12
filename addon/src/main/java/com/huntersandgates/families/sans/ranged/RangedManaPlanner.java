@@ -161,7 +161,12 @@ public final class RangedManaPlanner {
         int used=switch(pool){case BLASTERS->occupied.blasters();case BONES->occupied.bones();case UTILITY->0;};
         if(retained!=null){capacity=retained.blasters();used=0;}
         if(used>capacity||weight>capacity-used)return workDenied(Denial.CAPACITY);
-        double reserve=defensive?0:Math.max(choices.reserveMana(),2.0*emergencyNativePrice),protectedNow=reserve+forecast.dueSecond();
+        // Protect the actual fixed-motion footprint and current movement heat,
+        // not just the unweighted legacy LOW-cost alias. No future recovery
+        // or resource reservation is manufactured by this numerical floor.
+        var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        double reserve=defensive?0:RangedEmergencyReserve.required(choices.reserveMana(),emergencyNativePrice,
+                development.quickShortcutRange,RangedCombatRuntime.currentEvasionWeight(owner)),protectedNow=reserve+forecast.dueSecond();
         if(!Double.isFinite(protectedNow)||resource.nativeMana()<=protectedNow)return workDenied(Denial.RESERVE);
         double recovered=resource.baseRecoveredLastSecond()+resource.stageRecoveredLastSecond();if(!Double.isFinite(recovered))return workDenied(Denial.BAD_CONTEXT);
         var snapshot=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),protectedNow,capacity,used,recovered);

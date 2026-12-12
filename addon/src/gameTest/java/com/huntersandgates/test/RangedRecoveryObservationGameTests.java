@@ -157,8 +157,12 @@ public final class RangedRecoveryObservationGameTests {
             var capacity=new RangedCapacityLedger(f.player.getUUID(),PowerCombat.castSession(f.player));
             var quote=RangedManaPlanner.blasters(f.player,manual,capacity,new RangedCapacityLedger.Limits(1,4),1,0,1,10,
                     List.of(),null,UncappedProgressionRules.Band.NOMINAL);
-            h.assertTrue(quote.quote().isPresent()&&quote.quote().orElseThrow().current(f.player,manual)&&f.state().MP==80,
-                    "A representable manual output may prepare immediately using actual cash; preparation itself spends nothing");
+            h.assertTrue(quote.denial()==RangedManaPlanner.Denial.RESERVE&&quote.quote().isEmpty()&&f.state().MP==80,
+                    "Optional output cannot consume the actual earned-route emergency reserve, even during recovery warmup");
+            var defense=RangedManaPlanner.emergencyMotion(f.player,manual,capacity,new RangedCapacityLedger.Limits(1,4),1,10,null);
+            h.assertTrue(defense.quote().isPresent()&&defense.quote().orElseThrow().current(f.player,manual)
+                            &&defense.quote().orElseThrow().numerical().nativeManaCost()==20&&f.state().MP==80,
+                    "Emergency movement may quote its exact native price from actual cash without protecting a second reserve or spending during preparation");
         }
         h.succeed();
     }

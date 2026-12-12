@@ -320,26 +320,45 @@ public final class MonarchAuthorityTrials {
                 if(candidate==null||candidate.completed()||!candidate.dimension().equals(level.dimension())||!candidate.participants().equals(Set.of(owner.getUUID()))
                         ||candidate.rooms().isEmpty()||candidate.rooms().size()>256||candidate.encounters().size()>256||!inside(candidate,owner)
                         ||!MonarchAuthorityGate.ordinaryS(owner,candidate))return false;
+                // A loaded original may still await entity visibility under an
+                // existing native ticking demand. Distant active rooms outside
+                // that demand keep their ordinary multi-room capture behavior.
+                for(var original:captureCandidates(level,candidate,id)){
+                    var body=original.body();
+                    if(level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(body.chunkPosition().toLong())
+                            &&!level.isPositionEntityTicking(body.blockPosition()))return false;
+                }
                 world=level;saved=data;instance=candidate;instanceId=id;dimension=level.dimension().location().toString();actorSession=PowerCombat.castSession(owner);
                 return true;
             }catch(IllegalArgumentException malformed){return false;}
         }
-        void captureBodies(){
-            if(!encounterCurrent())return;
-            for(var encounter:instance.encounters()){
+        private record OriginalCapture(UUID id,Mob body,boolean boss){}
+        /** Current references only; no pre-ARM body or readiness is retained. */
+        List<OriginalCapture> captureCandidates(ServerLevel level,DungeonInstanceSavedData.Instance candidate,UUID candidateId){
+            var result=new ArrayList<OriginalCapture>();var seen=new HashSet<>(originals.keySet());int bosses=roster.size();
+            for(var encounter:candidate.encounters()){
                 if(!encounter.activated()||encounter.completed())continue;
                 for(var id:encounter.trackedMobs()){
-                    if(originals.containsKey(id))continue;var entity=world.getEntity(id);
+                    if(seen.contains(id))continue;var entity=level.getEntity(id);
                     if(!(entity instanceof Mob mob)||!mob.isAlive()||mob.isRemoved()||mob.isNoAi()||mob.noPhysics||mob.isInvulnerable()
-                            ||mob instanceof OwnableEntity||!inside(instance,mob)||!NativeHunterAccess.isValidTarget(owner,mob))continue;
+                            ||mob instanceof OwnableEntity||!inside(candidate,mob)||!NativeHunterAccess.isValidTarget(owner,mob))continue;
                     var tag=mob.getPersistentData();String marker=tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
-                    if(!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)||!instanceId.toString().equals(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG))
+                    if(!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)||!candidateId.toString().equals(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG))
                             ||!encounter.key().equals(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG))
-                            ||encounter.markers().stream().noneMatch(m->m.id().equals(marker))||originals.size()>=128)continue;
-                    originals.put(id,mob);
-                    if(kind==Kind.DISCOVERY&&encounter.boss()&&DungeonMobLevelAdapter.MobRole.BOSS.id().equals(tag.getString(DungeonMobLevelAdapter.ROLE_TAG))){
-                        if(roster.size()>=8){returning("Original expedition boss roster exceeds the supported bound.");return;}roster.add(mob);
-                    }
+                            ||encounter.markers().stream().noneMatch(m->m.id().equals(marker))||seen.size()>=128)continue;
+                    boolean boss=kind==Kind.DISCOVERY&&encounter.boss()&&DungeonMobLevelAdapter.MobRole.BOSS.id().equals(tag.getString(DungeonMobLevelAdapter.ROLE_TAG));
+                    seen.add(id);result.add(new OriginalCapture(id,mob,boss));
+                    if(boss&&++bosses>8)return result;
+                }
+            }
+            return result;
+        }
+        void captureBodies(){
+            if(!encounterCurrent())return;
+            for(var original:captureCandidates(world,instance,instanceId)){
+                originals.put(original.id(),original.body());
+                if(original.boss()){
+                    if(roster.size()>=8){returning("Original expedition boss roster exceeds the supported bound.");return;}roster.add(original.body());
                 }
             }
         }

@@ -1,0 +1,516 @@
+{
+  "schema": "alpha2_current_continuation_v1",
+  "recorded_utc": "2026-12-12T20:51:57.950889+00:00",
+  "status": "development-not-accepted",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/alpha2-monarch-integration-20261211",
+  "pull_request": "https://github.com/anjo7778/Hunters-and-Gates/pull/342",
+  "published_predecessor": {
+    "commit": "34ed03dc5a947b761a82644190fac7677c1678fa",
+    "tree": "a8d5c3e25cb8ccccb31b36122725232cbf01a775",
+    "local_source_equivalent": "5eb5252e3edfb4467a5bb3dea2141866bb0866ba",
+    "source_gate": {
+      "cases": 2157,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log_sha256": "9ce1b15ebab2643da4b484249197520cbe1247dfad771fe25867ba89d425c4c5"
+    }
+  },
+  "compiled_implementation": {
+    "source_commit": "dba2061d86adf27ba91f7c378ad3170c60ed593a",
+    "source_tree": "390ea2a56702f2eb641aa79699c583c95a090717",
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--no-parallel",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2",
+      "-Palpha1Runtime=true",
+      "-Palpha2MonarchAdmissionTests=true",
+      "-Palpha2LastJudgmentTests=true",
+      "-Pmod_version=0.8.0-alpha.1",
+      ":compileGameTestJava",
+      ":compileClientTestJava",
+      ":verifyGameTestRuntimeIsolation"
+    ],
+    "attempt": "original",
+    "scope": "Production/native/client compilation and holder linkage; no JVM unit tests rerun",
+    "started_utc": "2026-12-12T20:40:11.056115+00:00",
+    "parallel_native_run_context": "no parallel native context recorded",
+    "exit_code": 0,
+    "duration_seconds": 22.889,
+    "source_unchanged": true,
+    "console_sha256": "3d6045dcc57f091aa1d112ad7460dfe806303c5b203de014a79a6290c6934e1d"
+  },
+  "linked_holders": 321,
+  "followup_commits": [
+    {
+      "commit": "0487b888941f6b00efd1b4f15e8081ec1757ee3d",
+      "purpose": "Withhold only the original fallback basic input while an eligible paid class spell is financially waiting for native recovery."
+    },
+    {
+      "commit": "56c59613d14b7540f8f95c63548273c86dc0d529",
+      "purpose": "Try at most two existing-guard axis steps after direct Creation Discovery approach submits no packet."
+    },
+    {
+      "commit": "8917bb15040ffd9a6de9e271172f8b4a73d3f681",
+      "purpose": "Read current earned squad state after legitimate eligibility preparation before the existing resource write."
+    },
+    {
+      "commit": "effd9158b052c4f872ed851f4ee85121b650c9aa",
+      "purpose": "Observe existing native action lock at the original Last Judgment input without creating optional attachments or changing admission."
+    },
+    {
+      "commit": "31d880924f67f02bf2d1b35cd0c769b3d7b2599f",
+      "purpose": "Retain one final First Job direction decision using already evaluated predicates and original input receipt."
+    },
+    {
+      "commit": "4e6096f3d96a58424bcf966d1641a0506f8eebff",
+      "purpose": "Observe original Last Judgment JOIN roster, Gate paid-attack and independent persistent-Gaster failures without changing inputs or admission."
+    },
+    {
+      "commit": "dba2061d86adf27ba91f7c378ad3170c60ed593a",
+      "purpose": "Compare a complete single-step greedy scan with a strictly longer supported passage under the unchanged combined work and route safety bounds."
+    }
+  ],
+  "focused_controls": [
+    {
+      "inventory": "First Job and journey reader controls",
+      "passed": 340,
+      "repeat_for_final_observer": 340,
+      "counting": "The repeated inventory is not summed."
+    },
+    {
+      "inventory": "Shared Monarch controls",
+      "passed": 8
+    },
+    {
+      "inventory": "Squad mutation controls",
+      "passed": 5
+    },
+    {
+      "inventory": "Last Judgment controls",
+      "passed": 4
+    },
+    {
+      "inventory": "Current First Job passage and evidence-reader controls",
+      "source": "dba2061d86adf27ba91f7c378ad3170c60ed593a",
+      "planner": {
+        "passed": 18,
+        "existing": 13,
+        "new": 5,
+        "scope": "Pure JDK21 actual planner helper, no Minecraft runtime"
+      },
+      "reader": {
+        "passed": 356,
+        "existing": 340,
+        "new": 16
+      },
+      "counting": "Expanded inventories retain earlier controls; do not sum repeated inventories.",
+      "audit": {
+        "record": "review-notes/alpha2-firstjob-one-step-passage-4e6096f-review.json",
+        "sha256": "42313dce1b916f2c7a54f5c0435d8be54093373f33e04d418e8deb09bcca9391"
+      },
+      "independent_review": {
+        "record": "review-notes/alpha2-firstjob-one-step-passage-4e6096f-independent-review.json",
+        "sha256": "86f0cfa7eee92c58c0ec8a6069989a337c15779908bf274ad3c357deafad902c"
+      }
+    }
+  ],
+  "closed_local_originals": [
+    {
+      "source": "0487b888941f6b00efd1b4f15e8081ec1757ee3d",
+      "route": "first_job",
+      "status": "failed",
+      "reason": "Actual Survival actor death at native tick2963 after observed native recovery and later paid spells.",
+      "processes": {
+        "seed_exit": 0,
+        "adopted_exit": 0,
+        "host_timeout": false
+      },
+      "source_hashes": 3701,
+      "compiled_resource_hashes": 6453,
+      "genuine_supplements": 8,
+      "audit": {
+        "record": "ci-audit/local-0487b888/firstjob-original-authentication.json",
+        "sha256": "8f2b2eac6a12c3f76d4044ad5973f643150e22ece41848ac3dde4b795aa09163"
+      },
+      "recovery_diagnosis": {
+        "record": "ci-audit/local-0487b888/firstjob-original-recovery-terminal-diagnosis.json",
+        "sha256": "009f8401f6e1d87179ae8f3c45a9fdc60da38c67051b0ee854a333958b89b5b2"
+      },
+      "movement_diagnosis": {
+        "record": "ci-audit/local-0487b888/firstjob-actual-movement-followup.json",
+        "sha256": "4e1a4f8dac43989dc6bc3a5a38b346cc2c825c58f33cf0ee84a611d78cd63870"
+      },
+      "durable_original": {
+        "library_file_id": "libfile_fde3_f-cb60ff1ba348819188bff27828bd0e6b_3c48ec1653ac8191ac8799fb660ce026",
+        "sha256": "6f0619cad9a7777ffc54f71bf50940ef4472d7dada71b779a6683dc1715f88a0"
+      }
+    },
+    {
+      "source": "effd9158b052c4f872ed851f4ee85121b650c9aa",
+      "route": "creation",
+      "status": "failed",
+      "cases": 2,
+      "passed": 1,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "returned": [
+        "DISCOVERY",
+        "ATTUNEMENT",
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "complete_mechanics": [
+        4,
+        4
+      ],
+      "complete_paid_defeats": [
+        5,
+        5
+      ],
+      "terminal": {
+        "stage": "DIVINE",
+        "age": 6028,
+        "mechanics": [
+          1,
+          5
+        ],
+        "paid_defeats": [
+          0,
+          6
+        ],
+        "health": 0
+      },
+      "native_exit": 1,
+      "normal_save_shutdown": true,
+      "host_timeout": false,
+      "source_hashes": 40,
+      "approach_fallback_exercised": "Not proved; retained last-only approach rows show direct input only.",
+      "audit": {
+        "record": "ci-audit/local-effd9158/creation-original-authentication.json",
+        "sha256": "27f1f465a2b213398843512ec1b2af94f0ede73b01e6e7e49dfd5d5cc8223290"
+      },
+      "durable_original": {
+        "library_file_id": "libfile_fde3_f-7327bbce2edc8191ae2fb1f90a9b8b75_3c48ec1653ac8191ac8799fb660ce026",
+        "sha256": "a3a371375c1fa41d3ac1ab51e0cb8b6befb5105e78b6abfe19dcfbe031a0e4e0"
+      },
+      "compiled_snapshot_limit": "Original40 source hashes authenticated; post-run class/resource snapshot is preserved but is not a full runtime-loaded class manifest."
+    }
+  ],
+  "hosted_originals_34ed03d": {
+    "source": "34ed03dc5a947b761a82644190fac7677c1678fa",
+    "workflows": {
+      "alpha2": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49014843335",
+      "sans": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49014843202",
+      "alpha1": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49014843204",
+      "powers": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49014843211"
+    },
+    "alpha1": {
+      "all_six_jobs": "success",
+      "native_cases": 78,
+      "native_failed": 0,
+      "native_errors": 0,
+      "native_skipped": 0,
+      "prepared_columns": [
+        65,
+        65
+      ],
+      "preparation_ms": 317565,
+      "preparation_bound_ms": 360000,
+      "native_audit": {
+        "record": "ci-audit/github-34ed03d/alpha1-native-original-authentication.json",
+        "sha256": "08e86751c039528d1b0c6dc0b57f72c527dd8e99ac67ecf2ad09ed169c4645bb"
+      },
+      "rendered_original_authentication": {
+        "record": "ci-audit/github-34ed03d/alpha1-rendered-original-authentication.json",
+        "sha256": "d2ff353928d277fefdb21506f44e248442612aa6ebc24cf456003e0b09ded44a"
+      },
+      "rendered": {
+        "baseline_frames": 12,
+        "baseline_attestations": 16,
+        "baseline_checks": 298,
+        "navigation_frames": 11,
+        "navigation_attestations": 23,
+        "finite_purchases": 4,
+        "waystone_interactions": 2,
+        "scope": "Automated development-client originals; not human or natural Survival acceptance."
+      }
+    },
+    "controlled_native": {
+      "passed": 39
+    },
+    "legacy_classes": {
+      "passed": 170
+    },
+    "optional_society_absence": {
+      "passed": 10
+    },
+    "small_originals_audit": {
+      "record": "ci-audit/github-34ed03d/priority-small-originals-authentication.json",
+      "sha256": "5c703e29f893c10b9dc2c22c565d5809565adc1c315dcc967ec644b1c8d2d455"
+    },
+    "first_job": {
+      "status": "failed",
+      "cause_boundary": "Actor died5ticks after a paidEarth input with1040mana remaining; the old420mana-loop cause is not established for this original.",
+      "audit": {
+        "record": "ci-audit/github-34ed03d/firstjob-terminal-comparison.json",
+        "sha256": "e18375207578f647bba8a9935d35cc3da799de67736bc6a2410d1d6f233e2c45"
+      }
+    },
+    "shared": {
+      "cases": 16,
+      "passed_negatives": 9,
+      "failed_positives": 7,
+      "errors": 0,
+      "skipped": 0,
+      "complete_journey_passes": 0,
+      "construction_timeouts": 0,
+      "audit": {
+        "record": "ci-audit/github-34ed03d/seven-shared-terminal-checkpoint.json",
+        "sha256": "0bd299f45b1ab1dc5aaea2a4af69084d9b339b402cc388a1a82dc9b3f1e595a2"
+      },
+      "terminal_stages": {
+        "destruction": {
+          "stage": "COMPLETE",
+          "mechanics": [
+            2,
+            4
+          ],
+          "defeats": [
+            0,
+            5
+          ],
+          "reason": "same-paid-Breath different-target lesson expiry; actor alive"
+        },
+        "creation": {
+          "stage": "COMPLETE",
+          "mechanics": [
+            4,
+            4
+          ],
+          "defeats": [
+            0,
+            5
+          ],
+          "reason": "actor death"
+        },
+        "frost": {
+          "stage": "DIVINE",
+          "mechanics": [
+            4,
+            5
+          ],
+          "defeats": [
+            0,
+            6
+          ],
+          "reason": "actor death"
+        },
+        "evolution": {
+          "stage": "DIVINE",
+          "mechanics": [
+            5,
+            5
+          ],
+          "defeats": [
+            0,
+            6
+          ],
+          "reason": "actor death"
+        },
+        "plague": {
+          "stage": "DIVINE",
+          "mechanics": [
+            2,
+            5
+          ],
+          "defeats": [
+            0,
+            6
+          ],
+          "reason": "actor death"
+        },
+        "iron_body": {
+          "stage": "DIVINE",
+          "mechanics": [
+            3,
+            4
+          ],
+          "defeats": [
+            0,
+            6
+          ],
+          "reason": "actor death"
+        },
+        "void": {
+          "stage": "DIVINE",
+          "mechanics": [
+            3,
+            5
+          ],
+          "defeats": [
+            0,
+            6
+          ],
+          "reason": "actor death"
+        }
+      }
+    },
+    "last_judgment": {
+      "cases": 32,
+      "passed": 29,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "audit": {
+        "record": "ci-audit/github-34ed03d/lastjudge-original-authentication.json",
+        "sha256": "11a296eb58702dc3b541050a7348614c2885adb2e5cf73070efd3030dacacacd"
+      },
+      "cause_boundary": "The new three failures differ from cf32744. Do not attribute them to its observed zero-receipt Gaster refusal."
+    },
+    "full_rendered": {
+      "status": "failed",
+      "first_cause": "NativeSquadClientProbe stale earned-state write; production rollback guard rejected it.",
+      "audit": {
+        "record": "ci-audit/github-34ed03d/rendered-mixed-squad-first-failure.json",
+        "sha256": "e1998f008273da81967699b4b3f3b630e8311fe65fecdc373e9c7bd77c584808"
+      }
+    }
+  },
+  "fresh_first_job_31d8809": {
+    "source": "31d880924f67f02bf2d1b35cd0c769b3d7b2599f",
+    "status": "failed",
+    "fresh_preparation": {
+      "record": "review-notes/firstjob-31d8809-fresh-checkout-preparation.json",
+      "sha256": "a74f5aaf571f0077ce4af0ddf1feafbe35f01b019527ee811640a2eb09504eb5"
+    },
+    "reason": "Actual Survival actor death; both native processes exited0 with no host timeout.",
+    "source_hashes": 3701,
+    "compiled_resource_hashes": 6453,
+    "genuine_supplements": 3,
+    "native_paid_projectiles": 5,
+    "remaining_mana": 7780,
+    "final_actual_direction_observation": {
+      "native_tick": 1545,
+      "all_headings": 16,
+      "segment_evaluations": 21,
+      "valid_one_step_headings": 5,
+      "longer_valid_straight_prefixes": 0,
+      "chosen_direction": 3,
+      "packet_requested_equals_actual": true,
+      "scope": "A valid alternative multi-step passage and survival are not established by this observation."
+    },
+    "audit": {
+      "record": "ci-audit/local-31d8809/firstjob-original-authentication.json",
+      "sha256": "f5d8fab30d3ec78dfc92d4fa5cd08ac116ff5faa5c1a29609eebc442c857b625"
+    },
+    "durable_original": {
+      "library_file_id": "libfile_fde3_f-d5e762acb2288191bf0146e953e59fb5_3c48ec1653ac8191ac8799fb660ce026",
+      "sha256": "c46610ce7799bb59b29c033180d6e279deb8f43a62ebdc5ae4219295e1a2cdd4"
+    }
+  },
+  "acceptance_open": [
+    "Naturally earned first Job",
+    "All seven complete shared Authority/God journeys",
+    "Reproducible Last Judgment continuation",
+    "Corrected full rendered regression",
+    "Ordinary Survival progression and human physical controls/visual acceptance",
+    "Equal-development balance/performance"
+  ],
+  "interpretation": [
+    "Keep originals from different sources and attempts separate.",
+    "No production stats, resources, target bodies, gameplay guards or numerical timing bounds changed in this follow-up.",
+    "No release/main merge, publication, activation, installed-pack replacement or existing-world conversion.",
+    "A later source does not inherit an earlier native pass."
+  ],
+  "fresh_first_job_dba2061": {
+    "source": "dba2061d86adf27ba91f7c378ad3170c60ed593a",
+    "status": "failed",
+    "scope": "Closed exact original failed through actor death. The committed passage sub-reader passed for the two retained null-greedy inputs, with no duplicate movement-owner ticks. No single-step admission was observed, and last-only history does not exclude an earlier refused comparison.",
+    "native_processes": [
+      {
+        "stage": "seed",
+        "exit_code": 0,
+        "host_timeout": false,
+        "wall_seconds": 31.458925146002002
+      },
+      {
+        "stage": "adopted",
+        "exit_code": 0,
+        "host_timeout": false,
+        "wall_seconds": 168.07634805999987
+      }
+    ],
+    "reason": "Original native job actor must remain an ordinary living survival body",
+    "remaining_mana": 950,
+    "retained_passage_rows": 2,
+    "new_single_step_passage_admissions": 0,
+    "source_hashes": 3701,
+    "compiled_resource_hashes": 6454,
+    "compiled_classes": 4838,
+    "runtime_jars": 11,
+    "genuine_supplements": 10,
+    "native_paid_projectiles": 18,
+    "native_basic_inputs": 107,
+    "native_domain_inputs": 6,
+    "settled_original_captures": 45,
+    "passage_subreader": "passed",
+    "audit": {
+      "record": "ci-audit/local-dba2061/firstjob-original-authentication.json",
+      "sha256": "5f52b744c596b33f8a0d86e41e9b7b3f35c1d644d70336c5e8d729fc3b6536dc"
+    },
+    "durable_original": {
+      "library_file_id": "libfile_fde3_f-094762b59e60819195fe71a7c0a53af9_3c48ec1653ac8191ac8799fb660ce026",
+      "sha256": "dec2a7df5432ce01ce93a3721881a9594219ea479392ea57b0f6ed39e7b4305b",
+      "bytes": 18442381,
+      "verified_original_members": 6750
+    },
+    "passage_audit": {
+      "record": "ci-audit/local-dba2061/firstjob-passage-original-audit.json",
+      "sha256": "8565287d420e18b6b1e34239bb7e74948ea57b6a583aa841ffa504bf60225dcf"
+    }
+  },
+  "durable_audit_bundle": {
+    "library_file_id": "libfile_fde3_f-f747c399d3f0819192a3748250c00c6b_3c48ec1653ac8191ac8799fb660ce026",
+    "filename": "HuntersGates-Alpha2-Continuation-Evidence-Audit-20261212.tar.gz",
+    "bytes": 4920399,
+    "sha256": "fd03e412d4e0897007383d331c432291d259451075838552533ba3bd25050437",
+    "verified_regular_members": 305,
+    "scope": "Source-bound earlier original audits, closed logs, completed patch reviews and original archive restoration identities. The later dba native original is retained separately."
+  },
+  "prepared_git_object_equivalence": {
+    "local_code_source": "dba2061d86adf27ba91f7c378ad3170c60ed593a",
+    "created_remote_code_commit": "fb7ece46bd453a811efb8264e4c728792898d69e",
+    "equal_tree": "390ea2a56702f2eb641aa79699c583c95a090717",
+    "scope": "Prepared remote Git objects are not a branch update or a CI result.",
+    "prepared_before_branch_update": true
+  },
+  "current_source_gate": {
+    "source_commit": "dba2061d86adf27ba91f7c378ad3170c60ed593a",
+    "source_tree": "390ea2a56702f2eb641aa79699c583c95a090717",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "started_utc": "2026-12-12T20:47:09.608478+00:00",
+    "scope": "Original complete Python source/delivery gate on the reviewed dba controller/diagnostic source; no game JVM or native journey.",
+    "exit_code": 0,
+    "duration_seconds": 159.181,
+    "source_unchanged": true,
+    "console_sha256": "bc58e63e1bd9e444a0ed699adb4f400ffb81f508320a6135f15a996b64417233",
+    "tests": 2178,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unittest_seconds": 158.126
+  }
+}

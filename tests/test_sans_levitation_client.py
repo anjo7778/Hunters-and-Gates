@@ -31,8 +31,8 @@ class OriginalUtilityClientControls(unittest.TestCase):
         result['reopened']=body(90,y=64,mana=10460,paid=None);result['reopened']['body']=43
         tx=body(40);result['native_serializations']=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=tx,after=copy.deepcopy(tx))]
         for t in range(20,121):
-            result['client_bodies'].append(dict(frame=t,client_tick=t,observed_native_tick=t,position=point(z=2,y=66),velocity=point(),on_ground=False,no_gravity=False,no_physics=False,flying=False,passenger=False,gravity=.08,forward=0,strafe=0,jumping=False,descending=False,screen='none'))
-        result['client_bodies'].insert(0,dict(result['client_bodies'][0],observed_native_tick=15,jumping=True,forward=1))
+            result['client_bodies'].append(dict(frame=t,client_tick=t,observed_native_tick=t,position=point(z=2,y=66),velocity=point(),on_ground=False,no_gravity=False,no_physics=False,flying=False,passenger=False,gravity=.08,forward=0,strafe=0,jumping=False,descending=False,original_jump_key_down=False,sans_owns_jump_input=True,screen='none'))
+        result['client_bodies'].insert(0,dict(result['client_bodies'][0],observed_native_tick=15,original_jump_key_down=True,forward=1))
         result['client_bodies'].append(dict(result['client_bodies'][-1],observed_native_tick=130,descending=True))
         return result,marker
     def reject(self,change):
@@ -64,6 +64,10 @@ class OriginalUtilityClientControls(unittest.TestCase):
     def test_stale_force_cannot_support_hover(self):self.reject(lambda d,m:d['native_bodies'][50]['force'].update(nativeTick=0))
     def test_same_bank_cannot_impersonate_paid_hover(self):self.reject(lambda d,m:d['hover_last'].update(mana=d['hover_first']['mana']))
     def test_no_client_frames_is_rejected(self):self.reject(lambda d,m:d.update(client_bodies=[]))
+    def test_original_jump_key_must_actually_be_held(self):self.reject(lambda d,m:d['client_bodies'][0].update(original_jump_key_down=False))
+    def test_held_key_without_paid_sans_input_ownership_is_rejected(self):self.reject(lambda d,m:d['client_bodies'][0].update(sans_owns_jump_input=False))
+    def test_duplicate_vanilla_jump_during_paid_ascent_is_rejected(self):self.reject(lambda d,m:d['client_bodies'][0].update(jumping=True))
+    def test_server_ascent_without_original_local_key_is_rejected(self):self.reject(lambda d,m:d['client_bodies'][0].pop('original_jump_key_down'))
     def test_sleeping_client_cannot_qualify_native_hover(self):self.reject(lambda d,m:[c.update(client_tick=1) for c in d['client_bodies']])
     def test_stale_client_clock_is_rejected(self):self.reject(lambda d,m:[c.update(observed_native_tick=1) for c in d['client_bodies']])
     def test_client_nogravity_is_rejected(self):self.reject(lambda d,m:d['client_bodies'][50].update(no_gravity=True))

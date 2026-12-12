@@ -92,7 +92,8 @@ def verify_proof(result,marker):
         vector(c['position']);vector(c['velocity']);require(all(c[k] is False for k in ('no_gravity','no_physics','flying','passenger','on_ground')) and c['gravity']==initial['gravity'] and c['screen']=='none'
             and c['position']['y']>ground+.4,'Actual unobstructed original client must physically remain airborne with ordinary physics')
     require(max(c['position']['y'] for c in hover)-min(c['position']['y'] for c in hover)<=.75,'Native host snapshots cannot replace physically stable real-client hover')
-    require(any(c['jumping'] is True and c['forward']>0 for c in clients) and any(c['descending'] is True for c in clients),'Original local keyboard input sampling must actually observe ascent/forward and crouch')
+    require(any(c['original_jump_key_down'] is True and c['sans_owns_jump_input'] is True and c['jumping'] is False and c['forward']>0 for c in clients)
+            and any(c['descending'] is True for c in clients),'Actual rebound jump key must be held for Sans ascent while its shared vanilla jump is consumed; actual crouch remains required')
     descent=result['descent'];require(descent['paidSource']==paid and descent['crouching'] is True and descent['accepted']['descending'] is True
             and end['position']['y']-descent['position']['y']>.5 and descent['position']['y']<=ground+.6,'Original native crouch must cause real descent')
     landed=result['landed'];require(landed['onGround'] is True and abs(landed['position']['y']-ground)<.001 and landed['sources']==0 and landed.get('paidSource') is None,'Actual dismissal must release source and naturally land the unharmed owner')

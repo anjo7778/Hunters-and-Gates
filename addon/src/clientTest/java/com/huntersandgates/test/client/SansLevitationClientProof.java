@@ -361,7 +361,10 @@ public final class SansLevitationClientProof {
             row.put("frame",frames);row.put("client_tick",ticks);row.put("position",p.position());row.put("velocity",p.getDeltaMovement());row.put("on_ground",p.onGround());
             row.put("observed_native_tick",mc.getSingleplayerServer().getTickCount());
             row.put("no_gravity",p.isNoGravity());row.put("no_physics",p.noPhysics);row.put("flying",p.getAbilities().flying);row.put("passenger",p.isPassenger());row.put("gravity",p.getGravity());
-            row.put("forward",p.input.forwardImpulse);row.put("strafe",p.input.leftImpulse);row.put("jumping",p.input.jumping);row.put("descending",p.input.shiftKeyDown);row.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());clientBodies.add(row);
+            row.put("forward",p.input.forwardImpulse);row.put("strafe",p.input.leftImpulse);row.put("jumping",p.input.jumping);row.put("descending",p.input.shiftKeyDown);
+            row.put("original_jump_key_down",mc.options.keyJump.isDown());
+            row.put("sans_owns_jump_input",com.huntersandgates.families.sans.client.ranged.RangedFlightInputClient.ownsJumpInput());
+            row.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());clientBodies.add(row);
         }
     }
     private void tick(ClientTickEvent.Post event){

@@ -119,6 +119,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "client.RangedFlightAscentInputMixin",
+    "client.RangedFlightJumpActionMixin",
     "client.HumanoidCastPoseMixin",
     "client.OsteoforgeHeldItemMixin",
     "client.OsteoforgeMoonlessHeldMixin"

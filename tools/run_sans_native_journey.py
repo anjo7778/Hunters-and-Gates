@@ -412,18 +412,39 @@ def verify_results(output,host):
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
+def reuse_original_lifecycle_prepared(output,source):
+    """Read and reverify immutable preparation; never rebuild/overwrite it."""
+    original=ROOT/'addon/build/sans-ranged-journey-lifecycle'
+    host=read_json(original/'host-result.json')
+    require(host['source']==source and host['status']=='passed' and host['scenario']=='lifecycle' and host['development']=='advanced',
+            'Only this exact source original successful lifecycle may supply immutable preparation')
+    qualified=verify_lifecycle_results(original,host)
+    require(qualified==read_json(original/'qualification.json'),'Original independently reverified lifecycle qualification must match its retained receipt')
+    prepared=ROOT/'addon/build/sans-ranged-prepared/prepared-source.json'
+    manifest=verify_manifest(prepared,source)
+    require(digest(prepared)==digest(original/'prepared-source.json'),'Exact original immutable prepared manifest must match the completed lifecycle input')
+    write(output/'verified-original-prepared-reuse.json',dict(source=source,original_lifecycle_run=host['run'],
+          original_prepared_sha256=digest(prepared),original_qualification_sha256=digest(original/'qualification.json'),
+          scope='Original same-source lifecycle fully reverified; all original current source/compiled/classpath hashes revalidated. No prepared output rebuilt, overwritten or replaced. New utility run/world/owner/markers/evidence remain separate.'))
+    return prepared,manifest
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced','master'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job','melee','levitation'],default='combat');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced','master'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job','melee','levitation'],default='combat');parser.add_argument('--prepared-from-lifecycle',action='store_true');args=parser.parse_args()
     require(args.scenario in ('combat','learning','native-job','melee','levitation') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
     require(args.scenario not in ('learning','native-job','melee') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
     require((args.development=='master')==(args.scenario=='levitation'),'Controlled Master fixture is exclusive to original personal Sans utility proof')
+    require(not args.prepared_from_lifecycle or args.scenario=='levitation' and args.development=='master','Immutable lifecycle preparation reuse is exclusive to the added personal utility profile')
     exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-levitation' if args.scenario=='levitation' else '-melee' if args.scenario=='melee' else '-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
         gradle=['./gradlew' if os.name!='nt' else 'gradlew.bat','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',':prepareSansRangedJourneyEnvironment']
-        with (output/'prepare.log').open('wb') as log:subprocess.run(gradle,cwd=ROOT/'addon',stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
-        prepared=ROOT/'addon/build/sans-ranged-prepared/prepared-source.json';manifest=verify_manifest(prepared,args.source);launch=manifest['launch'];shutil.copy2(prepared,output/'prepared-source.json')
+        if args.prepared_from_lifecycle:
+            prepared,manifest=reuse_original_lifecycle_prepared(output,args.source)
+        else:
+            with (output/'prepare.log').open('wb') as log:subprocess.run(gradle,cwd=ROOT/'addon',stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
+            prepared=ROOT/'addon/build/sans-ranged-prepared/prepared-source.json';manifest=verify_manifest(prepared,args.source)
+        launch=manifest['launch'];shutil.copy2(prepared,output/'prepared-source.json')
         require('forgeserverdev' in Path(launch['program_file']).read_text() and 'neoforge.gameTestServer' not in Path(launch['vm_file']).read_text(),'Ordinary dedicated Main required')
         java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java');require(java.is_file(),'Pinned Java required')
         (output/'sans-ranged-journey.marker').write_text(host['run']+'\n',encoding='ascii')

@@ -855,6 +855,23 @@ public final class NativeSansRangedJourneyServer {
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                     new MonarchControlPacket.Input(s.player.controls.session(),input,6,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
             check(HunterMana.current(p)==before,"Actual focus input changes neither resources nor a paid source");
+            var selected=runtime.focus();
+            if(selected.isPresent()&&!selected.get().equals(target.getUUID())){
+                // The native reticle may legitimately acquire an intervening
+                // body. Aiming at a wounded enemy does NOT prove that this
+                // actual selection names it. Clear that unwanted choice with
+                // the same ordinary key; let paid Auto targeting operate.
+                // Never inject the requested UUID or alter native picking.
+                var capacity=runtime.capacity().occupied();int sources=FamilyConstructs.count(p);var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                long clear=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(s.player.controls.session(),clear,6,MonarchInputArbiter.Kind.PRESS.ordinal(),clear)));
+                check(runtime.focus().isEmpty()&&HunterMana.current(p)==before&&FamilyConstructs.count(p)==sources&&runtime.capacity().occupied().equals(capacity)
+                        &&RangedPreferencesStore.read(p).preferences().orElseThrow().equals(preferences),
+                        "Ordinary unwanted-reticle clear changes only transient focus, never mana, source capacity or saved choices");
+                var decision=Map.of("native_tick",s.server.getTickCount(),"visible_requested_body",target.getUUID(),"actual_unwanted_native_reticle_body",selected.orElseThrow(),
+                        "actual_focus_after_ordinary_clear","none","actual_native_mana",before,"scope","Actual native key selection and separate ordinary clear only; no target UUID injection, new observation or cast");
+                s.report.putIfAbsent("native_job_first_original_unwanted_focus_clear",decision);s.report.put("native_job_last_original_unwanted_focus_clear",decision);
+            }
             s.report.put("native_job_last_actual_focus_input",Map.of("native_tick",s.server.getTickCount(),"visible_requested_body",target.getUUID(),
                     "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString(),
                     "work_before",workBefore,"work_after",runtime.observation().currentWorkUnits()));

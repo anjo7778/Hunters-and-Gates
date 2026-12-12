@@ -36,6 +36,7 @@ public final class SansLevitationClientProof {
     private final Map<String,Object> evidence=new LinkedHashMap<>();
     private final Queue<Step> steps=new ArrayDeque<>();private final List<String> checks=new ArrayList<>();
     private final Queue<Body> nativeBodies=new ConcurrentLinkedQueue<>();
+    private final Queue<Map<String,Object>> utilityIntents=new ConcurrentLinkedQueue<>(),utilityFeedback=new ConcurrentLinkedQueue<>(),utilityMessages=new ConcurrentLinkedQueue<>();
     private final Queue<Map<String,Object>> roots=new ConcurrentLinkedQueue<>();
     private final List<Map<String,Object>> clientBodies=new ArrayList<>();
     private final Set<Object> confirmations=Collections.newSetFromMap(new IdentityHashMap<>());
@@ -142,19 +143,19 @@ public final class SansLevitationClientProof {
     }
     public static void observeOriginalClassSerializer(ServerPlayer p,boolean before,String method){
         var proof=observer;if(proof==null||proof.finished||(!proof.observeSerialization&&proof.classCalls.isEmpty())||!p.server.isSameThread()
-                ||!p.getUUID().equals(proof.owner)||p.server.getPlayerList().getPlayer(proof.owner)!=p||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")))return;
-        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->f.getDeclaringClass()==net.solocraft.procedures.ClassProgressionHelper.class&&f.getMethodName().equals(method))))return;
+                ||!p.getUUID().equals(proof.owner)||p.server.getPlayerList().getPlayer(proof.owner)!=p||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")||method.equals("removeInvalidMageSkills")))return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->f.getDeclaringClass()==(method.equals("removeInvalidMageSkills")?net.solocraft.util.MageSpellProgression.class:net.solocraft.procedures.ClassProgressionHelper.class)&&f.getMethodName().equals(method))))return;
         if(before){require(proof.classCalls.size()<4,"Bounded original utility class nesting required");proof.classCalls.push(new ClassCall(method,p,proof.sample(p)));return;}
         if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(p);require(call.body()==p&&call.method().equals(method),"Original utility class HEAD/RETURN must match");
         if(!sameClassCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
             require(proof.classSerializations.size()<64,"Bounded original changed utility class calls required");
-            proof.classSerializations.add(new Serialization("net.solocraft.procedures.ClassProgressionHelper."+method,call.before(),after));
+            proof.classSerializations.add(new Serialization((method.equals("removeInvalidMageSkills")?"net.solocraft.util.MageSpellProgression.":"net.solocraft.procedures.ClassProgressionHelper.")+method,call.before(),after));
         }
     }
     private boolean observedClassRestoration(Body first,Body last){
         boolean observed=false;long previous=-1;
         for(var tx:classSerializations){var a=tx.before();var b=tx.after();
-            require((tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileAliases")||tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements"))
+            require((tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileAliases")||tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements")||tx.originalOwner().equals("net.solocraft.util.MageSpellProgression.removeInvalidMageSkills"))
                     &&sameClassCustody(a,b)&&a.owner().equals(first.owner())&&a.body()==first.body()&&a.level()==first.level()&&a.job()==first.job()&&a.points()==first.points()
                     &&a.observation()<b.observation()&&b.observation()>previous&&(a.learned().equals(b.learned())||(!a.learned().startsWith(".")&&b.learned().equals("."+a.learned()))),"Only original unchanged-custody utility class reconciliation may restore one sentinel");
             previous=b.observation();observed|=a.playerTick()>=first.playerTick()&&b.playerTick()<=last.playerTick()&&a.observation()>first.observation()&&b.observation()<=last.observation()&&a.learned().equals(first.learned())&&b.learned().equals(last.learned())&&!a.learned().startsWith(".")&&b.learned().equals("."+a.learned());
@@ -168,6 +169,39 @@ public final class SansLevitationClientProof {
         if(before){require(proof.serializationBefore==null,"No nested original utility serializer");proof.serializationBefore=proof.sample(p);proof.serializationBody=p;return;}
         var prior=proof.serializationBefore;proof.serializationBefore=null;var body=proof.serializationBody;proof.serializationBody=null;
         if(prior!=null){require(body==p&&proof.serializations.size()<64,"Bounded original HEAD/RETURN body observations required");proof.serializations.add(new Serialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(p)));}
+    }
+    private static SansLevitationClientProof nativeProof(ServerPlayer p){
+        var proof=observer;return proof!=null&&!proof.finished&&p!=null&&p.server.isSameThread()&&p.getUUID().equals(proof.owner)
+                &&p.server.getPlayerList().getPlayer(proof.owner)==p?proof:null;
+    }
+    public static void observeOriginalUtilityIntent(ServerPlayer p,MonarchInputArbiter.Intent intent,boolean before){
+        var proof=nativeProof(p);if(proof==null||intent==null||intent.action()!=MonarchInputArbiter.Action.UTILITY)return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==RangedPlayerControls.class&&f.getMethodName().equals("intent"))))return;
+        require(proof.utilityIntents.size()<8,"Bounded original utility dispatch observations required");
+        proof.utilityIntents.add(Map.of("original_owner","com.huntersandgates.families.sans.ranged.RangedPlayerControls.intent","before",before,"intent",intent,"body",proof.sample(p)));
+    }
+    public static void observeOriginalUtilityFeedback(ServerPlayer p,String reason){
+        var proof=nativeProof(p);if(proof==null||reason==null)return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==RangedPlayerControls.class&&f.getMethodName().equals("feedback"))))return;
+        require(proof.utilityFeedback.size()<16,"Bounded original utility feedback observations required");
+        proof.utilityFeedback.add(Map.of("native_tick",p.server.getTickCount(),"owner",p.getUUID(),"body",System.identityHashCode(p),"original_reason",reason.substring(0,Math.min(512,reason.length()))));
+    }
+    public static void observeOriginalUtilitySession(Object original,MonarchInputCommand input,long tick,boolean accepted){
+        var proof=observer;if(proof==null||proof.finished||input==null||input.action()!=MonarchInputArbiter.Action.UTILITY)return;
+        var server=proof.mc.getSingleplayerServer();if(server==null||!server.isSameThread())return;
+        var p=server.getPlayerList().getPlayer(proof.owner);if(nativeProof(p)!=proof)return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==MonarchInputSession.class&&f.getMethodName().equals("receive"))))return;
+        try{
+            var field=MonarchInputHost.class.getDeclaredField("ACTIVE");field.setAccessible(true);var host=((Map<?,?>)field.get(null)).get(p);if(host==null)return;
+            var owned=host.getClass().getDeclaredField("input");owned.setAccessible(true);if(owned.get(host)!=original)return;
+            require(proof.utilityMessages.size()<16&&tick==server.getTickCount(),"Bounded actual original session/body/clock observations required");
+            var row=new LinkedHashMap<String,Object>();row.put("original_owner","com.huntersandgates.monarch.input.MonarchInputSession.receive");row.put("command",input);row.put("accepted",accepted);row.put("body",proof.sample(p));
+            for(String name:List.of("session","sequence","highestGesture","retired","lastTick","messageTick","messages")){
+                var value=MonarchInputSession.class.getDeclaredField(name);value.setAccessible(true);row.put(name,value.get(original));
+            }
+            var done=MonarchInputSession.class.getDeclaredField("finished");done.setAccessible(true);row.put("gesture_finished",((Set<?>)done.get(original)).contains(input.gesture()));
+            row.put("original_inventory_menu",p.containerMenu==p.inventoryMenu);row.put("original_listener_body",p.connection.player==p);proof.utilityMessages.add(row);
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original utility session observation API changed",failure);}
     }
     private void open(){opening=true;mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Original verified utility world open failed")));}
     private boolean nativeMenu(){
@@ -229,7 +263,7 @@ public final class SansLevitationClientProof {
             return true;
         });
         tap("activate");
-        server("original physical tap actually paid and funded",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
+        server("original physical tap actually paid and funded",p->{var b=sample(p);evidence.put("root_actual_native_poll",b);if(b.paidSource()==null||b.force()==null)return false;
             require(roots.size()==1&&b.sources()==1&&b.mana()<initial.mana(),"Exactly one paid root/source after actual key tap required");physics(b);flightSource=b.paidSource();watching=true;evidence.put("after_root",b);return true;});
         action("actual native forward and ascend keys",()->{input.down("w");input.down("space");});
         server("same original source moves actual unmounted body forward and up",p->{var b=sample(p);evidence.put("ascent_actual_native_poll",b);
@@ -301,7 +335,7 @@ public final class SansLevitationClientProof {
     private void report(String status,Throwable failure){
         try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
-            r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null)r.put("failure",failure.toString());
+            r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null)r.put("failure",failure.toString());
             Files.writeString(output.resolve("result.json"),JSON.toJson(r)+"\n");
         }catch(Exception failureToReport){throw new IllegalStateException(failureToReport);}
     }

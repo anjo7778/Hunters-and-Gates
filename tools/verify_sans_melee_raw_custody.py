@@ -28,17 +28,20 @@ def verify_raw_processes(rows):
         require(b['nativeTick']<=before['nativeTick']<=after['nativeTick'] and b['playerTick']<=before['playerTick']<=after['playerTick'],'Original actual save cannot precede load/join')
         require(before['learned']==after['learned'],'Exact raw native skill bytes must survive actual save/close')
         transactions=row['melee_original_skill_serializations'];require(isinstance(transactions,list) and len(transactions)<=64,'Bounded original native formatter observations required')
-        previous=None;removed=False
+        join_order=join['invocation'];require(type(join_order) is int and 0<join_order<2**63,'Original join observation order required')
+        previous=-1;previous_order=0;removed=False
         for tx in transactions:
             require(tx['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only pinned original native calls may explain sentinel removal')
             x,y=tx['before'],tx['after'];sample(x);sample(y)
             require(all(x[k]==y[k] for k in ('owner','body','world','nativeTick','playerTick','level','job','points','mana','maximum','sources','revision')),'Original formatter changed custody')
-            require(b['nativeTick']<=x['nativeTick']<=before['nativeTick'] and b['playerTick']<x['playerTick']<=before['playerTick'] and x['playerTick']%40==0,'Original periodic formatter clock required')
-            require(previous is None or x['nativeTick']>previous,'No repeated original formatter native clock')
-            previous=x['nativeTick']
+            order=tx['invocation'];require(type(order) is int and previous_order<order<2**63 and order!=join_order,'Actual ordered original callback identities required; no replay')
+            require(first['nativeTick']<=x['nativeTick']<=before['nativeTick'] and first['playerTick']<=x['playerTick']<=before['playerTick'] and x['nativeTick']>=previous,'Original native formatter clocks cannot precede load or follow save')
+            if order<join_order:require(x['nativeTick']==first['nativeTick']==b['nativeTick'] and x['playerTick']==first['playerTick']==b['playerTick'],'Only actual inside-join calls may precede original join return')
+            else:require(x['nativeTick']>=b['nativeTick'] and x['playerTick']>=b['playerTick'],'Original callback cannot reverse native join clock')
+            previous=x['nativeTick'];previous_order=order
             removal=not y['learned'].startswith('.') and x['learned']=='.'+y['learned']
             require(x['learned']==y['learned'] or removal,'Original formatter may remove only its one leading sentinel')
-            removed|=removal and x['learned']==b['learned'] and y['learned']==before['learned']
+            removed|=order>join_order and removal and x['learned']==b['learned'] and y['learned']==before['learned']
         require(before['learned']==b['learned'] or removed,'Changed final raw bytes require an actual matching original same-body formatter call')
         saved_raw=after['learned']
     return True

@@ -20,6 +20,10 @@ class OriginalClassReconciliationControls(unittest.TestCase):
         rows,a,b=self.fixture();self.assertTrue(verify.verify_restoration(rows,a,b,'tick'))
     def test_observed_rank_reconciliation_is_parser_only(self):
         rows,a,b=self.fixture('reconcileRankEntitlements');self.assertTrue(verify.verify_restoration(rows,a,b,'tick'))
+    def test_original_common_mage_cleanup_requires_the_same_exact_witness(self):
+        rows,a,b=self.fixture();rows[0]['originalOwner']='net.solocraft.util.MageSpellProgression.removeInvalidMageSkills';self.assertTrue(verify.verify_restoration(rows,a,b,'tick'))
+    def test_other_mage_methods_are_not_formatting_authority(self):
+        self.rejects(lambda r,a,b:r[0].update(originalOwner='net.solocraft.util.MageSpellProgression.unlockSkill'))
     def test_actual_same_native_tick_requires_later_observation_order(self):
         rows,a,b=self.fixture();b['tick']=80;self.assertTrue(verify.verify_restoration(rows,a,b,'tick'))
     def test_wrong_native_owner_is_rejected(self):self.rejects(lambda r,a,b:r[0].update(originalOwner='addon.fake'))

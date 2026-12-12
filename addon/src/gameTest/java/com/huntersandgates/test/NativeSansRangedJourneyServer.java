@@ -53,7 +53,7 @@ public final class NativeSansRangedJourneyServer {
     private static final int ARENA_FEET=64;
     private record NativeSkillSample(UUID owner,int body,String world,int nativeTick,int playerTick,String learned,
             double level,double job,double points,double mana,double maximum,int sources,long revision){}
-    private record NativeSkillSerialization(String originalOwner,NativeSkillSample before,NativeSkillSample after){}
+    private record NativeSkillSerialization(String originalOwner,NativeSkillSample before,NativeSkillSample after,long invocation){}
     private static NativeSkillSample nativeSkillSample(ServerPlayer p){
         var preferences=RangedPreferencesStore.read(p).preferences().orElse(null);var state=state(p);
         return new NativeSkillSample(p.getUUID(),System.identityHashCode(p),p.level().dimension().location().toString(),p.server.getTickCount(),p.tickCount,
@@ -68,7 +68,7 @@ public final class NativeSansRangedJourneyServer {
         if(before){scenario.nativeSerializerBefore=nativeSkillSample(p);return;}
         var prior=scenario.nativeSerializerBefore;scenario.nativeSerializerBefore=null;if(prior==null)return;
         if(scenario.nativeSkillSerializations.size()>=64){scenario.nativeSerializationOverflow++;return;}
-        scenario.nativeSkillSerializations.add(new NativeSkillSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,nativeSkillSample(p)));
+        scenario.nativeSkillSerializations.add(new NativeSkillSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,nativeSkillSample(p),scenario.nextNativeSkillCall()));
     }
 
     private static Scenario active;
@@ -190,7 +190,7 @@ public final class NativeSansRangedJourneyServer {
         void join(){
             var observed=active!=null&&(active.levitationRequested||active.meleeRequested)&&active.player==this?nativeSkillSample(p):null;
             p.server.getPlayerList().placeNewPlayer(transport,p,cookie);
-            if(observed!=null)active.nativeJoinSerialization=new NativeSkillSerialization("net.minecraft.server.players.PlayerList.placeNewPlayer",observed,nativeSkillSample(p));
+            if(observed!=null)active.nativeJoinSerialization=new NativeSkillSerialization("net.minecraft.server.players.PlayerList.placeNewPlayer",observed,nativeSkillSample(p),active.nextNativeSkillCall());
             joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
             check(transport.isConnected()&&transport.getPacketListener()==p.connection,"Original placed native listener must own this connected transport");
             var connections=p.server.getConnection().getConnections();
@@ -644,12 +644,27 @@ public final class NativeSansRangedJourneyServer {
                     :p.distanceToSqr(target)<16?target:visibleBoss!=null?visibleBoss:mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
                     &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(target);
+            // Ordinary input priority, using only these already observed
+            // live attempt bodies. Finish one visibly wounded close guard
+            // before returning to automatic crowd pressure. Never use an
+            // unseen boss/body, predicted damage or injected focus UUID.
+            var wounded=visibleBoss==null?mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=36
+                    &&Float.isFinite(m.getHealth())&&Float.isFinite(m.getMaxHealth())&&m.getHealth()>0&&m.getMaxHealth()>0
+                    &&m.getHealth()<=m.getMaxHealth()*.25f)
+                    .min(Comparator.<net.minecraft.world.entity.Mob>comparingDouble(m->m.getHealth()).thenComparingDouble(p::distanceToSqr)).orElse(null):null;
+            if(wounded!=null)ranged=wounded;
             aim(p,ranged);
-            // Default automatic crowd play must not be replaced by an
-            // always-on one-body manual focus. Each real attack still uses
-            // the original bounded target observer and earned capacity.
-            boolean crowd=visibleBoss==null&&mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18).limit(3).count()>=3;
+            // Away from this bounded finish opportunity, retain the original
+            // automatic crowd input. Each cast still uses original native
+            // observation, capacity, geometry, cooldown and actual payment.
+            boolean crowd=wounded==null&&visibleBoss==null&&mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18).limit(3).count()>=3;
             if(crowd)clearFocusOrdinarily(p);else focusOrdinarily(p,ranged);
+            if(wounded!=null){
+                var decision=Map.of("native_tick",s.server.getTickCount(),"actual_visible_body",wounded.getUUID(),"actual_health",wounded.getHealth(),
+                        "actual_maximum_health",wounded.getMaxHealth(),"actual_distance_squared",p.distanceToSqr(wounded),"actual_owner_position",p.position(),
+                        "actual_native_focus_after_ordinary_key",RangedCombatRuntime.current(p).orElseThrow().focus().map(UUID::toString).orElse("none"));
+                s.report.putIfAbsent("native_job_first_visible_wounded_focus_input",decision);s.report.put("native_job_last_visible_wounded_focus_input",decision);
+            }
             cast(p,"bone_barrage");persistent(p);
         }
         void clearFocusOrdinarily(ServerPlayer p){
@@ -1524,6 +1539,8 @@ public final class NativeSansRangedJourneyServer {
         final Map<String,Object> report=new LinkedHashMap<>();
         final List<NativeSkillSerialization> nativeSkillSerializations=new ArrayList<>();
         NativeSkillSerialization nativeJoinSerialization;NativeSkillSample nativeSerializerBefore;int nativeSerializationOverflow;
+        private long nativeSkillCallSequence;
+        long nextNativeSkillCall(){return nativeSkillCallSequence=Math.incrementExact(nativeSkillCallSequence);}
         boolean originalRawSkillCustody(String baseline,String actual){
             check(nativeSerializationOverflow==0,"Original native serializer observations must remain bounded");
             report.put((meleeRequested?"melee":"utility")+"_original_skill_serializations",List.copyOf(nativeSkillSerializations));

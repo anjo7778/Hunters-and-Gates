@@ -6,7 +6,10 @@
   "mixins": [
     "JudgmentStoreClientTestAccess",
     "NativeSansSkillSerializationObservationMixin",
-    "NativeSansClassSkillSerializationObservationMixin"
+    "NativeSansClassSkillSerializationObservationMixin",
+    "NativeSansMageSkillSerializationObservationMixin",
+    "NativeSansUtilityInputObservationMixin",
+    "NativeSansUtilitySessionObservationMixin"
   ],
   "client": [
     "ColossusMenuReceiptMixin",

@@ -131,21 +131,21 @@ public final class SansRangedClientProof {
         var proof=serializerObserver;
         if(proof==null||(!proof.observeSettings&&proof.classCalls.isEmpty())||!player.server.isSameThread()
                 ||!player.getUUID().equals(proof.owner)||player.server.getPlayerList().getPlayer(proof.owner)!=player
-                ||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")))return;
+                ||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")||method.equals("removeInvalidMageSkills")))return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->
-                f.getDeclaringClass()==net.solocraft.procedures.ClassProgressionHelper.class&&f.getMethodName().equals(method))))return;
+                f.getDeclaringClass()==(method.equals("removeInvalidMageSkills")?net.solocraft.util.MageSpellProgression.class:net.solocraft.procedures.ClassProgressionHelper.class)&&f.getMethodName().equals(method))))return;
         if(before){require(proof.classCalls.size()<4,"Bounded original nested class observations required");proof.classCalls.push(new ClassCall(method,player,proof.sample(player)));return;}
         if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(player);
         require(call.body()==player&&call.method().equals(method),"Original class HEAD/RETURN must match exact body and method");
         if(!sameSerializerCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
             require(proof.classSerializations.size()<64,"Bounded original changed class observations required");
-            proof.classSerializations.add(new NativeSerialization("net.solocraft.procedures.ClassProgressionHelper."+method,call.before(),after));
+            proof.classSerializations.add(new NativeSerialization((method.equals("removeInvalidMageSkills")?"net.solocraft.util.MageSpellProgression.":"net.solocraft.procedures.ClassProgressionHelper.")+method,call.before(),after));
         }
     }
     private boolean observedClassRestoration(Sample first,Sample last){
         var rows=List.copyOf(classSerializations);evidence.put("native_settings_class_serializer_samples",rows);long previous=-1;boolean observed=false;
         for(var tx:rows){var a=tx.before();var b=tx.after();
-            require((tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileAliases")||tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements"))
+            require((tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileAliases")||tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements")||tx.originalOwner().equals("net.solocraft.util.MageSpellProgression.removeInvalidMageSkills"))
                     &&sameSerializerCustody(a,b)&&a.owner().equals(first.owner())&&a.body()==first.body()&&a.level()==first.level()&&a.job()==first.job()&&a.points()==first.points()
                     &&a.observation()<b.observation()&&b.observation()>previous
                     &&(a.learned().equals(b.learned())||(!a.learned().startsWith(".")&&b.learned().equals("."+a.learned()))),"Only original unchanged-custody class reconciliation may restore exactly one sentinel");

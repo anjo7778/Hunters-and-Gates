@@ -1,5 +1,6 @@
 """Strict observed ORIGINAL class formatter. Data parser only; no state writes."""
 CLASS_OWNERS={
+    'net.solocraft.util.MageSpellProgression.removeInvalidMageSkills',
     'net.solocraft.procedures.ClassProgressionHelper.reconcileAliases',
     'net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements',
 }

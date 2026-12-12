@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.integration.NativeActionCastGate;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.input.MonarchInputArbiter;
 import com.huntersandgates.platform.PowerCatalog;
@@ -142,6 +143,24 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
             payments.putIfAbsent(receipt.eventId(),receipt);
         }).orElseThrow();
     }
+    private record ActionGateObservation(boolean observed,String status,String reason){}
+    /** Read only existing native attachments; the ordinary cast still owns any
+     * first attachment initialization and its own unchanged admission decision. */
+    private ActionGateObservation observeActionGateBeforeInput(){
+        try{
+            if(net.neoforged.fml.ModList.get().isLoaded("epicfight")
+                    &&!f.player.hasData(yesman.epicfight.registry.entries.EpicFightAttachmentTypes.ENTITY_PATCH))
+                return new ActionGateObservation(false,"missing_original_epicfight_attachment","");
+            if(net.neoforged.fml.ModList.get().isLoaded("parcool")
+                    &&!f.player.hasData(com.alrex.parcool.common.attachment.Attachments.PARKOURABILITY))
+                return new ActionGateObservation(false,"missing_original_parcool_attachment","");
+            String reason=NativeActionCastGate.reason(f.player);
+            return new ActionGateObservation(true,"observed",reason==null?"":reason.substring(0,Math.min(reason.length(),256)));
+        }catch(RuntimeException|LinkageError unavailable){
+            String type=unavailable.getClass().getSimpleName();
+            return new ActionGateObservation(false,"unavailable",type.substring(0,Math.min(type.length(),256)));
+        }
+    }
     private boolean cast(String id){
         if(age-lastCastAt<8||AbilityCooldowns.remainingTicks(f.player,"huntersgates",id)>0)return false;
         var ability=PowerCatalog.get().abilities().get(id);if(ability==null||!HunterSkills.hasLearned(f.player,ability.name()))return false;
@@ -149,22 +168,24 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
         var plan=prepared.prepared().orElseThrow();int price=plan.nativePrice();plan.close();
         double before=HunterMana.current(f.player);var actual=new ArrayList<NativeCastCommits.Receipt>();
         var clockBefore=TestHunters.observeNativeAbilityClock(f.player,id);
-        TestHunters.NativeCastFeedback feedback;
+        TestHunters.NativeCastFeedback feedback;ActionGateObservation actionBefore;
         try(var observation=NativeCastCommits.observe(f.player,1,()->!closed,actual::add).orElseThrow()){
+            actionBefore=observeActionGateBeforeInput();
             feedback=f.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(f.player,ability.name()));
         }
         double after=HunterMana.current(f.player);
         boolean paidAsPlanned=actual.size()==1&&actual.getFirst().ability()==ability&&actual.getFirst().paidAmount()==price&&price>0
                         &&actual.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!actual.getFirst().borrowed()
                         &&before-after==price;
-        if(!paidAsPlanned)observeCastFailure(id,ability,price,before,after,actual,clockBefore,feedback);
+        if(!paidAsPlanned)observeCastFailure(id,ability,price,before,after,actual,clockBefore,feedback,actionBefore);
         h.assertTrue(paidAsPlanned,
                 "A planned original input must produce its genuine exact receipt and positive bank debit; "+id+", "+diagnostic());
         payments.putIfAbsent(actual.getFirst().eventId(),actual.getFirst());casts++;committedMana+=price;lastCastAt=age;return true;
     }
     /** One failed original input only. Never replay a gate, plan or native input. */
     private void observeCastFailure(String id,PowerCatalog.Ability ability,int price,double before,double after,
-            List<NativeCastCommits.Receipt> actual,TestHunters.NativeAbilityClock clockBefore,TestHunters.NativeCastFeedback feedback){
+            List<NativeCastCommits.Receipt> actual,TestHunters.NativeAbilityClock clockBefore,TestHunters.NativeCastFeedback feedback,
+            ActionGateObservation actionBefore){
         if(castFailureObserved)return;castFailureObserved=true;
         try{
             var row=new LinkedHashMap<String,Object>();row.put("scope","single_original_ascension_input_before_unchanged_payment_assertion");
@@ -186,6 +207,7 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
             row.put("clock_after",clockAfter.remainingTicks());row.put("native_game_time",clockAfter.gameTime());
             var messages=feedback.messages().stream().limit(4).map(text->text.length()>256?text.substring(0,256):text).toList();
             row.put("native_returned",feedback.nativeReturned());row.put("original_native_feedback",messages);
+            row.put("native_action_gate_before",Map.of("observed",actionBefore.observed(),"status",actionBefore.status(),"reason",actionBefore.reason()));
             row.put("feedback_truncated",feedback.truncated()||feedback.messages().size()>4||feedback.messages().stream().anyMatch(text->text.length()>256));
             row.put("bounded_outbound_before",feedback.beforePackets());row.put("bounded_outbound_after",feedback.afterPackets());
             row.put("limits",Map.of("rows",1,"receipts",4,"messages",4,"message_chars",256,"outbound_packets",128));

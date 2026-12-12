@@ -132,7 +132,7 @@ public final class SansLevitationClientProof {
                 var player=patch.getServerAnimator().getPlayerFor(null);
                 if(player!=null&&player.getAnimation()!=null){
                     var animation=player.getAnimation().get();row.put("original_epicfight_animation_class",animation.getClass().getName());
-                    String nativeText=String.valueOf(animation);row.put("original_epicfight_animation_text",nativeText.substring(0,Math.min(256,nativeText.length())));row.put("original_epicfight_elapsed",player.getElapsedTime());
+                    String nativeText=String.valueOf(animation);row.put("original_epicfight_animation_text",nativeText.substring(0,Math.min(256,nativeText.length())));NativeDiagnosticNumbers.recordFloat(row,"original_epicfight_elapsed",player.getElapsedTime());
                 }
             }
         }

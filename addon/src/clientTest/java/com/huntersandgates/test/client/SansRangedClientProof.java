@@ -63,6 +63,9 @@ public final class SansRangedClientProof {
     private boolean opening;
     private boolean watchGasterFrames;
     private final Set<Object> confirmedScreens=Collections.newSetFromMap(new IdentityHashMap<>());
+    private record PrecastFrame(int clientTick,int renderFrame,long preToPostNanos,long postToPostNanos){}
+    private final Deque<PrecastFrame> precastFrames=new ArrayDeque<>();
+    private boolean watchPrecastFrames;
     private String capture;
     private RangedBlasterFrame.Phase capturePhase;
     private int captureAfter;
@@ -501,12 +504,24 @@ public final class SansRangedClientProof {
             evidence.put("hud_idle_original_packet",packet);evidence.put("hud_idle_auto_hidden",true);return true;
         });
         action("ordinary client third person camera",()->{mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);mc.player.setYRot(0);mc.player.setXRot(0);});
-        server("create only owned controlled vanilla visual target and arm actual receipt",p->{
+        server("create only owned controlled vanilla visual target",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p))return false;
             var at=p.position().add(0,0,6);var target=EntityType.HUSK.create(p.serverLevel());require(target!=null,"Vanilla visual target required");target.setPos(at);target.setNoAi(true);
             require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
             require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());
+            return true;
+        });
+        action("begin actual world and camera frame readiness observation",()->{precastFrames.clear();watchPrecastFrames=true;});
+        waitFor("actual world and camera frames settle before one paid cast",()->{
+            if(precastFrames.size()!=8)return false;
+            var rows=List.copyOf(precastFrames);
+            if(frames-rows.getLast().renderFrame()>1||rows.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
+            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");watchPrecastFrames=false;return true;
+        });
+        server("arm original receipt after actual scene readiness",p->{
+            require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("gaster_blaster")),"Original learned native root must still be available after actual frame readiness");
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p)||FamilyConstructs.count(p)!=0)return false;
             before=sample(p);evidence.put("before_input",before);
             subscription=NativeCastCommits.observe(p,200,r->{
                 require(r.abilityId().equals("gaster_blaster")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,"Actual original learned player-mana Gaster receipt required");
@@ -679,8 +694,18 @@ public final class SansRangedClientProof {
             actualFrameTimings.add(Map.of("client_tick",ticks,"render_frame",frames,"actual_frame_pre_to_post_nanos",actualPost-actualFrameStarted,"actual_post_to_post_nanos",actualPost-lastActualFramePost));
             evidence.put("actual_rendered_frame_timings",actualFrameTimings);
         }
-        lastActualFramePost=actualPost;
+        long previousActualPost=lastActualFramePost;lastActualFramePost=actualPost;
         try{
+            if(watchPrecastFrames){
+                long duration=actualPost-actualFrameStarted,interval=actualPost-previousActualPost;
+                boolean actualWorld=mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&!mc.isPaused()&&mc.screen==null&&mc.getOverlay()==null
+                        &&mc.isWindowActive()&&mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK;
+                if(!actualWorld||actualFrameStarted<=0||previousActualPost<=0||duration<=0||duration>100_000_000||interval<=0||interval>120_000_000)precastFrames.clear();
+                else{
+                    if(precastFrames.size()==8)precastFrames.removeFirst();precastFrames.addLast(new PrecastFrame(ticks,frames,duration,interval));
+                    evidence.put("latest_actual_precast_world_frames",List.copyOf(precastFrames));
+                }
+            }
             var moved=aerialMovement;
             if(watchAerialFrames&&moved!=null&&!captures.containsKey("aerial-dodge")&&!pendingCaptures.contains("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
                     &&mc.player.getY()>aerialGroundY+.05&&mc.player.position().subtract(moved.positionAfter()).horizontalDistanceSqr()<.01

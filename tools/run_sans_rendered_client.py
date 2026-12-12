@@ -30,6 +30,29 @@ def png(path):
     require(len(set(raw))>8,'Uniform/empty framebuffer cannot qualify a rendered frame')
     return hashlib.sha256(data).hexdigest()
 
+def verify_inter_action_native_format(result,prior,before):
+    """One-dot removal needs the original bounded HEAD/RETURN transaction."""
+    transactions=result['native_between_actions_serializer_samples']
+    require(isinstance(transactions,list) and len(transactions)<=64,'Bounded original inter-action serializer observations required')
+    previous=prior['tick'];observed=False
+    for transaction in transactions:
+        require(transaction['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only the pinned original native serializer can explain the inter-action formatting')
+        first,last=transaction['before'],transaction['after']
+        require(type(first['tick']) is int and type(last['tick']) is int and first['tick']==last['tick']
+                and previous<first['tick']<=before['tick'] and first['tick']%40==0,'Original same-tick naturally scheduled serializer must be inside the actual action interval')
+        previous=last['tick']
+        for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
+            require(first[key]==last[key],'Original native serializer changed custody: '+key)
+        for key in ('owner','body','level','job','points','revision','quantity','blasterType','automaticDodge'):
+            require(first[key]==prior[key],'Original inter-action serializer changed identity/progression/settings: '+key)
+        require(native_skill_format_only(first['learned'],prior['learned']),'Original serializer cannot grant/remove/reorder skills')
+        removed=not last['learned'].startswith('.') and first['learned']=='.'+last['learned']
+        require(first['learned']==last['learned'] or removed,'Original serializer may remove only its one leading sentinel')
+        observed|=removed and first['learned']==prior['learned'] and last['learned']==before['learned']
+    require(before['learned'] in (prior['learned'],'.'+prior['learned']) or observed,
+            'A removed leading sentinel requires the exact observed original serializer transaction; no raw skill rewrite/grant')
+    return True
+
 def verify_aerial(result,owner):
     """Immutable original observations only. Synthetic controls cannot qualify gameplay."""
     def number(value):return type(value) in (int,float) and math.isfinite(value)
@@ -81,7 +104,7 @@ def verify_aerial(result,owner):
     prior,before,saved=(result[k] for k in ('after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline'))
     for key in ('owner','body','level','job','points','revision','quantity','blasterType'):
         require(prior[key]==before[key],'Native custody changed between actual actions: '+key)
-    require(before['learned'] in (prior['learned'],'.'+prior['learned']),'Only original native leading sentinel restoration may occur between the two recorded actions')
+    verify_inter_action_native_format(result,prior,before)
     require(result['aerial_custody_actual_before']==before and result['aerial_custody_actual_after']==saved,'Preserve exact assertion-time aerial native samples, including failures')
     for key in ('owner','body','level','job','points','learned','revision','quantity','blasterType'):
         require(before[key]==saved[key],'Actual aerial evasion changed native custody: '+key)

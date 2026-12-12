@@ -102,8 +102,8 @@ class OriginalAerialObservationControls(unittest.TestCase):
         arrow='00000000-0000-0000-0000-000000000002'
         motion=dict(velocity=vec(y=.3332),grounded=False,gravity=.08,noGravity=False,noPhysics=False,invulnerable=False)
         moved=dict(nativeTick=102,kind='AERIAL_STEP',result='CURRENT',workBefore=200,workAfter=400,origin=vec(y=81),destination=vec(1.25,81),positionAfter=vec(1.25,81),moved=True,originalThreatSources=[arrow],motionBefore=copy.deepcopy(motion),motionAfter=copy.deepcopy(motion))
-        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Hunter Emergency Shortcut,',revision=13,quantity=1,blasterType='AUTO');prior=copy.deepcopy(baseline);prior['learned']='Hunter Emergency Shortcut,'
-        return dict(visual_variant='standard',aerial_original_learned_root=dict(id='sans_emergency_shortcut',native_name='Hunter Emergency Shortcut',actual_learned=True,actual_native_available=True),
+        baseline=dict(owner=self.owner,body=42,tick=100,level=10,job=0,points=7,learned='.Hunter Emergency Shortcut,',revision=13,quantity=1,blasterType='AUTO');prior=copy.deepcopy(baseline);prior['learned']='Hunter Emergency Shortcut,'
+        return dict(native_between_actions_serializer_samples=[],visual_variant='standard',aerial_original_learned_root=dict(id='sans_emergency_shortcut',native_name='Hunter Emergency Shortcut',actual_learned=True,actual_native_available=True),
                     aerial_original_arrow=dict(uuid=arrow,position=vec(0,82,5),velocity=vec(0,0,-1.25),gravity=.05,no_gravity=False,native_tick=100),
                     aerial_movement=moved,captures={'aerial-dodge':dict(actual_movement=copy.deepcopy(moved),original_arrow_uuid=arrow,client_tick=120,actual_client_position=vec(1.25,81.4),actual_client_velocity=vec(y=.1),actual_client_on_ground=False,actual_client_gravity=.08,actual_client_no_gravity=False,actual_client_no_physics=False,actual_client_flying=False,actual_client_invulnerable=False,camera='THIRD_PERSON_BACK',native_screen='none')},
                     aerial_receipts=[dict(event='00000000-0000-0000-0000-000000000003',source_ability='sans_emergency_shortcut',actor=self.owner,paid=20,bank_before=100,bank_after=80,native_tick=1102,native_server_tick=102,native_world_tick_at_commit=1102,native_position_at_payment=vec(y=81),native_velocity_at_payment=vec(y=.3332))],
@@ -166,6 +166,44 @@ class OriginalAerialObservationControls(unittest.TestCase):
     def test_forged_learned_observation_cannot_replace_raw_native_list(self):
         self.check_rejected(lambda d:d['before_aerial'].update(learned='.Other,'))
 
+
+
+class OriginalInterActionSerializationControls(unittest.TestCase):
+    """Synthetic negative parser controls, never original/native acceptance."""
+    def fixture(self):
+        prior=dict(owner='original',body=42,tick=278,mana=11000,maximum=11000,sources=0,level=10,job=0,points=7,revision=13,quantity=1,blasterType='AUTO',automaticDodge=True,learned='.Bone Barrage,Hunter Emergency Shortcut,')
+        before=copy.deepcopy(prior);before.update(tick=282,learned=prior['learned'][1:])
+        first=copy.deepcopy(prior);first['tick']=280
+        last=copy.deepcopy(before);last['tick']=280
+        return dict(native_between_actions_serializer_samples=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=first,after=last)]),prior,before
+    def reject(self,change):
+        result,prior,before=self.fixture();change(result,prior,before)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_inter_action_native_format(result,prior,before)
+    def tx(self,result):return result['native_between_actions_serializer_samples'][0]
+    def test_observed_single_dot_removal_is_parser_only(self):
+        result,prior,before=self.fixture();self.assertTrue(rendered.verify_inter_action_native_format(result,prior,before))
+    def test_unchanged_raw_skills_need_no_transaction(self):
+        result,prior,before=self.fixture();result['native_between_actions_serializer_samples']=[];before['learned']=prior['learned']
+        self.assertTrue(rendered.verify_inter_action_native_format(result,prior,before))
+    def test_existing_one_dot_restoration_remains_valid(self):
+        result,prior,before=self.fixture();result['native_between_actions_serializer_samples']=[];prior['learned']=before['learned'];before['learned']='.'+prior['learned']
+        self.assertTrue(rendered.verify_inter_action_native_format(result,prior,before))
+    def test_removal_without_original_observation_is_rejected(self):self.reject(lambda r,p,b:r.update(native_between_actions_serializer_samples=[]))
+    def test_wrong_native_serializer_is_rejected(self):self.reject(lambda r,p,b:self.tx(r).update(originalOwner='addon.fake'))
+    def test_wrong_actual_body_is_rejected(self):self.reject(lambda r,p,b:[s.update(body=43) for s in (self.tx(r)['before'],self.tx(r)['after'])])
+    def test_replayed_old_native_tick_is_rejected(self):self.reject(lambda r,p,b:[s.update(tick=240) for s in (self.tx(r)['before'],self.tx(r)['after'])])
+    def test_future_native_tick_is_rejected(self):self.reject(lambda r,p,b:[s.update(tick=320) for s in (self.tx(r)['before'],self.tx(r)['after'])])
+    def test_unscheduled_native_tick_is_rejected(self):self.reject(lambda r,p,b:[s.update(tick=281) for s in (self.tx(r)['before'],self.tx(r)['after'])])
+    def test_mismatched_head_return_tick_is_rejected(self):self.reject(lambda r,p,b:self.tx(r)['after'].update(tick=281))
+    def test_original_mana_mutation_is_rejected(self):self.reject(lambda r,p,b:self.tx(r)['after'].update(mana=11001))
+    def test_original_setting_mutation_is_rejected(self):self.reject(lambda r,p,b:self.tx(r)['after'].update(automaticDodge=False))
+    def test_progression_mutation_even_at_both_boundaries_is_rejected(self):self.reject(lambda r,p,b:[s.update(points=8) for s in (self.tx(r)['before'],self.tx(r)['after'])])
+    def test_added_skill_is_rejected(self):self.reject(lambda r,p,b:self.tx(r)['after'].update(learned=b['learned']+'Granted,'))
+    def test_reordered_skill_is_rejected(self):self.reject(lambda r,p,b:self.tx(r)['after'].update(learned='Hunter Emergency Shortcut,Bone Barrage,'))
+    def test_unobserved_final_raw_rewrite_is_rejected(self):self.reject(lambda r,p,b:b.update(learned='Granted,'))
+    def test_two_dot_removal_is_rejected(self):self.reject(lambda r,p,b:self.tx(r)['before'].update(learned='.'+p['learned']))
+    def test_duplicate_transaction_is_rejected(self):self.reject(lambda r,p,b:r['native_between_actions_serializer_samples'].append(copy.deepcopy(self.tx(r))))
+    def test_unbounded_observations_are_rejected(self):self.reject(lambda r,p,b:r.update(native_between_actions_serializer_samples=[self.tx(r)]*65))
 
 
 class OriginalCaptureIoControls(unittest.TestCase):

@@ -71,7 +71,10 @@ public final class SansRangedClientProof {
     private Sample before,after,afterCombat;
     private Sample beforeAerial,afterAerial,actualBeforeSave;
     private static volatile SansRangedClientProof serializerObserver;
-    private volatile boolean observeNativeIdle;
+    private volatile boolean observeNativeIdle,observeBetweenActions;
+    private ServerPlayer nativeSerializerBody;
+    private boolean nativeSerializerBetweenActions;
+    private final Queue<NativeSerialization> nativeBetweenActionSamples=new ConcurrentLinkedQueue<>();
     private Sample nativeSerializerBefore;
     private final Queue<NativeSerialization> nativeIdleSaveSamples=new ConcurrentLinkedQueue<>();
     private record NativeSerialization(String originalOwner,Sample before,Sample after){}
@@ -100,11 +103,52 @@ public final class SansRangedClientProof {
 
     public static void observeOriginalSkillSerializer(ServerPlayer player,boolean before){
         var proof=serializerObserver;
-        if(proof==null||!proof.observeNativeIdle||!player.server.isSameThread()||!player.getUUID().equals(proof.owner))return;
-        if(before){proof.nativeSerializerBefore=proof.sample(player);return;}
-        var prior=proof.nativeSerializerBefore;proof.nativeSerializerBefore=null;if(prior==null)return;
-        require(proof.nativeIdleSaveSamples.size()<64,"Bounded actual original native formatter observations required");
-        proof.nativeIdleSaveSamples.add(new NativeSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(player)));
+        if(proof==null||(!proof.observeNativeIdle&&!proof.observeBetweenActions)||!player.server.isSameThread()
+                ||!player.getUUID().equals(proof.owner)||player.server.getPlayerList().getPlayer(proof.owner)!=player)return;
+        // Only the original injected invocation may publish observations. This
+        // never calls, reschedules or edits the native skill serializer.
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(frame->
+                frame.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&frame.getMethodName().equals("syncJobSkills"))))return;
+        if(before){
+            require(proof.nativeSerializerBefore==null,"No nested/replayed native serialization observation");
+            proof.nativeSerializerBody=player;proof.nativeSerializerBetweenActions=proof.observeBetweenActions;
+            proof.nativeSerializerBefore=proof.sample(player);return;
+        }
+        var prior=proof.nativeSerializerBefore;proof.nativeSerializerBefore=null;
+        var body=proof.nativeSerializerBody;proof.nativeSerializerBody=null;if(prior==null)return;
+        require(body==player,"Original serializer HEAD/RETURN must observe the same actual player body");
+        var samples=proof.nativeSerializerBetweenActions?proof.nativeBetweenActionSamples:proof.nativeIdleSaveSamples;
+        require(samples.size()<64,"Bounded actual original native formatter observations required");
+        samples.add(new NativeSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(player)));
+    }
+    private static boolean sameSerializerCustody(Sample first,Sample last){
+        return first.tick()==last.tick()&&first.body()==last.body()&&first.owner().equals(last.owner())
+                &&first.mana()==last.mana()&&first.maximum()==last.maximum()&&first.sources()==last.sources()
+                &&first.level()==last.level()&&first.job()==last.job()&&first.points()==last.points()
+                &&first.revision()==last.revision()&&first.quantity()==last.quantity()
+                &&first.blasterType().equals(last.blasterType())&&first.automaticDodge()==last.automaticDodge();
+    }
+    private boolean observedBetweenActionFormat(){
+        var transactions=List.copyOf(nativeBetweenActionSamples);
+        evidence.put("native_between_actions_serializer_samples",transactions);
+        boolean observedRemoval=false;int previous=afterCombat.tick();
+        for(var transaction:transactions){
+            var first=transaction.before();var last=transaction.after();
+            require(transaction.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")
+                    &&sameSerializerCustody(first,last)&&first.tick()>previous&&last.tick()<=beforeAerial.tick()
+                    &&first.tick()%40==0&&first.owner().equals(afterCombat.owner())&&first.body()==afterCombat.body()
+                    &&first.level()==afterCombat.level()&&first.job()==afterCombat.job()&&first.points()==afterCombat.points()
+                    &&first.revision()==afterCombat.revision()&&first.quantity()==afterCombat.quantity()
+                    &&first.blasterType().equals(afterCombat.blasterType())&&first.automaticDodge()==afterCombat.automaticDodge()
+                    &&sameNativeSkillFormatting(first.learned(),afterCombat.learned())
+                    &&(first.learned().equals(last.learned())||(!last.learned().startsWith(".")&&first.learned().equals("."+last.learned()))),
+                    "Only original bounded unchanged-custody native serializer calls may explain the inter-action sentinel");
+            previous=last.tick();
+            observedRemoval|=first.learned().equals(afterCombat.learned())&&last.learned().equals(beforeAerial.learned())
+                    &&!last.learned().startsWith(".")&&first.learned().equals("."+last.learned());
+        }
+        return beforeAerial.learned().equals(afterCombat.learned())||beforeAerial.learned().equals("."+afterCombat.learned())
+                ||observedRemoval;
     }
     public SansRangedClientProof(){
         try{
@@ -440,7 +484,7 @@ public final class SansRangedClientProof {
             var originalSkills=Arrays.stream(after.learned().split("[.,]")).filter(n->!n.isBlank()).toList();
             require(afterCombat.revision()==after.revision()&&afterCombat.quantity()==1&&afterCombat.job()==after.job()&&afterCombat.blasterType().equals(after.blasterType())
                     &&HunterSkills.learned(p).containsAll(originalSkills),"Paid visual casting cannot erase original skills, edit settings or claim a Job");
-            evidence.put("after_paid_visual_native_save_baseline",afterCombat);return true;});
+            evidence.put("after_paid_visual_native_save_baseline",afterCombat);nativeBetweenActionSamples.clear();observeBetweenActions=true;return true;});
         server("arm original paid airborne dodge without granting anything",p->{
             // Match this variant's ORIGINAL native seed, not a granted or
             // substituted canonical root. The production dispatcher already
@@ -458,8 +502,9 @@ public final class SansRangedClientProof {
             require(beforeAerial.owner().equals(afterCombat.owner())&&beforeAerial.body()==afterCombat.body()&&beforeAerial.level()==afterCombat.level()
                     &&beforeAerial.job()==afterCombat.job()&&beforeAerial.points()==afterCombat.points()&&beforeAerial.revision()==afterCombat.revision()&&beforeAerial.quantity()==afterCombat.quantity()&&beforeAerial.blasterType().equals(afterCombat.blasterType()),
                     "Original native identity/progression/settings must remain unchanged before the next actual action");
-            require(beforeAerial.learned().equals(afterCombat.learned())||beforeAerial.learned().equals("."+afterCombat.learned()),
-                    "Only the observed original native post-cast leading sentinel restoration may differ before the next action; no raw skill rewrite/grant");
+            observeBetweenActions=false;
+            require(observedBetweenActionFormat(),
+                    "A removed leading sentinel requires the exact observed original serializer transaction; no raw skill rewrite/grant");
             subscription=NativeCastCommits.observe(p,120,r->{
                 require(r.abilityId().equals(aerialLearnedRoot)&&r.ability()==originalAbility&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,
                         "One actual already learned original player-mana Emergency receipt required");

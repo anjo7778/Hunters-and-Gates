@@ -50,7 +50,13 @@ final class RangedKarmaLedger {
     double hostile(Object originalBody,UUID originalAttacker,UUID event,double actualHealthLost,int tick){
         return record(originalBody,originalAttacker,event,actualHealthLost,tick,false);
     }
+    double recordHallContact(Object body,UUID invocation,UUID event,double actualHealthLost,int tick,JudgmentHallFootprint<?> pulse,boolean contested){
+        return record(body,invocation,event,actualHealthLost,tick,true,pulse.markRate(contested));
+    }
     private double record(Object originalBody,UUID originalInvocation,UUID event,double actualHealthLost,int tick,boolean paid){
+        return record(originalBody,originalInvocation,event,actualHealthLost,tick,paid,.1);
+    }
+    private double record(Object originalBody,UUID originalInvocation,UUID event,double actualHealthLost,int tick,boolean paid,double rate){
         if(originalBody==null||originalInvocation==null||event==null||!Double.isFinite(actualHealthLost)||actualHealthLost<=0)return 0;
         advance(tick);
         if(events.contains(event)||events.size()>=EVENTS_PER_TICK)return 0;
@@ -68,7 +74,7 @@ final class RangedKarmaLedger {
         mark.sources.entrySet().removeIf(e->clock-e.getValue().at>=20);
         var source=mark.sources.get(originalInvocation);
         if(source==null){if(mark.sources.size()>=SOURCES)return 0;source=new Window(clock);mark.sources.put(originalInvocation,source);}
-        double gain=Math.max(0,Math.min(actualHealthLost*.1,Math.min(TARGET_MAX-mark.amount,Math.min(TARGET_RATE-mark.total.used,SOURCE_RATE-source.used))));
+        double gain=Math.max(0,Math.min(actualHealthLost*rate,Math.min(TARGET_MAX-mark.amount,Math.min(TARGET_RATE-mark.total.used,SOURCE_RATE-source.used))));
         mark.amount+=gain;if(paid)mark.paid+=gain;mark.total.used+=gain;source.used+=gain;if(gain>0)mark.revision++;return gain;
     }
     double amount(Object originalBody,int tick){advance(tick);var mark=marks.get(originalBody);return mark==null?0:decay(mark);}

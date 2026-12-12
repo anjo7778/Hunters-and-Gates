@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -43,7 +44,17 @@ public final class RangedCombatRuntime {
     private RangedGasterController persistent;
     private RangedFlightController flight;
     private RangedEyeController eye;
-    private RangedManifestController manifest;
+    private RangedManifestController manifest,hall;
+    private RangedGateController gate;
+    RangedGateController gate(){
+        if(!live()||gate==null)return null;
+        if(gate.isRemoved()||!gate.ownedBy(owner)){gate=null;return null;}
+        return gate;
+    }
+    boolean stageGate(RangedGateController original){
+        if(!live()||original==null||!original.ownedBy(owner)||!original.pendingFunding()||gate()!=null)return false;
+        gate=original;return true;
+    }
     private final RangedDodgeCadence evasion=new RangedDodgeCadence();
     private final RangedKarmaLedger karma=new RangedKarmaLedger();
     /** Pure pre-damage classification captured by the private native paid
@@ -73,7 +84,15 @@ public final class RangedCombatRuntime {
         // source windows. The original common work ceilings are unchanged.
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(target.getBoundingBox()),192))return;
         runtime.lastPaidContact=owner.server.getTickCount();
-        runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
+        var source=runtime.hall();var pulse=source==null?null:source.paidHall(owner);
+        if(pulse==null||!pulse.covers(target,target.getX(),target.getY(),target.getZ())){
+            runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
+            return;
+        }
+        // Never substitute effective damage for actual health lost. Original
+        // hit evidence, event uniqueness, decay and shared ceilings stay intact.
+        runtime.karma.recordHallContact(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),
+                owner.server.getTickCount(),pulse,RangedSovereignResistance.active(target));
     }
     public static boolean acceptsHostileKarmaTarget(ServerPlayer owner,net.minecraft.world.entity.LivingEntity attacker){
         return acceptsPaidKarmaTarget(owner,attacker)&&RangedHostility.allowed(owner,attacker,false);
@@ -167,6 +186,13 @@ public final class RangedCombatRuntime {
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
         owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));
     }
+    // Read an existing paid interval without enrolling actors during geometry planning.
+    static JudgmentHallFootprint<LivingEntity> existingHall(LivingEntity actor){
+        if(!(actor instanceof ServerPlayer p)||!p.server.isSameThread())return null;
+        var runtime=ACTIVE.get(p);
+        var hall=runtime!=null&&runtime.live()?runtime.hall():null;
+        return hall==null?null:hall.paidHall(p);
+    }
     public static Optional<RangedCombatRuntime> current(ServerPlayer p){
         var ready=RangedPlayerSessions.ready(p).orElse(null);if(ready==null)return Optional.empty();
         var old=ACTIVE.get(p);
@@ -195,10 +221,15 @@ public final class RangedCombatRuntime {
         double recovered=resource==null?0:resource.displayedRecovery();
         boolean complete=resource!=null&&resource.completeRecoveryWindow()&&Double.isFinite(recovered);
         var net=resource==null?java.util.OptionalDouble.empty():resource.observedManaChangeLastSecond();boolean netObserved=net.isPresent()&&Double.isFinite(net.getAsDouble());
-        boolean active=occupied.sources()>0||lastThreatTick>=0&&tick-lastThreatTick<=60||lastMovement!=null&&tick-lastMovement.nativeTick()<=60;
+        var territory=existingHall(owner);
+        int gateTicks=RangedGatePlanning.qualified(owner)?RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_gaster_armageddon"):-1;
+        int verdictTicks=RangedVerdictPlanning.qualified(owner)?RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_final_judgment"):-1;
+        var barrage=gate();boolean gateLive=gateTicks>=0&&barrage!=null&&barrage.serving(owner);
+        boolean active=territory!=null||gateLive||occupied.sources()>0||lastThreatTick>=0&&tick-lastThreatTick<=60||lastMovement!=null&&tick-lastMovement.nativeTick()<=60;
         return Optional.of(new RangedHudSnapshot(tick,occupied.blasters(),limit.blasters(),occupied.bones(),limit.bones(),remaining,dodge,
                 choices.gaster().formation().name(),choices.gaster().firing().name(),choices.gaster().type().name(),choices.bones().pattern().name(),active,retained,amount,
-                complete,complete?recovered:0,netObserved,netObserved?net.getAsDouble():0,supportsPaidAwakenedEye(owner)));
+                complete,complete?recovered:0,netObserved,netObserved?net.getAsDouble():0,supportsPaidAwakenedEye(owner),
+                territory==null?0:territory.intensity(),gateLive,gateTicks,verdictTicks));
     }
     boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
     boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
@@ -362,6 +393,15 @@ public final class RangedCombatRuntime {
         var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;
         var source=runtime.awakenedEye();return source!=null&&source.supportsOriginalOwner(owner);
     }
+    RangedManifestController hall(){
+        if(!live()||hall==null)return null;
+        if(hall.isRemoved()||!hall.ownedBy(owner)){hall=null;return null;}
+        return hall;
+    }
+    boolean stageHall(RangedManifestController source){
+        if(!live()||source==null||!source.ownedBy(owner)||!source.pendingFunding()||hall()!=null)return false;
+        hall=source;return true;
+    }
     RangedManifestController manifestation(){
         if(!live())return null;var original=manifest;if(original==null)return null;
         if(original.isRemoved()||!original.ownedBy(owner)){manifest=null;return null;}
@@ -417,12 +457,14 @@ public final class RangedCombatRuntime {
      * boundary. No session, native resource, cooldown or recovery reset. */
     void finishTrialSources(){if(live()){
         var personal=personalFlight();if(personal!=null)personal.discard();
+        var ultimate=gate;if(ultimate!=null)ultimate.discard();
+        var domain=hall;if(domain!=null)domain.discard();
         var form=manifest;if(form!=null)form.discard();
         var perception=eye;if(perception!=null)perception.discard();
         var staged=persistentGaster();if(staged!=null)staged.discard();
         for(var source:List.copyOf(sources.keySet()))source.discard();
     }}
-    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;if(source==flight)flight=null;if(source==eye)eye=null;if(source==manifest)manifest=null;}
+    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;if(source==flight)flight=null;if(source==eye)eye=null;if(source==manifest)manifest=null;if(source==hall)hall=null;if(source==gate)gate=null;}
     /** Original live source estimates only; this never grants resources,
      * continuation, a debit or a future effect. Defense may consume its reserve. */
     public List<RangedManaForecast.Demand> manaDemands(){return manaDemands(null);}
@@ -452,9 +494,15 @@ public final class RangedCombatRuntime {
     private void close(){
         if(closed)return;closed=true;focused.clear();karma.clear();
         var personal=flight;flight=null;if(personal!=null)personal.discard();
+        var ultimate=gate;gate=null;
+        var domain=hall;hall=null;
         var form=manifest;manifest=null;
         var perception=eye;eye=null;
         try{
+            if(ultimate!=null)try{ultimate.discard();}
+            catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Gate cleanup failed",failure);}
+            if(domain!=null)try{domain.discard();}
+            catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Judgment Hall cleanup failed",failure);}
             if(form!=null)try{form.discard();}
             catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans Manifestation cleanup failed",failure);}
             if(perception!=null)try{perception.discard();}

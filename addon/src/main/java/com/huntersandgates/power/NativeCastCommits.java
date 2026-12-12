@@ -516,7 +516,9 @@ public final class NativeCastCommits {
                 if(!frame.ability.family().equals("sans"))FamilySounds.cast(frame.actor,frame.ability.family());
                 FamilyModules.afterExecution(frame.actor,frame.ability);
                 if(frame.ranged!=null)try{
-                    com.huntersandgates.families.sans.SansCastMotions.paidGesture(frame.funding.source,frame.ranged);
+                    // The staging execution is intentionally unscoped. Only
+                    // the bound controller owns the live, narrowed paid lease.
+                    frame.funding.controller.presentPaidSansGesture(frame.funding,frame.ranged);
                 }catch(RuntimeException|LinkageError failure){
                     LOG.log(System.Logger.Level.WARNING,"Paid ranged cast could not show its optional pose",failure);
                 }

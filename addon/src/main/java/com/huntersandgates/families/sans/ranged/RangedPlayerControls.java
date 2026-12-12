@@ -131,6 +131,31 @@ public final class RangedPlayerControls {
             case AUTHORITY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.authority()==RangedPreferences.Authority.GATE){
+                    if(!RangedGatePlanning.qualified(p)){feedback(p,"Gate of Judgment requires earned Authority after the Last Judge.");return;}
+                    if(runtime.gate()!=null){feedback(p,"Gate of Judgment is already firing.");return;}
+                    var group=RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT;
+                    if(RangedNativeCooldownMigration.currentGroupRemaining(p,group.canonicalRoot)>0){feedback(p,"Gate of Judgment is recovering.");return;}
+                    var ability=java.util.stream.Stream.concat(java.util.stream.Stream.of(group.canonicalRoot),
+                            RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals(group.canonicalRoot)&&RangedLegacyRoutes.route(id).orElseThrow().destination()==group).sorted())
+                            .map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                    if(ability==null){feedback(p,"Learn Gate of Judgment first.");return;}
+                    HunterAbilityRegistry.cast(p,ability.name());return;
+                }
+                if(choices.authority()==RangedPreferences.Authority.DOMAIN){
+                    var active=runtime.hall();
+                    if(active!=null){active.discard();feedback(p,"Judgment Hall ended.");return;}
+                    if(!RangedManifestPlanning.hallQualified(p)){feedback(p,"Judgment Hall requires earned Judgment Authority after the Last Judge.");return;}
+                    var group=RangedLegacyRoutes.Destination.JUDGMENT_HALL;
+                    if(RangedNativeCooldownMigration.currentGroupRemaining(p,group.canonicalRoot)>0){feedback(p,"Judgment Hall is recovering.");return;}
+                    var ability=java.util.stream.Stream.concat(java.util.stream.Stream.of(group.canonicalRoot),
+                            RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals(group.canonicalRoot)&&RangedLegacyRoutes.route(id).orElseThrow().destination()==group).sorted())
+                            .map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                    if(ability==null){feedback(p,"Learn Judgment Hall before activating it.");return;}
+                    if(HunterAbilityRegistry.cast(p,ability.name())&&runtime.hall()!=null&&runtime.hall().paidHall(p)!=null)
+                        feedback(p,"Judgment Hall anchored. Stay within 16 blocks. Tap again to end it.");
+                    return;
+                }
                 if(choices.authority()==RangedPreferences.Authority.MANIFESTATION){
                     var active=runtime.manifestation();
                     if(active!=null){active.discard();feedback(p,"Manifestation ended.");return;}

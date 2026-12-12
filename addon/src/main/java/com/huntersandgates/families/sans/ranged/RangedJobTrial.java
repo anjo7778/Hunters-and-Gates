@@ -84,7 +84,7 @@ public final class RangedJobTrial {
         recover(p);return "Saved Judgment return checked. Completed chambers remain preserved.";
     }
     public static String status(ServerPlayer p){
-        var session=ACTIVE.get(p.server);if(session!=null&&session.owner==p)return "Judgment: "+session.step+"; "+session.checkpoint.completed()+"/6 chambers certified. "+session.reason;
+        var session=ACTIVE.get(p.server);if(session!=null&&session.owner==p)return session.progressMessage();
         var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return "Original Judgment checkpoint is preserved read-only.";
         var saved=journal.read(p.getUUID());
         if(saved!=null&&saved.pendingReturn())return "Your return is pending. "+saved.completed()+"/6 chambers complete. Wait for the return before entering again.";
@@ -96,9 +96,17 @@ public final class RangedJobTrial {
         if(!job.system())return "Soul Mage. The native Job Change quest requires the System.";
         if(job.jobLevel()<=0)return "Soul Mage. The native Job Change level requirement is unavailable.";
         if(job.level()<job.jobLevel())return "Soul Mage. Reach level "+job.jobLevel()+" for Job Change. You are level "+job.level()+".";
-        if(!job.selectionPending()||!job.nativePointsMet())return "Soul Mage. Finish the native Job Change quest and earn the required points before entering the six chambers.";
+        if(!job.selectionPending()||!job.nativePointsMet()){
+            int points=net.solocraft.util.JobChangeQuestManager.advancementPoints(p);
+            int required=net.solocraft.util.JobChangeQuestManager.requiredPoints(p);
+            return "Soul Mage. Job Change points "+points+"/"+required+". "
+                    +(job.nativePointsMet()?"Finish the native quest and return through its portal.":"Earn the required points in the native Job Change quest.")
+                    +" Leave your job slot open for the six Judgment chambers.";
+        }
         if(saved!=null&&saved.completed()==6)return "Soul Mage. All six chambers complete. Use /hunterjudgment claim in the Overworld and select Soul Warden.";
-        return "Soul Mage. "+(saved==null?0:saved.completed())+"/6 chambers complete. Learn Gaster, bones, gravity and evasion, then use /hunterjudgment enter job on safe Overworld ground.";
+        int done=saved==null?0:saved.completed();
+        return "Soul Mage. "+done+"/6 chambers complete. Next up is "+roomName(RangedJobAttempt.Chamber.values()[done])
+                +". Use /hunterjudgment enter job on safe Overworld ground with Gaster, bones, gravity and evasion learned.";
     }
     /** Read-only eligibility. Never writes native job, quest, points or skills. */
     public static boolean certified(ServerPlayer p){
@@ -132,6 +140,16 @@ public final class RangedJobTrial {
         var a=s.attempt;return Optional.of(new Observation(s.step.name(),a==null||a.completed()>=6?"":a.chamber().name(),s.checkpoint.completed(),s.enemies.stream().map(Entity::getUUID).toList(),
                 a!=null&&a.gasterObserved(),a!=null&&a.bonesObserved(),a!=null&&a.gravityObserved(),a!=null&&a.evasionObserved()));
     }
+    private static String roomName(RangedJobAttempt.Chamber room){
+        return switch(room){
+            case GASTER->"Gaster";
+            case BONES->"Bone Dominion";
+            case GRAVITY->"Soul Gravity";
+            case EVASION->"Evasion";
+            case COMBINED->"Combined Combat";
+            case GUARDIAN->"Judgment Guardian";
+        };
+    }
     private enum Step { ENTER,BUILD,CUSTODY,COMBAT,CHECKPOINT,RETURN,RETURN_SAVE }
     private record Death(Mob original,LivingDeathEvent event){}
     private static final class Session {
@@ -142,6 +160,34 @@ public final class RangedJobTrial {
         RangedJobJournal.DiskProof proof;CompletableFuture<Boolean> reading;
         Step step=Step.ENTER;int started,nextRead,buildCursor;String reason="";
         Session(ServerPlayer owner,ServerLevel level,RangedJobJournal journal,RangedJobJournal.Checkpoint checkpoint){this.owner=owner;this.level=level;this.journal=journal;this.checkpoint=checkpoint;started=owner.server.getTickCount();}
+        int lastObserved;
+        int progressFlags(){
+            return (attempt.evasionObserved()?1:0)|(attempt.gravityObserved()?2:0)
+                    |(attempt.gasterObserved()?4:0)|(attempt.bonesObserved()?8:0);
+        }
+        String lastObjective="";
+        String objective(){
+            if(attempt==null||!attempt.current()||attempt.completed()>=6)return "Waiting for the trial to resume.";
+            var room=attempt.chamber();
+            if(attempt.objectives())return "Combat objective met. Defeat the remaining enemies yourself.";
+            if(room==RangedJobAttempt.Chamber.GUARDIAN)return "Land a damaging, mana-paid Sans attack on the Guardian.";
+            var missing=new ArrayList<String>();
+            boolean combined=room==RangedJobAttempt.Chamber.COMBINED;
+            if((combined||room==RangedJobAttempt.Chamber.EVASION)&&!attempt.evasionObserved())missing.add("evade an archer's arrow using mana");
+            if((combined||room==RangedJobAttempt.Chamber.GRAVITY)&&!attempt.gravityObserved())missing.add("move an enemy with gravity");
+            if((combined||room==RangedJobAttempt.Chamber.GASTER)&&!attempt.gasterObserved())missing.add("deal Gaster damage");
+            if((combined||room==RangedJobAttempt.Chamber.BONES)&&!attempt.bonesObserved())missing.add("deal bone damage");
+            return "Before defeating all enemies, "+String.join(", ",missing)+".";
+        }
+        String progressMessage(){
+            int done=checkpoint.completed();
+            return switch(step){
+                case ENTER,BUILD,CUSTODY->"Preparing your next Judgment chamber. "+done+"/6 complete.";
+                case COMBAT->"Chamber "+(done+1)+"/6 ("+roomName(attempt.chamber())+"). "+objective();
+                case CHECKPOINT->"Saving chamber "+done+"/6. Wait for confirmation.";
+                case RETURN,RETURN_SAVE->"Returning from Judgment. "+done+"/6 complete. "+reason;
+            };
+        }
         void save(Step next){proof=journal.flush(owner.server);reading=null;nextRead=owner.server.getTickCount();step=next;started=owner.server.getTickCount();}
         boolean durable(){
             int now=owner.server.getTickCount();if(reading==null){
@@ -190,6 +236,14 @@ public final class RangedJobTrial {
                             attempt.nativeDeath(death.original,death.event.getSource().getEntity() instanceof LivingEntity attacker?attacker:null);deaths.remove(death);
                         }
                     }
+                    int observed=progressFlags();
+                    if(observed!=lastObserved){
+                        lastObserved=observed;
+                        var remaining=objective();
+                        if(!remaining.equals(lastObjective)&&enemies.stream().anyMatch(Entity::isAlive)){
+                            lastObjective=remaining;tell(owner,remaining);
+                        }
+                    }
                     if(attempt.advance()){
                         if(outcomes!=null){outcomes.close();outcomes=null;}
                         RangedCombatRuntime.current(owner).ifPresent(RangedCombatRuntime::finishTrialSources);
@@ -233,6 +287,7 @@ public final class RangedJobTrial {
             step=Step.COMBAT;started=owner.server.getTickCount();
             outcomes=FamilyDamageObservations.open(owner,()->step==Step.COMBAT&&attempt.current()&&solo(),attempt::accepts,attempt::paidDamage).orElse(null);
             if(outcomes==null)throw new IllegalStateException("Original paid outcome observer is unavailable");
+            lastObserved=progressFlags();lastObjective=objective();
             tell(owner,switch(attempt.chamber()){
                 case GASTER->"Gaster chamber: land paid Gaster damage, then defeat the enemies.";
                 case BONES->"Bone chamber: land paid Bone Dominion damage, then defeat the enemies.";

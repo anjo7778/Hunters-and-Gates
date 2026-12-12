@@ -25,6 +25,12 @@ public final class RangedLearningEligibility {
         if(!adopted(p))return false;
         if(original!=null&&original.family().equals("sans")&&PowerCatalog.get().abilities().get(original.id())==original){
             var authority=RangedLegacyRoutes.route(original.id()).orElse(null);
+            if(authority!=null&&authority.destination()==RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT)
+                return RangedGatePlanning.qualified(p)&&(original.id().equals(authority.destination().canonicalRoot)||HunterSkills.hasLearned(p,original.name()))
+                        &&RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent();
+            if(authority!=null&&authority.destination()==RangedLegacyRoutes.Destination.JUDGMENT_HALL)
+                return RangedManifestPlanning.hallQualified(p)&&(original.id().equals(authority.destination().canonicalRoot)||HunterSkills.hasLearned(p,original.name()))
+                        &&RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent();
             if(authority!=null&&authority.destination()==RangedLegacyRoutes.Destination.MANIFESTATION)
                 return RangedSovereignResistance.active(p)&&(original.id().equals(authority.destination().canonicalRoot)||HunterSkills.hasLearned(p,original.name()))
                         &&RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent();
@@ -55,6 +61,18 @@ public final class RangedLearningEligibility {
         // generate retired aliases or infer any Authority from this skill.
         if(original.id().equals(RangedLegacyRoutes.Destination.KARMA.canonicalRoot))return RangedPlayerSessions.ready(p).filter(r->r.current(p)).isPresent()
                 &&com.huntersandgates.progression.PowerProgression.earned(p,"sans").ordinal()>=original.requiredMastery().ordinal();
+        if(original.id().equals(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot)){
+            if(!available(p,original))return false;
+            if(HunterSkills.hasLearned(p,original.name()))return true;
+            return RangedLegacyRoutes.legacyIds().stream().filter(id->RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT)
+                    .map(id->PowerCatalog.get().abilities().get(id)).filter(java.util.Objects::nonNull).noneMatch(a->HunterSkills.hasLearned(p,a.name()));
+        }
+        if(original.id().equals(RangedLegacyRoutes.Destination.JUDGMENT_HALL.canonicalRoot)){
+            if(!available(p,original))return false;
+            if(HunterSkills.hasLearned(p,original.name()))return true;
+            return RangedLegacyRoutes.legacyIds().stream().filter(id->RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.JUDGMENT_HALL)
+                    .map(id->PowerCatalog.get().abilities().get(id)).filter(java.util.Objects::nonNull).noneMatch(a->HunterSkills.hasLearned(p,a.name()));
+        }
         if(original.id().equals(RangedLegacyRoutes.Destination.MANIFESTATION.canonicalRoot)){
             if(!available(p,original))return false;
             if(HunterSkills.hasLearned(p,original.name()))return true;

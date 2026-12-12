@@ -20,6 +20,7 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
     public RangedBoneRenderer(EntityRendererProvider.Context context){super(context);}
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(RangedBoneRegistration.TYPE.get(),RangedBoneRenderer::new);
+        event.registerEntityRenderer(RangedGateRegistration.TYPE.get(),Gate::new);
         event.registerEntityRenderer(RangedBoneRegistration.CORE.get(),Core::new);
         event.registerEntityRenderer(RangedGravityRegistration.TYPE.get(),GravityAnchor::new);
         event.registerEntityRenderer(RangedShortcutRegistration.TYPE.get(),ShortcutAnchor::new);
@@ -38,6 +39,35 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
         }});
     }
     @Override public ResourceLocation getTextureLocation(RangedBoneController source){return TextureAtlas.LOCATION_BLOCKS;}
+    private static final class Gate extends EntityRenderer<RangedGateController> {
+        private final RangedBlasterPresentation blasters;
+        Gate(EntityRendererProvider.Context ctx){super(ctx);blasters=new RangedBlasterPresentation(ctx);}
+        @Override public ResourceLocation getTextureLocation(RangedGateController gate){return TextureAtlas.LOCATION_BLOCKS;}
+        @Override public void render(RangedGateController gate,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+            if(!gate.renderAdmitted())return;
+            var origin=gate.position();
+            gate.skulls().ifPresent(frame->{
+                blasters.draw(gate,gate.sourceAbility(),frame,gate.appearance(),java.util.Optional.empty(),partial,pose,buffers,light);
+                for(var n:frame.nodes()){
+                    var forward=n.end().subtract(n.origin()).normalize();
+                    if(forward.lengthSqr()<.9)continue;
+                    var right=forward.cross(Math.abs(forward.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0)).normalize();
+                    var up=right.cross(forward).normalize();
+                    double r=n.kind().skullRadius*(.85+.15*Math.min(1,(n.age()+partial)/8.));
+                    var center=n.origin().subtract(origin).subtract(forward.scale(.15));
+                    var prev=center.add(right.scale(r));
+                    for(int i=1;i<=16;i++){
+                        double theta=i*Math.PI/8;
+                        var next=center.add(right.scale(r*Math.cos(theta))).add(up.scale(r*Math.sin(theta)));
+                        rod(pose,buffers,prev,next,.028,i%4==0?0xFFF5FAFF:0xBF54DAFF);prev=next;
+                    }
+                }
+            });
+            gate.rods().ifPresent(frame->{for(var n:frame.nodes())
+                rod(pose,buffers,n.base().subtract(origin),n.tip().subtract(origin),n.kind().radius,n.charging()?0x66FFFFFF:0xFFFFFFFF);
+            });
+        }
+    }
     private static void rod(PoseStack pose,MultiBufferSource buffers,Vec3 a,Vec3 b,double radius,int color){
         var direction=b.subtract(a);if(direction.lengthSqr()<1e-8)return;direction=direction.normalize();
         var axis=Math.abs(direction.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0);

@@ -33,7 +33,7 @@ public final class SansCastMotions {
                 ||source.step()!=plan.definition().steps().getFirst()||!source.abilityId().equals(plan.original().id()))return;
         if(plan.flightAction()||plan.movementAction()||plan.eyeAction())return;
         var gesture=plan.boneAction()?SansCastGesture.FAN:plan.manifestAction()?SansCastGesture.CONVERGE:
-                plan.verdictAction()?SansCastGesture.PRONOUNCE:plan.gravityAction()?switch(plan.gravity().program().action()){
+                plan.verdictAction()||plan.gateAction()?SansCastGesture.PRONOUNCE:plan.gravityAction()?switch(plan.gravity().program().action()){
                     case REPULSION->SansCastGesture.PUSH;
                     case GRIP,WELL->SansCastGesture.PULL;
                     case CRUSH->SansCastGesture.PRONOUNCE;

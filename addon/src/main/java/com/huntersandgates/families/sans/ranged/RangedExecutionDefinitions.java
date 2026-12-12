@@ -29,6 +29,8 @@ public final class RangedExecutionDefinitions {
             "handler",new JsonPrimitive("sans:ranged_manifest"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
     public static final PowerCatalog.Step VERDICT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_verdict"),"damage",new JsonPrimitive(1),"range",new JsonPrimitive(64),"duration_ticks",new JsonPrimitive(32)));
+    public static final PowerCatalog.Step GATE=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_gate"),"damage",new JsonPrimitive(1),"range",new JsonPrimitive(64),"duration_ticks",new JsonPrimitive(64)));
     private RangedExecutionDefinitions(){}
     static PowerCatalog.Ability verdict(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
@@ -36,10 +38,17 @@ public final class RangedExecutionDefinitions {
             throw new IllegalArgumentException("Original registered learned Verdict alias required");
         return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(VERDICT),original.requiredMastery());
     }
+    static PowerCatalog.Ability gate(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT)
+            throw new IllegalArgumentException("Original registered learned Gate alias required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(GATE),original.requiredMastery());
+    }
     static PowerCatalog.Ability manifest(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
-                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.MANIFESTATION)
-            throw new IllegalArgumentException("Original registered learned Manifestation alias required");
+                ||!java.util.Set.of(RangedLegacyRoutes.Destination.MANIFESTATION,RangedLegacyRoutes.Destination.JUDGMENT_HALL)
+                        .contains(RangedLegacyRoutes.route(original.id()).orElseThrow().destination()))
+            throw new IllegalArgumentException("Original registered learned Manifestation or Judgment Hall alias required");
         return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(MANIFESTATION),original.requiredMastery());
     }
     static PowerCatalog.Ability eye(PowerCatalog.Ability original){

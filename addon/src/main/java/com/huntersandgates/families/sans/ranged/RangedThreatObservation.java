@@ -19,9 +19,14 @@ public final class RangedThreatObservation {
     private interface Source {boolean current(ServerPlayer observer);}
     private record OriginalMelee(RangedMeleeThreat.Observation observation,Mob body,boolean silent) implements Source {public boolean current(ServerPlayer owner){return body.isSilent()==silent&&observation.current(owner);}}
     private record OriginalAnimatedMelee(RangedAnimatedMeleeThreat.Observation observation,Mob body,boolean silent) implements Source {public boolean current(ServerPlayer owner){return body.isSilent()==silent&&observation.current(owner);}}
-    private record OriginalBeam(RangedGasterController body,int age) implements Source {
+    private static List<RangedGasterController.ObservedCharge> charges(com.huntersandgates.platform.extensions.LeasedFamilyController body,ServerPlayer owner){
+        if(body instanceof RangedGasterController gaster)return gaster.observedCharges(owner);
+        if(body instanceof RangedGateController gate)return gate.observedCharges(owner);
+        return List.of();
+    }
+    private record OriginalBeam(com.huntersandgates.platform.extensions.LeasedFamilyController body,int age) implements Source {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.fundedActive()&&body.leaseValid()
-                &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
+                &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!charges(body,observer).isEmpty();}
     }
     private record Original(AbstractArrow body,Entity shooter,Vec3 position,Vec3 velocity,AABB bounds,boolean noGravity,boolean projectileSilent,boolean sourceSilent) implements Source {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&RangedNativeArrowFlight.airborne(body)
@@ -142,9 +147,10 @@ public final class RangedThreatObservation {
             }
             originals.add(new Original(arrow,shooter,projectile.position(),motion,projectile.getBoundingBox(),projectile.isNoGravity(),projectile.isSilent(),sourceSilent));threats.add(new RangedThreatTrajectory(projectile.getUUID(),segments));
         }
-        for(var entity:query.entities())if(entity instanceof RangedGasterController source){
+        for(var entity:query.entities())if(entity instanceof com.huntersandgates.platform.extensions.LeasedFamilyController source
+                &&(source instanceof RangedGasterController||source instanceof RangedGateController)){
             boolean observed=false;
-            for(var charge:source.observedCharges(owner)){
+            for(var charge:charges(source,owner)){
                 var toward=charge.origin().subtract(owner.getEyePosition());
                 if(awakenedEye){if(!RangedEyePerception.awakenedWarning(toward,owner.getLookAngle(),perception,reach,source.isSilent(),true))continue;}
                 else if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;

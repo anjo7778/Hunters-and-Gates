@@ -18,6 +18,7 @@ public final class JudgmentProgressCommands {
         event.getDispatcher().register(Commands.literal("hunterjudgment")
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
+                .then(Commands.literal("trials").executes(c->trials(c.getSource())))
                 .then(Commands.literal("enter").executes(c->enter(c.getSource()))
                         .then(Commands.literal("job").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
                         .then(Commands.literal("transcendent").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE)))
@@ -30,6 +31,21 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true)))
                 .then(Commands.literal("claim").executes(c->claim(c.getSource()))));
     }
+    // Presentation order only. The stable legacy certificate bits remain
+    // JOB_CHANGE, TRANSCENDENCE, AUTHORITY, ASCENSION in that order.
+    private static int trials(CommandSourceStack source)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        if(!com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner))return status(source);
+        if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
+            source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;
+        }
+        tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.status(owner));
+        tell(source,"1. Job Change. Complete the native quest and six chambers, then choose Soul Warden to become Monarch of Judgment.");
+        tell(source,"2. The Last Judgment (locked). Defeat the Last Judge for Partial Authority. Complete Authority comes from later achievements.");
+        tell(source,"3. Beyond the Sovereign (locked). Complete Authority is required before the Transcendent trial.");
+        tell(source,"4. Divine Qualification (locked). The divine opponent comes after Transcendence.");
+        return 1;
+    }
     private static int enter(CommandSourceStack source)throws CommandSyntaxException{
         var p=source.getPlayerOrException();
         tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)?com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p):JudgmentHall.enter(p));return 1;
@@ -37,7 +53,18 @@ public final class JudgmentProgressCommands {
     private static int enter(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
         var p=source.getPlayerOrException();
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)){
-            tell(source,trial==JudgmentTrialProgress.Trial.JOB_CHANGE?com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p):"This redesigned trial remains locked pending its authored native qualification.");return 1;
+            if(trial==JudgmentTrialProgress.Trial.JOB_CHANGE){
+                tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p));return 1;
+            }
+            String reason=switch(trial){
+                case AUTHORITY->com.huntersandgates.families.sans.ranged.RangedSovereignResistance.active(p)
+                        ?"The Last Judgment is locked. The Last Judge encounter is unavailable."
+                        :"The Last Judgment begins after Soul Warden Job Change. Check /hunterjudgment status.";
+                case TRANSCENDENCE->"Beyond the Sovereign is locked. Complete Authority comes after the Last Judge and subsequent achievements.";
+                case ASCENSION->"Divine Qualification is locked. Complete Beyond the Sovereign first.";
+                case JOB_CHANGE->throw new IllegalStateException("Job Change has its own entry path");
+            };
+            source.sendFailure(Component.literal(reason));return 0;
         }
         tell(source,JudgmentHall.enter(p,trial));return 1;
     }
@@ -71,12 +98,19 @@ public final class JudgmentProgressCommands {
             tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.status(owner));
             tell(source,"In Key Binds under Monarch controls, use Primary cast for Gaster, Secondary cast for bones and Control for gravity.");
             tell(source,"Hold Secondary cast or Control to open its wheel. Release to save your choice, then tap to cast.");
+            tell(source,"Tap Mobility for a quick Shortcut. Hold it to aim a longer Shortcut, then release on clear ground.");
+            var utility=com.huntersandgates.platform.PowerCatalog.get().abilities().get("sans_soul_levitation");
+            if(utility!=null&&SansRoadmapRules.eligible(owner,utility)){
+                tell(source,net.solocraft.api.skill.HunterSkills.hasLearned(owner,utility.name())
+                        ?"Hold Utility to select Soul Levitation. Tap Utility to start or stop it."
+                        :"To learn Soul Levitation, hold Utility to select it, release and tap Utility. After learning it, tap again to activate.");
+            }
             if(com.huntersandgates.families.sans.ranged.RangedSovereignResistance.active(owner)){
                 var scene=com.huntersandgates.families.sans.ranged.RangedCombatRuntime.manifestScene(owner);
                 tell(source,scene.isPresent()?"Judgment Incarnate is active at tier "+scene.get().intensity()+" of 3. Tap Authority with Manifestation selected to end it."
                         :"Hold Authority and select Manifestation. Release, then tap Authority to activate Judgment Incarnate. It costs mana to start and maintain.");
             }
-            tell(source,"Use /hunterjudgment leave or /hunterjudgment abandon to exit. Completed chambers are preserved.");
+            tell(source,"Use /hunterjudgment trials for the trial order. Use /hunterjudgment leave to exit and keep completed chambers.");
             return 1;
         }
         var progress=PowerProgression.get(owner).map(p->p.families().get("sans"));

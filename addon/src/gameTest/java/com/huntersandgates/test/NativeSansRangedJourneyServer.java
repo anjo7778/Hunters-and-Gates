@@ -650,7 +650,13 @@ public final class NativeSansRangedJourneyServer {
             var trial=RangedJobTrial.observe(p).orElse(null);
             if(trial!=null){
                 if(!trial.step().equals("COMBAT"))return;
-                chambers.add(trial.chamber());chamberEnemies.putIfAbsent(trial.chamber(),trial.originalEnemies());
+                if(chambers.add(trial.chamber())){
+                    String guidance=RangedJobTrial.status(p);
+                    check(guidance.startsWith("Chamber "+(trial.completed()+1)+"/6 (")&&guidance.contains("). "),
+                            "Live player guidance must identify the actual next chamber");
+                    s.report.put("native_job_guidance_"+trial.chamber(),guidance);
+                }
+                chamberEnemies.putIfAbsent(trial.chamber(),trial.originalEnemies());
                 var enemies=trial.originalEnemies().stream().map(p.serverLevel()::getEntity).filter(e->e instanceof net.minecraft.world.entity.Mob m&&m.isAlive()).map(e->(net.minecraft.world.entity.Mob)e).toList();
                 check(!p.isNoGravity()&&!p.isInvulnerable()&&enemies.stream().allMatch(e->!e.isNoAi()&&!e.isNoGravity()&&!e.noPhysics&&!e.isInvulnerable()),"Original authored chamber and player bodies retain normal native AI/gravity/collision/damage");
                 if(enemies.isEmpty())return;var target=enemies.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow();move(p,target,false);
@@ -684,6 +690,12 @@ public final class NativeSansRangedJourneyServer {
             check(net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()
                     &&state(p).JOB>0&&net.solocraft.util.JobChangeQuestManager.isFinished(p),"Original native selection, assignment and quest finish must issue the real stable job");
             check(!com.huntersandgates.families.sans.SansQualification.trueAuthority(p),"Job Change cannot issue Last Judgment Authority");
+            var domain=PowerCatalog.get().abilities().get(RangedLegacyRoutes.Destination.JUDGMENT_HALL.canonicalRoot);
+            check(domain!=null&&!RangedLearningEligibility.available(p,domain)&&!RangedLearningEligibility.automaticLearningAllowed(p,domain),
+                    "The actual Soul Warden selection alone cannot unlock Judgment Hall");
+            var ultimate=PowerCatalog.get().abilities().get(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot);
+            check(ultimate!=null&&!RangedLearningEligibility.available(p,ultimate)&&!RangedLearningEligibility.automaticLearningAllowed(p,ultimate),
+                    "Gate of Judgment requires the actual Last Judge, even after real native Job Change");
             check(RangedSovereignResistance.active(p),"Actual native Soul Warden completion must activate basic resistance");
             check(RangedJobTrial.status(p).startsWith("Monarch of Judgment (Soul Warden)."),"Display the earned title and preserve the native selection name");
             s.report.put("native_job_basic_resistance_after_claim",true);
@@ -725,6 +737,7 @@ public final class NativeSansRangedJourneyServer {
                 var sources=p.serverLevel().getEntitiesOfClass(RangedManifestController.class,p.getBoundingBox().inflate(2),m->m.ownedBy(p)&&m.fundedActive()&&m.leaseValid());
                 check(sources.size()==1&&FamilyConstructs.count(p)==1&&nativeManaReceipts.size()==receipts+1,"One real Manifestation source and one original debit required");
                 var receipt=nativeManaReceipts.getLast();double paid=((Number)receipt.get("actual_paid_mana")).doubleValue();
+                s.report.put("native_paid_manifest_pose",paidPose(p,root,(UUID)receipt.get("event"),"CONVERGE"));
                 check(root.equals(receipt.get("source_ability"))&&paid>0&&before-HunterMana.current(p)==paid&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0,
                         "Original native Manifestation learning, root price and cooldown must remain in force");
                 manifestRoot=(UUID)receipt.get("event");manifest=sources.getFirst();manifestTick=now;
@@ -852,6 +865,7 @@ public final class NativeSansRangedJourneyServer {
             // remains legal and visible. Repeatedly clearing it for another
             // nearby body strands attacks behind a stale manual focus and
             // wastes the original paid group's useful contact windows.
+            if(visibleBoss==null&&!p.hasLineOfSight(target))return;
             var retainedFocus=RangedCombatRuntime.current(p).orElseThrow().focus().map(p.serverLevel()::getEntity)
                     .filter(body->body instanceof net.minecraft.world.entity.Mob&&mobs.contains(body)&&body.isAlive()&&p.hasLineOfSight(body)&&p.distanceToSqr(body)<=18*18)
                     .map(body->(net.minecraft.world.entity.Mob)body).orElse(null);
@@ -900,7 +914,18 @@ public final class NativeSansRangedJourneyServer {
                         "actual_native_focus_after_ordinary_key",RangedCombatRuntime.current(p).orElseThrow().focus().map(UUID::toString).orElse("none"));
                 s.report.putIfAbsent("native_job_first_visible_wounded_focus_input",decision);s.report.put("native_job_last_visible_wounded_focus_input",decision);
             }
-            cast(p,"bone_barrage");persistent(p);
+            // The guard corridor can consume the entire bank in repeated
+            // sustained cycles. Keep mobility, real automatic evasion and
+            // gravity live. Save persistent fire for the visible native boss.
+            // This is input selection only, never an MP reservation or grant.
+            if(visibleBoss!=null){
+                s.report.putIfAbsent("native_job_first_visible_boss_engagement",Map.of(
+                        "native_tick",s.server.getTickCount(),"body",visibleBoss.getUUID(),
+                        "hp",visibleBoss.getHealth(),"mana",HunterMana.current(p),"distance",p.distanceTo(visibleBoss)));
+                cast(p,"bone_barrage");persistent(p);
+            }else if(HunterMana.current(p)>3000&&p.hasLineOfSight(ranged)){
+                cast(p,"bone_barrage");
+            }
         }
         boolean adaptiveBonesSelected;
         void chooseEarnedAdaptiveBones(ServerPlayer p){
@@ -1008,10 +1033,13 @@ public final class NativeSansRangedJourneyServer {
                             ||!level.getWorldBorder().isWithinBounds(p.getBoundingBox().move(at.subtract(p.position()))))continue;
                     if(level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),end,net.minecraft.world.level.ClipContext.Block.COLLIDER,
                             net.minecraft.world.level.ClipContext.Fluid.NONE,p)).getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
-                    if(seen.isEmpty())continue;
-                    double space=seen.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElseThrow();
-                    if(space<16)continue;
-                    double score=64*forward+Math.min(space,64);
+                    // Precision is also an exploration control. A clear
+                    // loaded visible passage needs no enemy lock.
+                    // Report absent observations explicitly, without
+                    // manufacturing a clearance to a nonexistent target.
+                    double space=seen.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(-1);
+                    if(!seen.isEmpty()&&space<16)continue;
+                    double score=64*forward+(seen.isEmpty()?0:Math.min(space,64));
                     if(score>best){best=score;chosen=heading;clearance=space;}
                 }
             }
@@ -1630,6 +1658,16 @@ public final class NativeSansRangedJourneyServer {
     }
     /** Independent four-action physics proof; no additional combat-journey
      * time or exception to native cooldown/resource/collision/control guards. */
+    /** Observe the actual registered server cue after native payment.
+     * A controller alone does not establish a rendered client pose. */
+    private static Map<String,Object> paidPose(ServerPlayer owner,String root,UUID event,String expected){
+        var cue=com.huntersandgates.families.sans.SansCastMotions.cue(owner).orElseThrow(
+                ()->new AssertionError("Missing paid "+expected+" cue for "+root));
+        check(cue.gesture().name().equals(expected)&&cue.source().equals(root)&&cue.lease().valid(owner)
+                &&event.equals(cue.lease().nativeCastIdentity()),"Actual paid pose must name this original root, actor lease and receipt");
+        return Map.of("source",root,"event",event,"generation",cue.generation(),"gesture",cue.gesture().name(),
+                "native_tick",owner.server.getTickCount());
+    }
     private static final class GravityJourney {
         final Scenario s;final List<Map<String,Object>> actions=new ArrayList<>();
         final RangedPreferences.GravityAction[] order={RangedPreferences.GravityAction.WELL,RangedPreferences.GravityAction.CRUSH,RangedPreferences.GravityAction.REPULSION,RangedPreferences.GravityAction.GRIP};
@@ -1664,6 +1702,12 @@ public final class NativeSansRangedJourneyServer {
             if(source==null){
                 var found=s.server.overworld().getEntitiesOfClass(RangedGravityController.class,p.getBoundingBox().inflate(8),e->e.ownedBy(p));
                 check(found.size()==1&&found.getFirst().fundedActive()&&found.getFirst().leaseValid(),"One original genuinely paid gravity source required");source=found.getFirst();
+                String expectedPose=switch(order[index]){
+                    case WELL,GRIP->"PULL";
+                    case CRUSH->"PRONOUNCE";
+                    case REPULSION->"PUSH";
+                };
+                s.report.put("native_paid_gravity_pose_"+order[index].name(),paidPose(p,"sans_soul_grip",receipts.getFirst().eventId(),expectedPose));
                 check(beforeMana-HunterMana.current(p)==receipts.getFirst().paidAmount()&&s.target.position().distanceToSqr(origin)<1e-8&&s.target.getHealth()==beforeHealth,
                         "Original native debit precedes every gravity impulse/damage");
             }
@@ -2445,6 +2489,14 @@ public final class NativeSansRangedJourneyServer {
                 var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,player.p.getBoundingBox().inflate(4),s->s.ownedBy(player.p));
                 check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one original paid ranged controller must be active");
                 gasterSource=sources.getFirst();
+                var aim=com.huntersandgates.families.sans.SansCastMotions.cue(player.p).orElseThrow(
+                        ()->new AssertionError("A paid Gaster controller must present its scoped AIM cue"));
+                check(aim.gesture()==com.huntersandgates.families.sans.SansCastGesture.AIM
+                        &&aim.source().equals("gaster_blaster")&&aim.lease().valid(player.p)
+                        &&receipts.size()==1&&receipts.getFirst().eventId().equals(aim.lease().nativeCastIdentity()),
+                        "AIM must belong to this actual native paid entry and its live actor");
+                report.put("native_paid_aim",Map.of("event",aim.lease().nativeCastIdentity(),"source",aim.source(),
+                        "generation",aim.generation(),"gesture",aim.gesture().name(),"controller",gasterSource.getUUID()));
                 report.put("gaster_activation_original_health",originalHealth);report.put("gaster_activation_actual_health",target.getHealth());report.put("gaster_activation_original_mana",beforeMana);report.put("gaster_activation_actual_mana",HunterMana.current(player.p));
                 report.put("gaster_activation_original_target",target.saveWithoutId(new CompoundTag()).toString());report.put("gaster_activation_source_age",sources.getFirst().controllerAge());report.put("gaster_activation_paid_damage_facts",facts.size());
                 check(HunterMana.current(player.p)<beforeMana&&target.getHealth()==originalHealth,"Native input/debit must precede charge and damage");
@@ -2543,6 +2595,7 @@ public final class NativeSansRangedJourneyServer {
                 var sources=server.overworld().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
                 check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one native funded Bone source required");
                 check(target.getHealth()==boneBeforeHealth&&HunterMana.current(p)<boneBeforeMana,"Actual Bone payment precedes its charge/damage");
+                report.put("native_paid_bone_pose",paidPose(p,"bone_barrage",boneReceipts.getFirst().eventId(),"FAN"));
                 boneSourceObserved=true;
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(player.controls.session(),13,7,MonarchInputArbiter.Kind.TAP.ordinal(),6)));
@@ -3105,6 +3158,36 @@ public final class NativeSansRangedJourneyServer {
             check(!RangedSovereignResistance.active(p),"Original baseline player must not receive Soul Warden resistance");
             check(RangedJobTrial.status(p).startsWith("Soul Mage."),"Original awakened player sees the pre-Job title");
             report.put("basic_resistance_absent_before_job",true);
+            var hall=PowerCatalog.get().abilities().get(RangedLegacyRoutes.Destination.JUDGMENT_HALL.canonicalRoot);
+            check(hall!=null&&!RangedLearningEligibility.automaticLearningAllowed(p,hall)
+                    &&!RangedLearningEligibility.available(p,hall),"Judgment Hall cannot be learned from starter progression");
+            int hallRecovery=AbilityCooldowns.remainingTicks(p,"huntersgates",hall.id());
+            var deniedHall=RangedNativeAdmission.prepare(p,hall);
+            check(deniedHall.denial()==RangedNativeAdmission.Denial.PLAN&&deniedHall.prepared().isEmpty()
+                    &&HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&runtime.capacity().occupied().equals(capacity)
+                    &&state(p).Plist.equals(raw)&&state(p).Level==level&&state(p).JOB==job&&state(p).SkillPoints==points
+                    &&p.position().equals(position)&&p.getDeltaMovement().equals(velocity)&&original.equals(RangedPreferencesStore.read(p).preferences().orElseThrow())
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",hall.id())==hallRecovery,
+                    "Judgment Hall must stop before native payment or mutation without earned Authority");
+            report.put("hall_pre_job_planning_denial",deniedHall.reason());
+            int gateAliases=0;
+            for(var id:RangedLegacyRoutes.legacyIds()){
+                if(RangedLegacyRoutes.route(id).orElseThrow().destination()!=RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT)continue;
+                var gate=PowerCatalog.get().abilities().get(id);
+                check(gate!=null&&!RangedLearningEligibility.automaticLearningAllowed(p,gate)&&!RangedLearningEligibility.available(p,gate),
+                        "No legacy Gate alias can supply earned Authority");
+                int oldRecovery=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
+                var refusal=RangedNativeAdmission.prepare(p,gate);
+                check(refusal.denial()==RangedNativeAdmission.Denial.PLAN&&refusal.prepared().isEmpty()
+                        &&HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&runtime.capacity().occupied().equals(capacity)
+                        &&state(p).Plist.equals(raw)&&state(p).Level==level&&state(p).JOB==job&&state(p).SkillPoints==points
+                        &&p.position().equals(position)&&p.getDeltaMovement().equals(velocity)
+                        &&original.equals(RangedPreferencesStore.read(p).preferences().orElseThrow())
+                        &&AbilityCooldowns.remainingTicks(p,"huntersgates",id)==oldRecovery,"Pre-Authority Gate must preserve native custody");
+                gateAliases++;
+            }
+            check(gateAliases>=2,"Original Gate aliases must both be checked");
+            report.put("gate_pre_job_alias_denials",gateAliases);
             int recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot);
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30000,11,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),30000)));
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,30001,11,30000,original.revision(),RangedWheelFields.AUTHORITY.ordinal(),RangedPreferences.Authority.FINAL_VERDICT.ordinal())));

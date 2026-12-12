@@ -73,6 +73,11 @@ public final class RangedCombatHud {
             lines.add(text("recovered",s.recoveryObserved()?number(s.recovered()):"?"));
             lines.add(text("net",s.netObserved()?number(s.net()):"?"));
             lines.add(s.focused()?text("focus",number(s.karma())):text("no_focus"));
+            if(s.gateRecovery()>=0||s.verdictRecovery()>=0||s.hallTier()>0){
+                String hall=s.hallTier()==0?"off":Integer.toString(s.hallTier());
+                String gate=s.gateActive()?"on":timer(s.gateRecovery());
+                lines.set(0,Component.literal("Hall "+hall+"  Gate "+gate+"  Verdict "+timer(s.verdictRecovery())));
+            }
             String form=switch(ManifestSceneClient.ownerTier()){
                 case 1->"Form low";case 2->"Form medium";case 3->"Form full";default->"Form inactive";};
             lines.add(Component.literal((s.eye()?"Eye active | ":"Eye passive | ")+form));}
@@ -83,5 +88,7 @@ public final class RangedCombatHud {
         if(!editor){var s=latest.snapshot();lastDrawn=new Drawn(latest.owner(),latest.session(),s.nativeTick(),s.blasters(),s.blasterLimit(),s.bones(),s.boneLimit(),
                 x,y,(int)Math.ceil(WIDTH*l.scale()),(int)Math.ceil(HEIGHT*l.scale()),l.scale(),l.opacity(),l.autoHide(),s.activity());}
     }
+    // A cleared clock is not proof of targeting, marks, stored mana or capacity.
+    private static String timer(int ticks){return ticks<0?"-":ticks==0?"0":ticks>1980?"99+s":((ticks+19)/20)+"s";}
     private static String word(String s){return s.equals("READY")?"request ready":s.toLowerCase(Locale.ROOT).replace('_',' ');}
 }

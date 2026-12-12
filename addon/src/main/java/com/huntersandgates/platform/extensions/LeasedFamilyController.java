@@ -56,6 +56,18 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
         if(funding==null||getServer()==null||!getServer().isSameThread())return -1;
         int paid=funding.committedPlayerNativeTick(this),now=getServer().getTickCount();return paid<0||now<paid?-1:now-paid;
     }
+    /** Keep the narrowed execution private. The committing owner can ask
+     * this exact controller to present its paid Sans action once. */
+    private boolean sansGesturePresented;
+    public final void presentPaidSansGesture(com.huntersandgates.power.NativeCastCommits.Funding token,
+            com.huntersandgates.families.sans.ranged.RangedNativeAdmission.Prepared plan){
+        if(token==null||token!=funding||plan==null||execution==null||sansGesturePresented
+                ||getServer()==null||!getServer().isSameThread()||!ownedBy(plan.owner())
+                ||!execution.family().equals("sans")||!execution.paidSource()
+                ||token.committedPlayerNativeTick(this)!=getServer().getTickCount())return;
+        sansGesturePresented=true;
+        com.huntersandgates.families.sans.SansCastMotions.paidGesture(execution,plan);
+    }
     /** Native admission only: neither a family nor a client can present a still-pending token. */
     public final boolean admitFundedPresentation(com.huntersandgates.power.NativeCastCommits.Funding token){
         if(token==null||funding!=token||!token.active()||!leaseValid())return false;

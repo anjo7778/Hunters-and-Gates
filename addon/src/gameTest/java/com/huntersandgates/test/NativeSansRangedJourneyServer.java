@@ -243,7 +243,16 @@ public final class NativeSansRangedJourneyServer {
                 }catch(Throwable observationFailure){report.put("native_observation_failure",observationFailure.toString());}
             }
             Files.writeString(FMLPaths.GAMEDIR.get().resolve(System.getProperty("huntersgates.sansRangedJourneyStage","startup")+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
-        }catch(Exception secondary){t.addSuppressed(secondary);}
+        }catch(Exception secondary){
+            t.addSuppressed(secondary);secondary.printStackTrace();
+            // A diagnostic serialization failure must not hide the original
+            // failed assertion. This separate FAILED scalar record never
+            // substitutes for the mandatory original successful result.
+            try{Files.writeString(FMLPaths.GAMEDIR.get().resolve(System.getProperty("huntersgates.sansRangedJourneyStage","startup")+"-reporting-failure.json"),
+                    new GsonBuilder().setPrettyPrinting().create().toJson(Map.of("status","failed","original_failure",t.toString(),"reporting_failure",secondary.toString(),
+                            "source",System.getProperty("huntersgates.sansRangedJourneySource","unknown")))+"\n");}
+            catch(Exception fallbackFailure){secondary.addSuppressed(fallbackFailure);fallbackFailure.printStackTrace();}
+        }
         if(active!=null)active.finished=true;server.halt(false);
     }
     private static SololevelingModVariables.PlayerVariables state(ServerPlayer p){return p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();}
@@ -1849,7 +1858,7 @@ public final class NativeSansRangedJourneyServer {
                             &&RangedCombatRuntime.supportsPaidAwakenedEye(owner)&&RangedCombatRuntime.current(owner).orElseThrow().hud().orElseThrow().eye()
                             &&position.equals(owner.position())&&velocity.equals(owner.getDeltaMovement()),"Explicit original native utility input pays exactly once for one nonmoving original Eye source and actual owner HUD state");source=bodies.getFirst();
                     var paid=observe();check(paid.current(owner)&&!passive.current(owner)&&paid.trajectories().stream().anyMatch(t->t.originalSource().equals(arrow.getUUID())),"Same actual unobscured native rear arrow becomes observed only with the genuine paid Eye; old passive snapshot is stale");
-                    s.report.put("eye_actual_rear_arrow",Map.of("native_tick",s.server.getTickCount(),"original_arrow",arrow.getUUID(),"position",arrow.position(),"velocity",arrow.getDeltaMovement(),"owner_position",owner.position(),"owner_look",owner.getLookAngle(),"actual_paid_trajectories",paid.trajectories(),"scope","Actual native current observation only; authored probe removed after observation without claiming a hit, damage, defeat or earned progress"));
+                    s.report.put("eye_actual_rear_arrow",Map.of("native_tick",s.server.getTickCount(),"original_arrow",arrow.getUUID(),"original_arrow_width",arrow.getBbWidth(),"position",arrow.position(),"velocity",arrow.getDeltaMovement(),"owner_position",owner.position(),"owner_look",owner.getLookAngle(),"actual_paid_trajectories",NativeSansEyeTrajectoryEvidence.project(arrow.getUUID(),paid.trajectories()),"scope","Actual native current observation only; authored probe removed after observation without claiming a hit, damage, defeat or earned progress"));
                     double paidBank=HunterMana.current(owner);input(request);check(HunterMana.current(owner)==paidBank&&!source.isRemoved()&&FamilyConstructs.count(owner)==1,"Exact utility replay cannot toggle, duplicate, move or charge the paid Eye");
                     var receipt=roots.getFirst();s.report.put("eye_original_root",Map.of("event",receipt.eventId(),"source_ability",receipt.abilityId(),"actor",receipt.actorId(),"actual_paid_mana",receipt.paidAmount(),"native_tick",s.server.getTickCount(),"bank_before",bank,"bank_after",paidBank));
                     s.report.put("eye_original_source",source.getUUID());s.report.put("eye_after_root",sample());s.report.put("eye_original_replay_rejected",true);rootAt=s.server.getTickCount();phase=1;

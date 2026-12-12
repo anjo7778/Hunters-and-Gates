@@ -52,5 +52,24 @@ class OriginalReopenCustodyControls(unittest.TestCase):
     def test_future_formatter_is_rejected(self):self.reject(lambda r,a,b:[r['reopened_native_serializations'][0][side].update(nativeTick=86) for side in ('before','after')])
     def test_fabricated_witness_index_is_rejected(self):self.reject(lambda r,a,b:r['reopened_original_raw_custody'].update(saved_observation=12))
     def test_missing_native_refusal_control_is_rejected(self):self.reject(lambda r,a,b:r['reopened_original_raw_negative_controls'].pop())
+    def saved_raw_fixture(self):
+        r,a,b=self.fixture();w=r['reopened_original_raw_custody'];tag=w['original_tag'];tag['learned']=a['learned']
+        for row in r['original_native_save_load_boundaries']:
+            row['original_tag_fields']=copy.deepcopy(tag);row['original_native_tag_snbt']=row['original_native_tag_snbt'].replace('Plist:"Skill,"','Plist:".Skill,"')
+            if row['boundary']!='load_head':row['actual_raw_learned']=a['learned']
+        w.update(mode='original_saved_raw_then_owned_formatter',old_formatter_after=-1,original_snbt_sha256=hashlib.sha256(r['original_native_save_load_boundaries'][0]['original_native_tag_snbt'].encode()).hexdigest())
+        r['native_serializations']=[];r['reopened_original_raw_negative_controls']=sorted(proof.SAVED_RAW_CONTROLS);return r,a,b
+    def reject_saved_raw(self,change):
+        r,a,b=self.saved_raw_fixture();change(r,a,b)
+        with self.assertRaises((ValueError,KeyError,TypeError)):proof.verify(r,a,b)
+    def test_exact_logout_raw_saved_unchanged_then_new_native_formatter_is_parser_only(self):r,a,b=self.saved_raw_fixture();self.assertTrue(proof.verify(r,a,b))
+    def test_saved_raw_branch_requires_new_native_formatter(self):self.reject_saved_raw(lambda r,a,b:r.update(reopened_native_serializations=[]))
+    def test_saved_raw_branch_rejects_foreign_new_formatter(self):self.reject_saved_raw(lambda r,a,b:r['reopened_native_serializations'][0].update(originalOwner='addon.fake'))
+    def test_saved_raw_branch_rejects_formatter_mana_change(self):self.reject_saved_raw(lambda r,a,b:r['reopened_native_serializations'][0]['after'].update(mana=2))
+    def test_saved_raw_branch_rejects_a_claimed_pre_save_formatter(self):self.reject_saved_raw(lambda r,a,b:r['reopened_original_raw_custody'].update(old_formatter_after=12))
+    def test_saved_raw_branch_cannot_claim_the_other_mode(self):self.reject_saved_raw(lambda r,a,b:r['reopened_original_raw_custody'].update(mode='original_saved_load_tag_and_owned_formatter'))
+    def test_saved_raw_branch_keeps_complete_tag_equality(self):self.reject_saved_raw(lambda r,a,b:r['original_native_save_load_boundaries'][1].update(original_native_tag_snbt='{}'))
+    def test_saved_raw_branch_cannot_omit_applicable_negative_controls(self):self.reject_saved_raw(lambda r,a,b:r['reopened_original_raw_negative_controls'].pop())
+    def test_saved_raw_branch_cannot_substitute_old_format_refusals(self):self.reject_saved_raw(lambda r,a,b:r.update(reopened_original_raw_negative_controls=sorted(proof.NEGATIVE_CONTROLS)))
 
 if __name__=='__main__':unittest.main()

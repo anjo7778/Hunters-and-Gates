@@ -78,15 +78,16 @@ final class OriginalReopenSkillCustody {
         need(integer(saved,"native_tick")>=integer(old,"nativeTick")&&integer(saved,"player_tick")>=integer(old,"playerTick"),"Original old-body save cannot precede logout baseline");
         var tag=nativeTag(saved,owner);var input=nativeTag(head,owner);var output=nativeTag(loaded,owner);
         need(text(saved,"original_native_tag_snbt").equals(text(head,"original_native_tag_snbt"))&&text(head,"original_native_tag_snbt").equals(text(loaded,"original_native_tag_snbt"))
-                &&tag.equals(input)&&input.equals(output)&&text(tag,"learned").equals(to),"EXACT complete original saved tag must be supplied unchanged to actual native load and match current raw skills");
+                &&tag.equals(input)&&input.equals(output)&&(text(tag,"learned").equals(from)||text(tag,"learned").equals(to)),"EXACT complete original saved tag must be supplied unchanged to actual native load with the original raw skills");
         for(var pair:List.of(new String[]{"level","Level"},new String[]{"job","JOB"},new String[]{"points","SkillPoints"}))need(number(old,pair[0])==number(tag,pair[1]),"Original saved native progression must equal immutable logout snapshot");
         actualBoundary(saved,old,tag,"save_return",true);actualBoundary(head,current,input,"load_head",false);actualBoundary(loaded,current,output,"load_return",false);
-        var before=formatter(oldFormatting,old,from,to,integer(old,"observation"),integer(saved,"observation"));
+        boolean formattedBeforeSave=text(tag,"learned").equals(to);
+        var before=formattedBeforeSave?formatter(oldFormatting,old,from,to,integer(old,"observation"),integer(saved,"observation")):null;
         var after=formatter(newFormatting,current,from,to,integer(loaded,"observation"),integer(current,"observation"));
-        need(integer(before.getAsJsonObject("after"),"nativeTick")<=integer(saved,"native_tick")&&integer(before.getAsJsonObject("after"),"playerTick")<=integer(saved,"player_tick")
+        need((before==null||integer(before.getAsJsonObject("after"),"nativeTick")<=integer(saved,"native_tick")&&integer(before.getAsJsonObject("after"),"playerTick")<=integer(saved,"player_tick"))
                 &&integer(after.getAsJsonObject("after"),"nativeTick")<=integer(current,"nativeTick")&&integer(after.getAsJsonObject("after"),"playerTick")<=integer(current,"playerTick"),"Original formatter cannot claim a future body clock");
-        result.addProperty("mode","original_saved_load_tag_and_owned_formatter");result.addProperty("saved_observation",integer(saved,"observation"));result.addProperty("load_head_observation",integer(head,"observation"));result.addProperty("load_return_observation",integer(loaded,"observation"));
-        result.addProperty("old_formatter_after",integer(before.getAsJsonObject("after"),"observation"));result.addProperty("new_formatter_after",integer(after.getAsJsonObject("after"),"observation"));result.add("original_tag",tag);
+        result.addProperty("mode",formattedBeforeSave?"original_saved_load_tag_and_owned_formatter":"original_saved_raw_then_owned_formatter");result.addProperty("saved_observation",integer(saved,"observation"));result.addProperty("load_head_observation",integer(head,"observation"));result.addProperty("load_return_observation",integer(loaded,"observation"));
+        result.addProperty("old_formatter_after",before==null?-1:integer(before.getAsJsonObject("after"),"observation"));result.addProperty("new_formatter_after",integer(after.getAsJsonObject("after"),"observation"));result.add("original_tag",tag);
         try{result.addProperty("original_snbt_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text(saved,"original_native_tag_snbt").getBytes(StandardCharsets.UTF_8))));}catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
         return result;
     }

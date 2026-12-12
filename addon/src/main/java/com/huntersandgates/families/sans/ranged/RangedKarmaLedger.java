@@ -10,8 +10,25 @@ final class RangedKarmaLedger {
     static final double TARGET_MAX=32,TARGET_RATE=4,SOURCE_RATE=2,DECAY_PER_TICK=.05;
     private static final class Window {long at;double used;Window(long at){this.at=at;}}
     private static final class Mark {
-        double amount,paid;long at;final Window total;final Map<UUID,Window> sources=new HashMap<>();
+        double amount,paid;long at,revision;final Window total;final Map<UUID,Window> sources=new HashMap<>();
         Mark(long at){this.at=at;total=new Window(at);}
+    }
+    /** Same-ledger, original-body, same-native-tick arithmetic reservation.
+     * This is never payment, an effect lease or a native damage right. Only a
+     * separately funded Verdict source may use a successful consumption. */
+    static final class Quote {
+        private final RangedKarmaLedger ledger;private final Object body;private final Mark mark;
+        private final long revision,clock;private final int tick;private final double amount,paid;
+        private boolean consumed;
+        private Quote(RangedKarmaLedger ledger,Object body,Mark mark){
+            this.ledger=ledger;this.body=body;this.mark=mark;revision=mark.revision;clock=ledger.clock;tick=ledger.nativeTick;amount=mark.amount;paid=mark.paid;
+        }
+        double amount(){return amount;}double paidAmount(){return paid;}
+    }
+    static final class Consumed {
+        private final double amount,paid;
+        private Consumed(Quote quote){amount=quote.amount;paid=quote.paid;}
+        double amount(){return amount;}double paidAmount(){return paid;}
     }
     private final IdentityHashMap<Object,Mark> marks=new IdentityHashMap<>();
     private final Set<UUID> events=new HashSet<>();
@@ -39,7 +56,11 @@ final class RangedKarmaLedger {
         if(events.contains(event)||events.size()>=EVENTS_PER_TICK)return 0;
         events.add(event);var mark=marks.get(originalBody);
         if(mark==null){
-            if(marks.size()>=TARGETS)marks.entrySet().removeIf(e->decay(e.getValue())<=0);
+            // A spent/decayed zero still owns its original gain windows.
+            // Reclaiming it before those expire would let table pressure
+            // erase the same target/source rate limits after consumption.
+            if(marks.size()>=TARGETS)marks.entrySet().removeIf(e->{var old=e.getValue();return decay(old)<=0
+                    &&clock-old.total.at>=20&&old.sources.values().stream().allMatch(window->clock-window.at>=20);});
             if(marks.size()>=TARGETS)return 0;
             mark=new Mark(clock);marks.put(originalBody,mark);
         }
@@ -48,10 +69,25 @@ final class RangedKarmaLedger {
         var source=mark.sources.get(originalInvocation);
         if(source==null){if(mark.sources.size()>=SOURCES)return 0;source=new Window(clock);mark.sources.put(originalInvocation,source);}
         double gain=Math.max(0,Math.min(actualHealthLost*.1,Math.min(TARGET_MAX-mark.amount,Math.min(TARGET_RATE-mark.total.used,SOURCE_RATE-source.used))));
-        mark.amount+=gain;if(paid)mark.paid+=gain;mark.total.used+=gain;source.used+=gain;return gain;
+        mark.amount+=gain;if(paid)mark.paid+=gain;mark.total.used+=gain;source.used+=gain;if(gain>0)mark.revision++;return gain;
     }
     double amount(Object originalBody,int tick){advance(tick);var mark=marks.get(originalBody);return mark==null?0:decay(mark);}
     double paidAmount(Object originalBody,int tick){advance(tick);var mark=marks.get(originalBody);if(mark==null)return 0;decay(mark);return mark.paid;}
+    Quote quote(Object originalBody,int tick){
+        if(originalBody==null)return null;advance(tick);var mark=marks.get(originalBody);
+        return mark==null||decay(mark)<=0?null:new Quote(this,originalBody,mark);
+    }
+    /** Spend the exact quoted mark BEFORE a native effect attempt. Refusal,
+     * native immunity or zero actual damage never restores it. Keep original
+     * per-target/per-source windows and seen events: consumption cannot farm
+     * another same-window gain or turn hostile evidence into paid provenance. */
+    Consumed consume(Quote quote,Object originalBody,int tick){
+        if(quote==null||quote.ledger!=this||quote.body!=originalBody||quote.consumed)return null;
+        advance(tick);var mark=marks.get(originalBody);
+        if(tick!=quote.tick||clock!=quote.clock||mark!=quote.mark||mark.revision!=quote.revision
+                ||Double.compare(decay(mark),quote.amount)!=0||Double.compare(mark.paid,quote.paid)!=0)return null;
+        quote.consumed=true;mark.amount=mark.paid=0;mark.revision++;return new Consumed(quote);
+    }
     int targets(){return marks.size();}
     void clear(){marks.clear();events.clear();}
 }

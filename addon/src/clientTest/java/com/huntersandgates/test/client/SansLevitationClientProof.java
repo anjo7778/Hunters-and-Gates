@@ -406,7 +406,7 @@ public final class SansLevitationClientProof {
                 var gson=new Gson();var old=gson.toJsonTree(beforeSave).getAsJsonObject();var current=gson.toJsonTree(b).getAsJsonObject();
                 var saved=gson.toJsonTree(originalSaveLoad).getAsJsonArray();var oldFormats=gson.toJsonTree(serializations).getAsJsonArray();var newFormats=gson.toJsonTree(reopenedSerializations).getAsJsonArray();
                 var witness=OriginalReopenSkillCustody.explain(old,current,saved,oldFormats,newFormats);evidence.put("reopened_original_raw_custody",witness);
-                if(witness.get("mode").getAsString().equals("original_saved_load_tag_and_owned_formatter"))
+                if(!witness.get("mode").getAsString().equals("exact_original_logout_raw_bytes"))
                     evidence.put("reopened_original_raw_negative_controls",OriginalReopenSkillCustodyControls.verify(old,current,saved,oldFormats,newFormats));
             }
             require(unchanged,"Actual reopened native owner cannot inherit old source or change raw skills/progression/settings");physics(b);reopened=b;evidence.put("reopened",b);return true;});

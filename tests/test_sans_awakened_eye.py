@@ -14,7 +14,7 @@ class OriginalAwakenedEyeControls(unittest.TestCase):
         return dict(owner=owner,eye_initial=initial,eye_after_root=root,eye_before_dismiss=before,eye_after_dismiss=after,eye_original_source=source,
             eye_original_root=dict(event=event,source_ability='sans_karmic_retribution',actor=owner,actual_paid_mana=80,native_tick=100,bank_before=1000,bank_after=920),
             eye_original_upkeep=[dict(event='00000000-0000-0000-0000-000000000005',source=source,native_tick=120,paid=80,before=920,after=840)],
-            eye_actual_rear_arrow=dict(native_tick=100,original_arrow=arrow,position=dict(x=0,y=65.62,z=-6),velocity=dict(x=0,y=0,z=1.6),owner_position=copy.deepcopy(root['position']),owner_look=dict(x=0,y=0,z=1),actual_paid_trajectories=[dict(originalSource=arrow,segments=[dict(afterTicks=1)])]),
+            eye_actual_rear_arrow=dict(native_tick=100,original_arrow=arrow,original_arrow_width=.5,position=dict(x=0,y=65.62,z=-6),velocity=dict(x=0,y=0,z=1.6),owner_position=copy.deepcopy(root['position']),owner_look=dict(x=0,y=0,z=1),actual_paid_trajectories=[dict(originalSource=arrow,segments=[dict(afterTicks=1,**{'from':dict(x=0,y=65.62,z=-6)},to=dict(x=0,y=65.62,z=-4.4),width=1.15,nativeVolumePresent=False)])]),
             eye_original_passive_cast_rejected=True,eye_original_replay_rejected=True,eye_original_service_forgery_rejected=True,eye_original_cleanup_restores_passive=True,eye_original_immediate_shared_forecast=True,eye_no_earned_or_physical_client_claim=True,
             utility_original_skill_serializations=[],utility_original_join_serialization=dict(originalOwner='net.minecraft.server.players.PlayerList.placeNewPlayer',before=loaded,after=joined),utility_native_before_join=copy.deepcopy(loaded),utility_native_before_save=native(after),utility_native_after_save_and_close=native(after))
     def reject(self,change):
@@ -35,5 +35,15 @@ class OriginalAwakenedEyeControls(unittest.TestCase):
     def test_source_cleanup_must_restore_passive_channel(self):self.reject(lambda d:d.update(eye_original_cleanup_restores_passive=False))
     def test_shared_spending_cannot_omit_new_eye_upkeep(self):self.reject(lambda d:d.update(eye_original_immediate_shared_forecast=False))
     def test_native_skill_format_cannot_silently_change(self):self.reject(lambda d:d['eye_before_dismiss'].update(learned='Hunter Karmic Retribution,'))
+    def segment(self,d):return d['eye_actual_rear_arrow']['actual_paid_trajectories'][0]['segments'][0]
+    def test_missing_actual_geometry_is_rejected(self):self.reject(lambda d:self.segment(d).pop('from'))
+    def test_nonfinite_actual_geometry_is_rejected(self):self.reject(lambda d:self.segment(d)['to'].update(x=float('nan')))
+    def test_reordered_original_forecast_is_rejected(self):self.reject(lambda d:self.segment(d).update(afterTicks=2))
+    def test_replaced_actual_arrow_origin_is_rejected(self):self.reject(lambda d:self.segment(d)['from'].update(z=-5))
+    def test_invented_forecast_width_is_rejected(self):self.reject(lambda d:self.segment(d).update(width=4))
+    def test_future_travel_past_native_velocity_is_rejected(self):self.reject(lambda d:self.segment(d)['to'].update(z=100))
+    def test_off_ray_native_trajectory_is_rejected(self):self.reject(lambda d:self.segment(d)['to'].update(x=1))
+    def test_invented_melee_volume_is_rejected(self):self.reject(lambda d:self.segment(d).update(nativeVolumePresent=True))
+    def test_duplicated_original_trajectory_is_rejected(self):self.reject(lambda d:d['eye_actual_rear_arrow']['actual_paid_trajectories'].append(copy.deepcopy(d['eye_actual_rear_arrow']['actual_paid_trajectories'][0])))
 
 if __name__=='__main__':unittest.main()

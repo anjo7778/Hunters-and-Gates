@@ -8,6 +8,7 @@ import hashlib,math,uuid
 
 NEGATIVE_CONTROLS={'same_body','foreign_owner','inherited_source','changed_skill_bytes','changed_points','changed_preferences','missing_save_load','missing_load_return','reordered_boundaries','changed_whole_load_tag','changed_loaded_capability','missing_native_tag_projection','forged_native_tag_projection','missing_old_formatter','foreign_old_formatter','formatter_changed_mana','missing_new_formatter','future_body_formatter'}
 FORMATTER='net.solocraft.util.JobSkillManager.syncJobSkills'
+SAVED_RAW_CONTROLS=(NEGATIVE_CONTROLS-{'missing_old_formatter','foreign_old_formatter'})|{'foreign_new_formatter','extra_formatter_sentinel'}
 def require(ok,reason):
     if not ok:raise ValueError('Original raw reopen custody: '+reason)
 def number(n):return type(n) in (int,float) and math.isfinite(n)
@@ -49,8 +50,7 @@ def verify(result,old,current):
     require(all(old[k]==current[k] for k in ('level','job','points','revision','utility','preferenceStatus')) and old['preferenceStatus']=='HEALTHY','Original progression and available preferences required')
     require(result['reopened_original_logout_baseline']==old and result['reopened_actual_assertion_snapshot']==current,'Immutable original logout and actual current assertion snapshots required')
     require(result['reopened_original_paid_support'] is False,'Actual original reopened paid-support predicate must refuse')
-    witness=result['reopened_original_raw_custody'];require(witness['mode']=='original_saved_load_tag_and_owned_formatter','Native whole-tag formatter witness required')
-    controls=result['reopened_original_raw_negative_controls'];require(isinstance(controls,list) and len(controls)==len(NEGATIVE_CONTROLS) and set(controls)==NEGATIVE_CONTROLS,'All original native diagnostic-copy negative controls required')
+    witness=result['reopened_original_raw_custody'];require(witness['mode'] in ('original_saved_load_tag_and_owned_formatter','original_saved_raw_then_owned_formatter'),'Native whole-tag formatter witness required')
     rows=result['original_native_save_load_boundaries'];require(isinstance(rows,list) and 3<=len(rows)<=32,'Bounded actual original save/load observations required')
     previous=-1
     for r in rows:
@@ -64,11 +64,15 @@ def verify(result,old,current):
     tag=witness['original_tag'];boundary(saved,old,tag,'save_return',True);boundary(head,current,tag,'load_head',False);boundary(loaded,current,tag,'load_return',False)
     require(saved['original_native_tag_snbt']==head['original_native_tag_snbt']==loaded['original_native_tag_snbt']
             and hashlib.sha256(saved['original_native_tag_snbt'].encode('utf8')).hexdigest()==witness['original_snbt_sha256'],'EXACT complete original saved tag bytes must reach both real native load boundaries')
-    require(tag['learned']==destination and all(old[a]==tag[b] for a,b in (('level','Level'),('job','JOB'),('points','SkillPoints'))),'Original saved/load raw/progression must exactly equal the final original bytes')
-    first=formatter(result['native_serializations'],old,source,destination,old['observation'],saved['observation'])
+    require(tag['learned'] in (source,destination) and all(old[a]==tag[b] for a,b in (('level','Level'),('job','JOB'),('points','SkillPoints'))),'Original saved/load raw/progression must exactly equal the original logout or actual pre-save formatter bytes')
+    formatted_before_save=tag['learned']==destination
+    require(witness['mode']==('original_saved_load_tag_and_owned_formatter' if formatted_before_save else 'original_saved_raw_then_owned_formatter'),'Witness mode must follow the exact actual saved raw bytes')
+    required_controls=NEGATIVE_CONTROLS if formatted_before_save else SAVED_RAW_CONTROLS
+    controls=result['reopened_original_raw_negative_controls'];require(isinstance(controls,list) and len(controls)==len(required_controls) and set(controls)==required_controls,'All applicable original native diagnostic-copy negative controls required')
+    first=formatter(result['native_serializations'],old,source,destination,old['observation'],saved['observation']) if formatted_before_save else None
     last=formatter(result['reopened_native_serializations'],current,source,destination,loaded['observation'],current['observation'])
-    require(first['after']['nativeTick']<=saved['native_tick'] and first['after']['playerTick']<=saved['player_tick']
+    require((first is None or first['after']['nativeTick']<=saved['native_tick'] and first['after']['playerTick']<=saved['player_tick'])
             and last['after']['nativeTick']<=current['nativeTick'] and last['after']['playerTick']<=current['playerTick'],'No future original body formatter clock allowed')
-    expected=(('saved_observation',saved['observation']),('load_head_observation',head['observation']),('load_return_observation',loaded['observation']),('old_formatter_after',first['after']['observation']),('new_formatter_after',last['after']['observation']))
+    expected=(('saved_observation',saved['observation']),('load_head_observation',head['observation']),('load_return_observation',loaded['observation']),('old_formatter_after',first['after']['observation'] if first else -1),('new_formatter_after',last['after']['observation']))
     require(all(witness[k]==v for k,v in expected),'Native witness must select the independently joined actual original observations')
     return True

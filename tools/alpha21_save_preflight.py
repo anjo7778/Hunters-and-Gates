@@ -6,6 +6,9 @@ rollback directory. No save writer, profile change, conversion or launch.
 import argparse
 import hashlib
 import json
+import math
+import struct
+import uuid
 from pathlib import Path
 import stat
 import sys
@@ -136,7 +139,60 @@ def headers(root, record, source_profile):
             "power_header": policy, "player_file_count": len(players), "integrated_player": embedded}
 
 
-def check(source, archive, rollback, source_profile, manifest_sha256):
+def player_record(saved, *, embedded=False):
+    """Conservative audit of the pinned pre-adoption player layout. Never repair it."""
+    if not embedded or "DataVersion" in saved:
+        require(tag(saved, "DataVersion", 3) == VERSION, "Unsupported player version")
+    words = tag(saved, "UUID", 11)
+    require(len(words) == 4 and any(words), "Missing native player identity")
+    actor = str(uuid.UUID(bytes=struct.pack(">4i", *words)))
+    inventory = tag(saved, "Inventory", 9)
+    slots = set()
+    for item in inventory:
+        require(item.kind == 10, "Invalid native item record")
+        slot = tag(item.value, "Slot", 1)
+        require((0 <= slot < 36 or 100 <= slot <= 103 or slot == -106) and slot not in slots,
+                "Unsupported or duplicate inventory slot")
+        slots.add(slot)
+        require(bool(tag(item.value, "id", 8)) and tag(item.value, "count", 3) > 0,
+                "Invalid native item identity or quantity")
+    attachments = tag(saved, "neoforge:attachments", 10)
+    native = tag(attachments, "sololeveling:player_variables", 10)
+    for key in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength", "Intelligence",
+                "Vitality", "Durability", "perception", "Mana", "MP"):
+        value = tag(native, key, 6)
+        require(math.isfinite(value) and value >= 0, "Unsupported numeric player field " + key)
+        if key in ("Level", "SkillPoints"):
+            require(value.is_integer(), "Fractional player level or points")
+    tag(native, "vesselIdentity", 8)
+    extra = tag(saved, "NeoForgeData", 10) if "NeoForgeData" in saved else {}
+    persisted = tag(extra, "PlayerPersisted", 10) if "PlayerPersisted" in extra else {}
+    require("huntersgates:monarch_stage_xp_v1" not in persisted,
+            "Unexpected stage rewards in a pre-adoption player")
+    return actor, (inventory, attachments, persisted)
+
+
+def inspect_players(root, reference):
+    paths = [name for name in reference["files"] if name.startswith("playerdata/")
+             and name.endswith((".dat", ".dat_old"))]
+    require(len(paths) <= 1024 and sum(reference["files"][n]["size"] for n in paths) <= 256*MIB,
+            "Player audit batch exceeds the offline inspection bound")
+    level = tag(read_nbt(root / "level.dat", limit=64*MIB), "Data", 10)
+    integrated = player_record(tag(level, "Player", 10), embedded=True) if "Player" in level else None
+    paired = False
+    for name in sorted(paths):
+        actor, state = player_record(read_nbt(root / name, limit=32*MIB))
+        require(name.removesuffix("_old") == "playerdata/" + actor + ".dat", "Player path and record disagree")
+        if integrated and name.endswith(".dat") and actor == integrated[0]:
+            require(integrated[1] == state, "Integrated and standalone player checkpoints diverge")
+            paired = True
+    require(not integrated or paired, "No standalone counterpart for integrated owner")
+    return {"schema": 1, "primary": sum(n.endswith(".dat") for n in paths),
+            "previous": sum(n.endswith(".dat_old") for n in paths), "integrated_pair_checked": paired,
+            "launch_verified": False}
+
+
+def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False):
     roots = [directory(path) for path in (source, archive, rollback)]
     source, archive, rollback = roots
     for i, root in enumerate(roots):
@@ -155,6 +211,8 @@ def check(source, archive, rollback, source_profile, manifest_sha256):
             for name in reference["files"]:
                 independent_file(root / name)
         observed = headers(archive / "world", reference, source_profile)
+        if player_checkpoints:
+            observed["player_checkpoints"] = inspect_players(archive / "world", reference)
         require(pinned(archive, manifest_sha256) == reference
                 and backup.describe(rollback) == reference
                 and backup.describe(source, source=True) == reference, "Changed during inspection")
@@ -177,6 +235,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ("source", "archive", "rollback", "source_profile", "manifest_sha256"):
         parser.add_argument(name)
+    parser.add_argument("--player-checkpoints", action="store_true",
+                        help="Also inspect bounded native pre-adoption profiles, previous saves and paired owner data")
     args = parser.parse_args()
     try:
         result = check(**vars(args))

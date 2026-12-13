@@ -81,3 +81,11 @@ archive again. Reopen and progression are native tests. The preflight reads
 selected version headers and cannot validate inner owner semantics or prevent
 reward replay. Any future migration needs its own explicit version route,
 native codec checks, independent interruption proof and user authorization.
+
+## Optional native player audit
+
+Append `--player-checkpoints` to the same offline command for a pinned, pre-adoption SLR fixture. This extra check runs inside the same source lock, after independent byte comparison, with a final comparison after inspection. It reads at most 1,024 player files totalling at most 256 MiB compressed and 32 MiB expanded per player. A larger or unfamiliar batch remains unverified.
+
+The reader checks the exact native UUID against each primary and previous filename, the player data version, inventory slot uniqueness, item quantities, finite nonnegative native fields and the presence of the Vessel identity field. A previous checkpoint can contain earlier progression. The integrated owner's current inventory, attachments and persisted player data must agree with the corresponding current player file. A discrepancy, including evidence of a later stage payment in a supposedly earlier profile, stops this rehearsal for investigation. Never copy one side over the other to resolve a mismatch.
+
+On the two stopped pre-adoption Job controls from bfeddd733 and 96d614a12 the original, pinned archive and restored copies each agreed on all 68 files. Each archive had one current and one previous native player file. Both passed the extra audit. Paired integrated coverage here is synthetic only. Exact byte agreement protects opaque content but cannot prove that the next build will interpret it correctly. This command performs no launch, repair, conversion, rollback or migration authorization.

@@ -9,6 +9,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import uuid
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,20 @@ def fixture(path):
     (path / "empty").mkdir()
 
 
+def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False):
+    native = b"".join(field(6, name, struct.pack(">d", xp if name == "Xp" else 40.0))
+                      for name in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength",
+                                   "Intelligence", "Vitality", "Durability", "perception", "Mana", "MP"))
+    native += field(8, "vesselIdentity", text(""))
+    item = field(1, "Slot", b"\0") + field(8, "id", text("minecraft:bread")) + number("count", 1) + b"\0"
+    count = 2 if duplicates else 1
+    return (number("DataVersion", 3955) + field(11, "UUID", struct.pack(">i", 4) + uuid.UUID(actor).bytes)
+            + field(9, "Inventory", struct.pack(">Bi", 10, count) + item*count)
+            + compound("neoforge:attachments", compound("sololeveling:player_variables", native))
+            + compound("NeoForgeData", compound("PlayerPersisted",
+                       compound("huntersgates:monarch_stage_xp_v1", b"") if paid else b"")))
+
+
 class Preservation(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -107,6 +122,44 @@ class Preservation(unittest.TestCase):
         return subprocess.run([sys.executable, "-B", str(ROOT / "tools/alpha21_save_preflight.py"),
                                str(self.source), str(self.archive), str(self.restored), PROFILE,
                                self.pin, *extra], text=True, capture_output=True, timeout=15)
+
+    def strict_fixture(self, embedded):
+        (self.source / PLAYER).write_bytes(nbt(player_fields()))
+        (self.source / (PLAYER + "_old")).write_bytes(nbt(player_fields(xp=0)))
+        data = number("DataVersion", 3955) + field(1, "initialized", b"\1") + compound("Player", embedded)
+        (self.source / "level.dat").write_bytes(nbt(compound("Data", data)))
+
+    def test_paired_player_rehearsal_remains_offline(self):
+        self.strict_fixture(player_fields())
+        self.rehearse()
+        result = self.cli("--player-checkpoints")
+        self.assertEqual(0, result.returncode, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual({"schema": 1, "primary": 1, "previous": 1,
+                          "integrated_pair_checked": True, "launch_verified": False}, report["player_checkpoints"])
+        self.assertFalse(report["migration_authorized"])
+
+    def test_matching_file_hashes_cannot_hide_divergent_integrated_xp(self):
+        self.strict_fixture(player_fields(xp=1))
+        self.rehearse()
+        self.assertIn("diverge", self.cli("--player-checkpoints").stderr)
+
+    def test_misfiled_previous_player_is_rejected(self):
+        self.strict_fixture(player_fields())
+        (self.source / (PLAYER + "_old")).write_bytes(nbt(player_fields(actor=str(uuid.uuid4()))))
+        self.rehearse()
+        self.assertIn("path and record disagree", self.cli("--player-checkpoints").stderr)
+
+    def test_invalid_players_never_repaired(self):
+        for fields in (player_fields(duplicates=True), player_fields(xp=float("nan")),
+                       player_fields(xp=-1), player_fields(paid=True)):
+            with self.subTest(fields=fields[:16]):
+                path = self.source / PLAYER
+                data = nbt(fields)
+                path.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    preflight.player_record(preflight.read_nbt(path))
+                self.assertEqual(data, path.read_bytes())
 
     def test_independent_rollback_after_damage_to_disposable_working_copy(self):
         original = backup.describe(self.source)

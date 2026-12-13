@@ -181,6 +181,11 @@ final class MonarchAuthorityRewards {
             String[] parts = name.split("/",-1);
             if (parts.length != 2 || !(MonarchAuthorityRules.IDENTITIES.contains(parts[0]) || "judgment".equals(parts[0]))
                     || MonarchTrialRewardRules.amount(parts[1]) == 0 || !markers.contains(name,Tag.TAG_COMPOUND)) return false;
+            // Settlement always writes a prefix per identity. A missing
+            // predecessor below a later payment indicates damaged history,
+            // not an opportunity to pay that stage again.
+            if ("COMPLETE".equals(parts[1]) && !markers.contains(key(parts[0],Kind.PARTIAL))
+                    || "DIVINE".equals(parts[1]) && !markers.contains(key(parts[0],Kind.COMPLETE))) return false;
             var tag = markers.getCompound(name);
             if (!tag.getAllKeys().equals(MARKER_KEYS) || !tag.contains("schema",Tag.TAG_INT) || tag.getInt("schema") != 1
                     || !tag.hasUUID("owner") || !owner.equals(tag.getUUID("owner"))

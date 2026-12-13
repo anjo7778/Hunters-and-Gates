@@ -50,6 +50,27 @@ final class MonarchTrialRewardPreparationTest {
         assertFalse(MonarchAuthorityRewards.valid(all,owner));
         assertFalse(MonarchAuthorityRewards.valid(new CompoundTag(),new UUID(0,0)));
     }
+    @Test void missingEarlierReceiptsCannotLookLikeUnpaidRewards() {
+        var owner=UUID.randomUUID();
+        for(String route:java.util.List.of("judgment","iron_body","frost")){
+            var all=new CompoundTag();
+            for(String stage:java.util.List.of("PARTIAL","COMPLETE","DIVINE")){
+                var tag=new CompoundTag();tag.putInt("schema",1);tag.putUUID("owner",owner);
+                tag.putUUID("attempt",UUID.randomUUID());tag.putUUID("receipt",UUID.randomUUID());
+                tag.putInt("xp",MonarchTrialRewardRules.amount(stage));
+                all.put(route+"/"+stage,tag);
+                assertTrue(MonarchAuthorityRewards.valid(all,owner),"Every genuine prefix remains loadable");
+            }
+            for(String lost:java.util.List.of("PARTIAL","COMPLETE")){
+                var broken=all.copy();broken.remove(route+"/"+lost);
+                var prior=broken.copy();
+                assertFalse(MonarchAuthorityRewards.valid(broken,owner),"A later receipt proves an earlier payout was required");
+                assertEquals(prior,broken,"Keep the original damaged record for recovery");
+            }
+            var orphan=all.copy();orphan.remove(route+"/PARTIAL");orphan.remove(route+"/COMPLETE");
+            assertFalse(MonarchAuthorityRewards.valid(orphan,owner));
+        }
+    }
     @Test void judgmentReceiptsShareDuplicateProtectionButNeverCreateAnExtraRewardStage() {
         var owner=UUID.randomUUID();
         var all=new CompoundTag();
@@ -67,6 +88,14 @@ final class MonarchTrialRewardPreparationTest {
             bad.put(key,other);
             assertFalse(MonarchAuthorityRewards.valid(bad,owner));
         }
+        // Prove the cross-route rejection with both prefixes intact.
+        for(String stage:java.util.List.of("PARTIAL","COMPLETE")){
+            var earlier=tag.copy();
+            earlier.putUUID("attempt",UUID.randomUUID());earlier.putUUID("receipt",UUID.randomUUID());
+            earlier.putInt("xp",MonarchTrialRewardRules.amount(stage));
+            all.put("frost/"+stage,earlier);
+        }
+        assertTrue(MonarchAuthorityRewards.valid(all,owner));
         var crossed=tag.copy();crossed.putUUID("attempt",UUID.randomUUID());
         all.put("frost/DIVINE",crossed);
         assertFalse(MonarchAuthorityRewards.valid(all,owner));

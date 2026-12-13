@@ -104,7 +104,7 @@ public final class RangedPlayerControls {
                     if(RangedUtilityController.dismissEye(p)){feedback(p,"Awakened Eye ended.");return;}
                     var ability=PowerCatalog.get().abilities().get(RangedUtilityRules.EYE);
                     if(!RangedUtilityPlanning.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
-                        feedback(p,"Complete the Judgment Job and learn Awakened Eye. Ordinary Mana Sense remains available without mana payment.");return;
+                        feedback(p,"Earn Intermediate Association mastery or complete the original Judgment Job, then learn Awakened Eye. Ordinary Mana Sense remains available without mana payment.");return;
                     }
                     HunterAbilityRegistry.cast(p,ability.name());return;
                 }
@@ -136,7 +136,7 @@ public final class RangedPlayerControls {
                 if(RangedFlightController.dismiss(p)){feedback(p,"Personal flight ended.");return;}
                 var ability=PowerCatalog.get().abilities().get(RangedFlightRules.ROOT);
                 if(!RangedFlightPlanning.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
-                    feedback(p,"Complete the Judgment Job and learn personal flight before using it.");return;
+                    feedback(p,"Earn Expert Association mastery or complete the original Judgment Job, then learn personal flight.");return;
                 }
                 HunterAbilityRegistry.cast(p,ability.name());
             }

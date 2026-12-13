@@ -34,7 +34,7 @@ public final class RangedUtilityPlanning {
             &&PowerCatalog.get().abilities().get(original.id())==original&&HunterAdvancements.permits(owner,original)
             &&RangedJobTrial.adopted(owner)
             &&(RangedUtilityRules.BREAK_FREE.equals(original.id())
-                ?RangedManifestationEligibility.qualified(owner):RangedJobTrial.completedNativeJob(owner))
+                ?RangedManifestationEligibility.qualified(owner):RangedLearningEligibility.utilityUnlocked(owner,original.id()))
             &&!PowerOperations.suppressed(owner);}
     public static Optional<Prepared> prepare(ServerPlayer owner,PowerCatalog.Ability original,RangedPreferences choices,
             RangedCombatRuntime runtime,RangedDevelopmentLimits development){

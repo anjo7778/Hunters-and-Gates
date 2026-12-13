@@ -9,6 +9,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JudgmentDevelopmentTest {
+    @Test void onlyConfirmedUtilityMilestonesOpenEyeAndFlight(){
+        for(var earned:com.huntersandgates.policy.PowerMastery.values()){
+            var tier=RangedBaselineDevelopment.fromMastery(earned);
+            assertEquals(earned!=PowerMastery.BEGINNER,RangedLearningEligibility.utilityTier(RangedUtilityRules.EYE,tier));
+            assertEquals(earned.ordinal()>=PowerMastery.EXPERT.ordinal(),
+                    RangedLearningEligibility.utilityTier(RangedFlightRules.ROOT,tier));
+            assertFalse(RangedLearningEligibility.utilityTier(RangedUtilityRules.BREAK_FREE,tier));
+            assertFalse(RangedLearningEligibility.utilityTier(RangedManifestationRules.ROOT,tier));
+            assertFalse(RangedLearningEligibility.utilityTier("sans_dimensional_shortcut",tier));
+        }
+    }
     @Test void outputModesCycleWithoutRevealingConcealedManaOrChangingExplicitLowSelections(){
         var mode=JudgmentControl.Mode.AUTOMATIC;
         for(var expected:java.util.List.of(JudgmentControl.Mode.CONCEALED,JudgmentControl.Mode.RESTRAINED,

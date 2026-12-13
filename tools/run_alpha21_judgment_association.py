@@ -85,6 +85,7 @@ def verify(dest, expected, run):
     marks = tag(hist, "karma", 10)
     victims = [first["victim"]]
     require(reopen.get("earned_mastery") == "INTERMEDIATE" and reopen["gaster_points"] == 2, "mastery")
+    require(reopen["eye_learning_allowed"] is True, "missing earned Eye learning")
     require(set(hist) == {"karma", "mastery_1"}, "unexpected early Gate or victory history")
     require(len(reopen["reopened_contacts"]) == 3, "3 new contacts")
     ages = [item["age"] for item in reopen["reopened_contacts"]]
@@ -135,6 +136,8 @@ def verify(dest, expected, run):
         )
         a = tag(z, "huntersgates:judgment_initial", 10)
         require(ident(a, "owner") == owner and ident(a, "receipt") == rec, "copy")
+        expected_mode = "CONCEALED" if phase == "first" else "AUTOMATIC"
+        require(tag(a, "mode", 8) == expected_mode, "incorrect persisted output preference")
         data = tag(z, "huntersgates:class_advancements", 10)
         buf = tag(data, "payload", 7)
         require(hashlib.sha256(buf).hexdigest() == tag(data, "sha256", 8), "class digest")

@@ -31,7 +31,7 @@ public final class RangedSkillDescriptions {
             case FINAL_VERDICT -> new Text("Consume earned Karma once for a resisted Judgment strike.",
                     "Earn Complete Authority through useful paid dungeon techniques and a qualifying boss clear. Mark a visible hostile with real attacks, then pay Final Verdict's high mana cost and brief charge. The strike consumes only that target's available Karma and respects native resistance. It is not instant death; the original two-minute recovery still applies.");
             case LEVITATION -> new Text("Use paid personal flight above nearby loaded ground.",
-                    "Complete the Judgment Job and learn this skill. Toggle flight, then use normal movement, ascend, descend and sprint controls. Earned development increases bounded hover height and speed. Activation prepays one second; each further second needs actual mana while protecting your reserve. Ending flight restores ordinary falling and collision.");
+                    "Earn Expert Association mastery or complete the original Judgment Job, then learn this skill. Toggle flight, then use normal movement, ascend, descend and sprint controls. Earned development increases bounded hover height and speed. Activation prepays one second; each further second needs actual mana while protecting your reserve. Ending flight restores ordinary falling and collision.");
             case ARCHIVE -> new Text("This historical skill is not an active ranged action.",
                     "Your earned history is retained. Use the consolidated Gaster, Bones, Gravity, mobility and Authority controls for current ranged combat. This old name does not grant a shield, army, construct, healing source or additional cast.");
         });

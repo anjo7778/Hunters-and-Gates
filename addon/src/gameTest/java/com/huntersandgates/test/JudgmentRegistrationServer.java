@@ -87,6 +87,9 @@ public final class JudgmentRegistrationServer {
     private static final Map<Integer,net.minecraft.world.item.ItemStack> inventory=new HashMap<>();
 
     private static void verifyProgress(ServerPlayer p,UUID victim){
+        var eye=PowerCatalog.get().abilities().get("sans_awakened_eye");
+        require(eye!=null&&!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(p,eye)
+                &&!HunterSkills.hasLearned(p,eye.name()),"First contact must not open paid Eye before mastery");
         var history=PowerPolicyServer.judgmentHistory(p);
         var marks=history.getCompound("karma");
         String key=victim.toString();
@@ -137,6 +140,15 @@ public final class JudgmentRegistrationServer {
                 &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.returnedStage(p).isEmpty()
                 &&!p.getPersistentData().getCompound("PlayerPersisted").contains("huntersgates:monarch_stage_xp_v1")
                 &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p),"Early mastery grants no Authority, payment or God");
+        var abilities=PowerCatalog.get().abilities();
+        var eye=abilities.get("sans_awakened_eye");
+        var flight=abilities.get("sans_soul_levitation");
+        require(eye!=null&&flight!=null,"Both utility roots registered");
+        boolean eyeReady=com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(p,eye);
+        require(eyeReady==(additional==3)
+                &&!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(p,flight),
+                "Only the earned first milestone may admit Eye learning. Flight still requires Expert.");
+        report.put("eye_learning_allowed",eyeReady);
         reopenedContacts.add(Map.of("age",age,"target",key,"paid",casts.getFirst().paidAmount(),
                 "loss",health-target.getHealth(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after")));
         report.put("reopened_contacts",reopenedContacts);

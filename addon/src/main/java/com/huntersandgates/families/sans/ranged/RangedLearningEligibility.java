@@ -8,15 +8,30 @@ import net.solocraft.api.skill.HunterSkills;
 
 /** Read-only input to the ORIGINAL periodic player learning owner and native
  * cast gate. No list/slot/SP write, learned grant, job or Authority certificate.
- * Baseline roots use redesigned development after the original native class
- * and earned Job Change owners authorize Sans. This never grants a pre-job
- * independent family or replaces the authenticated native advancement gate. */
+ * Natural utilities require the Association receipt and its completed milestones.
+ * Legacy worlds keep the native Job requirement. */
 public final class RangedLearningEligibility {
     private static final Set<RangedLegacyRoutes.Destination> BASELINE=Set.of(
             RangedLegacyRoutes.Destination.GASTER_DOMINION,RangedLegacyRoutes.Destination.BONE_DOMINION,
             RangedLegacyRoutes.Destination.SOUL_GRAVITY,RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,
             RangedLegacyRoutes.Destination.SHORTCUT);
     private RangedLearningEligibility(){}
+    // EXPERT family mastery maps to MASTER development in RangedBaselineDevelopment.
+    static boolean utilityTier(String id,RangedDevelopmentLimits tier){
+        return switch(id){
+            case RangedUtilityRules.EYE -> tier!=RangedDevelopmentLimits.BEGINNER;
+            case RangedFlightRules.ROOT -> switch(tier){
+                case BEGINNER,INTERMEDIATE,ADVANCED -> false;
+                default -> true;
+            };
+            default -> false;
+        };
+    }
+    static boolean utilityUnlocked(ServerPlayer p,String id){
+        if(!JudgmentAwakening.awakened(p))return RangedJobTrial.completedNativeJob(p);
+        return !com.huntersandgates.platform.PowerOperations.suppressed(p)
+                &&RangedLastJudgmentQualification.natural(p).filter(q->utilityTier(id,q.tier())).isPresent();
+    }
     private static boolean adopted(ServerPlayer p){return p!=null&&p.server.isSameThread()&&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1;}
     private static RangedLegacyRoutes.Route baseline(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original)return null;

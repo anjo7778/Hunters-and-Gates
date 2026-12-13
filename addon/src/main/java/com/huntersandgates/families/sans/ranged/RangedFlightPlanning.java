@@ -38,7 +38,7 @@ public final class RangedFlightPlanning {
                 &&!owner.isCreative()&&!owner.isSpectator()&&!owner.isInvulnerable()&&!owner.noPhysics
                 &&original!=null&&RangedFlightRules.ROOT.equals(original.id())&&original.family().equals("sans")
                 &&PowerCatalog.get().abilities().get(original.id())==original&&HunterAdvancements.permits(owner,original)
-                &&RangedJobTrial.adopted(owner)&&RangedJobTrial.completedNativeJob(owner);
+                &&RangedJobTrial.adopted(owner)&&RangedLearningEligibility.utilityUnlocked(owner,original.id());
     }
     public static Optional<Prepared> prepare(ServerPlayer owner,PowerCatalog.Ability original,RangedPreferences choices,
             RangedCombatRuntime runtime,RangedDevelopmentLimits development){

@@ -159,6 +159,9 @@ public final class JudgmentRegistrationServer {
             if(checkedOriginal&&(age-lastHit<25||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0))
                 return false;
             if(body.controls==null||body.controls.status()!=com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY)return false;
+            var display=com.huntersandgates.monarch.input.MonarchInputHost.rangedDisplaySession(p).orElseThrow();
+            require(display.equals(body.controls.session())&&!display.equals(com.huntersandgates.power.PowerCombat.castSession(p)),
+                    "The public display epoch follows actual controls and never exports cast custody");
             int slot=-1;
             for(int i=0;i<p.getInventory().getContainerSize();i++){
                 var item=p.getInventory().getItem(i);

@@ -1,5 +1,6 @@
 package com.huntersandgates.families.sans.ranged;
 
+import com.huntersandgates.monarch.input.MonarchControlStatePacket;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -27,6 +28,15 @@ public record RangedHudSnapshot(UUID owner,UUID session,String world,long native
                     "JOB_REQUIRED","SKILL_REQUIRED","UNAVAILABLE").contains(manifestation))throw new IllegalArgumentException("Unobserved display values");
     }
     private static boolean finite(double value){return Double.isFinite(value)&&value>=0;}
+    public boolean belongsTo(MonarchControlStatePacket.State controls){
+        return controls!=null&&controls.status()==MonarchControlStatePacket.Status.READY
+                &&"sans".equals(controls.family())&&owner.equals(controls.owner())&&session.equals(controls.session());
+    }
+    /** A late live packet cannot undo an equal-tick withdrawal. */
+    public boolean follows(RangedHudSnapshot prior){
+        return prior==null||!session.equals(prior.session)||nativeTick>prior.nativeTick
+                ||nativeTick==prior.nativeTick&&!available&&prior.available;
+    }
     public RangedHudSnapshot unavailable(long tick,String dimension){
         return new RangedHudSnapshot(owner,session,dimension,tick,false,0,0,0,0,0,"AUTO","AUTO","AUTO","ADAPTIVE","WELL","UNOBSERVED",
                 "UNOBSERVED","UNOBSERVED","UNOBSERVED",0,

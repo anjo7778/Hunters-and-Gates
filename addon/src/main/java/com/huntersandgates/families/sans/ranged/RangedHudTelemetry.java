@@ -27,6 +27,8 @@ public final class RangedHudTelemetry {
     private static final java.util.WeakHashMap<ServerPlayer,Integer> WARNED=new java.util.WeakHashMap<>();
     private RangedHudTelemetry(){}
     static Optional<RangedHudSnapshot> observe(ServerPlayer owner){
+        var session=com.huntersandgates.monarch.input.MonarchInputHost.rangedDisplaySession(owner);
+        if(session.isEmpty())return Optional.empty();
         var runtime=RangedCombatRuntime.observed(owner).orElse(null);
         if(runtime==null)return Optional.empty();
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
@@ -55,7 +57,7 @@ public final class RangedHudTelemetry {
                 :RangedManifestationController.observedIntensity(owner).map(Enum::name).orElse("UNOBSERVED");
         var trial=RangedLastJudgmentTrial.observe(owner).filter(s->s.step().equals("COMBAT")&&s.originalBodyPresent()).orElse(null);
         var gasters=runtime.observedGasters();
-        return Optional.of(new RangedHudSnapshot(owner.getUUID(),PowerCombat.castSession(owner),owner.level().dimension().location().toString(),
+        return Optional.of(new RangedHudSnapshot(owner.getUUID(),session.orElseThrow(),owner.level().dimension().location().toString(),
                 owner.server.getTickCount(),true,occupied.blasters(),limits.blasters(),occupied.bones(),limits.bones(),occupied.pending(),
                 choices.gaster().formation().name(),choices.gaster().firing().name(),choices.gaster().type().name(),
                 choices.bones().pattern().name(),choices.gravity().action().name(),runtime.spending().name(),

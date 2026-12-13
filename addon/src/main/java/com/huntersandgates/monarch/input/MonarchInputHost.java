@@ -24,6 +24,13 @@ public final class MonarchInputHost {
     private static final IdentityHashMap<ServerPlayer,Host> ACTIVE=new IdentityHashMap<>();
     private static boolean installed;
     private MonarchInputHost(){}
+    /** The existing public nonce sent to this connection, never the internal
+     * cast lease. Merely looking up a display must not allocate a host. */
+    public static Optional<UUID> rangedDisplaySession(ServerPlayer player){
+        if(player==null||!player.server.isSameThread())return Optional.empty();
+        var host=ACTIVE.get(player);
+        return host!=null&&host.profile.ranged()&&host.current()?Optional.of(host.nonce):Optional.empty();
+    }
     public static void bootstrap(IEventBus bus){
         if(installed)throw new IllegalStateException("One native input host required");installed=true;
         MonarchControlPacket.installNativeReceiver((p,input)->{

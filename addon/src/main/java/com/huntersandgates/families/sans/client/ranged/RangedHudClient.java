@@ -30,14 +30,18 @@ public final class RangedHudClient {
         if(mc.player==null||mc.level==null||mc.getConnection()==null||!mc.player.getUUID().equals(state.owner())
                 ||!mc.level.dimension().location().toString().equals(state.world()))return;
         if(body!=mc.player||world!=mc.level||connection!=mc.getConnection())clear();
+        var controls=MonarchInputClient.currentControlState().orElse(null);
+        if(!state.follows(latest))return;
+        if(state.available()){
+            if(!state.belongsTo(controls))return;
+        }else if(latest==null||!state.session().equals(latest.session()))return;
         body=mc.player;world=mc.level;connection=mc.getConnection();
-        if(latest!=null&&latest.session().equals(state.session())&&state.nativeTick()<latest.nativeTick())return;
-        latest=state.available()?state:null;received=System.nanoTime();
+        latest=state;received=System.nanoTime();
     }
     public static RangedHudSnapshot observation(){
         var mc=Minecraft.getInstance();var controls=MonarchInputClient.currentControlState().orElse(null);
         if(latest==null||mc.player!=body||mc.level!=world||mc.getConnection()!=connection||mc.player==null||!mc.player.isAlive()
-                ||controls==null||!controls.family().equals("sans")||!controls.owner().equals(latest.owner())
+                ||!latest.available()||!latest.belongsTo(controls)
                 ||System.nanoTime()-received>2_000_000_000L)return null;
         return latest;
     }

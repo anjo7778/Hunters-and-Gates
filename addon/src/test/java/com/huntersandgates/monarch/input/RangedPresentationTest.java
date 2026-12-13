@@ -10,6 +10,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RangedPresentationTest {
+    @Test void onlyTheCurrentReadyControlSessionMayPresentAndWithdrawalWinsATie(){
+        var state=snapshot(false,0,false,0,0,false,0);
+        var ready=MonarchControlStatePacket.Status.READY;
+        assertTrue(state.belongsTo(new MonarchControlStatePacket.State(state.session(),state.owner(),"sans",ready,0,"","")));
+        assertFalse(state.belongsTo(null));
+        assertFalse(state.belongsTo(new MonarchControlStatePacket.State(UUID.randomUUID(),state.owner(),"sans",ready,0,"","")));
+        assertFalse(state.belongsTo(new MonarchControlStatePacket.State(state.session(),UUID.randomUUID(),"sans",ready,0,"","")));
+        assertFalse(state.belongsTo(new MonarchControlStatePacket.State(state.session(),state.owner(),"frost",ready,0,"","")));
+        for(var status:MonarchControlStatePacket.Status.values())if(status!=ready)
+            assertFalse(state.belongsTo(new MonarchControlStatePacket.State(state.session(),state.owner(),"sans",status,0,"","")));
+        var withdrawn=state.unavailable(state.nativeTick(),state.world());
+        assertTrue(withdrawn.follows(state));
+        assertFalse(state.follows(withdrawn));
+        assertFalse(state.follows(state));
+        assertFalse(state.follows(state.unavailable(state.nativeTick()+1,state.world())));
+        assertTrue(state.follows(state.unavailable(state.nativeTick()-1,state.world())));
+    }
     @Test void aSustainedSourceRetainsItsMusicEpisodeAcrossCastsAndIntensityUpdates(){
         var policy=new RangedSoundtrackIntent();var source=UUID.randomUUID();
         assertTrue(policy.observe(true,source,null,Set.of()).newlyObserved());

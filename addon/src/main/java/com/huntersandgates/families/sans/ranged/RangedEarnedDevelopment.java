@@ -10,6 +10,7 @@ public final class RangedEarnedDevelopment {
     private RangedEarnedDevelopment() {}
 
     public static RangedDevelopmentLimits current(ServerPlayer player) {
+        if(JudgmentAwakening.awakened(player))return JudgmentDevelopment.current(player);
         var baseline=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(player,"sans"));
         var authority=RangedLastJudgmentQualification.earnedStage(player).orElse(null);
         if(authority==AuthorityLedger.Stage.COMPLETE)return RangedAscensionQualification.earned(player)
@@ -20,6 +21,7 @@ public final class RangedEarnedDevelopment {
     /** Presentation only. The stable native Soul Warden identity, claim and
      * learned history remain with their original owners. */
     public static java.util.Optional<String> title(ServerPlayer player){
+        if(JudgmentAwakening.awakened(player))return java.util.Optional.of(JudgmentDevelopment.title(player).name().replace('_',' '));
         return RangedJobTrial.completedNativeJob(player)
                 ? java.util.Optional.of(current(player).title()) : java.util.Optional.empty();
     }

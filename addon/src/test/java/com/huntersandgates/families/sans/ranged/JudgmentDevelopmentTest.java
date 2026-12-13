@@ -1,0 +1,111 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.progression.FamilyProgress;
+import com.huntersandgates.progression.MasteryEvidence;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class JudgmentDevelopmentTest {
+    @Test void stagesRequireMasteryAndIndependentAchievements() {
+        var stages=RangedDevelopmentLimits.values();
+        int[] points={1,2,3,4,8,12,16,32,48};
+        for(int i=0;i<stages.length;i++){
+            assertEquals(points[i],stages[i].blasterPoints);
+            assertFalse(stages[i].fitsBlasters(points[i]-1,0,1));
+            assertEquals(points[i]>=3,stages[i].fitsBlasters(0,0,1));
+        }
+        var h=new JudgmentDevelopment.Record(64,64,64,64);
+        for(int i=0;i<5;i++)assertEquals(stages[i],JudgmentDevelopment.earned(PowerMastery.values()[i],h));
+        var top=PowerMastery.TRANSCENDENT;
+        assertEquals(stages[4],JudgmentDevelopment.earned(top,new JudgmentDevelopment.Record(15,20,24,6)));
+        assertEquals(stages[5],JudgmentDevelopment.earned(top,new JudgmentDevelopment.Record(16,2,3,0)));
+        assertEquals(stages[6],JudgmentDevelopment.earned(top,new JudgmentDevelopment.Record(16,5,8,1)));
+        assertEquals(stages[7],JudgmentDevelopment.earned(top,new JudgmentDevelopment.Record(16,10,16,3)));
+        assertEquals(stages[8],JudgmentDevelopment.earned(top,new JudgmentDevelopment.Record(16,18,24,6)));
+        assertEquals(48,JudgmentDevelopment.beyond(18,6,64));
+        assertEquals(52,JudgmentDevelopment.beyond(64,64,52));
+        assertTrue(JudgmentDevelopment.beyond(64,64,72)<72);
+        int gates=JudgmentDevelopment.historyLimit("gates"),apex=JudgmentDevelopment.historyLimit("apex");
+        assertEquals(71,JudgmentDevelopment.beyond(gates-1,apex,72));
+        assertEquals(71,JudgmentDevelopment.beyond(gates,apex-1,72));
+        for(int cap=48;cap<=72;cap++)
+            assertEquals(cap,JudgmentDevelopment.beyond(gates,apex,cap));
+        assertEquals(72,JudgmentDevelopment.beyond(gates,apex,1000));
+        assertEquals(48,JudgmentDevelopment.beyond(gates,apex,1));
+    }
+    @Test void noNaturalMilestoneAdmitsHostileTraining() {
+        var progress=FamilyProgress.BEGINNER;
+        long tick=0;
+        for(var goal:JudgmentDevelopment.NATURAL){
+            for(int i=0;i<goal.outcomes();i++){
+                var fake=new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),
+                        "bone_barrage",MasteryEvidence.Kind.HIT,tick+=20,4,true,false,true,
+                        Set.of(MasteryEvidence.Tactic.COMBINATION));
+                assertSame(progress,progress.observe(JudgmentDevelopment.NATURAL,fake),goal.id());
+                var real=new MasteryEvidence(UUID.randomUUID(),fake.encounterId(),fake.targetId(),fake.abilityId(),
+                        fake.kind(),fake.tick(),fake.magnitude(),true,false,false,fake.tactics());
+                var next=progress.observe(JudgmentDevelopment.NATURAL,real);
+                assertNotSame(progress,next,goal.id());
+                progress=next;
+            }
+            assertEquals(goal.unlocks(),progress.earned());
+        }
+    }
+    @Test void distinctUsefulOutcomesOnly(){
+        var p=FamilyProgress.BEGINNER;
+        var challenges=JudgmentDevelopment.NATURAL;
+        var first=new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),"gaster_blaster",
+                MasteryEvidence.Kind.BEAM,20,4,true,false,false);
+        p=p.observe(challenges,first);assertNotSame(FamilyProgress.BEGINNER,p);
+        assertSame(p,p.observe(challenges,first));
+        assertSame(p,p.observe(challenges,new MasteryEvidence(first.eventId(),UUID.randomUUID(),UUID.randomUUID(),
+                "gaster_blaster",MasteryEvidence.Kind.BEAM,40,4,true,false,false)));
+        assertSame(p,p.observe(challenges,new MasteryEvidence(UUID.randomUUID(),first.encounterId(),first.targetId(),
+                "gaster_blaster",MasteryEvidence.Kind.BEAM,60,4,true,false,false)));
+        for(int i=0;i<3;i++)assertSame(p,p.observe(challenges,new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),
+                UUID.randomUUID(),"gaster_blaster",MasteryEvidence.Kind.BEAM,80,4,i!=0,i==1,i==2)));
+        var crowded=FamilyProgress.BEGINNER;
+        var gate=UUID.randomUUID();
+        var goal=challenges.getFirst();
+        for(int i=0;i<80;i++){
+            var shot=new MasteryEvidence(UUID.randomUUID(),gate,UUID.randomUUID(),"gaster_blaster",
+                    MasteryEvidence.Kind.BEAM,20L*i,4,true,false,false);
+            if(JudgmentDevelopment.advances(goal,crowded.evidence().get(goal.id()),shot))
+                crowded=crowded.observe(challenges,shot);
+        }
+        assertEquals(PowerMastery.BEGINNER,crowded.earned());
+        assertEquals(4,crowded.evidence().get(goal.id()).outcomes());
+        var nextGate=new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),"gaster_blaster",
+                MasteryEvidence.Kind.BEAM,1600,4,true,false,false);
+        assertTrue(JudgmentDevelopment.advances(goal,crowded.evidence().get(goal.id()),nextGate));
+        assertEquals(PowerMastery.INTERMEDIATE,crowded.observe(challenges,nextGate).earned());
+        long tick=100;
+        for(int i=1;i<=5;i++){
+            var next=challenges.get(i-1);
+            while(p.earned().ordinal()<i && tick<2000){
+                p=p.observe(challenges,new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),
+                        "bone_barrage",MasteryEvidence.Kind.HIT,tick,2,true,false,false,Set.of(MasteryEvidence.Tactic.COMBINATION)));
+                tick+=20;
+            }
+            assertEquals(next.unlocks(),p.earned());
+        }
+    }
+    @Test void divineIsSeparateFromGodOfJudgment(){
+        var divine=RangedDevelopmentLimits.DIVINE;
+        var mastery=PowerMastery.TRANSCENDENT;
+        for(var h:java.util.List.of(new JudgmentDevelopment.Record(16,17,24,6),
+                new JudgmentDevelopment.Record(16,18,23,6),new JudgmentDevelopment.Record(16,18,24,5)))
+            assertEquals(RangedDevelopmentLimits.TRANSCENDENT,JudgmentDevelopment.earned(mastery,h));
+        for(var h:java.util.List.of(new JudgmentDevelopment.Record(16,29,40,12),
+                new JudgmentDevelopment.Record(16,30,39,12),new JudgmentDevelopment.Record(16,30,40,11))){
+            assertEquals(divine,JudgmentDevelopment.earned(mastery,h));
+            assertEquals(com.huntersandgates.families.sans.JudgmentTrialRules.Stage.ABSOLUTE_JUDGMENT,JudgmentDevelopment.divineTitle(h));
+        }
+        var complete=new JudgmentDevelopment.Record(16,30,40,12);
+        assertEquals(divine,JudgmentDevelopment.earned(mastery,complete));
+        assertEquals(com.huntersandgates.families.sans.JudgmentTrialRules.Stage.GOD_OF_JUDGMENT,JudgmentDevelopment.divineTitle(complete));
+    }
+}

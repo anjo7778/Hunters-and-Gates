@@ -374,9 +374,12 @@ public final class FamilyExecution {
         private final int tick,entryMana;
         private final GasterDebit continuingDebit;
         private final double actual,originalAllocation,submittedMaximum;
+        private final boolean karmaHostileBeforeDamage;
+        public boolean karmaHostileBeforeDamage(){return karmaHostileBeforeDamage;}
         private final com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost manifestation;
         private PaidDamage(FamilyExecution source,LivingEntity target,double actual,Exposure exposure,double originalAllocation,double submittedMaximum,
-                com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost manifestation){
+                com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost manifestation,boolean karmaHostileBeforeDamage){
+            this.karmaHostileBeforeDamage=karmaHostileBeforeDamage;
             continuingDebit=exposure.continuingDebit;
             this.originalAllocation=originalAllocation;this.submittedMaximum=submittedMaximum;this.manifestation=manifestation;
             this.source=source;actor=source.actor;this.target=target;world=source.level();
@@ -431,6 +434,8 @@ public final class FamilyExecution {
             var manifestation=ranged&&paidSource()?PowerCombat.manifestationBoost(actor,amount).orElse(null):null;
             double maximum=manifestation==null?amount:manifestation.maximumNativeDamage();
             if(manifestation!=null&&!manifestation.current())return false;
+            boolean karmaHostile=ranged && actor instanceof net.minecraft.server.level.ServerPlayer owner
+                    && com.huntersandgates.families.sans.ranged.RangedKarma.eligibleBeforeDamage(owner,target);
             boolean hit=ranged?paidSource()&&com.huntersandgates.integration.NativeHunterAccess.hurt(actor,target,(float)Math.min(Float.MAX_VALUE,maximum))
                     :PowerTargets.hit(actor,target,(float)amount,step(),lease);
             if(!hit)return false;
@@ -438,7 +443,7 @@ public final class FamilyExecution {
             if(observation!=null&&paidSource()){
                 double actual=observation.confirmedDamage();
                 if(actual>0){
-                    var paid=new PaidDamage(this,target,actual,exposure,amount,maximum,manifestation);
+                    var paid=new PaidDamage(this,target,actual,exposure,amount,maximum,manifestation,karmaHostile);
                     if(completion!=null)completion.confirm(paid);
                     FamilyDamageObservations.complete(observation,paid);
                     if(ranged&&paid.current()){

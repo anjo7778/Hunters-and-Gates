@@ -328,6 +328,18 @@ public final class PowerPolicyServer {
         return player==null || !healthy(player.server) ? null
                 : data(player.server).judgmentReceipt(PowerHolder.player(player.getUUID()));
     }
+    public static int judgmentHistoryLimit(String kind) {
+        return PowerPolicySavedData.judgmentLimit(kind);
+    }
+    public static net.minecraft.nbt.CompoundTag judgmentHistory(ServerPlayer p) {
+        requireThread(p.server);
+        return data(p.server).judgmentHistory(PowerHolder.player(p.getUUID()));
+    }
+    public static void judgmentWitness(ServerPlayer p, com.huntersandgates.families.sans.ranged.JudgmentDevelopment.Witness witness) {
+        requireThread(p.server);
+        if (!witness.consume(p)) return;
+        data(p.server).witnessJudgment(PowerHolder.player(p.getUUID()),judgmentReceipt(p),witness.kind(),witness.source());
+    }
     public static void recordJudgment(ServerPlayer player, UUID receipt) {
         if (StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass()
                 !=com.huntersandgates.families.sans.ranged.JudgmentAwakening.class

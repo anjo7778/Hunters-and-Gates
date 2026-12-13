@@ -42,9 +42,13 @@ public final class RangedKarma {
             &&!owner.isCreative()&&!owner.isSpectator()&&!owner.isInvulnerable()&&!owner.noPhysics
             &&!net.solocraft.api.HunterMana.isFree(owner)
             &&owner.serverLevel().getEntity(owner.getUUID())==owner&&RangedJobTrial.adopted(owner)
-            // The original Job owner already rejects active loans/returns.
-            &&RangedJobTrial.completedNativeJob(owner)
+            &&(JudgmentAwakening.awakened(owner)||RangedJobTrial.completedNativeJob(owner))
             &&RangedPlayerSessions.ready(owner).filter(ready->ready.current(owner)).isPresent();}
+    public static boolean eligibleBeforeDamage(ServerPlayer owner,LivingEntity body){
+        return JudgmentAwakening.awakened(owner)&&original(owner)&&body!=null&&body.isAlive()&&!body.isRemoved()
+                &&owner.serverLevel().getEntity(body.getUUID())==body&&RangedHostility.allowed(owner,body,false)
+                &&PowerCombat.hasLoadedLineOfSight(owner,body);
+    }
     private static boolean attack(String id){
         var route=RangedLegacyRoutes.route(id).orElse(null);
         return route!=null&&(route.destination()==RangedLegacyRoutes.Destination.GASTER_DOMINION
@@ -57,6 +61,7 @@ public final class RangedKarma {
         if(paid==null||!(paid.actor() instanceof ServerPlayer owner)||!original(owner)||!paid.current()
                 ||!attack(paid.abilityId())||paid.entryManaPaid()<1||paid.nativeInvocation()==null)return;
         var body=paid.originalTarget();int now=owner.server.getTickCount();
+        if(body!=null&&body.isDeadOrDying())JudgmentDevelopment.contact(owner,body,paid,false);
         if(now<0||body==null||!body.isAlive()||body.isRemoved()||owner.serverLevel().getEntity(body.getUUID())!=body
                 ||!RangedHostility.allowed(owner,body,false)||!PowerCombat.hasLoadedLineOfSight(owner,body)
                 ||!Double.isFinite(body.getMaxHealth())||body.getMaxHealth()<=0)return;
@@ -84,6 +89,7 @@ public final class RangedKarma {
         double before=mark.value(now);gain=Math.min(gain,Math.max(0,RangedKarmaRules.maximum(body.getMaxHealth())-before));
         if(gain<=0)return;
         mark.amount=before+gain;mark.windowGain+=gain;mark.changed=mark.lastGain=now;mark.revision++;
+        JudgmentDevelopment.contact(owner,body,paid,true);
     }
     public record Observation(UUID originalTarget,double marks,double maximum,int lastUsefulPaidTick){}
     public static Optional<Observation> observe(ServerPlayer owner,LivingEntity target){

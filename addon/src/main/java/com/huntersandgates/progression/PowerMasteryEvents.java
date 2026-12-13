@@ -191,10 +191,20 @@ public final class PowerMasteryEvents {
         if(actor.distanceToSqr(target)>=12*12)tactics.add(Tactic.LONG_RANGE);
         if(now-encounter.lastDefense<=80)tactics.add(Tactic.RECENT_DEFENSE);
         if(ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0))tactics.add(Tactic.FORMATION);
-        var previous=encounter.sequences.put(ability.family(),new Sequence(ability.id(),now));
+        var previous=encounter.sequences.get(ability.family());
         if(previous!=null&&!previous.ability().equals(ability.id())&&now>=previous.tick()&&now-previous.tick()<=80)tactics.add(Tactic.COMBINATION);
         boolean practice=inheritedTraining||training(actor,target);
         var evidence=new MasteryEvidence(UUID.randomUUID(),encounter.id,target.getUUID(),ability.id(),kind,now,Math.min(1_000_000,magnitude),hostile,false,practice,tactics);
+        if(actor instanceof net.minecraft.server.level.ServerPlayer owner && ability.family().equals("sans")
+                && com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(owner)){
+            // Rejected, replayed or training observations cannot prime a combination.
+            if(com.huntersandgates.families.sans.ranged.JudgmentDevelopment.observe(owner,target,evidence)){
+                encounter.sequences.put(ability.family(),new Sequence(ability.id(),now));
+                encounter.lastUseful=now;
+            }
+            return;
+        }
+        encounter.sequences.put(ability.family(),new Sequence(ability.id(),now));
         var challenges=PowerMasteryCatalog.challenges(ability.family());
         // Optional Sans branch certifications use the same real, filtered outcomes
         // and durable progression owner, and cannot advance ordinary Master.

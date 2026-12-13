@@ -18,7 +18,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.solocraft.api.hunter.HunterClassRegistry;
-import net.solocraft.api.skill.HunterSkills;
+import net.solocraft.api.skill.*;
+import net.solocraft.api.*;
+import com.huntersandgates.power.NativeCastCommits;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.monster.Zombie;
 import net.solocraft.util.HunterEvaluationRules;
 import net.solocraft.util.HunterEvaluationManager;
 import net.solocraft.util.JobChangeQuestManager;
@@ -72,6 +76,73 @@ public final class JudgmentRegistrationServer {
         }finally{server.halt(false);}
     }
 
+    private static Zombie target;
+    private static int contactStart;
+    private static float health;
+    private static NativeCastCommits.Subscription watch;
+    private static final List<NativeCastCommits.Receipt> casts=new ArrayList<>();
+    private static final Map<Integer,net.minecraft.world.item.ItemStack> inventory=new HashMap<>();
+
+    private static void verifyProgress(ServerPlayer p,UUID victim){
+        var history=PowerPolicyServer.judgmentHistory(p);
+        var marks=history.getCompound("karma");
+        String key=victim.toString();
+        require(marks.size()==1&&marks.hasUUID(key)&&PowerPolicyServer.judgmentReceipt(p).equals(marks.getUUID(key))
+                &&history.size()==1,"One receipt-bound hostile mark and no victory, Gate or mastery grant");
+        var progress=PowerProgression.get(p).orElseThrow().families().get("sans").evidence().get("judgment_contact");
+        require(progress!=null&&progress.outcomes()==1&&progress.targets().equals(Set.of(victim))
+                &&progress.encounters().size()==1&&progress.events().size()==1,"One confirmed natural starter outcome");
+        report.put("victim",key);
+        report.put("outcome",progress.events().iterator().next().toString());
+    }
+    private static boolean paidContact(ServerPlayer p){
+        if(target==null){
+            if(body.controls==null||body.controls.status()!=com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY)return false;
+            int slot=-1;
+            for(int i=0;i<p.getInventory().getContainerSize();i++){
+                var item=p.getInventory().getItem(i);
+                if(!item.isEmpty())inventory.put(i,item.copy());
+                else if(i<9&&slot<0)slot=i;
+            }
+            require(slot>=0,"Free unarmed hotbar slot required");
+            p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(slot));
+            p.setXRot(0);p.setYRot(0);body.acknowledge();
+            target=new Zombie(net.minecraft.world.entity.EntityType.ZOMBIE,p.serverLevel());
+            target.setPos(p.getX(),p.getY(),p.getZ()+11);
+            require(p.serverLevel().addFreshEntity(target),"Real hostile joined");
+            target.setTarget(p);health=target.getHealth();contactStart=age;
+            var before=PowerProgression.get(p).orElseThrow();
+            com.huntersandgates.progression.PowerMasteryEvents.control(p,target,"sans_soul_grip",true);
+            require(before.equals(PowerProgression.get(p).orElseThrow()),"Copied control rejected");
+            report.put("copied_control_rejected",true);
+            return false;
+        }
+        require(age-contactStart<60,"Unarmed Gaster must commit and damage the original hostile");
+        if(age-contactStart==3){
+            require(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty()&&health==target.getHealth(),"Unarmed against intact target");
+            var ability=PowerCatalog.get().abilities().get("gaster_blaster");
+            watch=NativeCastCommits.observe(p,60,casts::add).orElseThrow();
+            double mana=HunterMana.current(p);
+            report.put("mana_before",mana);
+            HunterAbilityRegistry.cast(p,ability.name());
+            report.put("mana_after",HunterMana.current(p));
+            require(casts.size()==1&&casts.getFirst().ability()==ability&&casts.getFirst().actorId().equals(p.getUUID())
+                    &&!casts.getFirst().borrowed()&&casts.getFirst().paidAmount()>0
+                    &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                    &&mana-HunterMana.current(p)==casts.getFirst().paidAmount()
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"One native payment and cooldown");
+            report.put("paid",casts.getFirst().paidAmount());
+            return false;
+        }
+        if(casts.isEmpty()||target.getHealth()>=health)return false;
+        require(casts.size()==1&&target.getLastHurtByMob()==p&&!target.isOnFire(),"Paid contact by this player");
+        verifyProgress(p,target.getUUID());
+        inventory.forEach((slot,item)->require(net.minecraft.world.item.ItemStack.matches(item,p.getInventory().getItem(slot)),
+                "Original registration items remain in place"));
+        report.put("loss",health-target.getHealth());
+        watch.close();target.discard();
+        return true;
+    }
     private static boolean step(MinecraftServer server,Path world)throws Exception{
         require(++age<=600,"Bounded native evaluation or starter readiness timed out");
         boolean first=PHASE.equals("first");
@@ -87,10 +158,12 @@ public final class JudgmentRegistrationServer {
             if(first){
                 var level=server.overworld();
                 var start=level.getSharedSpawnPos();
-                for(int x=-2;x<=3;x++)for(int z=-2;z<=2;z++){
+                for(int x=-5;x<=5;x++)for(int z=-3;z<=14;z++){
                     var floor=new net.minecraft.core.BlockPos(start.getX()+x,279,start.getZ()+z);
-                    for(int y=0;y<=3;y++)require(level.isEmptyBlock(floor.above(y)),"Clear test platform required");
+                    for(int y=0;y<=14;y++)require(level.isEmptyBlock(floor.above(y)),"Clear test platform required");
                     level.setBlockAndUpdate(floor,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                    // Keep sunlight from damaging the target before the paid hit.
+                    level.setBlockAndUpdate(floor.above(14),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
                 }
             }
             body=new NativeSansRangedJourneyServer.Player(server,id);
@@ -142,9 +215,11 @@ public final class JudgmentRegistrationServer {
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
         if(age-awakened<45||RangedPlayerSessions.ready(p).isEmpty()||!learned.equals(STARTERS))return false;
+        if(first&&!paidContact(p))return false;
         if(!first){
             var prior=com.google.gson.JsonParser.parseString(Files.readString(world.getParent().resolve("first.json"))).getAsJsonObject();
-            for(String field:List.of("run","source","receipt","owner")){
+            verifyProgress(p,UUID.fromString(prior.get("victim").getAsString()));
+            for(String field:List.of("run","source","receipt","owner","victim","outcome")){
                 Object value=switch(field){case "run"->RUN;case "source"->System.getProperty("huntersgates.associationSource");default->report.get(field);};
                 require(prior.get(field).getAsString().equals(value.toString()),"Original "+field+" retained");
             }

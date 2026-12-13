@@ -192,7 +192,66 @@ def inspect_players(root, reference):
             "launch_verified": False}
 
 
-def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False):
+CLAIMS = "data/sololeveling_vessel_claims.dat"
+# Pinned SLR 1.3.3 storage. Shadow uses the original Ruler identifier.
+# Scope is a closed player-only fixture. Unknown or NPC-owned claims require
+# a separate owner audit and must never be inferred from a legacy JOB number.
+VESSELS = {
+    ("ruler", "ashborn", 1): "ruler:ashborn",
+    ("monarch", "sillad", 3): "monarch:sillad",
+    ("monarch", "rakan", 9): "monarch:rakan",
+    ("monarch", "antares", 10): "monarch:antares",
+    **{("monarch", "huntersgates:"+name, 1000): "vessel:huntersgates:"+name
+       for name in ("soul_warden", "plague", "iron_body", "creation", "void")},
+}
+
+
+def inspect_claims(root, reference):
+    names = reference["files"]
+    require(CLAIMS in names, "Missing original native claim checkpoint")
+    for name in (*names, *reference["directories"]):
+        if name.casefold().startswith(CLAIMS[:-4]):
+            require(name in (CLAIMS, CLAIMS+"_old") and name in names, "Ambiguous claim checkpoint")
+    def ledger(name):
+        data = checkpoint(root, name, 16*MIB)
+        rows = tag(data, "Claims", 9)
+        require(set(data) == {"Claims"} and len(rows) <= len(VESSELS), "Unsupported claim inventory")
+        claims = {}
+        for row in rows:
+            require(row.kind == 10 and set(row.value) == {"Key", "Owner"}, "Unsupported claim entry")
+            words = tag(row.value, "Owner", 11)
+            require(len(words) == 4 and any(words), "Missing claim owner")
+            owner = str(uuid.UUID(bytes=struct.pack(">4i", *words)))
+            key = tag(row.value, "Key", 8)
+            require(key in VESSELS.values() and key not in claims and owner not in claims.values(),
+                    "Unknown, duplicate or multiple native claims in single-holder audit")
+            claims[key] = owner
+        return claims
+    observed = ledger(CLAIMS)
+    if CLAIMS+"_old" in names:
+        ledger(CLAIMS+"_old")  # Different generation. Never combine owners across saves.
+    expected = {}
+    for name in sorted(names):
+        if not (name.startswith("playerdata/") and name.endswith(".dat")):
+            continue
+        data = read_nbt(root / name, limit=32*MIB)
+        owner, _ = player_record(data)
+        require(name == "playerdata/"+owner+".dat", "Current player path does not match")
+        state = tag(tag(data, "neoforge:attachments", 10), "sololeveling:player_variables", 10)
+        identity = (tag(state, "vesselType", 8), tag(state, "vesselIdentity", 8), tag(state, "JOB", 6))
+        if identity == ("", "", 0):
+            continue
+        key = VESSELS.get(identity)
+        require(key is not None, "Unsupported or inconsistent native Vessel identity")
+        require(key not in expected, "Multiple current holders in single-holder audit")
+        require(observed.get(key) == owner, "Saved Vessel lacks its exact current native claim")
+        expected[key] = owner
+    require(expected == observed, "Unmatched claim requires an independent owner audit")
+    return {"schema": 1, "scope": "current player-only single-holder records",
+            "matched_claims": len(expected), "native_reopen_verified": False}
+
+
+def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False, vessel_claims=False):
     roots = [directory(path) for path in (source, archive, rollback)]
     source, archive, rollback = roots
     for i, root in enumerate(roots):
@@ -211,8 +270,10 @@ def check(source, archive, rollback, source_profile, manifest_sha256, *, player_
             for name in reference["files"]:
                 independent_file(root / name)
         observed = headers(archive / "world", reference, source_profile)
-        if player_checkpoints:
+        if player_checkpoints or vessel_claims:
             observed["player_checkpoints"] = inspect_players(archive / "world", reference)
+        if vessel_claims:
+            observed["vessel_claims"] = inspect_claims(archive / "world", reference)
         require(pinned(archive, manifest_sha256) == reference
                 and backup.describe(rollback) == reference
                 and backup.describe(source, source=True) == reference, "Changed during inspection")
@@ -237,6 +298,8 @@ def main():
         parser.add_argument(name)
     parser.add_argument("--player-checkpoints", action="store_true",
                         help="Also inspect bounded native pre-adoption profiles, previous saves and paired owner data")
+    parser.add_argument("--vessel-claims", action="store_true",
+                        help="Also compare current player-only single-holder identities with native claims. Includes player checks.")
     args = parser.parse_args()
     try:
         result = check(**vars(args))

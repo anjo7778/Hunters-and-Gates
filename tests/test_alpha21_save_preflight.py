@@ -84,11 +84,12 @@ def fixture(path):
     (path / "empty").mkdir()
 
 
-def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False):
+def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=("", "", 0)):
     native = b"".join(field(6, name, struct.pack(">d", xp if name == "Xp" else 40.0))
                       for name in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength",
                                    "Intelligence", "Vitality", "Durability", "perception", "Mana", "MP"))
-    native += field(8, "vesselIdentity", text(""))
+    native += field(8, "vesselType", text(vessel[0])) + field(8, "vesselIdentity", text(vessel[1]))
+    native += field(6, "JOB", struct.pack(">d", vessel[2]))
     item = field(1, "Slot", b"\0") + field(8, "id", text("minecraft:bread")) + number("count", 1) + b"\0"
     count = 2 if duplicates else 1
     return (number("DataVersion", 3955) + field(11, "UUID", struct.pack(">i", 4) + uuid.UUID(actor).bytes)
@@ -138,6 +139,61 @@ class Preservation(unittest.TestCase):
         self.assertEqual({"schema": 1, "primary": 1, "previous": 1,
                           "integrated_pair_checked": True, "launch_verified": False}, report["player_checkpoints"])
         self.assertFalse(report["migration_authorized"])
+
+    def claim_records(self, *entries):
+        rows = b"".join(field(8, "Key", text(key)) + field(11, "Owner", struct.pack(">i", 4)
+                         + uuid.UUID(owner).bytes) + b"\0" for key, owner in entries)
+        return saved(field(9, "Claims", struct.pack(">Bi", 10, len(entries)) + rows))
+
+    def test_vessel_claims_use_current_files_and_the_original_native_owner(self):
+        chosen = player_fields(vessel=("ruler", "ashborn", 1))
+        self.strict_fixture(chosen)
+        (self.source / PLAYER).write_bytes(nbt(chosen))
+        (self.source / preflight.CLAIMS).write_bytes(self.claim_records(("ruler:ashborn", ACTOR)))
+        (self.source / (preflight.CLAIMS+"_old")).write_bytes(self.claim_records())
+        self.rehearse()
+        result = self.cli("--vessel-claims")
+        self.assertEqual(0, result.returncode, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(1, report["vessel_claims"]["matched_claims"])
+        self.assertTrue(report["player_checkpoints"]["integrated_pair_checked"])
+        for flag in preflight.REFUSALS:
+            self.assertFalse(report[flag])
+
+    def test_released_native_owner_remains_released_even_with_matching_backup(self):
+        chosen = player_fields(vessel=("monarch", "huntersgates:soul_warden", 1000))
+        self.strict_fixture(chosen)
+        (self.source / PLAYER).write_bytes(nbt(chosen))
+        (self.source / preflight.CLAIMS).write_bytes(self.claim_records())
+        (self.source / (preflight.CLAIMS+"_old")).write_bytes(
+            self.claim_records(("vessel:huntersgates:soul_warden", ACTOR)))
+        self.rehearse()
+        self.assertEqual(0, self.cli("--player-checkpoints").returncode)
+        self.assertIn("lacks its exact current native claim", self.cli("--vessel-claims").stderr)
+        self.assertEqual(self.pin, backup.digest(self.manifest)["sha256"])
+        self.assertEqual(self.claim_records(), (self.source / preflight.CLAIMS).read_bytes())
+
+    def test_current_claim_inventory_rejects_substitution_and_ambiguous_records(self):
+        claim = self.source / preflight.CLAIMS
+        player = self.source / PLAYER
+        other = str(uuid.uuid4())
+        proxy = {"files": {preflight.CLAIMS: {}, PLAYER: {}}, "directories": []}
+        self.assertEqual(9, len(preflight.VESSELS))
+        for identity, key in preflight.VESSELS.items():
+            player.write_bytes(nbt(player_fields(vessel=identity)))
+            claim.write_bytes(self.claim_records((key, ACTOR)))
+            self.assertEqual(1, preflight.inspect_claims(self.source, proxy)["matched_claims"])
+            for rows in ((), ((key, other),), ((key, ACTOR), (key, ACTOR)), ((key, ACTOR), (key, other)),
+                         ((key, ACTOR), ("monarch:sillad", ACTOR)), (("unknown", ACTOR),),
+                         ((key, str(uuid.UUID(int=0))),)):
+                claim.write_bytes(self.claim_records(*rows))
+                with self.assertRaises(ValueError):
+                    preflight.inspect_claims(self.source, proxy)
+        claim.write_bytes(self.claim_records(("monarch:sillad", ACTOR)))
+        for vessel in (("", "", 0), ("monarch", "sillad", 9), ("monarch", "", 3), ("ruler", "sillad", 3)):
+            player.write_bytes(nbt(player_fields(vessel=vessel)))
+            with self.assertRaises(ValueError):
+                preflight.inspect_claims(self.source, proxy)
 
     def test_matching_file_hashes_cannot_hide_divergent_integrated_xp(self):
         self.strict_fixture(player_fields(xp=1))

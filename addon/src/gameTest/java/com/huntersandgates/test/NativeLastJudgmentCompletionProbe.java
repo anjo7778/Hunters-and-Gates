@@ -71,6 +71,8 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     private int gravityNativeTick;
     private int age,step,stepAt,gravityAt=-1,lastCastAt=-20,casts;
     private int failedCastObservations,nextCastObservation;
+    private int missingBodyTicks,blockedSightTicks,clockWaitTicks,unknownRootTicks,admissionRefusals;
+    private String lastRoot="none";
     private long gesture,paidMana;
     private boolean closed,completed,fullOutput;
 
@@ -135,6 +137,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         if(record!=null&&record.completed())return verifyComplete(record);
         h.assertTrue(stage==AuthorityLedger.Stage.PARTIAL,"Achievements cannot skip native victory and saved completion");
         if(targets.isEmpty()){
+            missingBodyTicks++;
             // Production waits at least one native tick after the exact death.
             // Its pending original witness is deliberately private to that owner.
             h.assertTrue(!instance.completed()||record!=null&&record.portfolioReady(),
@@ -143,7 +146,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         var target=step==3&&gravityTarget!=null&&targets.stream().anyMatch(body->body==gravityTarget)
                 ?gravityTarget:chooseTarget(targets);face(target);
         if(step!=3&&f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24)moveToward(anchor,target);
-        if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){moveToward(target.position(),target);return false;}
+        if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){blockedSightTicks++;moveToward(target.position(),target);return false;}
         focus(target);
         // Gate coordination needs two different original hostiles. Perform it
         // before the one-target territorial follow-up: the original native
@@ -175,7 +178,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
                 // canonical roots before paying for this finite deployment;
                 // repeated Bone-only Gates can kill its required opponents.
                 if(net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",GASTER)>0
-                        ||net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",BONES)>0)return false;
+                        ||net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",BONES)>0){clockWaitTicks++;return false;}
                 cast(GATE);return false;
             }
             if(gateSource==null)gateSource=source.source();
@@ -327,12 +330,13 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
 
     private boolean cast(String root){
         if(age-lastCastAt<8)return false;
+        lastRoot=root;
         int beforeClock=net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",root);
-        if(beforeClock>0)return false;
-        var ability=PowerCatalog.get().abilities().get(root);if(ability==null||!HunterSkills.hasLearned(f.player,ability.name()))return false;
+        if(beforeClock>0){clockWaitTicks++;return false;}
+        var ability=PowerCatalog.get().abilities().get(root);if(ability==null||!HunterSkills.hasLearned(f.player,ability.name())){unknownRootTicks++;return false;}
         var receipts=new ArrayList<NativeCastCommits.Receipt>();double before=HunterMana.current(f.player);
         var watch=NativeCastCommits.observe(f.player,1,()->!closed,receipts::add).orElseThrow();
-        boolean observe=step==5&&failedCastObservations<8&&age>=nextCastObservation;
+        boolean observe=step>=2&&step<=5&&failedCastObservations<8&&age>=nextCastObservation;
         TestHunters.NativeCastFeedback feedback=null;
         if(observe)nextCastObservation=age+200;
         try{
@@ -344,6 +348,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
             if(receipts.isEmpty()||!(after<before))observeFailedCast(root,before,after,beforeClock,receipts.size(),feedback);
         }
         if(receipts.isEmpty()){
+            admissionRefusals++;
             h.assertTrue(before==HunterMana.current(f.player),"Native admission refusal cannot silently debit or supply a source");
             return false; // Only ordinary native regeneration/cooldowns continue. Never refill or replay.
         }
@@ -358,7 +363,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     private void observeFailedCast(String root,double before,double after,int beforeClock,int receipts,TestHunters.NativeCastFeedback feedback){
         failedCastObservations++;
         var messages=feedback.messages().stream().limit(4).map(text->text.length()>256?text.substring(0,256):text).toList();
-        var row=new LinkedHashMap<String,Object>();row.put("scope","single_original_phase5_input_no_added_retry");
+        var row=new LinkedHashMap<String,Object>();row.put("scope","single_original_phase"+step+"_input_no_added_retry");
         row.put("owner",f.player.getStringUUID());row.put("root",root);row.put("phase",step);row.put("ticks",age);
         row.put("native_tick",f.player.server.getTickCount());row.put("successful_casts",casts);row.put("receipts",receipts);
         row.put("position",f.player.position().toString());row.put("look",f.player.getLookAngle().toString());
@@ -428,9 +433,18 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         try(var stream=Files.newInputStream(path)){return NbtIo.readCompressed(stream,NbtAccounter.create(64L*1024*1024));}
     }
     private static boolean has(JudgmentCompletion record,JudgmentCompletion.Mechanic kind){return record!=null&&record.achievements().containsKey(kind);}
-    private void next(){step++;stepAt=age;}
+    private void next(){
+        step++;stepAt=age;
+        // Per-mechanic observation only. Keep all combat clocks, paid evidence and attempts.
+        failedCastObservations=nextCastObservation=0;
+        missingBodyTicks=blockedSightTicks=clockWaitTicks=unknownRootTicks=admissionRefusals=0;
+        lastRoot="none";
+    }
     private String diagnostic(){return "phase="+step+", ticks="+age+", casts="+casts+", positiveHits="+paid.size()
-            +", originalBodies="+originalBodies.size()+", mana="+HunterMana.current(f.player)+", progress="+RangedCompletionAchievements.status(f.player);}
+            +", originalBodies="+originalBodies.size()+", mana="+HunterMana.current(f.player)
+            +", position="+f.player.position()+", lastRoot="+lastRoot+", missingBodyTicks="+missingBodyTicks
+            +", blockedSightTicks="+blockedSightTicks+", clockWaitTicks="+clockWaitTicks
+            +", unknownRootTicks="+unknownRootTicks+", refused="+admissionRefusals+", progress="+RangedCompletionAchievements.status(f.player);}
     /** A following mechanism probe may observe the same earned actor without
      * removing its native gate, restoring preferences or closing its fixture. */
     void finishObservation(){

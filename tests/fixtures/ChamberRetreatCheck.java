@@ -17,6 +17,16 @@ public final class ChamberRetreatCheck {
         require(!ChamberRetreat.urgentBasic(1,66.5,true,true,325));
         require(!ChamberRetreat.urgentBasic(1,66.5,true,true,Double.NaN));
         require(!ChamberRetreat.urgentBasic(0,66.5,true,true,1));
+        require(ChamberRetreat.cornered(1.3430407,66.5,true,4.997537204,250,440));
+        require(ChamberRetreat.cornered(5,66.5,true,9,439,440));
+        require(!ChamberRetreat.cornered(7,66.5,true,4,250,440));
+        require(!ChamberRetreat.cornered(1,66.5,false,4,250,440));
+        require(!ChamberRetreat.cornered(1,66.5,true,9.01,250,440));
+        require(!ChamberRetreat.cornered(1,66.5,true,4,440,440));
+        require(!ChamberRetreat.cornered(1,66.5,true,4,-1,440));
+        require(!ChamberRetreat.cornered(1,66.5,true,4,Double.NaN,440));
+        require(!ChamberRetreat.cornered(1,66.5,true,Double.NaN,250,440));
+        require(!ChamberRetreat.cornered(0,66.5,true,4,250,440));
         var respite=new ChamberRetreat.BasicRespite();
         // e4b3ef062, final available balance and first real input times
         for(int now:new int[]{2792,2808,2820,2832,2844,2856,2868,2880})

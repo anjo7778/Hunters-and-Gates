@@ -671,7 +671,13 @@ public final class NativeSansRangedJourneyServer {
             // ordinary ineligible/cooling paths retain their free fallback.
             var area=domainBudget(p,nearest);
             boolean recoveryPause=classProjectile(p,target,mobs,nearest);
-            boolean resting=basicRespite.hold(ticks,area.learned(),HunterMana.current(p),
+            boolean ranged=target instanceof net.minecraft.world.entity.monster.RangedAttackMob;
+            boolean attacking=target.getTarget()==p;
+            double distanceSquared=p.distanceToSqr(target);
+            boolean cornered=!ranged && area.learned() && ChamberRetreat.cornered(p.getHealth(),p.getMaxHealth(),
+                    attacking,distanceSquared,HunterMana.current(p),area.nativeQuote());
+            boolean urgent=cornered||ChamberRetreat.urgentBasic(p.getHealth(),p.getMaxHealth(),ranged,attacking,distanceSquared);
+            boolean resting=!urgent&&basicRespite.hold(ticks,area.learned(),HunterMana.current(p),
                     HunterMana.maximum(p),area.nativeQuote(),target.getHealth());
             // The 2f3764001 witness waited at 1.31/66.5 HP instead of
             // attempting a basic. Keep every area reserve and paid input check.
@@ -680,14 +686,13 @@ public final class NativeSansRangedJourneyServer {
                         "native_tick",s.server.getTickCount(),"mana",HunterMana.current(p),
                         "native_quote",area.nativeQuote(),"native_refresh_remaining",
                         CooldownManager.getRemainingTicks(p,"mana_refresh"),"held_inputs",++heldLowMana));
-            }else if(ChamberRetreat.urgentBasic(p.getHealth(),p.getMaxHealth(),
-                    target instanceof net.minecraft.world.entity.monster.RangedAttackMob,
-                    target.getTarget()==p,p.distanceToSqr(target))){
+            }else if(urgent){
                 int count=basicInputs.size();
                 nativeBasic(p,target,mobs);
                 if(basicInputs.size()>count)s.report.put("native_job_last_critical_basic",Map.of(
                         "native_tick",s.server.getTickCount(),"hp",p.getHealth(),"max_hp",p.getMaxHealth(),
-                        "target",target.getStringUUID(),"paid_wait",recoveryPause));
+                        "target",target.getStringUUID(),"paid_wait",recoveryPause,
+                        "cornered",cornered,"distance_squared",distanceSquared));
             }else if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
                     s.report.get("native_job_last_paid_input_recovery_pause"));
             else if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);

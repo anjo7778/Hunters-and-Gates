@@ -12,6 +12,14 @@ final class ChamberRetreat {
         return Double.isFinite(hp)&&Double.isFinite(max)&&max>0&&hp>0&&hp<=max*.20
                 && archer&&attacking&&distanceSquared>=0&&distanceSquared<=18*18;
     }
+    /** Native Job replay 16665183889. Do not wait for an unaffordable
+     * control cast while a visible melee attacker is already in reach.
+     * The ordinary learned basic still has its own ray, spacing and timers. */
+    static boolean cornered(double hp,double max,boolean attacking,double distanceSquared,double mana,int quote) {
+        return Double.isFinite(hp)&&Double.isFinite(max)&&hp>0&&max>0&&hp<=max*.10
+                && attacking&&distanceSquared>=0&&distanceSquared<=9
+                && mana>=0&&mana<quote;
+    }
     /** Pilot input pacing only. On e4b3ef062 every one of the last
      * 69 gaps was shorter than the native 40-tick mana refresh delay.
      * Withhold basics for one bounded recovery opportunity. Re-arm after

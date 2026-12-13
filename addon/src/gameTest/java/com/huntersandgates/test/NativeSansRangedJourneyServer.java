@@ -565,7 +565,7 @@ public final class NativeSansRangedJourneyServer {
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
         final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;BlockPos walkingGate;int walkingPlannedAt;boolean walkingForward;
         Vec3 ordinaryEntry,corridorForward;
-        BlockPos firstOpening;int openedAt;
+        BlockPos firstOpening;int openedAt,lastOpeningPressure;boolean leftOpening;
         boolean guardCover;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
@@ -854,9 +854,22 @@ public final class NativeSansRangedJourneyServer {
             // Fight the visible front rank from the first real opening.
             // Previous runs abandoned it while fresh guards were still
             // pouring through. Do not read any hidden body or future route.
-            boolean atOpening=visibleBoss==null&&firstOpening!=null&&firstOpening.equals(openedGateColumn)
-                    &&p.level().dimension().equals(openedGateWorld)&&ticks-openedAt<750
-                    &&HunterMana.current(p)>6500&&p.position().subtract(firstOpening.getCenter()).dot(corridorForward)<12;
+            boolean atOpening=!leftOpening&&visibleBoss==null&&firstOpening!=null&&firstOpening.equals(openedGateColumn)
+                    &&p.level().dimension().equals(openedGateWorld)&&p.position().subtract(firstOpening.getCenter()).dot(corridorForward)<12;
+            if(atOpening){
+                // An elapsed timer alone sent the actor straight into a live
+                // volley. Wait for a gap in the visible front rank, then
+                // commit once. The original overall quest deadline still runs.
+                boolean pressure=p.hasLineOfSight(target)&&p.distanceToSqr(target)<=12*12;
+                if(pressure)lastOpeningPressure=ticks;
+                int quiet=ticks-Math.max(openedAt,lastOpeningPressure);
+                if(quiet>=30||HunterMana.current(p)<=4500||ticks-openedAt>=1400){
+                    leftOpening=true;atOpening=false;
+                    s.report.put("native_job_leave_opening",Map.of("native_tick",s.server.getTickCount(),
+                            "quiet_ticks",quiet,"elapsed",ticks-openedAt,"visible_pressure",pressure,
+                            "hp",p.getHealth(),"mana",HunterMana.current(p),"position",p.position()));
+                }
+            }
             // Walk into sight first. A brief occlusion behind a bar should
             // not cause a long blink into an unobserved crowd. Retreat and
             // fire normally whenever the front rank becomes visible.
@@ -865,7 +878,10 @@ public final class NativeSansRangedJourneyServer {
                     "observed_opening",firstOpening.toShortString(),"position",p.position(),"mana",HunterMana.current(p),
                     "hp",p.getHealth(),"elapsed",ticks-openedAt,"paid_damage",paidDamage));
             if(precisionPassageInput(p,mobs,visibleBoss==null&&!atOpening))return;
-            move(p,target,false,visibleBoss==null&&!guardCover);
+            // A one-tick occlusion isn't a safe passage. Keep the real
+            // cover position until sight returns or the gap is confirmed.
+            if(atOpening&&!p.hasLineOfSight(target)&&settlingPaidEvasion(p)==null)return;
+            move(p,target,false,visibleBoss==null&&!atOpening);
             if(breaking!=null){
                 // Ordinary scripted player choice: keep the real mining
                 // interaction while requesting legal paid defensive gravity.
@@ -1068,7 +1084,10 @@ public final class NativeSansRangedJourneyServer {
                     // manufacturing a clearance to a nonexistent target.
                     double space=seen.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(-1);
                     if(!seen.isEmpty()&&space<16)continue;
-                    double score=64*forward+(seen.isEmpty()?0:Math.min(space,64));
+                    // Don't choose a landing ringed by archers solely
+                    // because the closest melee guard is four blocks away.
+                    long exposed=seen.stream().filter(m->m.position().distanceToSqr(at)<100).count();
+                    double score=64*forward+(seen.isEmpty()?0:Math.min(space,64))-12*exposed;
                     if(score>best){best=score;chosen=heading;clearance=space;}
                 }
             }

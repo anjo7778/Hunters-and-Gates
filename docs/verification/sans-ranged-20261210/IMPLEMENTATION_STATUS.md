@@ -2028,3 +2028,6 @@ At cca607a the Standard paid AIM appeared on the Epic Fight owner at 3.14 ticks,
 
 
 At 4476051 the scripted actor blinked past the first gate at tick 1940 seven ticks after opening it, then was surrounded by 34 visible guards before reaching the reserve. Preserve original artifact 16646580012 SHA256 81631e629bc08735718893c7b7aacccbda441f1342458277feb894ee94aafb5b. Walk into sight first, keep the opening for the same limited engagement even when only one guard is visible, and prefer a normal retreat toward observed cover only when clearance does not shrink. No extra time, altered payment, movement, level, combat or custody rule.
+
+
+6c9f1bd retained job artifact 16647065292 SHA256 ed455efe062d4bb2baa62e7372c5d169fcb574ed92f1b6fb4044d2610cf34a13. At elapsed 749 actor had 53 HP and 6890 mana at cover. At tick 2201 actor had 11.9 HP in the passage. Check for an observed gap before committing once, prefer precision landings away from visible groups. Same quest deadline, mana prices, clocks and custody.

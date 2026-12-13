@@ -682,9 +682,26 @@ public final class RenderedAlpha1SettlementSmoke {
     }
 
     private void visit(String label,java.util.function.Supplier<InfrastructurePlan.Facility> facility) {
-        serverAction("relocate observation to "+label,p->relocate(p,facility.get().entrance(),facility.get().facing().getOpposite().toYRot(),label));
+        serverAwait("relocate observation to "+label,()->observedLanding(facility.get()),p->{
+            relocate(p,facility.get().entrance(),facility.get().facing().getOpposite().toYRot(),label);
+            return true;
+        });
         serverAwait(label+" genuine service ready",p->ready(p,facility.get()));
         waitFor(label+" client synchronized",()->clientBlockReady(facility.get().terminal(),"minecraft:lectern"));
+    }
+    // The seed-9 workshop entrance is already within the shop's render radius.
+    // A synchronous server chunk request alone cannot establish client footing.
+    // Wait inside the existing relocation deadline. Distant hubs must still
+    // stream normally from their own observation positions.
+    private boolean observedLanding(InfrastructurePlan.Facility destination) {
+        if(destination.kind()!=FacilityKind.WORKSHOP)return true;
+        var feet=destination.entrance();
+        if(!joined()||!mc.level.hasChunkAt(feet))return false;
+        var floor=feet.below();
+        return mc.level.getBlockState(floor).isFaceSturdy(mc.level,floor,Direction.UP)
+                &&mc.level.getBlockState(feet).getCollisionShape(mc.level,feet).isEmpty()
+                &&mc.level.getBlockState(feet.above()).getCollisionShape(mc.level,feet.above()).isEmpty()
+                &&mc.level.getFluidState(feet).isEmpty()&&mc.level.getFluidState(feet.above()).isEmpty();
     }
     private void walkTo(String label,java.util.function.Supplier<BlockPos> target) {
         class Walk implements BooleanSupplier {
@@ -1006,9 +1023,13 @@ public final class RenderedAlpha1SettlementSmoke {
     private void waitTicks(String name,int count){int[] until={0};steps.add(new Step(name,()->until[0]=ticks+count,()->ticks>=until[0]));}
     private void serverAction(String name,Consumer<ServerPlayer> action){serverAwait(name,p->{action.accept(p);return true;});}
     private void serverAwait(String name,Function<ServerPlayer,Boolean> condition){
+        serverAwait(name,()->true,condition);
+    }
+    private void serverAwait(String name,BooleanSupplier beforeSubmit,Function<ServerPlayer,Boolean> condition){
         class Poll implements BooleanSupplier {
             CompletableFuture<Boolean> pending;
             @Override public boolean getAsBoolean(){
+                if(pending==null&&!beforeSubmit.getAsBoolean())return false;
                 if(pending==null){var server=mc.getSingleplayerServer();check(server!=null,"Native server absent: "+name);
                     pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null&&player.isAlive(),"Actual live player absent: "+name);return condition.apply(player);});return false;}
                 if(!pending.isDone())return false;boolean result=pending.join();pending=null;return result;

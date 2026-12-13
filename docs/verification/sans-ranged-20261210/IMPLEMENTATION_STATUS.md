@@ -2079,3 +2079,6 @@ Preserve 72b1748 failure 16657576099. Original native playerdata has the Ranger 
 
 
 7368e10 server checks passed. Preserve 16659269897. Titan registered NO_TARGET on its actual paid request path. Keep the controlled NoAI visual-only husk at its visible spawn position and verify it before input. Do not change live mastery opponents or player physics. Association recorded actual aerial payment and motion, missed the airborne frame, then hit the native observer bound. Publish the actual paid move on the server tick for capture and fail on missing frame before the bounded sample buffers fill. No changed deadlines, no new retries or production changes.
+
+
+d566066 retained 16661271675. Fresh registration, original client controls, paid dodge, recovery, exact reopen and earned Intermediate passed. Titan and utility also passed. Separate Standard had one visible aiming frame across 347 and 374 ms stalls. Defer PNG compression only after synchronous original frame capture until firing readback or a bounded fallback. Coalesce intermediate disk writes only, retaining actual samples and all terminal results. No source timing, animation duration, resolution, quality, input, payment or proof relaxation. Shared campaign gates remain.

@@ -45,6 +45,11 @@ public final class SansRangedClientProof {
     private final Map<String,Object> evidence=new LinkedHashMap<>(),captures=new LinkedHashMap<>();
     private final List<String> checks=new ArrayList<>();
     private final Set<String> pendingCaptures=new HashSet<>();
+    // A single paid charge can produce both a HUD and a skull screenshot.
+    // Keep the real readbacks, but keep PNG compression off the CPU until
+    // the firing frame has been read. The renderer never waits on this latch.
+    private final CountDownLatch beamRead=new CountDownLatch(1);
+    private long lastProgressWrite;
     private final ThreadPoolExecutor imageIo=new ThreadPoolExecutor(1,1,0,TimeUnit.SECONDS,new ArrayBlockingQueue<>(9),
             Thread.ofPlatform().daemon(true).name("HG-SansProofPng-",0).factory(),new ThreadPoolExecutor.AbortPolicy());
     private final List<Map<String,Object>> observedGasterFrames=new ArrayList<>();
@@ -965,9 +970,15 @@ public final class SansRangedClientProof {
         metadata.put("file",file.getFileName().toString());metadata.put("source",source);metadata.put("client_tick",ticks);metadata.put("render_frame",frames);
         metadata.put("framebuffer_readback_nanos",System.nanoTime()-readStarted);metadata.put("capture_io","BOUNDED_ASYNC_PNG");
         pendingCaptures.add(name);
+        if(name.equals("gaster-firing"))beamRead.countDown();
         try{imageIo.execute(()->{
             long writeStarted=System.nanoTime();
             try(bitmap){
+                if(name.equals("gaster-charging")||name.equals("hud-combat")){
+                    long queued=System.nanoTime();
+                    beamRead.await(2,TimeUnit.SECONDS);
+                    metadata.put("png_queue_wait_nanos",System.nanoTime()-queued);
+                }
                 bitmap.writeToFile(file);metadata.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
                 metadata.put("png_write_nanos",System.nanoTime()-writeStarted);
                 mc.execute(()->{pendingCaptures.remove(name);if(finished)return;if(name.equals(capture)){capture=null;capturePhase=null;}captures.put(name,metadata);report("running",null);});
@@ -975,6 +986,13 @@ public final class SansRangedClientProof {
         });}catch(RuntimeException failure){pendingCaptures.remove(name);bitmap.close();throw failure;}
     }
     private void report(String status,Throwable failure){
+        // Coalesce only intermediate disk writes while real physical actions
+        // are in flight. All input, motion, timing and capture evidence stays
+        // in memory and every success or failure is flushed immediately.
+        long now=System.nanoTime();
+        if(status.equals("running")&&(watchAerialFrames||watchGasterFrames&&beamRead.getCount()!=0)
+                &&now-lastProgressWrite<250_000_000L)return;
+        lastProgressWrite=now;
         evidence.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
         evidence.put("native_aerial_serializer_samples",List.copyOf(nativeAerialSamples));
         try{
@@ -985,6 +1003,7 @@ public final class SansRangedClientProof {
     }
     private void fail(Throwable failure){
         if(finished)return;
+        beamRead.countDown();
         try{
             var state=new LinkedHashMap<String,Object>();
             state.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());state.put("title",mc.screen==null?"":mc.screen.getTitle().getString());

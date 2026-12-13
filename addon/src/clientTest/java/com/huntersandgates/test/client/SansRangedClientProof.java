@@ -92,7 +92,11 @@ public final class SansRangedClientProof {
     private float aerialHealth;
     private double aerialGroundY;
     private UUID aerialArrow;
-    private boolean watchAerialFrames,jumpHeld;
+    private volatile boolean watchAerialFrames;
+    private boolean jumpHeld;
+    private volatile Throwable aerialFailure;
+    private Map<String,Object> originalArrow;
+    private RangedCombatRuntime.Observation paidObservation;
     private volatile RangedCombatRuntime.MovementObservation aerialMovement;
     private final Queue<Map<String,Object>> aerialReceipts=new ConcurrentLinkedQueue<>();
     private String visualVariant;
@@ -333,6 +337,7 @@ public final class SansRangedClientProof {
             evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
             serializerObserver=this;
             evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid "+(titan?"Titan":"Standard")+" Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/eleven rendered images with original HUD input and paid combat display/reopen on a verified original native copy. "+(titan?"Original controlled Advanced history, not earned Titan mastery. ":"")+"Controlled vanilla visual target and arrow; no earned level, Job/trial, full integration, flight/hover or complete Sans proof.");
+            NeoForge.EVENT_BUS.addListener(this::observeJump);
             NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::beginFrame);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
@@ -618,6 +623,11 @@ public final class SansRangedClientProof {
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p))return false;
             var at=p.position().add(0,0,6);var target=EntityType.HUSK.create(p.serverLevel());require(target!=null,"Vanilla visual target required");target.setPos(at);target.setNoAi(true);
+            // This visual-only body may spawn over an open edge of the arena.
+            // Keep it in the original sight line without changing the player,
+            // real mastery opponent, world blocks, targeting or native damage.
+            target.setNoGravity(true);target.setPersistenceRequired();
+            evidence.put("visual_spawn",at);
             require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
             require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());
             return true;
@@ -632,6 +642,11 @@ public final class SansRangedClientProof {
         server("arm original receipt after actual scene readiness",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("gaster_blaster")),"Original learned native root must still be available after actual frame readiness");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p)||FamilyConstructs.count(p)!=0)return false;
+            var visual=p.serverLevel().getEntity(UUID.fromString((String)evidence.get("controlled_visual_target")));
+            require(visual!=null&&visual.isAlive()&&p.hasLineOfSight(visual)
+                    &&visual.position().distanceToSqr((Vec3)evidence.get("visual_spawn"))<.0001,
+                    "Actual original visual target must still be present and visible at input");
+            evidence.put("visual_at_input",visual.position());
             before=sample(p);evidence.put("before_input",before);
             subscription=NativeCastCommits.observe(p,200,r->{
                 require(r.abilityId().equals("gaster_blaster")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,"Actual original learned player-mana Gaster receipt required");
@@ -734,27 +749,18 @@ public final class SansRangedClientProof {
             watchAerialFrames=true;jumpHeld=true;input.down("space");evidence.put("aerial_jump_press_client_tick",ticks);
         });
         server("observe actual native jump arrow and paid aerial movement",p->{
-            if(aerialArrow==null){
-                if(p.onGround()||p.getY()<=aerialGroundY+.05)return false;
-                require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,"Physical jump must preserve normal native damage/gravity/collision");
-                var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,p.serverLevel());
-                arrow.setPos(p.getEyePosition().add(0,0,5));arrow.setDeltaMovement(0,0,-1.25);arrow.setBaseDamage(2);
-                require(p.serverLevel().hasChunkAt(arrow.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),arrow,arrow.getBoundingBox())&&p.hasLineOfSight(arrow),"Actual approaching arrow must originate in visible loaded native air");
-                require(p.serverLevel().addFreshEntity(arrow),"Original normally ticking native arrow registration required");aerialArrow=arrow.getUUID();
-                evidence.put("aerial_original_arrow",Map.of("uuid",aerialArrow,"position",arrow.position(),"velocity",arrow.getDeltaMovement(),"gravity",arrow.getGravity(),"no_gravity",arrow.isNoGravity(),"native_tick",p.server.getTickCount()));
-            }
-            var observation=RangedCombatRuntime.current(p).orElseThrow().observation();evidence.put("aerial_latest_native_observation",observation);
-            var moved=observation.lastMovement();if(moved==null||!moved.originalThreatSources().contains(aerialArrow))return false;
-            require(moved.kind().equals("AERIAL_STEP")&&moved.result().equals("CURRENT")&&moved.moved(),"Actual paid native aerial movement, not a ground step or teleport, must complete");
-            require(moved.origin().y==moved.destination().y&&moved.positionAfter().distanceToSqr(moved.destination())<.0001
-                    &&moved.origin().distanceToSqr(moved.positionAfter())>.0025,"Actual native movement must be a completed horizontal displacement");
-            var motion=moved.motionBefore();var actual=moved.motionAfter();
-            require(!motion.grounded()&&!actual.grounded()&&!motion.noGravity()&&!actual.noGravity()&&!motion.noPhysics()&&!actual.noPhysics()&&!motion.invulnerable()&&!actual.invulnerable()
-                    &&motion.gravity()>0&&motion.gravity()==actual.gravity()&&motion.velocity().equals(actual.velocity()),"Original native motion/gravity must survive the paid move unchanged");
-            require(aerialReceipts.size()==1&&p.getHealth()==aerialHealth,"One real receipt and unchanged actual native HP required");
-            evidence.put("aerial_movement",moved);evidence.put("aerial_receipts",List.copyOf(aerialReceipts));aerialMovement=moved;return true;
+            if(aerialFailure!=null)throw new IllegalStateException("Native jump observation failed",aerialFailure);
+            var moved=aerialMovement;if(moved==null)return false;
+            evidence.put("aerial_original_arrow",originalArrow);
+            evidence.put("aerial_latest_native_observation",paidObservation);
+            evidence.put("aerial_movement",moved);evidence.put("aerial_receipts",List.copyOf(aerialReceipts));return true;
         });
-        waitFor("actual paid airborne client frame",()->captures.containsKey("aerial-dodge"));
+        waitFor("actual paid airborne client frame",()->{
+            if(captures.containsKey("aerial-dodge")){watchAerialFrames=false;return true;}
+            require(pendingCaptures.contains("aerial-dodge")||!mc.player.onGround(),
+                    "Original airborne frame missing before landing");
+            return false;
+        });
         waitFor("actual client naturally landed after physical jump",()->!jumpHeld&&mc.player.onGround()&&Math.abs(mc.player.getY()-aerialGroundY)<.001);
         server("actual original native gravity naturally lands the unharmed owner",p->{
             if(!p.onGround()||FamilyConstructs.count(p)!=0)return false;
@@ -836,6 +842,35 @@ public final class SansRangedClientProof {
             require(System.nanoTime()-stepStarted<90_000_000_000L,"Sans client step exceeded ninety seconds: "+current.name());
             if(current.action().getAsBoolean()){checks.add(current.name());current=null;}
         }catch(Throwable failure){fail(failure);}finally{inTick=false;}
+    }
+    // The server can process several real movement ticks between client
+    // polls. Publish the original paid motion immediately for the next draw.
+    private void observeJump(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){
+        if(!watchAerialFrames||aerialMovement!=null||aerialFailure!=null)return;
+        try{
+            var p=event.getServer().getPlayerList().getPlayer(owner);
+            require(p!=null&&p.isAlive()&&p.connection.player==p,"Actual original living listener/body required");
+            if(aerialArrow==null){
+                if(p.onGround()||p.getY()<=aerialGroundY+.05)return;
+                require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,"Physical jump must preserve normal native damage/gravity/collision");
+                var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,p.serverLevel());
+                arrow.setPos(p.getEyePosition().add(0,0,5));arrow.setDeltaMovement(0,0,-1.25);arrow.setBaseDamage(2);
+                require(p.serverLevel().hasChunkAt(arrow.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),arrow,arrow.getBoundingBox())&&p.hasLineOfSight(arrow),"Actual approaching arrow must originate in visible loaded native air");
+                require(p.serverLevel().addFreshEntity(arrow),"Original normally ticking native arrow registration required");aerialArrow=arrow.getUUID();
+                originalArrow=Map.of("uuid",aerialArrow,"position",arrow.position(),"velocity",arrow.getDeltaMovement(),"gravity",arrow.getGravity(),"no_gravity",arrow.isNoGravity(),"native_tick",p.server.getTickCount());
+            }
+            var observation=RangedCombatRuntime.current(p).orElseThrow().observation();
+            var moved=observation.lastMovement();if(moved==null||!moved.originalThreatSources().contains(aerialArrow))return;
+            require(moved.kind().equals("AERIAL_STEP")&&moved.result().equals("CURRENT")&&moved.moved(),"Actual paid native aerial movement, not a ground step or teleport, must complete");
+            require(moved.origin().y==moved.destination().y&&moved.positionAfter().distanceToSqr(moved.destination())<.0001
+                    &&moved.origin().distanceToSqr(moved.positionAfter())>.0025,"Actual native movement must be a completed horizontal displacement");
+            var motion=moved.motionBefore();var actual=moved.motionAfter();
+            require(!motion.grounded()&&!actual.grounded()&&!motion.noGravity()&&!actual.noGravity()&&!motion.noPhysics()&&!actual.noPhysics()&&!motion.invulnerable()&&!actual.invulnerable()
+                    &&motion.gravity()>0&&motion.gravity()==actual.gravity()&&motion.velocity().equals(actual.velocity()),"Original native motion/gravity must survive the paid move unchanged");
+            require(aerialReceipts.size()==1&&p.getHealth()==aerialHealth,"One real receipt and unchanged actual native HP required");
+            paidObservation=observation;
+            aerialMovement=moved;
+        }catch(Throwable failure){aerialFailure=failure;}
     }
     private void beginFrame(RenderFrameEvent.Pre event){actualFrameStarted=System.nanoTime();}
     private void render(RenderFrameEvent.Post event){

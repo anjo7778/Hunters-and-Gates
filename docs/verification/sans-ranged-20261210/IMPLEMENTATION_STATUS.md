@@ -2076,3 +2076,6 @@ Preserve 72b1748 failure 16657576099. Original native playerdata has the Ranger 
 
 
 9366042 CI 49072618382 retained 16659034000, including all original passing Standard, Titan and utility clients. Fresh owner reached paid dodge but the second native writer restored the leading skill sentinel on player tick 325. Native formatter samples on three independent registrations show removal at phase zero and restoration at phase five. Schedule one physical attempt in the same eight-tick window immediately after both original writers. No change to production, raw custody, timing limits or acceptance.
+
+
+7368e10 server checks passed. Preserve 16659269897. Titan registered NO_TARGET on its actual paid request path. Keep the controlled NoAI visual-only husk at its visible spawn position and verify it before input. Do not change live mastery opponents or player physics. Association recorded actual aerial payment and motion, missed the airborne frame, then hit the native observer bound. Publish the actual paid move on the server tick for capture and fail on missing frame before the bounded sample buffers fill. No changed deadlines, no new retries or production changes.

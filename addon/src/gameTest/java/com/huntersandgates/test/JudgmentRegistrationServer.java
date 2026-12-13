@@ -80,7 +80,7 @@ public final class JudgmentRegistrationServer {
         }finally{server.halt(false);}
     }
 
-    private static Zombie target;
+    private static net.minecraft.world.entity.monster.Monster target;
     private static int contactStart;
     private static float health;
     private static NativeCastCommits.Subscription watch;
@@ -174,7 +174,12 @@ public final class JudgmentRegistrationServer {
             require(slot>=0,"Free unarmed hotbar slot required");
             p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(slot));
             p.setXRot(0);p.setYRot(0);body.acknowledge();
-            target=new Zombie(net.minecraft.world.entity.EntityType.ZOMBIE,p.serverLevel());
+            // Two Intermediate blasters can kill an ordinary zombie outright.
+            // A dead target cannot retain a live Karma mark. Observe the same
+            // paid attack against a naturally sturdier hostile during practice.
+            target=PHASE.equals("practice")
+                    ?new net.minecraft.world.entity.monster.Ravager(net.minecraft.world.entity.EntityType.RAVAGER,p.serverLevel())
+                    :new Zombie(net.minecraft.world.entity.EntityType.ZOMBIE,p.serverLevel());
             target.setPos(p.getX(),p.getY(),p.getZ()+11);
             require(p.serverLevel().addFreshEntity(target),"Real hostile joined");
             target.setTarget(p);health=target.getHealth();contactStart=age;
@@ -247,6 +252,8 @@ public final class JudgmentRegistrationServer {
         int n=practice.size()+1;
         var marks=history.getCompound("karma");
         String victim=target.getUUID().toString();
+        require(target.isAlive()&&target.getHealth()>0&&target.getType()==net.minecraft.world.entity.EntityType.RAVAGER,
+                "Practice requires a living target after the native hit, hp="+target.getHealth());
         require(marks.size()==4+n&&marks.hasUUID(victim)&&receipt.equals(marks.getUUID(victim))
                 &&history.size()==(n==8?3:2),"Exactly one new bound mark per paid contact");
         var family=PowerProgression.get(p).orElseThrow().families().get("sans");
@@ -271,7 +278,7 @@ public final class JudgmentRegistrationServer {
                 &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
                 &&!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p),
                 "Live tier and distinct practice events, no God or Manifestation");
-        practice.add(Map.of("age",age,"target",victim,"event",event.toString(),"paid",casts.getFirst().paidAmount(),
+        practice.add(Map.of("before_hp",health,"after_hp",target.getHealth(),"age",age,"target",victim,"event",event.toString(),"paid",casts.getFirst().paidAmount(),
                 "loss",health-target.getHealth(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after"),
                 "tier",q.tier().name()));
         report.put("practice",practice);lastHit=age;

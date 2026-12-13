@@ -223,6 +223,9 @@ def practice_contacts(row, victims, prior_events):
         age = hit["age"]
         require(type(age) is int and 45 <= age <= 2400 and age - prior > (600 if i in (3, 6) else 20)
                 and (i in (0, 3, 6) or age - prior <= 600), "practice spacing")
+        require(all(type(hit[k]) in (float, int) and math.isfinite(hit[k]) for k in ("before_hp", "after_hp", "loss"))
+                and hit["before_hp"] > hit["after_hp"] > 0
+                and math.isclose(hit["before_hp"] - hit["after_hp"], hit["loss"], abs_tol=1e-5), "live paid target")
         require(paid(hit) and hit["tier"] == ("ADVANCED" if i == 7 else "INTERMEDIATE"), "paid tier")
         for key in ("target", "event"):
             value = hit[key]

@@ -101,6 +101,26 @@ class ClientReceipts(unittest.TestCase):
                 association.rotation_contacts(row,[])
             hits[i][k]=old
 
+    def test_later_mastery_requires_all_six_separate_encounters(self):
+        for phase,total,prior,final in [("pressure",16,"EXPERT","MASTER"),("synergy",18,"MASTER","TRANSCENDENT")]:
+            hits=[dict(age=100+i//3*720+i%3*40,cast=fresh(),target=fresh(),
+                       event="" if phase=="synergy" and i%3==0 else fresh(),
+                       root="gaster_blaster" if i%3==1 else "bone_barrage",
+                       capacity="MASTER" if phase=="pressure" and i<total-1 else "MONARCH",
+                       tier=prior if i<total-1 else final,paid=40,mana_before=100,mana_after=60,loss=22)
+                  for i in range(total)]
+            row={phase:hits,"age":hits[-1]["age"]}
+            association.study_contacts(row,phase,set())
+            with self.assertRaises(ValueError):
+                association.study_contacts(row,phase,{hits[-1]["target"]})
+            for i,k,v in [(0,"tier",final),(4,"target",hits[1]["target"]),(3,"age",780),
+                          (1,"event",""),(2,"cast",hits[1]["cast"]),(-1,"capacity","MASTER"),
+                          (5,"loss",0),(7,"paid",0)]:
+                old,hits[i][k]=hits[i][k],v
+                with self.subTest(phase=phase,index=i,key=k),self.assertRaises(ValueError):
+                    association.study_contacts(row,phase,set())
+                hits[i][k]=old
+
     def test_paid_practice(self):
         ticks = [139, 382, 625, 1237, 1480, 1723, 2335, 2578]
         prior, original = fresh(), fresh()

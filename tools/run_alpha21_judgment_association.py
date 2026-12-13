@@ -118,6 +118,8 @@ def verify(dest, expected, run):
             for key in ("eye_source", "eye_victim")
         ), "reused Eye subject or source"
     )
+    require(first["gate_floor"]==dict(loaded_valid=True,blocked_rejected=True,unloaded_rejected=True,
+                                    chunk_loaded_after=False,sentinel_y=-64),"native Gate floor guard")
     # Verify the original Intermediate evidence independently of the last save.
     prior = tag(read_nbt(dest / "reopen-policy.dat"), "data", 10)
     original = [x.value for x in tag(prior, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
@@ -318,32 +320,73 @@ def rotation_contacts(row, used):
     return [h["target"] for h in hits], hits[-1]["event"]
 
 
-def verify_rotation(dest,expected,run):
-    baseline=read(dest/"practice-evidence.json")
+def study_contacts(row,phase,used):
+    require(phase in ("pressure","synergy"),"unknown study")
+    combined = phase=="synergy"
+    hits=row[phase]
+    require(len(hits)==(18 if combined else 16),"all six encounters required")
+    final="TRANSCENDENT" if combined else "MASTER"
+    before="MASTER" if combined else "EXPERT"
+    last=0
+    for i,hit in enumerate(hits):
+        tick=hit["age"]
+        end=i==len(hits)-1
+        require(type(tick) is int and 45<=tick<=4800 and
+                (i==0 or (20<tick-last<=80 if i%3 else tick-last>600)),"six timed encounters")
+        require(paid(hit) and hit["root"]==("gaster_blaster" if i%3==1 else "bone_barrage")
+                and hit["tier"]==(final if end else before)
+                and hit["capacity"]==("MONARCH" if combined or end else "MASTER"), "earned tier and capacity")
+        counted=not combined or i%3!=0
+        require(counted or hit["event"]=="","the synergy opener cannot grant progress")
+        for k in (("target","cast","event") if counted else ("target","cast")):
+            v=hit[k]
+            require(v not in used and str(uuid.UUID(v))==v,"no recycled targets, casts or events")
+            used.add(v)
+        last=tick
+    require(last==row["age"],"exact final contact")
+    return [h["target"] for h in hits],hits[-1]["event"]
+
+
+def verify_rotation(dest,expected,run,phase="rotation"):
+    previous,earned,count={"rotation":("practice","EXPERT",21),"pressure":("rotation","MASTER",37),
+                           "synergy":("pressure","TRANSCENDENT",55)}[phase]
+    baseline=read(dest/(previous+"-evidence.json"))
     require(all(digest(dest / k)==v for k,v in baseline["sha256"].items()),"prior practice bytes")
-    first, reopen, practice, row = [read(dest/(phase+".json")) for phase in ("first","reopen","practice","rotation")]
+    first, reopen, practice, row = [read(dest/(stage+".json")) for stage in ("first","reopen","practice",phase)]
     owner, rec=first["owner"],first["receipt"]
-    require(row["source"]==expected and row["run"]==run and row["stage"]=="rotation"
+    require(row["source"]==expected and row["run"]==run and row["stage"]==phase
             and row["status"]=="passed" and type(row["pid"]) is int and row["pid"]>0
             and row["pid"] not in baseline["processes"] and row["copied_control_rejected"] is True
             and row["unearned_authority_credit"] is False
             and all(row[k]==practice[k] for k in ("receipt","owner","job","level","rank","learned","release_sha256")),
-            "same original player on fifth process")
+            "same original player on new process")
+    if phase=="synergy":
+        require(row["manifestation_learned"] is True,"Master grants Manifestation")
     victims=[first["victim"]]+[h["target"] for h in reopen["reopened_contacts"]+practice["practice"]]
     old_events=[first["outcome"],reopen["earned_milestone"]]+[h["event"] for h in practice["practice"]]
-    targets,event=rotation_contacts(row,victims+old_events+[owner,rec])
-    policy = tag(read_nbt(dest / "rotation-policy.dat"), "data", 10)
+    prior=read(dest/"rotation.json")
+    targets,event=rotation_contacts(prior,victims+old_events+[owner,rec])
+    used=set(victims+old_events+[owner,rec]+targets)
+    used.update(h[k] for h in prior["rotation"] for k in ("cast","event") if h[k])
+    completed={"judgment_contact","judgment_practice","judgment_rotation"}
+    policy = tag(read_nbt(dest / (phase+"-policy.dat")), "data", 10)
     records = [x.value for x in tag(policy, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
     require(ident(policy, "judgment_candidate") == owner and tag(policy, "shared_progression_version", 3) == 1
             and len(records) == 1 and ident(records[0], "judgment_initial") == rec
             and [x.value for x in tag(records[0], "families", 9)] == ["sans"], "rotation owner")
     hist = tag(records[0], "judgment_history", 10)
     groups = {"karma": victims + targets, "mastery_1": [reopen["earned_milestone"]], "mastery_2": [practice["practice"][-1]["event"]], "mastery_3": [event]}
-    require(set(hist) == set(groups), "unexpected rotation history")
+    lessons = {"rotation":(), "pressure":("pressure",), "synergy":("pressure","synergy")}
+    for number,lesson in enumerate(lessons[phase],4):
+        added,final_event=study_contacts(read(dest/(lesson+".json")),lesson,used)
+        groups["karma"].extend(added)
+        groups["mastery_"+str(number)]=[final_event]
+        completed.add("judgment_"+lesson)
+    require(len(groups["karma"])==count and set(hist) == set(groups), "unexpected rotation history")
     for key, ids in groups.items():
         entries = tag(hist, key, 10)
         require(set(entries) == set(ids) and all(ident(entries, k) == rec for k in ids), "rotation binding")
-    player = read_nbt(dest / "rotation-player.dat", limit=8 * 1024 * 1024)
+    player = read_nbt(dest / (phase+"-player.dat"), limit=8 * 1024 * 1024)
     require(ident(player, "UUID") == owner and tag(player, "playerGameType", 3) == 0
             and "huntersgates:monarch_stage_xp_v1" not in tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10),
             "rotation survival without stage reward")
@@ -362,20 +405,20 @@ def verify_rotation(dest,expected,run):
     portfolio = tag(z, "huntersgates:class_advancements", 10)
     payload = tag(portfolio, "payload", 7)
     require(hashlib.sha256(payload).hexdigest() == tag(portfolio, "sha256", 8), "rotation class digest")
-    path = dest / "rotation-derived-portfolio.nbt.gz"
+    path = dest / (phase+"-derived-portfolio.nbt.gz")
     with path.open("xb") as out:
         out.write(gzip.compress(payload, mtime=0))
     family = read_nbt(path)
     for key in ("jobs", "huntersgates:soul_warden", "families", "sans"):
         family = tag(family, key, 10)
-    require(tag(family, "earned", 8) == "EXPERT"
-            and {x.value for x in tag(family, "completed", 9)} == {"judgment_contact","judgment_practice","judgment_rotation"},
+    require(tag(family, "earned", 8) == earned
+            and {x.value for x in tag(family, "completed", 9)} == completed,
             "saved rotation milestones")
     result = dict(source=expected, run=run, processes=baseline["processes"] + [row["pid"]],
-                  controlled_dedicated=True, mastery="EXPERT", paid_targets=21,
+                  controlled_dedicated=True, mastery=earned, paid_targets=count,
                   natural_campaign_verified=False, authority_credit_verified=False,
                   sha256={p.name: digest(p) for p in sorted(dest.iterdir())})
-    with (dest / "rotation-evidence.json").open("x", encoding="utf8") as out:
+    with (dest / (phase+"-evidence.json")).open("x", encoding="utf8") as out:
         json.dump(result, out, indent=2)
 
 
@@ -540,11 +583,14 @@ def main():
     parser.add_argument("--retain-client-input", action="store_true",
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
     parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
+    parser.add_argument("--mastery", action="store_true", help="Seven native processes through Transcendent mastery, without Authority.")
     parser.add_argument("--rotation", action="store_true", help="Earn Expert following the stopped practice world.")
     parser.add_argument("--titan", action="store_true", help="Controlled Titan output only after earning Advanced.")
     parser.add_argument("--scaling", action="store_true",
                         help="Controlled high-stat fixture after the original three dedicated checks, never a campaign.")
     args = parser.parse_args()
+    require(not args.mastery or not (args.scaling or args.rotation or args.practice or args.titan or args.retain_client_input),
+            "Run earned mastery independently")
     require(not args.titan or not (args.scaling or args.rotation or args.practice or args.retain_client_input),
             "Keep Titan stats out of progression and Standard replay")
     require(not args.scaling or not (args.rotation or args.practice or args.retain_client_input), "Keep controlled stats isolated")
@@ -557,6 +603,8 @@ def main():
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     phases = ("first", "reopen", "eye") + (("practice","rotation") if args.rotation else ("practice",) if args.practice else ())
+    if args.mastery:
+        phases += ("practice","rotation","pressure","synergy")
     if args.titan:
         phases += ("practice", "titan")
     if args.scaling:
@@ -614,8 +662,8 @@ def main():
             verify(dest, expected, run)
         elif phase == "practice":
             verify_practice(dest, expected, run)
-        elif phase == "rotation":
-            verify_rotation(dest,expected,run)
+        elif phase in ("rotation","pressure","synergy"):
+            verify_rotation(dest,expected,run,phase)
         elif phase == "titan":
             verify_titan(dest, expected, run)
         elif phase == "scaled-reopen":

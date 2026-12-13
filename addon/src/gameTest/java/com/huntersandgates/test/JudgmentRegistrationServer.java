@@ -61,7 +61,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye","practice","rotation","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye","practice","rotation","pressure","synergy","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -243,8 +243,91 @@ public final class JudgmentRegistrationServer {
         report.put("rotation",rotation);lastHit=age;
     }
 
+    // Avoid lethal automatic volleys when the earned capacity reaches eight.
+    // This exercise requires a living mark, not a kill.
+    private static final RangedPreferences.Gaster STUDY=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,
+            RangedPreferences.Firing.VOLLEY,RangedPreferences.BlasterType.STANDARD,2,1,
+            RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW);
+    private static boolean advancedStudy(){
+        return PHASE.equals("pressure")||PHASE.equals("synergy");
+    }
+    private static int lessonLength(){return PHASE.equals("pressure")?16:18;}
+    private static boolean studyStep(ServerPlayer p){
+        boolean combined=PHASE.equals("synergy");
+        require(JudgmentAwakening.awakened(p)&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
+                &&p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL,
+                "Original Association owner in Survival");
+        if(age<45||RangedPlayerSessions.ready(p).filter(s->s.current(p)).isEmpty())return false;
+        require(RangedPreferencesStore.read(p).preferences().orElseThrow().bones().equals(STRAIGHT),"Retain original earned rotation choices");
+        if(!checkedOriginal){
+            var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+            var history=PowerPolicyServer.judgmentHistory(p);
+            require(family.completed().contains("judgment_rotation")&&family.completed().contains("judgment_pressure")==combined
+                    &&!family.evidence().containsKey("judgment_"+PHASE)
+                    &&history.size()==(combined?5:4)&&history.getCompound("karma").size()==(combined?37:21),
+                    "Exact earned milestones and paid contacts on fresh process");
+            var pref=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            if(!combined){
+                var selected=new RangedPreferences(pref.revision(),STUDY,pref.bones(),pref.gravity(),pref.utility(),
+                        pref.authority(),pref.spending(),pref.reserveMana(),pref.automaticDodge());
+                require(RangedPreferencesStore.update(p,pref.revision(),selected).status()==RangedPreferencesStore.Status.SAVED,
+                        "Player-selectable two-head Standard volley");
+            }else require(pref.gaster().equals(STUDY),"Saved Standard volley retained on restart");
+            checkedOriginal=true;
+        }
+        if(rotation.size()%3==0&&target==null){
+            if(!rotation.isEmpty()&&age-lastHit<=600)return false;
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return false;
+        }
+        return paidContact(p);
+    }
+    private static void studyHit(ServerPlayer p,String root){
+        int i=rotation.size();
+        boolean combined=PHASE.equals("synergy"),earned=i+1==lessonLength();
+        var history=PowerPolicyServer.judgmentHistory(p);
+        var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+        var milestone="judgment_"+PHASE;
+        var witness=combined?"mastery_5":"mastery_4";
+        var progress=family.evidence().get(milestone);
+        var credential=PowerPolicyServer.judgmentReceipt(p);
+        var id=target.getUUID();
+        var marks=history.getCompound("karma");
+        require(target.isAlive()&&marks.hasUUID(id.toString())&&credential.equals(marks.getUUID(id.toString()))
+                &&marks.size()==(combined?38:22)+i,"Each living hit gains a distinct mark at "+i);
+        String event="";
+        if(earned){
+            var rows=history.getCompound(witness);
+            require(progress==null&&family.completed().contains(milestone)&&rows.size()==1,"Complete "+milestone);
+            event=rows.getAllKeys().iterator().next();
+            require(rows.hasUUID(event)&&credential.equals(rows.getUUID(event)),"Final witness belongs to the original evaluation");
+        }else{
+            boolean counted=!combined||i%3!=0;
+            int count=combined?2*(i/3)+i%3:i+1;
+            require(!history.contains(witness)&&!family.completed().contains(milestone)
+                    &&(count==0?progress==null:progress!=null&&progress.outcomes()==count
+                    &&progress.targets().size()==count&&progress.targets().contains(id)==counted
+                    &&progress.events().size()==count&&progress.events().containsAll(practiceEvents)
+                    &&progress.encounters().size()==(combined?(count+1)/2:1+i/3)),
+                    "Distinct native outcomes in six encounters at "+i+" progress="+progress);
+            if(counted)event=progress.events().stream().filter(v->!practiceEvents.contains(v)).findFirst().orElseThrow().toString();
+        }
+        var live=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
+        boolean monarch=combined||earned;
+        require(JudgmentControl.currentDisclosure(p)==!monarch,"Disclosure cannot transfer to a new title");
+        require((event.isEmpty()||practiceEvents.add(UUID.fromString(event)))&&live.current(p)
+                &&live.tier().name().equals(monarch?"MONARCH":"MASTER")
+                &&live.tier().blasterPoints==(monarch?8:4)
+                &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
+                &&com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p)==monarch,
+                "Monarch capacity follows earned Master, divine certification stays locked");
+        var hit=new LinkedHashMap<String,Object>(Map.of("age",age,"target",id,"event",event,"cast",casts.getFirst().eventId(),"root",root,
+                "paid",casts.getFirst().paidAmount(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after"),
+                "loss",health-target.getHealth(),"tier",PowerProgression.earned(p,"sans").name()));
+        hit.put("capacity",live.tier().name());
+        rotation.add(Map.copyOf(hit));report.put(PHASE,rotation);lastHit=age;
+    }
     private static boolean paidContact(ServerPlayer p){
-        boolean combo=PHASE.equals("rotation");
+        boolean combo=PHASE.equals("rotation")||advancedStudy();
         String skill=combo&&rotation.size()%3!=1?"bone_barrage":"gaster_blaster";
         if(target==null){
             if(checkedOriginal&&(age-lastHit<25||AbilityCooldowns.remainingTicks(p,"huntersgates",skill)>0))
@@ -307,7 +390,8 @@ public final class JudgmentRegistrationServer {
         }
         if(casts.isEmpty()||target.getHealth()>=health)return false;
         require(casts.size()==1&&target.getLastHurtByMob()==p&&!target.isOnFire(),"Paid contact by this player");
-        if(combo)rotationHit(p,skill);
+        if(advancedStudy())studyHit(p,skill);
+        else if(combo)rotationHit(p,skill);
         else if(PHASE.equals("practice"))practiceOutcome(p);
         else if(checkedOriginal)reopenedOutcome(p);
         else verifyProgress(p,target.getUUID());
@@ -317,6 +401,7 @@ public final class JudgmentRegistrationServer {
         watch.close();target.discard();
         if(checkedOriginal){
             casts.clear();target=null;
+            if(advancedStudy())return rotation.size()==lessonLength();
             if(combo)return rotation.size()==9;
             if(PHASE.equals("practice"))return practice.size()==8;
             if(reopenedContacts.size()<3)return false;
@@ -462,11 +547,31 @@ public final class JudgmentRegistrationServer {
         watch.close();target.discard();
         return true;
     }
+    private static void verifyNativeFloor(net.minecraft.server.level.ServerLevel level,net.minecraft.core.BlockPos start)throws Exception{
+        // Call the original private predicate only in this disposable server.
+        // A valid platform and obstructed body must still reach native checks.
+        var predicate=Class.forName("fr.saruki.slrdungeons.dungeon.GateSeeding").getDeclaredMethod(
+                "standable",net.minecraft.server.level.ServerLevel.class,net.minecraft.core.BlockPos.class);
+        require(predicate.trySetAccessible(),"Pinned Gate site predicate");
+        var stand=start.atY(280);
+        require(Boolean.TRUE.equals(predicate.invoke(null,level,stand))
+                &&Boolean.FALSE.equals(predicate.invoke(null,level,stand.below())),"Native floor and obstruction");
+        var outside=start.offset(4096,0,0);
+        require(!level.hasChunkAt(outside),"Fresh remote column");
+        var missing=level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,outside);
+        require(missing.getY()==level.getMinBuildHeight()&&!level.hasChunkAt(missing)
+                &&Boolean.FALSE.equals(predicate.invoke(null,level,missing))&&!level.hasChunkAt(missing)
+                &&level.getChunkSource().getChunkNow(missing.getX()>>4,missing.getZ()>>4)==null,
+                "No terrain generation to inspect a missing floor");
+        report.put("gate_floor",Map.of("loaded_valid",true,"blocked_rejected",true,"unloaded_rejected",true,
+                "chunk_loaded_after",false,"sentinel_y",missing.getY()));
+    }
     private static boolean step(MinecraftServer server,Path world)throws Exception{
         ++age;
         // Five independent 240-tick cooldowns plus two 600-tick encounter breaks
         // alone consume 2400 ticks, before initial login/aim and projectile travel.
         if(PHASE.equals("practice"))require(age<=5*240+2*600+300,"Three real encounters and eight paid attacks");
+        else if(advancedStudy())require(age<=4800,"Six separate encounters with real recovery");
         else if(PHASE.equals("rotation"))require(age<=2400,"Three paid three-contact combinations");
         else if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
         else require(age<=600,"Bounded native evaluation or starter readiness timed out");
@@ -490,6 +595,7 @@ public final class JudgmentRegistrationServer {
                     // Keep sunlight from damaging the target before the paid hit.
                     level.setBlockAndUpdate(floor.above(14),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
                 }
+                verifyNativeFloor(level,start);
             }
             body=new NativeSansRangedJourneyServer.Player(server,id);
             body.join();
@@ -553,17 +659,33 @@ public final class JudgmentRegistrationServer {
                 &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
         if(PHASE.equals("rotation"))finishingHit=rotation.size()==8&&target!=null&&casts.size()==1
                 &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
-        var expectedMastery=PHASE.equals("rotation")?(finishingHit?PowerMastery.EXPERT:PowerMastery.ADVANCED)
+        if(advancedStudy())finishingHit=rotation.size()==lessonLength()-1&&target!=null&&casts.size()==1
+                &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
+        var expectedMastery=PHASE.equals("synergy")?(finishingHit?PowerMastery.TRANSCENDENT:PowerMastery.MASTER)
+                :PHASE.equals("pressure")?(finishingHit?PowerMastery.MASTER:PowerMastery.EXPERT)
+                :PHASE.equals("rotation")?(finishingHit?PowerMastery.EXPERT:PowerMastery.ADVANCED)
                 :PHASE.equals("practice")?(finishingHit?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE)
                 :finishingHit||PHASE.equals("eye")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
         require(PowerProgression.earned(p,"sans")==expectedMastery,
                 "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
+        // The historical sans_authority ID is the ordinary Manifestation
+        // root. Neither the Hall nor Gate of Judgment is that root.
+        var abilities=PowerCatalog.get().abilities();
+        var manifestation=abilities.get("sans_authority");
+        boolean learnedManifestation=HunterSkills.hasLearned(p,manifestation.name());
+        boolean capacity=advancedStudy()&&expectedMastery.ordinal()>=PowerMastery.MASTER.ordinal();
+        require(!learnedManifestation||capacity&&com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.available(p,manifestation),
+                "No early Manifestation");
+        if(PHASE.equals("synergy")&&age>=100)require(learnedManifestation,"Native Manifestation unlock after Master");
+        report.put("manifestation_learned",learnedManifestation);
         require(vars.HunterRank==1&&vars.Level==0&&!vars.Player&&vars.JOB>0&&JobChangeQuestManager.advancementPoints(p)==0
                 &&!JobChangeQuestManager.isFinished(p)
-                &&!HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_authority").name()),
+                &&!HunterSkills.hasLearned(p,abilities.get("sans_judgment_domain").name())
+                &&!HunterSkills.hasLearned(p,abilities.get("sans_gaster_armageddon").name()),
                 "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
+        if(advancedStudy())return studyStep(p)&&finish();
         if(PHASE.equals("rotation"))return rotationStep(p)&&finish();
         if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish();
         if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish();

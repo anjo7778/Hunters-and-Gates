@@ -2040,3 +2040,6 @@ babe29e retained Job artifact 16648168011 SHA256 7cd2c55bbffc4524b573c5a301d4ebc
 
 
 Enlarge both skull meshes and their complete animated clearance by 50 percent. Preserve the 2.5x Titan ratio, original licensed assets, real beam widths, charge time and hit checks. Start the charge and luminous jet at the jaw and keep the full damage field visible on Low. Separate wing ranks for diagonal views. Original asset hashes and conservative animated clearance controls passed. Native Job Change remains unqualified (9d0ef5d artifact 16648712261).
+
+
+Original d011f6d native failure retained as artifact 16649661807 SHA256 0b17796d45c0350394c0380a01f268a465a6168b73c9e107c217ae393e1bdcb5. Two enlarged Standard heads exceeded a two-block clear passage. Fit the licensed animated envelope with .495 clearance and .995 spacing, 44.4 percent larger than 9d0ef5d with Titan still 2.5x. Preserve every original native stone, payment and repricing check. Keep the fitted jaw beam and unchanged damage area. Native Job Change remains unqualified.

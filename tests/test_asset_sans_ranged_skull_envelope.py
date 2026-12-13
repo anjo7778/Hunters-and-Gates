@@ -70,17 +70,17 @@ class OriginalSkullEnvelope(unittest.TestCase):
         self.assertEqual(hashlib.sha256(anim).hexdigest(),'3890ed2f3b22b1dffed97d6671b360013dfe6b9ba1f999c4338306a1b003da8e')
         bound=triangle_envelope(json.loads(geo),json.loads(anim))
         source=(JAVA/'families/sans/ranged/RangedBlasterGeometryPlan.java').read_text()
-        match=re.search(r'\.525,([.\d]+)f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS',source);self.assertIsNotNone(match)
+        match=re.search(r'\.495,([.\d]+)f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS',source);self.assertIsNotNone(match)
         standard=struct.unpack('f',struct.pack('f',float(match[1])))[0]
-        match=re.search(r'\.525\*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,([.\d]+)f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS',source);self.assertIsNotNone(match)
+        match=re.search(r'\.495\*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,([.\d]+)f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS',source);self.assertIsNotNone(match)
         titan=struct.unpack('f',struct.pack('f',float(match[1])))[0]
         self.assertAlmostEqual(titan/standard,2.5,places=6)
-        self.assertAlmostEqual(standard,.135,places=6)
-        self.assertAlmostEqual(titan,.3375,places=6)
-        self.assertLess(bound*standard,.525)
-        self.assertLess(bound*titan,.525*2.5)
-        self.assertGreater(bound*.6,.525)
-        self.assertGreater(bound*1.5,.525*2.5)
+        self.assertAlmostEqual(standard,.13,places=6)
+        self.assertAlmostEqual(titan,.325,places=6)
+        self.assertLess(bound*standard,.495)
+        self.assertLess(bound*titan,.495*2.5)
+        self.assertGreater(bound*.6,.495)
+        self.assertGreater(bound*1.5,.495*2.5)
         # The original .6/1.5 values demonstrably fail this same bound.
         self.assertGreater(bound*.6,.35);self.assertGreater(bound*1.5,.875)
 

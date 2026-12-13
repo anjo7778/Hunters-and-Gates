@@ -21,9 +21,9 @@ import net.minecraft.world.phys.Vec3;
 public final class RangedBlasterGeometryPlan {
     public enum Kind {
         STANDARD(RangedDevelopmentLimits.STANDARD_BLASTER_WEIGHT,RangedDevelopmentLimits.STANDARD_BEAM_WIDTH,
-                .525,.135f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
+                .495,.13f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
         TITAN(RangedDevelopmentLimits.TITAN_BLASTER_WEIGHT,RangedDevelopmentLimits.TITAN_BEAM_WIDTH,
-                .525*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,.3375f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
+                .495*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,.325f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
         public final int points,chargeTicks;
         public final double beamWidth,skullRadius;
         /** Pinned licensed mesh, all bone rotations/linear animation keyframes,
@@ -237,7 +237,9 @@ public final class RangedBlasterGeometryPlan {
         double height=largeGrid?2.8:1.8;
         // Space the enlarged animated skulls on the same grid for a
         // mixed batch. Centre paired ranks to retain the three-block reach.
-        double spacing=largeGrid?2.7:1.1;
+        // Two Standard heads fit a two-block gap with .005 between
+        // their hulls and .0025 clearance on each side when axis aligned.
+        double spacing=largeGrid?2.7:.995;
         double ring=largeGrid?2.7:2.5;
         // The collision boxes stay world-aligned as the player turns.
         // At 45 degrees either axis covers only sqrt(1/2) of the gap.

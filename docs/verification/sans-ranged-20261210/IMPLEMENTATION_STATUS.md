@@ -2112,3 +2112,6 @@ Only a successful paid movement emits the optional private direction cue. The lo
 
 
 Keep distinct groups first, reserve spare mouths within three gates, commit staggered visible-motion guesses at cast time and include visible funded rod sweeps in evasion. Focused forecast and pricing check passed. No NPC availability change. Native rendering and integrated combat remain subject to CI and review.
+
+
+Retained 2030309879 run 49162875197. The native test spent 57 mana on tick 3 against the initial stationary spawn, then missed the zombie moving sideways. Health remained 20. Rendered Association preflight required all three completed native stages and correctly refused launch. The test player now observes eight real motion intervals after the first sample before trusting the same three clear ticks. Original AI, 70-tick deadline from spawn, single debit, hit and mastery assertions remain unchanged. No production change.

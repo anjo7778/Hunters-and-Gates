@@ -2503,7 +2503,11 @@ public final class NativeSansRangedJourneyServer {
                     "lateral",lateral,"clear",clear,"aimed_ticks",aimedTicks,"frames",frames));
             // Fire once at a clear live target. A locked volley can
             // legitimately miss a sidestep. Do not steer the AI or the bones.
-            if(barrageRequested||age<3||aimedTicks<3||distance>12||distance<3)return false;
+            // The spawn sample has no velocity history. Observe a full
+            // Standard windup of actual motion before trusting the lane.
+            // This consumes the original 70-tick window, including spawn.
+            if(barrageRequested||age<=RangedBoneProgram.Kind.STANDARD.charge
+                    ||aimedTicks<3||distance>12||distance<3)return false;
             barrageRequested=true;report.put("starter_barrage_aim_age",age);return true;
         }
         private final Map<Integer,net.minecraft.world.item.ItemStack> originalInventory=new LinkedHashMap<>();

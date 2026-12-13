@@ -11,6 +11,7 @@ import com.huntersandgates.platform.NpcPowerProfiles;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.platform.PowerRuntime;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -56,6 +57,7 @@ public final class NativeSocietyClientProbe {
     private static int fatigueBefore;
     private static long skillsBefore;
     private static long releaseTick, releaseSkills;
+    private static Map<String,Long> mageSupportDeadlines=Map.of();
     private static int releaseProfileFatigue, releaseBodyFatigue;
     private static volatile UUID observedConstructId;
     private static volatile Map<String, Object> combatEvidence = Map.of();
@@ -218,6 +220,22 @@ public final class NativeSocietyClientProbe {
         releaseSkills = current.combatSkillsUsed;
         releaseProfileFatigue = current.combatFatigue;
         releaseBodyFatigue = observedBodyFatigue(hunter);
+        // Match the dedicated Mage offensive fixture. A native support action
+        // may otherwise spend a separate window before the observed projectile.
+        // Only this new fixture body is touched. No extension after AI release.
+        var held=new LinkedHashMap<String,Long>();
+        if(!rare)for(var skill:HunterSkillLibrary.skillsFor(current)){
+            switch(skill.kind()){
+                case HEAL,GROUP_HEAL,DEFENSE,TAUNT,BUFF,STEALTH,ESCAPE -> {
+                    String key="hs_ai_cd_"+skill.name().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+","_");
+                    long until=Math.max(hunter.getPersistentData().getLong(key),releaseTick+40);
+                    hunter.getPersistentData().putLong(key,until);
+                    held.put(key,until);
+                }
+                default -> { }
+            }
+        }
+        mageSupportDeadlines=Map.copyOf(held);
         hunter.setNoAi(false);
         hunter.setTarget(target(player));
         hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
@@ -234,6 +252,9 @@ public final class NativeSocietyClientProbe {
                         &&construct.kind()==(rare?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL)&&construct.sourceAbility().equals(sourceAbility));
         if (constructs.isEmpty()) return false;
         require(constructs.size()==1,"One original native NPC decision creates exactly one paid class/job projectile");
+        require(mageSupportDeadlines.entrySet().stream().allMatch(e->
+                        hunter.getPersistentData().getLong(e.getKey())==e.getValue()),
+                "The Mage offensive decision must leave native support deadlines intact");
         observedConstructId = constructs.getFirst().getUUID();
         var cue=com.huntersandgates.families.sans.SansCastMotions.cue(hunter);
         if(rare)castPresentationEvidence=Map.of("server_tick",player.serverLevel().getGameTime(),"actor",hunter.getUUID().toString(),
@@ -278,6 +299,10 @@ public final class NativeSocietyClientProbe {
         evidence.put("native_fatigue_before", fatigueBefore);
         evidence.put("native_fatigue_after", profile.combatFatigue);
         evidence.put("native_skill_uses", profile.combatSkillsUsed - skillsBefore);
+        if(!rare){
+            evidence.put("offensive_fixture_release_tick",releaseTick);
+            evidence.put("offensive_fixture_support_deadlines",mageSupportDeadlines);
+        }
         evidence.put("target_health_before", targetHealthBefore);
         evidence.put("target_health_after", target.getHealth());
         if(rare)combatEvidence=Map.copyOf(evidence);else classCombatEvidence=Map.copyOf(evidence);

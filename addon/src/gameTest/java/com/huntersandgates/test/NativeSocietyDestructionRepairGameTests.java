@@ -50,6 +50,7 @@ public final class NativeSocietyDestructionRepairGameTests {
             long before=PlayerGuildFunds.balance(f.hunter.player);
             h.assertTrue(before==20&&f.level.getBlockState(f.wall).isAir(),"Sponsorship alone does not charge or restore");
             f.repairs();
+            f.observeFailedRepair();
             h.assertTrue(f.level.getBlockState(f.wall).is(Blocks.STONE)&&f.entry().status()==DestructionLedger.Status.RESTORED,
                     "The real journaled block is restored after native clearance");
             h.assertTrue(PlayerGuildFunds.balance(f.hunter.player)==before-1,"One actual block restoration spends one native gold");

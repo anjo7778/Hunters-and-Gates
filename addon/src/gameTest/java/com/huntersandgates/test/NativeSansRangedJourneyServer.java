@@ -496,12 +496,25 @@ public final class NativeSansRangedJourneyServer {
             if(ticks%20==0&&trace.size()<256){var row=new LinkedHashMap<String,Object>();row.put("tick",s.server.getTickCount());row.put("world",p.level().dimension().location().toString());row.put("player_ticks",p.tickCount);
                 row.put("position",p.position());row.put("hp",p.getHealth());row.put("mp",HunterMana.current(p));row.put("points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));row.put("required",net.solocraft.util.JobChangeQuestManager.requiredPoints(p));
                 row.put("maximum_hp",p.getMaxHealth());row.put("native_vitality",state(p).Vitality);row.put("native_agility",state(p).Speed);row.put("native_perception",state(p).perception);row.put("native_durability",state(p).Durability);
+                row.put("native_job_dungeon",net.solocraft.util.JobChangeQuestManager.isDungeonActive(p));
+                row.put("native_job_advancement",net.solocraft.util.JobChangeQuestManager.isAdvancementActive(p));
                 row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));
                 row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
                 row.put("native_feedback",List.copyOf(s.player.feedback));row.put("native_sprinting",p.isSprinting());
                 row.put("native_mana_refresh_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"));
                 row.put("native_ready_current",ready!=null&&ready.current(p));row.put("native_listener_owns_body",p.connection.player==p);
-                row.put("native_targets",p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8)
+                var sampledTargets=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),
+                        m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8).toList();
+                // Read only the actual pinned SLR flags on the same bounded sample.
+                // Neither a paid hit nor zero HP is proof of native quest credit.
+                row.put("native_job_marked_targets",sampledTargets.stream()
+                        .filter(m->m.getPersistentData().getBoolean("slr_job_change_advancement_knight")
+                                &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,m))
+                        .map(m->m.getStringUUID()).toList());
+                row.put("native_job_credited_targets",sampledTargets.stream()
+                        .filter(m->m.getPersistentData().getBoolean("slr_job_change_advancement_point_credited"))
+                        .map(m->m.getStringUUID()).toList());
+                row.put("native_targets",sampledTargets.stream()
                         .map(m->Map.of("id",m.getUUID().toString(),"type",m.getType().toString(),"hp",m.getHealth(),"position",m.position(),"no_ai",m.isNoAi(),"invulnerable",m.isInvulnerable(),"native_los",p.hasLineOfSight(m),"target_owner",m.getTarget()==p,"native_ticks",m.tickCount,"entity_ticking_chunk",p.serverLevel().isPositionEntityTicking(m.blockPosition()))).toList());trace.add(row);}
             if(s.stage.equals("adopted")){nativeQuest(p,ready);return;}
             check(s.stage.equals("reopened"),"Only original adopted/reopened native job phases");

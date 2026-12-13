@@ -17,6 +17,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
+import net.solocraft.util.JobChangeQuestManager;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
 /** Class skill diagnostics; normal play uses the native assessment, class skills and hotbar. */
@@ -63,6 +64,15 @@ public final class PowerCommands {
         return 1;
     }
 
+    static String jobPhase(boolean dungeon,boolean advancement,boolean selection,boolean presentation,int points,int goal) {
+        if (presentation) return "Job Change · Shadow presentation in progress.";
+        if (selection) return "Job Change · Your job selection is ready.";
+        if (advancement) return "Job Change · Advancement "+points+"/"+goal
+                +". Only marked knights in this attempt count.";
+        if (dungeon) return "Job Change · Defeat Igris to start earning advancement points.";
+        return "";
+    }
+
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         var player=source.getPlayerOrException();
         success(source,"Awakened: "+(NativeHunterAccess.isAwakened(player)?"Yes":"No")
@@ -70,6 +80,12 @@ public final class PowerCommands {
         success(source,"Native class: "+HunterClassAccess.role(player).map(r->r.displayName())
                 .orElseGet(()->NativeHunterAccess.hunterClass(player).toString())
                 +" | Rank: "+NativeHunterAccess.rank(player));
+        boolean advancement=JobChangeQuestManager.isAdvancementActive(player);
+        String phase=jobPhase(JobChangeQuestManager.isDungeonActive(player),advancement,
+                JobChangeQuestManager.isSelectionPending(player),JobChangeQuestManager.isShadowPresentation(player),
+                advancement?JobChangeQuestManager.advancementPoints(player):0,
+                advancement?JobChangeQuestManager.requiredPoints(player):0);
+        if(!phase.isEmpty())success(source,phase);
         com.huntersandgates.classes.HunterAdvancements.definition(player)
                 .ifPresent(job->success(source,"Class advancement: "+job.name()));
         success(source,"Mana: "+Math.round(NativeHunterAccess.mana(player))+"/"+Math.round(NativeHunterAccess.maxMana(player))

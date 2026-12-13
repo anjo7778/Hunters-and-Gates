@@ -334,6 +334,16 @@ public final class JudgmentRegistrationServer {
         require(JudgmentControl.concealed(p)&&RangedPresence.forVisibleWitness(p).orElseThrow()==ManaPerceptionPolicy.Signal.NONE,
                 "Presence must override native mana inference before Job and survive process exit");
         report.put("concealed",true);
+        if(first){
+            require(!JudgmentControl.currentDisclosure(p),"Setting output must not disclose an identity");
+            server.getCommands().performPrefixedCommand(p.createCommandSourceStack(),"hunterjudgment reveal");
+            require(!JudgmentControl.currentDisclosure(p),"Reviewing the command must keep the original choice private");
+            server.getCommands().performPrefixedCommand(p.createCommandSourceStack(),"hunterjudgment reveal confirm");
+        }
+        require(JudgmentControl.currentDisclosure(p)&&JudgmentControl.reveal(p)==0
+                        &&JudgmentControl.concealed(p)&&RangedPresence.forVisibleWitness(p).orElseThrow()==ManaPerceptionPolicy.Signal.NONE,
+                "One explicit disclosure survives restart independently of mana concealment, with no repeat announcement");
+        report.put("explicit_disclosure",true);
         if(!first){
             require(RangedPresence.cycle(p).isPresent()&&JudgmentControl.mode(p)==JudgmentControl.Mode.RESTRAINED,"Restrained");
             require(RangedPresence.cycle(p).isPresent()&&JudgmentControl.mode(p)==JudgmentControl.Mode.UNRESTRICTED

@@ -23,6 +23,7 @@ public final class RangedKarma {
     private RangedKarma(){}
     private static final class Book {
         final ServerPlayer owner;final UUID session;
+        int lastWitnessTick=-20;
         final IdentityHashMap<LivingEntity,Mark> targets=new IdentityHashMap<>();
         final LinkedHashMap<UUID,Integer> events=new LinkedHashMap<>();
         Book(ServerPlayer owner){this.owner=owner;session=PowerCombat.castSession(owner);}
@@ -73,6 +74,13 @@ public final class RangedKarma {
         book.events.entrySet().removeIf(e->e.getValue()!=now);
         if(book.events.containsKey(paid.event())||book.events.size()>=MAX_EVENTS)return;
         book.events.put(paid.event(),now);
+        // Use the existing paid-event deduplication and session lifetime.
+        // A witness sees the beam or bones, never the private output mode.
+        if(now-book.lastWitnessTick>=20&&JudgmentAwakening.awakened(owner)
+                &&net.neoforged.fml.ModList.get().isLoaded("hunter_society")){
+            book.lastWitnessTick=now;
+            com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observeJudgment(owner,paid);
+        }
         var mark=book.targets.get(body);
         if(mark==null){
             book.targets.entrySet().removeIf(e->!e.getValue().current()||e.getValue().value(now)<=.0001);

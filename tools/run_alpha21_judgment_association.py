@@ -138,6 +138,11 @@ def verify(dest, expected, run):
         require(ident(a, "owner") == owner and ident(a, "receipt") == rec, "copy")
         expected_mode = "CONCEALED" if phase == "first" else "AUTOMATIC"
         require(tag(a, "mode", 8) == expected_mode, "incorrect persisted output preference")
+        require(
+            obj["explicit_disclosure"] is True and tag(a, "disclosed", 1) == 1
+            and tag(a, "disclosed_as", 8) == "Judgment" and tag(a, "disclosed_stage", 8) == "SOUL_WARDEN",
+            "missing original consent or wrong disclosed title",
+        )
         data = tag(z, "huntersgates:class_advancements", 10)
         buf = tag(data, "payload", 7)
         require(hashlib.sha256(buf).hexdigest() == tag(data, "sha256", 8), "class digest")

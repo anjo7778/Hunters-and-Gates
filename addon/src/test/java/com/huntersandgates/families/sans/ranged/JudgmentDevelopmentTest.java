@@ -9,6 +9,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JudgmentDevelopmentTest {
+    @Test void revealingAnIdentityNeverRevealsALaterTitle(){
+        var stages=com.huntersandgates.families.sans.JudgmentTrialRules.Stage.values();
+        for(var disclosed:stages)for(var current:stages) {
+            String label=JudgmentControl.identity(disclosed);
+            assertEquals(current==disclosed&&current!=com.huntersandgates.families.sans.JudgmentTrialRules.Stage.UNCLAIMED,
+                    JudgmentControl.matches(current,disclosed.name(),label));
+            assertFalse(JudgmentControl.matches(current,"",label));
+            assertFalse(JudgmentControl.matches(current,disclosed.name(),label+"!"));
+        }
+    }
     @Test void onlyConfirmedUtilityMilestonesOpenEyeAndFlight(){
         for(var earned:com.huntersandgates.policy.PowerMastery.values()){
             var tier=RangedBaselineDevelopment.fromMastery(earned);

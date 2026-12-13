@@ -2,6 +2,7 @@ package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.power.PowerProfiles;
 import java.util.Locale;
+import com.huntersandgates.families.sans.JudgmentTrialRules.Stage;
 import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -46,6 +47,43 @@ public final class JudgmentControl {
     }
     static double requested(Mode mode,double intelligence,double fraction) {
         return Math.min(ceiling(mode,intelligence),intelligence*fraction);
+    }
+    // An output change never grants permission to publish a title. Even a
+    // promotion within the same public category needs a new explicit choice.
+    static String identity(Stage stage) {
+        return switch(stage) {
+            case UNCLAIMED -> "";
+            case SOUL_WARDEN -> "Judgment";
+            case SOVEREIGN_OF_JUDGMENT, ABSOLUTE_JUDGMENT -> "Monarch of Judgment";
+            case GOD_OF_JUDGMENT -> "God of Judgment";
+        };
+    }
+    static boolean matches(Stage current,String stage,String label) {
+        return current!=Stage.UNCLAIMED&&current.name().equals(stage)&&identity(current).equals(label);
+    }
+    public static boolean currentDisclosure(ServerPlayer p) {
+        var qualification=JudgmentDevelopment.qualification(p).orElse(null);
+        if(qualification==null||!qualification.current(p))return false;
+        var row=p.getData(PowerProfiles.JUDGMENT);
+        return row.getBoolean("disclosed")&&matches(qualification.title(),row.getString("disclosed_stage"),row.getString("disclosed_as"));
+    }
+    public static int reveal(ServerPlayer p) {
+        var qualification=JudgmentDevelopment.qualification(p).orElse(null);
+        if(qualification==null||!qualification.current(p)||qualification.title()==Stage.UNCLAIMED||currentDisclosure(p))return 0;
+        var row=p.getData(PowerProfiles.JUDGMENT).copy();
+        if(read(row).isEmpty())return 0;
+        String label=identity(qualification.title());
+        row.putBoolean("disclosed",true);
+        row.putString("disclosed_as",label);
+        row.putString("disclosed_stage",qualification.title().name());
+        p.setData(PowerProfiles.JUDGMENT,row);
+        if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
+            com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observeJudgment(p,null);
+        for(var witness:p.serverLevel().players())
+            if(witness==p||witness.isAlive()&&!witness.isSpectator()&&!p.isInvisibleTo(witness)
+                    &&witness.distanceToSqr(p)<=32*32&&witness.hasLineOfSight(p))
+                witness.sendSystemMessage(Component.literal(p.getGameProfile().getName()+" has revealed "+label+"."));
+        return 1;
     }
     public static int select(ServerPlayer p,Mode mode) {
         if(!JudgmentAwakening.awakened(p)||p.isCreative()||mode==null)return 0;

@@ -30,6 +30,14 @@ public final class JudgmentProgressCommands {
                     .executes(c->JudgmentControl.select(c.getSource().getPlayerOrException(),mode)));
         event.getDispatcher().register(Commands.literal("hunterjudgment")
                 .then(output)
+                .then(Commands.literal("reveal").requires(source->source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p
+                        &&JudgmentAwakening.awakened(p)&&!p.isCreative())
+                        .executes(c->{
+                            c.getSource().getPlayerOrException().sendSystemMessage(Component.literal(
+                                    "Nearby witnesses can remember your current identity. To reveal it permanently, use /hunterjudgment reveal confirm."));
+                            return 0;
+                        })
+                        .then(Commands.literal("confirm").executes(c->JudgmentControl.reveal(c.getSource().getPlayerOrException()))))
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
                 .then(Commands.literal("trials").requires(JudgmentProgressCommands::mayEnter).executes(c->trials(c.getSource())))

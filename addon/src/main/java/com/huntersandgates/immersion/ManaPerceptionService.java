@@ -34,6 +34,8 @@ public final class ManaPerceptionService {
         if (MagicalBeastImmunity.isMagicalBeast(target)) return ManaPerceptionPolicy.Signal.MAGICAL_BEAST;
         if (target instanceof HunterEntity hunter && ModList.get().isLoaded("hunter_society"))
             return NativeManaSignals.signal(hunter);
+        if (target instanceof ServerPlayer p && com.huntersandgates.families.sans.ranged.JudgmentControl.concealed(p))
+            return ManaPerceptionPolicy.Signal.NONE;
         if (target instanceof ServerPlayer && NativeHunterAccess.isAwakened(target))
             return ManaPerceptionPolicy.Signal.INDETERMINATE;
         return ManaPerceptionPolicy.Signal.NONE;

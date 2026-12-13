@@ -158,6 +158,12 @@ public final class PowerMasteryEvents {
         var previous=encounter.sequences.put(ability.family(),new Sequence(ability.id(),now));
         if(previous!=null&&!previous.ability().equals(ability.id())&&now>=previous.tick()&&now-previous.tick()<=80)tactics.add(Tactic.COMBINATION);
         var evidence=new MasteryEvidence(UUID.randomUUID(),encounter.id,target.getUUID(),ability.id(),kind,now,Math.min(1_000_000,magnitude),hostile,false,false,tactics);
+        if(actor instanceof net.minecraft.server.level.ServerPlayer owner && "sans".equals(ability.family())
+                && com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(owner)){
+            if(com.huntersandgates.families.sans.ranged.JudgmentDevelopment.observe(owner,target,evidence))
+                encounter.lastUseful=now;
+            return;
+        }
         var challenges=PowerMasteryCatalog.challenges(ability.family());
         // Optional Sans branch certifications use the same real, filtered outcomes
         // and durable progression owner, and cannot advance ordinary Master.

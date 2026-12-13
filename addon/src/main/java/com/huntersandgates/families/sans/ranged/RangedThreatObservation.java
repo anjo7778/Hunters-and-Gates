@@ -100,7 +100,7 @@ public final class RangedThreatObservation {
         var query=RangedNativeEntities.query(owner,bounds,128);if(query.denial()!=RangedNativeEntities.Denial.NONE)return deny(Denial.WORK_BUDGET);
         if(!query.complete())return deny(Denial.CROWD);
         var originals=new ArrayList<Source>();var threats=new ArrayList<RangedThreatTrajectory>();
-        double escapeReach=Math.min(8,RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans")).quickShortcutRange);
+        double escapeReach=Math.min(8,JudgmentDevelopment.current(owner).quickShortcutRange);
         var possibleBodies=owner.onGround()||RangedAirborneEvasion.metadata(owner,owner.getGravity())
                 ?RangedThreatReachability.possibleBodies(owner.getBoundingBox(),owner.getDeltaMovement(),translation,owner.onGround(),owner.getGravity(),escapeReach):List.<AABB>of();
         int excludedArrows=0,excludedMelee=0;

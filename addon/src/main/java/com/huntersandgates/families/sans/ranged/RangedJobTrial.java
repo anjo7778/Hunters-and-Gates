@@ -62,6 +62,7 @@ public final class RangedJobTrial {
                 .map(id->PowerCatalog.get().abilities().get(id)).anyMatch(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a));
     }
     public static String enter(ServerPlayer p){
+        if(!JudgmentAwakening.trialsEnabled())return "Legacy Judgment trials are disabled. No chamber is needed for Association awakening.";
         if(!nativeReady(p))return "Complete the native Job Change quest, level and points requirements before entering.";
         if(!p.level().dimension().equals(Level.OVERWORLD)||p.isPassenger()||p.isVehicle()||!safe(p.serverLevel(),p,p.position()))return "Enter from safe supported Overworld ground.";
         if(RangedLegacyHallCustody.inspect(p).status()!=RangedLegacyHallCustody.Status.NONE)return "Original return custody must settle before a new trial.";
@@ -84,6 +85,7 @@ public final class RangedJobTrial {
         recover(p);return "Saved Judgment return checked. Completed chambers remain preserved.";
     }
     public static String status(ServerPlayer p){
+        if(JudgmentAwakening.awakened(p))return JudgmentControl.status(p);
         var session=ACTIVE.get(p.server);if(session!=null&&session.owner==p)return session.progressMessage();
         var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return "Original Judgment checkpoint is preserved read-only.";
         var saved=journal.read(p.getUUID());

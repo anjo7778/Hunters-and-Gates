@@ -65,7 +65,10 @@ public final class SansNativePassives {
                 +(SansPassiveRules.qualified(p,15,PowerMastery.BEGINNER)?.10:0));
     }
     public static float healthRegen(LivingEntity actor,float nativeAmount) {
-        if(!(actor instanceof ServerPlayer p)||!SansPassiveRules.awakened(p)||nativeAmount<=0)return nativeAmount;
+        if(!(actor instanceof ServerPlayer p)||nativeAmount<=0)return nativeAmount;
+        if(com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(p))
+            return (float)(nativeAmount*(1+SansPassiveRules.stage(p).regeneration()));
+        if(!SansPassiveRules.awakened(p))return nativeAmount;
         var recovery=RECOVERY.get(p);
         double adaptive=recovery!=null&&p.serverLevel().getGameTime()<recovery.until()? .20:0;
         return (float)(nativeAmount*(1+Math.min(.5,.10+SansPassiveRules.stage(p).regeneration()+adaptive)));

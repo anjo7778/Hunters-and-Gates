@@ -48,6 +48,22 @@ public final class PowerPolicySavedData extends SavedData {
         originalHolderFields.computeIfAbsent(holder, key -> new CompoundTag()).putUUID("judgment_initial", receipt);
         changed();
     }
+    CompoundTag judgmentHistory(PowerHolder holder) {
+        var row = originalHolderFields.get(holder);
+        return row == null ? new CompoundTag() : row.getCompound("judgment_history").copy();
+    }
+    void witness(PowerHolder holder, UUIDKey key) {
+        var row = originalHolderFields.get(holder);
+        if (row == null || !healthy() || !key.receipt().equals(judgmentReceipt(holder))) return;
+        var history = row.getCompound("judgment_history");
+        var entries = history.getCompound(key.kind());
+        if (entries.size() >= 64 || entries.contains(key.source().toString())) return;
+        entries.putUUID(key.source().toString(),key.receipt());
+        history.put(key.kind(),entries);
+        row.put("judgment_history",history);
+        setDirty();
+    }
+    record UUIDKey(java.util.UUID receipt,String kind,java.util.UUID source) {}
     public PowerPolicy policy() { return policy; }
     public int sharedProgressionVersion() { return sharedProgressionVersion; }
     /** Metadata only; every actor still needs completed native custody/migration. */

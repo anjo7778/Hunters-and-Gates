@@ -16,7 +16,7 @@ import net.solocraft.util.TemporaryStatBonusManager;
 public final class RangedVerdictPlanning {
     static boolean qualified(ServerPlayer owner){
         return owner!=null&&owner.server.isSameThread()&&SansQualification.trueAuthority(owner)
-                &&JudgmentNativeAccess.view(owner).filter(v->v.soulWarden()&&v.nativeFinished()).isPresent();
+                &&JudgmentNativeAccess.view(owner).filter(v->v.soulWarden()&&(v.nativeFinished()||JudgmentAwakening.awakened(owner))).isPresent();
     }
     static double soulResistance(LivingEntity target){
         double intelligence=NativeHunterAccess.intelligence(target),strength=NativeHunterAccess.strength(target);

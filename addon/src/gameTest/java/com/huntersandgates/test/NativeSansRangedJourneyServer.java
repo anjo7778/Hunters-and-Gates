@@ -2429,8 +2429,18 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             if(ticks-awakeAt<45||RangedPlayerSessions.ready(p).isEmpty())return;
-            var starters=List.of("gaster_blaster","bone_barrage","sans_instinctive_dodge","sans_emergency_shortcut","sans_soul_grip");
+            var starters=List.of("gaster_blaster","bone_barrage","shortcut","sans_emergency_shortcut","sans_soul_grip");
             if(!starters.stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
+            if(stage.equals("seed")){
+                check(JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC && !JudgmentControl.revealed(p),"Private initial status");
+                check(JudgmentControl.select(p,JudgmentControl.Mode.CONCEALED)==1,"Select concealment");
+            }
+            check(JudgmentControl.concealed(p)&&!JudgmentControl.revealed(p),"Power control and privacy must survive death and reload");
+            var bonus=com.huntersandgates.families.sans.SansPassiveRules.stage(p);
+            check(bonus.health()>0&&bonus.mana()>0&&bonus.regeneration()>0,"Native starter passives");
+            check(!HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_authority").name())
+                    &&!RangedSovereignResistance.active(p)&&JudgmentDevelopment.current(p)==RangedDevelopmentLimits.BEGINNER,
+                    "A new Association character cannot inherit Monarch powers");
             check(state(p).HunterRank==1&&!net.solocraft.util.JobChangeQuestManager.isFinished(p)
                 &&net.solocraft.util.JobChangeQuestManager.advancementPoints(p)==0&&!RangedJobTrial.certified(p),"Provisional rank without Job Change or trial credit");
             check(!com.huntersandgates.policy.PowerSelection.baseEligible(PowerPolicyServer.policy(server),PowerCatalog.get(),"sans",true),"No NPC draw");
@@ -2441,7 +2451,47 @@ public final class NativeSansRangedJourneyServer {
             report.put("quest_points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));
             report.put("quest_finished",net.solocraft.util.JobChangeQuestManager.isFinished(p));
             report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
+            if(stage.equals("reopened")&&!associationCombat(p))return;
             learned=state(p).Plist;finish();
+        }
+        boolean associationCombat(ServerPlayer p){
+            if(player.controls==null||player.controls.status()!=MonarchControlStatePacket.Status.READY)return false;
+            if(target==null){
+                check(JudgmentControl.select(p,JudgmentControl.Mode.AUTOMATIC)==1,"Restore automatic paid selection");
+                p.teleportTo(.5,ARENA_FEET,.5);p.setXRot(0);p.setYRot(0);player.acknowledge();
+                target=new Zombie(EntityType.ZOMBIE,server.overworld());
+                target.setPos(.5,ARENA_FEET,11.5);
+                check(server.overworld().addFreshEntity(target),"An original hostile must join");
+                target.setTarget(p);originalHealth=target.getHealth();requestedAt=ticks;
+                report.put("native_start_mana",HunterMana.current(p));
+                report.put("native_start_maximum",HunterMana.maximum(p));
+                report.put("native_start_level",state(p).Level);
+                report.put("native_start_system",state(p).Player);
+                return false;
+            }
+            if(ticks-requestedAt==3){
+                var ability=PowerCatalog.get().abilities().get("gaster_blaster");
+                check(p.getMainHandItem().isEmpty(),"Starter cast requires no weapon");
+                beforeMana=HunterMana.current(p);
+                castWatch=NativeCastCommits.observe(p,60,r->{
+                    check(r.ability()==ability&&r.actorId().equals(owner)&&r.paidAmount()>0&&!r.borrowed()
+                            &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&castAt==0,"One real Gaster debit required");
+                    castAt=ticks;report.put("native_cast_cost",r.paidAmount());
+                    check(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"Original Gaster cooldown");
+                }).orElseThrow();
+                HunterAbilityRegistry.cast(p,ability.name());
+                return false;
+            }
+            check(ticks-requestedAt<60,"First paid Gaster must damage the hostile and earn natural mastery");
+            if(castAt==0||target.getHealth()>=originalHealth)return false;
+            var portfolio=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow();
+            var progress=portfolio.families().get("sans").evidence().get("judgment_contact");
+            if(progress==null || !progress.targets().contains(target.getUUID()))return false;
+            check(com.huntersandgates.policy.PowerPolicyServer.judgmentHistory(p).getCompound("karma").hasUUID(target.getUUID().toString()),
+                    "Positive Karma must be confirmed against the same actual hostile");
+            report.put("native_hit_loss",originalHealth-target.getHealth());
+            report.put("starter_mastery_outcomes",progress.outcomes());
+            castWatch.close();target.discard();return true;
         }
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();

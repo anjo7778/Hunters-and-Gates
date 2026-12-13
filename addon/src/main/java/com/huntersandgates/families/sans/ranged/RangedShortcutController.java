@@ -26,7 +26,18 @@ public final class RangedShortcutController extends LeasedFamilyController imple
                 var motionBefore=RangedCombatRuntime.NativeMotion.capture(plan.owner());
                 if(status==RangedEvasionPlanning.Activation.CURRENT){
                     moved=escape.kind()==RangedEvasionPlanning.Kind.STEP?e.rangedEvasionStep(escape.destination()):e.teleport(escape.destination());
-                    if(moved&&e.actor().position().distanceToSqr(origin)>.0025){setPos(e.actor().position());plan.runtime().evaded(this,origin);}
+                    if(moved&&e.actor().position().distanceToSqr(origin)>.0025){setPos(e.actor().position());plan.runtime().evaded(this,origin);
+                        if(JudgmentAwakening.awakened(plan.owner()) && e.paidSource()){
+                            for(var id:escape.observation().stationaryThreatSources()){
+                                var threat=e.level().getEntity(id);
+                                if(threat instanceof net.minecraft.world.entity.projectile.Projectile arrow)threat=arrow.getOwner();
+                                if(threat instanceof net.minecraft.world.entity.Mob attacker){
+                                    com.huntersandgates.progression.PowerMasteryEvents.defended(e.actor(),attacker,e.lease(),
+                                            com.huntersandgates.progression.MasteryEvidence.Kind.DODGE,1);
+                                    break;
+                                }
+                            }
+                        }}
                 }
                 plan.runtime().recordMovement(this,escape.airborne()?"AERIAL_STEP":escape.kind().name(),status==RangedEvasionPlanning.Activation.CURRENT&&!moved?"NATIVE_MOVEMENT_VETO":status.name(),before,origin,escape.destination(),moved,escape.observation().stationaryThreatSources(),motionBefore);
             }else if(plan.runtime().movementAvailable()&&plan.shortcut().currentObservation(plan.owner())){var origin=e.actor().position();if(e.teleport(plan.shortcut().destination())){setPos(e.actor().position());plan.runtime().personallyMoved(this,origin);}}

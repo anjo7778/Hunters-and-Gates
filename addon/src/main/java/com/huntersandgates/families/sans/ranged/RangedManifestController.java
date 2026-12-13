@@ -114,7 +114,7 @@ public final class RangedManifestController extends LeasedFamilyController imple
         if(!tracked){plan.runtime().track(this,this);tracked=true;}
         int now=getServer().getTickCount();if(serviced(now))return;
         var choices=RangedPreferencesStore.read(plan.owner()).preferences().orElse(null);if(choices==null||debits.size()>=128||lastDebitTick==now){discard();return;}
-        var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(plan.owner(),"sans"));
+        var development=JudgmentDevelopment.current(plan.owner());
         int emergency=HunterMana.cost(plan.owner(),AbilityCost.LOW);
         var prepared=(hall==null?RangedManifestPlanning.prepare(plan.owner(),choices,plan.runtime(),development,emergency,this)
                 :RangedManifestPlanning.hall(plan.owner(),choices,plan.runtime(),development,emergency,this,hall.anchor())).orElse(null);

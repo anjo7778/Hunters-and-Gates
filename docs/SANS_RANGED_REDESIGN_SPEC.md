@@ -1,5 +1,11 @@
 # Sans / Monarch of Judgment — consolidated ranged redesign contract
 
+## Judgment amendment · December 12, 2026
+
+The [Association profile and acceptance plan](JUDGMENT_ASSOCIATION.md) supersedes all mandatory
+Igris, Job Change, six-chamber and later trial requirements for new exclusive Judgment players.
+Older trial descriptions below document the optional legacy profile. Other Monarchs keep their own requirements.
+
 **Approved direction, implementation not complete.** This specification resolves earlier competing proposals into one target for the independent ranged redesign lane. Shared progression must be qualified separately first. Preserve the current playable Sans until the replacement passes exact-source native and rendered acceptance. Native internal vessel `huntersgates:soul_warden`, existing stable skill IDs, profile ownership, rank, level, skill points, cooldowns, claims and earned history remain compatible. No auto-grant from a display name or legacy slot. See `SANS_RANGED_MIGRATION_PLAN.tsv` for the exact 71-root design-only inventory. No public distribution of the supplied copyrighted soundtrack.
 
 ## Identity and controls

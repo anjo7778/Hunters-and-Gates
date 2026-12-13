@@ -42,6 +42,13 @@ public final class SansPassiveRules {
     public static StageBonus stage(ServerPlayer player) {
         // Job maxima are still native attributes; the tournament adapter clamps
         // their final values without replacing the job or its permanent progress.
+        if (com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(player)
+                && !PowerOperations.suppressed(player) && !com.huntersandgates.tournament.TournamentSuppression.limited(player))
+            return switch(SansQualification.stage(player)) {
+                case SOVEREIGN_OF_JUDGMENT -> SOVEREIGN;
+                case ABSOLUTE_JUDGMENT, GOD_OF_JUDGMENT -> ABSOLUTE;
+                default -> WARDEN;
+            };
         if (!nativeQualified(player, 1, PowerMastery.BEGINNER)) return NONE;
         return switch (SansQualification.stage(player)) {
             case UNCLAIMED -> NONE;

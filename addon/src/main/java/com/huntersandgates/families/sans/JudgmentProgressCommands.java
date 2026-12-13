@@ -1,6 +1,8 @@
 package com.huntersandgates.families.sans;
 
 import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.families.sans.ranged.JudgmentControl;
+import com.huntersandgates.families.sans.ranged.JudgmentAwakening;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.progression.ChallengeProgress;
 import com.huntersandgates.progression.PowerProgression;
@@ -15,7 +17,13 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 public final class JudgmentProgressCommands {
     private JudgmentProgressCommands(){}
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
+        var modes=Commands.literal("mode");
+        for(var mode:JudgmentControl.Mode.values())
+            modes.then(Commands.literal(mode.name().toLowerCase(java.util.Locale.ROOT))
+                    .executes(c->JudgmentControl.select(c.getSource().getPlayerOrException(),mode)));
         event.getDispatcher().register(Commands.literal("hunterjudgment")
+                .then(modes)
+                .then(Commands.literal("reveal").executes(c->JudgmentControl.reveal(c.getSource().getPlayerOrException())))
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
                 .then(Commands.literal("trials").executes(c->trials(c.getSource())))
@@ -35,6 +43,9 @@ public final class JudgmentProgressCommands {
     // JOB_CHANGE, TRANSCENDENCE, AUTHORITY, ASCENSION in that order.
     private static int trials(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
+        if(JudgmentAwakening.awakened(owner)){
+            tell(source,"Judgment develops through combat, combinations and difficult Gates. The archived trials are optional.");return 1;
+        }
         if(!com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner))return status(source);
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;
@@ -78,6 +89,7 @@ public final class JudgmentProgressCommands {
     }
     private static int claim(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
+        if(JudgmentAwakening.awakened(owner))return status(source);
         if(!JudgmentVesselClaim.ready(owner)){
             if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
                 source.sendFailure(Component.literal("Soul Warden selection is unavailable. Check /hunterjudgment status and wait for any pending return or save."));return 0;
@@ -110,7 +122,7 @@ public final class JudgmentProgressCommands {
                 tell(source,scene.isPresent()?"Judgment Incarnate is active at tier "+scene.get().intensity()+" of 3. Tap Authority with Manifestation selected to end it."
                         :"Hold Authority and select Manifestation. Release, then tap Authority to activate Judgment Incarnate. It costs mana to start and maintain.");
             }
-            tell(source,"Use /hunterjudgment trials for the trial order. Use /hunterjudgment leave to exit and keep completed chambers.");
+            if(!JudgmentAwakening.awakened(owner))tell(source,"Use /hunterjudgment trials for the trial order. Use /hunterjudgment leave to exit and keep completed chambers.");
             return 1;
         }
         var progress=PowerProgression.get(owner).map(p->p.families().get("sans"));

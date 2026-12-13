@@ -60,6 +60,16 @@ public final class PowerPolicyServer {
         requireThread(player.server);
         data(player.server).recordJudgment(PowerHolder.player(player.getUUID()),receipt);
     }
+    public static net.minecraft.nbt.CompoundTag judgmentHistory(ServerPlayer p) {
+        requireThread(p.server);
+        return data(p.server).judgmentHistory(PowerHolder.player(p.getUUID()));
+    }
+    public static void judgmentWitness(ServerPlayer p, com.huntersandgates.families.sans.ranged.JudgmentDevelopment.Witness witness) {
+        requireThread(p.server);
+        if (!witness.consume(p)) return;
+        data(p.server).witness(PowerHolder.player(p.getUUID()),new PowerPolicySavedData.UUIDKey(
+                judgmentReceipt(p),witness.kind(),witness.source()));
+    }
     public static int sansRangedVersion(MinecraftServer server) { return data(server).sansRangedVersion(); }
     public static long revision(MinecraftServer server) { return data(server).revision(); }
     public static boolean healthy(MinecraftServer server) {

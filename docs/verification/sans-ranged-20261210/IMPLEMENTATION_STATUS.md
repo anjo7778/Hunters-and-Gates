@@ -2055,3 +2055,6 @@ The full-size Titan in 5793f0e passed actual client checks but the top of the mo
 
 
 Judgment now uses native initial evaluation for a selected player in a fresh ranged world. Preserve the previous native Job Change test and evidence as an optional profile. Native server confirmation, gameplay and progression acceptance remain open.
+
+
+Association CI 49064322904 delivered the provisional report and native roots. The stale test alias and native JOB reader were exposed. Keep artifact 16655172040 intact. Exercise the original five roots, no quest credit or premature Authority, concealment through respawn and a native paid unarmed attack after reopen. Shared pilot qualification and live advancement still require acceptance.

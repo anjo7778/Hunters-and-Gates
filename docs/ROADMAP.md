@@ -1,5 +1,11 @@
 # Hunters & Gates development scope
 
+## Judgment amendment · December 12, 2026
+
+The [Association profile and acceptance plan](JUDGMENT_ASSOCIATION.md) supersedes all mandatory
+Igris, Job Change, six-chamber and later trial requirements for new exclusive Judgment players.
+Older trial descriptions below document the optional legacy profile. Other Monarchs keep their own requirements.
+
 ## Accepted Monarch and NPC redesign — 2026-12-06
 
 The user has authorized the [nine-Monarch and NPC progression overhaul](MONARCH_NPC_OVERHAUL.md).

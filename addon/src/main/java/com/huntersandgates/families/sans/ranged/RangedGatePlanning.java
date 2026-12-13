@@ -13,7 +13,9 @@ final class RangedGatePlanning {
     static final int RANGE=64,LIFETIME=64;
     private RangedGatePlanning(){}
     static boolean qualified(ServerPlayer owner){
-        return RangedManifestPlanning.hallQualified(owner);
+        return RangedManifestPlanning.hallQualified(owner) || JudgmentAwakening.awakened(owner)
+                && RangedSovereignResistance.active(owner)
+                && JudgmentDevelopment.current(owner)==RangedDevelopmentLimits.PARTIAL_AUTHORITY;
     }
     record Prepared(ServerPlayer owner,RangedCombatRuntime runtime,RangedBlasterGeometryPlan.Plan geometry,
                     JudgmentGateLayout.Layout layout,List<RangedBoneProgram.Bone> bones,RangedManaPlanner.WorkQuote resource){

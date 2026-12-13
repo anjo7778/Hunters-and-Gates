@@ -45,6 +45,8 @@ public final class SansQualification {
     }
     public static Stage stage(ServerPlayer player) {
         if (!owner(player)) return Stage.UNCLAIMED;
+        if (com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(player))
+            return com.huntersandgates.families.sans.ranged.JudgmentDevelopment.title(player);
         var nativeJob=JudgmentNativeAccess.view(player);
         if (nativeJob.isEmpty() || !nativeJob.get().soulWarden() || !nativeJob.get().nativeFinished()) return Stage.UNCLAIMED;
         if (!newTranscendent(player)) return Stage.SOUL_WARDEN;

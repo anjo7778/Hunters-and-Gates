@@ -1060,7 +1060,8 @@ public final class PowerSettingsScreen extends Screen {
                             () -> setStartChoice(new PlayerStart(current.mode(), rarity, ""))));
                 } else if (current.mode() == StartMode.FAMILY) {
                     startFamilies().stream().sorted(java.util.Comparator.comparing(FamilyInfo::name)).forEach(info ->
-                            options.add(new Choice(info.name(), info.id() + " " + info.category(), current.familyId().equals(info.id()),
+                            options.add(new Choice(info.id().equals("sans")?"Judgment (player only)":info.name(),
+                                    info.id().equals("sans")?"Guaranteed at your first Association evaluation in a new world":info.id() + " " + info.category(), current.familyId().equals(info.id()),
                                     () -> setStartChoice(new PlayerStart(current.mode(), current.rarity(), info.id())))));
                 }
                 openChoices(current.mode() == StartMode.FAMILY ? "Choose starting power" : "Choose starting rarity", anchor, options, false);

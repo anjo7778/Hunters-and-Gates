@@ -23,7 +23,12 @@ public abstract class CivicPlayerClearMixin {
     @Inject(method="recordGateClear(Lnet/minecraft/server/level/ServerPlayer;Ljava/util/UUID;IZZ)V",at=@At("RETURN"))
     private static void huntersgates$finishClear(ServerPlayer player,UUID gate,int rank,boolean red,boolean solo,CallbackInfo callback) {
         var stack=huntersgates$clears.get();if(stack.isEmpty())return;long before=stack.pop();if(stack.isEmpty())huntersgates$clears.remove();
-        if(player!=null && player.getServer()!=null)CivicService.nativePlayerClearRecorded(player,gate,before,huntersgates$counter(player));
+        if(player!=null && player.getServer()!=null){
+            long after=huntersgates$counter(player);
+            CivicService.nativePlayerClearRecorded(player,gate,before,after);
+            if(after>before && before>=0 && after-before==1)
+                com.huntersandgates.families.sans.ranged.JudgmentDevelopment.cleared(player,gate,rank,red);
+        }
     }
     @Unique private static long huntersgates$counter(ServerPlayer player) {
         if(player==null || player.getServer()==null || !player.getServer().isSameThread())return 0;

@@ -86,13 +86,15 @@ public final class RangedCombatRuntime {
         runtime.lastPaidContact=owner.server.getTickCount();
         var source=runtime.hall();var pulse=source==null?null:source.paidHall(owner);
         if(pulse==null||!pulse.covers(target,target.getX(),target.getY(),target.getZ())){
-            runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
+            double gain=runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
+            if(gain>0)JudgmentDevelopment.contact(owner,target,fact);
             return;
         }
         // Never substitute effective damage for actual health lost. Original
         // hit evidence, event uniqueness, decay and shared ceilings stay intact.
-        runtime.karma.recordHallContact(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),
-                owner.server.getTickCount(),pulse,RangedSovereignResistance.active(target));
+        if(runtime.karma.recordHallContact(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),
+                owner.server.getTickCount(),pulse,RangedSovereignResistance.active(target))>0)
+            JudgmentDevelopment.contact(owner,target,fact);
     }
     public static boolean acceptsHostileKarmaTarget(ServerPlayer owner,net.minecraft.world.entity.LivingEntity attacker){
         return acceptsPaidKarmaTarget(owner,attacker)&&RangedHostility.allowed(owner,attacker,false);
@@ -208,7 +210,7 @@ public final class RangedCombatRuntime {
         if(!live())return Optional.empty();
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return Optional.empty();
         int tick=owner.server.getTickCount();var occupied=capacity.occupied();
-        var limit=liveLimits(owner,RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans")));
+        var limit=liveLimits(owner,JudgmentDevelopment.current(owner));
         int remaining=RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut");
         String dodge=!choices.automaticDodge()?"OFF":RangedPlayerControls.learnedEvasion(owner)==null?"LOCKED":remaining>0?"RECOVERING":!RangedShortcutPlanning.motionReady(owner)?"ACTION_LOCK":"READY";
         // Display only this owner's already recorded marks on its retained
@@ -434,7 +436,7 @@ public final class RangedCombatRuntime {
     static RangedCapacityLedger.Limits liveLimits(ServerPlayer owner,RangedDevelopmentLimits earned){
         int tier=paidManifestIntensity(owner);
         return new RangedCapacityLedger.Limits(
-                Math.min(48,RangedManifestIntensity.capacity(earned.blasterPoints,tier)),
+                JudgmentDevelopment.capacity(owner,earned,tier),
                 RangedManifestIntensity.capacity(earned.bonePoints,tier));
     }
     static int paidManifestIntensity(ServerPlayer owner){

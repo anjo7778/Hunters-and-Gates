@@ -172,12 +172,15 @@ public final class RangedManaPlanner {
         // Protect the actual fixed-motion footprint and current movement heat,
         // not just the unweighted legacy LOW-cost alias. No future recovery
         // or resource reservation is manufactured by this numerical floor.
-        var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        var development=JudgmentDevelopment.current(owner);
         double reserve=defensive?0:RangedEmergencyReserve.required(choices.reserveMana(),emergencyNativePrice,
                 development.quickShortcutRange,RangedCombatRuntime.currentEvasionWeight(owner)),protectedNow=reserve+forecast.dueSecond();
         if(!Double.isFinite(protectedNow)||resource.nativeMana()<=protectedNow)return workDenied(Denial.RESERVE);
         double recovered=resource.baseRecoveredLastSecond()+resource.stageRecoveredLastSecond();if(!Double.isFinite(recovered))return workDenied(Denial.BAD_CONTEXT);
-        var snapshot=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),protectedNow,capacity,used,recovered);
+        var mode=JudgmentControl.mode(owner);
+        double ceiling=fixedMotion?intelligence:intelligence*JudgmentControl.limit(mode);
+        if(!fixedMotion && outputFraction==0 && mode==JudgmentControl.Mode.UNRESTRICTED)outputFraction=1;
+        var snapshot=new RangedJudgmentBudget.Snapshot(ceiling,resource.nativeMana(),protectedNow,capacity,used,recovered);
         var proposed=RangedJudgmentBudget.strategy(snapshot,forecast.continuingPerSecond());
         var spending=choices.spending()==RangedPreferences.Spending.AUTO?hysteresis(previous,proposed,recovered,forecast.continuingPerSecond())
                 :RangedJudgmentBudget.Spending.valueOf(choices.spending().name());
@@ -201,11 +204,17 @@ public final class RangedManaPlanner {
             if(remaining<snapshot.dodgeReserve()||!(remaining<bank)||Math.abs((bank-remaining)-price)>1e-6)
                 return workDenied(Denial.MANUAL_UNAFFORDABLE);
             plan=Optional.of(new RangedJudgmentBudget.WorkPlan(weight,0,price));
-        }else if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
+        }else if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:Math.min(ceiling,intelligence*outputFraction),firingLoad,band);
         else plan=RangedAutomaticOutput.quote(snapshot,weight,firingLoad,band,automaticAllowance,
                 choices.spending()==RangedPreferences.Spending.AUTO&&resource.completeRecoveryWindow()&&recovered==0);
         if(plan.isEmpty())return workDenied(manual?Denial.MANUAL_UNAFFORDABLE:Denial.NO_PAYABLE_OUTPUT);
         if(!resource.current(owner))return workDenied(Denial.BAD_CONTEXT);
+        if(JudgmentAwakening.awakened(owner)){
+            var paid=plan.orElseThrow();
+            // Native affinity discounts only whole units. Never turn a cast into a free action.
+            int price=paid.nativeManaCost()-paid.nativeManaCost()/20;
+            plan=Optional.of(new RangedJudgmentBudget.WorkPlan(paid.capacityUsed(),paid.outputRawIntelligence(),price));
+        }
         return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits),source,tier)));
     }
     /** Source-owned upkeep pricing only. A native original paid source must

@@ -74,7 +74,7 @@ public final class RangedBonePlanning {
         if(targets.isEmpty())return deny(Denial.NO_TARGET);
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),32+targets.size()*targets.size()/16))return deny(Denial.WORK_BUDGET);
         var b=choices.bones();
-        boolean colored=JudgmentNativeAccess.view(owner).filter(JudgmentNativeAccess.View::soulWarden).isPresent();
+        boolean colored=(!JudgmentAwakening.awakened(owner)||JudgmentDevelopment.current(owner).ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal())&&JudgmentNativeAccess.view(owner).filter(JudgmentNativeAccess.View::soulWarden).isPresent();
         if(!colored&&b.color()!=RangedPreferences.BoneColor.AUTO&&b.color()!=RangedPreferences.BoneColor.WHITE)return deny(Denial.LOCKED_COLOR);
         var kind=switch(b.size()){case AUTO,STANDARD->RangedBoneProgram.Kind.STANDARD;case HEAVY->RangedBoneProgram.Kind.HEAVY;case COLOSSAL->RangedBoneProgram.Kind.COLOSSAL;};
         if(kind==RangedBoneProgram.Kind.HEAVY&&stage.ordinal()<RangedDevelopmentLimits.ADVANCED.ordinal()

@@ -61,7 +61,7 @@ public final class RangedEyeController extends LeasedFamilyController implements
         if(!tracked){plan.runtime().track(this,this);tracked=true;}
         int now=getServer().getTickCount();if(serviced(now))return;
         var choices=RangedPreferencesStore.read(plan.owner()).preferences().orElse(null);if(choices==null||debits.size()>=128||lastDebitTick==now){discard();return;}
-        var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(plan.owner(),"sans"));
+        var development=JudgmentDevelopment.current(plan.owner());
         var prepared=RangedEyePlanning.prepare(plan.owner(),choices,plan.runtime(),development,HunterMana.cost(plan.owner(),AbilityCost.LOW),this).orElse(null);
         if(prepared==null){discard();return;}
         pending=new Continuation(this,choices,prepared);var paid=execution.spendEye(pending);pending=null;

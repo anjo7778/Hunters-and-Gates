@@ -129,7 +129,7 @@ public final class RangedNativeAdmission {
         public boolean retained(){
             return !closed&&runtime.live()
                     &&(manifest==null||manifest.hall()==null||RangedManifestPlanning.hallQualified(owner)&&RangedManifestPlanning.inside(owner,manifest.hall().anchor()))
-                    &&(gate==null||RangedGatePlanning.qualified(owner))&&(verdict==null||RangedVerdictPlanning.qualified(owner))&&RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans")).ordinal()>=development.ordinal();
+                    &&(gate==null||RangedGatePlanning.qualified(owner))&&(verdict==null||RangedVerdictPlanning.qualified(owner))&&JudgmentDevelopment.current(owner).ordinal()>=development.ordinal();
         }
         /** Called by the original pinned native registry immediately before
          * its real debit. Read-only geometry, never payment/funding authority. */
@@ -158,7 +158,7 @@ public final class RangedNativeAdmission {
         public boolean capacityActive(UUID actualSource){return retained()&&source!=null&&source.equals(actualSource)&&lease!=null&&lease.active();}
         Optional<RangedCapacityLedger.Retained> retainedCapacity(UUID actualSource){
             if(!capacityActive(actualSource))return Optional.empty();
-            var current=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans"));
+            var current=JudgmentDevelopment.current(owner);
             return runtime.capacity().retained(lease,RangedCombatRuntime.liveLimits(owner,current),owner.server.getTickCount());
         }
         public boolean validatePending(UUID actualSource){
@@ -206,7 +206,7 @@ public final class RangedNativeAdmission {
                 return deny(Denial.COOLDOWN,"This Sans action is still recovering from its previous native cast.");
             int emergency=HunterMana.cost(owner,AbilityCost.LOW);
             if(emergency<1||HunterMana.isFree(owner))return deny(Denial.RESOURCE,"A valid native paid resource context is required.");
-            var development=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans"));
+            var development=JudgmentDevelopment.current(owner);
             if(route.destination()==RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT){
                 if(!RangedGatePlanning.qualified(owner))return deny(Denial.PLAN,"Gate of Judgment requires earned Authority.");
                 var gate=RangedGatePlanning.prepare(owner,choices,runtime,development,emergency).orElse(null);
@@ -225,7 +225,7 @@ public final class RangedNativeAdmission {
             }
             if(route.destination()==RangedLegacyRoutes.Destination.MANIFESTATION){
                 if(!RangedSovereignResistance.active(owner)||choices.authority()!=RangedPreferences.Authority.MANIFESTATION
-                        ||runtime.manifestation()!=null)return deny(Denial.PLAN,"Select Manifestation after native Soul Warden Job Change.");
+                        ||runtime.manifestation()!=null)return deny(Denial.PLAN,"Select Manifestation after earning Monarch mastery.");
                 var result=RangedManifestPlanning.prepare(owner,choices,runtime,development,emergency,null).orElse(null);
                 if(result==null)return deny(Denial.PLAN,"Manifestation cannot sustain a paid interval while protecting your reserve.");
                 var prepared=new Prepared(owner,canonical,runtime,choices,development,null,null,null,null,null,null,null,null,result);

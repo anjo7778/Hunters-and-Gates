@@ -14,7 +14,9 @@ public final class RangedSovereignResistance {
                 &&!com.huntersandgates.platform.PowerOperations.suppressed(player)
                 &&!com.huntersandgates.tournament.TournamentSuppression.limited(player)
                 &&JudgmentNativeAccess.view(player).filter(view->view.ownsSans()&&view.soulWarden()
-                        &&view.nativeFinished()&&!view.selectionPending()).isPresent();
+                        &&(view.nativeFinished()||JudgmentAwakening.awakened(player)
+                            &&JudgmentDevelopment.current(player).ordinal()>=RangedDevelopmentLimits.MONARCH.ordinal())
+                        &&!view.selectionPending()).isPresent();
     }
     // Provisional basic resistance. Apply once to the additional paid effect,
     // never to existing velocity, fall damage or the original mana receipt.

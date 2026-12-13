@@ -78,12 +78,15 @@ public final class JudgmentAwakening {
                 && MonarchNativeAccess.holdsClaim(p.server,p.getUUID(),CLAIM);
     }
     public static boolean awakened(ServerPlayer p) {
-        if (!current(p) || !p.hasData(PowerProfiles.JUDGMENT) || !PowerPolicyServer.healthy(p.server)
+        return current(p) && registered(p) && NativeHunterAccess.isAwakened(p) && PowerProgression.owns(p,"sans");
+    }
+    // The quest recovery hook also runs while a new body is being joined.
+    public static boolean registered(ServerPlayer p) {
+        if (p == null || !p.server.isSameThread() || !p.hasData(PowerProfiles.JUDGMENT) || !PowerPolicyServer.healthy(p.server)
                 || PowerPolicyServer.sansRangedVersion(p.server) != 1) return false;
         var data = p.getData(PowerProfiles.JUDGMENT);
         return data.hasUUID("owner") && p.getUUID().equals(data.getUUID("owner"))
                 && data.hasUUID("receipt") && data.getUUID("receipt").equals(PowerPolicyServer.judgmentReceipt(p))
-                && NativeHunterAccess.isAwakened(p) && PowerProgression.owns(p,"sans")
                 && PowerPolicyServer.ownedFamilies(p.server,PowerHolder.player(p.getUUID())).contains("sans")
                 && identity(p);
     }

@@ -149,7 +149,7 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         var previous=plan.runtime().observation().lastMovement();
         if(previous!=null&&tick>=previous.nativeTick()&&tick-previous.nativeTick()<=4){clearNeutralHeight();return;}
         if(!plan.runtime().movementAvailable()){clearNeutralHeight();return;}
-        var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        var development=JudgmentDevelopment.current(owner);
         var input=RangedFlightPlanning.input(owner,plan.runtime());
         observeNeutralHeight(owner,input);
         var motion=RangedFlightPlanning.motion(owner,plan.runtime(),development).orElse(null);

@@ -329,6 +329,7 @@ def verify_association(output,host):
     rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
     require(host['status']=='passed' and host['development']=='beginner' and len(host['processes'])==3,'Three completed Association processes required')
     require(len({(r['pid'],r['process_started']) for r in rows})==3,'Reuse of a native process')
+    require(rows[2]['native_cast_cost']>0 and rows[2]['native_hit_loss']>0 and rows[2]['starter_mastery_outcomes']==1,'Missing fresh paid combat or duplicate mastery')
     require(rows[0]['initial_station'] and rows[0]['report_received'] and rows[1]['respawned'],'Missing evaluation, report or respawn')
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['stage']==stage and row['status']=='passed' and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Foreign Association result')

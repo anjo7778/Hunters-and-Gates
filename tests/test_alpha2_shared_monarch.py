@@ -84,6 +84,44 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 observe(invalid)
 
+    def test_citadel_is_measured_separately_before_contextual_entry(self):
+        actor,gate,instance=(str(uuid.uuid4()) for _ in range(3))
+        settled=dict(kind="DIVINE",level=168,xp=123.5,points=190)
+        bank=[]
+        for tick in range(19):
+            cash=190-tick*10
+            row=dict(actor=actor,tick=tick+1,amount=10,button=3 if tick<18 else 0,before=cash,after=cash-10,
+                     strength_before=248,strength_after=248 if tick<18 else 258,
+                     vitality_before=198+10*tick,vitality_after=198+10*min(tick+1,18))
+            bank.append("HG_AUTHORITY_INVESTMENT "+json.dumps(row))
+        first=dict(actor=actor,identity="iron_body",age=1,gate=None,instance=None,step="before",health=124,
+                   actual_contacts=0,walk_inputs=0,mana=1000,level=168,xp=123.5,points=0,cumulative_native_xp_delta=0)
+        entered=dict(first,step="entered",age=10,gate=gate,instance=instance)
+        defense=dict(entered,step="defense",age=25,mana=960,walk_inputs=7)
+        final=dict(defense,step="returned",age=800,level=169,points=3,actual_contacts=11,cumulative_native_xp_delta=2696)
+        payment=dict(receipt=str(uuid.uuid4()),mana_before=1000,mana_after=960,paid=40,actor=actor,
+                     instance=instance,age=25,native_tick=200,ability="monarch_iron_rebuke",cooldown=120)
+        controls=[dict(actor=actor,tick=820+i,button=0,amount=1,before=3-i,after=2-i,strength_before=258+i,
+                       strength_after=259+i,vitality_before=378,vitality_after=378) for i in range(3)]
+        def measure(last=final,cost=payment,inputs=controls):
+            rows=bank+["HG_CITADEL_SPLIT health=124"]
+            rows+=["HG_ALPHA21_CITADEL "+json.dumps(x) for x in (first,entered)]
+            rows.append("HG_CITADEL_PAID "+json.dumps(cost))
+            rows+=["HG_ALPHA21_CITADEL "+json.dumps(x) for x in (defense,last)]
+            rows+=["HG_AUTHORITY_INVESTMENT "+json.dumps(x) for x in inputs]
+            return runner.expedition_investment("\n".join(rows),actor,settled)
+        self.assertEqual(measure()["expedition"]["gain"],2696)
+        for mutation in (dict(points=6),dict(gate=actor),dict(instance=actor),dict(level=168),dict(xp=124),
+                         dict(actor=gate),dict(health=0),dict(actual_contacts=0),dict(step="observed")):
+            with self.subTest(change=mutation),self.assertRaises(ValueError):
+                measure(last=dict(final,**mutation))
+        for change in (dict(mana_after=961),dict(cooldown=0),dict(actor=gate),dict(instance=actor),
+                       dict(ability="fake"),dict(age=24),dict(mana_before=999,mana_after=959)):
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                measure(cost=dict(payment,**change))
+        with self.assertRaises(ValueError):measure(inputs=controls[:-1])
+        with self.assertRaises(ValueError):measure(inputs=[dict(controls[0],strength_after=270)]+controls[1:])
+
     def test_challenge_requires_one_matching_refusal_and_distinct_registration(self):
         gate=str(uuid.uuid4())
         actor=str(uuid.uuid4())

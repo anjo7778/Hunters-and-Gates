@@ -273,6 +273,92 @@ def contextual_investment(console,actor,points):
     return dict(vitality=180,strength=spent-180,actions=len(rows))
 
 
+def citadel_bank(console,actor,settled):
+    """Reconcile the separate S raid against the same returned Divine owner."""
+    marker='HG_ALPHA21_CITADEL '
+    samples=[json.loads(line.split(marker,1)[1]) for line in console.splitlines() if marker in line]
+    require(3<=len(samples)<=18000 and all(isinstance(s,dict) for s in samples),
+            'Missing original Citadel observations')
+    require([s['step'] for s in samples if s['step'] not in ('observed','defense')]==['before','entered','returned']
+            and samples[0]['step']=='before' and samples[-1]['step']=='returned',
+            'Require one ordered complete Citadel return')
+    first,last=samples[0],samples[-1]
+    require(first['age']==1 and first['points']==0 and settled['kind']=='DIVINE'
+            and first['level']==settled['level'] and first['xp']==settled['xp']
+            and first['gate'] is None and first['instance'] is None,
+            'Expected the original settled Divine bank after investment')
+    gate=original_uuid(last['gate'],'Citadel gate')
+    instance=original_uuid(last['instance'],'Citadel instance')
+    require(len({gate,instance,actor})==3,'Distinct expedition identities required')
+    entered=False
+    previous=(0,0,0,0,0)
+    for s in samples:
+        if s['step']=='entered':entered=True
+        require(s['actor']==actor and s['identity']=='iron_body' and (s['gate'] in (None,gate))
+                and (s['instance']==instance if entered else s['instance'] is None)
+                and (not entered or s['gate']==gate)
+                and all(type(s[k]) is int and s[k]>=0 for k in ('age','actual_contacts','walk_inputs'))
+                and 1<=s['age']<=18000 and all(finite(s[k]) and s[k]>=0 for k in
+                    ('level','xp','points','health','mana','cumulative_native_xp_delta'))
+                and s['level']==int(s['level']) and s['health']>0,
+                'Invalid original Citadel participant or resources')
+        delta=s['level']-first['level']
+        gain=8*delta*(s['level']+first['level'])+s['xp']-first['xp']
+        current=(s['age'],s['level'],s['actual_contacts'],s['walk_inputs'],s['cumulative_native_xp_delta'])
+        require(s['points']==3*delta and abs(gain-current[-1])<=1e-6
+                and all(a<=b for a,b in zip(previous,current)), 'Citadel XP, points or native counters drifted')
+        previous=current
+    require(last['actual_contacts']>0 and last['walk_inputs']>0 and last['cumulative_native_xp_delta']>0,
+            'No paid physical raid gain observed')
+    payments=[json.loads(line.split('HG_CITADEL_PAID ',1)[1]) for line in console.splitlines() if 'HG_CITADEL_PAID ' in line]
+    require(0<len(payments)<=128 and len(payments)==sum(s['step']=='defense' for s in samples)
+            and len({original_uuid(row['receipt'],'Citadel cost') for row in payments})==len(payments)
+            and all(all(finite(row[k]) for k in ('mana_before','mana_after','paid')) and row['mana_after']>=0
+                    and row['mana_before']-row['mana_after']==row['paid']>0 for row in payments),
+            'Missing or repeated Citadel payments')
+    previous_tick=-1
+    for row,seen in zip(payments,[s for s in samples if s['step']=='defense'],strict=True):
+        require(row['actor']==actor and row['instance']==instance==seen['instance']
+                and type(row['native_tick']) is int and row['native_tick']>previous_tick
+                and type(row['age']) is int and row['age']==seen['age'] and row['mana_after']==seen['mana']
+                and row['ability'] in ('monarch_iron_manifestation','monarch_iron_rebuke','reinforcement_1','reinforcement_2',
+                                       'super_strength_1','super_strength_2')
+                and type(row['cooldown']) is int and row['cooldown']>0, 'Wrong Citadel actor, action or cooldown')
+        previous_tick=row['native_tick']
+    return dict(gate=gate,instance=instance,actor=actor,level=last['level'],xp=last['xp'],
+                points=last['points'],gain=last['cumulative_native_xp_delta'],contacts=last['actual_contacts'],
+                walk_inputs=last['walk_inputs'],payments=len(payments))
+
+
+def expedition_investment(console,actor,settled):
+    """Re-use the original strict panel contract for the first bank.
+    After return, every extra point must come from the independently reconciled expedition."""
+    before,separator,rest=console.partition('HG_CITADEL_SPLIT ')
+    require(separator and 'HG_CITADEL_SPLIT ' not in rest,'Missing or repeated measured split')
+    initial=contextual_investment(before,actor,settled['points'])
+    result=citadel_bank(console,actor,settled)
+    prior=json.loads(before.rsplit('HG_AUTHORITY_INVESTMENT ',1)[1].splitlines()[0])
+    points=result['points']
+    returned=False
+    for line in rest.splitlines():
+        if 'HG_ALPHA21_CITADEL ' in line:
+            returned=json.loads(line.split('HG_ALPHA21_CITADEL ',1)[1])['step']=='returned'
+        if 'HG_AUTHORITY_INVESTMENT ' not in line:continue
+        row=json.loads(line.split('HG_AUTHORITY_INVESTMENT ',1)[1])
+        amount=10 if points>=10 else 1
+        require(returned and points>0 and row['actor']==actor and type(row['tick']) is int and row['tick']>prior['tick']
+                and type(row['amount']) is int and row['amount']==amount and type(row['button']) is int and row['button']==0
+                and all(finite(row[k]) for k in ('before','after','strength_before','strength_after','vitality_before','vitality_after'))
+                and row['before']==points and row['after']==points-amount
+                and prior['strength_after']==row['strength_before']==row['strength_after']-amount
+                and prior['vitality_after']==row['vitality_before']==row['vitality_after'],
+                'Post-raid input must use only the new earned points')
+        prior=row
+        points-=amount
+    require(points==0,'Unspent post-raid bank')
+    return dict(initial=initial,expedition=result)
+
+
 def contextual_receipt(donor: dict, console: str) -> dict:
     marker='HG_ALPHA21_CONTEXTUAL_ADMISSION '
     lines=[line.split(marker,1)[1] for line in console.splitlines() if marker in line]
@@ -497,10 +583,15 @@ def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
     parser.add_argument('--contextual-solo',action='store_true')
+    parser.add_argument('--measure-citadel',action='store_true',
+                        help='Separate controlled S expedition on the same returned Divine Iron Body character.')
     parser.add_argument('--identity',choices=IDENTITIES,required=True)
     parser.add_argument('--gradle',default='gradlew.bat' if os.name=='nt' else './gradlew')
     parser.add_argument('--timeout',type=int,default=2400)
     args=parser.parse_args();require(60<=args.timeout<=2700,'One native component process remains bounded')
+    require(not args.measure_citadel or args.contextual_solo,'The measurement is separate from ordinary solo qualification')
+    require(not any(k in os.environ for k in ('HG_ALPHA21_MEASURE_CITADEL','HG_ALPHA21_CITADEL_SPLIT')),
+            'Use the explicit --measure-citadel profile, not inherited controller flags')
     source=original.git('rev-parse','HEAD')
     require(re.fullmatch('[a-f0-9]{40}',args.source) is not None and args.source==source,'Exact committed source is required')
     require(not original.git('status','--porcelain','--untracked-files=all'),'Native evidence requires clean committed source')
@@ -521,7 +612,7 @@ def main() -> int:
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
     if args.contextual_solo:
         command.insert(command.index('-Palpha2SharedMonarchNativeClock=true'),'-Palpha21ContextualSolo=true')
-    record={'schema':1,'contextual_solo':args.contextual_solo,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
+    record={'schema':1,'measure_citadel':args.measure_citadel,'contextual_solo':args.contextual_solo,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
             'status':'failed','source_files':hashes,'required_cases':selected,'command':command,'native_process_exit':None,
             'initial_free_bytes':free,'natural_first_job_qualified':False,'rendered_survival_qualified':False,
             'limitations':['Historical Job, native class, Transcendent/research, S licence and finite initial resources are explicit inputs.',
@@ -535,6 +626,8 @@ def main() -> int:
         print('Running original '+args.identity+' shared Authority/God journey: '+str(output),flush=True)
         with (output/'console.original.log').open('xb') as log:
             env=os.environ.copy();env['GITHUB_SHA']=source
+            if args.measure_citadel:
+                env.update(HG_ALPHA21_MEASURE_CITADEL='1', HG_ALPHA21_CITADEL_SPLIT='1')
             process=subprocess.Popen(command,cwd=ROOT/'addon',env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=os.name!='nt')
             deadline=time.monotonic()+args.timeout
             try:
@@ -551,7 +644,10 @@ def main() -> int:
         record['original_journey']=evidence(world,args.identity,record['original_profile'],
                                               challenge_console=original_console if args.contextual_solo else None)
         record['authority_stage_banks']=stage_banks(world,record['original_journey']['journey'],original_console)
-        if args.contextual_solo:
+        if args.measure_citadel:
+            record['investment']=expedition_investment(original_console,record['original_journey']['journey']['actor'],
+                                                         record['authority_stage_banks'][-1])
+        elif args.contextual_solo:
             record['investment']=contextual_investment(original_console,record['original_journey']['journey']['actor'],
                                                          record['authority_stage_banks'][-1]['points'])
         record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])

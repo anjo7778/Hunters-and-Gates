@@ -204,7 +204,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private static final ResourceLocation CITADEL=ResourceLocation.parse("slrdungeons:corrupted_celestial_citadel");
     private double initialLevel,initialXp,initialPoints,observedXp;
     private int raidHits,impactSamples,citadelRefusals;
-    private boolean observingImpacts;
+    private boolean observingImpacts,measuringCitadel;
     private final Consumer<LivingDamageEvent.Post> raidObserver=this::observeRaidDamage;
 
     private void observeRaidDamage(LivingDamageEvent.Post event){
@@ -222,7 +222,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             row.put("attacker_distance",p.distanceTo(attacker));
             row.put("attacker_visible",p.hasLineOfSight(attacker));
         }
-        if(contextual()){
+        if(!measuringCitadel&&contextual()){
             row.put("phase",phase);row.put("world",p.serverLevel().dimension().location().toString());
             row.put("position",p.position());row.put("fall",p.fallDistance);row.put("supported",p.onGround());
             row.put("instance",instance==null?null:instance.id());
@@ -231,7 +231,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             row.put("armor",p.getArmorValue());row.put("maximum",p.getMaxHealth());row.put("mana",HunterMana.current(p));
             row.put("boss",boss!=null&&boss==attacker);
         }
-        System.out.println((contextual()?"HG_CHALLENGE_IMPACT ":"HG_CITADEL_IMPACT ")+new GsonBuilder().serializeNulls().create().toJson(row));
+        System.out.println((!measuringCitadel&&contextual()?"HG_CHALLENGE_IMPACT ":"HG_CITADEL_IMPACT ")+new GsonBuilder().serializeNulls().create().toJson(row));
     }
     private boolean exitUsed;
     private final Set<UUID> witnessed=new HashSet<>();
@@ -268,6 +268,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,raidObserver);
             observingImpacts=true;
         }
+        measuringCitadel=true;
         sample(age==1?"before":null);
         if(phase==0){
             var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
@@ -358,7 +359,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 if(input==null)input=ChamberRetreat.citadelInput(p.distanceToSqr(exposed),transformed,ready);
                 if(input!=null)cast(input);
                 if(paidInputs.size()>before){
-                    System.out.println("HG_CITADEL_PAID "+new GsonBuilder().create().toJson(paidInputs.getLast()));
+                    var debit=new LinkedHashMap<>(paidInputs.getLast());
+                    debit.put("actor",p.getStringUUID());debit.put("instance",instance.id());
+                    debit.put("age",age);debit.put("cooldown",AbilityCooldowns.remainingTicks(p,"huntersgates",input));
+                    System.out.println("HG_CITADEL_PAID "+new GsonBuilder().create().toJson(debit));
                     sample("defense");
                 }
             }
@@ -482,7 +486,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         if(receipts.isEmpty()){
             h.assertTrue(HunterMana.current(p)==before,"A refused native input cannot secretly withdraw or supply mana");
             if(observingImpacts&&citadelRefusals++<32)
-                System.out.println((contextual()?"HG_CHALLENGE_REFUSED actor=":"HG_CITADEL_REFUSED actor=")+p.getUUID()+" age="+age+" ability="+root+" mana="+before);
+                System.out.println((!measuringCitadel&&contextual()?"HG_CHALLENGE_REFUSED actor=":"HG_CITADEL_REFUSED actor=")+p.getUUID()+" age="+age+" ability="+root+" mana="+before);
             return;
         }
         h.assertTrue(receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())

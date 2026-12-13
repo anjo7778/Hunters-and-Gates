@@ -1622,6 +1622,24 @@ public final class NativeSansRangedJourneyServer {
                         }
                     }
                 }
+                // Preserve eye-height cover during the first bare-hand
+                // break. Never switch a live mining action or infer a bar
+                // from the one above it without a second actual eye ray.
+                if(observed!=null&&breaking==null&&openedGateColumn==null&&s.stage.equals("adopted")
+                        &&observed.getY()==p.blockPosition().getY()+1&&level.hasChunkAt(observed)
+                        &&level.getBlockState(observed).is(Blocks.IRON_BARS)){
+                    var lower=observed.below();
+                    if(level.getBlockState(lower).is(Blocks.IRON_BARS)&&p.getEyePosition().distanceToSqr(lower.getCenter())<=16){
+                        var ray=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),lower.getCenter(),
+                                net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                        if(ray.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&ray.getBlockPos().equals(lower)){
+                            s.report.putIfAbsent("native_job_visible_lower_bar_choice",Map.of("native_tick",s.server.getTickCount(),
+                                    "upper",observed.toShortString(),"lower",lower.toShortString(),
+                                    "eye_distance",p.getEyePosition().distanceTo(lower.getCenter())));
+                            observed=lower;
+                        }
+                    }
+                }
                 if(observed!=null&&breakNativeBars(p,observed)){
                     s.report.put("native_job_last_ordinary_gate_interaction",Map.of("native_tick",s.server.getTickCount(),"actual_visible_block",observed.toShortString(),
                             "actual_eye_distance",p.getEyePosition().distanceTo(observed.getCenter()),"position",p.position(),"original_native_progress_only",true));

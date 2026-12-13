@@ -2031,3 +2031,6 @@ At 4476051 the scripted actor blinked past the first gate at tick 1940 seven tic
 
 
 6c9f1bd retained job artifact 16647065292 SHA256 ed455efe062d4bb2baa62e7372c5d169fcb574ed92f1b6fb4044d2610cf34a13. At elapsed 749 actor had 53 HP and 6890 mana at cover. At tick 2201 actor had 11.9 HP in the passage. Check for an observed gap before committing once, prefer precision landings away from visible groups. Same quest deadline, mana prices, clocks and custody.
+
+
+6e2c24f job artifact 16646644674 SHA256 2329af6439c5dbfd497303ab690f4361c77e180c411d61fa0e8e85d0b354e21c. At tick 1814 the actor was already surrounded while still mining the lower bar. Prefer the lower bar on a confirmed second eye ray before ordinary mining, preserving cover for the first break. Resolve one blaster texture per client tick after a valid ranged owner observation to reduce first-cast loading. No changes to original clocks, attack prices, renderer quality or proof thresholds. Native acceptance pending.

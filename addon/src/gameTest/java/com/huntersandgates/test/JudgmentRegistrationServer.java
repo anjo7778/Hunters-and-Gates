@@ -1,6 +1,13 @@
 package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.families.sans.ranged.RangedGasterController;
+import com.huntersandgates.platform.extensions.FamilyConstructs;
+import com.huntersandgates.platform.extensions.FamilyExecution;
+import com.huntersandgates.platform.extensions.FamilyDamageObservations;
+import com.huntersandgates.monarch.input.MonarchControlPacket;
+import com.huntersandgates.monarch.input.MonarchControlStatePacket;
+import com.huntersandgates.monarch.input.MonarchInputArbiter;
 import com.huntersandgates.families.sans.ranged.JudgmentControl;
 import com.huntersandgates.families.sans.ranged.RangedPreferences;
 import com.huntersandgates.families.sans.ranged.RangedPreferencesStore;
@@ -569,7 +576,7 @@ public final class JudgmentRegistrationServer {
                     "Restart preserves the stat and the original 25 percent choice");
             report.put("selected_fraction",original.gaster().outputFraction());
             report.put("intelligence",state.Intelligence);
-            return true;
+            return sustained(p);
         }
         if(!probing){
             // Starting values only, before any damage or input. No further resource write.
@@ -624,6 +631,100 @@ public final class JudgmentRegistrationServer {
                 &&Float.isFinite(appliedAmounts.getFirst())&&appliedAmounts.getFirst()>0&&target.getHealth()<health,
                 "Two Standard hits must share one native event at 25% selected INT, observed "+originalAmounts+" -> "+appliedAmounts);
         return true;
+    }
+    private static final List<FamilyExecution.PaidDamage> contacts=new ArrayList<>();
+    private static FamilyDamageObservations.Subscription damageWatch;
+    private static RangedGasterController deployment;
+    private static int startTick,stopTick;
+    private static void groupKey(ServerPlayer p,int sequence,int action,MonarchInputArbiter.Kind kind){
+        p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                new MonarchControlPacket.Input(body.controls.session(),sequence,action,kind.ordinal(),sequence)));
+    }
+    private static void newContact(ServerPlayer p){
+        target=new net.minecraft.world.entity.monster.Ravager(net.minecraft.world.entity.EntityType.RAVAGER,p.serverLevel());
+        target.setPos(p.getX(),p.getY(),p.getZ()+11);
+        require(p.serverLevel().addFreshEntity(target),"New living contact for this paid cycle");
+        target.setTarget(p);
+    }
+    private static boolean sustained(ServerPlayer p){
+        int tick=p.server.getTickCount();
+        if(!probing){
+            require(FamilyConstructs.count(p)==0,"No inherited Gaster after process restart");
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||body.controls==null
+                    ||body.controls.status()!=MonarchControlStatePacket.Status.READY)return false;
+            require(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty(),"Unarmed persistent deployment");
+            p.setYRot(0);p.setXRot(0);body.acknowledge();
+            NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,true,LivingIncomingDamageEvent.class,incoming);
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,applied);
+            probing=true;newContact(p);contactStart=age;
+            report.put("original_amounts",originalAmounts);report.put("applied_amounts",appliedAmounts);
+            return false;
+        }
+        if(age-contactStart<3)return false;
+        if(age-contactStart==3){
+            watch=NativeCastCommits.observe(p,140,r->{
+                require(r.actorId().equals(p.getUUID())&&r.ability()==PowerCatalog.get().abilities().get("gaster_blaster")
+                        &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!r.borrowed()&&r.paidAmount()>0,
+                        "Only the original native player root");
+                casts.add(r);startTick=p.server.getTickCount();
+                report.put("root",r.eventId());report.put("start_tick",startTick);report.put("paid",r.paidAmount());
+            }).orElseThrow();
+            damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,contacts::add).orElseThrow();
+            report.put("deploy_mana",HunterMana.current(p));
+            groupKey(p,20,4,MonarchInputArbiter.Kind.PRESS);
+            groupKey(p,20,4,MonarchInputArbiter.Kind.PRESS);
+            return false;
+        }
+        if(casts.isEmpty()){require(age-contactStart<13,"Persistent input must admit promptly");return false;}
+        require(casts.size()==1&&tick-startTick<120,"One deployment, bounded cycles");
+        if(stopTick>0){
+            require(originalAmounts.size()==2&&appliedAmounts.size()==2&&contacts.size()==2,
+                    "No additional pulse during dismissal");
+            if(tick-stopTick<5)return false;
+            require(deployment.isRemoved()&&FamilyConstructs.count(p)==0,"Original owner dismissed the paid group");
+            report.put("dismissed",true);watch.close();damageWatch.close();
+            return true;
+        }
+        if(deployment==null){
+            var sources=p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(8),s->s.ownedBy(p));
+            require(sources.size()==1,"Exactly one deployed body");
+            deployment=sources.getFirst();
+            report.put("controller",deployment.getUUID());
+        }
+        require(deployment.persistent()&&deployment.fundedActive()&&deployment.leaseValid()&&FamilyConstructs.count(p)==1,
+                "Live paid custody until dismissal");
+        var debits=deployment.continuingDebits();
+        report.put("debits",debits.stream().map(d->Map.of("event",d.event(),"tick",d.nativeTick(),"paid",d.paidMana(),
+                "before",d.beforeMana(),"after",d.afterMana(),"volley",d.damaging())).toList());
+        require(contacts.size()<=2&&contacts.size()==originalAmounts.size()&&contacts.size()==appliedAmounts.size(),
+                "One actual native event for two overlapping beams each cycle");
+        if(contacts.isEmpty())return false;
+        for(int i=0;i<contacts.size();i++){
+            var hit=contacts.get(i);
+            require(hit.actor()==p&&hit.controller().equals(deployment.getUUID())&&hit.nativeInvocation().equals(casts.getFirst().eventId())
+                    &&hit.originalAllocatedDamage()==2624&&hit.submittedNativeDamageMaximum()==2624
+                    &&originalAmounts.get(i)==2624f&&hit.actualHealthAndAbsorptionLost()>0&&appliedAmounts.get(i)>0,
+                    "Exact selected native overlap through current original actor");
+            var debit=hit.continuingDebit().orElse(null);
+            require(i==0?debit==null:debit!=null&&debit.damaging()&&debits.contains(debit),"Distinct paid exposure for continuation");
+            require(hit.nativeServerTick()-(debit==null?startTick:debit.nativeTick())>=8,"Full Standard charge after payment");
+        }
+        if(contacts.size()==1){
+            if(contacts.getFirst().originalTarget()==target){
+                require(!target.isAlive(),"Original lethal pulse");
+                newContact(p);
+            }
+            return false;
+        }
+        if(debits.stream().allMatch(FamilyExecution.GasterDebit::damaging))return false;
+        require(contacts.getLast().originalTarget()==target&&!target.isAlive(),"Separate second victim");
+        report.put("contacts",contacts.stream().map(h->Map.of("event",h.event(),"tick",h.nativeServerTick(),
+                "target",h.originalTarget().getUUID(),"loss",h.actualHealthAndAbsorptionLost(),
+                "funding",h.continuingDebit().map(FamilyExecution.GasterDebit::event).orElse(h.nativeInvocation()))).toList());
+        stopTick=tick;
+        groupKey(p,21,5,MonarchInputArbiter.Kind.DISMISS_ALL);
+        groupKey(p,21,5,MonarchInputArbiter.Kind.DISMISS_ALL);
+        return false;
     }
     private static boolean finish(MinecraftServer server) {
         body.close();

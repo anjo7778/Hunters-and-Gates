@@ -324,6 +324,47 @@ def verify_clean_shutdown(log):
     raise ValueError("Missing original native shutdown or completed chunk flush")
 
 
+def verify_paid_cycles(row):
+    def cash(v):
+        return type(v) in (int, float) and math.isfinite(v) and v > 0
+    seen = set()
+    def unique(value):
+        require(str(uuid.UUID(value)) == value and value not in seen, "unique cycle identity")
+        seen.add(value)
+    for key in ("controller","root","owner","receipt"):
+        unique(row[key])
+    require(row["dismissed"] is True and row["original_amounts"] == [2624,2624]
+            and len(row["applied_amounts"]) == 2 and all(map(cash,row["applied_amounts"]))
+            and type(row["start_tick"]) is int and row["start_tick"] > 0
+            and cash(row["paid"]) and cash(row["deploy_mana"]) and row["deploy_mana"]-row["paid"]>=100,
+            "paid deployment with two native hits")
+    previous = row["start_tick"]
+    upkeep = previous
+    funding = {row["root"]:previous}
+    for debit in row["debits"]:
+        unique(debit["event"])
+        require(type(debit["tick"]) is int and previous<debit["tick"]<row["start_tick"]+120
+                and type(debit["volley"]) is bool and all(cash(debit[k]) for k in ("before","after","paid"))
+                and debit["before"]-debit["after"]==debit["paid"] and debit["after"]>=100,
+                "exact original debit and retained evasion reserve")
+        previous = debit["tick"]
+        if debit["volley"]:
+            funding[debit["event"]] = previous
+        else:
+            require(previous-upkeep>=20,"maintenance cadence")
+            upkeep = previous
+    hits = row["contacts"]
+    require(upkeep>row["start_tick"] and len(hits)==2 and len(funding)>=2
+            and [hit["funding"] for hit in hits]==list(funding)[:2],"distinct entry and first renewed exposure")
+    previous = 0
+    for hit in hits:
+        unique(hit["target"])
+        unique(hit["event"])
+        require(type(hit["tick"]) is int and hit["tick"]>previous and hit["tick"]-funding[hit["funding"]]>=8
+                and hit["tick"]<row["start_tick"]+120 and cash(hit["loss"]),"charged contact with actual loss")
+        previous = hit["tick"]
+
+
 def verify_scaling(dest, expected, run):
     original = read(dest / "evidence.json")
     require(all(digest(dest / k) == v for k,v in original["sha256"].items()), "original checks changed")
@@ -339,6 +380,8 @@ def verify_scaling(dest, expected, run):
         processes.append(row["pid"])
         if phase == "scaling":
             check_scaling(row)
+        else:
+            verify_paid_cycles(row)
         player = read_nbt(dest / (phase+"-player.dat"), limit=8 * 1024 * 1024)
         require(ident(player, "UUID") == first["owner"] and tag(player, "playerGameType", 3) == 0, "scaling player")
         z = tag(player, "neoforge:attachments", 10)

@@ -26,6 +26,27 @@ class ClientReceipts(unittest.TestCase):
         self.result = dict(client_mastery_hits=hits, receipts=[dict(event=fresh())],
                            second_encounter=dict(hits[-1]), second_encounter_receipt=hits[-1]["event"])
 
+    def test_persistent_firing_needs_separate_paid_cycle(self):
+        root, cycle = fresh(), fresh()
+        debit = dict(event=cycle, tick=115, before=2000, after=1750, paid=250, volley=True)
+        upkeep = dict(event=fresh(), tick=120, before=1750, after=1740, paid=10, volley=False)
+        one = dict(target=fresh(), event=fresh(), funding=root, tick=108, loss=100)
+        two = dict(target=fresh(), event=fresh(), funding=cycle, tick=123, loss=100)
+        case = dict(controller=fresh(), root=root, owner=fresh(), receipt=fresh(), dismissed=True,
+                    original_amounts=[2624]*2, applied_amounts=[2000]*2, start_tick=100, paid=500,
+                    deploy_mana=2500, debits=[debit,upkeep], contacts=[one,two])
+        association.verify_paid_cycles(case)
+        for change in [dict(debits=[debit]), dict(debits=[dict(debit,paid=0),upkeep]),
+                       dict(original_amounts=[2624,2048]), dict(dismissed=False),
+                       dict(debits=[dict(debit,after=99,before=349),upkeep]),
+                       dict(debits=[debit,dict(upkeep,tick=119)])]:
+            with self.assertRaises(ValueError):
+                association.verify_paid_cycles({**case, **change})
+        for change in [dict(funding=root),dict(funding=upkeep["event"]),dict(loss=0),dict(tick=122),
+                       dict(target=one["target"]),dict(event=one["event"])]:
+            with self.assertRaises(ValueError):
+                association.verify_paid_cycles(dict(case,contacts=[one,{**two, **change}]))
+
     def test_shutdown_needs_post_stop_chunk_flush(self):
         def log(lines):
             return "\n".join("[12:00:01] [Server thread/INFO] [minecraft/MinecraftServer]: " + x for x in lines)

@@ -2106,3 +2106,6 @@ The d3d455245 trace shows a live hostile targeting the owner in unobstructed sig
 
 
 a75d57387 passed the unarmed Association journey and actual Association, Titan and personal utility clients. The separate Standard CI display skipped from age 7 to 15 after 353 and 338 ms frame intervals. Record available CPUs and reserve room for the integrated server and client alongside software rasterization. All paid source phases, native resolution, timing, settings and frame checks remain intact. Only the rendered client launcher changed. Both parser suites passed 262 tests combined.
+
+
+Only a successful paid movement emits the optional private direction cue. The local renderer leans away from the leading foot and settles over six ticks. Each step replaces its predecessor. No camera, collision, cooldown, movement, cost, damage or work budget changes. Verify eight time-indexed threat paths including a late veto and a real directional draw in the existing physical airborne check. This does not establish an eight-projectile live encounter.

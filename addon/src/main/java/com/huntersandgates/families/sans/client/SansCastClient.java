@@ -37,6 +37,8 @@ public final class SansCastClient {
     private static int auditStops;
     private SansCastClient(){}
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->{
+        SansCastNetwork.installSlipReceiver(SoulEvasionClient::receive);
+        NeoForge.EVENT_BUS.addListener(SoulEvasionClient::tick);
         SansCastNetwork.installClientReceiver(SansCastClient::receive);SansEpicFightClient.install();
         NeoForge.EVENT_BUS.addListener(SansCastClient::tick);NeoForge.EVENT_BUS.addListener(SansCastClient::beginFrame);
         NeoForge.EVENT_BUS.addListener(SansCastClient::rendered);

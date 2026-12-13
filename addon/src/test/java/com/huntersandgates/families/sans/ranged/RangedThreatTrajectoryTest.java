@@ -25,6 +25,19 @@ final class RangedThreatTrajectoryTest {
         assertThrows(IllegalArgumentException.class,()->RangedThreatTrajectory.Segment.volume(0,original));
     }
     private RangedThreatTrajectory crossing(double z,int tick){return new RangedThreatTrajectory(UUID.randomUUID(),List.of(new RangedThreatTrajectory.Segment(tick,new Vec3(-3,1,z),new Vec3(3,1,z),1)));}
+    @Test void eightStaggeredShotsNeedOneJointEscapeAndTheLastShotCanVetoIt(){
+        var shots=new java.util.ArrayList<RangedThreatTrajectory>();
+        for(int i=0;i<7;i++)shots.add(crossing(0,1+i%4));
+        var left=java.util.Collections.nCopies(4,body.move(0,0,-1.25));
+        var right=java.util.Collections.nCopies(4,body.move(0,0,1.25));
+        assertTrue(RangedThreatTrajectory.avoidsAll(shots,right));
+        shots.add(crossing(1.25,4));
+        assertFalse(RangedThreatTrajectory.avoidsAll(shots,right));
+        assertTrue(RangedThreatTrajectory.avoidsAll(shots,left));
+        java.util.Collections.reverse(shots);
+        assertFalse(RangedThreatTrajectory.avoidsAll(shots,right));
+        assertFalse(RangedThreatTrajectory.avoidsAll(shots,java.util.Collections.nCopies(4,body)));
+    }
     private final AABB body=new AABB(-.3,0,-.3,.3,1.8,.3);
     @Test void oneEscapeMustAvoidBothActuallyObservedAttacksAtTheirNativeTicks(){
         var incoming=crossing(0,3);var other=crossing(2,3);assertTrue(incoming.threatensStationary(body));

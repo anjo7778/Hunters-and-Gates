@@ -791,7 +791,15 @@ public final class SansRangedClientProof {
             evidence.put("aerial_movement",moved);evidence.put("aerial_receipts",List.copyOf(aerialReceipts));return true;
         });
         waitFor("actual paid airborne client frame",()->{
-            if(captures.containsKey("aerial-dodge")){watchAerialFrames=false;return true;}
+            if(captures.containsKey("aerial-dodge")){
+                var draw=com.huntersandgates.families.sans.client.SoulEvasionClient.lastDraw();
+                var delta=aerialMovement.positionAfter().subtract(aerialMovement.origin()).multiply(1,0,1).normalize();
+                require(draw!=null&&draw.body()==mc.player.getId()&&draw.age()>=0&&draw.age()<6
+                        &&Float.isFinite(draw.lean())&&Math.abs(draw.lean())>0&&Math.abs(draw.lean())<=.225f
+                        &&draw.x()*delta.x+draw.z()*delta.z>.999,"Actual rendered slip must follow the original paid movement");
+                evidence.put("paid_evasion_draw",draw);
+                watchAerialFrames=false;return true;
+            }
             require(pendingCaptures.contains("aerial-dodge")||!mc.player.onGround(),
                     "Original airborne frame missing before landing");
             return false;

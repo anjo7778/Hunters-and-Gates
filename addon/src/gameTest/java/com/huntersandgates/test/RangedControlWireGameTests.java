@@ -4,6 +4,8 @@ import com.huntersandgates.monarch.input.*;
 import com.huntersandgates.families.sans.SansCastGesture;
 import com.huntersandgates.families.sans.SansCastNetwork;
 import com.huntersandgates.families.sans.ranged.RangedPreferences;
+import com.huntersandgates.families.sans.ranged.RangedHudPacket;
+import com.huntersandgates.families.sans.ranged.RangedHudSnapshot;
 import io.netty.buffer.Unpooled;
 import java.util.UUID;
 import net.minecraft.gametest.framework.*;
@@ -27,6 +29,15 @@ public final class RangedControlWireGameTests {
             MonarchControlStatePacket.State.CODEC.encode(buffer,state);h.assertTrue(MonarchControlStatePacket.State.CODEC.decode(buffer).equals(state),"Owner-only native state wire round trip");
             buffer.clear();var settings=new MonarchSettingsOpenPacket(nonce);MonarchSettingsOpenPacket.CODEC.encode(buffer,settings);
             h.assertTrue(MonarchSettingsOpenPacket.CODEC.decode(buffer).equals(settings),"Settings screen is bound only to the original nonce");
+            var hud=new RangedHudSnapshot(owner,nonce,"minecraft:overworld",100,true,3,72,8,64,1,
+                    "AUTO","AUTO","AUTO","ADAPTIVE","WELL","BALANCED","WING","VOLLEY","STANDARD",4,
+                    false,0,false,0,0,"READY",0,true,false,0,"IDLE",null,"LOCKED","LOCKED","LOCKED",null,1430.0000000000002);
+            for(var sample:java.util.List.of(hud,hud.unavailable(101,"minecraft:overworld"))){
+                buffer.clear();
+                RangedHudPacket.CODEC.encode(buffer,new RangedHudPacket(sample));
+                h.assertTrue(RangedHudPacket.CODEC.decode(buffer).snapshot().equals(sample)&&!buffer.isReadable(),
+                        "Full HUD preserves maximum mana, original identity and withdrawal without discarded bytes");
+            }
             for(var gesture:SansCastGesture.values()){
                 var hint=new SansCastNetwork.Hint(7,owner,gesture.ordinal(),13,"bone_barrage");
                 buffer.clear();

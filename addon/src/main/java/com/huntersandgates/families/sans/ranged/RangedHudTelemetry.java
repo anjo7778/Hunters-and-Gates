@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterSkills;
 
 /** Four bounded owner-only observations per native second. No world/entity
@@ -62,7 +63,8 @@ public final class RangedHudTelemetry {
                 combined(gasters,RangedGasterController.SelectionObservation::type),gasters.stream().mapToInt(RangedGasterController.SelectionObservation::quantity).sum(),
                 net.isPresent(),net.orElse(0),recovered,recovered?recovery.baseRecoveredLastSecond():0,recovered?recovery.stageRecoveredLastSecond():0,
                 dodge,dodgeTicks,choices.automaticDodge(),target!=null,karma,intensity,manifestation==null?null:manifestation.source(),
-                authority(owner,RangedAuthorityRules.Mode.DOMAIN),authority(owner,RangedAuthorityRules.Mode.GATE),verdict(owner),trial==null?null:trial.attempt()));
+                authority(owner,RangedAuthorityRules.Mode.DOMAIN),authority(owner,RangedAuthorityRules.Mode.GATE),verdict(owner),trial==null?null:trial.attempt(),
+                HunterMana.maximum(owner)));
     }
     private static String combined(List<RangedGasterController.SelectionObservation> rows,java.util.function.Function<RangedGasterController.SelectionObservation,String> field){
         if(rows.isEmpty())return "UNOBSERVED";String first=field.apply(rows.getFirst());return rows.stream().allMatch(row->first.equals(field.apply(row)))?first:"MIXED";

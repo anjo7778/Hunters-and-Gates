@@ -3,7 +3,7 @@ package com.huntersandgates.families.sans.ranged;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Bounded owner-only display values. No target identity, native balance,
+/** Bounded owner-only display values. No target identity, current MP,
  * writable preference, cast permission or progression receipt crosses here. */
 public record RangedHudSnapshot(UUID owner,UUID session,String world,long nativeTick,boolean available,
         int blasters,int blasterLimit,int bones,int boneLimit,int pending,
@@ -11,10 +11,11 @@ public record RangedHudSnapshot(UUID owner,UUID session,String world,long native
         String actualFormation,String actualFiring,String actualType,int actualQuantity,
         boolean netObserved,double netMana,boolean recoveryObserved,double baseRecovery,double stageRecovery,
         String dodge,int dodgeTicks,boolean automaticDodge,boolean focusVisible,double karma,
-        String manifestation,UUID manifestationSource,String domain,String gate,String verdict,UUID trial) {
+        String manifestation,UUID manifestationSource,String domain,String gate,String verdict,UUID trial,double nativeMaximum) {
     public RangedHudSnapshot {
         Objects.requireNonNull(owner);Objects.requireNonNull(session);
-        if(world==null||world.length()>160||!world.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||nativeTick<0
+        if(!finite(nativeMaximum)||available!=(nativeMaximum>0)
+                ||world==null||world.length()>160||!world.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||nativeTick<0
                 ||blasters<0||blasters>144||blasterLimit<0||blasterLimit>72||bones<0||bones>768
                 ||boneLimit<0||boneLimit>384||pending<0||pending>64||actualQuantity<0||actualQuantity>144||dodgeTicks<0
                 ||!Double.isFinite(netMana)||!finite(baseRecovery)||!finite(stageRecovery)||!finite(karma))
@@ -29,6 +30,6 @@ public record RangedHudSnapshot(UUID owner,UUID session,String world,long native
     public RangedHudSnapshot unavailable(long tick,String dimension){
         return new RangedHudSnapshot(owner,session,dimension,tick,false,0,0,0,0,0,"AUTO","AUTO","AUTO","ADAPTIVE","WELL","UNOBSERVED",
                 "UNOBSERVED","UNOBSERVED","UNOBSERVED",0,
-                false,0,false,0,0,"UNOBSERVED",0,false,false,0,"UNOBSERVED",null,"UNOBSERVED","UNOBSERVED","UNOBSERVED",null);
+                false,0,false,0,0,"UNOBSERVED",0,false,false,0,"UNOBSERVED",null,"UNOBSERVED","UNOBSERVED","UNOBSERVED",null,0);
     }
 }

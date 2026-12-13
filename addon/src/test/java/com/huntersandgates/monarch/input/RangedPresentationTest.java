@@ -72,9 +72,21 @@ class RangedPresentationTest {
         assertThrows(IllegalArgumentException.class,()->new RangedPresentationPreferences(fixed.hud(),fixed.audio(),List.of(latest,latest)));
     }
     private RangedHudSnapshot snapshot(boolean net,double change,boolean recovery,double base,double stage,boolean focus,double karma){
+        return snapshot(net,change,recovery,base,stage,focus,karma,1430);
+    }
+    private RangedHudSnapshot snapshot(boolean net,double change,boolean recovery,double base,double stage,boolean focus,double karma,double maximum){
         return new RangedHudSnapshot(UUID.randomUUID(),UUID.randomUUID(),"minecraft:overworld",100,true,4,8,8,64,1,
                 "AUTO","AUTO","AUTO","ADAPTIVE","WELL","BALANCED","WING","VOLLEY","STANDARD",4,
-                net,change,recovery,base,stage,"RECOVERY_READY",0,true,focus,karma,"IDLE",null,"LOCKED","LOCKED","LOCKED",null);
+                net,change,recovery,base,stage,"RECOVERY_READY",0,true,focus,karma,"IDLE",null,"LOCKED","LOCKED","LOCKED",null,maximum);
+    }
+    @Test void onlyLiveObservationsCarryAValidNativeManaMaximum(){
+        var live=snapshot(false,0,false,0,0,false,0);
+        assertEquals(1430,live.nativeMaximum());
+        var gone=live.unavailable(101,"minecraft:overworld");
+        assertFalse(gone.available());
+        assertEquals(0,gone.nativeMaximum());
+        for(double invalid:new double[]{Double.NaN,Double.POSITIVE_INFINITY,-1,0})
+            assertThrows(IllegalArgumentException.class,()->snapshot(false,0,false,0,0,false,0,invalid));
     }
     @Test void actualRecoveryAndObservedNetManaRemainIndependent(){
         var observed=snapshot(true,-20,true,6,2,false,0);

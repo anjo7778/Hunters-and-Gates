@@ -126,6 +126,7 @@
 "client.HumanoidCastPoseMixin",
 "client.OsteoforgeHeldItemMixin",
 "client.OsteoforgeMoonlessHeldMixin",
-"client.RangedSkillDescriptionsMixin"
+"client.RangedManaDisplayMixin",
+    "client.RangedSkillDescriptionsMixin"
 ]
 }

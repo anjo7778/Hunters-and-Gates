@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
 public record RangedHudPacket(RangedHudSnapshot snapshot) implements CustomPacketPayload {
     public RangedHudPacket{Objects.requireNonNull(snapshot);}
-    public static final Type<RangedHudPacket> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_observation"));
+    public static final Type<RangedHudPacket> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_observation_v2"));
     private static Consumer<RangedHudSnapshot> client=value->{};
     private static boolean installed;
     public static void installClient(Consumer<RangedHudSnapshot> receiver){
@@ -32,7 +32,7 @@ public record RangedHudPacket(RangedHudSnapshot snapshot) implements CustomPacke
                     b.readUtf(32),b.readUtf(32),b.readUtf(32),b.readVarInt(),
                     b.readBoolean(),b.readDouble(),b.readBoolean(),b.readDouble(),b.readDouble(),
                     b.readUtf(32),b.readVarInt(),b.readBoolean(),b.readBoolean(),b.readDouble(),
-                    b.readUtf(32),optional(b),b.readUtf(32),b.readUtf(32),b.readUtf(32),optional(b)));
+                    b.readUtf(32),optional(b),b.readUtf(32),b.readUtf(32),b.readUtf(32),optional(b),b.readDouble()));
         }
         public void encode(RegistryFriendlyByteBuf b,RangedHudPacket packet){
             var s=packet.snapshot();b.writeUUID(s.owner());b.writeUUID(s.session());b.writeUtf(s.world(),160);b.writeVarLong(s.nativeTick());b.writeBoolean(s.available());
@@ -41,11 +41,11 @@ public record RangedHudPacket(RangedHudSnapshot snapshot) implements CustomPacke
             b.writeUtf(s.actualFormation(),32);b.writeUtf(s.actualFiring(),32);b.writeUtf(s.actualType(),32);b.writeVarInt(s.actualQuantity());
             b.writeBoolean(s.netObserved());b.writeDouble(s.netMana());b.writeBoolean(s.recoveryObserved());b.writeDouble(s.baseRecovery());b.writeDouble(s.stageRecovery());
             b.writeUtf(s.dodge(),32);b.writeVarInt(s.dodgeTicks());b.writeBoolean(s.automaticDodge());b.writeBoolean(s.focusVisible());b.writeDouble(s.karma());
-            b.writeUtf(s.manifestation(),32);optional(b,s.manifestationSource());b.writeUtf(s.domain(),32);b.writeUtf(s.gate(),32);b.writeUtf(s.verdict(),32);optional(b,s.trial());
+            b.writeUtf(s.manifestation(),32);optional(b,s.manifestationSource());b.writeUtf(s.domain(),32);b.writeUtf(s.gate(),32);b.writeUtf(s.verdict(),32);optional(b,s.trial());b.writeDouble(s.nativeMaximum());
         }
     };
     @Override public Type<RangedHudPacket> type(){return TYPE;}
     @SubscribeEvent public static void register(RegisterPayloadHandlersEvent event){
-        event.registrar("sans-observation-1").optional().playToClient(TYPE,CODEC,(packet,context)->context.enqueueWork(()->client.accept(packet.snapshot())));
+        event.registrar("sans-observation-2").optional().playToClient(TYPE,CODEC,(packet,context)->context.enqueueWork(()->client.accept(packet.snapshot())));
     }
 }

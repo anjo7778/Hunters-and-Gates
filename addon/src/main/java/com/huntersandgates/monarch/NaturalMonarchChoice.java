@@ -80,6 +80,7 @@ public final class NaturalMonarchChoice {
                 ||!MonarchTechniques.npcReady(id)||!PowerSelection.baseEligible(PowerPolicyServer.policy(p.server),
                 PowerCatalog.get(),path.familyId(),false)||MonarchNativeAccess.claimKey(path).isEmpty())
             return "The world policy or native kit does not allow that path.";
+        if(!PowerPolicyServer.roomForPath(p,id))return "Independent history storage unavailable.";
         var denial=MonarchNativeAccess.selectionDenial(p,vessel.kind().legacyType(),VesselRegistry.storedIdentity(vessel));
         if(denial.isPresent())return denial.get();
         int limit=VesselManager.vesselLimit(p);
@@ -118,6 +119,7 @@ public final class NaturalMonarchChoice {
             var row=new CompoundTag();
             row.putUUID("owner",p.getUUID());row.putString("vessel",vessel.id().toString());
             saved.put(KEY,row);p.getPersistentData().put(PERSISTED,saved);
+            PowerPolicyServer.registerPath(p,id);
             VesselProgressionManager.reconcileEntitlements(p);
             HunterClassAccess.ensurePlayer(p);
             // The native login path adds its class-list sentinel. Use the same

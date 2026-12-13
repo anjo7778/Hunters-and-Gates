@@ -118,6 +118,8 @@ final class MonarchAuthorityRewards {
     }
 
     private static String route(ServerPlayer p) {
+        var common=NaturalMonarchProgress.qualified(p);
+        if(common.isPresent())return common.get().monarch();
         var shared = MonarchEndgameQualification.identity(p).orElse(null);
         if (shared != null) return shared.id();
         return MonarchEndgameQualification.rewardActor(p)
@@ -133,9 +135,31 @@ final class MonarchAuthorityRewards {
             return other != null && other.source == source && other.marker.equals(marker);
         }
     }
+    static CompoundTag independentMarker(MonarchEncounters row,Kind stage){
+        if(row==null||!row.covers(stage))return null;
+        var tag=new CompoundTag();tag.putInt("schema",3);
+        tag.put("events",row.save());tag.putInt("xp",MonarchTrialRewardRules.amount(stage.name()));
+        return tag;
+    }
+    static MonarchEncounters independentRecord(UUID owner,String id,Kind stage,CompoundTag tag){
+        try{
+            var row=MonarchEncounters.load(tag.getCompound("events"));
+            return row.owner().equals(owner)&&row.monarch().equals(id)
+                    &&tag.equals(independentMarker(row,stage))?row:null;
+        }catch(IllegalArgumentException invalid){return null;}
+    }
     private static Certificate certificate(ServerPlayer p,String identity,Kind stage,CompoundTag retained) {
         // Both routes spend the same identity/stage key. Retained evidence
         // must still match its own origin, even after the other path unlocks.
+        if(MonarchAuthorityRules.IDENTITIES.contains(identity)&&(retained==null||retained.getInt("schema")==3)){
+            var row=NaturalMonarchProgress.qualified(p).filter(value->value.monarch().equals(identity)).orElse(null);
+            if(row!=null&&row.covers(stage)){
+                var frozen=retained==null?row:independentRecord(p.getUUID(),identity,stage,retained);
+                if(frozen==null||!row.contains(frozen))return null;
+                return new Certificate(p,independentMarker(frozen,stage));
+            }
+            if(retained!=null)return null;
+        }
         if ("judgment".equals(identity) && (retained==null || retained.getInt("schema")==2)) {
             var q=RangedLastJudgmentQualification.natural(p).orElse(null);
             if (q!=null && q.current(p) && covers(q.tier(),stage)) {
@@ -246,6 +270,18 @@ final class MonarchAuthorityRewards {
             if ("COMPLETE".equals(parts[1]) && !markers.contains(key(parts[0],Kind.PARTIAL))
                     || "DIVINE".equals(parts[1]) && !markers.contains(key(parts[0],Kind.COMPLETE))) return false;
             var tag = markers.getCompound(name);
+            if(tag.getInt("schema")==3){
+                var stage=Kind.valueOf(parts[1]);
+                var row=independentRecord(owner,parts[0],stage,tag);
+                if(row==null)return false;
+                if(stage==Kind.PARTIAL){
+                    if(!seen.add(row.registration()))return false;
+                }else{
+                    var earlier=independentRecord(owner,parts[0],Kind.PARTIAL,markers.getCompound(key(parts[0],Kind.PARTIAL)));
+                    if(earlier==null||!row.contains(earlier))return false;
+                }
+                continue;
+            }
             if (tag.getInt("schema")==2) {
                 if (!"judgment".equals(parts[0]) || !tag.getAllKeys().equals(NATURAL_KEYS)
                         || !tag.hasUUID("association")) return false;

@@ -1,5 +1,6 @@
 package com.huntersandgates.policy;
 
+import com.huntersandgates.monarch.MonarchEncounters;
 import com.huntersandgates.platform.PowerCatalog;
 import com.mojang.logging.LogUtils;
 import java.util.HashSet;
@@ -26,6 +27,44 @@ public final class PowerPolicySavedData extends SavedData {
     private CompoundTag quarantined;
     private boolean unreadableFile;
     private AuthorityLedger authority = AuthorityLedger.empty();
+    private static final String INDEPENDENT="independent_monarch_evidence_v1";
+    private final java.util.Map<String,MonarchEncounters> encounters=new java.util.TreeMap<>();
+    private static String pathKey(java.util.UUID owner,String path){return owner+"/"+path;}
+    private void readEncounters(CompoundTag saved){
+        if(!saved.contains(INDEPENDENT))return;
+        require(saved,INDEPENDENT,Tag.TAG_COMPOUND);
+        var rows=saved.getCompound(INDEPENDENT);
+        if(sharedProgressionVersion!=1||rows.isEmpty()||rows.size()>PowerOwnership.MAX_HOLDERS)
+            throw new IllegalArgumentException("Invalid independent records");
+        var registrations=new HashSet<java.util.UUID>();
+        for(var name:rows.getAllKeys()){
+            var row=MonarchEncounters.load(rows.getCompound(name));
+            if(!pathKey(row.owner(),row.monarch()).equals(name)||!registrations.add(row.registration()))
+                throw new IllegalArgumentException("Foreign or duplicate independent registration");
+            encounters.put(name,row);
+        }
+    }
+    MonarchEncounters encounters(java.util.UUID owner,String id){
+        return healthy()&&sharedProgressionVersion==1?encounters.get(pathKey(owner,id)):null;
+    }
+    boolean roomForPath(java.util.UUID owner,String id){
+        return healthy()&&sharedProgressionVersion==1&&revision<Long.MAX_VALUE
+                &&(encounters.size()<PowerOwnership.MAX_HOLDERS||encounters(owner,id)!=null);
+    }
+    void registerPath(java.util.UUID owner,String id){
+        if(!roomForPath(owner,id))throw new IllegalStateException("Independent record is not writable");
+        if(encounters(owner,id)!=null)return; // A re-selection never resets earned or spent history.
+        writable();
+        var row=new MonarchEncounters(owner,id,java.util.UUID.randomUUID(),java.util.List.of(),java.util.List.of(),java.util.List.of());
+        encounters.put(pathKey(owner,id),row);setDirty();
+    }
+    void recordEncounter(java.util.UUID owner,String id,MonarchEncounters.Event event,java.util.UUID source){
+        var before=encounters(owner,id);
+        if(before==null||revision==Long.MAX_VALUE)return;
+        var after=before.record(event,source);
+        if(before==after)return;
+        writable();encounters.put(pathKey(owner,id),after);setDirty();
+    }
     private boolean authorityPresent;
 
     public PowerPolicySavedData(PowerPolicy policy, boolean legacyUniqueBlocked) {
@@ -268,6 +307,7 @@ public final class PowerPolicySavedData extends SavedData {
             result.sansRangedVersion = ranged;
             result.originalFields = saved.copy();
             result.sharedProgressionVersion = com.huntersandgates.progression.SharedProgressionAdoption.version(saved);
+            result.readEncounters(saved);
             if (saved.contains("judgment_candidate")) {
                 if (!result.judgmentWorld() || !saved.hasUUID("judgment_candidate"))
                     throw new IllegalArgumentException("Invalid Judgment candidate");
@@ -329,6 +369,11 @@ public final class PowerPolicySavedData extends SavedData {
         if (unreadableFile) throw new IllegalStateException("Do not overwrite an unreadable policy file");
         // Preserve unrelated typed extensions; each known field is written from its validated owner.
         if (originalFields != null) saved.merge(originalFields.copy());
+        if(!encounters.isEmpty()){
+            var entries=new CompoundTag();
+            encounters.forEach((key,value)->entries.put(key,value.save()));
+            saved.put(INDEPENDENT,entries);
+        }
         if (judgmentCandidate != null) saved.putUUID("judgment_candidate", judgmentCandidate);
         saved.putInt("schema", sansRangedVersion > 0
                 ? com.huntersandgates.families.sans.ranged.RangedWorldVersion.RANGED_POLICY_SCHEMA : SCHEMA);

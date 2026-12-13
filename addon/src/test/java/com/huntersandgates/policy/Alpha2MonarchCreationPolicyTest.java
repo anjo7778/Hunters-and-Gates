@@ -11,6 +11,33 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class Alpha2MonarchCreationPolicyTest {
+    @org.junit.jupiter.api.Test void independentEventsRemainBoundToOneWorldActorAndRegistration(){
+        var policy=PowerPolicySavedData.newAlpha2Policy(PowerPolicy.defaults());
+        var original=policy.save(new net.minecraft.nbt.CompoundTag(),null);
+        var tag="independent_monarch_evidence_v1";
+        assertFalse(original.contains(tag));
+        policy.registerPath(OWNER,"void");
+        var registration=policy.encounters(OWNER,"void").registration();
+        var gate=new UUID(84,5);
+        for(int i=0;i<2;i++)policy.recordEncounter(OWNER,"void",com.huntersandgates.monarch.MonarchEncounters.Event.GATE,gate);
+        var saved=policy.save(new net.minecraft.nbt.CompoundTag(),null);
+        var replay=PowerPolicySavedData.load(saved,null);
+        assertTrue(replay.healthy());
+        replay.registerPath(OWNER,"void");
+        assertEquals(registration,replay.encounters(OWNER,"void").registration());
+        assertEquals(java.util.List.of(gate),replay.encounters(OWNER,"void").gates());
+        assertNull(replay.encounters(OWNER,"creation"));
+        assertNull(replay.encounters(gate,"void"));
+        var bad=saved.copy();
+        bad.getCompound(tag).getCompound(OWNER+"/void").putUUID("owner",gate);
+        var quarantined=PowerPolicySavedData.load(bad,null);
+        assertFalse(quarantined.healthy());
+        assertEquals(bad,quarantined.save(new net.minecraft.nbt.CompoundTag(),null));
+        var plain=PowerPolicySavedData.load(original,null);
+        assertTrue(plain.healthy());
+        assertFalse(plain.save(new net.minecraft.nbt.CompoundTag(),null).contains(tag));
+    }
+
     private static final Path WORLD=Path.of("controlled-alpha2-creation","world");
     private static final UUID OWNER=new UUID(71,22);
     @AfterEach void clearHandoff(){NewWorldPolicyHandoff.cancel();}

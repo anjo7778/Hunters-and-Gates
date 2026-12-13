@@ -245,7 +245,12 @@ public final class PowerMasteryEvents {
         public boolean current(){return CURRENT_AUTHORITY.get()==this&&level.getServer().isSameThread()&&actor.level()==level&&target.level()==level
                 &&level.getEntity(actor.getUUID())==actor&&level.getEntity(target.getUUID())==target&&actor.isAlive()&&!actor.isRemoved()
                 &&level.getGameTime()==nativeTick&&NativeCastCommits.paidReceipt(actor,lease).filter(r->r.paidAmount()>0&&!r.borrowed()).isPresent();}
-        private void deliver(){var before=CURRENT_AUTHORITY.get();CURRENT_AUTHORITY.set(this);try{if(current())MonarchAuthorityTrials.outcome(this);}
+        private void deliver(){var before=CURRENT_AUTHORITY.get();CURRENT_AUTHORITY.set(this);try{
+                if(current()){
+                    MonarchAuthorityTrials.outcome(this);
+                    if(damaging&&originalLethal())com.huntersandgates.monarch.NaturalMonarchProgress.paid(this);
+                }
+            }
             finally{if(before==null)CURRENT_AUTHORITY.remove();else CURRENT_AUTHORITY.set(before);}}
     }
     private static final ThreadLocal<AuthorityOutcome> CURRENT_AUTHORITY=new ThreadLocal<>();
@@ -260,7 +265,7 @@ public final class PowerMasteryEvents {
     private static void authority(LivingEntity actor,LivingEntity target,PowerEngine.StepLease lease,MonarchAuthorityRules.Mechanic mechanic,double magnitude,boolean hostile,boolean damaging,MonarchAuthorityDamage.Original damage){
         if(actor==null||target==null||lease==null||!lease.valid(actor)||!(actor.level() instanceof ServerLevel)
                 ||!Double.isFinite(magnitude)||magnitude<=0||magnitude>1_000_000||temporary(target)||training(actor,target)
-                ||!MonarchAuthorityTrials.observing(actor)||damaging&&(damage==null||damage.actual()!=magnitude))return;
+                ||(!MonarchAuthorityTrials.observing(actor)&&!(damaging&&com.huntersandgates.monarch.NaturalMonarchProgress.observing(actor)))||damaging&&(damage==null||damage.actual()!=magnitude))return;
         var ability=PowerCombat.operationAbility(lease.abilityId());
         if(ability==null||!PowerProgression.owns(actor,ability.family()))return;
         var witness=new AuthorityOutcome(actor,target,lease,mechanic,magnitude,hostile,damaging,damage);

@@ -26,8 +26,10 @@ public abstract class CivicPlayerClearMixin {
         if(player!=null && player.getServer()!=null){
             long after=huntersgates$counter(player);
             CivicService.nativePlayerClearRecorded(player,gate,before,after);
-            if(after>before && before>=0 && after-before==1)
+            if(after>before && before>=0 && after-before==1){
                 com.huntersandgates.families.sans.ranged.JudgmentDevelopment.cleared(player,gate,rank,red);
+                com.huntersandgates.monarch.NaturalMonarchProgress.cleared(player,gate,rank,red);
+            }
         }
     }
     @Unique private static long huntersgates$counter(ServerPlayer player) {

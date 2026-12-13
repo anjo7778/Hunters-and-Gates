@@ -316,6 +316,29 @@ public final class PowerPolicyServer {
         return Optional.of("Independent power families are retired; abilities follow the native hunter class.");
     }
 
+    public static boolean roomForPath(ServerPlayer p,String id){
+        requireThread(p.server);
+        return data(p.server).roomForPath(p.getUUID(),id);
+    }
+    public static void registerPath(ServerPlayer p,String id){
+        requireThread(p.server);
+        if(StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass()
+                !=com.huntersandgates.monarch.NaturalMonarchChoice.class
+                ||com.huntersandgates.classes.HunterAdvancements.definition(p).filter(d->d.id().equals(id)).isEmpty())
+            throw new IllegalStateException("Independent registration requires the native claim");
+        data(p.server).registerPath(p.getUUID(),id);
+    }
+    public static com.huntersandgates.monarch.MonarchEncounters encounters(ServerPlayer p,String id){
+        requireThread(p.server);
+        return data(p.server).encounters(p.getUUID(),id);
+    }
+    public static void recordEncounter(ServerPlayer p,String id,com.huntersandgates.monarch.MonarchEncounters.Event event,UUID source){
+        requireThread(p.server);
+        if(StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass()
+                !=com.huntersandgates.monarch.NaturalMonarchProgress.class)return;
+        data(p.server).recordEncounter(p.getUUID(),id,event,source);
+    }
+
     public static boolean judgmentSelected(ServerPlayer player) {
         return player!=null && healthy(player.server)
                 && data(player.server).judgmentSelected(PowerHolder.player(player.getUUID()));

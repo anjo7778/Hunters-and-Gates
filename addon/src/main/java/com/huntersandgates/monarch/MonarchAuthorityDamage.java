@@ -76,7 +76,7 @@ public final class MonarchAuthorityDamage {
     }
     private static Capture capture(LivingEntity actor,LivingEntity target,PowerEngine.StepLease lease){
         if(actor==null||target==null||lease==null||!lease.valid(actor)||!(actor.level() instanceof ServerLevel level)
-                ||!level.getServer().isSameThread()||!MonarchAuthorityTrials.observing(actor)
+                ||!level.getServer().isSameThread()||(!MonarchAuthorityTrials.observing(actor)&&!NaturalMonarchProgress.observing(actor))
                 ||target.level()!=level||!target.isAlive()||target.isRemoved()||level.getEntity(target.getUUID())!=target
                 ||!Float.isFinite(target.getHealth())||target.getHealth()<=0
                 ||!Float.isFinite(target.getAbsorptionAmount())||target.getAbsorptionAmount()<0)return null;

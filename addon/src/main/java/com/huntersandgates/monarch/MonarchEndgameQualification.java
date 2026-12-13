@@ -40,6 +40,8 @@ public final class MonarchEndgameQualification {
                 &&PowerProgression.effective(p,identity.familyId())==PowerMastery.TRANSCENDENT;
     }
     public static Optional<AuthorityLedger.Stage> earnedAuthority(ServerPlayer p){
+        var common=NaturalMonarchProgress.qualified(p);
+        if(common.isPresent())return common.get().stage(true);
         var identity=identity(p).orElse(null);if(identity==null)return Optional.empty();
         for(var kind:List.of(MonarchAuthorityJourney.Kind.COMPLETE,MonarchAuthorityJourney.Kind.PARTIAL,MonarchAuthorityJourney.Kind.ATTUNEMENT))
             if(returned(p,identity.id(),kind).isPresent())return Optional.of(kind==MonarchAuthorityJourney.Kind.COMPLETE?AuthorityLedger.Stage.COMPLETE

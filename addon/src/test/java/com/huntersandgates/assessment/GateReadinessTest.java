@@ -64,6 +64,50 @@ class GateReadinessTest {
         assertFalse(GateReadiness.describe(tag,120,124,19000,20800,true).toString().contains("150000"));
     }
 
+    private static CompoundTag publicGroup() {
+        // GateEntryManager fields in 16682196884, with the private roster omitted.
+        var tag=snapshot(false,53704);
+        tag.putBoolean("entryCompatibilityReady",true);
+        tag.putBoolean("occupied",false);
+        tag.putBoolean("playerLobbyActive",false);
+        tag.putInt("publicMinimumHunters",8);
+        tag.putInt("availableIndependentHunters",4);
+        return tag;
+    }
+
+    @Test void realStaffingGapDoesNotCreatePartyOrSoloAuthority() {
+        var tag=publicGroup();
+        var before=tag.copy();
+        var report=GateReadiness.describe(tag,120,124,19000,20800,true,true).toString();
+        assertEquals(before,tag);
+        assertTrue(report.contains("4 more helpers") && report.contains("unavailable"));
+        assertFalse(report.contains("check passed") || report.contains("hidden"));
+        tag.putInt("availableIndependentHunters",7);
+        assertTrue(GateReadiness.describe(tag,90,100,50,100,false,true).toString().contains("1 more helper."));
+        tag.putInt("availableIndependentHunters",8);
+        report=GateReadiness.describe(tag,120,124,19000,20800,true,true).toString();
+        assertTrue(report.contains("No helpers are reserved") && report.contains("unavailable"));
+        assertFalse(report.contains("check passed"));
+    }
+
+    @Test void partyCountsRequirePersonalPermissionAndACompatibleUnoccupiedGate() {
+        var tag=publicGroup();
+        assertFalse(GateReadiness.describe(tag,90,100,50,100,false,false).toString().contains("helpers"));
+        for (String key : java.util.List.of("entryCompatibilityReady","occupied","playerLobbyActive",
+                "availableIndependentHunters","publicMinimumHunters")) {
+            var bad=tag.copy();
+            bad.remove(key);
+            assertFalse(GateReadiness.describe(bad,90,100,50,100,false,true).toString().contains("helpers"));
+            bad.putLong(key,4);
+            assertFalse(GateReadiness.describe(bad,90,100,50,100,false,true).toString().contains("helpers"));
+        }
+        tag.putBoolean("playerLobbyActive",true);
+        var lobby=GateReadiness.describe(tag,90,100,50,100,false,true).toString();
+        assertTrue(lobby.contains("player lobby") && !lobby.contains("helpers"));
+        tag.putBoolean("occupied",true);
+        assertFalse(GateReadiness.describe(tag,90,100,50,100,false,true).toString().contains("player lobby"));
+    }
+
     @Test void aSoloPowerPassCannotOverrideOccupancyOrProviderFailure() {
         var tag=snapshot(true,1000000);
         tag.putBoolean("occupied",true);

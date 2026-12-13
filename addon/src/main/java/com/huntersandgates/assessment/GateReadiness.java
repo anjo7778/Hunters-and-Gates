@@ -13,6 +13,12 @@ public final class GateReadiness {
 
     public static List<String> describe(CompoundTag snapshot, double hp, double maxHp,
                                         double mana, double maxMana, boolean returnedDivine) {
+        return describe(snapshot,hp,maxHp,mana,maxMana,returnedDivine,false);
+    }
+
+    public static List<String> describe(CompoundTag snapshot, double hp, double maxHp,
+                                        double mana, double maxMana, boolean returnedDivine,
+                                        boolean partyAccess) {
         if (snapshot==null || !snapshot.contains("valid",Tag.TAG_BYTE) || snapshot.getByte("valid")!=1
                 || !snapshot.contains("hunterPower",Tag.TAG_LONG) || snapshot.getLong("hunterPower")<0
                 || !flag(snapshot,"soloAllowed") || !flag(snapshot,"soloPowerRequirement"))
@@ -30,7 +36,8 @@ public final class GateReadiness {
         } else if (snapshot.contains("occupied") && (!flag(snapshot,"occupied") || snapshot.getBoolean("occupied"))) {
             lines.add("Solo entry is unavailable. Check the current raid and its joining rules.");
         } else if (!snapshot.getBoolean("soloAllowed")) {
-            lines.add("Solo entry is unavailable. Check party options at the Gate.");
+            lines.add("Solo entry is unavailable.");
+            if (partyAccess) addPartyAdvice(snapshot,lines);
             if (flag(snapshot,"soloPermitAvailable") && snapshot.getBoolean("soloPermitAvailable")
                     && flag(snapshot,"soloPermitAffordable") && snapshot.contains("soloPermitCost",Tag.TAG_LONG)
                     && snapshot.getLong("soloPermitCost")>0) {
@@ -54,6 +61,30 @@ public final class GateReadiness {
         if (returnedDivine)
             lines.add("Your Divine qualification is current. Gate permission and victory are separate.");
         return List.copyOf(lines);
+    }
+
+    /** These are the Gate owner's independent-helper counts. A staffing
+     * estimate is neither an invitation nor a reservation or combat guarantee. */
+    private static void addPartyAdvice(CompoundTag snapshot, List<String> lines) {
+        if (!flag(snapshot,"entryCompatibilityReady") || !snapshot.getBoolean("entryCompatibilityReady")
+                || !flag(snapshot,"occupied") || snapshot.getBoolean("occupied")) return;
+        if (flag(snapshot,"playerLobbyActive") && snapshot.getBoolean("playerLobbyActive")) {
+            lines.add("A player lobby is active. Check its invitation and member requirements at the Gate.");
+            return;
+        }
+        if (!flag(snapshot,"playerLobbyActive") || !snapshot.contains("publicMinimumHunters",Tag.TAG_INT)
+                || !snapshot.contains("availableIndependentHunters",Tag.TAG_INT)) return;
+        int required=snapshot.getInt("publicMinimumHunters");
+        int available=snapshot.getInt("availableIndependentHunters");
+        if (required<1 || available<0) return;
+        lines.add("The Gate lists "+available+" independent Hunters available now and requires "+required+" helpers.");
+        if (available<required) {
+            int shortfall=required-available;
+            lines.add("The public party needs "+shortfall+" more "+(shortfall==1?"helper":"helpers")
+                    +". Check again later or form a player party at the Gate.");
+        } else {
+            lines.add("Check matchmaking at the Gate. No helpers are reserved by this assessment.");
+        }
     }
 
     private static boolean flag(CompoundTag tag,String key) {

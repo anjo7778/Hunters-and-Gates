@@ -79,15 +79,18 @@ public final class GateCommands {
         var player=source.getPlayerOrException();
         var gate=GateAccessService.nearestGate(player);
         if(gate==null)return fail(source,NO_GATE);
-        var rights=GateAccessService.authorize(player,gate,GateRightsState.Mode.SOLO);
-        if(!rights.allowed()){
-            player.sendSystemMessage(Component.literal(rights.reason()));
-            return 0;
-        }
         if(!player.isAlive() || player.isRemoved() || player.isSpectator()
                 || player.server.getPlayerList().getPlayer(player.getUUID())!=player
                 || player.serverLevel()!=gate.level() || !player.hasLineOfSight(gate)) {
             player.sendSystemMessage(Component.literal("Stand in view of the nearest Gate to assess your readiness."));
+            return 0;
+        }
+        var rights=GateAccessService.authorize(player,gate,GateRightsState.Mode.SOLO);
+        var party=GateAccessService.authorize(player,gate,GateRightsState.Mode.PARTY);
+        if(!rights.allowed()){
+            player.sendSystemMessage(Component.literal(rights.reason()));
+            if(party.allowed()) player.sendSystemMessage(Component.literal(
+                    "Your party permission is separate. Check the Gate menu for group requirements."));
             return 0;
         }
         var snapshot=com.nexshey.huntersociety.gate.GateEntryManager.buildSnapshot(player,gate,"");
@@ -95,7 +98,7 @@ public final class GateCommands {
                 player.getHealth(),player.getMaxHealth(),
                 com.huntersandgates.integration.NativeHunterAccess.mana(player),
                 com.huntersandgates.integration.NativeHunterAccess.maxMana(player),
-                com.huntersandgates.monarch.god.NativeGodQualification.earned(player));
+                com.huntersandgates.monarch.god.NativeGodQualification.earned(player),party.allowed());
         for(var line:lines)player.sendSystemMessage(Component.literal(line));
         return 1;
     }

@@ -181,7 +181,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     // the original GOD phase, payments, ward checks and limits start clean.
     private static final ResourceLocation CITADEL=ResourceLocation.parse("slrdungeons:corrupted_celestial_citadel");
     private double initialLevel,initialXp,initialPoints,observedXp;
-    private int raidHits,impactSamples;
+    private int raidHits,impactSamples,citadelRefusals;
     private boolean observingImpacts;
     private final Consumer<LivingDamageEvent.Post> raidObserver=this::observeRaidDamage;
 
@@ -196,6 +196,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         row.put("type",attacker==null?null:BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType()).toString());
         row.put("tracked",attacker!=null&&witnessed.contains(attacker.getUUID()));
         row.put("walking",walkingStatus);row.put("contacts",raidHits);row.put("paid",paidInputs.size());
+        if(attacker!=null){
+            row.put("attacker_distance",p.distanceTo(attacker));
+            row.put("attacker_visible",p.hasLineOfSight(attacker));
+        }
         System.out.println("HG_CITADEL_IMPACT "+new GsonBuilder().serializeNulls().create().toJson(row));
     }
     private boolean exitUsed;
@@ -284,24 +288,28 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             else if(!exitUsed){face(exit.getEyePosition());exit.mobInteract(p,InteractionHand.MAIN_HAND);exitUsed=true;}
             return false;
         }
-        net.minecraft.world.entity.Mob nearest=null;
+        net.minecraft.world.entity.Mob nearest=null,exposed=null;
         for(var candidate:instance.encounters())for(var id:candidate.trackedMobs()){
             if(!(dungeon.getEntity(id) instanceof net.minecraft.world.entity.Mob body)||!body.isAlive()||body.isRemoved())continue;
             h.assertTrue(instance.id().toString().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.INSTANCE_TAG))
                             &&body.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                             &&!body.isNoAi()&&!body.noPhysics,"Only actual active original Citadel enemies");
             witnessed.add(id);h.assertTrue(witnessed.size()<=256,"Bounded combat inventory");
-            if(nearest==null||p.distanceToSqr(body)<p.distanceToSqr(nearest))nearest=body;
+            double distance=p.distanceToSqr(body);
+            if(nearest==null||distance<p.distanceToSqr(nearest))nearest=body;
+            // A closer body behind a partition cannot hide an exposed attacker.
+            if(distance<=32*32&&(exposed==null||distance<p.distanceToSqr(exposed))&&p.hasLineOfSight(body))exposed=body;
         }
         if(nearest!=null){
+            if(exposed!=null)nearest=exposed;
             face(nearest.getEyePosition());
-            boolean visible=p.hasLineOfSight(nearest);
-            // Use ordinary paid defensive actions on approach, before melee contact.
-            if(visible&&p.distanceToSqr(nearest)<=14*14){
+            boolean visible=exposed!=null||p.hasLineOfSight(nearest);
+            // Both paid self defenses can be prepared outside melee reach.
+            if(exposed!=null){
                 int before=paidInputs.size();
-                if(!PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot)
-                        &&AbilityCooldowns.remainingTicks(p,"huntersgates",manifestationRoot)<=0)cast(manifestationRoot);
-                else if(p.distanceToSqr(nearest)<=10*10)cast("monarch_iron_rebuke");
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","monarch_iron_rebuke")<=0)cast("monarch_iron_rebuke");
+                else if(!PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot))
+                    cast(manifestationRoot);
                 if(paidInputs.size()>before){
                     System.out.println("HG_CITADEL_PAID "+new GsonBuilder().create().toJson(paidInputs.getLast()));
                     sample("defense");
@@ -377,7 +385,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         }
         lastCast=age;
         if(receipts.isEmpty()){
-            h.assertTrue(HunterMana.current(p)==before,"A refused native input cannot secretly withdraw or supply mana");return;
+            h.assertTrue(HunterMana.current(p)==before,"A refused native input cannot secretly withdraw or supply mana");
+            if(observingImpacts&&citadelRefusals++<32)
+                System.out.println("HG_CITADEL_REFUSED actor="+p.getUUID()+" age="+age+" ability="+root+" mana="+before);
+            return;
         }
         h.assertTrue(receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())
                         &&receipts.getFirst().paidAmount()>0&&!receipts.getFirst().borrowed()

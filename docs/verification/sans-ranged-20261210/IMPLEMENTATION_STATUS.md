@@ -2124,3 +2124,6 @@ Retain run 49168812883. Selected 4M INT produced the original 43,926 mana debit 
 
 
 Retain a93cb9594 run 49170056095. The native high-output lifecycle delivered Standard 1312, Titan 3280 and one 2624 overlap event per paid volley including an 87851 continuation debit. Standard rendered proof saw a physical key press but no receipt. The original failure frame did not show the target. Cause unconfirmed. Establish focus before creating the controlled visual body, verify the same living tracked Husk and line of sight at keydown, and record client target state on failure. One gesture and all original receipt, camera, frame and deadline requirements remain.
+
+
+Retain 24dec8e58 run 49172840961. Standard failed at the original server target check after the camera readiness wait. Keep the original eight frame readiness window, server target check, one unchanged vanilla Husk, one physical gesture, same keydown readiness, timed native debit and render checks. Spawn only after camera warmup. Record initial server tick and the original server target observation before input. No production changes.

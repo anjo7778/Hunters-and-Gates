@@ -638,6 +638,15 @@ public final class SansRangedClientProof {
         action("ordinary client third person camera",()->{mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);mc.player.setYRot(0);mc.player.setXRot(0);});
         action("focus actual native gameplay",()->input.focus());delay("allow original native focus event",3);
         waitFor("production focused input is ready",()->{var observed=physicalInputObservation();return Boolean.TRUE.equals(observed.get("window_active"))&&Boolean.TRUE.equals(observed.get("production_current"))&&!Boolean.TRUE.equals(observed.get("primary_suppressed"));});
+        action("begin actual world and camera frame readiness observation",()->{precastFrames.clear();watchPrecastFrames=true;});
+        waitFor("actual world and camera frames settle before one paid cast",()->{
+            if(precastFrames.size()!=8)return false;
+            var rows=List.copyOf(precastFrames);
+            if(frames-rows.getLast().renderFrame()>1||rows.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
+            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");return true;
+        });
+        // Wait for the world and camera first. A real mob can be hit by
+        // somebody else while the renderer warms up. Spawn exactly once.
         server("create only owned controlled vanilla visual target",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p))return false;
@@ -646,22 +655,17 @@ public final class SansRangedClientProof {
             // Keep it in the original sight line without changing the player,
             // real mastery opponent, world blocks, targeting or native damage.
             target.setNoGravity(true);target.setPersistenceRequired();
-            evidence.put("visual_spawn",at);
+            evidence.put("visual_spawn",at);evidence.put("visual_spawn_tick",p.server.getTickCount());
             require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
             require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());
             return true;
-        });
-        action("begin actual world and camera frame readiness observation",()->{precastFrames.clear();watchPrecastFrames=true;});
-        waitFor("actual world and camera frames settle before one paid cast",()->{
-            if(precastFrames.size()!=8)return false;
-            var rows=List.copyOf(precastFrames);
-            if(frames-rows.getLast().renderFrame()>1||rows.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
-            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");return true;
         });
         server("arm original receipt after actual scene readiness",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("gaster_blaster")),"Original learned native root must still be available after actual frame readiness");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p)||FamilyConstructs.count(p)!=0)return false;
             var visual=p.serverLevel().getEntity(UUID.fromString((String)evidence.get("controlled_visual_target")));
+            evidence.put("visual_server_at_arm",visual==null?"absent":Map.of("alive",visual.isAlive(),
+                    "position",visual.position(),"visible",p.hasLineOfSight(visual),"tick",p.server.getTickCount()));
             require(visual!=null&&visual.isAlive()&&p.hasLineOfSight(visual)
                     &&visual.position().distanceToSqr((Vec3)evidence.get("visual_spawn"))<.0001,
                     "Actual original visual target must still be present and visible at input");

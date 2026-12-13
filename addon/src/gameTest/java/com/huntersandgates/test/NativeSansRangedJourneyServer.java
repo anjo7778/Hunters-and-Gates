@@ -854,15 +854,17 @@ public final class NativeSansRangedJourneyServer {
             // Fight the visible front rank from the first real opening.
             // Previous runs abandoned it while fresh guards were still
             // pouring through. Do not read any hidden body or future route.
-            guardCover=visibleBoss==null&&firstOpening!=null&&firstOpening.equals(openedGateColumn)
+            boolean atOpening=visibleBoss==null&&firstOpening!=null&&firstOpening.equals(openedGateColumn)
                     &&p.level().dimension().equals(openedGateWorld)&&ticks-openedAt<750
-                    &&HunterMana.current(p)>6500&&p.hasLineOfSight(target)
-                    &&p.position().subtract(firstOpening.getCenter()).dot(corridorForward)<8
-                    &&mobs.stream().filter(m->p.distanceToSqr(m)<=16*16&&p.hasLineOfSight(m)).limit(3).count()==3;
+                    &&HunterMana.current(p)>6500&&p.position().subtract(firstOpening.getCenter()).dot(corridorForward)<12;
+            // Walk into sight first. A brief occlusion behind a bar should
+            // not cause a long blink into an unobserved crowd. Retreat and
+            // fire normally whenever the front rank becomes visible.
+            guardCover=atOpening&&p.hasLineOfSight(target)&&p.distanceToSqr(target)<=16*16;
             if(guardCover)s.report.put("native_job_last_opening_defense",Map.of("native_tick",s.server.getTickCount(),
                     "observed_opening",firstOpening.toShortString(),"position",p.position(),"mana",HunterMana.current(p),
                     "hp",p.getHealth(),"elapsed",ticks-openedAt,"paid_damage",paidDamage));
-            if(precisionPassageInput(p,mobs,visibleBoss==null&&!guardCover))return;
+            if(precisionPassageInput(p,mobs,visibleBoss==null&&!atOpening))return;
             move(p,target,false,visibleBoss==null&&!guardCover);
             if(breaking!=null){
                 // Ordinary scripted player choice: keep the real mining
@@ -1653,6 +1655,10 @@ public final class NativeSansRangedJourneyServer {
                             }
                         }
                         double progress=progressSafe?50*alignment:0;
+                        if(guardCover&&s.stage.equals("adopted")&&clearAhead>0&&clearance>=currentClearance){
+                            var towardCover=firstOpening.getCenter().subtract(corridorForward.scale(4)).subtract(p.position()).multiply(1,0,1);
+                            if(towardCover.lengthSqr()>1)progress=50*Math.max(0,heading.dot(towardCover.normalize()));
+                        }
                         double score=100*clearAhead+progress+clearance+.01*candidate.dot(direction);
                         if(score>best){best=score;selected=candidate;selectedClearance=clearance;selectedClearAhead=clearAhead;}
                     }

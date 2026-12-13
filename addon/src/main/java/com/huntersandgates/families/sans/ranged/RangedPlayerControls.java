@@ -91,12 +91,14 @@ public final class RangedPlayerControls {
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
                 if(choices.utility()==RangedPreferences.Utility.PRESENCE){
-                    feedback(p,RangedPresence.cycle(p));return;
+                    if(JudgmentAwakening.awakened(p))JudgmentControl.select(p,JudgmentControl.nextMode(JudgmentControl.mode(p)));
+                    else feedback(p,RangedPresence.cycle(p));
+                    return;
                 }
                 if(choices.utility()==RangedPreferences.Utility.RESISTANCE){
                     feedback(p,RangedSovereignResistance.active(p)
                             ?"Passive resistance reduces incoming Judgment gravity and Verdict. Paid Manifestation strengthens it."
-                            :"Sovereign Resistance unlocks after Soul Warden Job Change.");return;
+                            :JudgmentAwakening.awakened(p)?"Earn Monarch mastery to unlock Sovereign Resistance. See /hunterjudgment status.":"Sovereign Resistance unlocks after Soul Warden Job Change.");return;
                 }
                 if(choices.utility()==RangedPreferences.Utility.EYE){
                     var existing=runtime.awakenedEye();
@@ -132,7 +134,7 @@ public final class RangedPlayerControls {
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
                 if(choices.authority()==RangedPreferences.Authority.GATE){
-                    if(!RangedGatePlanning.qualified(p)){feedback(p,"Gate of Judgment requires earned Authority after the Last Judge.");return;}
+                    if(!RangedGatePlanning.qualified(p)){feedback(p,JudgmentAwakening.awakened(p)?"Gate of Judgment needs Partial Authority. See /hunterjudgment status.":"Gate of Judgment requires earned Authority after the Last Judge.");return;}
                     if(runtime.gate()!=null){feedback(p,"Gate of Judgment is already firing.");return;}
                     var group=RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT;
                     if(RangedNativeCooldownMigration.currentGroupRemaining(p,group.canonicalRoot)>0){feedback(p,"Gate of Judgment is recovering.");return;}
@@ -145,7 +147,7 @@ public final class RangedPlayerControls {
                 if(choices.authority()==RangedPreferences.Authority.DOMAIN){
                     var active=runtime.hall();
                     if(active!=null){active.discard();feedback(p,"Judgment Hall ended.");return;}
-                    if(!RangedManifestPlanning.hallQualified(p)){feedback(p,"Judgment Hall requires earned Judgment Authority after the Last Judge.");return;}
+                    if(!RangedManifestPlanning.hallQualified(p)){feedback(p,JudgmentAwakening.awakened(p)?"Judgment Hall needs Complete Authority. See /hunterjudgment status.":"Judgment Hall requires earned Judgment Authority after the Last Judge.");return;}
                     var group=RangedLegacyRoutes.Destination.JUDGMENT_HALL;
                     if(RangedNativeCooldownMigration.currentGroupRemaining(p,group.canonicalRoot)>0){feedback(p,"Judgment Hall is recovering.");return;}
                     var ability=java.util.stream.Stream.concat(java.util.stream.Stream.of(group.canonicalRoot),
@@ -159,7 +161,7 @@ public final class RangedPlayerControls {
                 if(choices.authority()==RangedPreferences.Authority.MANIFESTATION){
                     var active=runtime.manifestation();
                     if(active!=null){active.discard();feedback(p,"Manifestation ended.");return;}
-                    if(!RangedSovereignResistance.active(p)){feedback(p,"Complete Soul Warden Job Change to unlock Manifestation.");return;}
+                    if(!RangedSovereignResistance.active(p)){feedback(p,JudgmentAwakening.awakened(p)?"Earn Monarch mastery to unlock Manifestation. See /hunterjudgment status.":"Complete Soul Warden Job Change to unlock Manifestation.");return;}
                     var group=RangedLegacyRoutes.Destination.MANIFESTATION;
                     if(RangedNativeCooldownMigration.currentGroupRemaining(p,group.canonicalRoot)>0){feedback(p,"Manifestation is recovering.");return;}
                     var ability=java.util.stream.Stream.concat(java.util.stream.Stream.of(group.canonicalRoot),
@@ -171,7 +173,7 @@ public final class RangedPlayerControls {
                     return;
                 }
                 if(choices.authority()!=RangedPreferences.Authority.FINAL_VERDICT){feedback(p,"This selected Judgment Authority is not available yet.");return;}
-                if(!RangedVerdictPlanning.qualified(p)){feedback(p,"Final Verdict is not available yet. Its earned Complete Authority path is not ready; legacy skills do not grant it.");return;}
+                if(!RangedVerdictPlanning.qualified(p)){feedback(p,JudgmentAwakening.awakened(p)?"Final Verdict needs Complete Authority. See /hunterjudgment status.":"Final Verdict is not available yet. Its earned Complete Authority path is not ready; legacy skills do not grant it.");return;}
                 var destination=RangedLegacyRoutes.Destination.FINAL_VERDICT;String root=destination.canonicalRoot;
                 if(RangedNativeCooldownMigration.currentGroupRemaining(p,root)>0)return;
                 var roots=new java.util.ArrayList<String>();roots.add(root);

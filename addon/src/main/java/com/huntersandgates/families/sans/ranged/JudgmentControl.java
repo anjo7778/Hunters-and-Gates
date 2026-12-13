@@ -10,6 +10,14 @@ import net.minecraft.server.level.ServerPlayer;
 public final class JudgmentControl {
     private JudgmentControl() {}
     public enum Mode { CONCEALED, RESTRAINED, AUTOMATIC, UNRESTRICTED }
+    static Mode nextMode(Mode current) {
+        return switch(current){
+            case AUTOMATIC -> Mode.CONCEALED;
+            case CONCEALED -> Mode.RESTRAINED;
+            case RESTRAINED -> Mode.UNRESTRICTED;
+            case UNRESTRICTED -> Mode.AUTOMATIC;
+        };
+    }
     public static Mode mode(ServerPlayer p) {
         if(!JudgmentAwakening.awakened(p))return Mode.AUTOMATIC;
         try { return Mode.valueOf(p.getData(PowerProfiles.JUDGMENT).getString("mode")); }
@@ -23,7 +31,13 @@ public final class JudgmentControl {
         if(!JudgmentAwakening.awakened(p))return 0;
         var row=p.getData(PowerProfiles.JUDGMENT).copy();
         row.putString("mode",mode.name());p.setData(PowerProfiles.JUDGMENT,row);
-        p.sendSystemMessage(Component.literal("Judgment output · "+mode.name().toLowerCase(Locale.ROOT)));
+        String hint=switch(mode){
+            case CONCEALED -> "Mana signature concealed. Attacks remain visible. Output limited to 25%.";
+            case RESTRAINED -> "Output limited to 50%.";
+            case AUTOMATIC -> "Adapts to the encounter and keeps manual choices.";
+            case UNRESTRICTED -> "Full earned output within mana and capacity limits.";
+        };
+        p.sendSystemMessage(Component.literal("Judgment · "+mode.name().toLowerCase(Locale.ROOT)+" · "+hint));
         return 1;
     }
     public static boolean currentDisclosure(ServerPlayer p){
@@ -79,6 +93,7 @@ public final class JudgmentControl {
                 +JudgmentDevelopment.capacity(p,tier,0)+" Gaster points · "+mode(p).name().toLowerCase(Locale.ROOT)
                 +"\n"+next(p)+"\nKarma targets "+h.marks()+" · Difficult Gates "+h.gates()+" · Exceptional victories "+h.victories()
                 +" ("+h.apex()+" apex). Use different abilities together against active enemies."
+                +"\nSelect Presence on the Utility wheel and tap Utility to cycle output."
                 +"\n/hunterjudgment mode <concealed|restrained|automatic|unrestricted> · /hunterjudgment reveal announces your identity to witnesses.";
     }
 }

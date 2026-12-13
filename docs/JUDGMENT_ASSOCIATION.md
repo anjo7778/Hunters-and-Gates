@@ -19,7 +19,9 @@ Tap Mobility for a short Shortcut. Reserve mana for Soul Evasion. Karma accumula
 Soul Reinforcement, Recovery and Mana Affinity use the native health, regeneration and mana owners.
 Weapons are optional. Use the original key bindings and HUD. Music stays local.
 
-Use `/hunterjudgment status` for private progress. The `mode` choices are `concealed`, `restrained`,
+Use `/hunterjudgment status` for private progress. Hold Utility to select Presence, then
+tap Utility to cycle Automatic, Concealed, Restrained and Unrestricted. Switching output
+does not announce your identity. Concealed also hides eye effects from other players. The `mode` choices are `concealed`, `restrained`,
 `automatic` and `unrestricted`. Concealment suppresses local mana sensing and limits offensive
 intelligence to 25%. Restrained limits it to 50%. Automatic uses the existing paid workload planner.
 Unrestricted requests available output when the wheel has no manual selection. Native payment and
@@ -68,7 +70,10 @@ green legacy profile alone cannot qualify these requirements. Preserve failed ev
 The separate `association` client opens a byte-verified copy of the successful server world.
 It checks the exact first-evaluation receipt and empty main hand, real keyboard input, settings,
 paid Gaster and evasion, original frame evidence and the receipt again after integrated reopen.
-Keep the standard, Titan and personal utility profiles separate, including their failures.
+After checking the reopened body, use a separate paid hit against an active enemy to
+verify advancement from one to two points. The earlier visual-only target has AI disabled
+and must earn nothing. Keep the standard, Titan and personal utility profiles separate,
+including their failures.
 No release, managed pack replacement, world conversion or Test Studio activation is implied.
 
 Reserve a personal Sanctuary for Alpha 3 or 4 with training, storage, throne room, trophies,

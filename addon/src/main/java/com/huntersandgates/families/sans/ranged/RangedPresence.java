@@ -42,6 +42,7 @@ public final class RangedPresence {
     }
     public static boolean visible(ServerPlayer owner,ServerPlayer viewer){
         if(owner==viewer)return true;
+        if(JudgmentControl.concealed(owner))return false;
         if(viewer==null||viewer.level()!=owner.level()||!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
                 ||viewer.isSleeping()||owner.isInvisibleTo(viewer)||owner.isInvisible()||owner.isSleeping()
                 ||!owner.broadcastToPlayer(viewer)||!RangedSovereignResistance.active(owner))return false;

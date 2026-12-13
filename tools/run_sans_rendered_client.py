@@ -284,6 +284,12 @@ def verify_gaster_frames(result,marker):
         token=marker['association_receipt']
         require(str(uuid.UUID(token))==token and result['association_before']==token==result['association_reopened'],
                 'Original native Association receipt is required on both integrated bodies')
+        evidence=result['second_encounter']
+        require(result['association_mastery']==token and evidence['paid']>0 and evidence['loss']>0
+                and evidence['before']==1 and evidence['after']==2 and evidence['tier']=='INTERMEDIATE'
+                and str(uuid.UUID(result['second_encounter_receipt']))==result['second_encounter_receipt']
+                and result['second_encounter_receipt']!=result['receipts'][0]['event'],
+                'Distinct paid second encounter must advance this same original owner to Intermediate')
     if variant=='titan':
         require(marker['native_development']=='advanced' and len(result['receipts'])==1
                 and type(marker['original_native_titan_entry_price']) is int and marker['original_native_titan_entry_price']>0

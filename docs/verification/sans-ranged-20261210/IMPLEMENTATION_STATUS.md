@@ -2067,3 +2067,6 @@ Retain 10624e4 Association failure 16656521905. The original owner passed death 
 
 
 Preserve 72b1748 failure 16657576099. Original native playerdata has the Ranger starter pack selected in slot zero and Hunter ID in slot one. Select a real empty slot through the native listener and require all original items to survive. Verify separate Bone, gravity and Shortcut payments and effects after Gaster. Reject copied control, reserve progress for distinct encounters and retain enough genuine receipts for the configured post-Divine ceiling. Paid finishing blows count independently of existing full Karma marks. Original optional proofs and shared pilot requirements remain.
+
+
+33fc0aa CI Association 16657711579 passed level zero, three processes, empty hands, original rewards, four distinct paid starter outcomes and preserved privacy. Keep original server qualification and require the reopened client to earn the first mastery transition against a live opponent. Correct the jump schedule to the original body tick after 72b1748 artifact 16657681940 captured a leading skill sentinel being removed at player tick 320. Keep exact raw comparisons, input and deadlines. Present natural unlocks and four modes on the existing controls. Integration, later earned Authority and Dominion still need separate proof.

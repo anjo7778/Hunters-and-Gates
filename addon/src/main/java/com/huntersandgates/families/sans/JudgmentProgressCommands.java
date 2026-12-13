@@ -106,6 +106,12 @@ public final class JudgmentProgressCommands {
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
+        if(JudgmentAwakening.selected(owner)&&!JudgmentAwakening.registered(owner)){
+            tell(source,JudgmentAwakening.available(owner)
+                    ?"Judgment selected. Use the Hunter Association evaluator in Survival and accept your initial evaluation."
+                    :"Judgment needs an eligible first evaluation. Check Survival mode and the native identity and claim limits.");
+            return 1;
+        }
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;
         }

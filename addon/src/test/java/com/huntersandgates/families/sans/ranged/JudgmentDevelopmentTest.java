@@ -87,6 +87,13 @@ class JudgmentDevelopmentTest {
         }
     }
     @Test void controlCeilingsAreBounded(){
+        var mode=JudgmentControl.Mode.AUTOMATIC;
+        var seen=java.util.EnumSet.noneOf(JudgmentControl.Mode.class);
+        for(int i=0;i<4;i++){
+            mode=JudgmentControl.nextMode(mode);
+            assertTrue(seen.add(mode));
+        }
+        assertEquals(JudgmentControl.Mode.AUTOMATIC,mode);
         assertEquals(.25,JudgmentControl.limit(JudgmentControl.Mode.CONCEALED));
         assertEquals(.5,JudgmentControl.limit(JudgmentControl.Mode.RESTRAINED));
         assertEquals(1,JudgmentControl.limit(JudgmentControl.Mode.AUTOMATIC));

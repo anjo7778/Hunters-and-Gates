@@ -97,6 +97,59 @@ public final class SansRangedClientProof {
     private final Queue<Map<String,Object>> aerialReceipts=new ConcurrentLinkedQueue<>();
     private String visualVariant;
     private UUID associationReceipt;
+    private net.minecraft.world.entity.monster.Husk masteryOpponent;
+    private int masteryStart,masteryPrice;
+    private double masteryHealth,masteryMana;
+    private JudgmentDevelopment.Qualification originalTier;
+    /** After every original client check, start a distinct encounter on the same
+     * reopened body. Never edit mastery or resources to prepare the upgrade. */
+    private boolean secondEncounter(ServerPlayer p){
+        if(masteryOpponent==null){
+            if(HunterMana.current(p)!=HunterMana.maximum(p)||FamilyConstructs.count(p)!=0
+                    ||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0)return false;
+            associationBody(p,"association_mastery");
+            originalTier=JudgmentDevelopment.qualification(p).orElseThrow();
+            var record=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow()
+                    .families().get("sans").evidence().get("judgment_contact");
+            require(originalTier.current(p)&&originalTier.tier()==RangedDevelopmentLimits.BEGINNER
+                    &&record!=null&&record.encounters().size()==1&&record.outcomes()==4,
+                    "The controlled visual body cannot complete a second encounter");
+            var visual=p.serverLevel().getEntity(UUID.fromString((String)evidence.get("controlled_visual_target")));
+            if(visual!=null){
+                require(visual instanceof net.minecraft.world.entity.monster.Husk old&&old.isNoAi(),"Only retire our own visual target");
+                visual.discard();
+            }
+            masteryOpponent=Objects.requireNonNull(EntityType.HUSK.create(p.serverLevel()));
+            masteryOpponent.setPos(p.position().add(0,0,8));
+            require(!masteryOpponent.isNoAi()&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),masteryOpponent,masteryOpponent.getBoundingBox())
+                    &&p.hasLineOfSight(masteryOpponent)&&p.serverLevel().addFreshEntity(masteryOpponent),"Original active second opponent");
+            masteryOpponent.setTarget(p);masteryHealth=masteryOpponent.getHealth();masteryStart=p.tickCount;
+            return false;
+        }
+        int age=p.tickCount-masteryStart;
+        require(age<100,"Second encounter must earn Intermediate within the paid source lifetime");
+        if(age<3)return false;
+        if(masteryMana==0){
+            masteryMana=HunterMana.current(p);
+            var ability=PowerCatalog.get().abilities().get("gaster_blaster");
+            subscription=NativeCastCommits.observe(p,100,r->{
+                require(r.actorId().equals(owner)&&r.ability()==ability&&masteryPrice==0&&r.paidAmount()>0&&!r.borrowed()
+                        &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                        &&masteryMana-HunterMana.current(p)==r.paidAmount()
+                        &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"New native paid Gaster required");
+                masteryPrice=r.paidAmount();evidence.put("second_encounter_receipt",r.eventId().toString());
+            }).orElseThrow();
+            HunterAbilityRegistry.cast(p,ability.name());
+            return false;
+        }
+        if(masteryPrice==0||masteryOpponent.getHealth()>=masteryHealth||FamilyConstructs.count(p)>0)return false;
+        var advanced=JudgmentDevelopment.qualification(p).orElseThrow();
+        require(!originalTier.current(p)&&advanced.current(p)&&advanced.tier()==RangedDevelopmentLimits.INTERMEDIATE
+                &&advanced.tier().blasterPoints==2&&!RangedSovereignResistance.active(p),"Earn two points without premature Authority");
+        evidence.put("second_encounter",Map.of("paid",masteryPrice,"loss",masteryHealth-masteryOpponent.getHealth(),
+                "before",originalTier.tier().blasterPoints,"after",advanced.tier().blasterPoints,"tier",advanced.tier().name()));
+        subscription.close();masteryOpponent.discard();return true;
+    }
     private void associationBody(net.minecraft.server.level.ServerPlayer p,String entry){
         if(associationReceipt==null)return;
         UUID stored=com.huntersandgates.policy.PowerPolicyServer.judgmentReceipt(p);
@@ -611,9 +664,12 @@ public final class SansRangedClientProof {
             // audited inter-action window, never normalize the action samples.
             // Start only once. Keep the same deadline, raw comparison and
             // observer live across the entire physical jump and landing.
-            int phase=Math.floorMod(p.server.getTickCount(),40);
+            // The original serializer runs on the body clock. Server uptime
+            // has a different origin after the initial integrated join.
+            int phase=Math.floorMod(p.tickCount,40);
             if(phase<1||phase>8)return false;
             evidence.put("aerial_start_phase",phase);
+            evidence.put("aerial_server_phase",Math.floorMod(p.server.getTickCount(),40));
             nativeAerialSamples.clear();observeAerialCustody=true;
             beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
             require(beforeAerial.owner().equals(afterCombat.owner())&&beforeAerial.body()==afterCombat.body()&&beforeAerial.level()==afterCombat.level()
@@ -718,6 +774,7 @@ public final class SansRangedClientProof {
             require(reopened.quantity()==1&&reopened.revision()==actualBeforeSave.revision()&&reopened.body()!=actualBeforeSave.body()&&reopened.owner().equals(owner)
                     &&reopened.level()==actualBeforeSave.level()&&reopened.job()==actualBeforeSave.job()&&reopened.points()==actualBeforeSave.points()&&reopened.learned().equals(actualBeforeSave.learned())&&reopened.blasterType().equals(actualBeforeSave.blasterType()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
+        if(associationReceipt!=null)server("earn Intermediate through a separate live second encounter",this::secondEncounter);
         action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");
         action("finish actual Sans client proof",()->{require(pendingCaptures.isEmpty(),"All original native framebuffer PNG writes must finish before success");report("passed",null);finished=true;imageIo.shutdown();input.close();mc.stop();});

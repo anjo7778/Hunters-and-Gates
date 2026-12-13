@@ -72,10 +72,23 @@ public final class JudgmentRegistrationServer {
                     &&com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
                     &&com.huntersandgates.release.Alpha1Profile.newMonarchsWorld()==first,"Authenticated world and lifecycle");
             require(Files.exists(world.resolve("playerdata").resolve(id+".dat"))!=first,"Expected player file lifecycle");
-            if(first)NativeSansRangedJourneyServer.prepareArena(server.overworld());
+            // Keep the mandatory generated settlement. A small test platform above
+            // spawn provides stable contact without replacing any terrain.
+            if(first){
+                var level=server.overworld();
+                var start=level.getSharedSpawnPos();
+                for(int x=-2;x<=3;x++)for(int z=-2;z<=2;z++){
+                    var floor=new net.minecraft.core.BlockPos(start.getX()+x,279,start.getZ()+z);
+                    for(int y=0;y<=3;y++)require(level.isEmptyBlock(floor.above(y)),"Clear test platform required");
+                    level.setBlockAndUpdate(floor,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                }
+            }
             body=new NativeSansRangedJourneyServer.Player(server,id);
             body.join();
-            if(first)body.p.teleportTo(.5,64,.5);
+            if(first){
+                var start=server.overworld().getSharedSpawnPos();
+                body.p.teleportTo(start.getX()+.5,280,start.getZ()+.5);
+            }
             report.put("owner",id);
         }
         body.acknowledge();
@@ -84,9 +97,9 @@ public final class JudgmentRegistrationServer {
         if(age==8&&first){
             require(!HunterClassRegistry.isAwakened(p)&&JudgmentAwakening.selected(p)&&JudgmentAwakening.available(p)
                     &&PowerPolicyServer.judgmentReceipt(p)==null&&!JudgmentAwakening.awakened(p),"Selection alone cannot awaken");
-            var pos=new net.minecraft.core.BlockPos(2,64,0);
+            var pos=p.blockPosition().offset(2,0,0);
             p.serverLevel().setBlockAndUpdate(pos,net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get().defaultBlockState());
-            net.solocraft.procedures.RankEvaluatorOnBlockRightClickedProcedure.execute(p.level(),2,64,0,p);
+            net.solocraft.procedures.RankEvaluatorOnBlockRightClickedProcedure.execute(p.level(),pos.getX(),pos.getY(),pos.getZ(),p);
         }
         var root=p.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
         var session=root.getCompound("Session");

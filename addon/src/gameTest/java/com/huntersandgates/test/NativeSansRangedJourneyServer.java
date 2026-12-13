@@ -55,7 +55,7 @@ public final class NativeSansRangedJourneyServer {
     private static Scenario active;
     /** Real blocks in this marker-validated disposable world isolate source
      * physics from ambient combat. No external entity/AI/damage is modified. */
-    static void prepareArena(net.minecraft.server.level.ServerLevel level){
+    private static void prepareArena(net.minecraft.server.level.ServerLevel level){
         for(int x=-12;x<=12;x++)for(int z=-12;z<=44;z++)for(int y=ARENA_FEET-1;y<=ARENA_FEET+16;y++){
             boolean boundary=x==-12||x==12||z==-12||z==44||y==ARENA_FEET-1||y==ARENA_FEET+16;
             var pos=new BlockPos(x,y,z);

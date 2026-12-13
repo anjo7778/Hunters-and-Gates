@@ -1255,8 +1255,8 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
             new File(directory,'eula.txt').text = 'eula=true\n'
             new File(directory,'server.properties').text =
                     'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
-                    'level-name=native-world\nlevel-type=minecraft:flat\nlevel-seed=9\ngamemode=survival\ndifficulty=normal\n' +
-                    'view-distance=4\nsimulation-distance=4\ngenerate-structures=false\nspawn-monsters=false\n'
+                    'level-name=native-world\nlevel-type=minecraft:normal\nlevel-seed=9\ngamemode=survival\ndifficulty=normal\n' +
+                    'view-distance=4\nsimulation-distance=4\ngenerate-structures=true\nspawn-monsters=false\n'
         } else {
             def first = new groovy.json.JsonSlurper().parse(new File(directory,'first.json'))
             if (first.status!='passed' || first.run!=associationRun || first.owner!=associationOwner ||

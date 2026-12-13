@@ -401,6 +401,39 @@ def stage_banks(runtime: Path, row: dict, console: str) -> list[dict]:
     return result
 
 
+def failed_stage_diagnostic(runtime: Path, identity: str, console_path: Path) -> dict:
+    """Reconcile an interrupted controlled journey without qualifying it."""
+    require(identity in IDENTITIES and original_file(console_path,64*1024*1024),
+            'Missing bounded original console or campaign identity')
+    path=runtime/'shared-monarch-evidence'/identity/'journey.failure.original.json'
+    require(original_file(path,1024*1024),'Missing bounded native failure observation')
+    row=json.loads(path.read_text(encoding='utf-8'))
+    console=console_path.read_text(encoding='utf-8',errors='replace')
+    require(isinstance(row,dict) and type(row.get('schema')) is int and row['schema']==1
+            and row.get('identity')==identity and row.get('status')=='failed'
+            and row.get('scope')=='diagnostic_only_original_return_checkpoints'
+            and row.get('combined_journey_qualified') is False
+            and row.get('starting')==profile(console,identity)['start'],
+            'Failure observation does not match this controlled campaign')
+    stages=row.get('returned_stages')
+    require(isinstance(stages,list) and 0<len(stages)<=len(KINDS)
+            and type(row.get('completed_return_checkpoints')) is int
+            and len(stages)==row['completed_return_checkpoints'],'Missing or inconsistent returned stage count')
+    for stage,kind in zip(stages,KINDS):
+        require(isinstance(stage,dict) and stage.get('kind')==kind,'Unexpected failed return sequence')
+        for source in ('player','world'):
+            relative=Path('shared-monarch-evidence',identity,kind.lower()+'-'+source+'.original.nbt')
+            require(stage[source+'_file'] in (relative.as_posix(),str(relative).replace('/','\\'))
+                    and original_file(runtime/relative,64*1024*1024)
+                    and digest(runtime/relative)==stage[source+'_sha256'],
+                    'Missing or changed original '+source+' return')
+    for source in ('player','world'):
+        require(len({s[source+'_sha256'] for s in stages})==len(stages),'Reused checkpoint')
+    return {'identity':identity,'actor':row['actor'],'combined_journey_qualified':False,
+            'observation_sha256':digest(path),'console_sha256':digest(console_path),
+            'returned_banks':stage_banks(runtime,row,console)}
+
+
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
@@ -459,6 +492,12 @@ def main() -> int:
         record['status']='passed'
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as failure:
         record['failure']=type(failure).__name__+': '+str(failure)
+        if owns and process is not None and process.returncode is not None:
+            try:
+                record['failed_return_diagnostic']=failed_stage_diagnostic(world,args.identity,output/'console.original.log')
+            except Exception as diagnostic:
+                # Never mask the original test failure or prevent its archival.
+                record['failed_return_diagnostic_error']=type(diagnostic).__name__+': '+str(diagnostic)[:512]
     finally:
         if process is not None:record['native_process_exit']=process.returncode
         if owns and world.exists():world.rename(output/'runtime')

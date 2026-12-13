@@ -63,13 +63,19 @@ public final class SansCastMotions {
             var actor=entry.getKey();var cue=entry.getValue();
             if(actor==null)continue;
             if(actor.getServer()==event.getServer()){
-                String reason=event.getServer().overworld().getGameTime()>=cue.until()?"duration":
-                        !cue.lease().valid(actor)?"lease_invalid":busy(actor)?"native_busy":null;
+                String reason=!cue.lease().valid(actor)?"lease_invalid":busy(actor)?"native_busy":
+                        event.getServer().overworld().getGameTime()>=cue.until()?"duration":null;
                 if(reason!=null){
-                    if(Boolean.getBoolean("huntersgates.clientSmoke")&&auditStops++<64)
+                    if((Boolean.getBoolean("huntersgates.clientSmoke")||Boolean.getBoolean("huntersgates.sansRangedClient"))&&auditStops++<64)
                         com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_CASTER_SERVER_STOP generation={} source={} actor={} reason={} tick={} until={} swinging={} hurtTicks={} usingItem={}",
                                 cue.generation(),cue.source(),actor.getUUID(),reason,event.getServer().overworld().getGameTime(),cue.until(),actor.swinging,actor.hurtTime,actor.isUsingItem());
-                    clear(actor);
+                    // A normally completed ranged clip already expires on
+                    // the client after its own finite duration from receipt.
+                    // A second stop based on the server clock truncates that
+                    // animation when packets arrive in a batch. Interruptions
+                    // and legacy playback still require an explicit stop.
+                    if(cue.gesture().ranged()&&"duration".equals(reason))ACTIVE.remove(actor,cue);
+                    else clear(actor);
                 }
             }
         }

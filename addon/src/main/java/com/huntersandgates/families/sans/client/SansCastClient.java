@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.event.*;
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class SansCastClient {
     private static final boolean AUDIT=Boolean.getBoolean("huntersgates.clientSmoke")||Boolean.getBoolean("huntersgates.sansRangedClient");
-    private record Active(long generation,String source,SansCastGesture gesture,long began){}
+    private record Active(long generation,String source,SansCastGesture gesture,long began,int bodyTick){}
     private record Prepared(long generation,long frame,float x,float y,float z,boolean otherPartsUntouched,float finalX,float finalY,float finalZ){}
     public record Draw(long generation,String source,SansCastGesture gesture,String renderer,long frame,float elapsed,
                        float armX,float armY,float armZ,boolean otherPartsUntouched,float[] hand,float[] root,float[] thigh){}
@@ -46,7 +46,7 @@ public final class SansCastClient {
         if(previous!=null)clear(actor,previous);
         if(ACTIVE.size()>=256)return;
         var gesture=SansCastGesture.values()[hint.gesture()];
-        ACTIVE.put(actor,new Active(hint.generation(),hint.source(),gesture,mc.level.getGameTime()));
+        ACTIVE.put(actor,new Active(hint.generation(),hint.source(),gesture,mc.level.getGameTime(),actor.tickCount));
         if(gesture.ranged()&&SansEpicFightClient.isPatchedRendering(actor))SansEpicFightClient.playRanged(actor,gesture);
     }
     private static void resetWorld(net.minecraft.client.multiplayer.ClientLevel current){
@@ -66,8 +66,11 @@ public final class SansCastClient {
         if(mc.level==null)return;
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             var actor=entry.getKey();if(actor==null)continue;
-            if(actor.level()!=mc.level||SansCastMotions.busy(actor)
-                    ||mc.level.getGameTime()-entry.getValue().began()>=entry.getValue().gesture().durationTicks())clear(actor,entry.getValue());
+            var cue=entry.getValue();
+            long age=mc.level.getGameTime()-cue.began();
+            int bodyAge=actor.tickCount-cue.bodyTick();
+            if(actor.level()!=mc.level||SansCastMotions.busy(actor)||age>=cue.gesture().durationTicks()
+                    ||cue.gesture().ranged()&&(age<0||bodyAge<0||bodyAge>=cue.gesture().durationTicks()))clear(actor,cue);
         }
     }
     private static void beginFrame(RenderLevelStageEvent event){if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){frame++;PREPARED.clear();}}

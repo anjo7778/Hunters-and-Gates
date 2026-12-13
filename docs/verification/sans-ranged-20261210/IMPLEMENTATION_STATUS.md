@@ -2034,3 +2034,6 @@ At 4476051 the scripted actor blinked past the first gate at tick 1940 seven tic
 
 
 6e2c24f job artifact 16646644674 SHA256 2329af6439c5dbfd497303ab690f4361c77e180c411d61fa0e8e85d0b354e21c. At tick 1814 the actor was already surrounded while still mining the lower bar. Prefer the lower bar on a confirmed second eye ray before ordinary mining, preserving cover for the first break. Resolve one blaster texture per client tick after a valid ranged owner observation to reduce first-cast loading. No changes to original clocks, attack prices, renderer quality or proof thresholds. Native acceptance pending.
+
+
+babe29e retained Job artifact 16648168011 SHA256 7cd2c55bbffc4524b573c5a301d4ebcf8d85f326191b81ea4bf8e1f0b6f7917c. At tick 1932 the player left cover with 51 HP. Fifteen arrow observations during recovery. Prefer cover from the nearest currently visible bow for legal footwork and Shortcut requests. Separately the Standard paid arm on 6e2c24f stopped at client age five despite a ten tick clip. Separate natural ranged completion from interruption. Keep the same ten ticks or less from receipt with independent body and level clocks. Preserve immediate cancellation on invalid leases, busy actors or explicit replacement. No attack, payment or proof threshold change.

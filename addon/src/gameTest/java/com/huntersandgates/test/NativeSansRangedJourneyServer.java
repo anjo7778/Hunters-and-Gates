@@ -1033,6 +1033,20 @@ public final class NativeSansRangedJourneyServer {
         // A parallel path several blocks to one side runs into intact bars.
         // Use only the column this player actually opened and the original
         // direction. This is an input preference, never route clearance.
+        // The closest visible bow is a concrete line to break. Only test
+        // loaded cells from an already visible opponent to a candidate.
+        // This ranks ordinary movement requests, never redirects an arrow.
+        net.minecraft.world.entity.Mob visibleBow(ServerPlayer p,List<net.minecraft.world.entity.Mob> seen){
+            return seen.stream().filter(m->m.getMainHandItem().getItem() instanceof BowItem
+                    ||m.getMainHandItem().getItem() instanceof CrossbowItem)
+                    .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+        }
+        boolean screened(ServerPlayer p,net.minecraft.world.entity.Mob bow,Vec3 at){
+            if(bow==null||!p.serverLevel().hasChunksAt(bow.blockPosition(),BlockPos.containing(at)))return false;
+            return p.serverLevel().clip(new net.minecraft.world.level.ClipContext(bow.getEyePosition(),at.add(0,p.getEyeHeight(),0),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p))
+                    .getType()==net.minecraft.world.phys.HitResult.Type.BLOCK;
+        }
         int precisionHeldFrom=-1,nextPrecisionLook;
         long passageGesture;
         boolean precisionPassageInput(ServerPlayer p,List<net.minecraft.world.entity.Mob> mobs,boolean exploring){
@@ -1069,6 +1083,7 @@ public final class NativeSansRangedJourneyServer {
             if(ready){
                 var preferred=passageHeading(p);
                 var seen=mobs.stream().filter(m->p.distanceToSqr(m)<=24*24&&p.hasLineOfSight(m)).toList();
+                var bow=visibleBow(p,seen);
                 for(int i=0;i<9;i++){
                     var heading=preferred.yRot((float)(((i+1)/2)*(i%2==0?1:-1)*Math.PI/16));
                     double forward=heading.dot(corridorForward);if(forward<.55)continue;
@@ -1087,7 +1102,7 @@ public final class NativeSansRangedJourneyServer {
                     // Don't choose a landing ringed by archers solely
                     // because the closest melee guard is four blocks away.
                     long exposed=seen.stream().filter(m->m.position().distanceToSqr(at)<100).count();
-                    double score=64*forward+(seen.isEmpty()?0:Math.min(space,64))-12*exposed;
+                    double score=64*forward+(seen.isEmpty()?0:Math.min(space,64))-12*exposed+(screened(p,bow,at)?48:0);
                     if(score>best){best=score;chosen=heading;clearance=space;}
                 }
             }
@@ -1174,6 +1189,7 @@ public final class NativeSansRangedJourneyServer {
                         &&!nativeMiningObstacle(level.getBlockState(openedGateColumn))&&!nativeMiningObstacle(level.getBlockState(openedGateColumn.above()));
                 double best=-Double.MAX_VALUE,chosenClearance=-1;boolean choseForward=false;Vec3 chosen=null;var originalAway=away.normalize();
                 var preferred=forwardEscape?passageHeading(p):originalAway;
+                var bow=forwardEscape?visibleBow(p,threats):null;
                 int aligned=forwardEscape&&!preferred.equals(corridorForward)
                         ?Math.floorMod((int)Math.round(Math.atan2(originalAway.z*preferred.x-originalAway.x*preferred.z,originalAway.dot(preferred))*8/Math.PI),16):-1;
                 for(int i=0;i<16;i++){
@@ -1190,7 +1206,8 @@ public final class NativeSansRangedJourneyServer {
                     if(approaching&&clearance<=currentDistance)continue;
                     double alignment=forwardEscape?direction.dot(preferred):0;
                     boolean progressSafe=forwardEscape&&clearance>=16&&direction.dot(corridorForward)>=.25&&alignment>=.25;
-                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?120*alignment:0);
+                    double score=clearance+.01*direction.dot(originalAway)+(progressSafe?120*alignment:0)
+                            +(clearance>=16&&screened(p,bow,at)?64:0);
                     if(score>best){best=score;chosen=direction;chosenClearance=clearance;choseForward=progressSafe;}
                 }
                 if(chosen==null)return;away=chosen;
@@ -1654,6 +1671,7 @@ public final class NativeSansRangedJourneyServer {
                     var nearby=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
+                    var bow=corridorCombatProgress?visibleBow(p,nearby):null;
                     double currentClearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(p.position())).min().orElse(horizontal.lengthSqr());
                     double best=-Double.MAX_VALUE,selectedClearance=-1;int selectedClearAhead=-1;Vec3 selected=null;
                     for(int i=0;i<16;i++){
@@ -1696,7 +1714,10 @@ public final class NativeSansRangedJourneyServer {
                             var towardCover=firstOpening.getCenter().subtract(corridorForward.scale(4)).subtract(p.position()).multiply(1,0,1);
                             if(towardCover.lengthSqr()>1)progress=50*Math.max(0,heading.dot(towardCover.normalize()));
                         }
-                        double score=100*clearAhead+progress+clearance+.01*candidate.dot(direction);
+                        // Prefer existing cover in the direction of a
+                        // walkable step without sacrificing melee clearance.
+                        boolean cover=clearAhead>0&&clearance>=currentClearance&&screened(p,bow,p.position().add(heading.scale(1.5)));
+                        double score=100*clearAhead+progress+clearance+.01*candidate.dot(direction)+(cover?70:0);
                         if(score>best){best=score;selected=candidate;selectedClearance=clearance;selectedClearAhead=clearAhead;}
                     }
                     if(selected!=null){

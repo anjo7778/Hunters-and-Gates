@@ -45,6 +45,18 @@ class ClientReceipts(unittest.TestCase):
                     check()
                 hits[index][key] = old
 
+    def test_controlled_high_output_receipt_requires_actual_paid_combined_native_hit(self):
+        row = dict(controlled_stat_fixture=True, repeat_blocked=True, intelligence=16_000_000, selected_fraction=.25,
+                   original_amounts=[2624], applied_amounts=[2200], before_hp=100, after_hp=0, cooldown=45,
+                   mana_before=10000, mana_after=7000, paid=3000, age=125, cast_tick=73)
+        association.check_scaling(row)
+        for key, value in [("repeat_blocked",False), ("intelligence",4_000_000), ("selected_fraction",1),
+                           ("original_amounts",[2048]), ("original_amounts",[1312,1312]), ("applied_amounts",[]),
+                           ("applied_amounts",[float("inf")]), ("after_hp",100), ("mana_after",10000),
+                           ("paid",0), ("cooldown",0), ("age",74), ("controlled_stat_fixture",False)]:
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                association.check_scaling(dict(row, **{key:value}))
+
     def test_contacts(self):
         client.verify_earned_hits(self.result, self.marker)
         for field, value in [("loss", 0), ("loss", float("nan")), ("age", 100),

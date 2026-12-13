@@ -2,6 +2,11 @@ package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.families.sans.ranged.JudgmentControl;
+import com.huntersandgates.families.sans.ranged.RangedPreferences;
+import com.huntersandgates.families.sans.ranged.RangedPreferencesStore;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import com.huntersandgates.families.sans.ranged.RangedUtilityController;
 import com.huntersandgates.families.sans.ranged.RangedPresence;
 import com.huntersandgates.immersion.ManaPerceptionPolicy;
@@ -49,7 +54,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye","practice").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye","practice","scaling","scaled-reopen").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -69,6 +74,11 @@ public final class JudgmentRegistrationServer {
         }catch(Throwable error){
             error.printStackTrace();report.put("status","failed");report.put("failure",error.toString());
             if(body!=null)report.put("messages",body.feedback);
+        }
+        if(probing){
+            NeoForge.EVENT_BUS.unregister(incoming);
+            NeoForge.EVENT_BUS.unregister(applied);
+            probing=false;
         }
         finished=true;
         report.put("age",age);report.put("run",RUN);report.put("stage",PHASE);
@@ -432,6 +442,7 @@ public final class JudgmentRegistrationServer {
                 HunterEvaluationManager.handleAction(p,session.getUUID("Id"),HunterEvaluationRules.Action.ACKNOWLEDGE);
             }
         }
+        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen"))return scaling(p)&&finish(server);
         var vars=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         report.put("rank",vars.HunterRank);report.put("level",vars.Level);report.put("job",vars.JOB);
         report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
@@ -521,6 +532,89 @@ public final class JudgmentRegistrationServer {
             return false;
         }
         return finish(server);
+    }
+    // Isolated controlled stat test. Never feed this world into an earned journey.
+    private static boolean probing;
+    private static final List<Float> originalAmounts=new ArrayList<>(),appliedAmounts=new ArrayList<>();
+    private static final java.util.function.Consumer<LivingIncomingDamageEvent> incoming=e->{
+        if(e.getEntity()==target&&e.getSource().getEntity()==body.p)originalAmounts.add(e.getOriginalAmount());
+    };
+    private static final java.util.function.Consumer<LivingDamageEvent.Post> applied=e->{
+        if(e.getEntity()==target&&e.getSource().getEntity()==body.p)appliedAmounts.add(e.getNewDamage());
+    };
+    private static final RangedPreferences.Gaster HIGH=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,
+            RangedPreferences.Firing.VOLLEY,RangedPreferences.BlasterType.STANDARD,2,.25,
+            RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW);
+    private static boolean scaling(ServerPlayer p){
+        var state=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
+        report.put("controlled_stat_fixture",true);
+        require(p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL
+                &&JudgmentAwakening.awakened(p)&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
+                &&PowerProgression.earned(p,"sans")==PowerMastery.INTERMEDIATE,"Original paid Intermediate owner");
+        if(age<45||RangedPlayerSessions.ready(p).filter(session->session.current(p)).isEmpty())return false;
+        var original=RangedPreferencesStore.read(p).preferences().orElseThrow();
+        if(PHASE.equals("scaled-reopen")){
+            require(original.gaster().equals(HIGH)&&state.Intelligence==16_000_000
+                    &&com.huntersandgates.families.sans.ranged.RangedCombatRuntime.current(p).isPresent(),
+                    "Restart preserves the stat and the original 25 percent choice");
+            report.put("selected_fraction",original.gaster().outputFraction());
+            report.put("intelligence",state.Intelligence);
+            return true;
+        }
+        if(!probing){
+            // Starting values only, before any damage or input. No further resource write.
+            state.Intelligence=16_000_000;state.Mana=1_000_000;state.MP=1_000_000;
+            state.syncPlayerVariables(p);
+            var next=new RangedPreferences(original.revision(),HIGH,original.bones(),original.gravity(),original.utility(),
+                    original.authority(),original.spending(),100,false);
+            require(RangedPreferencesStore.update(p,original.revision(),next).status()==RangedPreferencesStore.Status.SAVED,
+                    "Save through the original preference owner");
+            NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,true,LivingIncomingDamageEvent.class,incoming);
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,applied);
+            probing=true;
+            report.put("prepared_tick",age);
+            report.put("original_amounts",originalAmounts);report.put("applied_amounts",appliedAmounts);
+            return false;
+        }
+        require(original.gaster().equals(HIGH),"Stable manual output");
+        if(target==null){
+            if(age-(int)report.get("prepared_tick")<25||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return false;
+            require(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty(),"Original unarmed selection");
+            target=new net.minecraft.world.entity.monster.Ravager(net.minecraft.world.entity.EntityType.RAVAGER,p.serverLevel());
+            target.setPos(p.getX(),p.getY(),p.getZ()+11);
+            p.setYRot(0);p.setXRot(0);body.acknowledge();
+            require(p.serverLevel().addFreshEntity(target),"Real high-output target joined");
+            target.setTarget(p);health=target.getHealth();contactStart=age;report.put("target",target.getUUID());
+            return false;
+        }
+        if(age-contactStart<3)return false;
+        if(age-contactStart==3){
+            double effective=net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(p);
+            double mana=HunterMana.current(p);
+            report.put("intelligence",effective);report.put("mana_before",mana);
+            report.put("selected_fraction",original.gaster().outputFraction());
+            require(effective==16_000_000&&health==target.getHealth()&&target.isAlive(),"Settled effective INT and intact original body");
+            var ability=PowerCatalog.get().abilities().get("gaster_blaster");
+            watch=NativeCastCommits.observe(p,60,casts::add).orElseThrow();
+            HunterAbilityRegistry.cast(p,ability.name());
+            int cd=AbilityCooldowns.remainingTicks(p,"huntersgates",ability.id());
+            var after=HunterMana.current(p);report.put("mana_after",after);report.put("cooldown",cd);
+            require(casts.size()==1&&casts.getFirst().actorId().equals(p.getUUID())&&casts.getFirst().ability()==ability
+                    &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!casts.getFirst().borrowed()
+                    &&mana-after==casts.getFirst().paidAmount()&&mana>after&&after>=100&&cd>0,"One paid original volley");
+            report.put("paid",casts.getFirst().paidAmount());report.put("cast_tick",age);
+            HunterAbilityRegistry.cast(p,ability.name());
+            require(casts.size()==1&&HunterMana.current(p)==after&&cd==AbilityCooldowns.remainingTicks(p,"huntersgates",ability.id()),
+                    "Cooldown blocks repeat without another payment");
+            report.put("repeat_blocked",true);return false;
+        }
+        if(age-contactStart<55)return false;
+        watch.close();report.put("before_hp",health);report.put("after_hp",target.getHealth());
+        require(casts.size()==1&&originalAmounts.equals(List.of(2624f))&&appliedAmounts.size()==1
+                &&Float.isFinite(appliedAmounts.getFirst())&&appliedAmounts.getFirst()>0&&target.getHealth()<health,
+                "Two Standard hits must share one native event at 25% selected INT, observed "+originalAmounts+" -> "+appliedAmounts);
+        return true;
     }
     private static boolean finish(MinecraftServer server) {
         body.close();server.saveEverything(true,true,true);

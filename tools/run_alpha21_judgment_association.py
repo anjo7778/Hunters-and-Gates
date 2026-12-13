@@ -293,6 +293,48 @@ def verify_practice(dest, expected, run):
         json.dump(result, out, indent=2)
 
 
+def check_scaling(row):
+    require(row["controlled_stat_fixture"] is True and row["repeat_blocked"] is True
+            and row["intelligence"] == 16_000_000 and row["selected_fraction"] == .25
+            and row["original_amounts"] == [2624] and len(row["applied_amounts"]) == 1
+            and type(row["applied_amounts"][0]) in (int, float) and math.isfinite(row["applied_amounts"][0])
+            and row["applied_amounts"][0] > 0 and row["before_hp"] > row["after_hp"] >= 0
+            and type(row["cooldown"]) is int and row["cooldown"] > 0
+            and type(row["paid"]) in (int, float) and math.isfinite(row["paid"])
+            and row["mana_before"] - row["mana_after"] == row["paid"] > 0 and row["mana_after"] >= 100
+            and row["age"] - row["cast_tick"] == 52, "controlled paid native overlap")
+
+
+def verify_scaling(dest, expected, run):
+    original = read(dest / "evidence.json")
+    require(all(digest(dest / k) == v for k,v in original["sha256"].items()), "original checks changed")
+    first = read(dest / "first.json")
+    processes = list(original["processes"])
+    for phase in ("scaling", "scaled-reopen"):
+        row = read(dest / (phase+".json"))
+        require(row["status"] == "passed" and row["stage"] == phase and row["source"] == expected
+                and row["run"] == run and type(row["pid"]) is int and row["pid"] > 0 and row["pid"] not in processes
+                and row["controlled_stat_fixture"] is True and row["intelligence"] == 16_000_000
+                and row["selected_fraction"] == .25
+                and all(row[k] == first[k] for k in ("receipt", "owner", "release_sha256")), "scaling owner and processes")
+        processes.append(row["pid"])
+        if phase == "scaling":
+            check_scaling(row)
+        player = read_nbt(dest / (phase+"-player.dat"), limit=8 * 1024 * 1024)
+        require(ident(player, "UUID") == first["owner"] and tag(player, "playerGameType", 3) == 0, "scaling player")
+        z = tag(player, "neoforge:attachments", 10)
+        require(tag(tag(z, "sololeveling:player_variables", 10), "Intelligence", 6) == 16_000_000
+                and ident(tag(z, "huntersgates:judgment_initial", 10), "receipt") == first["receipt"], "scaling stat")
+        data = tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10)
+        g = tag(tag(data, "huntersgates_sans_ranged_preferences", 10), "gaster", 10)
+        require(tag(g,"output",6) == .25 and tag(g,"quantity",3) == 2 and tag(g,"type",8) == "standard"
+                and tag(g,"firing",8) == "volley", "saved selected output")
+    with (dest / "scaling-evidence.json").open("x", encoding="utf8") as out:
+        json.dump(dict(source=expected, run=run, processes=processes, controlled_stat_fixture=True,
+                       natural_campaign_verified=False, sha256={p.name: digest(p) for p in sorted(dest.iterdir())}),
+                  out, indent=2)
+
+
 def check_tree(expected):
     def git(*args):
         return sp.check_output(["git", *args], cwd=ROOT, text=True).strip()
@@ -317,7 +359,10 @@ def main():
     parser.add_argument("--retain-client-input", action="store_true",
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
     parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
+    parser.add_argument("--scaling", action="store_true",
+                        help="Controlled high-stat fixture after the original three dedicated checks, never a campaign.")
     args = parser.parse_args()
+    require(not args.scaling or not (args.practice or args.retain_client_input), "Keep controlled stats isolated")
     expected = args.source
     check_tree(expected)
     run = str(uuid.uuid4())
@@ -327,6 +372,8 @@ def main():
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     phases = ("first", "reopen", "eye") + (("practice",) if args.practice else ())
+    if args.scaling:
+        phases += ("scaling", "scaled-reopen")
     for phase in phases:
         with (dest / (phase + ".log")).open("xb") as output:
             result = sp.run(
@@ -378,6 +425,8 @@ def main():
             verify(dest, expected, run)
         elif phase == "practice":
             verify_practice(dest, expected, run)
+        elif phase == "scaled-reopen":
+            verify_scaling(dest, expected, run)
 
 
 if __name__ == "__main__":

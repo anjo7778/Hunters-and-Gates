@@ -225,13 +225,31 @@ public final class JudgmentRegistrationServer {
                 &&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
                 &&!HunterSkills.hasLearned(p,flight.name())
                 &&PowerProgression.get(p).orElseThrow().families().get("sans").completed().contains("judgment_contact")
-                &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow().tier()
+                &&com.huntersandgates.families.sans.ranged.JudgmentDevelopment.current(p)
                     ==com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.INTERMEDIATE,
                 "Original Intermediate receipt, public category and unearned flight lock after second restart");
         report.put("explicit_disclosure",true);
-        if(age<45||!starters||RangedPlayerSessions.ready(p).isEmpty()||body.controls==null
-                ||body.controls.status()!=com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY
-                ||!HunterSkills.hasLearned(p,eye.name()))return false;
+        // The initial world/portfolio read above must work before controls are ready.
+        // Combat qualification additionally requires a current live input session.
+        var ready=RangedPlayerSessions.ready(p).filter(session->session.current(p)).isPresent();
+        boolean controls=body.controls!=null
+                &&body.controls.status()==com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY;
+        boolean learned=HunterSkills.hasLearned(p,eye.name());
+        if(age==8){
+            report.put("eye_join_ready",ready);
+            report.put("eye_join_controls",controls);
+            report.put("eye_join_learned",learned);
+        }
+        if(ready)report.putIfAbsent("eye_session_age",age);
+        if(controls)report.putIfAbsent("eye_controls_age",age);
+        if(learned)report.putIfAbsent("eye_learned_age",age);
+        if(age<45||!starters||!ready||!controls)return false;
+        var qualification=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p)
+                .orElseThrow(()->new IllegalStateException("Live Intermediate combat qualification absent at age "+age));
+        require(qualification.current(p)&&qualification.tier()
+                ==com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.INTERMEDIATE,
+                "Only the original live Intermediate can use Eye after restart");
+        if(!learned)return false;
         require(p.getMainHandItem().isEmpty()&&!HunterMana.isFree(p),"Original unarmed paid character required");
         if(target==null){
             require(RangedUtilityController.eye(p).isEmpty(),"No active Eye carries over");

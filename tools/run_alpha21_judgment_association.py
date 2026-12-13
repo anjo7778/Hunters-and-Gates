@@ -65,6 +65,10 @@ def verify(dest, expected, run):
     require(len({first["pid"], reopen["pid"], eye["pid"]}) == 3, "three separate JVMs required")
     require(
         eye["owner"] == first["owner"] and eye["receipt"] == first["receipt"]
+        and all(type(eye[key]) is bool for key in ("eye_join_ready", "eye_join_controls", "eye_join_learned"))
+        and all(type(eye[key]) is int and 8 <= eye[key] <= eye["cast_age"]
+                for key in ("eye_session_age", "eye_controls_age", "eye_learned_age"))
+        and eye["cast_age"] >= 45
         and eye["repeat_blocked"] is True and eye["samples"] == 2 and eye["visible"] == 1
         and eye["age"] - eye["cast_age"] == 20 and eye["cooldown"] > 0
         and eye["mana_before"] - eye["mana_after"] == eye["paid"] > 0 and eye["mana_after"] >= 0,

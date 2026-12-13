@@ -42,7 +42,12 @@ final class MonarchAuthorityArena implements AutoCloseable {
                 .anyMatch(h->h.returnPending()&&MonarchAuthorityRules.combat(h.kind())&&!h.attempt().equals(attempt)))return Optional.empty();
         var level=owner.server.getLevel(DIMENSION);if(level==null||level.players().stream().anyMatch(p->p!=owner))return Optional.empty();
         var arena=new MonarchAuthorityArena(owner,level,attempt);ACTIVE.put(owner.server,arena);
-        for(int x=0;x<2;x++)for(int z=0;z<2;z++){var at=new ChunkPos(x,z);level.getChunkSource().addRegionTicket(TICKET,at,2,attempt);arena.chunks.add(at);}
+        for(int x=0;x<2;x++)for(int z=0;z<2;z++){
+            var at=new ChunkPos(x,z);
+            level.getChunkSource().addRegionTicket(TICKET,at,2,attempt);
+            arena.chunks.add(at);
+            level.getChunkSource().removeRegionTicket(MonarchChamberLayout.BETWEEN_STAGES,at,2,0);
+        }
         return Optional.of(arena);
     }
     static void cleanupRecovered(ServerPlayer owner,com.huntersandgates.policy.MonarchAuthorityJourney original){
@@ -56,6 +61,12 @@ final class MonarchAuthorityArena implements AutoCloseable {
             var body=level.getEntity(id);if(body instanceof Mob&&original.instance().toString().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.INSTANCE_TAG))
                     &&encounter.key().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)))body.discard();
         }
+    }
+    // The previous owner and all of its entities still close immediately.
+    // Keep only the already loaded terrain during a rapid next-stage request.
+    void retainAfterReturn(Kind stage,boolean returnedVictory){
+        if(!current()||!MonarchChamberLayout.keepLoaded(stage,returnedVictory))return;
+        for(var at:chunks)level.getChunkSource().addRegionTicket(MonarchChamberLayout.BETWEEN_STAGES,at,2,0);
     }
     boolean current(){return !closed&&owner.server.isSameThread()&&ACTIVE.get(owner.server)==this;}
     boolean prepare(Kind kind){

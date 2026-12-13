@@ -577,6 +577,7 @@ public final class MonarchAuthorityTrials {
             MonarchAuthorityArena.cleanupRecovered(owner,checkpoint);
             returnProof=MonarchAuthorityNativeCheckpoint.returned(owner,checkpoint).orElse(null);if(returnProof==null)return;
             if(!publish(Change.RETURN))return;
+            if(arena!=null)arena.retainAfterReturn(kind,checkpoint.returnedVictory());
             if(kind==Kind.DISCOVERY&&checkpoint.returnedVictory())deliverFragment(owner,checkpoint);
             tell(owner,checkpoint.returnedVictory()?"Original "+kind.name().toLowerCase(Locale.ROOT)+" and physical return recorded.":"Original failed journey safely returned; no new stage was awarded.");close();
             MonarchAuthorityRewards.reconcile(owner);

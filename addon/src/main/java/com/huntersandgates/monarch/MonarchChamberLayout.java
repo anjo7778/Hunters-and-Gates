@@ -9,6 +9,15 @@ import net.minecraft.core.BlockPos;
 final class MonarchChamberLayout {
     private MonarchChamberLayout() {}
 
+    // One short-lived native cache ticket per chunk, with no player/attempt
+    // reference. The vanilla ticket manager expires it even if nobody returns.
+    static final net.minecraft.server.level.TicketType<Integer> BETWEEN_STAGES =
+            net.minecraft.server.level.TicketType.create("huntersgates_chamber_handoff", Integer::compare, 200);
+
+    static boolean keepLoaded(Kind stage, boolean returnedVictory) {
+        return returnedVictory && (stage == Kind.PARTIAL || stage == Kind.COMPLETE);
+    }
+
     static final BlockPos READINESS = new BlockPos(16,81,25);
 
     static BlockPos guardian(int index) {

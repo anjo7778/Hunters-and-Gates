@@ -34,6 +34,14 @@ final class MonarchChamberLayoutTest {
         }
     }
 
+    @Test void handoffIsTemporaryAndOnlyForReturnedIntermediateVictories() {
+        assertEquals(200L,MonarchChamberLayout.BETWEEN_STAGES.timeout());
+        for (var stage:Kind.values()) {
+            assertFalse(MonarchChamberLayout.keepLoaded(stage,false));
+            assertEquals(stage==Kind.PARTIAL||stage==Kind.COMPLETE,MonarchChamberLayout.keepLoaded(stage,true));
+        }
+    }
+
     @Test void noncombatAndOffGridRequestsDoNotPass() {
         assertThrows(IllegalArgumentException.class,()->MonarchChamberLayout.firstInactive(Kind.ATTUNEMENT,p->true));
         assertThrows(IllegalArgumentException.class,()->MonarchChamberLayout.firstInactive(Kind.DISCOVERY,p->true));

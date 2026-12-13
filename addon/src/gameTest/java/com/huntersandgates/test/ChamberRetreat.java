@@ -148,11 +148,17 @@ final class ChamberRetreat {
             at = age;
             priorNear = near;
             priorFar = far;
-            steady = continuous ? Math.min(4, steady + 1) : 0;
+            steady = continuous ? Math.min(24, steady + 1) : 0;
             if (!Double.isFinite(nearSq + farSq) || a == null || b == null || a == b) return false;
             if (nearSq >= 16 && farSq >= 16) return true;
-            return steady >= 4 && nearSq >= 4 && farSq >= 4
-                    && near.x * far.x + near.z * far.z >= .9 * Math.sqrt(nearSq * farSq);
+            double dot=near.x * far.x + near.z * far.z;
+            if(steady >= 4 && nearSq >= 4 && farSq >= 4 && dot >= .9 * Math.sqrt(nearSq * farSq))return true;
+            // 16686026116: the same two opponents pinned the actor against
+            // the corner from ticks 680 to 740. Try aiming in place after
+            // one charge window of steady close contact. The caller still
+            // checks both actual 3D cone rays, loaded sight and paid outcomes.
+            return steady >= 24 && nearSq >= 1 && farSq >= 1 && nearSq < 4 && farSq < 4
+                    && dot >= .75 * Math.sqrt(nearSq * farSq);
         }
         private static boolean stationary(Point now, Point before) {
             return before != null && Math.hypot(now.x - before.x, now.z - before.z) <= .02;

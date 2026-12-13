@@ -167,6 +167,16 @@ public final class ChamberRetreatCheck {
         require(opening.ready(36,first,second,new Point(4,0),new Point(6,0)));
         require(!opening.ready(37,first,first,new Point(4,0),new Point(6,0)));
         require(!opening.ready(38,first,second,new Point(Double.NaN,0),far));
+        // Recorded actor-relative directions at age 700, artifact 16686026116.
+        var corner = new ChamberRetreat.BreathOpening();
+        var one = new Point(36282.3329659664-36283.6469568227,36001.349999994-36001.3157123628);
+        var two = new Point(36282.650000006-36283.6469568227,36002.2101645142-36001.3157123628);
+        for(int t=680;t<704;t++)require(!corner.ready(t,first,second,one,two));
+        require(corner.ready(704,first,second,one,two));
+        require(!corner.ready(705,first,new Object(),one,two));
+        for(int t=706;t<=735;t++)require(!corner.ready(t,first,second,one,new Point(1,0)));
+        for(int t=736;t<=765;t++)require(!corner.ready(t,first,second,one,new Point(-.8,0)));
+        for(int t=766;t<=795;t++)require(!corner.ready(t,first,second,one,new Point(-1,.04*(t-766))));
         // Failure 301e6c63, age 5489. All six original mobs were alive.
         var surrounded = new Point(23.490299184307, 20.9663430390143);
         var pack = List.of(new Point(24.9773541188543,20.0966127608956),

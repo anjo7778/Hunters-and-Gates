@@ -2438,7 +2438,13 @@ public final class NativeSansRangedJourneyServer {
                 check(JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC && !JudgmentControl.revealed(p),"Private initial status");
                 check(JudgmentControl.select(p,JudgmentControl.Mode.CONCEALED)==1,"Select concealment");
             }
-            check(JudgmentControl.concealed(p)&&!JudgmentControl.revealed(p),"Power control and privacy must survive death and reload");
+            // Combat deliberately changes mode after the reopened owner has proved persistence.
+            var expectedMode=stage.equals("reopened")&&target!=null
+                    ?JudgmentControl.Mode.AUTOMATIC:JudgmentControl.Mode.CONCEALED;
+            check(JudgmentControl.mode(p)==expectedMode&&!JudgmentControl.revealed(p),
+                    "Private mode must survive death and reload until explicitly changed");
+            if(expectedMode==JudgmentControl.Mode.CONCEALED)report.put("concealment_confirmed",true);
+            else report.put("automatic_confirmed",true);
             var bonus=com.huntersandgates.families.sans.SansPassiveRules.stage(p);
             check(bonus.health()>0&&bonus.mana()>0&&bonus.regeneration()>0,"Native starter passives");
             check(!HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_authority").name())

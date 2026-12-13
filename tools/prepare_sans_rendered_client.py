@@ -15,7 +15,7 @@ def require(value,reason):
     if not value:raise ValueError(reason)
 
 def prepare(source,client,variant='standard'):
-    require(variant in ('standard','titan','levitation'),'Known explicit visual profile required')
+    require(variant in ('standard','titan','levitation','association'),'Known explicit visual profile required')
     require(os.environ.get('CI')=='true','This preparation is for an isolated CI client, never a managed or user launcher profile')
     require(re.fullmatch('[0-9a-f]{40}',source) is not None and os.environ.get('GITHUB_SHA')==source,'Exact current CI source required')
     env=os.environ.copy()
@@ -28,11 +28,11 @@ def prepare(source,client,variant='standard'):
     require(requested.name.startswith('sans-ranged-client-') and requested.parent.resolve(strict=True)==build.resolve(strict=True),
             'Client directory must be one explicitly named fresh child of this checkout addon/build')
     require(not os.path.lexists(requested),'Preserve the previous client run; choose a NEW disposable directory')
-    output=build/('sans-ranged-journey-levitation' if variant=='levitation' else 'sans-ranged-journey-advanced' if variant=='titan' else 'sans-ranged-journey')
+    output=build/('sans-ranged-journey-association' if variant=='association' else 'sans-ranged-journey-levitation' if variant=='levitation' else 'sans-ranged-journey-advanced' if variant=='titan' else 'sans-ranged-journey')
     require(stat.S_ISDIR(world_backup.checked_mode(output)),'Original downloaded current native combat artifact required')
     host=native.read_json(output/'host-result.json')
     development='master' if variant=='levitation' else 'advanced' if variant=='titan' else 'beginner'
-    require(host['source']==source and host.get('scenario','combat')==('levitation' if variant=='levitation' else 'combat') and host['development']==development,
+    require(host['source']==source and host.get('scenario','combat')==(variant if variant in ('levitation','association') else 'combat') and host['development']==development,
             'Exact original native combat source/development required; no substitute actor or Authority')
     native.verify_manifest(output/'prepared-source.json',source)
     qualification=native.verify_results(output,host)
@@ -67,6 +67,9 @@ def prepare(source,client,variant='standard'):
             'native_run':host['run'],'original_native_host_sha256':native.digest(output/'host-result.json'),
             'original_world_inventory_sha256':hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest(),
             'copied_files':len(inventory['files']),'scope':'Original current-source ordinary native actor/world copied and byte-verified BEFORE real client launch. Controlled starting history; no earned new level/trial/Authority, rendered result or complete Sans claim. Original evidence unchanged; this client copy becomes writable after launch.'}
+    if variant=='association':
+        marker['association_receipt']=rows[-1]['receipt']
+        marker['scope']='Original Association owner from three independent native processes. No character, skill, rank, resource or cooldown edits for the client.'
     if variant=='titan':
         marker['original_native_titan_entry_price']=rows[-1]['paid_native_mana']
         marker['scope']='Original current-source controlled Advanced native actor/world copied and byte-verified before a separate actual Titan client. No new mastery, skills, resources, Job, trial or Authority are granted. Actual native Titan width/payment already qualified; graphical proof still required. Original evidence unchanged; this copy becomes writable after launch.'
@@ -77,7 +80,7 @@ def prepare(source,client,variant='standard'):
     return marker
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--client-dir',type=Path,required=True);parser.add_argument('--variant',choices=('standard','titan','levitation'),default='standard')
+    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--client-dir',type=Path,required=True);parser.add_argument('--variant',choices=('standard','titan','levitation','association'),default='standard')
     args=parser.parse_args();prepare(args.source,args.client_dir,args.variant)
 
 if __name__=='__main__':main()

@@ -96,6 +96,17 @@ public final class SansRangedClientProof {
     private volatile RangedCombatRuntime.MovementObservation aerialMovement;
     private final Queue<Map<String,Object>> aerialReceipts=new ConcurrentLinkedQueue<>();
     private String visualVariant;
+    private UUID associationReceipt;
+    private void associationBody(net.minecraft.server.level.ServerPlayer p,String entry){
+        if(associationReceipt==null)return;
+        UUID stored=com.huntersandgates.policy.PowerPolicyServer.judgmentReceipt(p);
+        require(associationReceipt.equals(stored)
+                &&com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(p)
+                &&!net.solocraft.util.JobChangeQuestManager.isFinished(p)
+                &&net.solocraft.util.JobChangeQuestManager.advancementPoints(p)==0
+                &&p.getMainHandItem().isEmpty(),"Original unarmed Association character without Job Change required");
+        evidence.put(entry,stored.toString());
+    }
     private long beforePoseFrame;
     private boolean titan;
     private int titanTypeClicks;
@@ -224,8 +235,9 @@ public final class SansRangedClientProof {
             var marker=JsonParser.parseString(Files.readString(mc.gameDirectory.toPath().resolve("sans-ranged-client.marker.json"))).getAsJsonObject();
             source=marker.get("source").getAsString();owner=UUID.fromString(marker.get("owner").getAsString());
             visualVariant=marker.get("visual_variant").getAsString();
-            require((visualVariant.equals("standard")||visualVariant.equals("titan"))&&visualVariant.equals(System.getProperty("huntersgates.sansRangedClientVariant")),"Exact original declared client visual variant required");
+            require((visualVariant.equals("standard")||visualVariant.equals("titan")||visualVariant.equals("association"))&&visualVariant.equals(System.getProperty("huntersgates.sansRangedClientVariant")),"Exact original declared client visual variant required");
             titan=visualVariant.equals("titan");
+            if(visualVariant.equals("association"))associationReceipt=UUID.fromString(marker.get("association_receipt").getAsString());
             require(marker.get("native_development").getAsString().equals(titan?"advanced":"beginner"),"Original verified native development must match this visual variant");
             if(titan){originalTitanPrice=marker.get("original_native_titan_entry_price").getAsLong();require(originalTitanPrice>0,"Original actual native Titan price required");}
             require(source.matches("[0-9a-f]{40}")&&source.equals(System.getProperty("huntersgates.sansRangedClientSource")),"Exact verified input source required");
@@ -378,7 +390,9 @@ public final class SansRangedClientProof {
         action("open original copied world",()->{input=new SansNativeClientInput(mc);input.focus();open();});
         waitFor("actual client original owner and received READY",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&preferences()!=null);
         action("record first actual input nonce",()->{opening=false;firstNonce=state().session();beforeSettings=preferences();evidence.put("first_nonce",firstNonce.toString());});
-        server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
+        server("wait for original natural mana recovery and idle sources",p->{before=sample(p);
+            if(before.mana()!=before.maximum()||before.sources()!=0)return false;
+            associationBody(p,"association_before");return true;});
         action("request production settings by normal client command",()->{menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("production settings visible",this::settingsOpened);
         server("observe original custody before optional automatic dodge choice",p->{dodgeSettingBefore=sample(p);observeSettings=true;return true;});
@@ -699,6 +713,7 @@ public final class SansRangedClientProof {
         }catch(Exception failure){throw new IllegalStateException(failure);}});
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
             if(reopened.tick()<80||reopened.learned().startsWith("."))return false;
+            associationBody(p,"association_reopened");
             evidence.put("reopened_actual_before_assertion",reopened);evidence.put("reopened_expected_before_save",actualBeforeSave);
             require(reopened.quantity()==1&&reopened.revision()==actualBeforeSave.revision()&&reopened.body()!=actualBeforeSave.body()&&reopened.owner().equals(owner)
                     &&reopened.level()==actualBeforeSave.level()&&reopened.job()==actualBeforeSave.job()&&reopened.points()==actualBeforeSave.points()&&reopened.learned().equals(actualBeforeSave.learned())&&reopened.blasterType().equals(actualBeforeSave.blasterType()),

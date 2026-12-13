@@ -84,6 +84,11 @@ public final class RangedCombatRuntime {
         // source windows. The original common work ceilings are unchanged.
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(target.getBoundingBox()),192))return;
         runtime.lastPaidContact=owner.server.getTickCount();
+        if(runtime.lastPaidContact-runtime.lastWitnessTick>=20 && JudgmentAwakening.awakened(owner)
+                &&net.neoforged.fml.ModList.get().isLoaded("hunter_society")){
+            runtime.lastWitnessTick=runtime.lastPaidContact;
+            com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observeJudgment(owner,fact);
+        }
         var source=runtime.hall();var pulse=source==null?null:source.paidHall(owner);
         if(pulse==null||!pulse.covers(target,target.getX(),target.getY(),target.getZ())){
             double gain=runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
@@ -148,6 +153,7 @@ public final class RangedCombatRuntime {
         public ThreatSourceObservation{frames=List.copyOf(frames);nativeRootTravel=List.copyOf(nativeRootTravel);}
     }
     private int lastPaidContact=-1;
+    private int lastWitnessTick=-20;
     static boolean recentCombat(ServerPlayer owner){
         var runtime=ACTIVE.get(owner);
         if(runtime==null||!runtime.live())return false;

@@ -2061,3 +2061,6 @@ Association CI 49064322904 delivered the provisional report and native roots. Th
 
 
 The first native Association process on 683494f gained its own provisional registration at level zero with no Job Change completion or points. Preserve the subsequent enclosure failure 16656107194, original unit failure 16655458227 and exact legacy learning denial failure 16656356208. Explicitly run the previous learning fixture under its original trial policy. Restore only the test evaluator to air before reopening, keep the strict enclosure and anti-training checks, and verify session-bound eligibility. Four focused original Judgment unit methods passed after correction. No claim of full progression, God, assessment or rendered acceptance.
+
+
+Retain 10624e4 Association failure 16656521905. The original owner passed death and reopen and deliberately selected Automatic, then the journey incorrectly demanded Concealed on later combat ticks. Assert both modes and continued privacy. Preserve separate original renderer gates and require an additional same-source receipt and paid client proof. Keep nearby observations distinct from voluntary disclosure. Shared pilot owners and full advancement remain independent requirements.

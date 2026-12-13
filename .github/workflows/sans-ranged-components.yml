@@ -136,6 +136,15 @@ jobs:
       - name: Actual unmounted Sans utility keys hover and native cleanup on a separate copy
         if: ${{ always() }}
         run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_levitation_client.py --source '${{ github.sha }}'
+      - name: Download the same-source native Association character
+        if: ${{ always() }}
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v7
+        with:
+          name: sans-ranged-journey-association-${{ github.sha }}
+          path: addon/build
+      - name: Verify unarmed Association gameplay through native controls and reopen
+        if: ${{ always() }}
+        run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_rendered_client.py --source '${{ github.sha }}' --variant association
       - name: Retain original Sans client and every failure
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -146,6 +155,8 @@ jobs:
             addon/build/sans-ranged-client-preflight.json
             addon/build/sans-ranged-client-titan-ci/
             addon/build/sans-ranged-client-titan-preflight.json
+            addon/build/sans-ranged-client-association-ci/
+            addon/build/sans-ranged-client-association-preflight.json
             addon/build/sans-ranged-client-levitation-ci/
             addon/build/sans-ranged-client-levitation-preflight.json
             addon/build/classes/java/clientTest/

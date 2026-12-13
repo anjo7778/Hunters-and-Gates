@@ -91,6 +91,49 @@ public final class NativeHunterIntelligence {
                     Observation.Outcome.SEEN,observedTick,point(opponent.position()),.9),config);
         }
     }
+    /** A witness must actually see the player and, for an attack, its live
+     * paid controller. No scan of hidden mana, rank, title or mastery. */
+    public static void observeJudgment(net.minecraft.server.level.ServerPlayer player,
+            com.huntersandgates.platform.extensions.FamilyExecution.PaidDamage contact){
+        if(!com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(player))return;
+        var level=player.serverLevel();var server=player.server;var config=settings(server);
+        if(config==null)return;
+        String cue;UUID event;Entity visual;
+        if(contact==null){
+            if(!com.huntersandgates.families.sans.ranged.JudgmentControl.currentDisclosure(player))return;
+            cue=switch(com.huntersandgates.families.sans.ranged.JudgmentDevelopment.title(player)){
+                case SOVEREIGN_OF_JUDGMENT,ABSOLUTE_JUDGMENT->"disclosure:monarch_of_judgment";
+                case GOD_OF_JUDGMENT->"disclosure:god_of_judgment";
+                default->"disclosure:judgment";
+            };
+            event=event("disclosure",player.getUUID(),cue);visual=player;
+        }else{
+            if(contact.actor()!=player||!contact.current()||!contact.karmaHostileBeforeDamage()
+                    ||contact.actualHealthAndAbsorptionLost()<=0)return;
+            var route=com.huntersandgates.families.sans.ranged.RangedLegacyRoutes.route(contact.abilityId()).orElse(null);
+            if(route==null)return;
+            cue=switch(route.destination()){
+                case GASTER_DOMINION->"visual:directed_beam";
+                case BONE_DOMINION->"visual:bone_control";
+                case SOUL_GRAVITY->"visual:gravity_control";
+                default->"";
+            };
+            visual=level.getEntity(contact.controller());
+            if(cue.isEmpty() || visual==null || !visual.isAlive() || visual.isRemoved())return;
+            event=contact.nativeInvocation();
+        }
+        var observers=new ArrayList<HunterEntity>();
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(HunterEntity.class),
+                player.getBoundingBox().inflate(32),HunterEntity::isAlive,observers,8);
+        long tick=now(server);
+        for(var hunter:observers){
+            if(!work(server).take(tick))break;
+            var witness=profile(hunter);
+            if(witness==null||!canObserve(hunter,player)||(visual!=player&&!canObserve(hunter,visual)))continue;
+            record(server,witness,new Observation(event,observedIdentity(player),witness.hunterId,cue,
+                    Observation.Sense.VISUAL,Observation.Outcome.SEEN,tick,point(player.position()),.9),config);
+        }
+    }
     /** Observe only the native AI's actual current visible hostile; no scan of undiscovered dungeon inhabitants. */
     public static void observeTarget(HunterEntity hunter){
         var p=profile(hunter);if(p==null||hunter.getTarget()==null)return;

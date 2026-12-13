@@ -82,7 +82,7 @@ def verify_aerial(result,owner):
         require(isinstance(value,dict) and set(value)=={'x','y','z'} and all(number(v) and abs(v)<30_000_000 for v in value.values()),'Finite original native motion vector required')
         return value
     def distance(a,b):return sum((a[k]-b[k])**2 for k in ('x','y','z'))
-    variant=result.get('visual_variant','standard');require(variant in ('standard','titan'),'Original declared visual variant required')
+    variant=result.get('visual_variant','standard');require(variant in ('standard','titan','association'),'Original declared visual variant required')
     root,name=('sans_instinctive_dodge','Hunter Instinctive Dodge') if variant=='titan' else ('sans_emergency_shortcut','Hunter Emergency Shortcut')
     learned=result['aerial_original_learned_root']
     require(learned==dict(id=root,native_name=name,actual_learned=True,actual_native_available=True),'Exact original variant learned and available native evasion root required')
@@ -277,9 +277,13 @@ def verify(directory,source,marker):
 
 def verify_gaster_frames(result,marker):
     """Actual frame/payment schema only; every original image still needs inspection."""
-    variant=marker.get('visual_variant','standard');require(variant in ('standard','titan'),'Unknown actual visual variant')
+    variant=marker.get('visual_variant','standard');require(variant in ('standard','titan','association'),'Unknown actual visual variant')
     kind,chargeTicks,width=('TITAN',24,4) if variant=='titan' else ('STANDARD',8,1)
     require(result.get('visual_variant')==variant,'Client must execute its original declared visual profile')
+    if variant=='association':
+        token=marker['association_receipt']
+        require(str(uuid.UUID(token))==token and result['association_before']==token==result['association_reopened'],
+                'Original native Association receipt is required on both integrated bodies')
     if variant=='titan':
         require(marker['native_development']=='advanced' and len(result['receipts'])==1
                 and type(marker['original_native_titan_entry_price']) is int and marker['original_native_titan_entry_price']>0
@@ -302,10 +306,10 @@ def verify_gaster_frames(result,marker):
     return True
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--variant',choices=('standard','titan'),default='standard');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--variant',choices=('standard','titan','association'),default='standard');args=parser.parse_args()
     require(os.environ.get('CI')=='true' and os.name=='posix','Dedicated Linux CI only; never launch on the user desktop')
     native.exact_source(args.source);build=ROOT/'addon/build'
-    suffix='-titan' if args.variant=='titan' else ''
+    suffix='' if args.variant=='standard' else '-'+args.variant
     preflight=build/('sans-ranged-client'+suffix+'-preflight.json');require(not preflight.exists(),'Preserve the earlier client preflight')
     native.write(preflight,{'source':args.source,'status':'running','scope':'Prelaunch input verification only; no actual client proof.'})
     try:
@@ -318,7 +322,7 @@ def main():
         native.write(preflight,{'source':args.source,'status':'failed','failure':str(failure),'scope':'Stopped before client launch; not rendered acceptance.'});raise
     native.write(preflight,{'source':args.source,'status':'input_verified_only','input':marker})
     # Preserve every original native input byte across the actual writable copy.
-    original=build/('sans-ranged-journey-advanced' if args.variant=='titan' else 'sans-ranged-journey')/'native-world';before=native.tree_hashes(original)
+    original=build/('sans-ranged-journey-association' if args.variant=='association' else 'sans-ranged-journey-advanced' if args.variant=='titan' else 'sans-ranged-journey')/'native-world';before=native.tree_hashes(original)
     receipt={'source':args.source,'status':'running','input':marker,'original_native_world_files':len(before)}
     native.write(directory/'launch-result.json',receipt)
     command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--variant',args.variant,'--','./gradlew','--no-daemon','--max-workers=2',

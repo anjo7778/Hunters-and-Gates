@@ -24,7 +24,10 @@ Use `/hunterjudgment status` for private progress. The `mode` choices are `conce
 intelligence to 25%. Restrained limits it to 50%. Automatic uses the existing paid workload planner.
 Unrestricted requests available output when the wheel has no manual selection. Native payment and
 cooldowns still apply. `/hunterjudgment reveal` discloses the earned identity to nearby witnesses.
-Changing modes does not undo a disclosure.
+Changing modes does not undo a disclosure. If a later title is earned, revealing it requires
+another deliberate choice. Nearby native Hunters use their existing sight, work, report and
+memory rules. A visible paid attack records only its observed effect. Neither a hidden caster
+nor a private development tier is supplied as combat intelligence.
 
 ## Development and acceptance
 
@@ -60,6 +63,10 @@ paid combat, death, reopen, current listener and server synchronization. Require
 through God, retained claims and manual controls, witness privacy, rendered gameplay, physical input,
 performance, contextual Gate admission and a pre-God victory against Dominion. A fixture or a
 green legacy profile alone cannot qualify these requirements. Preserve failed evidence by source.
+The separate `association` client opens a byte-verified copy of the successful server world.
+It checks the exact first-evaluation receipt and empty main hand, real keyboard input, settings,
+paid Gaster and evasion, original frame evidence and the receipt again after integrated reopen.
+Keep the standard, Titan and personal utility profiles separate, including their failures.
 No release, managed pack replacement, world conversion or Test Studio activation is implied.
 
 Reserve a personal Sanctuary for Alpha 3 or 4 with training, storage, throne room, trophies,

@@ -26,13 +26,21 @@ public final class JudgmentControl {
         p.sendSystemMessage(Component.literal("Judgment output · "+mode.name().toLowerCase(Locale.ROOT)));
         return 1;
     }
+    public static boolean currentDisclosure(ServerPlayer p){
+        return revealed(p)&&identity(p).equals(p.getData(PowerProfiles.JUDGMENT).getString("disclosed_as"));
+    }
     public static int reveal(ServerPlayer p){
-        if(!JudgmentAwakening.awakened(p)||revealed(p))return 0;
+        if(!JudgmentAwakening.awakened(p))return 0;
+        String earnedIdentity=identity(p);
+        if(earnedIdentity.equals(p.getData(PowerProfiles.JUDGMENT).getString("disclosed_as")))return 0;
         var row=p.getData(PowerProfiles.JUDGMENT).copy();
-        row.putBoolean("disclosed",true);p.setData(PowerProfiles.JUDGMENT,row);
+        row.putBoolean("disclosed",true);row.putString("disclosed_as",earnedIdentity);
+        p.setData(PowerProfiles.JUDGMENT,row);
+        if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
+            com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observeJudgment(p,null);
         for(var witness:p.serverLevel().players())
             if(witness.distanceToSqr(p)<=32*32 && (witness==p||witness.hasLineOfSight(p)))
-                witness.sendSystemMessage(Component.literal(p.getGameProfile().getName()+" has revealed "+identity(p)+"."));
+                witness.sendSystemMessage(Component.literal(p.getGameProfile().getName()+" has revealed "+earnedIdentity+"."));
         return 1;
     }
     private static String identity(ServerPlayer p){

@@ -106,13 +106,18 @@ public final class JudgmentDevelopment {
                 && Float.isFinite(target.getMaxHealth()) && target.getMaxHealth()>=100)
             PowerPolicyServer.judgmentWitness(p,new Witness(p,target.getMaxHealth()>=500?"apex":"elite",id));
     }
+    // The pinned Society career owner handles ranks 1 through 9, including
+    // EX and GOD. Reject invalid raw inputs even if Society clamps them.
+    static boolean eligibleGateRank(int rank,boolean red) {
+        return rank>=1 && rank<=9 && (red || rank>=4);
+    }
     /** Invoked by the native career owner only after its actual count increased. */
     public static void cleared(ServerPlayer p,UUID gate,int rank,boolean red) {
         // The RETURN injection runs in the actual native career class. A copied
         // gate UUID, including a command or test call, is never an award.
         if(!CALLER.getCallerClass().getName().equals("com.nexshey.huntersociety.ranker.RankerCareerManager")
                 || gate==null || !JudgmentAwakening.awakened(p) || p.isCreative() || TrainingService.active(p)
-                || (rank<4 && !red) || rank<1 || rank>7 || net.solocraft.api.HunterMana.isFree(p))return;
+                || !eligibleGateRank(rank,red) || net.solocraft.api.HunterMana.isFree(p))return;
         PowerPolicyServer.judgmentWitness(p,new Witness(p,"gates",gate));
     }
     // At the largest permitted ceiling the square-root curve needs 192

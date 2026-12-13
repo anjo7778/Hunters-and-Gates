@@ -9,6 +9,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JudgmentDevelopmentTest {
+    @Test void careerGateRangeIncludesExAndGodButNeverClampsInvalidRedRanks(){
+        for(int rank=1;rank<=9;rank++){
+            assertEquals(rank>=4,JudgmentDevelopment.eligibleGateRank(rank,false),"normal "+rank);
+            assertTrue(JudgmentDevelopment.eligibleGateRank(rank,true),"red "+rank);
+        }
+        for(int invalid:new int[]{Integer.MIN_VALUE,-1,0,10,Integer.MAX_VALUE}){
+            assertFalse(JudgmentDevelopment.eligibleGateRank(invalid,false));
+            assertFalse(JudgmentDevelopment.eligibleGateRank(invalid,true));
+        }
+    }
     @Test void stagesRequireMasteryAndIndependentAchievements() {
         var stages=RangedDevelopmentLimits.values();
         int[] points={1,2,3,4,8,12,16,32,48};

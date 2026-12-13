@@ -196,11 +196,7 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         return current==null?0:current.intensity();
     }
     static boolean contested(LivingEntity body){
-        return body instanceof ServerPlayer player&&RangedPlayerSessions.alreadyReady(player)
-                &&!com.huntersandgates.platform.PowerOperations.suppressed(player)
-                &&!com.huntersandgates.tournament.TournamentSuppression.limited(player)
-                &&com.huntersandgates.families.sans.JudgmentNativeAccess.view(player)
-                    .filter(v->v.ownsSans()&&v.soulWarden()&&v.nativeFinished()&&!v.selectionPending()).isPresent();
+        return body instanceof ServerPlayer player&&RangedManifestationEligibility.contestsHall(player);
     }
     /** Same funded original territory; marks still require a separate useful
      * paid hit and share the target's one finite accumulation window. */

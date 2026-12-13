@@ -20,6 +20,23 @@ public final class RangedManifestationEligibility {
         return !com.huntersandgates.platform.PowerOperations.suppressed(player)
                 &&RangedLastJudgmentQualification.natural(player).filter(q->naturalTier(q.tier())).isPresent();
     }
+    // The Hall loses its angle and mark bonuses against a qualified holder.
+    // A native JOB mirror is also present on a fresh Association entrant.
+    static boolean contestsHall(com.huntersandgates.families.sans.JudgmentNativeAccess.View view,
+                                boolean association,boolean earned) {
+        return view.ownsSans() && view.soulWarden() && !view.selectionPending()
+                && (association ? earned : view.nativeFinished());
+    }
+    public static boolean contestsHall(ServerPlayer player) {
+        if(player==null||player.server==null||!player.server.isSameThread()
+                ||!RangedPlayerSessions.alreadyReady(player)
+                ||com.huntersandgates.platform.PowerOperations.suppressed(player)
+                ||com.huntersandgates.tournament.TournamentSuppression.limited(player))return false;
+        var view=com.huntersandgates.families.sans.JudgmentNativeAccess.view(player).orElse(null);
+        if(view==null)return false;
+        boolean association=JudgmentAwakening.registered(player);
+        return contestsHall(view,association,association&&JudgmentAwakening.awakened(player)&&qualified(player));
+    }
     public static boolean available(ServerPlayer player,PowerCatalog.Ability original){
         return player!=null&&player.server.isSameThread()&&player.isAlive()&&!player.isRemoved()
                 &&original!=null&&original.id().equals(RangedManifestationRules.ROOT)&&original.family().equals("sans")

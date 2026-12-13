@@ -55,6 +55,19 @@ class JudgmentDevelopmentTest {
         assertTrue(JudgmentControl.read(row).isEmpty());
         assertEquals("FUTURE",row.getString("mode"));
     }
+    @Test void hallProtectionDoesNotTurnTheAssociationMirrorIntoAJobCertificate() {
+        for(int flags=0;flags<16;flags++){
+            boolean owns=(flags&1)!=0,warden=(flags&2)!=0,pending=(flags&4)!=0,finished=(flags&8)!=0;
+            var view=new com.huntersandgates.families.sans.JudgmentNativeAccess.View(
+                    owns,false,false,pending,false,finished,warden,0,40);
+            boolean holder=owns&&warden&&!pending;
+            assertEquals(holder&&finished,RangedManifestationEligibility.contestsHall(view,false,false));
+            assertEquals(holder&&finished,RangedManifestationEligibility.contestsHall(view,false,true));
+            assertFalse(RangedManifestationEligibility.contestsHall(view,true,false));
+            assertEquals(holder,RangedManifestationEligibility.contestsHall(view,true,true));
+        }
+    }
+
     @Test void manifestationAndResistanceBeginAtEarnedMonarchTier() {
         for(var tier:RangedDevelopmentLimits.values()) {
             boolean unlocked=switch(tier) {

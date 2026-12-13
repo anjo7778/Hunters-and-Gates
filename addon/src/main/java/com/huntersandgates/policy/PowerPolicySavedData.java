@@ -163,10 +163,13 @@ public final class PowerPolicySavedData extends SavedData {
         return sansRangedVersion == com.huntersandgates.families.sans.ranged.RangedWorldVersion.VERSION
                 && sharedProgressionVersion == com.huntersandgates.progression.SharedProgressionWorldPolicy.VERSION;
     }
+    boolean canRegisterJudgment(PowerHolder holder) {
+        return judgmentSelected(holder) && !legacyUniqueBlocked && revision<Long.MAX_VALUE
+                && !ownership.hasHolder(holder) && !originalHolderFields.containsKey(holder)
+                && ownership.uniqueAvailable(holder, "sans");
+    }
     boolean recordJudgment(PowerHolder holder, java.util.UUID receipt) {
-        if (receipt == null || !judgmentSelected(holder) || legacyUniqueBlocked
-                || ownership.hasHolder(holder) || originalHolderFields.containsKey(holder)
-                || !ownership.uniqueAvailable(holder, "sans")) return false;
+        if (receipt == null || !canRegisterJudgment(holder)) return false;
         writable();
         var row = new CompoundTag();
         row.putUUID("judgment_initial", receipt);

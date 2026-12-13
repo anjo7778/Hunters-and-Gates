@@ -55,7 +55,7 @@ public final class NativeSansRangedJourneyServer {
     private static Scenario active;
     /** Real blocks in this marker-validated disposable world isolate source
      * physics from ambient combat. No external entity/AI/damage is modified. */
-    private static void prepareArena(net.minecraft.server.level.ServerLevel level){
+    static void prepareArena(net.minecraft.server.level.ServerLevel level){
         for(int x=-12;x<=12;x++)for(int z=-12;z<=44;z++)for(int y=ARENA_FEET-1;y<=ARENA_FEET+16;y++){
             boolean boundary=x==-12||x==12||z==-12||z==44||y==ARENA_FEET-1||y==ARENA_FEET+16;
             var pos=new BlockPos(x,y,z);
@@ -126,7 +126,7 @@ public final class NativeSansRangedJourneyServer {
         var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playerIo");field.setAccessible(true);return (PlayerDataStorage)field.get(server.getPlayerList());
     }
     private static CompoundTag journal(ServerPlayer p){return p.saveWithoutId(new CompoundTag()).getCompound("neoforge:attachments").getCompound(RangedActorJournal.SERIALIZED_KEY);}
-    private static final class Player implements AutoCloseable {
+    static final class Player implements AutoCloseable {
         ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;int playerTicksAtJoin;
         MonarchControlStatePacket.State controls;
         UUID settingsOpened;boolean legacyMenuObserved;

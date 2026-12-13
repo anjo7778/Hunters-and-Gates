@@ -36,6 +36,10 @@ public final class PowerProfiles {
             "class_advancements",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
                 .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
 
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> JUDGMENT=ATTACHMENTS.register(
+            "judgment_initial",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+
     private PowerProfiles() {}
 
     public static Optional<PowerFamily> family(Player player) {

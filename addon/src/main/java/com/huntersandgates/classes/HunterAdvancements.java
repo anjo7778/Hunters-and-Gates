@@ -48,6 +48,12 @@ public final class HunterAdvancements {
         if (actor == null || actor.getServer() == null || !actor.getServer().isSameThread()) return Optional.empty();
         var earned = MonarchNativeAccess.definition(actor);
         if (actor instanceof ServerPlayer player) {
+            // The fresh Association path is identity-bound. Do not ask
+            // awakened() here, because its ownership check calls definition().
+            if (earned.filter(job->job.id().equals("judgment")).isPresent()
+                    && com.huntersandgates.families.sans.ranged.JudgmentAwakening.registered(player))
+                return NativeHunterAccess.isAwakened(player) && HunterClassAccess.role(player).isPresent()
+                        ? earned : Optional.empty();
             // Ashborn is earned through SLR's configurable first Job Change. Its
             // native claim is the authority; a second fixed level 100 requirement
             // would hide a legitimate level 40 completion (or a preserved save).
@@ -138,6 +144,11 @@ public final class HunterAdvancements {
                 return value.families().keySet().equals(job.supportedFamilies()) ? Optional.of(value) : Optional.empty();
             }
             var next = PowerPortfolio.EMPTY;
+            if (job.id().equals("judgment")
+                    && com.huntersandgates.families.sans.ranged.JudgmentAwakening.registered(player)) {
+                next=next.acquire("sans");
+                return write(player,next) ? Optional.of(next) : Optional.empty();
+            }
             if (player.hasData(PowerProfiles.PROGRESSION)) {
                 try {
                     var legacy = PowerPortfolioNbt.read(player.getData(PowerProfiles.PROGRESSION));

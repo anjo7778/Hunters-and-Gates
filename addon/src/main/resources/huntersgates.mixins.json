@@ -29,6 +29,8 @@
 "ContributedCastCommitMixin",
 "ChargedDamageCommitMixin",
 "MonarchAuthorityMeleeMixin",
+"JudgmentAssociationMixin",
+"JudgmentQuestIsolationMixin",
 "JudgmentVesselSelectionMixin",
 "JudgmentVesselAssignmentMixin",
 "MonarchVesselSelectionMixin",

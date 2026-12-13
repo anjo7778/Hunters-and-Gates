@@ -67,6 +67,9 @@ public final class JudgmentVesselClaim {
     /** Guard the lower-level native assignment API against direct/free grants of Soul Warden. */
     public static boolean assign(Entity entity,Vessel vessel,BooleanSupplier original){
         if(vessel==null||!JudgmentNativeAccess.SOUL_WARDEN.equals(vessel.id()))return original.getAsBoolean();
+        if (entity instanceof ServerPlayer player
+                && com.huntersandgates.families.sans.ranged.JudgmentAwakening.consumeAssignment(player,vessel))
+            return original.getAsBoolean();
         var scope=SELECTING.get();
         if(scope==null||scope.attempted||scope.owner!=entity||vessel!=JudgmentNativeAccess.definition()
                 ||!ready(scope.owner))return false;

@@ -316,6 +316,26 @@ public final class PowerPolicyServer {
         return Optional.of("Independent power families are retired; abilities follow the native hunter class.");
     }
 
+    public static boolean judgmentSelected(ServerPlayer player) {
+        return player!=null && healthy(player.server)
+                && data(player.server).judgmentSelected(PowerHolder.player(player.getUUID()));
+    }
+    public static boolean canRegisterJudgment(ServerPlayer player) {
+        return player!=null && healthy(player.server)
+                && data(player.server).canRegisterJudgment(PowerHolder.player(player.getUUID()));
+    }
+    public static UUID judgmentReceipt(ServerPlayer player) {
+        return player==null || !healthy(player.server) ? null
+                : data(player.server).judgmentReceipt(PowerHolder.player(player.getUUID()));
+    }
+    public static void recordJudgment(ServerPlayer player, UUID receipt) {
+        if (StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass()
+                !=com.huntersandgates.families.sans.ranged.JudgmentAwakening.class
+                || !canRegisterJudgment(player)
+                || !data(player.server).recordJudgment(PowerHolder.player(player.getUUID()),receipt))
+            throw new IllegalStateException("Judgment initial registration refused");
+    }
+
     public static java.util.Set<String> ownedFamilies(MinecraftServer server,PowerHolder holder){
         requireThread(server);return java.util.Set.copyOf(data(server).ownership().families(holder));
     }

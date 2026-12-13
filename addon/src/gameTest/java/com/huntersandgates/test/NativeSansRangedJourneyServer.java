@@ -406,6 +406,8 @@ public final class NativeSansRangedJourneyServer {
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,doorway;int breakingAt;boolean breakStopped;float miningHealth;
         final ArrayDeque<BlockPos> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingRouteAt;
+        Vec3 lastOpenShot;
+        int lastOpenTick,repositionSteps;
         net.minecraft.resources.ResourceKey<Level> walkingWorld;
         final List<Map<String,Object>> doorwayInputs=new ArrayList<>();
         final List<Map<String,Object>> walkStartPlans=new ArrayList<>();
@@ -670,6 +672,7 @@ public final class NativeSansRangedJourneyServer {
             movementThreat=nearest.getUUID();move(p,nearest,false,mobs);
             var target=offensiveTarget(p,mobs);
             if(breaking!=null||target==null||!clearObservedClassShot(p,target,mobs))return;
+            lastOpenShot=p.position();lastOpenTick=ticks;
             aim(p,target);
             // Actual pre-Job Mage learning, normal registry debits and ordinary
             // physical footwork. No pre-Job Sans family or trial-loan grant.
@@ -1322,6 +1325,25 @@ public final class NativeSansRangedJourneyServer {
         double observedClearance(List<net.minecraft.world.entity.Mob> nearby,Vec3 point){
             return nearby.stream().mapToDouble(m->m.position().distanceToSqr(point)).min().orElse(64);
         }
+        // In e85cf635 the mage spent more than 800 ticks strafing with
+        // eye contact through bars and no body-centre shot. Retrace a short
+        // distance towards an observed firing pose, never aim from that pose.
+        Vec3 reacquireShot(ServerPlayer p,double step,List<net.minecraft.world.entity.Mob> nearby,
+                           List<net.minecraft.world.entity.Mob> bodies){
+            if(lastOpenShot==null||ticks-lastOpenTick<15||ticks-lastOpenTick>90
+                    ||Math.abs(lastOpenShot.y-p.getY())>1e-6||!walkingRoute.isEmpty()
+                    ||p.distanceToSqr(lastOpenShot)>144||bodies.stream().anyMatch(m->clearClassShot(p,m)))return null;
+            var delta=lastOpenShot.subtract(p.position()).multiply(1,0,1);
+            if(delta.lengthSqr()<.01)return null;
+            var move=delta.normalize().scale(Math.min(step,delta.length()));
+            if(!supportedWalk(p,move)||!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox().expandTowards(move))
+                    ||observedClearance(nearby,p.position().add(move))<4)return null;
+            retreatGoal=null;retreatHeading=null;
+            s.report.put("native_job_reposition_steps",++repositionSteps);
+            s.report.put("native_job_last_reposition",Map.of("age",ticks-lastOpenTick,"origin",p.position(),
+                    "last_clear_pose",lastOpenShot,"requested",p.position().add(move),"tick",ticks));
+            return move;
+        }
         Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
             if(walkCandidates!=null)walkPlanner="retained_retreat";
             var hostiles=crowdPoints(nearby);
@@ -1645,7 +1667,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach,List<net.minecraft.world.entity.Mob> observedBodies){
             if(!p.level().dimension().equals(walkingWorld)){
-                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;retreatHeading=null;footwork.clear();crowdEscapeHeading=null;crowdPassageState=null;walkingWorld=p.level().dimension();
+                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;retreatHeading=null;footwork.clear();crowdEscapeHeading=null;crowdPassageState=null;walkingWorld=p.level().dimension();lastOpenShot=null;
             }
             if(!approach)interruptDoorwayForVisibleHostile(p,target);
             if(continueDoorway(p))return;
@@ -1703,7 +1725,11 @@ public final class NativeSansRangedJourneyServer {
                         // Both bounded crowd planners can refuse every input.
                         // That refusal consumes this decision: the generic lateral
                         // fallback otherwise undoes the last safe step into melee.
-                    }else{if(crowdPassageState!=null)crowdPassageState.closed=true;selected=retainedRetreat(p,direction,step,nearby);}
+                    }else{
+                        if(crowdPassageState!=null)crowdPassageState.closed=true;
+                        selected=reacquireShot(p,step,nearby,observedBodies);
+                        if(selected==null)selected=retainedRetreat(p,direction,step,nearby);
+                    }
                     // Tick 1609 in the fd73694f7 run rejected every heading,
                     // then the default strafe closed a 2.09 gap to 1.87.
                     // Hold facing and casting when no supported retreat exists.

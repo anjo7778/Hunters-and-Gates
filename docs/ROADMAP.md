@@ -36,6 +36,10 @@ and must be reassessed for the enlarged scope using actual milestone evidence.
 
 ---
 
+### Alpha 2.1 — Progression and Balance Overhaul
+
+See [master roadmap section 3.1](MASTER_RELEASE_ROADMAP_20261212.md#31-alpha-21--progression-and-balance-overhaul-within-alpha-2) and the [isolated correction status](alpha2/progression-balance-correction-status.md). Keep all nine Monarchs and the integrated ranged Sans. The eight correction lanes are Authority completion rewards, fair First Job, between-trial recovery, God Dominion counterplay, mana/admission, navigation, client/server synchronization, and safe supported world upgrades. Contextual power/rank/XP policy is specified in the master roadmap. None of these is marked accepted by this candidate. Do not change the active pilot, weaken the original tests or silently convert worlds.
+
 The prior Alpha 2 integration plan and historical evidence follow unchanged.
 
 

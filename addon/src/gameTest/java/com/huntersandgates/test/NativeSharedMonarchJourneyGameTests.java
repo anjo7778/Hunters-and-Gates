@@ -164,6 +164,9 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
+        // Positive pilot only: spend real time and owned food on recovery at home.
+        Kind recoveryKind;int recoveryStarted=-1,recoverySavedSlot=-1,recoveryLastFood=-100;
+        boolean recoveryFinished;
         final ChamberRetreat.Approach coveredApproach=new ChamberRetreat.Approach();
         final ChamberRetreat.BreathOpening breathOpening=new ChamberRetreat.BreathOpening();
         Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of(),lastApproachInput=Map.of();
@@ -303,7 +306,8 @@ public final class NativeSharedMonarchJourneyGameTests {
          * returned home. Its lessons and paid manifestation cleanup must not
          * begin with a source still cooling from the preceding chamber. This
          * wait consumes the unchanged overall journey clock; no native trial
-         * has been admitted and no cast, payment or movement input is made. */
+         * has been admitted. Ordinary food and waiting are native preparation,
+         * not a resource refill or grant. */
         boolean originalStageInputsReady(){
             var roots=new LinkedHashSet<String>();
             for(var goal:MonarchAuthorityRules.goals(identity,kind))roots.add(goal.ability());
@@ -317,7 +321,75 @@ public final class NativeSharedMonarchJourneyGameTests {
                         "world_tick",p.serverLevel().getGameTime(),"maximum_remaining_native_cooldown_ticks",remaining,
                         "controller_ability_roots",List.copyOf(roots))));
             }
-            return remaining<=0;
+            boolean recovery= !positiveComponent || prepareOriginalRecovery();
+            return remaining<=0 && recovery;
+        }
+        /** Do not manufacture food or health. Only the original positive
+         * controller can use an already owned safe hotbar/offhand food. The
+         * preparation target is advisory; failure to obtain supplies is
+         * recorded, not turned into a new production admission restriction. */
+        boolean prepareOriginalRecovery(){
+            if(recoveryKind!=kind){
+                recoveryKind=kind;recoveryStarted=age;recoveryLastFood=-100;recoveryFinished=false;
+            }
+            if(p.isUsingItem()&&recoverySavedSlot>=0&&age-recoveryStarted<=640)return false;
+            if(recoverySavedSlot>=0){
+                p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(recoverySavedSlot));
+                recoverySavedSlot=-1;
+            }
+            if(recoveryFinished)return true;
+            boolean injured=MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth());
+            int food=p.getFoodData().getFoodLevel();
+            if(!injured||age-recoveryStarted>=600){
+                recoveryFinished=true;
+                System.out.println("HG_ALPHA2_SHARED_MONARCH_PREPARATION "+identity+" "+kind+" health="+p.getHealth()
+                        +" max="+p.getMaxHealth()+" food="+food+" age="+age+" reason="+(injured?"bounded_wait_exhausted":"health_target"));
+                return true;
+            }
+            if(p.isUsingItem())return false;
+            if(food<18&&age-recoveryLastFood>=40){
+                recoveryLastFood=age;
+                InteractionHand hand=null;
+                if(safeRecoveryFood(p.getOffhandItem()))hand=InteractionHand.OFF_HAND;
+                else{
+                    for(int slot=0;slot<9;slot++)if(safeRecoveryFood(p.getInventory().getItem(slot))){
+                        int original=p.getInventory().selected;
+                        p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(slot));
+                        if(p.getInventory().selected==slot){
+                            recoverySavedSlot=original;hand=InteractionHand.MAIN_HAND;
+                        }
+                        break;
+                    }
+                }
+                if(hand!=null){
+                    var item=p.getItemInHand(hand);
+                    if(safeRecoveryFood(item)){
+                        // Native GameMode checks item use and normal food tick
+                        // completion spends that original stack. No finishUsingItem
+                        // shortcut, replacement item, hunger setter or heal call.
+                        p.gameMode.useItem(p,p.serverLevel(),item,hand);
+                        if(p.isUsingItem())return false;
+                    }
+                }
+            }
+            if(MonarchTrialPreparationRules.foodSupportsRecovery(food,
+                    p.serverLevel().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_NATURAL_REGENERATION)))
+                return false;
+            // Native passives might still recover some health without normal
+            // food regeneration; give them a short observed window.
+            if(age-recoveryStarted<100)return false;
+            if(food<18 && (safeRecoveryFood(p.getOffhandItem())
+                    ||java.util.stream.IntStream.range(0,9).anyMatch(slot->safeRecoveryFood(p.getInventory().getItem(slot)))))return false;
+            recoveryFinished=true;
+            System.out.println("HG_ALPHA2_SHARED_MONARCH_PREPARATION "+identity+" "+kind+" health="+p.getHealth()
+                    +" food="+food+" age="+age+" reason=owned_recovery_unavailable");
+            return true;
+        }
+        private static boolean safeRecoveryFood(ItemStack stack){
+            return !stack.isEmpty()&&(stack.is(Items.BREAD)||stack.is(Items.COOKED_BEEF)||stack.is(Items.COOKED_PORKCHOP)
+                    ||stack.is(Items.COOKED_CHICKEN)||stack.is(Items.COOKED_MUTTON)||stack.is(Items.COOKED_RABBIT)
+                    ||stack.is(Items.COOKED_COD)||stack.is(Items.COOKED_SALMON)||stack.is(Items.BAKED_POTATO)
+                    ||stack.is(Items.GOLDEN_CARROT)||stack.is(Items.CARROT)||stack.is(Items.APPLE));
         }
         void openGallery(){
             h.assertTrue(NativeOreTrial.definitionMatches(GALLERY),"The unchanged shipped ordinary S gallery is the genuine expedition");

@@ -8,6 +8,18 @@ public final class ChamberRetreatCheck {
         if (!condition) throw new AssertionError("retreat invariant");
     }
     public static void main(String[] args) {
+        // Observed incoming Citadel archer and fatal melee distances at 1ce955ad0.
+        double bow=11.595453, melee=2.426212;
+        require(ChamberRetreat.citadelInput(32*32,false,id->true)==null);
+        require(ChamberRetreat.citadelInput(Double.NaN,false,id->true)==null);
+        require("super_strength_2".equals(ChamberRetreat.citadelInput(17*17,false,id->true)));
+        require("monarch_iron_manifestation".equals(ChamberRetreat.citadelInput(bow*bow,false,id->true)));
+        require("monarch_iron_rebuke".equals(ChamberRetreat.citadelInput(melee*melee,true,id->true)));
+        require("super_strength_1".equals(ChamberRetreat.citadelInput(melee*melee,true,id->!id.endsWith("rebuke"))));
+        require(ChamberRetreat.citadelInput(25,true,id->id.equals("super_strength_1"))==null);
+        require(ChamberRetreat.citadelInput(1,true,id->id.endsWith("manifestation"))==null);
+        require(ChamberRetreat.citadelInput(1,false,id->false)==null);
+
         // The prior 12 ticks and available mana are from the failed Fire input.
         // Distances are synthetic eligibility boundaries, not inferred contacts.
         require(ChamberRetreat.preferMixedIce(12,true,12,440,7160));

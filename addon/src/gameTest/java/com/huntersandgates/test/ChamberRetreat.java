@@ -5,6 +5,17 @@ import java.util.List;
 /** Test player only. Rank directions in the known 32x32 trial room.
  * The native movement and collision checks still own every submitted step. */
 final class ChamberRetreat {
+    /** Optional S expedition only. Request one learned input for the current
+     * visible body. Native payment, targeting, spacing and cooldowns still apply. */
+    static String citadelInput(double distanceSquared,boolean transformed,java.util.function.Predicate<String> ready){
+        if(!Double.isFinite(distanceSquared)||distanceSquared<0||distanceSquared>18*18)return null;
+        if(distanceSquared<=8*8&&ready.test("monarch_iron_rebuke"))return "monarch_iron_rebuke";
+        if(distanceSquared<=12*12&&!transformed&&ready.test("monarch_iron_manifestation"))return "monarch_iron_manifestation";
+        if(distanceSquared<5*5&&ready.test("super_strength_1"))return "super_strength_1";
+        if(ready.test("super_strength_2"))return "super_strength_2";
+        return null;
+    }
+
     /** A mixed group can benefit from Ice control even when a susceptible
      * archer momentarily stands closest. Consider only the next pulse window. */
     static boolean preferMixedIce(double immuneDistanceSquared,boolean learned,int cooldown,int quote,double mana){

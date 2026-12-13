@@ -304,12 +304,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             if(exposed!=null)nearest=exposed;
             face(nearest.getEyePosition());
             boolean visible=exposed!=null||p.hasLineOfSight(nearest);
-            // Both paid self defenses can be prepared outside melee reach.
-            if(exposed!=null){
+            // In the recorded Citadel the first defense went up 90 ticks
+            // before first damage. Both 180-tick effects ended before the
+            // fatal melee blow. Save them for actual approach and contact.
+            if(exposed!=null&&age-lastCast>=24){
                 int before=paidInputs.size();
-                if(AbilityCooldowns.remainingTicks(p,"huntersgates","monarch_iron_rebuke")<=0)cast("monarch_iron_rebuke");
-                else if(!PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot))
-                    cast(manifestationRoot);
+                String input=ChamberRetreat.citadelInput(p.distanceToSqr(exposed),
+                        PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot),
+                        id->{
+                            var ability=PowerCatalog.get().abilities().get(id);
+                            return ability!=null&&HunterSkills.hasLearned(p,ability.name())
+                                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",id)<=0;
+                        });
+                if(input!=null)cast(input);
                 if(paidInputs.size()>before){
                     System.out.println("HG_CITADEL_PAID "+new GsonBuilder().create().toJson(paidInputs.getLast()));
                     sample("defense");

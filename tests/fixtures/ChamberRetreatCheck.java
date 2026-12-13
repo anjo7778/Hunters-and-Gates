@@ -31,6 +31,33 @@ public final class ChamberRetreatCheck {
         require(!ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,4,false));
         require(!ChamberRetreat.waitForOpeningGroup(0,9.266924,66.5,true,firstCastSquared,false));
         require(!ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,Double.NaN,false));
+        // Positions from the penultimate Divine samples of 16681613704
+        // and 16681478319. Clearance does not establish native movement.
+        Point frost = new Point(16.350558089248274,11.927795408119781);
+        var frozen = List.of(new Point(16.31176387117616,11.718681266765088),
+                new Point(16.19440341536963,11.516901708075116), new Point(16.844498413244708,12.698090954583122),
+                new Point(16.168268056804784,10.901947340009485),new Point(13.387533243279032,9.604653583921777),
+                new Point(29.772328542209024,29.10579804688102));
+        Point creation = new Point(20.904751194792098,24.390230540479326);
+        var constructs = List.of(new Point(20.545470073291295,23.60726698705753),
+                new Point(19.871165118797894,25.62308908801471),new Point(19.601231676936834,25.694269371502514),
+                new Point(18.261470595536306,25.140770358426227),new Point(20.568207390744295,27.456634185924695),
+                new Point(17.329034034787643,23.523557747689743));
+        for (Point start : List.of(frost,creation)) {
+            var crowd = start==frost ? frozen : constructs;
+            var step = ChamberRetreat.steer(start,crowd);
+            require(step!=null && start.along(step,.24).clearance()>=0);
+            require(start.along(step,.24).nearestSquared(crowd)>start.nearestSquared(crowd));
+        }
+        require(ChamberRetreat.spaceDuringSwing(8,creation.nearestSquared(constructs)));
+        require(ChamberRetreat.spaceDuringSwing(19,1));
+        require(!ChamberRetreat.spaceDuringSwing(20,1));
+        require(!ChamberRetreat.spaceDuringSwing(-1,1));
+        require(!ChamberRetreat.spaceDuringSwing(7,4.5*4.5));
+        require(!ChamberRetreat.spaceDuringSwing(7,Double.NaN));
+        var stacked = List.of(frost,frozen.get(1),frozen.get(2),frozen.get(3));
+        var apart = ChamberRetreat.steer(frost,stacked);
+        require(apart!=null && frost.along(apart,.24).nearestSquared(stacked)>0);
         // Replay the last Frost ray with a synthetic corner predicate.
         // These coordinates do not certify the native floor or visibility.
         require(ChamberRetreat.urgentBasic(1.3121232,66.5,true,true,18*18));

@@ -576,6 +576,12 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if(identity.equals("plague")&&p.hasLineOfSight(selected))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
+                // Creation 16681478319 stood in reach during swing recovery
+                // against six originals. A real attack has already been attempted.
+                if(identity.equals("creation")&&kind==Kind.DIVINE&&active&&selected.isAlive()&&!selected.isRemoved()
+                        &&ChamberRetreat.spaceDuringSwing(age-lastAttack,p.distanceToSqr(selected))){
+                    retreat(selected,4.5,targets);return;
+                }
                 // Once the authored lessons are confirmed, the actor still
                 // needs a funded defeat. Use the original spacing controller
                 // during native swing recovery and inactive form intervals.
@@ -688,7 +694,10 @@ public final class NativeSharedMonarchJourneyGameTests {
                     // all six original guardians while awaiting the final
                     // renewed construct assist. Retreat without replacing it.
                     if((identity.equals("void")||identity.equals("evolution")||identity.equals("plague")
-                            ||identity.equals("creation")&&goal.mechanic()==MonarchAuthorityRules.Mechanic.SUMMON_ASSIST)
+                            // Frost 16681613704 stood within a block of the front
+                            // line while awaiting guardian contact in Divine.
+                            ||(identity.equals("creation")||identity.equals("frost")&&kind==Kind.DIVINE)
+                                &&goal.mechanic()==MonarchAuthorityRules.Mechanic.SUMMON_ASSIST)
                             &&MonarchAuthorityRules.combat(kind)
                             &&p.distanceToSqr(nearest)<16)retreat(nearest,4.5,targets);
                     else approach(selected,5.2);
@@ -799,7 +808,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                     ||originals.stream().anyMatch(body->!body.isAlive()||body.isRemoved()||body.level()!=level
                             ||level.getEntity(body.getUUID())!=body||observedBodies.get(body.getUUID())!=body))return;
             var origin=p.position();var away=origin.subtract(target.position()).multiply(1,0,1);
-            if(away.lengthSqr()<.04||away.lengthSqr()>=range*range)return;
+            if(away.lengthSqr()>=range*range)return;
             if(kind==Kind.COMPLETE||kind==Kind.DIVINE){
                 var direction=ChamberRetreat.steer(new ChamberRetreat.Point(origin.x,origin.z),
                         originals.stream().map(body->new ChamberRetreat.Point(body.getX(),body.getZ())).toList());
@@ -807,6 +816,9 @@ public final class NativeSharedMonarchJourneyGameTests {
                     observeRetreatInput("chamber_turn",0,origin,originals);return;
                 }
             }
+            // An overlapping nearest body rules out its own heading. The
+            // bounded crowd solver above can still find a legal separating step.
+            if(away.lengthSqr()<.04)return;
             var heading=away.normalize();double clearance=nearestOriginalDistanceSquared(origin,originals);
             if(nearestOriginalDistanceSquared(origin.add(heading.scale(.24)),originals)>clearance+1e-7
                     &&moveToward(origin.add(away))){observeRetreatInput("straight",0,origin,originals);return;}

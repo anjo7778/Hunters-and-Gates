@@ -166,6 +166,10 @@ final class ChamberRetreat {
         return distanceSquared < radius * radius;
     }
 
+    static boolean spaceDuringSwing(int ticksSinceAttack,double distanceSquared) {
+        return ticksSinceAttack<20 && breakContact(ticksSinceAttack,distanceSquared);
+    }
+
     static Point steer(Point origin, List<Point> originals) {
         if (originals.isEmpty() || originals.size() > 8 || origin.clearance() < 0) return null;
         // The open center normally uses a straight retreat. A group already

@@ -129,6 +129,7 @@
 "client.OsteoforgeHeldItemMixin",
 "client.OsteoforgeMoonlessHeldMixin",
 "client.RangedManaDisplayMixin",
+"client.SoulEvasionPoseMixin",
     "client.RangedSkillDescriptionsMixin"
 ]
 }

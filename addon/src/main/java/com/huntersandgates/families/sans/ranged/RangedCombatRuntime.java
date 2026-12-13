@@ -89,6 +89,7 @@ public final class RangedCombatRuntime {
     void evaded(LeasedFamilyController source,net.minecraft.world.phys.Vec3 origin){
         personallyMoved(source,origin);
         evasion.moved(owner.server.getTickCount());
+        com.huntersandgates.families.sans.SansCastNetwork.paidSlip(owner,origin);
     }
     void personallyMoved(LeasedFamilyController source,net.minecraft.world.phys.Vec3 origin){
         if(!live()||source==null||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original paid evasion source required");

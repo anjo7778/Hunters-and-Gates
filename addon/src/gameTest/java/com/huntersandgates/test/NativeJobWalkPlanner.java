@@ -78,6 +78,33 @@ final class NativeJobWalkPlanner {
         }
         return 4*travel+Math.sqrt(nearest)+lateral+previous-.65*pressure;
     }
+    /** A retained destination is only a hint. At 1598 in bfeddd733
+     * a 21-body group closed around a still legal final step. Re-score the
+     * current fan before contact when at least two visible enemies can
+     * converge on the endpoint. No extra floor or hidden-body queries. */
+    static boolean converging(Point goal,List<Point> bodies) {
+        if (bodies.size()>64) throw new IllegalArgumentException("Crowd bound");
+        int near=0;
+        for (Point body:bodies)
+            if (goal.distanceSquared(body)<16 && ++near>=2) return true;
+        return false;
+    }
+    /** Prefer a direction that keeps visible pursuers together behind us.
+     * Equally close threats on opposite sides leave less space to turn.
+     * Limit the penalty to one block of travel. Never certify an input. */
+    static double enclosure(Point goal,List<Point> bodies) {
+        if (bodies.size()>64) throw new IllegalArgumentException("Crowd bound");
+        double x=0,z=0,weight=0;
+        for (Point body:bodies) {
+            double d=goal.distanceSquared(body);
+            if (d>=25) continue;
+            double dx=body.x-goal.x,dz=body.z-goal.z,length=Math.hypot(dx,dz);
+            if(length<1e-7)continue;
+            double w=1-d/25;
+            x+=dx*w/length;z+=dz*w/length;weight+=w;
+        }
+        return Math.min(4,Math.max(0,2*(weight-Math.hypot(x,z))));
+    }
     /** The 6abb and fb36 replays exhausted steering options by the wall.
      * Prefer a fan with other legal escape headings to one isolated spoke.
      * These are already measured prefixes, never authority to cut across

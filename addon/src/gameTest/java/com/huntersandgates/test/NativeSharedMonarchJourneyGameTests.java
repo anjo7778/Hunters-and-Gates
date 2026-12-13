@@ -657,7 +657,12 @@ public final class NativeSharedMonarchJourneyGameTests {
                     // 16644395819 lost 43 HP waiting for Brood in contact
                     // with five originals. Keep the actual paid lesson and
                     // target, moving while the summoned bodies do their work.
-                    if((identity.equals("void")||identity.equals("evolution")||identity.equals("plague"))&&MonarchAuthorityRules.combat(kind)
+                    // Creation 16654129649 also remained in contact with
+                    // all six original guardians while awaiting the final
+                    // renewed construct assist. Retreat without replacing it.
+                    if((identity.equals("void")||identity.equals("evolution")||identity.equals("plague")
+                            ||identity.equals("creation")&&goal.mechanic()==MonarchAuthorityRules.Mechanic.SUMMON_ASSIST)
+                            &&MonarchAuthorityRules.combat(kind)
                             &&p.distanceToSqr(nearest)<16)retreat(nearest,4.5,targets);
                     else approach(selected,5.2);
                 }

@@ -216,6 +216,17 @@ public final class NativeJobWalkPlannerProbe {
         need(NativeJobWalkPlanner.retreatScore(north,bodies,2.25,1,1)==Double.NEGATIVE_INFINITY,"Step limit");
     }
     static void footwork(){
+        var goal=new NativeJobWalkPlanner.Point(4117.64,98,4107.66);
+        var close=new NativeJobWalkPlanner.Point(4119.84,98,4107.66);
+        var back=new NativeJobWalkPlanner.Point(4115.44,98,4107.66);
+        var far=new NativeJobWalkPlanner.Point(4117.64,98,4113.66);
+        need(!NativeJobWalkPlanner.converging(goal,List.of(close,far)),"Single visible pursuer");
+        need(NativeJobWalkPlanner.converging(goal,List.of(close,back)),"Reconsider stale final step");
+        need(NativeJobWalkPlanner.enclosure(goal,List.of(close,close))<1e-7,"One-sided pack");
+        double squeeze=NativeJobWalkPlanner.enclosure(goal,List.of(close,back));
+        need(squeeze>3&&squeeze<4,"Opposed pack");
+        need(NativeJobWalkPlanner.enclosure(goal,List.of(close,back,far))==squeeze,"Ignore distant body");
+        need(NativeJobWalkPlanner.enclosure(goal,List.of(close,back,back,close))==4,"Bounded penalty");
         // 16642782854: this pair of supported goals was revisited at
         // ticks 1414, 1422, 1430 and 1438, just before the wall trap.
         var a=new NativeJobWalkPlanner.Point(4117.6,98,4103.6);

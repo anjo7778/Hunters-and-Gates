@@ -1252,7 +1252,9 @@ public final class NativeSansRangedJourneyServer {
         }
         Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
             if(walkCandidates!=null)walkPlanner="retained_retreat";
-            if(retreatGoal!=null&&ticks-retreatAt<12){
+            var hostiles=crowdPoints(nearby);
+            if(retreatGoal!=null&&ticks-retreatAt<12
+                    &&!NativeJobWalkPlanner.converging(crowdPoint(retreatGoal),hostiles)){
                 var to=retreatGoal.subtract(p.position()).multiply(1,0,1);
                 if(to.lengthSqr()>.01){
                     var candidate=to.normalize().scale(Math.min(step,to.length()));
@@ -1263,7 +1265,7 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;var previous=retreatHeading;boolean continued=false;
-            var basis=previous==null?lateral:previous;var hostiles=crowdPoints(nearby);
+            var basis=previous==null?lateral:previous;
             double[] measured=new double[16];Vec3[] headings=new Vec3[16];
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
@@ -1286,7 +1288,7 @@ public final class NativeSansRangedJourneyServer {
                 double score=NativeJobWalkPlanner.retreatScore(crowdPoint(goal),hostiles,travel,
                         heading.dot(lateral),previous==null?0:heading.dot(previous));
                 if(nearby.size()>=2)score+=NativeJobWalkPlanner.turningRoom(measured,i,step)
-                        -footwork.revisit(crowdPoint(goal),ticks);
+                        -footwork.revisit(crowdPoint(goal),ticks)-NativeJobWalkPlanner.enclosure(crowdPoint(goal),hostiles);
                 if(score>best){
                     best=score;selected=heading.scale(step);retreatGoal=goal;
                     continued=previous!=null&&i==0&&travel>=8*step-1e-7;

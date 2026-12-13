@@ -2,6 +2,8 @@ from pathlib import Path
 import sys
 import unittest
 import uuid
+import gzip
+import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
@@ -50,6 +52,33 @@ class Alpha2MonarchCandidateChecks(unittest.TestCase):
                         original.replace('shared=1','shared=0'),original.replace('ranged=1','ranged=2'),original.replace('mode=LIVING_WORLD','mode=LEGACY'),
                         original+'\n'+runner.SELECTION_PREFIX+' malformed record',original+'\n'+runner.PROFILE_PREFIX+' malformed record'):
             with self.assertRaises(ValueError):runner.validate_native_observations(invalid)
+
+    def test_rejoin_requires_both_original_player_files_and_separate_observed_owners(self):
+        selections=runner.validate_native_observations(self.observations())
+        with tempfile.TemporaryDirectory() as directory:
+            players=Path(directory)
+            records=[]
+            for index,(identity,(native,job,key)) in enumerate(runner.EXPECTED.items(),20):
+                owner=uuid.UUID(int=(1<<127)+index)
+                encoded=gzip.compress(b'\x0a\0\0\x0b\0\x04UUID\0\0\0\x04'+owner.bytes+b'\0')
+                for suffix in ('.dat_old','.dat'):
+                    path=players/(str(owner)+suffix)
+                    path.write_bytes(encoded)
+                records.append(f'{runner.REJOIN_PREFIX} id={identity} native={native} job={job} claim={key} owner={owner} saved={runner.digest(path)} holders=1')
+            log='\n'.join(records)
+            self.assertEqual(7,len(runner.validate_rejoins(log,players,selections)))
+            for bad in ('\n'.join(records[1:]),log+'\n'+records[0],log.replace('holders=1','holders=10'),
+                        log.replace('saved=','saved=0'),log.replace('id=void','id=frost'),log.replace('job=10 ','job=9 '),
+                        log.replace(str(owner),str(uuid.UUID(int=1))),log.replace(str(owner),str(uuid.UUID(int=owner.int-1)))):
+                with self.assertRaises(ValueError):runner.validate_rejoins(bad,players,selections)
+            previous=players/(str(owner)+'.dat_old')
+            previous.write_bytes(gzip.compress(gzip.decompress(encoded),mtime=42))
+            with self.assertRaises(ValueError):runner.validate_rejoins(log,players,selections)
+            previous.write_bytes(encoded)
+            path.write_bytes(next(file for file in players.glob('*.dat') if file!=path).read_bytes())
+            with self.assertRaises(ValueError):runner.validate_rejoins(log,players,selections)
+            path.unlink()
+            with self.assertRaises(ValueError):runner.validate_rejoins(log,players,selections)
 
     def test_xml_inventory_cannot_hide_missing_or_failed_configured_selection(self):
         cases=runner.inventory()[0][runner.PHASES[1]]

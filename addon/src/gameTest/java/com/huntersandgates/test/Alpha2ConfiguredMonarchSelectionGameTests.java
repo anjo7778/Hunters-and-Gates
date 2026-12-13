@@ -81,6 +81,61 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }
     }
 
+    /** Independent controlled selector. Keep the earlier release and copied-body
+     * regressions on their own player. Only PlayerList supplies the returning state. */
+    private static void diskRejoin(GameTestHelper helper,String id,Vessel vessel,String key){
+        var server=helper.getLevel().getServer();
+        var ledger=VesselClaimSavedData.get(server.overworld());
+        try(var first=TestHunters.unawakened(helper)){
+            var old=first.player;var uuid=old.getUUID();
+            var path=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.PLAYER_DATA_DIR)
+                    .resolve(uuid+".dat");
+            helper.assertTrue(java.nio.file.Files.notExists(path)&&ledger.count(key)==0,
+                    "New independent profile and unclaimed native slot required");
+            try{
+                Alpha2NativeMonarchClaimsGameTests.prepare(helper,first);
+                var baseClass=HunterClassAccess.role(old);
+                select(old,vessel);
+                VesselProgressionManager.reconcileEntitlements(old);
+                helper.assertTrue(VesselRegistry.of(old).orElse(null)==vessel&&JobChangeQuestManager.isFinished(old)
+                                &&MonarchNativeAccess.holdsClaim(server,uuid,key)&&ledger.count(key)==1,
+                        "The original selector must succeed before the first real logout");
+                var snapshot=first.state().serializeNBT(old.registryAccess()).copy();
+                var claims=Alpha2NativeMonarchClaimsGameTests.claims(helper);
+                var mana=HunterMana.current(old);
+                first.close();
+                helper.assertTrue(old.isRemoved()&&server.getPlayerList().getPlayer(uuid)==null
+                                &&java.nio.file.Files.isRegularFile(path)&&java.nio.file.Files.size(path)>0
+                                &&java.nio.file.Files.size(path)<=16*1024*1024,
+                        "Actual PlayerList logout must save and detach the selected player");
+                var digest=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                        .digest(java.nio.file.Files.readAllBytes(path)));
+                try(var second=TestHunters.reopenIdentity(helper,old.getGameProfile())){
+                    var live=second.player;
+                    helper.assertTrue(live!=old&&uuid.equals(live.getUUID())&&VesselRegistry.of(live).isEmpty(),
+                            "Distinct same-profile body must start without a copied job");
+                    second.observeNativePresences();
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,snapshot,claims,"Disk login preserves native state for "+id);
+                    helper.assertTrue(server.getPlayerList().getPlayer(uuid)==live&&live.gameMode.getGameModeForPlayer()==GameType.SURVIVAL
+                                    &&HunterClassAccess.role(live).equals(baseClass)&&HunterMana.current(live)==mana
+                                    &&JobChangeQuestManager.isFinished(live)&&!JobChangeQuestManager.isSelectionPending(live)
+                                    &&VesselRegistry.of(live).orElse(null)==vessel&&MonarchNativeAccess.holdsClaim(server,uuid,key)
+                                    &&ledger.count(key)==1&&HunterAdvancements.definition(live).filter(d->d.id().equals(id)).isPresent()
+                                    &&!SansQualification.trueAuthority(live)&&!SansQualification.godQualified(live),
+                            "Disk login retains the sole current Survival owner, base class, entitlement and mana for "+id);
+                    for(String other:JOBS)select(live,MonarchNativeAccess.vessel(MonarchRoster.byId(other).orElseThrow()).orElseThrow());
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,snapshot,claims,"No duplicate or replacement after disk login");
+                    com.mojang.logging.LogUtils.getLogger().info(
+                            "HG_ALPHA21_MONARCH_REJOIN id={} native={} job={} claim={} owner={} saved={} holders={}",
+                            MonarchNativeAccess.identity(live).orElseThrow(),VesselRegistry.of(live).orElseThrow().id(),
+                            (int)second.state().JOB,key,uuid,digest,ledger.count(key));
+                }
+            }catch(java.io.IOException|java.security.NoSuchAlgorithmException failure){
+                throw new AssertionError("Cannot identify the original native player save",failure);
+            }finally{ledger.release(uuid);}
+        }
+    }
+
     private static void selection(GameTestHelper helper,String id){
         profile(helper,id);var server=helper.getLevel().getServer();
         var entry=MonarchRoster.byId(id).orElseThrow();var vessel=MonarchNativeAccess.vessel(entry).orElseThrow();
@@ -186,6 +241,9 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }
         helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
                 "Configured candidate fixtures restore the original native claim ledger and explicit saved world policy");
+        diskRejoin(helper,id,vessel,key);
+        helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
+                "The independent disk rejoin releases only its own test claim");
         helper.succeed();
     }
 }

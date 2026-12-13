@@ -87,6 +87,38 @@ def validate_native_observations(console: str) -> dict:
             'earned_campaign_qualified':False,'later_authority_or_god_qualified':False}
 
 
+REJOIN_PREFIX='HG_ALPHA21_MONARCH_REJOIN'
+REJOIN=re.compile(REJOIN_PREFIX+r' id=([a-z_]+) native=([a-z0-9_:]+) job=(\d+) claim=([a-z0-9_:]+) owner=([a-f0-9-]{36}) saved=([a-f0-9]{64}) holders=(\d+)(?=\s|$)')
+
+
+def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict]:
+    rows=REJOIN.findall(console)
+    require(console.count(REJOIN_PREFIX)==len(rows)==7 and {row[0] for row in rows}==set(EXPECTED),
+            'Require one disk-backed login per configured Monarch')
+    seen={row['native_owner'] for row in selections['original_native_selections']}
+    results=[]
+    for identity,native,job,key,owner,saved,count in rows:
+        require((native,int(job),key)==EXPECTED[identity] and count=='1','Unexpected returning identity or claim count')
+        profile=uuid.UUID(owner)
+        require(str(profile)==owner and owner not in seen,'Rejoin case requires its own independent character')
+        seen.add(owner)
+        # PlayerDataStorage rotates the first logout to .dat_old during the second logout.
+        hashes=[]
+        for suffix in ('.dat_old','.dat'):
+            path=players/(owner+suffix)
+            require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=16*1024*1024,
+                    'Missing or invalid original player save')
+            record=closed.read_nbt(path,limit=16*1024*1024)
+            words=closed.tag(record,'UUID',11)
+            require(len(words)==4 and b''.join(w.to_bytes(4,'big',signed=True) for w in words)==profile.bytes,
+                    'Player file belongs to another profile')
+            hashes.append(digest(path))
+        require(hashes[0]==saved,'Archived pre-login player data does not match the original observation')
+        results.append(dict(identity=identity,owner=owner,before_sha256=saved,after_sha256=hashes[1],
+                            controlled_start=True,whole_process_restart=False))
+    return sorted(results,key=lambda item:item['identity'])
+
+
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
@@ -140,7 +172,9 @@ def main() -> int:
                 item['saved_policy']=closed.observe_saved(world,closed.PHASES[0] if phase==PHASES[0] else closed.PHASES[1])
                 if phase==PHASES[1]:
                     console=directory/'console.original.log';require(console.stat().st_size<=64*1024*1024,'Native console exceeds the read budget')
-                    item['original_observations']=validate_native_observations(console.read_text(encoding='utf-8',errors='replace'))
+                    log_text=console.read_text(encoding='utf-8',errors='replace')
+                    item['original_observations']=validate_native_observations(log_text)
+                    item['disk_rejoins']=validate_rejoins(log_text,world/'world'/'playerdata',item['original_observations'])
                 require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')
                         and inventory()[1]==hashes,'Original source changed during native candidate qualification')
                 item['status']='passed'

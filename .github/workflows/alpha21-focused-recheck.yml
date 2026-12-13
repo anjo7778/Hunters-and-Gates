@@ -1,0 +1,48 @@
+name: Alpha 2.1 public staffing and native damage diagnostics
+on:
+  push:
+    branches: [ci/alpha21-gate-pair-20261213]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate exact release branch and addon version
+        if: startsWith(github.ref, 'refs/heads/release/')
+        run: python tools/publish_power_release.py validate-ref
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Original two GameTests only
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(readinessReportsRealPublicStaffingWithoutBookingOrPaying|normalNativeAiDealsRealDamageToItsDrawnOpponent)$' :runGameTestServer
+      - name: Verify exactly two original successes
+        if: always()
+        shell: python
+        run: |
+          import xml.etree.ElementTree as ET
+          cases=ET.parse('addon/build/gametest-world/gametest-results.xml').findall('.//testcase')
+          names = ['readinessreportsrealpublicstaffingwithoutbookingorpaying','normalnativeaidealsrealdamagetoitsdrawnopponent']
+          assert len(cases)==2 and all(sum(c.get('name').lower().endswith(n) for c in cases)==1 for n in names)
+          assert all(all(c.find(k) is None for k in ('failure','skipped','error')) for c in cases)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: alpha21-gate-pair-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+            addon/build/gametest-world/crash-reports/

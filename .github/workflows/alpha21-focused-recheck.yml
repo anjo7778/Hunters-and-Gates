@@ -1,0 +1,39 @@
+name: Alpha 2.1 independent skills and disk ledger
+on:
+  push:
+    branches: [ci/alpha21-enrolled-skills-20261213]
+permissions:
+  contents: read
+jobs:
+  native-monarch-selection:
+    name: Actual Alpha 2 native Monarch selection components
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify preserved native selection evidence controls
+        run: python -m unittest discover -s tests -p 'test_alpha2_monarch*.py' -v
+      - name: Prepare pinned native runtime dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Observe all original selection and ownership components
+        run: python tools/run_alpha2_monarch_candidate.py --source '${{ github.sha }}'
+      - name: Preserve original native selection evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha2-native-monarch-selection-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            addon/build/alpha2-monarch-candidate/
+            addon/build/reports/
+          if-no-files-found: error
+          retention-days: 30

@@ -198,6 +198,19 @@ class JudgmentDevelopmentTest {
         assertTrue(JudgmentDevelopment.objective(PowerMastery.TRANSCENDENT,progress,
                 new JudgmentDevelopment.Record(16,30,40,12)).contains("God of Judgment earned"));
     }
+    @Test void privateHintsMatchCareerAdmissionAndKeepSystemSeparateFromMastery(){
+        var progress=com.huntersandgates.progression.ChallengeProgress.EMPTY;
+        var message=JudgmentDevelopment.objective(PowerMastery.TRANSCENDENT,progress,new JudgmentDevelopment.Record(16,2,3,0));
+        assertTrue(message.contains("B-rank or higher")&&message.contains("any Red Gate"));
+        assertTrue(message.contains("100+ max HP")&&message.contains("500+ for apex"));
+        for(int rank=0;rank<=10;rank++){
+            assertEquals(rank>=4&&rank<=9,JudgmentDevelopment.eligibleGateRank(rank,false));
+            assertEquals(rank>=1&&rank<=9,JudgmentDevelopment.eligibleGateRank(rank,true));
+        }
+        assertTrue(JudgmentDevelopment.progressionHint(false).contains("Authority XP requires System awakening"));
+        assertTrue(JudgmentDevelopment.progressionHint(true).contains("pays once"));
+        for(boolean system:new boolean[]{false,true})assertTrue(JudgmentDevelopment.progressionHint(system).contains("Igris is optional"));
+    }
     @Test void divineIsSeparateFromGodOfJudgment(){
         var divine=RangedDevelopmentLimits.DIVINE;
         var mastery=PowerMastery.TRANSCENDENT;

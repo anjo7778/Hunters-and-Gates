@@ -103,13 +103,15 @@ public final class JudgmentDevelopment {
         // A paid lethal contact can finish a boss with an already full mark meter.
         // Its victory is distinct from a new mark and deduplicated by the original body.
         if(target.isDeadOrDying() && target.getHealth()<=0 && target.getKillCredit()==p
-                && Float.isFinite(target.getMaxHealth()) && target.getMaxHealth()>=100)
-            PowerPolicyServer.judgmentWitness(p,new Witness(p,target.getMaxHealth()>=500?"apex":"elite",id));
+                && Float.isFinite(target.getMaxHealth()) && target.getMaxHealth()>=ELITE_HEALTH)
+            PowerPolicyServer.judgmentWitness(p,new Witness(p,target.getMaxHealth()>=APEX_HEALTH?"apex":"elite",id));
     }
     // The pinned Society career owner handles ranks 1 through 9, including
     // EX and GOD. Reject invalid raw inputs even if Society clamps them.
+    private static final int FIRST_DIFFICULT_RANK=4; // B in the native 1-based scale
+    private static final int ELITE_HEALTH=100,APEX_HEALTH=500;
     static boolean eligibleGateRank(int rank,boolean red) {
-        return rank>=1 && rank<=9 && (red || rank>=4);
+        return rank>=1 && rank<=9 && (red || rank>=FIRST_DIFFICULT_RANK);
     }
     /** Invoked by the native career owner only after its actual count increased. */
     public static void cleared(ServerPlayer p,UUID gate,int rank,boolean red) {
@@ -209,9 +211,17 @@ public final class JudgmentDevelopment {
         }
         var next=GOALS.stream().filter(goal->!goal.reached(h)).findFirst().orElse(GOD);
         if(next.reached(h))return "God of Judgment earned.";
-        return "Next · "+next.name+" · "+h.marks+"/16 Karma targets · "+h.gates+"/"+next.gates+" difficult Gates · "
+        return "Next · "+next.name+" · "+h.marks+"/"+REQUIRED_MARKS+" Karma targets · "+h.gates+"/"+next.gates+" difficult Gates · "
                 +h.victories+"/"+next.victories+" exceptional victories"
-                +(next.apex>0?" including "+h.apex+"/"+next.apex+" apex":"");
+                +(next.apex>0?" including "+h.apex+"/"+next.apex+" apex":"")
+                +". Clear B-rank or higher Gates or any Red Gate for career credit. "
+                +"Finish distinct hostiles with a paid Judgment hit ("+ELITE_HEALTH+"+ max HP"
+                +(next.apex>0?", "+APEX_HEALTH+"+ for apex":"")+").";
+    }
+    static String progressionHint(boolean system){
+        return system
+                ?"Earn Authority through combat and Gate clears. Eligible stage XP pays once. Igris is optional."
+                :"Combat and Gate clears advance Judgment now. Authority XP requires System awakening. Igris is optional.";
     }
     public static List<String> status(ServerPlayer p){
         if(!JudgmentAwakening.awakened(p))return List.of();
@@ -223,7 +233,7 @@ public final class JudgmentDevelopment {
         return List.of("Judgment · "+title(p).name().replace('_',' ')+" · "+mastery+" mastery · "+tier.blasterPoints+" base Gaster points",
                 objective(mastery,progress,history(p)),
                 "Output · "+JudgmentControl.mode(p)+" · /hunterjudgment output <concealed|restrained|automatic|unrestricted>",
-                "Your Association route progresses through combat and Gate clears. Igris and the Job Change trials are optional.");
+                progressionHint(com.huntersandgates.integration.NativeHunterAccess.isSystemPlayer(p)));
     }
     public static RangedDevelopmentLimits current(ServerPlayer p) {
         var mastery=PowerProgression.earned(p,"sans");

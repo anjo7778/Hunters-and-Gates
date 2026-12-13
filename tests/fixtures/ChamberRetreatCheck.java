@@ -8,6 +8,13 @@ public final class ChamberRetreatCheck {
         if (!condition) throw new AssertionError("retreat invariant");
     }
     public static void main(String[] args) {
+        require(ChamberRetreat.sprintFromContact(7,15,true,false));
+        require(ChamberRetreat.sprintFromContact(20,20,true,true));
+        require(!ChamberRetreat.sprintFromContact(20,16,true,false));
+        require(!ChamberRetreat.sprintFromContact(20,25,true,true));
+        require(!ChamberRetreat.sprintFromContact(20,1,false,true));
+        require(!ChamberRetreat.sprintFromContact(20,Double.NaN,true,true));
+        for(int hunger=0;hunger<=6;hunger++)require(!ChamberRetreat.sprintFromContact(hunger,1,true,true));
         // Observed incoming Citadel archer and fatal melee distances at 1ce955ad0.
         double bow=11.595453, melee=2.426212;
         require(ChamberRetreat.citadelInput(32*32,false,id->true)==null);

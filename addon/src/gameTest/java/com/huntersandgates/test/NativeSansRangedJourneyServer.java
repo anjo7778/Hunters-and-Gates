@@ -505,6 +505,8 @@ public final class NativeSansRangedJourneyServer {
                 row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));
                 row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
                 row.put("native_feedback",List.copyOf(s.player.feedback));row.put("native_sprinting",p.isSprinting());
+            row.put("native_food",p.getFoodData().getFoodLevel());
+            row.put("native_saturation",p.getFoodData().getSaturationLevel());
                 row.put("native_mana_refresh_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"));
                 row.put("native_ready_current",ready!=null&&ready.current(p));row.put("native_listener_owns_body",p.connection.player==p);
                 var sampledTargets=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),
@@ -1680,7 +1682,16 @@ public final class NativeSansRangedJourneyServer {
                 var lateral=new Vec3(direction.z,0,-direction.x);
                 direction=direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.35:0).add(lateral).normalize();
             }
-            if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
+            // a20308bda kept the sprint key down even during nine actual
+            // starvation ticks. Release it between close, visible threats.
+            int food=p.getFoodData().getFoodLevel();
+            boolean sprint=!approach&&(observedBodies.isEmpty()?food>6:
+                    ChamberRetreat.sprintFromContact(food,horizontal.lengthSqr(),p.hasLineOfSight(target),p.isSprinting()));
+            if(p.isSprinting()!=sprint){
+                var action=sprint?net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING
+                        :net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.STOP_SPRINTING;
+                p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,action));
+            }
             double step=p.isSprinting()?.28:.18;
             var offset=direction.scale(step);var destination=p.position().add(offset);var level=p.serverLevel();var feet=BlockPos.containing(destination);
             if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS))breaking=null;

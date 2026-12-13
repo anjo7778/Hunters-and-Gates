@@ -45,6 +45,11 @@ final class ChamberRetreat {
     /** At critical health, waiting to fund a later area cast leaves an
      * active archer uncontested. Only prefer the existing basic input.
      * Never lowers a paid reserve or claims the input can hit. */
+    static boolean sprintFromContact(int food,double distanceSquared,boolean visible,boolean sprinting){
+        // A short hysteresis band avoids alternating start/stop at the same edge.
+        return visible&&food>6&&food<=20&&Double.isFinite(distanceSquared)&&distanceSquared>=0
+                &&distanceSquared<(sprinting?25:16);
+    }
     static boolean urgentBasic(double hp,double max,boolean archer,boolean attacking,double distanceSquared) {
         return Double.isFinite(hp)&&Double.isFinite(max)&&max>0&&hp>0&&hp<=max*.20
                 && archer&&attacking&&distanceSquared>=0&&distanceSquared<=18*18;

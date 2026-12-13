@@ -130,6 +130,11 @@ public final class JudgmentProgressCommands {
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
+        var personal=com.huntersandgates.families.sans.ranged.JudgmentDevelopment.status(owner);
+        if(!personal.isEmpty()){
+            for(var line:personal)owner.sendSystemMessage(Component.literal(line));
+            return 1;
+        }
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
             var nativeJob=JudgmentNativeAccess.view(owner).orElse(null);
             if(nativeJob==null||!nativeJob.ownsSans()){source.sendFailure(Component.literal("A survival hunter with a native class is required."));return 0;}

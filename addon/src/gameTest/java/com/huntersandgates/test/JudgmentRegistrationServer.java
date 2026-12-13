@@ -231,6 +231,16 @@ public final class JudgmentRegistrationServer {
             require(prior.get("status").getAsString().equals("passed")&&prior.get("pid").getAsLong()!=ProcessHandle.current().pid(),
                     "Original successful process exited before restart");
         }
+        var unchanged=PowerProgression.get(p).orElseThrow();
+        var history=PowerPolicyServer.judgmentHistory(p);
+        double mana=HunterMana.current(p);
+        server.getCommands().performPrefixedCommand(p.createCommandSourceStack(),"hunterjudgment status");
+        body.acknowledge();
+        require(body.feedback.stream().anyMatch(line->line.contains("1/4 outcomes")&&line.contains("1/3 opponents")
+                        &&line.contains("1/2 encounters"))&&body.feedback.getLast().contains("optional.")
+                &&unchanged.equals(PowerProgression.get(p).orElseThrow())&&history.equals(PowerPolicyServer.judgmentHistory(p))
+                &&HunterMana.current(p)==mana,"Private command must show the saved objective without changing progression or resources");
+        report.put("objective",body.feedback.stream().filter(line->line.contains("1/4 outcomes")).findFirst().orElseThrow());
         body.close();server.saveEverything(true,true,true);
         net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
         return true;

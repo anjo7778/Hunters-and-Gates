@@ -103,6 +103,21 @@ class JudgmentDevelopmentTest {
             assertFalse(RangedLastJudgmentQualification.permits(tier,null));
         }
     }
+    @Test void readoutUsesTheSameCumulativeRequirementsAsAdvancement(){
+        var progress=com.huntersandgates.progression.ChallengeProgress.EMPTY;
+        var h=new JudgmentDevelopment.Record(16,18,24,6);
+        for(var goal:JudgmentDevelopment.NATURAL){
+            var prior=PowerMastery.values()[goal.unlocks().ordinal()-1];
+            var next=JudgmentDevelopment.objective(prior,progress,h);
+            assertTrue(next.contains("0/"+goal.outcomes()+" outcomes"));
+            assertTrue(next.contains("0/"+goal.distinctTargets()+" opponents"));
+            assertTrue(next.contains("0/"+goal.distinctEncounters()+" encounters"));
+            assertEquals(!goal.tactics().isEmpty(),next.contains("Combine different"));
+        }
+        assertTrue(JudgmentDevelopment.objective(PowerMastery.TRANSCENDENT,progress,h).contains("18/30 difficult Gates"));
+        assertTrue(JudgmentDevelopment.objective(PowerMastery.TRANSCENDENT,progress,
+                new JudgmentDevelopment.Record(16,30,40,12)).contains("God of Judgment earned"));
+    }
     @Test void divineIsSeparateFromGodOfJudgment(){
         var divine=RangedDevelopmentLimits.DIVINE;
         var mastery=PowerMastery.TRANSCENDENT;

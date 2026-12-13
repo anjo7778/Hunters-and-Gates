@@ -135,13 +135,51 @@ public final class JudgmentDevelopment {
         int apex=count(row,"apex",token);
         return new Record(count(row,"karma",token),count(row,"gates",token),count(row,"elite",token)+apex,apex);
     }
+    // These are the same cumulative requirements used by the private readout.
+    private record Goal(String name,int gates,int victories,int apex,RangedDevelopmentLimits tier) {
+        boolean reached(Record h){
+            return h.marks>=16 && h.gates>=gates && h.victories>=victories && h.apex>=apex;
+        }
+    }
+    private static final List<Goal> GOALS=List.of(
+            new Goal("Partial Authority",2,3,0,RangedDevelopmentLimits.PARTIAL_AUTHORITY),
+            new Goal("Complete Authority",5,8,1,RangedDevelopmentLimits.COMPLETE_AUTHORITY),
+            new Goal("Transcendence",10,16,3,RangedDevelopmentLimits.TRANSCENDENT),
+            new Goal("Divine",18,24,6,RangedDevelopmentLimits.DIVINE));
+    private static final Goal GOD=new Goal("God of Judgment",30,40,12,RangedDevelopmentLimits.DIVINE);
     static RangedDevelopmentLimits earned(PowerMastery mastery,Record h) {
-        var base=RangedBaselineDevelopment.fromMastery(mastery);
-        if(mastery!=PowerMastery.TRANSCENDENT || h.marks<16 || h.gates<2 || h.victories<3)return base;
-        if(h.gates<5 || h.victories<8 || h.apex<1)return RangedDevelopmentLimits.PARTIAL_AUTHORITY;
-        if(h.gates<10 || h.victories<16 || h.apex<3)return RangedDevelopmentLimits.COMPLETE_AUTHORITY;
-        if(h.gates<18 || h.victories<24 || h.apex<6)return RangedDevelopmentLimits.TRANSCENDENT;
-        return RangedDevelopmentLimits.DIVINE;
+        var tier=RangedBaselineDevelopment.fromMastery(mastery);
+        if(mastery==PowerMastery.TRANSCENDENT)for(var goal:GOALS){
+            if(!goal.reached(h))break;
+            tier=goal.tier;
+        }
+        return tier;
+    }
+    static String objective(PowerMastery mastery,com.huntersandgates.progression.ChallengeProgress progress,Record h){
+        if(mastery.ordinal()<NATURAL.size()){
+            var goal=NATURAL.get(mastery.ordinal());
+            return "Next · "+goal.unlocks()+" · "+progress.outcomes()+"/"+goal.outcomes()+" outcomes · "
+                    +progress.targets().size()+"/"+goal.distinctTargets()+" opponents · "
+                    +progress.encounters().size()+"/"+goal.distinctEncounters()+" encounters"
+                    +(goal.tactics().contains(MasteryEvidence.Tactic.COMBINATION)
+                        ?". Combine different abilities against active enemies.":". Use your abilities against active enemies.");
+        }
+        var next=GOALS.stream().filter(goal->!goal.reached(h)).findFirst().orElse(GOD);
+        if(next.reached(h))return "God of Judgment earned.";
+        return "Next · "+next.name+" · "+h.marks+"/16 Karma targets · "+h.gates+"/"+next.gates+" difficult Gates · "
+                +h.victories+"/"+next.victories+" exceptional victories"
+                +(next.apex>0?" including "+h.apex+"/"+next.apex+" apex":"");
+    }
+    public static List<String> status(ServerPlayer p){
+        if(!JudgmentAwakening.awakened(p))return List.of();
+        var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+        var mastery=family.earned();
+        var tier=current(p);
+        var progress=com.huntersandgates.progression.ChallengeProgress.EMPTY;
+        if(mastery.ordinal()<NATURAL.size())progress=family.evidence().getOrDefault(NATURAL.get(mastery.ordinal()).id(),progress);
+        return List.of("Judgment · "+title(p).name().replace('_',' ')+" · "+mastery+" mastery · "+tier.blasterPoints+" base Gaster points",
+                objective(mastery,progress,history(p)),
+                "Your Association route progresses through combat and Gate clears. Igris and the Job Change trials are optional.");
     }
     public static RangedDevelopmentLimits current(ServerPlayer p) {
         var mastery=PowerProgression.earned(p,"sans");
@@ -190,7 +228,7 @@ public final class JudgmentDevelopment {
         };
     }
     static Stage divineTitle(Record h) {
-        return h.gates>=30 && h.apex>=12 && h.victories>=40?Stage.GOD_OF_JUDGMENT:Stage.ABSOLUTE_JUDGMENT;
+        return GOD.reached(h)?Stage.GOD_OF_JUDGMENT:Stage.ABSOLUTE_JUDGMENT;
     }
     static int beyond(int gates,int apex,int limit){
         int extra=Math.max(0,Math.min(gates-18,(apex-6)*3));

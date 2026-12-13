@@ -313,10 +313,15 @@ class AssetTests(unittest.TestCase):
         original_keys = assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]) | ranged_keys | authority_keys
         self.assertEqual(len(original_keys), 696)
         presentation_keys = set(json.loads((ROOT / assets.SANS_PRESENTATION_LANGUAGE_KEYS).read_bytes())["keys"])
-        self.assertEqual(len(presentation_keys), 102)
+        idle = "gui.huntersgates.sans.presentation.auto_hide"
+        self.assertEqual(values[idle], "Hide when idle")
+        self.assertIn(idle, presentation_keys)
+        self.assertEqual(len(presentation_keys - {idle}), 102)
+        self.assertEqual(len(presentation_keys), 103)
         self.assertTrue(presentation_keys.isdisjoint(original_keys))
         self.assertEqual(set(values), original_keys | presentation_keys)
-        self.assertEqual(len(values), 798)
+        self.assertEqual(len(set(values) - {idle}), 798)
+        self.assertEqual(len(values), 799)
         self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -1,11 +1,29 @@
 package com.huntersandgates.monarch;
 
 import static org.junit.jupiter.api.Assertions.*;
+import com.huntersandgates.policy.MonarchAuthorityJourney.Kind;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Test;
 
 final class MonarchTrialRewardPreparationTest {
+    @Test void creationPacksForEachDistinctLessonAndKeepsLaterSupplies() {
+        assertEquals(3,MonarchTrialPreparationRules.creationIron(Kind.DISCOVERY));
+        assertEquals(0,MonarchTrialPreparationRules.creationIron(Kind.ATTUNEMENT));
+        assertEquals(3,MonarchTrialPreparationRules.creationIron(Kind.PARTIAL));
+        assertEquals(5,MonarchTrialPreparationRules.creationIron(Kind.COMPLETE));
+        assertEquals(7,MonarchTrialPreparationRules.creationIron(Kind.DIVINE));
+        int[] reserve={15,15,12,7,0};
+        for(var stage:Kind.values()) {
+            int needed=reserve[stage.ordinal()];
+            assertFalse(MonarchTrialPreparationRules.spareConstructAfter(stage,needed+1));
+            assertTrue(MonarchTrialPreparationRules.spareConstructAfter(stage,needed+2));
+        }
+        // Actual original saves had 19, 19, 14 and then 3 remaining.
+        assertTrue(MonarchTrialPreparationRules.spareConstructAfter(Kind.PARTIAL,14));
+        for(int remaining:new int[]{7,5,3})
+            assertFalse(MonarchTrialPreparationRules.spareConstructAfter(Kind.COMPLETE,remaining));
+    }
     @Test void provisionalAmountsFollowAuthoredNativeXpCurve() {
         assertEquals(8*(79*79-75*75),MonarchTrialRewardRules.amount("PARTIAL"));
         assertEquals(8*(108*108-100*100),MonarchTrialRewardRules.amount("COMPLETE"));

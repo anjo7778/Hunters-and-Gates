@@ -574,7 +574,10 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if(identity.equals("destruction"))cast(MonarchTechniques.DESTRUCTION_BREATH);
                 if(identity.equals("frost")&&p.hasLineOfSight(selected))cast(MonarchTechniques.FROST_DOMAIN);
                 if(identity.equals("plague")&&p.hasLineOfSight(selected))cast(MonarchTechniques.PLAGUE_DOMAIN);
-                if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
+                // 16684979733 spent 29 of 32 ingots before Divine. Only optional
+                // extra summons after the last lesson draw from the surplus.
+                if(identity.equals("creation")&&MonarchTrialPreparationRules.spareConstructAfter(
+                        kind,p.getInventory().countItem(Items.IRON_INGOT)))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
                 // Creation 16681478319 stood in reach during swing recovery
                 // against six originals. A real attack has already been attempted.
@@ -963,6 +966,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                 row.put("original_lesson_count",observedLessons.size());row.put("original_lessons",observedLessons.stream().limit(8).toList());
                 row.put("original_targets",lastObservedTargets.stream().limit(8).map(this::bodyObservation).toList());
                 row.put("original_paid_casts",receipts.size());row.put("original_paid_mana",paidMana);
+                if(identity.equals("creation"))row.put("iron_ingots",p.getInventory().countItem(Items.IRON_INGOT));
                 row.put("last_cast_age",lastCast);row.put("last_attack_age",lastAttack);
                 row.put("melee_visits",meleeVisits);row.put("melee_inputs",meleeInputs);row.put("melee_health_decreases",meleeHealthChanges);
                 row.put("last_melee_decision",lastMeleeDecision);row.put("last_melee_age",lastMeleeAt);row.put("last_melee_input",lastMeleeInput);

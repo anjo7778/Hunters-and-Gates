@@ -295,7 +295,7 @@ public final class PowerRuntime {
         if(MonarchTechniques.PLAGUE_DOMAIN.equals(PowerEngine.authorizationId(actor,id,spec))
                 &&PowerTargets.hostiles(actor,spec.number("radius",7),8).stream().noneMatch(MonarchFields::infectable))return false;
         if(MonarchTechniques.CREATION_WORKSHOP.equals(PowerEngine.authorizationId(actor,id,spec))){
-            var lease=PowerEngine.lease(actor,id,spec);var material=MonarchMaterials.quote(actor,1);
+            var lease=PowerEngine.lease(actor,id,spec);var material=MonarchMaterials.quote(actor,MonarchMaterials.WORKSHOP_IRON);
             if(lease==null||material.isEmpty()||!material.get().ready()||!canStartTimed(actor,id)
                     ||!MonarchFields.hasRepairTarget(actor,spec.number("radius",6)))return false;
             return NativeCastCommits.afterCommit(actor,lease,receipt->{
@@ -551,7 +551,7 @@ public final class PowerRuntime {
         boolean roster=MonarchRetainers.source(lease.abilityId());
         var deployments=roster?MonarchRetainers.plan(actor,lease,spec.integer("count",1)):List.<MonarchRetainers.Deployment>of();
         if(roster&&deployments.isEmpty())return false;
-        var material=MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())?MonarchMaterials.quote(actor,2):Optional.<MonarchMaterials.Payment>empty();
+        var material=MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())?MonarchMaterials.quote(actor,MonarchMaterials.CONSTRUCT_IRON):Optional.<MonarchMaterials.Payment>empty();
         if(MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())&&(material.isEmpty()||!material.get().ready()))return false;
         ServerLevel level=(ServerLevel)actor.level();List<PreparedSummon> prepared=new ArrayList<>();
         for(int i=0;i<Math.min(4,roster?deployments.size():spec.integer("count",1));i++){

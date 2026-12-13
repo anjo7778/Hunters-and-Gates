@@ -12,6 +12,7 @@ import net.solocraft.entity.HunterEntity;
 
 /** A one-use quote against original inventory/commerce items, never a second material balance. */
 public final class MonarchMaterials {
+    public static final int CONSTRUCT_IRON=2, WORKSHOP_IRON=1;
     public interface Payment {
         boolean ready();
         /** Called only inside the same canonical cast's positive native afterCommit callback. */

@@ -1,6 +1,8 @@
 package com.huntersandgates.monarch;
 
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.policy.MonarchAuthorityJourney.Kind;
+import net.minecraft.world.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -22,6 +24,13 @@ final class MonarchTrialPreparation {
                 owner.serverLevel().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)))
             advice.add("restock food or obtain legitimate healing; ordinary food regeneration is not currently assured");
         if (MonarchTrialPreparationRules.lowMana(mana,maxMana)) advice.add("allow native mana to recover");
+        if(MonarchNativeAccess.identity(owner).filter("creation"::equals).isPresent()) {
+            int iron=owner.getInventory().countItem(Items.IRON_INGOT);
+            advice.add("iron ingots carried "+iron+". Pack "+MonarchTrialPreparationRules.creationIron(Kind.DISCOVERY)
+                    +" for Discovery or Partial, "+MonarchTrialPreparationRules.creationIron(Kind.COMPLETE)
+                    +" for Complete and "+MonarchTrialPreparationRules.creationIron(Kind.DIVINE)
+                    +" for Divine, plus spares for retries");
+        }
         var equipment=new ArrayList<ItemStack>();
         owner.getArmorSlots().forEach(equipment::add);
         equipment.add(owner.getMainHandItem());equipment.add(owner.getOffhandItem());

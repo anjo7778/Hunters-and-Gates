@@ -1,8 +1,25 @@
 package com.huntersandgates.monarch;
 
+import com.huntersandgates.policy.MonarchAuthorityJourney.Kind;
+
 /** Advisory only for live players; never an admission or combat-power gate. */
 public final class MonarchTrialPreparationRules {
     private MonarchTrialPreparationRules() {}
+    /** Budget a separate paid source for each authored lesson, including Divine renewal.
+     * This is a packing recommendation. Misses and extra assists can cost more. */
+    public static int creationIron(Kind stage) {
+        int cost=0;
+        for(var goal:MonarchAuthorityRules.goals("creation",stage)) {
+            if(goal.ability().equals(MonarchTechniques.CREATION_CONSTRUCT))cost+=MonarchMaterials.CONSTRUCT_IRON;
+            if(goal.ability().equals(MonarchTechniques.CREATION_WORKSHOP))cost+=MonarchMaterials.WORKSHOP_IRON;
+        }
+        return cost;
+    }
+    public static boolean spareConstructAfter(Kind cleared, int iron) {
+        int reserve=0;
+        for(var stage:Kind.values())if(stage.compareTo(cleared)>0)reserve+=creationIron(stage);
+        return iron>=reserve+MonarchMaterials.CONSTRUCT_IRON;
+    }
     public static boolean injured(double health, double maximum) {
         return Double.isFinite(health) && Double.isFinite(maximum) && maximum > 0
                 && health > 0 && health < maximum * .8;

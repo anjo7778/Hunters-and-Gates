@@ -75,6 +75,24 @@ def verify_inter_action_native_format(result,prior,before):
             'A removed leading sentinel requires the exact observed original serializer transaction; no raw skill rewrite/grant')
     return True
 
+def verify_slip(result,frame,origin,actual):
+    draw=result.get('paid_evasion_draw')
+    require(isinstance(draw,dict) and draw==frame.get('paid_evasion_draw')
+            and type(draw.get('body')) is int and type(frame.get('client_body')) is int
+            and draw['body']==frame['client_body'],'Original same-frame local evasion pose required')
+    require(all(type(draw.get(k)) in (int,float) and math.isfinite(draw[k]) for k in ('age','lean','x','z')),
+            'Missing or nonfinite paid evasion draw')
+    age=draw['age']
+    require(0<=age<6 and 0<abs(draw['lean'])<=.225
+            and abs(draw['lean']+.225*math.cos(age*.76)*(1-age/6))<1e-6,
+            'Slip must match the actual six-tick lean curve')
+    dx,dz=actual['x']-origin['x'],actual['z']-origin['z']
+    length=math.hypot(dx,dz)
+    require(length>0 and abs(math.hypot(draw['x'],draw['z'])-1)<1e-5
+            and draw['x']*dx+draw['z']*dz>.999*length,
+            'Rendered slip must follow the original paid horizontal movement')
+
+
 def verify_aerial(result,owner):
     """Immutable original observations only. Synthetic controls cannot qualify gameplay."""
     def number(value):return type(value) in (int,float) and math.isfinite(value)
@@ -96,6 +114,7 @@ def verify_aerial(result,owner):
     require(arrow['native_tick']<=moved['nativeTick']<=arrow['native_tick']+8,'Actual bounded native arrow/movement chronology required')
     origin,destination,actual=(vector(moved[k]) for k in ('origin','destination','positionAfter'))
     require(origin['y']==destination['y'] and .0025<distance(origin,actual)<=64 and distance(destination,actual)<.0001,'Original native evasion must complete only horizontal movement inside its unchanged reach')
+    verify_slip(result,frame,origin,actual)
     initial,final=(moved[k] for k in ('motionBefore','motionAfter'))
     for sample in (initial,final):
         vector(sample['velocity'])

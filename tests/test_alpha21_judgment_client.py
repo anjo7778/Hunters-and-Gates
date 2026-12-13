@@ -26,6 +26,22 @@ class ClientReceipts(unittest.TestCase):
         self.result = dict(client_mastery_hits=hits, receipts=[dict(event=fresh())],
                            second_encounter=dict(hits[-1]), second_encounter_receipt=hits[-1]["event"])
 
+    def test_same_frame_slip(self):
+        draw = dict(body=81, age=0, lean=-.225, x=.6, z=.8)
+        def verify(pose, body=81, recorded=None):
+            client.verify_slip(dict(paid_evasion_draw=pose),
+                               dict(client_body=body, paid_evasion_draw=pose if recorded is None else recorded),
+                               dict(x=12,z=-1), dict(x=15,z=3))
+        verify(draw)
+        with self.assertRaises(ValueError):
+            verify(draw, body=82)
+        with self.assertRaises(ValueError):
+            verify(draw, recorded=dict(draw, age=1))
+        for key, value in [('age',6),('age',-1),('lean',0),('lean',.225),('x',3),('z',-.8),
+                           ('age',True),('x',float('nan')),('lean',float('inf'))]:
+            with self.subTest(field=key,value=value),self.assertRaises(ValueError):
+                verify(dict(draw, **{key:value}))
+
     def test_paid_practice(self):
         ticks = [70, 180, 290, 920, 1030, 1140, 1770, 1880]
         prior, original = fresh(), fresh()

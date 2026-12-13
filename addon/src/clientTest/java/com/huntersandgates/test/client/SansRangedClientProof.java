@@ -62,6 +62,7 @@ public final class SansRangedClientProof {
     private Step current;
     private long stepStarted;
     private int ticks,frames,holdStarted;
+    private com.huntersandgates.families.sans.client.SoulEvasionClient.Draw priorSlip;
     private long actualFrameStarted,lastActualFramePost;
     private final List<Map<String,Object>> actualFrameTimings=new ArrayList<>();
     private int menuRequestedAt,menuRequests;
@@ -840,12 +841,6 @@ public final class SansRangedClientProof {
         });
         waitFor("actual paid airborne client frame",()->{
             if(captures.containsKey("aerial-dodge")){
-                var draw=com.huntersandgates.families.sans.client.SoulEvasionClient.lastDraw();
-                var delta=aerialMovement.positionAfter().subtract(aerialMovement.origin()).multiply(1,0,1).normalize();
-                require(draw!=null&&draw.body()==mc.player.getId()&&draw.age()>=0&&draw.age()<6
-                        &&Float.isFinite(draw.lean())&&Math.abs(draw.lean())>0&&Math.abs(draw.lean())<=.225f
-                        &&draw.x()*delta.x+draw.z()*delta.z>.999,"Actual rendered slip must follow the original paid movement");
-                evidence.put("paid_evasion_draw",draw);
                 watchAerialFrames=false;return true;
             }
             require(pendingCaptures.contains("aerial-dodge")||!mc.player.onGround(),
@@ -978,7 +973,7 @@ public final class SansRangedClientProof {
         hudDraw=new HudDraw(p.owner(),p.session(),p.nativeTick(),b.x(),b.y(),b.width(),b.height(),p.blasters(),
                 p.blasterLimit(),p.bones(),p.boneLimit(),p.activity(),h.autoHide(),h.scale(),h.opacity());
     }
-    private void beginFrame(RenderFrameEvent.Pre event){actualFrameStarted=System.nanoTime();hudDraw=null;lastRenderedHud=null;}
+    private void beginFrame(RenderFrameEvent.Pre event){actualFrameStarted=System.nanoTime();priorSlip=com.huntersandgates.families.sans.client.SoulEvasionClient.lastDraw();hudDraw=null;lastRenderedHud=null;}
     private void render(RenderFrameEvent.Post event){
         if(finished)return;frames++;long actualPost=System.nanoTime();
         if(watchGasterFrames&&actualFrameStarted>0&&lastActualFramePost>0&&actualFrameTimings.size()<64){
@@ -998,12 +993,20 @@ public final class SansRangedClientProof {
                 }
             }
             var moved=aerialMovement;
-            if(watchAerialFrames&&moved!=null&&!captures.containsKey("aerial-dodge")&&!pendingCaptures.contains("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
+            var slip=com.huntersandgates.families.sans.client.SoulEvasionClient.lastDraw();
+            if(watchAerialFrames&&moved!=null&&slip!=null&&slip!=priorSlip&&!captures.containsKey("aerial-dodge")&&!pendingCaptures.contains("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
                     &&mc.player.getY()>aerialGroundY+.05&&mc.player.position().subtract(moved.positionAfter()).horizontalDistanceSqr()<.01
                     &&mc.screen==null&&mc.getOverlay()==null){
                 require(mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK&&!mc.player.isNoGravity()&&!mc.player.noPhysics&&!mc.player.getAbilities().flying&&!mc.player.isInvulnerable(),
                         "Actual unhindered native aerial client must render without gravity/physics changes");
-                var metadata=new LinkedHashMap<String,Object>();metadata.put("actual_movement",moved);metadata.put("original_arrow_uuid",aerialArrow);
+                var draw=slip;
+                var delta=aerialMovement.positionAfter().subtract(aerialMovement.origin()).multiply(1,0,1).normalize();
+                require(draw!=null&&draw.body()==mc.player.getId()&&draw.age()>=0&&draw.age()<6
+                        &&Float.isFinite(draw.lean())&&Math.abs(draw.lean())>0&&Math.abs(draw.lean())<=.225f
+                        &&draw.x()*delta.x+draw.z()*delta.z>.999,"Actual rendered slip must follow the original paid movement");
+                evidence.put("paid_evasion_draw",draw);
+                var metadata=new LinkedHashMap<String,Object>();metadata.put("actual_movement",moved);
+                metadata.put("paid_evasion_draw",draw);metadata.put("client_body",mc.player.getId());metadata.put("original_arrow_uuid",aerialArrow);
                 metadata.put("actual_client_position",mc.player.position());metadata.put("actual_client_velocity",mc.player.getDeltaMovement());metadata.put("actual_client_on_ground",mc.player.onGround());
                 metadata.put("actual_client_gravity",mc.player.getGravity());metadata.put("actual_client_no_gravity",mc.player.isNoGravity());metadata.put("actual_client_no_physics",mc.player.noPhysics);metadata.put("actual_client_flying",mc.player.getAbilities().flying);
                 metadata.put("actual_client_invulnerable",mc.player.isInvulnerable());

@@ -682,23 +682,23 @@ public final class RenderedAlpha1SettlementSmoke {
     }
 
     private void visit(String label,java.util.function.Supplier<InfrastructurePlan.Facility> facility) {
-        // Prepare the single counted request before waiting for the matching client
-        // column. The workshop is seven chunks east and four north of the shop.
-        // Keep both checks inside the same step, with no extra observation move.
+        // A server column request cannot make a remote chunk visible to
+        // the client. Use the one observation move only after checking real
+        // server footing, then require both sides within the same step budget.
         class Landing implements BooleanSupplier {
-            CompletableFuture<Boolean> prepared;
+            CompletableFuture<Boolean> moved;
             int nextReport;
             @Override public boolean getAsBoolean() {
                 var destination=facility.get();
                 if(destination.kind()!=FacilityKind.WORKSHOP)return true;
                 if(!joined())return false;
-                if(prepared==null){
+                var feet=destination.entrance();
+                if(moved==null){
                     var server=mc.getSingleplayerServer();
-                    prepared=server.submit(()->{
+                    moved=server.submit(()->{
                         var player=server.getPlayerList().getPlayer(playerId);
                         check(player!=null&&player.isAlive(),"No live observer for workshop preparation");
-                        var feet=destination.entrance();
-                        requestColumn(player,feet);
+                        relocate(player,feet,destination.facing().getOpposite().toYRot(),label);
                         var level=player.serverLevel();
                         LOG.info("Workshop server landing at {} floor={} feet={} head={} ready={} view={}",
                                 feet,level.getBlockState(feet.below()),level.getBlockState(feet),
@@ -708,35 +708,30 @@ public final class RenderedAlpha1SettlementSmoke {
                     });
                     return false;
                 }
-                if(!prepared.isDone()||!prepared.join())return false;
-                if(observedLanding(destination))return true;
-                if(ticks>=nextReport){
-                    nextReport=ticks+200;
-                    var feet=destination.entrance();
-                    boolean loaded=mc.level.hasChunkAt(feet);
-                    LOG.info("Workshop client landing at {} from {} loaded={} floor={} feet={} head={}",
-                            feet,mc.player.blockPosition(),loaded,loaded?mc.level.getBlockState(feet.below()):null,
-                            loaded?mc.level.getBlockState(feet):null,loaded?mc.level.getBlockState(feet.above()):null);
+                if(!moved.isDone()||!moved.join())return false;
+                if(mc.player.blockPosition().equals(feet)&&observedLanding(destination))return true;
+                if(mc.player.tickCount>=nextReport){
+                    nextReport=mc.player.tickCount+100;
+                    LOG.info("Workshop client landing at {} from {} floor={} feet={} head={}",feet,mc.player.blockPosition(),
+                            mc.level.getBlockState(feet.below()),mc.level.getBlockState(feet),mc.level.getBlockState(feet.above()));
                 }
                 return false;
             }
         }
         serverAwait("relocate observation to "+label,new Landing(),p->{
             var destination=facility.get();
-            if(destination.kind()==FacilityKind.WORKSHOP){
-                if(!p.serverLevel().hasChunkAt(destination.entrance())
-                        ||!InfrastructureServer.isReady(p.serverLevel(),destination.id()))return false;
-                relocatePrepared(p,destination.entrance(),destination.facing().getOpposite().toYRot(),label);
-            }else relocate(p,destination.entrance(),destination.facing().getOpposite().toYRot(),label);
+            if(destination.kind()==FacilityKind.WORKSHOP)
+                return p.blockPosition().equals(destination.entrance())
+                        &&p.serverLevel().hasChunkAt(destination.entrance())
+                        &&InfrastructureServer.isReady(p.serverLevel(),destination.id());
+            relocate(p,destination.entrance(),destination.facing().getOpposite().toYRot(),label);
             return true;
         });
         serverAwait(label+" genuine service ready",p->ready(p,facility.get()));
         waitFor(label+" client synchronized",()->clientBlockReady(facility.get().terminal(),"minecraft:lectern"));
     }
-    // The seed-9 workshop entrance is already within the shop's render radius.
-    // A synchronous server chunk request alone cannot establish client footing.
-    // Wait inside the existing relocation deadline. Distant hubs must still
-    // stream normally from their own observation positions.
+    // ClientChunkCache can report a loaded placeholder with void air.
+    // Require actual floor support, clearance and dry footing after streaming.
     private boolean observedLanding(InfrastructurePlan.Facility destination) {
         if(destination.kind()!=FacilityKind.WORKSHOP)return true;
         var feet=destination.entrance();

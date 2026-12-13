@@ -415,7 +415,7 @@ def alpha1RunId = UUID.randomUUID().toString()
 def associationRun = providers.gradleProperty('associationRun').getOrElse(alpha1RunId)
 def associationPhase = providers.gradleProperty('associationPhase').getOrElse('first')
 if (!(associationRun ==~ /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)
-        || !(associationPhase in ['first','reopen','eye','practice','rotation','scaling','scaled-reopen']))
+        || !(associationPhase in ['first','reopen','eye','practice','rotation','scaling','scaled-reopen','titan']))
     throw new GradleException('Expected a disposable Association UUID and first, reopen or eye.')
 def associationDirectory = "alpha2-association/${associationRun}"
 def associationOwner = UUID.nameUUIDFromBytes(("HG-Association-" + associationRun).getBytes('UTF-8')).toString()
@@ -1300,27 +1300,28 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
                     !Arrays.equals(original.bytes,release.bytes) ||
                     first.release_sha256!=MessageDigest.getInstance('SHA-256').digest(target.bytes).encodeHex().toString())
                 throw new GradleException('Reopen requires the original successful marked world and identical source.')
-            if (associationPhase in ['eye','practice','rotation','scaling','scaled-reopen']) {
+            if (associationPhase in ['eye','practice','rotation','scaling','scaled-reopen','titan']) {
                 def reopened = new groovy.json.JsonSlurper().parse(new File(directory,'reopen.json'))
                 if (reopened.status!='passed' || reopened.run!=associationRun || reopened.stage!='reopen' ||
                         reopened.owner!=associationOwner || reopened.source!=first.source || reopened.receipt!=first.receipt ||
                         reopened.release_sha256!=first.release_sha256 || reopened.earned_mastery!='INTERMEDIATE' ||
                         reopened.eye_learning_allowed!=true || reopened.pid==first.pid)
                     throw new GradleException('Eye requires the original paid Intermediate result after restart.')
-                if (associationPhase in ['practice','rotation','scaling','scaled-reopen']) {
+                if (associationPhase in ['practice','rotation','scaling','scaled-reopen','titan']) {
                     def eye = new groovy.json.JsonSlurper().parse(new File(directory,'eye.json'))
                     if (eye.status!='passed' || eye.run!=associationRun || eye.stage!='eye' ||
                             eye.owner!=associationOwner || eye.source!=first.source || eye.receipt!=first.receipt ||
                             eye.release_sha256!=first.release_sha256 || eye.repeat_blocked!=true ||
                             eye.samples!=2 || eye.paid<=0 || eye.pid in [first.pid,reopened.pid])
                         throw new GradleException('Additional checks require the same paid Eye and the stopped third process.')
-                    if(associationPhase=='rotation'){
+                    if(associationPhase in ['rotation','titan']){
                         def prior=new groovy.json.JsonSlurper().parse(new File(directory,'practice.json'))
                         if(prior.run!=associationRun || prior.owner!=associationOwner || prior.source!=first.source ||
                                 prior.receipt!=first.receipt || prior.status!='passed' || prior.stage!='practice' ||
                                 prior.practice?.size()!=8 || prior.practice.last().tier!='ADVANCED' ||
-                                prior.pid in [first.pid,reopened.pid,eye.pid] || new File(directory,'scaling.json').exists())
-                            throw new GradleException('Expert rotation needs the stopped, earned Advanced world without controlled stats.')
+                                prior.pid in [first.pid,reopened.pid,eye.pid] || new File(directory,'scaling.json').exists() ||
+                                new File(directory,'titan.json').exists() || new File(directory,'rotation.json').exists())
+                            throw new GradleException('The next check needs the stopped, earned Advanced world without controlled stats.')
                     }
                     if(associationPhase=='scaled-reopen'){
                         def probe=new groovy.json.JsonSlurper().parse(new File(directory,'scaling.json'))

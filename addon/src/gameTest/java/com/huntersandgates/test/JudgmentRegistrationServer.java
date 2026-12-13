@@ -61,7 +61,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye","practice","rotation","scaling","scaled-reopen").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye","practice","rotation","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -517,7 +517,7 @@ public final class JudgmentRegistrationServer {
                 HunterEvaluationManager.handleAction(p,session.getUUID("Id"),HunterEvaluationRules.Action.ACKNOWLEDGE);
             }
         }
-        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen"))return scaling(p)&&finish(server);
+        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen")||PHASE.equals("titan"))return scaling(p)&&finish(server);
         var vars=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         report.put("rank",vars.HunterRank);report.put("level",vars.Level);report.put("job",vars.JOB);
         report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
@@ -624,13 +624,18 @@ public final class JudgmentRegistrationServer {
     private static final RangedPreferences.Gaster HIGH=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,
             RangedPreferences.Firing.VOLLEY,RangedPreferences.BlasterType.STANDARD,2,.25,
             RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW);
+    private static final RangedPreferences.Gaster HIGH_TITAN=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,
+            RangedPreferences.Firing.VOLLEY,RangedPreferences.BlasterType.TITAN,1,.25,
+            RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW);
     private static boolean scaling(ServerPlayer p){
+        boolean titan=PHASE.equals("titan");
+        var selection=titan?HIGH_TITAN:HIGH;
         var state=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
         report.put("controlled_stat_fixture",true);
         require(p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL
                 &&JudgmentAwakening.awakened(p)&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
-                &&PowerProgression.earned(p,"sans")==PowerMastery.INTERMEDIATE,"Original paid Intermediate owner");
+                &&PowerProgression.earned(p,"sans")==(titan?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE),"Original paid stage before controlled input");
         if(age<45||RangedPlayerSessions.ready(p).filter(session->session.current(p)).isEmpty())return false;
         var original=RangedPreferencesStore.read(p).preferences().orElseThrow();
         if(PHASE.equals("scaled-reopen")){
@@ -645,7 +650,7 @@ public final class JudgmentRegistrationServer {
             // Starting values only, before any damage or input. No further resource write.
             state.Intelligence=16_000_000;state.Mana=1_000_000;state.MP=1_000_000;
             state.syncPlayerVariables(p);
-            var next=new RangedPreferences(original.revision(),HIGH,original.bones(),original.gravity(),original.utility(),
+            var next=new RangedPreferences(original.revision(),selection,original.bones(),original.gravity(),original.utility(),
                     original.authority(),original.spending(),100,false);
             require(RangedPreferencesStore.update(p,original.revision(),next).status()==RangedPreferencesStore.Status.SAVED,
                     "Save through the original preference owner");
@@ -656,7 +661,7 @@ public final class JudgmentRegistrationServer {
             report.put("original_amounts",originalAmounts);report.put("applied_amounts",appliedAmounts);
             return false;
         }
-        require(original.gaster().equals(HIGH),"Stable manual output");
+        require(original.gaster().equals(selection),"Stable manual output");
         if(target==null){
             if(age-(int)report.get("prepared_tick")<25||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return false;
             require(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty(),"Original unarmed selection");
@@ -690,9 +695,9 @@ public final class JudgmentRegistrationServer {
         }
         if(age-contactStart<55)return false;
         watch.close();report.put("before_hp",health);report.put("after_hp",target.getHealth());
-        require(casts.size()==1&&originalAmounts.equals(List.of(2624f))&&appliedAmounts.size()==1
+        require(casts.size()==1&&originalAmounts.equals(List.of(titan?3280f:2624f))&&appliedAmounts.size()==1
                 &&Float.isFinite(appliedAmounts.getFirst())&&appliedAmounts.getFirst()>0&&target.getHealth()<health,
-                "Two Standard hits must share one native event at 25% selected INT, observed "+originalAmounts+" -> "+appliedAmounts);
+                "Selected volley must produce exactly one native event at 25% selected INT, observed "+originalAmounts+" -> "+appliedAmounts);
         return true;
     }
     private static final List<FamilyExecution.PaidDamage> contacts=new ArrayList<>();
@@ -815,7 +820,7 @@ public final class JudgmentRegistrationServer {
         // and stalled waiting for native chunk work. Allow the server's normal
         // halt(false) path to flush after this tick. The external verifier needs
         // the completed shutdown, actual player and policy files and next JVM.
-        if(PHASE.equals("rotation")||PHASE.equals("scaling")||PHASE.equals("scaled-reopen"))return true;
+        if(PHASE.equals("rotation")||PHASE.equals("scaling")||PHASE.equals("scaled-reopen")||PHASE.equals("titan"))return true;
         server.saveEverything(true,true,true);
         net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
         return true;

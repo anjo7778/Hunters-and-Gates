@@ -124,6 +124,12 @@ class ClientReceipts(unittest.TestCase):
                    original_amounts=[2624], applied_amounts=[2200], before_hp=100, after_hp=0, cooldown=45,
                    mana_before=10000, mana_after=7000, paid=3000, age=125, cast_tick=73)
         association.check_scaling(row)
+        single = dict(row,original_amounts=[3280])
+        association.check_scaling(single,titan=True)
+        with self.assertRaises(ValueError):
+            association.check_scaling(single)
+        with self.assertRaises(ValueError):
+            association.check_scaling(row,titan=True)
         for key, value in [("repeat_blocked",False), ("intelligence",4_000_000), ("selected_fraction",1),
                            ("original_amounts",[2048]), ("original_amounts",[1312,1312]), ("applied_amounts",[]),
                            ("applied_amounts",[float("inf")]), ("after_hp",100), ("mana_after",10000),

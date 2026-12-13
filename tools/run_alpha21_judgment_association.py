@@ -374,10 +374,10 @@ def verify_rotation(dest,expected,run):
         json.dump(result, out, indent=2)
 
 
-def check_scaling(row):
+def check_scaling(row, *, titan=False):
     require(row["controlled_stat_fixture"] is True and row["repeat_blocked"] is True
             and row["intelligence"] == 16_000_000 and row["selected_fraction"] == .25
-            and row["original_amounts"] == [2624] and len(row["applied_amounts"]) == 1
+            and row["original_amounts"] == [3280 if titan else 2624] and len(row["applied_amounts"]) == 1
             and type(row["applied_amounts"][0]) in (int, float) and math.isfinite(row["applied_amounts"][0])
             and row["applied_amounts"][0] > 0 and row["before_hp"] > row["after_hp"] >= 0
             and type(row["cooldown"]) is int and row["cooldown"] > 0
@@ -453,6 +453,32 @@ def verify_paid_cycles(row):
         previous = hit["tick"]
 
 
+def verify_titan(dest, expected, run):
+    baseline = read(dest / "practice-evidence.json")
+    require(baseline["source"] == expected and baseline["run"] == run and baseline["mastery"] == "ADVANCED"
+            and len(set(baseline["processes"])) == 4
+            and all(digest(dest / k) == v for k,v in baseline["sha256"].items()), "prior Advanced world changed")
+    original = read(dest / "practice.json")
+    row = read(dest / "titan.json")
+    require(row["status"] == "passed" and row["stage"] == "titan" and row["source"] == expected
+            and row["run"] == run and type(row["pid"]) is int and row["pid"] > 0 and row["pid"] not in baseline["processes"]
+            and all(row[k] == original[k] for k in ("receipt","owner","release_sha256")), "fifth Titan process")
+    check_scaling(row, titan=True)
+    player = read_nbt(dest / "titan-player.dat", limit=8 * 1024 * 1024)
+    z = tag(player, "neoforge:attachments", 10)
+    require(ident(player, "UUID") == row["owner"] and tag(player, "playerGameType", 3) == 0
+            and tag(tag(z, "sololeveling:player_variables", 10), "Intelligence", 6) == 16_000_000
+            and ident(tag(z, "huntersgates:judgment_initial", 10), "receipt") == row["receipt"], "Titan owner and stats")
+    data = tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10)
+    g = tag(tag(data, "huntersgates_sans_ranged_preferences", 10), "gaster", 10)
+    require(tag(g,"output",6) == .25 and tag(g,"quantity",3) == 1 and tag(g,"type",8) == "titan"
+            and tag(g,"firing",8) == "volley", "saved Titan output")
+    with (dest / "titan-evidence.json").open("x", encoding="utf8") as out:
+        json.dump(dict(source=expected, run=run, processes=baseline["processes"]+[row["pid"]],
+                       controlled_stat_fixture=True, natural_campaign_verified=False,
+                       sha256={p.name: digest(p) for p in sorted(dest.iterdir())}),out,indent=2)
+
+
 def verify_scaling(dest, expected, run):
     original = read(dest / "evidence.json")
     require(all(digest(dest / k) == v for k,v in original["sha256"].items()), "original checks changed")
@@ -510,9 +536,12 @@ def main():
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
     parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
     parser.add_argument("--rotation", action="store_true", help="Earn Expert following the stopped practice world.")
+    parser.add_argument("--titan", action="store_true", help="Controlled Titan output only after earning Advanced.")
     parser.add_argument("--scaling", action="store_true",
                         help="Controlled high-stat fixture after the original three dedicated checks, never a campaign.")
     args = parser.parse_args()
+    require(not args.titan or not (args.scaling or args.rotation or args.practice or args.retain_client_input),
+            "Keep Titan stats out of progression and Standard replay")
     require(not args.scaling or not (args.rotation or args.practice or args.retain_client_input), "Keep controlled stats isolated")
     expected = args.source
     check_tree(expected)
@@ -523,6 +552,8 @@ def main():
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     phases = ("first", "reopen", "eye") + (("practice","rotation") if args.rotation else ("practice",) if args.practice else ())
+    if args.titan:
+        phases += ("practice", "titan")
     if args.scaling:
         phases += ("scaling", "scaled-reopen")
     for phase in phases:
@@ -543,7 +574,7 @@ def main():
                 stderr=sp.STDOUT,
             )
         require(result.returncode == 0, "Native process failed during " + phase)
-        if phase in ("rotation", "scaling", "scaled-reopen"):
+        if phase in ("rotation", "scaling", "scaled-reopen", "titan"):
             verify_clean_shutdown((dest / (phase + ".log")).read_text(encoding="utf8", errors="replace"))
         record = phase + ".json"
         capture(world / record, dest / record)
@@ -580,6 +611,8 @@ def main():
             verify_practice(dest, expected, run)
         elif phase == "rotation":
             verify_rotation(dest,expected,run)
+        elif phase == "titan":
+            verify_titan(dest, expected, run)
         elif phase == "scaled-reopen":
             verify_scaling(dest, expected, run)
 

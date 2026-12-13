@@ -682,8 +682,52 @@ public final class RenderedAlpha1SettlementSmoke {
     }
 
     private void visit(String label,java.util.function.Supplier<InfrastructurePlan.Facility> facility) {
-        serverAwait("relocate observation to "+label,()->observedLanding(facility.get()),p->{
-            relocate(p,facility.get().entrance(),facility.get().facing().getOpposite().toYRot(),label);
+        // Prepare the single counted request before waiting for the matching client
+        // column. The workshop is seven chunks east and four north of the shop.
+        // Keep both checks inside the same step, with no extra observation move.
+        class Landing implements BooleanSupplier {
+            CompletableFuture<Boolean> prepared;
+            int nextReport;
+            @Override public boolean getAsBoolean() {
+                var destination=facility.get();
+                if(destination.kind()!=FacilityKind.WORKSHOP)return true;
+                if(!joined())return false;
+                if(prepared==null){
+                    var server=mc.getSingleplayerServer();
+                    prepared=server.submit(()->{
+                        var player=server.getPlayerList().getPlayer(playerId);
+                        check(player!=null&&player.isAlive(),"No live observer for workshop preparation");
+                        var feet=destination.entrance();
+                        requestColumn(player,feet);
+                        var level=player.serverLevel();
+                        LOG.info("Workshop server landing at {} floor={} feet={} head={} ready={} view={}",
+                                feet,level.getBlockState(feet.below()),level.getBlockState(feet),
+                                level.getBlockState(feet.above()),InfrastructureServer.isReady(level,destination.id()),
+                                server.getPlayerList().getViewDistance());
+                        return true;
+                    });
+                    return false;
+                }
+                if(!prepared.isDone()||!prepared.join())return false;
+                if(observedLanding(destination))return true;
+                if(ticks>=nextReport){
+                    nextReport=ticks+200;
+                    var feet=destination.entrance();
+                    boolean loaded=mc.level.hasChunkAt(feet);
+                    LOG.info("Workshop client landing at {} from {} loaded={} floor={} feet={} head={}",
+                            feet,mc.player.blockPosition(),loaded,loaded?mc.level.getBlockState(feet.below()):null,
+                            loaded?mc.level.getBlockState(feet):null,loaded?mc.level.getBlockState(feet.above()):null);
+                }
+                return false;
+            }
+        }
+        serverAwait("relocate observation to "+label,new Landing(),p->{
+            var destination=facility.get();
+            if(destination.kind()==FacilityKind.WORKSHOP){
+                if(!p.serverLevel().hasChunkAt(destination.entrance())
+                        ||!InfrastructureServer.isReady(p.serverLevel(),destination.id()))return false;
+                relocatePrepared(p,destination.entrance(),destination.facing().getOpposite().toYRot(),label);
+            }else relocate(p,destination.entrance(),destination.facing().getOpposite().toYRot(),label);
             return true;
         });
         serverAwait(label+" genuine service ready",p->ready(p,facility.get()));
@@ -717,10 +761,19 @@ public final class RenderedAlpha1SettlementSmoke {
         waitFor(label,new Walk());
         serverAwait(label+" authoritative position",p->{if(p.position().distanceToSqr(Vec3.atBottomCenterOf(target.get()))>1)return false;observation=p.position();return true;});
     }
+    private void requestColumn(ServerPlayer player,BlockPos at) {
+        check(chunkRequests==relocations&&++chunkRequests<=MAX_CHUNK_REQUESTS,"Duplicate observation request");
+        player.serverLevel().getChunkAt(at);
+    }
     private void relocate(ServerPlayer player,BlockPos at,float yaw,String reason) {
+        requestColumn(player,at);
+        relocatePrepared(player,at,yaw,reason);
+    }
+    private void relocatePrepared(ServerPlayer player,BlockPos at,float yaw,String reason) {
         Alpha1NaturalJourneyObservation.recordFixtureInput(player,"Rendered component observation relocation to "+at.toShortString()+" for "+reason+"; natural exploration is not claimed.");
-        check(++relocations<=MAX_RELOCATIONS&&++chunkRequests<=MAX_CHUNK_REQUESTS,"Bounded observation budget exceeded");
-        var level=player.serverLevel();level.getChunkAt(at);
+        check(++relocations<=MAX_RELOCATIONS&&chunkRequests==relocations,"Bounded observation budget exceeded");
+        var level=player.serverLevel();
+        check(level.hasChunkAt(at),"Prepared observation column unloaded at "+at);
         check(level.getBlockState(at.below()).isFaceSturdy(level,at.below(),Direction.UP)
                 &&level.getBlockState(at).getCollisionShape(level,at).isEmpty()&&level.getBlockState(at.above()).getCollisionShape(level,at.above()).isEmpty()
                 &&level.getFluidState(at).isEmpty()&&level.getFluidState(at.above()).isEmpty(),"No genuine safe observation floor at "+at);

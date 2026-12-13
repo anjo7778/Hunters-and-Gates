@@ -1,5 +1,6 @@
 from copy import deepcopy
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -445,7 +446,13 @@ class SocietyEvidenceTests(unittest.TestCase):
         saved = extract.read_bytes()
         receipt = json.loads(saved)
         self.assertEqual(receipt["original_log_bytes"], original.stat().st_size)
-        self.assertEqual(receipt["marker_text"], marker.decode().split("[native] ", 1)[1])
+        # read_markers canonicalizes CRLF to LF. The original bytes still have to match exactly.
+        with original.open("rb") as stream:
+            self.assertEqual(receipt["original_log_sha256"], hashlib.file_digest(stream, "sha256").hexdigest())
+        expected = marker.decode().split("[native] ", 1)[1]
+        self.assertTrue(expected.endswith("\n"))
+        self.assertEqual(receipt["marker_text"], expected.removesuffix("\r\n") + "\n"
+                         if expected.endswith("\r\n") else expected)
         self.assertEqual(release.verified_society_results(self.root)["civic"], 2)
         extract.write_text(json.dumps({**receipt, "original_log_sha256": "0" * 64}))
         with self.assertRaises(release.ReleaseError):

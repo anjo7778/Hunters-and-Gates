@@ -27,6 +27,21 @@ def _identity(info):
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
+def _same_source(path_info, handle_info):
+    """Compare like fields across Windows path and handle observations.
+
+    On Python 3.12 for Windows, lstat may expose creation as ctime while
+    fstat exposes change time. Both expose the same birth time. Compare
+    each original ctime separately across the scan, never discard it.
+    """
+    if not stat.S_ISREG(path_info.st_mode) or not stat.S_ISREG(handle_info.st_mode):
+        return False
+    if os.name == "nt" and hasattr(path_info, "st_birthtime_ns") and hasattr(handle_info, "st_birthtime_ns"):
+        return (path_info.st_ino != 0 and _identity(path_info)[:4] == _identity(handle_info)[:4]
+                and path_info.st_birthtime_ns == handle_info.st_birthtime_ns)
+    return _identity(path_info) == _identity(handle_info)
+
+
 def read_markers(path: Path, markers: tuple[str, ...]) -> NativeMarkers:
     """Read all original bytes once; never admit a prefix or a dropped marker.
 
@@ -47,7 +62,7 @@ def read_markers(path: Path, markers: tuple[str, ...]) -> NativeMarkers:
     records = []
     with path.open("rb") as stream:
         before = os.fstat(stream.fileno())
-        if _identity(first) != _identity(before) or not stat.S_ISREG(before.st_mode):
+        if not _same_source(first, before):
             raise ValueError("Native benchmark log changed before scanning")
         while True:
             line = stream.readline(min(LINE_BYTES + 1, SCAN_BYTES - total + 1))
@@ -71,7 +86,9 @@ def read_markers(path: Path, markers: tuple[str, ...]) -> NativeMarkers:
                 raise ValueError("Oversized native benchmark payload")
             records.append((marker + payload).decode("utf-8", errors="strict") + "\n")
         after = os.fstat(stream.fileno())
+    last = path.lstat()
     if (total != before.st_size or _identity(before) != _identity(after)
-            or _identity(after) != _identity(path.lstat())):
+            or _identity(first) != _identity(last) or not _same_source(last, after)
+            or getattr(first, "st_birthtime_ns", None) != getattr(last, "st_birthtime_ns", None)):
         raise ValueError("Native benchmark log changed during scanning")
     return NativeMarkers("".join(records), total, digest.hexdigest())

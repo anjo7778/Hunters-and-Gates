@@ -66,6 +66,38 @@ class NativeBenchmarkLogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.write(A.encode() + b"\xff\n")
 
+    def test_windows_handle_change_time_can_differ_from_path_creation(self):
+        from types import SimpleNamespace
+        import stat
+        def record(**change):
+            fields = dict(st_dev=3, st_ino=5, st_size=17, st_mtime_ns=100, st_ctime_ns=50,
+                          st_birthtime_ns=50, st_mode=stat.S_IFREG)
+            fields.update(change)
+            return SimpleNamespace(**fields)
+        with patch.object(evidence.os, "name", "nt"):
+            self.assertTrue(evidence._same_source(record(), record(st_ctime_ns=100)))
+            for field in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_birthtime_ns", "st_mode"):
+                self.assertFalse(evidence._same_source(record(), record(**{field: 0})))
+            self.assertFalse(evidence._same_source(record(st_ino=0), record(st_ino=0)))
+        with patch.object(evidence.os, "name", "posix"):
+            self.assertFalse(evidence._same_source(record(), record(st_ctime_ns=100)))
+
+    def test_log_changed_on_same_handle_or_path_during_scan_fails_closed(self):
+        from types import SimpleNamespace
+        self.path.write_bytes(b"unrelated\\n")
+        original = self.path.lstat()
+        for source in ("path", "handle"):
+            with self.subTest(source=source):
+                with self.path.open("rb") as stream:
+                    initial = original if source == "path" else evidence.os.fstat(stream.fileno())
+                changed = SimpleNamespace(**{name: getattr(initial, name) for name in dir(initial)
+                                             if name.startswith("st_")})
+                changed.st_ctime_ns += 1
+                target, method = (Path, "lstat") if source == "path" else (evidence.os, "fstat")
+                with patch.object(target, method, side_effect=[initial, changed]):
+                    with self.assertRaisesRegex(ValueError, "changed during"):
+                        evidence.read_markers(self.path, (A,))
+
     def test_unrelated_log_has_no_measurement(self):
         self.assertEqual(self.write(b"unrelated\n").text, "")
 

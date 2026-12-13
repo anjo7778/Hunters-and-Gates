@@ -65,7 +65,7 @@ final class RangedGatePlanning {
         boolean wide=stage.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal();
         var demands=runtime.manaDemands();
         for(int count=JudgmentGateLayout.ZONES;count>0;count--){
-            var layout=JudgmentGateLayout.plan(seen,skulls,rods,wide,count).orElse(null);
+            var layout=JudgmentGateLayout.barrage(seen,skulls,rods,wide,count).orElse(null);
             if(layout==null)return Optional.empty();
             var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),limits,RangedManaPlanner.Pool.UTILITY,
                     layout.weight(),0,1,emergency,demands,runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
@@ -76,23 +76,23 @@ final class RangedGatePlanning {
             }
             var kinds=layout.zones().stream().map(z->z.titan()?RangedBlasterGeometryPlan.Kind.TITAN:RangedBlasterGeometryPlan.Kind.STANDARD).toList();
             var ids=layout.zones().stream().map(JudgmentGateLayout.Zone::target).toList();
-            var geometry=RangedBlasterGeometryPlan.prepare(owner,observation,RangedPreferences.DEFAULT.gaster(),kinds,RANGE,ids,
-                    new RangedBlasterGeometryPlan.Placement(null,true)).plan().orElse(null);
+            var preset=RangedPreferences.DEFAULT.gaster();
+            if(ids.size()>1)preset=new RangedPreferences.Gaster(RangedPreferences.Formation.CIRCLE,preset.firing(),
+                    preset.type(),preset.quantity(),preset.outputFraction(),preset.targeting(),preset.persistence());
+            var fit=RangedBlasterGeometryPlan.prepare(owner,observation,preset,kinds,RANGE,ids,
+                    new RangedBlasterGeometryPlan.Placement(null,true));
+            var geometry=fit.plan().orElse(null);
+            if(geometry==null&&fit.denial()!=RangedBlasterGeometryPlan.Denial.WORK_BUDGET
+                    &&ids.stream().distinct().count()<ids.size()){
+                count=ids.size();continue;
+            }
             if(geometry==null||geometry.weightedPoints()!=layout.blasters())return Optional.empty();
             var bones=new ArrayList<RangedBoneProgram.Bone>();
             for(var n:geometry.nodes()){
                 var z=layout.zones().get(n.index());
-                var delta=n.committedAim().subtract(n.origin());
-                if(delta.lengthSqr()<1)return Optional.empty();
-                // Three diverging lanes per zone. All lock to the original
-                // direction before charge. There is no homing after payment.
-                for(int lane=-1;lane<=1;lane++){
-                    var kind=z.heavy()&&lane==0?RangedBoneProgram.Kind.HEAVY:RangedBoneProgram.Kind.STANDARD;
-                    var dir=delta.normalize().yRot(lane*.21f);
-                    int launch=z.fireTick()-10;
-                    bones.add(new RangedBoneProgram.Bone(bones.size(),n.index(),kind,RangedBoneProgram.Color.WHITE,
-                            n.originalTarget(),n.origin(),n.origin().add(dir.scale(8)),dir.scale(.85),launch,launch+18));
-                }
+                var target=observation.targets().stream().filter(t->t.id().equals(n.originalTarget())).findFirst().orElseThrow();
+                if(!JudgmentGateWave.append(bones,z,n.origin(),owner.position(),target.eye(),target.observedVelocity()))
+                    return Optional.empty();
             }
             if(bones.stream().mapToInt(b->b.kind().points).sum()!=layout.bones())return Optional.empty();
             var prepared=new Prepared(owner,runtime,geometry,layout,bones,resource);

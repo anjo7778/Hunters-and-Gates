@@ -227,7 +227,9 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         if(nodes.stream().anyMatch(node->position().distanceToSqr(node.origin())>128*128||position().distanceToSqr(node.end())>128*128)){discard();return;}
         entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes,volley.geometry().fullSize()).encode());
     }
-    record ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width){}
+    record ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width,RangedBoneProgram.Bone rod,int paidAge){
+        ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width){this(afterTicks,origin,end,width,null,0);}
+    }
     /** Actual paid preparation only. The cosmetic frame cannot issue this
      * observation and a caller-created source has no native effect lease. */
     List<ObservedCharge> observedCharges(net.minecraft.server.level.ServerPlayer observer){

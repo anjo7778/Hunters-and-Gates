@@ -55,6 +55,18 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
                     var up=right.cross(forward).normalize();
                     double r=n.kind().radius(frame.fullSize())*(.85+.15*Math.min(1,(n.age()+partial)/8.));
                     var center=n.origin().subtract(origin).subtract(forward.scale(.15));
+                    // Shutter arcs turn around the actual paid muzzle. Each
+                    // gate flashes independently just before its own pulse.
+                    double turn=(n.age()+partial)*.075;
+                    double flare=Math.max(0,1-Math.abs(n.charge()-n.age()-partial)/5.);
+                    for(int i=0;i<8;i++){
+                        double a=turn+i*Math.PI/4,b=a+.52;
+                        double outer=r*(1.12+.12*flare);
+                        var edge=right.scale(Math.cos(a)).add(up.scale(Math.sin(a)));
+                        var start=center.add(edge.scale(outer));
+                        var end=center.add(right.scale(outer*Math.cos(b))).add(up.scale(outer*Math.sin(b)));
+                        prism(pose,buffers,start,end,edge.scale(.038),forward.scale(.025),flare>.5?0xFFFFFFFF:0xDF59CCFF);
+                    }
                     var prev=center.add(right.scale(r));
                     for(int i=1;i<=16;i++){
                         double theta=i*Math.PI/8;

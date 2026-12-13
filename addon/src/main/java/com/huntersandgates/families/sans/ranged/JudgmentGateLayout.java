@@ -29,6 +29,23 @@ final class JudgmentGateLayout {
         int weight(){return zones.size()+blasters()+bones();}
     }
     private JudgmentGateLayout(){}
+
+    // Give distinct groups priority. Spare paid mouths can surround a
+    // concentrated threat, without duplicating a Titan or borrowing capacity.
+    static Optional<Layout> barrage(List<Contact> input,int skulls,int bones,boolean wide,int limit){
+        var first=plan(input,skulls,bones,wide,limit);
+        if(first.isEmpty())return first;
+        var base=first.get();
+        var mouths=new ArrayList<>(base.zones());
+        int spare=Math.min(limit-mouths.size(),Math.min(skulls-base.blasters(),(bones-base.bones())/3));
+        for(int i=0;i<spare;i++){
+            var seed=base.zones().get(i%base.zones().size());
+            var contact=input.stream().filter(c->c.id().equals(seed.target())).findFirst().orElseThrow();
+            if(seed.occupants()==1&&!contact.focused()&&!contact.threatening()&&contact.remaining()<20)break;
+            mouths.add(new Zone(seed.target(),seed.occupants(),false,false,mouths.size()));
+        }
+        return Optional.of(new Layout(mouths));
+    }
     static Optional<Layout> plan(List<Contact> input,int freeSkulls,int freeBones,boolean wide,int zoneLimit){
         if(input==null||input.size()>CANDIDATES||freeSkulls<1||freeBones<3||zoneLimit<1||zoneLimit>ZONES)return Optional.empty();
         var seen=new HashSet<UUID>();var candidates=new ArrayList<Contact>();Contact focus=null;

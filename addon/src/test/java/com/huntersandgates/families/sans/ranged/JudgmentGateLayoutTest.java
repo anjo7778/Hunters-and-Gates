@@ -1,12 +1,40 @@
 package com.huntersandgates.families.sans.ranged;
 
 import java.util.*;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JudgmentGateLayoutTest {
     JudgmentGateLayout.Contact mob(int number,double x,double hp,boolean threat,boolean focus){
         return new JudgmentGateLayout.Contact(new UUID(0,number),x,64,0,hp,threat,focus);
+    }
+    @Test void paidCrossfireGuessesCanMiss(){
+        var seen=List.of(mob(1,0,100,true,true),mob(2,20,300,true,false));
+        var layout=JudgmentGateLayout.barrage(seen,5,11,true,3).orElseThrow();
+        assertEquals(3,layout.zones().size());assertEquals(5,layout.blasters());assertEquals(11,layout.bones());
+        assertEquals(1,JudgmentGateLayout.barrage(seen,3,5,true,3).orElseThrow().zones().size());
+        assertEquals(1,JudgmentGateLayout.barrage(List.of(mob(3,0,5,false,false)),5,11,true,3).orElseThrow().zones().size());
+        var bones=new ArrayList<RangedBoneProgram.Bone>();
+        for(var zone:layout.zones()){
+            assertEquals(seen.getFirst().id(),zone.target());
+            assertTrue(JudgmentGateWave.append(bones,zone,new Vec3(0,2,5),Vec3.ZERO,new Vec3(0,1,10),new Vec3(.1,0,0)));
+        }
+        assertEquals(9,bones.size());
+        assertEquals(11,bones.stream().mapToInt(b->b.kind().points).sum());
+        for(int i=1;i<bones.size();i++)assertTrue(bones.get(i).fireTick()>bones.get(i-1).fireTick());
+        var exit=bones.get(1);
+        assertEquals(1.65,exit.aim().x,1e-6);
+        assertTrue(bones.get(2).aim().x<0);
+        assertTrue(JudgmentGateWave.forecast(exit,exit.fireTick()-5,exit.tipAt(exit.lastTick())).isEmpty());
+        var wall=exit.tipAt(exit.fireTick()+1);
+        var steps=JudgmentGateWave.forecast(exit,exit.fireTick()-2,wall);
+        assertEquals(2,steps.size());assertEquals(2,steps.getFirst().afterTicks());
+        assertEquals(wall,steps.getLast().to());
+        var path=JudgmentGateWave.forecast(exit,exit.fireTick()+2,exit.tipAt(exit.lastTick()));
+        assertEquals(4,path.size());
+        assertTrue(path.stream().anyMatch(step->step.intersects(new net.minecraft.world.phys.AABB(1.35,0,9.7,1.95,2,10.3))));
+        assertFalse(path.stream().anyMatch(step->step.intersects(new net.minecraft.world.phys.AABB(-1.95,0,9.7,-1.35,2,10.3))));
     }
     @Test void oneDurableBodyConcentrates(){
         var plan=JudgmentGateLayout.plan(List.of(mob(1,0,300,true,false)),8,64,true,3).orElseThrow();

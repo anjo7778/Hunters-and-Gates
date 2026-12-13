@@ -158,7 +158,12 @@ public final class RangedThreatObservation {
                 if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
                 if(threats.size()>=32)return deny(Denial.TOO_MANY);
                 var ray=RangedLoadedBeamTrace.clip(owner,charge.origin(),charge.end(),charge.width());if(ray.trace().isEmpty())return deny(Denial.WORK_BUDGET);
-                var clip=ray.trace().orElseThrow();threats.add(new RangedThreatTrajectory(source.getUUID(),List.of(new RangedThreatTrajectory.Segment(charge.afterTicks(),clip.start(),clip.end(),clip.width()))));observed=true;
+                var clip=ray.trace().orElseThrow();
+                var steps=charge.rod()==null
+                        ?List.of(new RangedThreatTrajectory.Segment(charge.afterTicks(),clip.start(),clip.end(),clip.width()))
+                        :JudgmentGateWave.forecast(charge.rod(),charge.paidAge(),clip.end());
+                if(steps.isEmpty())continue;
+                threats.add(new RangedThreatTrajectory(source.getUUID(),steps));observed=true;
             }
             if(observed)originals.add(new OriginalBeam(source,source.controllerAge()));
         }

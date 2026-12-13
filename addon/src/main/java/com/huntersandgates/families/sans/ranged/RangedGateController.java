@@ -52,6 +52,13 @@ public final class RangedGateController extends LeasedFamilyController implement
             int left=plan.gate().layout().zones().get(node.index()).fireTick()-age;
             if(left>0&&left<=4&&!spent.get(node.index()))out.add(new RangedGasterController.ObservedCharge(left,node.origin(),node.committedAim(),node.kind().beamWidth));
         }
+        var touched=contacts.get(observer);
+        for(var b:plan.gate().bones()){
+            if(ended.get(b.id())||age>=b.lastTick()||b.fireTick()>age+4
+                    ||touched!=null&&touched.get(JudgmentGateLayout.ZONES+b.id()))continue;
+            out.add(new RangedGasterController.ObservedCharge(Math.max(1,b.fireTick()-age),
+                    b.baseAt(age),b.tipAt(age+4),b.kind().radius*2,b,age));
+        }
         return out;
     }
     @Override protected void serverTick(FamilyExecution e,int ignored){

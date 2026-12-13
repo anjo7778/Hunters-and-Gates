@@ -2493,15 +2493,17 @@ public final class NativeSansRangedJourneyServer {
             double distance=offset.horizontalDistance();
             double lateral=Math.abs(offset.x*step.z-offset.z*step.x)/Math.max(.001,distance);
             boolean clear=target.isAlive()&&!target.isNoAi()&&target.getTarget()==p&&p.hasLineOfSight(target);
-            boolean closing=offset.x*step.x+offset.z*step.z<0;
-            aimedTicks=clear&&closing&&lateral<.015?aimedTicks+1:0;
+            // A live hostile can stand its ground before its first path update.
+            // A stationary target in sight is also a clear shot.
+            boolean steady=step.horizontalDistanceSqr()<1e-6||offset.x*step.x+offset.z*step.z<0;
+            aimedTicks=clear&&steady&&lateral<.015?aimedTicks+1:0;
             var frames=p.serverLevel().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p))
                     .stream().flatMap(s->s.frame().stream()).toList();
             starterBarrageTrace.add(Map.of("age",age,"position",here,"step",step,"health",target.getHealth(),
                     "lateral",lateral,"clear",clear,"aimed_ticks",aimedTicks,"frames",frames));
-            // Fire once at an approaching live target. A locked volley can
+            // Fire once at a clear live target. A locked volley can
             // legitimately miss a sidestep. Do not steer the AI or the bones.
-            if(barrageRequested||age<3||aimedTicks<3||distance>9||distance<3)return false;
+            if(barrageRequested||age<3||aimedTicks<3||distance>12||distance<3)return false;
             barrageRequested=true;report.put("starter_barrage_aim_age",age);return true;
         }
         private final Map<Integer,net.minecraft.world.item.ItemStack> originalInventory=new LinkedHashMap<>();

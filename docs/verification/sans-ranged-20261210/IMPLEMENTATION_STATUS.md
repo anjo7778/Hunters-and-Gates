@@ -2100,3 +2100,6 @@ Retain e5faa3f6e, where the unarmed payment was 57 and the native zombie moved o
 
 
 The e5faa3f6e Standard client received Gaster at world time 1433 then stopped at 1432 without an Epic Fight draw. Track the ranged gesture against the original body and expire it independently on client ticks. Preserve the ten-tick aiming duration, world teardown, native interruption, foreign animation protection, and two distinct drawn hand matrices. No effect on payment, server duration, leveling, other gestures or gameplay timing. The regression covers backward and forward time sync and stopped or reset bodies.
+
+
+The d3d455245 trace shows a live hostile targeting the owner in unobstructed sight 11 blocks away for 50+ ticks before its first lateral step. Requiring the target to approach within nine prevented even the first cast. Accept a steady line to this stationary active enemy as well as a direct approach, keeping the original spawn, actual autonomous AI, one volley, 70 ticks from spawn, exact payment, contact and Karma. No production change.

@@ -2482,6 +2482,28 @@ public final class NativeSansRangedJourneyServer {
         }
         private final List<String> additionalStarters=List.of("bone_barrage","sans_soul_grip","shortcut");
         private int starterIndex=-1,starterAt,starterPaid;
+        private final List<Map<String,Object>> starterBarrageTrace=new ArrayList<>();
+        private Vec3 lastBarragePosition;
+        private int aimedTicks;
+        private boolean barrageRequested;
+        private boolean observeBarrageApproach(ServerPlayer p,int age){
+            Vec3 here=target.position(),offset=here.subtract(p.position());
+            Vec3 step=lastBarragePosition==null?Vec3.ZERO:here.subtract(lastBarragePosition);
+            lastBarragePosition=here;
+            double distance=offset.horizontalDistance();
+            double lateral=Math.abs(offset.x*step.z-offset.z*step.x)/Math.max(.001,distance);
+            boolean clear=target.isAlive()&&!target.isNoAi()&&target.getTarget()==p&&p.hasLineOfSight(target);
+            boolean closing=offset.x*step.x+offset.z*step.z<0;
+            aimedTicks=clear&&closing&&lateral<.015?aimedTicks+1:0;
+            var frames=p.serverLevel().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p))
+                    .stream().flatMap(s->s.frame().stream()).toList();
+            starterBarrageTrace.add(Map.of("age",age,"position",here,"step",step,"health",target.getHealth(),
+                    "lateral",lateral,"clear",clear,"aimed_ticks",aimedTicks,"frames",frames));
+            // Fire once at an approaching live target. A locked volley can
+            // legitimately miss a sidestep. Do not steer the AI or the bones.
+            if(barrageRequested||age<3||aimedTicks<3||distance>9||distance<3)return false;
+            barrageRequested=true;report.put("starter_barrage_aim_age",age);return true;
+        }
         private final Map<Integer,net.minecraft.world.item.ItemStack> originalInventory=new LinkedHashMap<>();
         private void selectEmptySlot(ServerPlayer p) {
             var inventory=p.getInventory();int empty=-1;
@@ -2529,7 +2551,10 @@ public final class NativeSansRangedJourneyServer {
                 return false;
             }
             int age=ticks-starterAt;
-            if(age==3){
+            check(age<70,"Beginner effect missing for "+id);
+            boolean barrage=id.equals("bone_barrage");
+            if(barrage&&age==1)report.put("starter_barrage_trace",starterBarrageTrace);
+            if(barrage?observeBarrageApproach(p,age):age==3){
                 beforeMana=HunterMana.current(p);
                 var ability=PowerCatalog.get().abilities().get(id);
                 castWatch=NativeCastCommits.observe(p,80,r->{
@@ -2543,9 +2568,7 @@ public final class NativeSansRangedJourneyServer {
                 HunterAbilityRegistry.cast(p,ability.name());
                 return false;
             }
-            if(age<4)return false;
-            check(age<70,"Beginner effect missing for "+id);
-            if(starterPaid==0)return false;
+            if(age<4||starterPaid==0)return false;
             if(id.equals("bone_barrage")&&target.getHealth()<originalHealth){
                 var marks=PowerPolicyServer.judgmentHistory(p).getCompound("karma");
                 starterEffective=marks.hasUUID(target.getUUID().toString());

@@ -2094,3 +2094,6 @@ The old HUD rejected the first earned point beyond Divine and the Association cl
 
 
 ca8750619 retained the exact server mana maximum on the Association client through reopen, paid 19 for the second hostile hit and passed all nine component jobs. Its separate Standard sample saw only one usable Epic Fight draw after readiness ended nine frames before the press. Check the same uninterrupted gameplay window at keydown, bound it by the existing native receipt lifetime and coalesce the initial intermediate progress file writes while charging. Preserve every frame, final and failure report, animation duration, input and changing hand requirement. No production change.
+
+
+Retain e5faa3f6e, where the unarmed payment was 57 and the native zombie moved off the original line with health still 20 at the 70-tick deadline. The player test now watches actual relative motion and line of sight before committing a single paid volley. Keep all native trajectory frames, the original spawn and AI, the same total deadline from spawn, real HP loss, Karma, cooldown and mastery assertions. No cast retry, hitbox change, forced motion or artificial outcome.

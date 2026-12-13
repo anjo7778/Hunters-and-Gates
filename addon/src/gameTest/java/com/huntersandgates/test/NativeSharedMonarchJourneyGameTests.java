@@ -601,17 +601,21 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if((identity.equals("frost")||identity.equals("plague")
                         // Evolution 16654886919 made 8,978 visits
                         // to melee logic, ending with a stalled straight-line approach.
-                        ||(identity.equals("destruction")||identity.equals("evolution"))&&kind==Kind.DISCOVERY)
+                        // 16678606927: Iron finished both lessons but never
+                        // closed 12.3 blocks to the live original Cerberus.
+                        ||(identity.equals("destruction")||identity.equals("evolution")||iron)&&kind==Kind.DISCOVERY)
                         &&active&&selected.isAlive()&&!selected.isRemoved()){
                     if(identity.equals("plague")&&MonarchAuthorityRules.combat(kind)
                             &&ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected))){
                         retreat(selected,4.5,targets);return;
                     }
                     var here=p.position();boolean blind=!p.hasLineOfSight(selected);
-                    if(blind||here.subtract(selected.position()).multiply(1,0,1).lengthSqr()>=2.4*2.4)
-                        coveredApproach.step(age,selected,new ChamberRetreat.Point(here.x,here.z),
+                    if(blind||here.subtract(selected.position()).multiply(1,0,1).lengthSqr()>=2.4*2.4){
+                        boolean submitted=coveredApproach.step(age,selected,new ChamberRetreat.Point(here.x,here.z),
                                 new ChamberRetreat.Point(selected.getX(),selected.getZ()),blind,
                                 step->moveToward(here.add(step.x(),0,step.z())));
+                        if(iron)observeApproachInput(blind?"covered":"visible",0,here,selected,2.4,submitted);
+                    }
                     return;
                 }
                 // These paid forms end before their native cooldowns. Ordinary

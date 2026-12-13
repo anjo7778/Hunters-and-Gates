@@ -40,6 +40,23 @@ public final class ChamberRetreatCheck {
         require(!respite.hold(3009,true,190,11000,440,5));
         require(!respite.hold(3021,true,190,300,440,54.7));
         require(!respite.hold(3033,false,190,11000,440,54.7));
+        // Iron Discovery archive 16678606927. Replay the measured separation.
+        // The collision refusal below is a controlled input, not a reconstructed world.
+        var ironStart=new Point(37025.67908797277,36020.336379620334);
+        var ironCerberus=new Point(37031.5,36009.5);
+        var ironPlan=new ChamberRetreat.Approach();
+        var ironBody=new Object();
+        var proposals=new java.util.ArrayList<Point>();
+        require(ironPlan.step(18031,ironBody,ironStart,ironCerberus,false,d->{
+            proposals.add(d);return proposals.size()==2;
+        }));
+        require(proposals.size()==2&&!proposals.getFirst().equals(proposals.getLast()));
+        require(ironStart.along(proposals.getLast(),.24).nearestSquared(java.util.List.of(ironCerberus))<151.3101401047329);
+        require(!ironPlan.step(18031,ironBody,ironStart,ironCerberus,false,proposals::add));
+        require(proposals.size()==2);
+        // A submitted input with no displacement must lead to a detour.
+        require(ironPlan.step(18032,ironBody,ironStart,ironCerberus,false,proposals::add));
+        require(proposals.size()==3&&!proposals.getFirst().equals(proposals.getLast()));
         var approach=new ChamberRetreat.Approach();
         var caster=new Point(36795.67736315868,36002.67451799001);
         var boss=new Point(36788.779851509964,36008.906449266586);

@@ -51,6 +51,7 @@ public final class Alpha1TransportPolicyGameTests {
         var fixture = new Fixture(helper);
         try {
             fixture.observer();
+            fixture.retainWalkColumns();
             var person = fixture.nativeFixture.state.civilians().stream().findFirst().orElseThrow();
             set(person,"location",fixture.association.id());
             set(person,"job",CityLifeState.Job.RETIRED);
@@ -109,6 +110,7 @@ public final class Alpha1TransportPolicyGameTests {
                                 "The original walking ticket and actor survive the existing native transport codec");
                         // Declared observer departure and view retirement; no actor is moved to an arrival.
                         fixture.actor.close(); body.discard(); fixture.body=null;
+                        fixture.releaseWalkColumns();
                         set(person,"nextTravelTick",0L);
                         fixture.travel(person,fixture.association.id()); second[0]=person.trip();
                         check(helper,second[0]!=null&&!second[0].equals(first)
@@ -156,6 +158,8 @@ public final class Alpha1TransportPolicyGameTests {
             facts.put("body_alive",body.isAlive());
             facts.put("body_removed",body.isRemoved());
             facts.put("body_tick_count",body.tickCount);
+            facts.put("entity_ticking",fixture.level().isPositionEntityTicking(body.blockPosition()));
+            facts.put("retained_columns",fixture.walkColumns.size());
             facts.put("body_on_ground",body.onGround());
             facts.put("navigation_done",body.getNavigation().isDone());
             var path=body.getNavigation().getPath();
@@ -294,6 +298,27 @@ public final class Alpha1TransportPolicyGameTests {
         final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
         final Map<BlockPos,CompoundTag> blockEntities=new HashMap<>();
         Villager body;boolean closed;
+        final Set<net.minecraft.world.level.ChunkPos> walkColumns=new LinkedHashSet<>();
+        // 16694441550 stopped at x=16416.4 on body tick 97. The 24-block
+        // corridor runs beyond the template's entity-ticking columns. Keep
+        // only its already prepared local columns resident during observation.
+        void retainWalkColumns(){
+            var a=association.entrance();var b=shop.entrance();
+            check(helper,a.getZ()==b.getZ()&&b.getX()-a.getX()==24,"Original walking distance and heading");
+            for(int x=a.getX()>>4;x<=(b.getX()>>4);x++){
+                int z=a.getZ()>>4;
+                var column=new net.minecraft.world.level.ChunkPos(x,z);
+                check(helper,level().hasChunk(x,z),"Walking support cannot request a cold column");
+                if(!level().getForcedChunks().contains(column.toLong())){
+                    check(helper,level().setChunkForced(x,z,true),"Retain original loaded walking column");
+                    walkColumns.add(column);
+                }
+            }
+        }
+        void releaseWalkColumns(){
+            for(var column:walkColumns)level().setChunkForced(column.x,column.z,false);
+            walkColumns.clear();
+        }
         Fixture(GameTestHelper helper)throws Exception{
             this.helper=helper;
             check(helper,Alpha1Profile.enabled()&&!ModList.get().isLoaded("automobility")&&!ModList.get().isLoaded("mtr")&&!ModList.get().isLoaded("simpleplanes"),
@@ -378,7 +403,9 @@ public final class Alpha1TransportPolicyGameTests {
         }
         public void close(){
             if(closed)return;closed=true;
-            if(body!=null)body.discard();if(actor!=null)actor.close();
+            try{
+                if(body!=null)body.discard();if(actor!=null)actor.close();
+            }finally{releaseWalkColumns();}
             for(var entry:blocks.entrySet())level().setBlock(entry.getKey(),entry.getValue(),3);
             for(var entry:blockEntities.entrySet()){var entity=level().getBlockEntity(entry.getKey());if(entity!=null)entity.loadWithComponents(entry.getValue(),level().registryAccess());}
             nativeFixture.close();

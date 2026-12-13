@@ -234,6 +234,10 @@ public final class NativeCheckedManaGameTests {
         h.succeed();
     }
 
+    // Both immediate-exit cases require an idle generation queue. In
+    // 151149679489 the second ran among 49 unrelated cases, with 1,551
+    // pending claims at 30 s. Isolate the batch while keeping the same
+    // global readiness predicate, wall bound and gameplay budget.
     private static void checkedRegenReady(GameTestHelper h,Runnable operation) {
         long preparationStarted=System.nanoTime();
         var origin=h.absolutePos(net.minecraft.core.BlockPos.ZERO);
@@ -243,7 +247,7 @@ public final class NativeCheckedManaGameTests {
                         +NativeFixtureReadiness.describe(h.getLevel(),chunks,origin.getY(),preparationStarted));
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
+    @GameTest(batch="huntersgates_checked_regeneration",template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
     public static void checkedNativeRegenMalformedFlatCannotRefillMana(GameTestHelper h) {
         checkedRegenReady(h,()->{
             boolean prior=NativeStatProjectionConfig.ENABLED.get();
@@ -268,7 +272,7 @@ public final class NativeCheckedManaGameTests {
         });
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
+    @GameTest(batch="huntersgates_checked_regeneration",template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
     public static void checkedNativeRegenMalformedBankAndCapacityArePreserved(GameTestHelper h) {
         checkedRegenReady(h,()->{
             boolean prior=NativeStatProjectionConfig.ENABLED.get();

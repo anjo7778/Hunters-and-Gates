@@ -626,7 +626,13 @@ public final class JudgmentRegistrationServer {
         return true;
     }
     private static boolean finish(MinecraftServer server) {
-        body.close();server.saveEverything(true,true,true);
+        body.close();
+        // The controlled load test reached saveAllChunks inside ServerTick.Post
+        // and stalled waiting for native chunk work. Allow the server's normal
+        // halt(false) path to flush after this tick. The external verifier needs
+        // the completed shutdown, actual player and policy files and next JVM.
+        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen"))return true;
+        server.saveEverything(true,true,true);
         net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
         return true;
     }

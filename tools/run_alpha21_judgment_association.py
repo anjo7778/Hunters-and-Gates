@@ -307,6 +307,23 @@ def check_scaling(row):
             and row["age"] - row["cast_tick"] == 52, "controlled paid native overlap")
 
 
+def verify_clean_shutdown(log):
+    prefix = "[Server thread/INFO] [minecraft/MinecraftServer]: "
+    rows = [line.split(prefix, 1)[1] for line in log.splitlines() if prefix in line]
+    expected = ["Stopping server", "Saving players", "Saving worlds",
+                "Saving chunks for level 'ServerLevel[native-world]'/minecraft:overworld",
+                "ThreadedAnvilChunkStorage: All dimensions are saved"]
+    require(rows.count(expected[0]) == 1 and "ServerHangWatchdog" not in log
+            and "[Server thread/ERROR]" not in log, "Clean single server shutdown required")
+    cursor = 0
+    for line in rows:
+        if line == expected[cursor]:
+            cursor += 1
+            if cursor == len(expected):
+                return
+    raise ValueError("Missing original native shutdown or completed chunk flush")
+
+
 def verify_scaling(dest, expected, run):
     original = read(dest / "evidence.json")
     require(all(digest(dest / k) == v for k,v in original["sha256"].items()), "original checks changed")
@@ -394,6 +411,8 @@ def main():
                 stderr=sp.STDOUT,
             )
         require(result.returncode == 0, "Native process failed during " + phase)
+        if phase in ("scaling", "scaled-reopen"):
+            verify_clean_shutdown((dest / (phase + ".log")).read_text(encoding="utf8", errors="replace"))
         record = phase + ".json"
         capture(world / record, dest / record)
         data = read(dest / record)

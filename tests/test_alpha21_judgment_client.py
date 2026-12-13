@@ -26,6 +26,20 @@ class ClientReceipts(unittest.TestCase):
         self.result = dict(client_mastery_hits=hits, receipts=[dict(event=fresh())],
                            second_encounter=dict(hits[-1]), second_encounter_receipt=hits[-1]["event"])
 
+    def test_shutdown_needs_post_stop_chunk_flush(self):
+        def log(lines):
+            return "\n".join("[12:00:01] [Server thread/INFO] [minecraft/MinecraftServer]: " + x for x in lines)
+        rows = ["Stopping server", "Saving players", "Saving worlds",
+                "Saving chunks for level 'ServerLevel[native-world]'/minecraft:overworld",
+                "ThreadedAnvilChunkStorage: All dimensions are saved"]
+        association.verify_clean_shutdown(log(rows))
+        for i in range(len(rows)):
+            with self.assertRaises(ValueError):
+                association.verify_clean_shutdown(log(rows[:i]+rows[i+1:]))
+        for bad in [log(rows[-1:]+rows[:-1]),log(rows*2),log(rows)+"\nServerHangWatchdog"]:
+            with self.assertRaises(ValueError):
+                association.verify_clean_shutdown(bad)
+
     def test_same_frame_slip(self):
         draw = dict(body=81, age=0, lean=-.225, x=.6, z=.8)
         def verify(pose, body=81, recorded=None):

@@ -2082,3 +2082,6 @@ Preserve 72b1748 failure 16657576099. Original native playerdata has the Ranger 
 
 
 d566066 retained 16661271675. Fresh registration, original client controls, paid dodge, recovery, exact reopen and earned Intermediate passed. Titan and utility also passed. Separate Standard had one visible aiming frame across 347 and 374 ms stalls. Defer PNG compression only after synchronous original frame capture until firing readback or a bounded fallback. Coalesce intermediate disk writes only, retaining actual samples and all terminal results. No source timing, animation duration, resolution, quality, input, payment or proof relaxation. Shared campaign gates remain.
+
+
+7d2b73f CI 49078810718 Standard, Titan and utility passed. Preserve rendered artifact 16662118632. Fresh character showed removeInvalidMageSkills at body tick 327 inside the jump following a phase six start. The offset differs by actor. Require observed original body restoration inside the existing eight-tick start window before the one attempt, retaining original skill equality, phase, motion, debit, deadline and save requirements.

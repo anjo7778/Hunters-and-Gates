@@ -538,7 +538,7 @@ public final class JudgmentRegistrationServer {
                 HunterEvaluationManager.handleAction(p,session.getUUID("Id"),HunterEvaluationRules.Action.ACKNOWLEDGE);
             }
         }
-        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen")||PHASE.equals("titan"))return scaling(p)&&finish(server);
+        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen")||PHASE.equals("titan"))return scaling(p)&&finish();
         var vars=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         report.put("rank",vars.HunterRank);report.put("level",vars.Level);report.put("job",vars.JOB);
         report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
@@ -564,13 +564,13 @@ public final class JudgmentRegistrationServer {
                 "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
-        if(PHASE.equals("rotation"))return rotationStep(p)&&finish(server);
-        if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish(server);
-        if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish(server);
+        if(PHASE.equals("rotation"))return rotationStep(p)&&finish();
+        if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish();
+        if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish();
         if(checkedOriginal){
             require(!first&&learned.equals(STARTERS),"All original skills remain learned on reopen");
             if(!paidContact(p))return false;
-            return finish(server);
+            return finish();
         }
         if(age-awakened<45||RangedPlayerSessions.ready(p).isEmpty()||!learned.equals(STARTERS))return false;
         var proof=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
@@ -631,7 +631,7 @@ public final class JudgmentRegistrationServer {
             lastHit=age;
             return false;
         }
-        return finish(server);
+        return finish();
     }
     // Isolated controlled stat test. Never feed this world into an earned journey.
     private static boolean probing;
@@ -835,15 +835,12 @@ public final class JudgmentRegistrationServer {
         groupKey(p,21,5,MonarchInputArbiter.Kind.DISMISS_ALL);
         return false;
     }
-    private static boolean finish(MinecraftServer server) {
+    private static boolean finish() {
         body.close();
         // The controlled load test reached saveAllChunks inside ServerTick.Post
         // and stalled waiting for native chunk work. Allow the server's normal
         // halt(false) path to flush after this tick. The external verifier needs
         // the completed shutdown, actual player and policy files and next JVM.
-        if(PHASE.equals("rotation")||PHASE.equals("scaling")||PHASE.equals("scaled-reopen")||PHASE.equals("titan"))return true;
-        server.saveEverything(true,true,true);
-        net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
         return true;
     }
 }

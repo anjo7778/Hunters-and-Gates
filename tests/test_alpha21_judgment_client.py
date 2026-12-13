@@ -65,7 +65,8 @@ class ClientReceipts(unittest.TestCase):
         for i in range(len(rows)):
             with self.assertRaises(ValueError):
                 association.verify_clean_shutdown(log(rows[:i]+rows[i+1:]))
-        for bad in [log(rows[-1:]+rows[:-1]),log(rows*2),log(rows)+"\nServerHangWatchdog"]:
+        for bad in [log(rows[-1:]+rows[:-1]),log(rows*2),log(rows)+"\nServerHangWatchdog",
+                    log(rows)+"\n[Server thread/ERROR] failed",log(rows[:-1]+[rows[-1]+" incomplete"])]:
             with self.assertRaises(ValueError):
                 association.verify_clean_shutdown(bad)
 

@@ -579,8 +579,8 @@ def main():
                 stderr=sp.STDOUT,
             )
         require(result.returncode == 0, "Native process failed during " + phase)
-        if phase in ("rotation", "scaling", "scaled-reopen", "titan"):
-            verify_clean_shutdown((dest / (phase + ".log")).read_text(encoding="utf8", errors="replace"))
+        verify_clean_shutdown((dest / (phase + ".log")).read_text(encoding="utf8", errors="replace"))
+        require(not any((world / "crash-reports").glob("crash-*.txt")), "Server crash during " + phase)
         record = phase + ".json"
         capture(world / record, dest / record)
         data = read(dest / record)

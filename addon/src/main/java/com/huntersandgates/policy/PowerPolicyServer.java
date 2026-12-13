@@ -385,7 +385,9 @@ public final class PowerPolicyServer {
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable saved policy file untouched and disabled new acquisition.");
             } else {
                 data = PowerPolicySavedData.newWorldPolicy(fresh,
-                        com.huntersandgates.release.Alpha1Profile.newMonarchsWorld(),creation);
+                        com.huntersandgates.release.Alpha1Profile.newMonarchsWorld(), creation,
+                        !server.isDedicatedServer() && owner != null ? owner.getId() : null,
+                        server.isDedicatedServer() ? System.getProperty("huntersgates.judgment.player","") : "");
                 storage.set(PowerPolicySavedData.NAME, data);
             }
         }

@@ -17,6 +17,7 @@ public final class PowerPolicySavedData extends SavedData {
     private PowerPolicy policy;
     private int sharedProgressionVersion;
     private int sansRangedVersion;
+    private java.util.UUID judgmentCandidate;
     private CompoundTag originalFields;
     private final java.util.Map<PowerHolder,CompoundTag> originalHolderFields = new java.util.HashMap<>();
     private final PowerOwnership ownership = new PowerOwnership();
@@ -51,6 +52,32 @@ public final class PowerPolicySavedData extends SavedData {
         var initial=fresh&&creation.isPresent()?PowerPolicyServer.validate(creation.orElseThrow())
                 :alpha2?defaults.withMonarchs(com.huntersandgates.monarch.MonarchRules.recommended()):defaults;
         return alpha2?newAlpha2Policy(initial):new PowerPolicySavedData(initial,!fresh);
+    }
+
+    /** Only the absent-file creation path binds a candidate. A matching
+     * selection authorizes evaluation, never a job, mastery or a reward. */
+    static PowerPolicySavedData newWorldPolicy(boolean fresh, boolean authenticatedAlpha2,
+            java.util.Optional<PowerPolicy> creation, java.util.UUID owner, String dedicatedPlayer) {
+        var data = newWorldPolicy(fresh, authenticatedAlpha2, creation);
+        if (!fresh || !authenticatedAlpha2) return data;
+        if (owner == null && creation.isEmpty() && !dedicatedPlayer.isBlank()) {
+            var player = java.util.UUID.fromString(dedicatedPlayer);
+            if (!player.toString().equalsIgnoreCase(dedicatedPlayer))
+                throw new IllegalArgumentException("Expected a canonical Judgment player UUID");
+            var base = data.policy;
+            data.policy = PowerPolicyServer.validate(new PowerPolicy(base.families(), base.playerPools(),
+                    base.npcPools(), base.npcMastery(), new PowerPolicy.PlayerStart(
+                    PowerPolicy.StartMode.FAMILY, PowerPolicy.Rarity.RESTRICTED, "sans"), base.monarchs()));
+            owner = player;
+        }
+        var start = data.policy.playerStart();
+        if (start.mode() == PowerPolicy.StartMode.FAMILY && "sans".equals(start.familyId()))
+            data.judgmentCandidate = owner;
+        return data;
+    }
+
+    boolean judgmentSelected(PowerHolder holder) {
+        return healthy() && judgmentWorld() && !holder.npc() && holder.id().equals(judgmentCandidate);
     }
 
     public PowerPolicy policy() { return policy; }
@@ -137,7 +164,7 @@ public final class PowerPolicySavedData extends SavedData {
                 && sharedProgressionVersion == com.huntersandgates.progression.SharedProgressionWorldPolicy.VERSION;
     }
     boolean recordJudgment(PowerHolder holder, java.util.UUID receipt) {
-        if (holder.npc() || receipt == null || !judgmentWorld() || !healthy() || legacyUniqueBlocked
+        if (receipt == null || !judgmentSelected(holder) || legacyUniqueBlocked
                 || ownership.hasHolder(holder) || originalHolderFields.containsKey(holder)
                 || !ownership.uniqueAvailable(holder, "sans")) return false;
         writable();
@@ -183,7 +210,8 @@ public final class PowerPolicySavedData extends SavedData {
     private void validateJudgment(PowerHolder holder, CompoundTag row) {
         if (!row.contains("judgment_initial") && !row.contains("judgment_history")) return;
         var receipt = judgmentReceipt(holder);
-        if (receipt == null) throw new IllegalArgumentException("Unbound Judgment receipt");
+        if (receipt == null || judgmentCandidate != null && !judgmentSelected(holder))
+            throw new IllegalArgumentException("Unbound Judgment receipt");
         if (!row.contains("judgment_history")) return;
         require(row,"judgment_history",Tag.TAG_COMPOUND);
         var history = row.getCompound("judgment_history");
@@ -237,6 +265,11 @@ public final class PowerPolicySavedData extends SavedData {
             result.sansRangedVersion = ranged;
             result.originalFields = saved.copy();
             result.sharedProgressionVersion = com.huntersandgates.progression.SharedProgressionAdoption.version(saved);
+            if (saved.contains("judgment_candidate")) {
+                if (!result.judgmentWorld() || !saved.hasUUID("judgment_candidate"))
+                    throw new IllegalArgumentException("Invalid Judgment candidate");
+                result.judgmentCandidate = saved.getUUID("judgment_candidate");
+            }
             if (saved.contains(AuthorityLedgerCodec.TAG_KEY)) {
                 require(saved, AuthorityLedgerCodec.TAG_KEY, Tag.TAG_COMPOUND);
                 result.authority = AuthorityLedgerCodec.read(saved.getCompound(AuthorityLedgerCodec.TAG_KEY));
@@ -293,6 +326,7 @@ public final class PowerPolicySavedData extends SavedData {
         if (unreadableFile) throw new IllegalStateException("Do not overwrite an unreadable policy file");
         // Preserve unrelated typed extensions; each known field is written from its validated owner.
         if (originalFields != null) saved.merge(originalFields.copy());
+        if (judgmentCandidate != null) saved.putUUID("judgment_candidate", judgmentCandidate);
         saved.putInt("schema", sansRangedVersion > 0
                 ? com.huntersandgates.families.sans.ranged.RangedWorldVersion.RANGED_POLICY_SCHEMA : SCHEMA);
         if (sansRangedVersion > 0) saved.putInt(

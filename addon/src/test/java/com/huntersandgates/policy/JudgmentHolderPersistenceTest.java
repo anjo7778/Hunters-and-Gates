@@ -9,7 +9,67 @@ import static org.junit.jupiter.api.Assertions.*;
 class JudgmentHolderPersistenceTest {
     private final PowerHolder holder = PowerHolder.player(UUID.randomUUID());
     private final UUID receipt = UUID.randomUUID();
-    private final PowerPolicySavedData data = PowerPolicySavedData.newAlpha2Policy(PowerPolicy.defaults());
+    private final PowerPolicySavedData data = dedicated(holder.id());
+
+    private static PowerPolicySavedData dedicated(UUID id) {
+        return PowerPolicySavedData.newWorldPolicy(true,true,java.util.Optional.empty(),null,id.toString());
+    }
+
+    @Test void dedicatedSelectionSurvivesReopenWithoutGrantingAnything() {
+        var loaded = PowerPolicySavedData.load(save(), null);
+        assertTrue(loaded.healthy());
+        assertTrue(loaded.judgmentSelected(holder));
+        assertFalse(loaded.judgmentSelected(PowerHolder.nativeHunter(holder.id())));
+        assertFalse(loaded.judgmentSelected(PowerHolder.player(UUID.randomUUID())));
+        assertNull(loaded.judgmentReceipt(holder));
+        assertFalse(loaded.ownership().hasHolder(holder));
+        // AuthorityLedger.empty() constructs a fresh instance on every call.
+        // Compare all twelve fields directly, including maps omitted by older schemas.
+        var expected = AuthorityLedger.empty();
+        var actual = loaded.authority();
+        assertAll(
+                () -> assertEquals(expected.schema(), actual.schema()),
+                () -> assertEquals(expected.revision(), actual.revision()),
+                () -> assertEquals(expected.settings(), actual.settings()),
+                () -> assertEquals(expected.fragments(), actual.fragments()),
+                () -> assertEquals(expected.transactions(), actual.transactions()),
+                () -> assertEquals(expected.discoveries(), actual.discoveries()),
+                () -> assertEquals(expected.attempts(), actual.attempts()),
+                () -> assertEquals(expected.progress(), actual.progress()),
+                () -> assertEquals(expected.lastJudgments(), actual.lastJudgments()),
+                () -> assertEquals(expected.judgmentCompletions(), actual.judgmentCompletions()),
+                () -> assertEquals(expected.judgmentAscensions(), actual.judgmentAscensions()),
+                () -> assertEquals(expected.monarchJourneys(), actual.monarchJourneys()),
+                () -> assertFalse(loaded.save(new CompoundTag(),null).contains(AuthorityLedgerCodec.TAG_KEY)));
+        assertEquals("sans",loaded.policy().playerStart().familyId());
+        assertThrows(IllegalArgumentException.class, () -> PowerPolicySavedData.newWorldPolicy(
+                true,true,java.util.Optional.empty(),null,"1-2-3-4-5"));
+    }
+
+    @Test void creationOwnerWinsAndNoExistingWorldOptsInFromSettingsAlone() {
+        var explicit = java.util.Optional.of(data.policy());
+        var owner = PowerPolicySavedData.newWorldPolicy(true,true,explicit,holder.id(),UUID.randomUUID().toString());
+        assertTrue(owner.judgmentSelected(holder));
+        for (var old : new PowerPolicySavedData[]{
+                PowerPolicySavedData.newWorldPolicy(false,true,explicit,holder.id(),""),
+                PowerPolicySavedData.newWorldPolicy(true,false,explicit,holder.id(),""),
+                PowerPolicySavedData.newWorldPolicy(true,true,java.util.Optional.empty(),holder.id(),""),
+                PowerPolicySavedData.newAlpha2Policy(data.policy())}) {
+            assertFalse(old.judgmentSelected(holder));
+            assertFalse(old.recordJudgment(holder,receipt));
+            assertFalse(old.save(new CompoundTag(),null).contains("judgment_candidate"));
+        }
+    }
+
+    @Test void mismatchedCandidateCannotClaimAReopenedReceipt() {
+        assertTrue(data.recordJudgment(holder,receipt));
+        var saved=save();
+        saved.putUUID("judgment_candidate",UUID.randomUUID());
+        var loaded=PowerPolicySavedData.load(saved,null);
+        assertFalse(loaded.healthy());
+        assertNull(loaded.judgmentReceipt(holder));
+        assertEquals(saved,loaded.save(new CompoundTag(),null));
+    }
 
     private CompoundTag save() { return data.save(new CompoundTag(), null); }
 
@@ -28,7 +88,7 @@ class JudgmentHolderPersistenceTest {
     }
 
     @Test void rejectsDuplicateRegistrationAndIncompleteIndexes() {
-        var partial = PowerPolicySavedData.newAlpha2Policy(PowerPolicy.defaults());
+        var partial = dedicated(holder.id());
         assertTrue(partial.markIncompleteOwnership());
         assertFalse(partial.recordJudgment(holder, receipt));
         assertTrue(data.recordJudgment(holder, receipt));

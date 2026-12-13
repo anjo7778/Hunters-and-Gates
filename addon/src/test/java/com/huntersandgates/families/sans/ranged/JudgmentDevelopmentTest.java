@@ -9,6 +9,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JudgmentDevelopmentTest {
+    @Test void manifestationAndResistanceBeginAtEarnedMonarchTier() {
+        for(var tier:RangedDevelopmentLimits.values()) {
+            boolean unlocked=switch(tier) {
+                case BEGINNER,INTERMEDIATE,ADVANCED,MASTER->false;
+                case MONARCH,PARTIAL_AUTHORITY,COMPLETE_AUTHORITY,TRANSCENDENT,DIVINE->true;
+            };
+            assertEquals(unlocked,RangedManifestationEligibility.naturalTier(tier),tier.name());
+        }
+        assertFalse(RangedManifestationEligibility.naturalTier(RangedBaselineDevelopment.fromMastery(PowerMastery.EXPERT)));
+        assertTrue(RangedManifestationEligibility.naturalTier(RangedBaselineDevelopment.fromMastery(PowerMastery.MASTER)));
+    }
     @Test void careerGateRangeIncludesExAndGodButNeverClampsInvalidRedRanks(){
         for(int rank=1;rank<=9;rank++){
             assertEquals(rank>=4,JudgmentDevelopment.eligibleGateRank(rank,false),"normal "+rank);

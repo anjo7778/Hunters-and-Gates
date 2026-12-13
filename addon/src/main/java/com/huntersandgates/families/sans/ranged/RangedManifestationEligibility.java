@@ -4,15 +4,27 @@ import com.huntersandgates.classes.HunterAdvancements;
 import com.huntersandgates.platform.PowerCatalog;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Read-only completed native Job gate. Neither mastery labels, level alone,
- * learned aliases nor Authority fragments grant this initial manifestation. */
+/** Current Association combat history or the existing native Job certificate.
+ * Neither route changes the other route's saved qualifications. */
 public final class RangedManifestationEligibility {
     private RangedManifestationEligibility(){}
+    static boolean naturalTier(RangedDevelopmentLimits tier) {
+        return switch(tier) {
+            case MONARCH,PARTIAL_AUTHORITY,COMPLETE_AUTHORITY,TRANSCENDENT,DIVINE -> true;
+            default -> false;
+        };
+    }
+    public static boolean qualified(ServerPlayer player) {
+        if(player==null||!player.server.isSameThread())return false;
+        if(!JudgmentAwakening.awakened(player))return RangedJobTrial.completedNativeJob(player);
+        return !com.huntersandgates.platform.PowerOperations.suppressed(player)
+                &&RangedLastJudgmentQualification.natural(player).filter(q->naturalTier(q.tier())).isPresent();
+    }
     public static boolean available(ServerPlayer player,PowerCatalog.Ability original){
         return player!=null&&player.server.isSameThread()&&player.isAlive()&&!player.isRemoved()
                 &&original!=null&&original.id().equals(RangedManifestationRules.ROOT)&&original.family().equals("sans")
                 &&PowerCatalog.get().abilities().get(original.id())==original
                 &&RangedJobTrial.adopted(player)&&HunterAdvancements.permits(player,original)
-                &&RangedJobTrial.completedNativeJob(player);
+                &&qualified(player);
     }
 }

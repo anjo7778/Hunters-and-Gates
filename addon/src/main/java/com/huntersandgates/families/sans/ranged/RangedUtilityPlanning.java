@@ -32,7 +32,10 @@ public final class RangedUtilityPlanning {
             &&owner.isAlive()&&!owner.isRemoved()&&!owner.isCreative()&&!owner.isSpectator()&&!owner.isInvulnerable()&&!owner.noPhysics
             &&original!=null&&RangedUtilityRules.mode(original.id()).isPresent()&&original.family().equals("sans")
             &&PowerCatalog.get().abilities().get(original.id())==original&&HunterAdvancements.permits(owner,original)
-            &&RangedJobTrial.adopted(owner)&&RangedJobTrial.completedNativeJob(owner)&&!PowerOperations.suppressed(owner);}
+            &&RangedJobTrial.adopted(owner)
+            &&(RangedUtilityRules.BREAK_FREE.equals(original.id())
+                ?RangedManifestationEligibility.qualified(owner):RangedJobTrial.completedNativeJob(owner))
+            &&!PowerOperations.suppressed(owner);}
     public static Optional<Prepared> prepare(ServerPlayer owner,PowerCatalog.Ability original,RangedPreferences choices,
             RangedCombatRuntime runtime,RangedDevelopmentLimits development){
         if(!available(owner,original)||runtime==null||!runtime.live()||choices==null||development==null)return Optional.empty();

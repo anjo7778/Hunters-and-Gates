@@ -116,7 +116,11 @@ public final class RangedPlayerControls {
                                 case UNRESTRICTED->"Mana presence openly readable by nearby visible observers. Your identity remains private.";});return;
                 }
                 if(choices.utility()==RangedPreferences.Utility.RESISTANCE){
-                    if(!RangedJobTrial.completedNativeJob(p)){feedback(p,"Complete the Judgment Job to earn passive control resistance.");return;}
+                    if(!RangedManifestationEligibility.qualified(p)){
+                        feedback(p,JudgmentAwakening.awakened(p)
+                                ?"Earn Monarch mastery for passive control resistance. Check /hunterjudgment status."
+                                :"Complete the Judgment Job to earn passive control resistance.");return;
+                    }
                     var ability=PowerCatalog.get().abilities().get(RangedUtilityRules.BREAK_FREE);
                     if(!RangedUtilityPlanning.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
                         feedback(p,"Learn Sovereign Break-Free before requesting a paid control release.");return;
@@ -154,14 +158,19 @@ public final class RangedPlayerControls {
                     if(RangedAuthorityController.dismiss(p,mode)){feedback(p,mode==RangedAuthorityRules.Mode.DOMAIN?"Judgment Hall ended.":"Gate of Judgment ended.");return;}
                     var ability=PowerCatalog.get().abilities().get(mode.destination.canonicalRoot);
                     if(!RangedAuthorityEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
-                        feedback(p,"Defeat the Last Judge and learn this Authority before using it.");return;
+                        feedback(p,JudgmentAwakening.awakened(p)
+                                ?(mode==RangedAuthorityRules.Mode.GATE?"Earn Partial Authority and learn Gate of Judgment."
+                                    :"Earn Complete Authority and learn Judgment Hall.")
+                                :"Defeat the Last Judge and learn this Authority before using it.");return;
                     }
                     HunterAbilityRegistry.cast(p,ability.name());return;
                 }
                 if(RangedManifestationController.dismiss(p)){feedback(p,"Manifestation ended.");return;}
                 var ability=PowerCatalog.get().abilities().get(RangedManifestationRules.ROOT);
                 if(!RangedManifestationEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
-                    feedback(p,"Complete and claim the Judgment Job before using Manifestation.");return;
+                    feedback(p,JudgmentAwakening.awakened(p)
+                            ?"Manifestation requires earned Monarch mastery and the learned skill. Check /hunterjudgment status."
+                            :"Complete and claim the Judgment Job before using Manifestation.");return;
                 }
                 HunterAbilityRegistry.cast(p,ability.name());
             }

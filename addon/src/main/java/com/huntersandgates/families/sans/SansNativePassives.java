@@ -95,7 +95,7 @@ public final class SansNativePassives {
     public static int incomingControl(LivingEntity target,String mode,int ticks) {
         if(target instanceof ServerPlayer player&&com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(player)){
             if(!com.huntersandgates.platform.extensions.NewControlAdmission.hard(mode)
-                    ||!com.huntersandgates.families.sans.ranged.RangedJobTrial.completedNativeJob(player))return ticks;
+                    ||!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(player))return ticks;
             return com.huntersandgates.families.sans.ranged.RangedManifestationRules.resistedControl(ticks,
                     com.huntersandgates.families.sans.ranged.RangedManifestationController.observedIntensity(player).orElse(null));
         }

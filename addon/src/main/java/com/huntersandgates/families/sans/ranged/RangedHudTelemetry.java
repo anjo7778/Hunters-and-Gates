@@ -73,7 +73,8 @@ public final class RangedHudTelemetry {
         var a=PowerCatalog.get().abilities().get(root);return a!=null&&HunterSkills.hasLearned(owner,a.name());
     }
     private static String manifestationState(ServerPlayer owner){
-        if(!RangedJobTrial.completedNativeJob(owner))return "JOB_REQUIRED";
+        if(!RangedManifestationEligibility.qualified(owner))
+            return JudgmentAwakening.awakened(owner)?"UNAVAILABLE":"JOB_REQUIRED";
         var a=PowerCatalog.get().abilities().get(RangedManifestationRules.ROOT);
         if(!RangedManifestationEligibility.available(owner,a))return "UNAVAILABLE";
         return learned(owner,RangedManifestationRules.ROOT)?"IDLE":"SKILL_REQUIRED";

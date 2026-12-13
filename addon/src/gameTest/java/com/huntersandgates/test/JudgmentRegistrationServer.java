@@ -128,6 +128,8 @@ public final class JudgmentRegistrationServer {
             report.put("earned_mastery",family.earned().name());
             report.put("gaster_points",proof.tier().blasterPoints);
         }
+        require(!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p),
+                "Beginner and Intermediate cannot activate Manifestation or Sovereign Resistance");
         require(proof.current(p)&&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.earnedStage(p).isEmpty()
                 &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.returnedStage(p).isEmpty()
                 &&!p.getPersistentData().getCompound("PlayerPersisted").contains("huntersgates:monarch_stage_xp_v1")

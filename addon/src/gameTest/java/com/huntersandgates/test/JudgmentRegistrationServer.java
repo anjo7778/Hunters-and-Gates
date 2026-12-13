@@ -175,6 +175,9 @@ public final class JudgmentRegistrationServer {
         lastHit=age;
     }
     private static final List<Map<String,Object>> rotation=new ArrayList<>();
+    private static final RangedPreferences.Bones STRAIGHT=new RangedPreferences.Bones(
+            RangedPreferences.BonePattern.BARRAGE,RangedPreferences.RandomStyle.TACTICAL,
+            RangedPreferences.BoneSize.STANDARD,RangedPreferences.BoneColor.WHITE,3,0);
     private static boolean rotationStep(ServerPlayer p){
         require(JudgmentAwakening.awakened(p)&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
                 &&p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL,"Same Survival awakening after practice");
@@ -186,8 +189,17 @@ public final class JudgmentRegistrationServer {
                     &&!family.evidence().containsKey("judgment_rotation")&&history.size()==3
                     &&history.getCompound("karma").size()==12&&history.getCompound("mastery_2").size()==1,
                     "The original earned Advanced record survived the restart");
+            // 4f245d8c paid for the adaptive third cast without a contact.
+            // Use the normal deterministic white barrage and record misses.
+            var pref=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            var selected=new RangedPreferences(pref.revision(),pref.gaster(),STRAIGHT,pref.gravity(),pref.utility(),
+                    pref.authority(),pref.spending(),pref.reserveMana(),pref.automaticDodge());
+            require(RangedPreferencesStore.update(p,pref.revision(),selected).status()==RangedPreferencesStore.Status.SAVED,
+                    "Original selectable white barrage");
             checkedOriginal=true;
+            return false;
         }
+        require(RangedPreferencesStore.read(p).preferences().orElseThrow().bones().equals(STRAIGHT),"Current white barrage");
         if(rotation.size()%3==0){
             if(!rotation.isEmpty()&&age-lastHit<=600)return false;
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return false;
@@ -222,9 +234,12 @@ public final class JudgmentRegistrationServer {
         require((event.isEmpty()||practiceEvents.add(UUID.fromString(event)))&&live.current(p)
                 &&live.tier().blasterPoints==(i==8?4:3)&&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
                 &&!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p),"Live earned tier, no Authority or God");
-        rotation.add(Map.of("age",age,"target",id,"event",event,"cast",casts.getFirst().eventId(),"root",root,
+        require(live.tier().name().equals(i==8?"MASTER":"ADVANCED"),"Capacity tier follows the original mapping");
+        var hit=new LinkedHashMap<String,Object>(Map.of("age",age,"target",id,"event",event,"cast",casts.getFirst().eventId(),"root",root,
                 "paid",casts.getFirst().paidAmount(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after"),
-                "loss",health-target.getHealth(),"tier",live.tier().name()));
+                "loss",health-target.getHealth(),"tier",PowerProgression.earned(p,"sans").name()));
+        hit.put("capacity",live.tier().name());
+        rotation.add(Map.copyOf(hit));
         report.put("rotation",rotation);lastHit=age;
     }
 
@@ -261,6 +276,12 @@ public final class JudgmentRegistrationServer {
             require(before.equals(PowerProgression.get(p).orElseThrow()),"Copied control rejected");
             report.put("copied_control_rejected",true);
             return false;
+        }
+        if(combo){
+            report.put("last_aim",Map.of("age",age,"target",target.getUUID(),"feet",target.position(),
+                    "player",p.position(),"alive",target.isAlive(),"hp",target.getHealth(),
+                    "hurt_window",target.invulnerableTime,"visible",p.hasLineOfSight(target),
+                    "cast_count",casts.size(),"skill",skill));
         }
         require(age-contactStart<60,"Unarmed "+skill+" must commit and damage the original hostile");
         if(age-contactStart==3){

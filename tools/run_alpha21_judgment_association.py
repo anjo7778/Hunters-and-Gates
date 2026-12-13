@@ -307,6 +307,7 @@ def rotation_contacts(row, used):
                 (i==0 or (20<tick-last<=80 if j else tick-last>600)),"combo timing")
         require(paid(hit) and hit["root"]==("gaster_blaster" if j==1 else "bone_barrage")
                 and hit["tier"]==("EXPERT" if i==8 else "ADVANCED")
+                and hit["capacity"]==("MASTER" if i==8 else "ADVANCED")
                 and (j or hit["event"]==""),"actual paid alternating techniques")
         for key in (("cast","target","event") if j else ("cast","target")):
             value=hit[key]
@@ -354,6 +355,10 @@ def verify_rotation(dest,expected,run):
             and ident(a, "owner") == owner and ident(a, "receipt") == rec and tag(a, "mode", 8) == "AUTOMATIC"
             and tag(a, "disclosed", 1) == 1 and tag(a, "disclosed_as", 8) == "Judgment"
             and tag(a, "disclosed_stage", 8) == "SOUL_WARDEN", "rotation native state")
+    data = tag(tag(player,"NeoForgeData",10),"PlayerPersisted",10)
+    bones = tag(tag(data,"huntersgates_sans_ranged_preferences",10),"bones",10)
+    require(tag(bones,"pattern",8)=="barrage" and tag(bones,"color",8)=="white"
+            and tag(bones,"size",8)=="standard" and tag(bones,"quantity",3)==3, "saved barrage choice")
     portfolio = tag(z, "huntersgates:class_advancements", 10)
     payload = tag(portfolio, "payload", 7)
     require(hashlib.sha256(payload).hexdigest() == tag(portfolio, "sha256", 8), "rotation class digest")

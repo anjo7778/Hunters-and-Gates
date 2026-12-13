@@ -98,6 +98,15 @@ public final class FoodCommerceGameTests {
                                 &&player.getInventory().countItem(Items.BREAD)==1
                                 &&saved.economy().business(business).stock().get("minecraft:bread")==2,
                         "Replaying the consumed server token cannot debit Credits or duplicate the native food stack");
+                var refreshed=FoodRuntime.openNearbyMenu(player).orElseThrow();
+                helper.assertTrue(refreshed.business().equals(business)&&!refreshed.token().equals(funded.token())
+                                &&refreshed.wallet()==20-price&&refreshed.rows().get(breadRow(refreshed)).stock()==2
+                                &&player.getInventory().countItem(Items.BREAD)==1&&fixture.state().golds==7319,
+                        "A local restock quote shows remaining finite stock and creates no purchase");
+                var bread=player.getInventory().items.stream().filter(s->s.is(Items.BREAD)).findFirst().orElseThrow();
+                helper.assertTrue(com.huntersandgates.monarch.MonarchTrialSupplies.staple(bread)
+                                &&!com.huntersandgates.monarch.MonarchTrialSupplies.medicine(bread),
+                        "The paid ordinary serving is eligible for a later normal food input");
             }finally{
                 leases.remove(player.getUUID());byId.remove(player.getUUID(),player);players.remove(player);active.put(server,previous);
             }

@@ -1,0 +1,47 @@
+package com.huntersandgates.assessment;
+
+import com.huntersandgates.monarch.MonarchTrialPreparationRules;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+
+/** Personal advice for a nearby, accessible Gate. No writes to the Gate,
+ * civic permissions or native snapshot. Never infer a hidden enemy rating. */
+public final class GateReadiness {
+    private GateReadiness() {}
+
+    public static List<String> describe(CompoundTag snapshot, double hp, double maxHp,
+                                        double mana, double maxMana, boolean returnedDivine) {
+        if (snapshot==null || !snapshot.contains("valid",Tag.TAG_BYTE) || snapshot.getByte("valid")!=1
+                || !snapshot.contains("hunterPower",Tag.TAG_LONG) || snapshot.getLong("hunterPower")<0
+                || !flag(snapshot,"soloAllowed") || !flag(snapshot,"soloPowerRequirement"))
+            return List.of("No current solo assessment. Check the Gate menu.");
+        long power=snapshot.getLong("hunterPower");
+        String band=ComparativePower.of(power).possibleBands().stream().findFirst()
+                .map(Enum::name).orElse("unrated");
+        var lines=new ArrayList<String>();
+        lines.add("Your native power is "+power+" (provisional band "+band+"). Your licence is separate.");
+        if (!snapshot.getBoolean("soloAllowed"))
+            lines.add("Solo entry is unavailable. Check party or permit options at the Gate.");
+        else if (!snapshot.getBoolean("soloPowerRequirement"))
+            lines.add("Solo power checks are disabled. Judge the encounter before entering.");
+        else lines.add("The solo check passed. Confirm costs and entry at the Gate.");
+        if (!Double.isFinite(hp) || !Double.isFinite(maxHp) || maxHp<=0 || hp<=0
+                || !Double.isFinite(mana) || !Double.isFinite(maxMana) || maxMana<=0 || mana<0)
+            lines.add("Your current combat condition is uncertain.");
+        else {
+            if (MonarchTrialPreparationRules.injured(hp,maxHp))
+                lines.add("Recover health before committing.");
+            if (MonarchTrialPreparationRules.lowMana(mana,maxMana))
+                lines.add("Mana is below half. Allow recovery or prepare a cheaper opening.");
+        }
+        if (returnedDivine)
+            lines.add("Your Divine return is recorded. Gate permission and victory are separate.");
+        return List.copyOf(lines);
+    }
+
+    private static boolean flag(CompoundTag tag,String key) {
+        return tag.contains(key,Tag.TAG_BYTE) && (tag.getByte(key)==0 || tag.getByte(key)==1);
+    }
+}

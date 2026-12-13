@@ -186,6 +186,7 @@ public final class MonarchAuthorityTrials {
             lines.add(identity.name()+": "+MonarchEndgameQualification.earnedAuthority(p).map(Enum::name).orElse("unattuned")
                     +"; God qualification "+(MonarchEndgameQualification.earnedGod(p).isPresent()?"earned":"unearned")+".");
             if(PowerPolicyServer.authorityLedger(p.server).pendingMonarchJourney(p.getUUID()).isPresent())lines.add("Original return or Fragment settlement is pending; /huntermonarch authority return resumes it.");
+            else if(p.serverLevel()==p.server.overworld())lines.add(MonarchTrialPreparation.describe(p));
         }
         lines.add("Use authority expedition, attune, partial, complete or divine. Each later trial needs its own completed physical return.");
         return List.copyOf(lines);
@@ -578,6 +579,8 @@ public final class MonarchAuthorityTrials {
             if(!publish(Change.RETURN))return;
             if(kind==Kind.DISCOVERY&&checkpoint.returnedVictory())deliverFragment(owner,checkpoint);
             tell(owner,checkpoint.returnedVictory()?"Original "+kind.name().toLowerCase(Locale.ROOT)+" and physical return recorded.":"Original failed journey safely returned; no new stage was awarded.");close();
+            MonarchAuthorityRewards.reconcile(owner);
+            tell(owner,MonarchTrialPreparation.describe(owner));
         }
         Vec3 safeHome(){
             if(MonarchAuthorityArena.safe(server.overworld(),owner,home))return home;
@@ -619,6 +622,7 @@ public final class MonarchAuthorityTrials {
         for(var p:event.getServer().getPlayerList().getPlayers()){
             recover(p);if(!PowerPolicyServer.authorityHealthy(p.server))continue;
             for(var h:PowerPolicyServer.authorityLedger(p.server).monarchJourneys(p.getUUID()))if(h.kind()==Kind.DISCOVERY&&h.returnedVictory())deliverFragment(p,h);
+            MonarchAuthorityRewards.reconcile(p);
         }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void died(LivingDeathEvent event){
@@ -628,6 +632,6 @@ public final class MonarchAuthorityTrials {
     }
     @SubscribeEvent public static void drops(LivingDropsEvent event){if(MonarchAuthorityArena.owns(event.getEntity())&&!(event.getEntity() instanceof ServerPlayer))event.setCanceled(true);}
     @SubscribeEvent public static void xp(LivingExperienceDropEvent event){if(MonarchAuthorityArena.owns(event.getEntity()))event.setDroppedExperience(0);}
-    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){if(event.getEntity() instanceof ServerPlayer p){var s=ACTIVE.get(p);if(s!=null)s.close();}}
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){if(event.getEntity() instanceof ServerPlayer p){var s=ACTIVE.get(p);if(s!=null)s.close();MonarchAuthorityRewards.forget(p);}}
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){for(var s:List.copyOf(ACTIVE.values()))if(s.server==event.getServer())s.close();}
 }

@@ -1,0 +1,191 @@
+"""Offline preservation rehearsal for disposable, stopped pre-Alpha-2 fixtures.
+
+Compare an original, a separately pinned world_backup archive and a never-opened
+rollback directory. No save writer, profile change, conversion or launch.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import stat
+import sys
+import zlib
+
+import world_backup as backup
+from verify_native_parking_commission import checksum, identity, parse_json, read_nbt, tag
+
+PROFILE = "alpha1-awakening-v1"
+UNMARKED = "legacy-unmarked"  # Operator assertion only. Absence proves no provenance.
+MARKER = "data/huntersgates_release_profile.dat"
+POLICY = "data/huntersgates_world_powers.dat"
+VERSION = 3955  # Minecraft 1.21.1, also pinned by create_phase6_mine_gallery.py
+MIB = 1024 * 1024
+REFUSALS = {"migration_authorized": False, "native_compatibility_verified": False,
+            "profile_switch_authorized": False, "restore_authorized": False}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def directory(path):
+    path = Path(path).absolute()
+    require(".." not in path.parts, "Use an unambiguous directory path")
+    for part in (*reversed(path.parents), path):
+        require(stat.S_ISDIR(backup.checked_mode(part)), "Expected a directory")
+    return path.resolve(strict=True)
+
+
+def independent_file(path):
+    require(stat.S_ISREG(backup.checked_mode(path)) and path.lstat().st_nlink == 1,
+            "Expected an independent regular file without hard links")
+
+
+def pinned(archive, sha):
+    manifest = archive / "manifest.json"
+    independent_file(manifest)
+    require(checksum(sha) and 0 < manifest.stat().st_size <= 64 * MIB
+            and backup.digest(manifest)["sha256"] == sha, "Missing or wrong independent manifest pin")
+    inventory = backup.verify(archive)
+    # verify() compares Python values. Also reject True/1, 1.0/1 and duplicate
+    # fields by matching the exact schema-1 writer format (LF or CRLF).
+    expected = (json.dumps(inventory, sort_keys=True, indent=2) + "\n").encode()
+    raw = manifest.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == sha and raw in (expected, expected.replace(b"\n", b"\r\n")),
+            "Noncanonical backup manifest")
+    return inventory
+
+
+def checkpoint(root, name, limit):
+    path = root / name
+    require(0 < path.stat().st_size <= limit, "Empty or oversized checkpoint")
+    nbt = read_nbt(path, limit=limit)
+    require(tag(nbt, "DataVersion", 3) == VERSION, "Unsupported checkpoint DataVersion")
+    return tag(nbt, "data", 10)
+
+
+def policy_header(saved):
+    # Scope v1 to schema-1 pre-adoption saves. SharedProgressionAdoption and
+    # RangedKitAdoption remain separate, uninvoked native decisions.
+    require(tag(saved, "schema", 3) == 1, "Unsupported world-power schema")
+    for name in ("shared_progression_version", "sans_ranged_version"):
+        require(name not in saved or tag(saved, name, 3) == 0, "Already adopted or unknown version")
+    revision = tag(saved, "revision", 4)
+    require(revision >= 0 and tag(saved, "legacy_unique_blocked", 1) in (0, 1), "Invalid ownership header")
+    encoded = tag(saved, "policy_json", 8)
+    require(0 < len(encoded) <= 262144, "Invalid settings length")
+    settings = parse_json(encoded)
+    require(type(settings) is dict and type(settings.get("schema")) is int
+            and settings["schema"] in (1, 2)
+            and (("monarchs" in settings) == (settings["schema"] == 2))
+            and all(type(settings.get(k)) is dict for k in
+                    ("families", "player_pools", "npc_pools", "npc_mastery", "player_start"))
+            and ("monarchs" not in settings or type(settings["monarchs"]) is dict),
+            "Unsupported settings envelope")
+    holdings = tag(saved, "holdings", 9)
+    require(len(holdings) <= 100000 and all(t.kind == 10 for t in holdings), "Invalid holdings envelope")
+    authority = None
+    if "authority_v1" in saved:
+        ledger = tag(saved, "authority_v1", 10)
+        authority = tag(ledger, "schema", 3)
+        require(1 <= authority <= 5 and 0 <= tag(ledger, "revision", 4) <= revision,
+                "Unsupported Authority checkpoint")
+    return {"schema": 1, "revision": revision, "settings_schema": settings["schema"],
+            "holding_count": len(holdings), "authority_schema": authority}
+
+
+def headers(root, record, source_profile):
+    files = record["files"]
+    require(source_profile in (PROFILE, UNMARKED), "Unsupported source expectation")
+    require({"level.dat", POLICY} <= files.keys(), "Missing primary level or world-power checkpoint")
+    names = [*files, *record["directories"]]
+    require(len({name.casefold() for name in names}) == len(names), "Case-aliased paths")
+    for name in names:
+        for primary in (MARKER, POLICY):
+            if name.casefold().startswith(primary[:-4]):
+                require(name in (primary, primary + "_old") and name in files, "Ambiguous checkpoint path")
+    level = tag(read_nbt(root / "level.dat", limit=64 * MIB), "Data", 10)
+    require(tag(level, "DataVersion", 3) == VERSION and tag(level, "initialized", 1) == 1,
+            "Unsupported or uninitialized level")
+    embedded = "Player" in level
+    if embedded:
+        require(bool(tag(level, "Player", 10)), "Empty integrated player")
+    players = set()
+    for name, file in files.items():
+        if name.casefold().startswith("playerdata/") and name.casefold().endswith((".dat", ".dat_old")):
+            primary = name.removesuffix("_old")
+            actor = primary.removeprefix("playerdata/").removesuffix(".dat")
+            require(identity(actor) and primary == f"playerdata/{actor}.dat"
+                    and primary in files and file["size"] > 0, "Ambiguous or orphan player checkpoint")
+            players.add(primary)
+    require(embedded or players, "Missing player checkpoint inventory")
+    if source_profile == PROFILE:
+        require(MARKER in files, "Missing primary Alpha 1 marker")
+        for name in (MARKER, MARKER + "_old"):
+            if name in files:
+                saved = checkpoint(root, name, MIB)
+                require(set(saved) == {"schema", "profile"} and tag(saved, "schema", 3) == 1
+                        and tag(saved, "profile", 8) == PROFILE, "Unsupported or conflicting release marker")
+    else:
+        require(MARKER not in files and MARKER + "_old" not in files, "Unmarked fixture has release data")
+    policy = policy_header(checkpoint(root, POLICY, 16 * MIB))
+    if POLICY + "_old" in files:
+        policy_header(checkpoint(root, POLICY + "_old", 16 * MIB))
+    return {"release_marker": PROFILE if source_profile == PROFILE else None,
+            "power_header": policy, "player_file_count": len(players), "integrated_player": embedded}
+
+
+def check(source, archive, rollback, source_profile, manifest_sha256):
+    roots = [directory(path) for path in (source, archive, rollback)]
+    source, archive, rollback = roots
+    for i, root in enumerate(roots):
+        for other in roots[:i]:
+            require(not root.samefile(other) and root not in other.parents and other not in root.parents,
+                    "Use three separate, non-nested trees")
+    lock = source / "session.lock"
+    independent_file(lock)
+    lock_id = lock.lstat()
+    with backup.world_lock(source):
+        reference = pinned(archive, manifest_sha256)
+        for root in (source, archive / "world", rollback):
+            if root != archive / "world":
+                require(backup.describe(root, source=root == source) == reference,
+                        "Source or rollback differs from the pinned backup")
+            for name in reference["files"]:
+                independent_file(root / name)
+        observed = headers(archive / "world", reference, source_profile)
+        require(pinned(archive, manifest_sha256) == reference
+                and backup.describe(rollback) == reference
+                and backup.describe(source, source=True) == reference, "Changed during inspection")
+        # Byte equality alone cannot prove independent rollback custody.
+        for root in (source, archive / "world", rollback):
+            for name in reference["files"]:
+                independent_file(root / name)
+        independent_file(lock)
+        require(lock.stat().st_ino == lock_id.st_ino and lock.stat().st_dev == lock_id.st_dev,
+                "Original session lock replaced")
+    return {"schema": 1, "status": "preservation_bytes_verified", **REFUSALS,
+            "scope": "offline rehearsal only; owner semantics and reopen unverified",
+            "source_expectation": source_profile, "minecraft_data_version": VERSION, **observed,
+            "manifest_sha256": manifest_sha256, "files": len(reference["files"]),
+            "directories": len(reference["directories"]),
+            "bytes": sum(item["size"] for item in reference["files"].values())}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    for name in ("source", "archive", "rollback", "source_profile", "manifest_sha256"):
+        parser.add_argument(name)
+    args = parser.parse_args()
+    try:
+        result = check(**vars(args))
+    except (OSError, ValueError, EOFError, zlib.error, RecursionError, backup.BackupError) as exc:
+        print(json.dumps({"schema": 1, "status": "blocked", **REFUSALS, "reason": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps(result, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -5,6 +5,13 @@ import java.util.List;
 /** Test player only. Rank directions in the known 32x32 trial room.
  * The native movement and collision checks still own every submitted step. */
 final class ChamberRetreat {
+    /** At critical health, waiting to fund a later area cast leaves an
+     * active archer uncontested. Only prefer the existing basic input.
+     * Never lowers a paid reserve or claims the input can hit. */
+    static boolean urgentBasic(double hp,double max,boolean archer,boolean attacking,double distanceSquared) {
+        return Double.isFinite(hp)&&Double.isFinite(max)&&max>0&&hp>0&&hp<=max*.20
+                && archer&&attacking&&distanceSquared>=0&&distanceSquared<=18*18;
+    }
     record Point(double x, double z) {
         Point along(Point direction, double distance) {
             return new Point(x + direction.x * distance, z + direction.z * distance);

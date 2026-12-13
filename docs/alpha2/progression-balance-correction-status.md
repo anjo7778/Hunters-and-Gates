@@ -1,0 +1,22 @@
+# Alpha 2.1 correction candidate — isolated from active development
+
+Base pilot: [2f3764001361ef3527f6fdb9a6863da9826542f2](https://github.com/anjo7778/Hunters-and-Gates/commit/2f3764001361ef3527f6fdb9a6863da9826542f2). This is the first narrow candidate for the owner's eight requested corrections. It imports the complete approved roadmap update and does not change the nine kits, the native God admission formula, the original trial requirements, the active pilot ref, the original starting inventories, the campaign deadlines, the Alpha 2 new-world refusal, or release/deployment state.
+
+| Requested lane | Candidate work | Acceptance still required |
+| --- | --- | --- |
+| Authority trial rewards | Seven shared Monarchs: authentic returned Partial/Complete/Divine certificates can credit the original native SLR XP bank once per original identity and stage. The receipt is retained with the same player snapshot, and the existing world checkpoint must pass first. No repeatable kill XP, no free level grants. | Exact native receipt/credit, real level/point rewards, save/reopen, death/clone, failure/retry, integrated owner save, no duplicate reward and malformed-record tests; Shadow and Judgment's separate return owners need equivalent authenticated integration. Balance must be measured. |
+| First Job Change difficulty | Preserved pilot and original tests. | Distinguish controller deaths from balance defects; real earned six-chamber completion, natural preparation and physical input. |
+| Between-trial recovery | Owner status/return provides actual health, mana, hunger and worn-equipment advice. Positive shared controller waits for existing natural recovery and attempts only already-owned safe food via normal native use, preserving original input/time limits and resources; shortages are reported. | Native food consumption, healing, actual purchase/restocking and repair route, safe return/retry and full campaign. Advice is not a gate or a free healing service. |
+| God Dominion | Retains existing pilot's earned returned-Divine compatibility scopes and original protection. | Authentic non-God entry, positive paid counters and solo victory/return; no lowering/bypassing native ward merely to pass. |
+| Mana/admission | Retains existing pilot corrections and paid-action guards. | Reproduce false refusal and paid lifecycle; native replays. |
+| Combat navigation | Retains pilot's bounded steering corrections. | Original live navigation and full campaign replays. |
+| Client/server sync | Retains pilot's native mana projection and focus fixes. | Actual rendered client/HUD, limiter removal, physical input and restart verification. |
+| Existing-world upgrades | Retains deliberate profile safety refusal. | Explicit versioned migration, backup/rollback and representative real-world state conservation; do not enable until qualified. |
+
+## Provisional reward calibration
+
+Use a fixed, versioned award derived from the existing native XP curve at each authored chamber baseline: Partial 4,928 XP (75 to 79), Complete 13,312 XP (100 to 108), Divine 29,952 XP (150 to 162). Total 48,192 once-only XP; no Discovery/Attunement bonus. This is a proposed initial tuning, not measured final balance, not a guarantee of a particular new level, and not a fix for the entire 97,360 power gap. The original small/large dungeon reward and legitimate progression route still require measurement. Real previous returned victories of the shared profile may qualify once if their original certificates are intact; corrupted/conflicting receipts are not erased. No automatic existing-world conversion. The native player receipt and XP bank are written together, with a subsequent native checkpoint; on save failure live credit is not reapplied and checkpoint retry does not grant XP. Cross-file crash atomicity and respawn behavior are **not qualified** by this design.
+
+## Validation boundary
+
+60 pure Java 21 checks were run locally against the exact two rules class texts: the reward quote and advisory condition predicates. These checks do not exercise Minecraft, NBT, native XP synchronization, a stage return or a real item-use input. The added JUnit class and all integrated gameplay work require the actual pinned Gradle/CI runtime. Retain original native and rendered tests and add exact native reward/recovery tests before acceptance. The unqualified live candidate must not be installed as a release. No user data migration or pack activation.

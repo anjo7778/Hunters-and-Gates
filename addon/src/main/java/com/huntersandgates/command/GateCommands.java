@@ -26,6 +26,7 @@ public final class GateCommands {
         var root = Commands.literal("huntergates")
                 .executes(context -> status(context.getSource()))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(Commands.literal("readiness").executes(context -> readiness(context.getSource())))
                 .then(Commands.literal("help").executes(context -> help(context.getSource())))
                 .then(Commands.literal("raidplan").then(Commands.argument("threat", IntegerArgumentType.integer(1,9))
                         .executes(context -> raidPlan(context.getSource(),IntegerArgumentType.getInteger(context,"threat")))));
@@ -72,6 +73,33 @@ public final class GateCommands {
         return 1;
     }
 
+    /** Never return private combat, mana or progression details to a command
+     * block, log recipient or administrator executing on somebody else's behalf. */
+    private static int readiness(CommandSourceStack source) throws CommandSyntaxException {
+        var player=source.getPlayerOrException();
+        var gate=GateAccessService.nearestGate(player);
+        if(gate==null)return fail(source,NO_GATE);
+        var rights=GateAccessService.authorize(player,gate,GateRightsState.Mode.SOLO);
+        if(!rights.allowed()){
+            player.sendSystemMessage(Component.literal(rights.reason()));
+            return 0;
+        }
+        if(!player.isAlive() || player.isRemoved() || player.isSpectator()
+                || player.server.getPlayerList().getPlayer(player.getUUID())!=player
+                || player.serverLevel()!=gate.level() || !player.hasLineOfSight(gate)) {
+            player.sendSystemMessage(Component.literal("Stand in view of the nearest Gate to assess your readiness."));
+            return 0;
+        }
+        var snapshot=com.nexshey.huntersociety.gate.GateEntryManager.buildSnapshot(player,gate,"");
+        var lines=com.huntersandgates.assessment.GateReadiness.describe(snapshot,
+                player.getHealth(),player.getMaxHealth(),
+                com.huntersandgates.integration.NativeHunterAccess.mana(player),
+                com.huntersandgates.integration.NativeHunterAccess.maxMana(player),
+                com.huntersandgates.monarch.MonarchEndgameQualification.earnedGod(player).isPresent());
+        for(var line:lines)player.sendSystemMessage(Component.literal(line));
+        return 1;
+    }
+
     private static int raidPlan(CommandSourceStack source,int threat) throws CommandSyntaxException {
         var player=source.getPlayerOrException();
         try {
@@ -99,6 +127,7 @@ public final class GateCommands {
         success(source, "Hunters & Gates gate access:");
         success(source, "Stand within 16 blocks of a gate in the Overworld. These commands use the nearest gate.");
         success(source, "/huntergates [status] shows the gate owner, restrictions and your entry permissions.");
+        success(source, "/huntergates readiness privately compares your current condition and the native solo decision.");
         success(source, "/huntergates raidplan <1-9> gives the guild master a conservative NPC roster estimate, not raid authorization.");
         success(source, "/huntergates permit <solo|party|both> requests Association permission for one world day, subject to eligibility.");
         success(source, "/huntergates grant <player> <solo|party|both> <days:1-30> grants temporary entry; /huntergates revoke <player> removes a grant you control. The recipient must be online.");

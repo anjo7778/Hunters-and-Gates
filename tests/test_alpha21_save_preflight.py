@@ -1,0 +1,302 @@
+"""Synthetic byte-preservation controls only. No game fixture or user save."""
+import gzip
+import json
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import alpha21_save_preflight as preflight
+import world_backup as backup
+
+PLAYER = "playerdata/4c2224dd-2622-3554-8fc2-daca438e01df.dat"
+ACTOR = "4c2224dd-2622-3554-8fc2-daca438e01df"
+MARKER = "data/huntersgates_release_profile.dat"
+POLICY = "data/huntersgates_world_powers.dat"
+PROFILE = "alpha1-awakening-v1"
+LEGACY = "legacy-unmarked"
+
+
+def text(value):
+    data = value.encode()
+    return struct.pack(">H", len(data)) + data
+
+
+def field(kind, name, value):
+    return bytes([kind]) + text(name) + value
+
+
+def number(name, value):
+    return field(3, name, struct.pack(">i", value))
+
+
+def compound(name, fields):
+    return field(10, name, fields + b"\0")
+
+
+def nbt(data):
+    return gzip.compress(compound("", data), mtime=0)
+
+
+def saved(payload):
+    return nbt(number("DataVersion", 3955) + compound("data", payload))
+
+
+def marker(profile=PROFILE, schema=number("schema", 1), extra=b""):
+    return saved(schema + field(8, "profile", text(profile)) + extra)
+
+
+def policy(schema=1, additional=b"", ledger=5, settings=1):
+    options = {"schema": settings, "families": {}, "player_pools": {},
+               "npc_pools": {}, "npc_mastery": {}, "player_start": {}}
+    return saved(number("schema", schema) + field(4, "revision", struct.pack(">q", 2))
+                 + field(1, "legacy_unique_blocked", b"\0")
+                 + field(8, "policy_json", text(json.dumps(options)))
+                 + field(9, "holdings", b"\x0a\0\0\0\0")
+                 + compound("authority_v1", number("schema", ledger) + field(4, "revision", struct.pack(">q", 1)))
+                 + additional)
+
+
+def level(version=3955, embedded=False):
+    player = compound("Player", number("synthetic", 42)) if embedded else b""
+    return nbt(compound("Data", number("DataVersion", version) + field(1, "initialized", b"\1") + player))
+
+
+def fixture(path):
+    # Only headers are NBT. Other owner bytes are deliberate opaque sentinels.
+    files = {"session.lock": b"lock", "level.dat": level(), "level.dat_old": b"old level",
+             MARKER: marker(), POLICY: policy(), PLAYER: b"inventory-rank-stats-monarch-XP-receipt",
+             PLAYER + "_old": b"old actor", "data/hunter_society.dat": b"guild-roster",
+             "advancements/" + ACTOR + ".json": b"{}", "dimensions/a/b/region/r.0.0.mca": b"region",
+             "data/unknown_future.dat": b"opaque", "serverconfig/foreign.toml": b"foreign"}
+    for name, payload in files.items():
+        target = path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(payload)
+    (path / "empty").mkdir()
+
+
+class Preservation(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / "original"
+        self.archive = self.root / "backup"
+        self.restored = self.root / "rollback"
+        fixture(self.source)
+
+    def rehearse(self):
+        backup.create(self.source, self.archive)
+        self.manifest = self.archive / "manifest.json"
+        self.pin = backup.digest(self.manifest)["sha256"]
+        backup.verify(self.archive)
+        shutil.copytree(self.archive / "world", self.restored)
+
+    def check(self, expectation=PROFILE):
+        return preflight.check(self.source, self.archive, self.restored, expectation, self.pin)
+
+    def cli(self, *extra):
+        return subprocess.run([sys.executable, "-B", str(ROOT / "tools/alpha21_save_preflight.py"),
+                               str(self.source), str(self.archive), str(self.restored), PROFILE,
+                               self.pin, *extra], text=True, capture_output=True, timeout=15)
+
+    def test_independent_rollback_after_damage_to_disposable_working_copy(self):
+        original = backup.describe(self.source)
+        self.rehearse()
+        working = self.root / "failed-trial"
+        shutil.copytree(self.archive / "world", working)
+        (working / PLAYER).write_bytes(b"interrupted")
+        with self.assertRaises(ValueError):
+            preflight.check(self.source, self.archive, working, PROFILE, self.pin)
+        unchanged = [backup.describe(p) for p in (self.archive, self.restored)]
+        result = self.cli()
+        self.assertEqual(0, result.returncode, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual("preservation_bytes_verified", report["status"])
+        self.assertEqual(5, report["power_header"]["authority_schema"])
+        self.assertEqual(1, report["player_file_count"])
+        for key in ("migration_authorized", "restore_authorized", "profile_switch_authorized",
+                    "native_compatibility_verified"):
+            self.assertIs(report[key], False)
+        self.assertEqual(original, backup.describe(self.source))
+        self.assertEqual(unchanged, [backup.describe(p) for p in (self.archive, self.restored)])
+        self.assertEqual(b"interrupted", (working / PLAYER).read_bytes())
+
+    def test_unmarked_requires_explicit_expectation_and_does_not_infer_legacy(self):
+        (self.source / MARKER).unlink()
+        self.rehearse()
+        with self.assertRaises(ValueError):
+            self.check()
+        self.assertIsNone(self.check(LEGACY)["release_marker"])
+        self.assertFalse((self.source / MARKER).exists())
+
+    def test_integrated_only_exact_primary_and_recovery(self):
+        (self.source / PLAYER).unlink()
+        (self.source / (PLAYER + "_old")).unlink()
+        (self.source / "level.dat").write_bytes(level(embedded=True))
+        (self.source / (MARKER + "_old")).write_bytes(marker())
+        (self.source / (POLICY + "_old")).write_bytes(policy())
+        self.rehearse()
+        self.assertTrue(self.check()["integrated_player"])
+        self.assertEqual(0, self.check()["player_file_count"])
+
+    def test_wrong_or_new_profile_and_apply_flag_refused(self):
+        self.rehearse()
+        for value in (LEGACY, "legacy", "alpha2-age-of-monarchs-v1", PROFILE + " "):
+            with self.assertRaises(ValueError):
+                self.check(value)
+        self.assertEqual(2, self.cli("--apply").returncode)
+
+    def test_recovery_only_marker_never_counts_as_unmarked(self):
+        (self.source / MARKER).rename(self.source / (MARKER + "_old"))
+        self.rehearse()
+        for value in (PROFILE, LEGACY):
+            with self.assertRaises(ValueError):
+                self.check(value)
+
+    def test_invalid_envelopes_block_even_when_all_copies_match(self):
+        wrong = marker("alpha2-age-of-monarchs-v1")
+        for index, (name, payload) in enumerate((
+                ("level.dat", level(3956)), ("level.dat", None), (PLAYER, None), (POLICY, None),
+                (MARKER, wrong), (MARKER, marker(schema=field(1, "schema", b"\1"))),
+                (MARKER, marker(extra=number("schema", 1))), (MARKER, marker(extra=number("future", 0))),
+                (MARKER, marker(schema=number("schema", 2))), (MARKER, marker()[:-3]),
+                (MARKER + "_old", wrong), (POLICY, policy(2)), (POLICY, policy(ledger=6)),
+                (POLICY, policy(additional=number("shared_progression_version", 1))),
+                (POLICY, policy(additional=number("sans_ranged_version", 1))),
+                (POLICY, policy(settings=True)), (POLICY + "_old", policy(99)))):
+            with self.subTest(index=index, name=name):
+                stage = self.root / str(index)
+                source, archive, restored = (stage / n for n in ("source", "backup", "restore"))
+                shutil.copytree(self.source, source)
+                if payload is None:
+                    (source / name).unlink()
+                else:
+                    (source / name).write_bytes(payload)
+                backup.create(source, archive)
+                shutil.copytree(archive / "world", restored)
+                pin = backup.digest(archive / "manifest.json")["sha256"]
+                with self.assertRaises((ValueError, EOFError, OSError)):
+                    preflight.check(source, archive, restored, PROFILE, pin)
+
+    def test_every_file_and_empty_directory_preserved(self):
+        self.rehearse()
+        for file in self.restored.rglob("*"):
+            if file.is_file():
+                with self.subTest(file=file.name):
+                    content = file.read_bytes()
+                    file.write_bytes(content + b"!")
+                    with self.assertRaises(ValueError):
+                        self.check()
+                    file.write_bytes(content)
+        (self.restored / "empty").rmdir()
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_rollback_with_active_or_stale_session_lock_refused(self):
+        self.rehearse()
+        (self.restored / "session.lock").write_bytes(b"lock")
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_stale_pin_and_bool_schema_rejected(self):
+        self.rehearse()
+        record = json.loads(self.manifest.read_bytes())
+        record["schema"] = True
+        self.manifest.write_text(json.dumps(record, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "pin"):
+            self.check()
+        self.pin = backup.digest(self.manifest)["sha256"]
+        with self.assertRaisesRegex(ValueError, "Noncanonical"):
+            self.check()
+
+    def test_held_source_lock_refused_without_writes(self):
+        self.rehearse()
+        with backup.world_lock(self.source):
+            result = self.cli()
+        self.assertEqual(1, result.returncode)
+        self.assertEqual("", result.stdout)
+        self.assertIn("session lock unavailable", json.loads(result.stderr)["reason"])
+
+    def test_restore_cannot_alias_source_archive_or_hard_link(self):
+        self.rehearse()
+        for path in (self.archive / "world", self.source):
+            with self.assertRaises(ValueError):
+                preflight.check(self.source, self.archive, path, PROFILE, self.pin)
+        target = self.restored / PLAYER
+        target.unlink()
+        target.hardlink_to(self.source / PLAYER)
+        with self.assertRaisesRegex(ValueError, "hard links"):
+            self.check()
+
+    def test_original_change_during_read_refused(self):
+        self.rehearse()
+        original = preflight.headers
+
+        def changed(*args):
+            result = original(*args)
+            (self.source / PLAYER).write_bytes(b"external")
+            return result
+
+        with patch.object(preflight, "headers", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "Changed"):
+                self.check()
+
+    def test_simulated_windows_reparse_parent_refused_before_lock(self):
+        self.rehearse()
+        real = Path.lstat
+
+        def reparse(path):
+            info = real(path)
+            if path == self.root:
+                return SimpleNamespace(st_mode=info.st_mode, st_file_attributes=0x400)
+            return info
+
+        with patch.object(Path, "lstat", reparse), patch.object(backup, "world_lock") as lock:
+            with self.assertRaisesRegex(backup.BackupError, "reparse"):
+                self.check()
+            lock.assert_not_called()
+
+    def test_link_substitution_with_identical_bytes_during_observation_blocked(self):
+        self.rehearse()
+        original = preflight.headers
+
+        def linked(*args):
+            result = original(*args)
+            target = self.restored / PLAYER
+            target.unlink()
+            target.hardlink_to(self.archive / "world" / PLAYER)
+            return result
+
+        with patch.object(preflight, "headers", side_effect=linked):
+            with self.assertRaisesRegex(ValueError, "hard links"):
+                self.check()
+
+    def test_orphan_offline_player_refused_even_with_embedded_owner(self):
+        (self.source / "level.dat").write_bytes(level(embedded=True))
+        (self.source / PLAYER).unlink()
+        self.rehearse()
+        with self.assertRaisesRegex(ValueError, "orphan player"):
+            self.check()
+
+    def test_rewritten_backup_and_rebased_copies_do_not_match_original_pin(self):
+        self.rehearse()
+        for root in (self.source, self.archive / "world", self.restored):
+            (root / PLAYER).write_bytes(b"rebased")
+        replacement = backup.describe(self.archive / "world")
+        self.manifest.write_text(json.dumps(replacement, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        self.assertEqual(backup.verify(self.archive), replacement)
+        with self.assertRaisesRegex(ValueError, "pin"):
+            self.check()
+
+
+if __name__ == "__main__":
+    unittest.main()

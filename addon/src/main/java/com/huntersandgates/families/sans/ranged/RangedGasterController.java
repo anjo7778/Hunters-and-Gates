@@ -235,7 +235,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             nodes.add(new RangedBlasterFrame.Node(node.index(),node.kind(),node.origin(),clipped.getOrDefault(selected,node.terrainEnd()),age,first,phase));
         }
         if(nodes.stream().anyMatch(node->position().distanceToSqr(node.origin())>128*128||position().distanceToSqr(node.end())>128*128)){discard();return;}
-        entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes).encode());
+        entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes,volley.geometry().fullSize()).encode());
     }
     record ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width){}
     /** Read-only forecasts use the same slower fallback even when another

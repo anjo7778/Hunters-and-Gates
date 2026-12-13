@@ -70,6 +70,15 @@ SUPPORTING=(
     'addon/src/main/resources/huntersgates.god_compat.mixins.json',
     'addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json',
     'tools/run_alpha2_shared_monarch.py',
+    'tools/verify_native_parking_commission.py',
+    'addon/src/gameTest/java/com/huntersandgates/test/NativeStageBankWitness.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/TrialSupplyInputs.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/TrialSupplyRules.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchTrialSupplies.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchTrialPreparation.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchTrialPreparationRules.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchTrialRewardRules.java',
+    'addon/src/main/java/com/huntersandgates/monarch/MonarchAuthorityRewards.java',
     'tools/run_alpha2_native_components.py',
     'addon/gradle/wrapper/gradle-wrapper.jar',
     'tools/alpha2_last_judgment_inventory.json',
@@ -316,6 +325,82 @@ def evidence(runtime: Path,identity: str,starting: dict) -> dict:
     return {'journey_sha256':digest(path),'god_sha256':digest(god),'journey':row,'god':donor}
 
 
+def stage_banks(runtime: Path, row: dict, console: str) -> list[dict]:
+    """Independently reconcile saved player checkpoints, including failure prefixes.
+
+    Only for the controlled uncapped profile. No trial kill XP or other earnings
+    between Attunement and Divine. Native stat spending resumes after Divine.
+    """
+    import struct
+    from verify_native_parking_commission import read_nbt, tag
+
+    def identifier(compound, name):
+        words=tag(compound,name,11)
+        require(len(words)==4,'Bad UUID length in '+name)
+        return original_uuid(str(uuid.UUID(bytes=struct.pack('>4i',*words))),name)
+
+    identity=row['identity']
+    actor=original_uuid(row['actor'],'Original actor')
+    stages=row['returned_stages']
+    require(identity in IDENTITIES and [s['kind'] for s in stages]==list(KINDS[:len(stages)]),
+            'Unexpected order of native stage banks')
+    rewards={'PARTIAL':4928,'COMPLETE':13312,'DIVINE':29952}
+    hashes=re.findall(r'^HG_AUTHORITY_SETTLED_BANK (PARTIAL|COMPLETE|DIVINE) ([0-9a-f]{64})\r?$',console,re.M)
+    require([kind for kind,_ in hashes]==[s['kind'] for s in stages if s['kind'] in rewards],
+            'Missing or repeated post-level native checkpoint')
+    expected={}
+    used={actor}
+    previous=None
+    result=[]
+    for stage in stages:
+        kind=stage['kind']
+        path=runtime/'shared-monarch-evidence'/identity/(kind.lower()+'-player.original.nbt')
+        require(original_file(path,8*1024*1024) and digest(path)==stage['player_sha256'],
+                'Missing or changed native player checkpoint')
+        data=read_nbt(path,limit=8*1024*1024)
+        require(identifier(data,'UUID')==actor,'Stage bank belongs to a different player')
+        attempt=original_uuid(stage['attempt'],'Stage attempt')
+        receipt=original_uuid(stage['return'],'Stage return')
+        require(len(used|{attempt,receipt})==len(used)+2,'Replayed stage identifier')
+        used.update((attempt,receipt))
+        amount=rewards.get(kind,0)
+        if amount:
+            expected[identity+'/'+kind]=(actor,attempt,receipt,amount)
+        records=data
+        for key in ('NeoForgeData','PlayerPersisted','huntersgates:monarch_stage_xp_v1'):
+            records=tag(records,key,10) if key in records else {}
+        require(records.keys()==expected.keys(),'Missing, early or extraneous stage marker')
+        for key,values in expected.items():
+            marker=tag(records,key,10)
+            require(set(marker)=={'schema','owner','attempt','receipt','xp'} and tag(marker,'schema',3)==1
+                    and (identifier(marker,'owner'),identifier(marker,'attempt'),identifier(marker,'receipt'),
+                         tag(marker,'xp',3))==values,'Original stage reward receipt mismatch')
+        def bank_values(source):
+            stats=tag(tag(source,'neoforge:attachments',10),'sololeveling:player_variables',10)
+            level,xp,points=[tag(stats,k,6) for k in ('Level','Xp','SkillPoints')]
+            require(all(math.isfinite(x) and x>=0 for x in (level,xp,points)) and level.is_integer()
+                    and points.is_integer() and 150<=level<=2147483646,'Invalid native progression bank')
+            if previous is not None:
+                old,bank,unspent=previous
+                cost=8*(int(level)**2-int(old)**2)
+                require(level>=old and points==unspent+3*(level-old)
+                        and abs(xp+cost-bank-amount)<1e-7,'Unexpected native XP, level or point change')
+            return level,xp,points
+        level,xp,points=bank_values(data)
+        if amount:
+            settled=path.with_name(kind.lower()+'-bank.original.nbt')
+            require(original_file(settled,8*1024*1024) and digest(settled)==dict(hashes)[kind],
+                    'Missing or changed settled native player checkpoint')
+            saved=read_nbt(settled,limit=8*1024*1024)
+            retained=tag(tag(tag(saved,'NeoForgeData',10),'PlayerPersisted',10),'huntersgates:monarch_stage_xp_v1',10)
+            require(identifier(saved,'UUID')==actor and retained==records,'Settled player or receipt mismatch')
+            level,xp,points=bank_values(saved)
+        require(xp<8*(2*level+1),'Native leveling has not settled')
+        previous=(level,xp,points)
+        result.append(dict(kind=kind,level=level,xp=xp,points=points,award=amount))
+    return result
+
+
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
@@ -366,6 +451,7 @@ def main() -> int:
         record['original_native_clock']=native_clock(original_console)
         record['original_profile']=profile(original_console,args.identity)
         record['original_journey']=evidence(world,args.identity,record['original_profile'])
+        record['authority_stage_banks']=stage_banks(world,record['original_journey']['journey'],original_console)
         record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])
         record['saved_policy']=original.observe_saved(world,original.PHASES[1])
         require(original.git('rev-parse','HEAD')==source and not original.git('status','--porcelain','--untracked-files=all')

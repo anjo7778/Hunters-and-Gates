@@ -348,6 +348,17 @@ public final class FoodRuntime {
                 if(open(player,s.id(),"")){event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);}return;
             }
     }
+    /** Opens the ordinary local counter. The immutable view is only the menu
+     * already issued to this exact online player. Purchase always revalidates it. */
+    public static java.util.Optional<FoodNetwork.Shop> openNearbyMenu(ServerPlayer player){
+        if(!enabled(player.server)||player.server.getPlayerList().getPlayer(player.getUUID())!=player)
+            return java.util.Optional.empty();
+        var site=nearestSite(data(player.server),position(player.serverLevel(),player.blockPosition()));
+        if(site==null || !open(player,site.id(),""))return java.util.Optional.empty();
+        var issued=LEASES.get(player.getUUID());
+        return issued!=null && issued.player().equals(player.getUUID()) && issued.business().equals(site.id())
+                ? java.util.Optional.of(issued.menu()) : java.util.Optional.empty();
+    }
     public static boolean open(ServerPlayer player,String business,String notice){
         if(!enabled(player.getServer())||!player.isAlive()||player.isSpectator())return false;
         var saved=data(player.getServer());var b=saved.economy.business(business);var s=site(saved,business);
@@ -439,8 +450,8 @@ public final class FoodRuntime {
             ctx.getSource().sendSuccess(()->Component.literal(result),false);return 1;})));
         for(var mode:FoodSettings.Hunger.values())root.then(Commands.literal("hunger").then(Commands.literal(mode.name().toLowerCase(java.util.Locale.ROOT)).executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();if(!operator(p))return 0;var d=data(p.getServer());d.settings(new FoodSettings(d.settings.enabled(),mode));return 1;})));
-        root.then(Commands.literal("menu").executes(ctx->{var p=ctx.getSource().getPlayerOrException();var d=data(p.getServer());
-            var nearby=nearestSite(d,position(p.serverLevel(),p.blockPosition()));return nearby!=null&&open(p,nearby.id(),"")?1:0;}));
+        root.then(Commands.literal("menu").executes(ctx->
+                openNearbyMenu(ctx.getSource().getPlayerOrException()).isPresent()?1:0));
         root.then(Commands.literal("sell").executes(ctx->{var p=ctx.getSource().getPlayerOrException();String result=sellHeld(p);
             ctx.getSource().sendSuccess(()->Component.literal(result),false);return 1;}));
         event.getDispatcher().register(root);

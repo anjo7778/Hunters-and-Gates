@@ -164,6 +164,10 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
+        // Positive pilot only. Actual home time, finite supplies and public purchases.
+        Kind recoveryKind;int recoveryStarted=-1,recoveryLastFood=-100;
+        TrialSupplyInputs supplies;
+        boolean recoveryFinished;
         final ChamberRetreat.Approach coveredApproach=new ChamberRetreat.Approach();
         final ChamberRetreat.BreathOpening breathOpening=new ChamberRetreat.BreathOpening();
         Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of(),lastApproachInput=Map.of();
@@ -276,10 +280,18 @@ public final class NativeSharedMonarchJourneyGameTests {
                 // every subsequent injury and recovery is actual native play.
                 p.setHealth(p.getMaxHealth());phase=1;return false;
             }
+            if(phase==3){
+                if(!investReturnedBank())return false;
+                phase=2;god=new NativeSharedMonarchGodContinuation(h,p);return false;
+            }
             if(phase==2){h.assertTrue(god!=null,"A real separate donor God continuation is mandatory");return god.tick();}
             if(!admitted){
                 h.assertTrue(p.serverLevel()==p.server.overworld()&&!p.isChangingDimension(),"Every later trial begins after a physical native home return");
                 if(MonarchAuthorityRules.combat(kind)&&!originalStageInputsReady())return false;
+                if(positiveComponent && com.huntersandgates.monarch.MonarchTrialRewardRules.amount(kind.name())>0){
+                    preLevel=f.state().Level;preXp=f.state().Xp;prePoints=f.state().SkillPoints;
+                    firstReturnTick=-1;
+                }
                 var reason=MonarchAuthorityTrials.begin(p,kind);
                 h.assertTrue(MonarchAuthorityTrials.observe(p).filter(o->o.kind().equals(kind.name())).isPresent(),
                         "Production owner must accept the exact earned predecessor: "+kind+"; "+reason);
@@ -287,8 +299,13 @@ public final class NativeSharedMonarchJourneyGameTests {
             }
             var won=PowerPolicyServer.authorityLedger(p.server).monarchJourney(p.getUUID(),identity,kind).orElse(null);
             if(won!=null&&!MonarchAuthorityTrials.ownsReturn(p)){
+                if(positiveComponent&&!verifyStageXP(won))return false;
                 verifyReturn(won);returned.add(won);admitted=false;observedBodies.clear();
-                if(kind==Kind.DIVINE){phase=2;god=new NativeSharedMonarchGodContinuation(h,p);return false;}
+                if(kind==Kind.DIVINE){
+                    if(positiveComponent)phase=3;
+                    else{phase=2;god=new NativeSharedMonarchGodContinuation(h,p);}
+                    return false;
+                }
                 kind=Kind.values()[kind.ordinal()+1];return false;
             }
             var observation=MonarchAuthorityTrials.observe(p).orElseThrow(()->new AssertionError("Original journey unexpectedly disappeared: "+status()));
@@ -303,7 +320,8 @@ public final class NativeSharedMonarchJourneyGameTests {
          * returned home. Its lessons and paid manifestation cleanup must not
          * begin with a source still cooling from the preceding chamber. This
          * wait consumes the unchanged overall journey clock; no native trial
-         * has been admitted and no cast, payment or movement input is made. */
+         * has been admitted. Ordinary food and waiting are native preparation,
+         * not a resource refill or grant. */
         boolean originalStageInputsReady(){
             var roots=new LinkedHashSet<String>();
             for(var goal:MonarchAuthorityRules.goals(identity,kind))roots.add(goal.ability());
@@ -317,7 +335,41 @@ public final class NativeSharedMonarchJourneyGameTests {
                         "world_tick",p.serverLevel().getGameTime(),"maximum_remaining_native_cooldown_ticks",remaining,
                         "controller_ability_roots",List.copyOf(roots))));
             }
-            return remaining<=0;
+            boolean recovery= !positiveComponent || prepareOriginalRecovery();
+            return remaining<=0 && recovery;
+        }
+        /** Uses only the original bounded preparation window, never a native admission change. */
+        boolean prepareOriginalRecovery(){
+            if(recoveryKind!=kind){
+                recoveryKind=kind;recoveryStarted=age;recoveryLastFood=-100;recoveryFinished=false;
+                supplies=new TrialSupplyInputs(h,p,()->positiveComponent && !admitted && phase==1
+                        && !MonarchAuthorityTrials.ownsReturn(p));
+            }
+            int elapsed=age-recoveryStarted;
+            if(!supplies.settled(elapsed))return false;
+            if(recoveryFinished)return true;
+            boolean injured=MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth());
+            int food=p.getFoodData().getFoodLevel();
+            boolean lowMana=MonarchTrialPreparationRules.lowMana(HunterMana.current(p),HunterMana.maximum(p));
+            if(elapsed>=600||!injured&&!lowMana)
+                return recoveryDone(elapsed>=600?"bounded_wait_exhausted":"health_target");
+            if(TrialSupplyRules.inputDue(elapsed,age-recoveryLastFood,injured,p.isUsingItem())){
+                recoveryLastFood=age;
+                supplies.tryInput(food);
+                if(!supplies.settled(elapsed))return false;
+            }
+            if(lowMana || elapsed<100 || supplies.hasInput(food)
+                    || MonarchTrialPreparationRules.foodSupportsRecovery(food,
+                       p.serverLevel().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_NATURAL_REGENERATION)))
+                return false;
+            return recoveryDone("owned_recovery_unavailable");
+        }
+        private boolean recoveryDone(String reason){
+            recoveryFinished=true;
+            System.out.println("HG_ALPHA2_SHARED_MONARCH_PREPARATION "+identity+" "+kind+" health="+p.getHealth()
+                    +" max="+p.getMaxHealth()+" food="+p.getFoodData().getFoodLevel()+" age="+age+" reason="+reason
+                    +" mana="+HunterMana.current(p)+" shop="+supplies.shop());
+            return true;
         }
         void openGallery(){
             h.assertTrue(NativeOreTrial.definitionMatches(GALLERY),"The unchanged shipped ordinary S gallery is the genuine expedition");
@@ -398,6 +450,38 @@ public final class NativeSharedMonarchJourneyGameTests {
                             &&!snapshot.getBoolean("nationalLevel")&&snapshot.getBoolean("soloPowerRequirement")
                             &&snapshot.getLong("targetPower")==21_000,
                     "Only the unchanged original ordinary S Gate and native power requirement own this assessment: "+snapshot);
+        }
+        private int earnedInputs;
+        /** Separate from the historical S licence setup. Spend only the live
+         * remaining bank, one public panel input per tick, after all five
+         * original checkpoints. The original GOD gate still decides entry. */
+        private boolean investReturnedBank(){
+            var state=f.state();var feet=p.blockPosition();var level=p.serverLevel();
+            h.assertTrue(positiveComponent&&returned.size()==5&&kind==Kind.DIVINE
+                            &&!MonarchAuthorityTrials.ownsReturn(p)&&NativeGodQualification.earned(p)
+                            &&level==p.server.overworld()&&!p.isChangingDimension()&&level.hasChunkAt(feet)
+                            &&level.getEntity(p.getUUID())==p&&p.server.getPlayerList().getPlayer(p.getUUID())==p
+                            &&state.SkillPoints>=0&&state.SkillPoints==Math.rint(state.SkillPoints)&&state.SkillPoints<=1000,
+                    "Only the same returned, qualified owner may use the remaining point bank");
+            if(state.SkillPoints==0)return true;
+            h.assertTrue(++earnedInputs<=109,"Finite original 10/1 stat panel input budget");
+            int amount=state.SkillPoints>=10?10:1;
+            double points=state.SkillPoints,strength=state.Strength;
+            var other=nonInvestmentNativeState();var resources=sAdmissionResources();
+            var inv=p.getInventory().save(new ListTag());var persisted=p.getPersistentData().copy();
+            var session=PowerCombat.castSession(p);var position=p.position();
+            var authority=PowerPolicyServer.authorityLedger(p.server);
+            PanelRework2ButtonMessage.handleButtonAction(p,0,feet.getX(),feet.getY(),feet.getZ(),amount);
+            h.assertTrue(f.state()==state&&state.SkillPoints==points-amount&&state.Strength==strength+amount
+                            &&other.equals(nonInvestmentNativeState())&&resources.equals(sAdmissionResources())
+                            &&inv.equals(p.getInventory().save(new ListTag()))&&persisted.equals(p.getPersistentData())
+                            &&PowerCombat.isCurrentSession(p,session)&&authority==PowerPolicyServer.authorityLedger(p.server)
+                            &&p.serverLevel()==level&&p.position().equals(position)&&level.getEntity(p.getUUID())==p,
+                    "GOD preparation spends only existing points through the original Strength button");
+            System.out.println("HG_AUTHORITY_INVESTMENT "+new com.google.gson.Gson().toJson(Map.of(
+                    "actor",p.getStringUUID(),"tick",p.server.getTickCount(),"button",0,"amount",amount,
+                    "before",points,"after",state.SkillPoints,"strength_before",strength,"strength_after",state.Strength)));
+            return false;
         }
         CompoundTag nonInvestmentNativeState(){
             var copy=f.state().serializeNBT(p.registryAccess()).copy();
@@ -734,6 +818,33 @@ public final class NativeSharedMonarchJourneyGameTests {
             var exit=portals.getFirst();face(exit.getEyePosition());
             if(p.canInteractWithEntity(exit,0)&&p.hasLineOfSight(exit))exit.mobInteract(p,InteractionHand.MAIN_HAND);else moveToward(exit.position());
         }
+        double preLevel,preXp,prePoints;
+        int firstReturnTick=-1;
+        boolean verifyStageXP(MonarchAuthorityJourney won){
+            int amount=switch(kind){case PARTIAL->4928;case COMPLETE->13312;case DIVINE->29952;default->0;};
+            if(amount==0)return true;
+            // Observe two normal post-return player ticks. No simulated level-up
+            // call or repair of the bank, character, cooldowns, or inventory.
+            if(firstReturnTick<0)firstReturnTick=age;
+            if(age-firstReturnTick<2)return false;
+            var saved=p.getPersistentData().getCompound("PlayerPersisted")
+                    .getCompound("huntersgates:monarch_stage_xp_v1").getCompound(identity+"/"+kind.name());
+            h.assertTrue(saved.getInt("schema")==1&&saved.getInt("xp")==amount
+                    &&p.getUUID().equals(saved.getUUID("owner"))&&won.attempt().equals(saved.getUUID("attempt"))
+                    &&won.returned().orElseThrow().receipt().equals(saved.getUUID("receipt")),
+                    "Stage XP must refer to the original returned certificate");
+            var state=f.state();
+            var expected=com.huntersandgates.progression.UncappedProgressionRules.advance((int)preLevel,
+                    new java.math.BigDecimal(preXp+amount),0);
+            System.out.println("HG_AUTHORITY_NATIVE_REWARD "+new com.google.gson.Gson().toJson(Map.of(
+                    "actor",p.getStringUUID(),"stage",kind.name(),"attempt",won.attempt().toString(),
+                    "amount",amount,"prior_level",preLevel,"level",state.Level,"prior_xp",preXp,"xp",state.Xp,
+                    "prior_points",prePoints,"points",state.SkillPoints)));
+            h.assertTrue(state.Level==expected.level()&&state.SkillPoints==prePoints+expected.skillPointsGained()
+                            &&Math.abs(state.Xp-expected.remainingXp().doubleValue())<1e-7,
+                    "Returned XP must settle once through native leveling and original point rewards");
+            return true;
+        }
         void verifyReturn(MonarchAuthorityJourney original){
             h.assertTrue(original.returnedVictory()&&original.owner().equals(p.getUUID())&&original.kind()==kind
                             &&p.serverLevel()==p.server.overworld()&&!p.isChangingDimension()
@@ -761,6 +872,21 @@ public final class NativeSharedMonarchJourneyGameTests {
                 var playerFile=p.server.getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(p.getStringUUID()+".dat");
                 var directory=Path.of("shared-monarch-evidence",identity);Files.createDirectories(directory);
                 var checkpoint=directory.resolve(kind.name().toLowerCase(Locale.ROOT)+"-player.original.nbt");Files.copy(playerFile,checkpoint);
+                // The original reward checkpoint can legitimately precede
+                // PlayerTickEvent.Post. Retain it intact, then independently
+                // save and compare the post-level actor via the native owner.
+                if(positiveComponent&&MonarchTrialRewardRules.amount(kind.name())>0){
+                    h.assertTrue(NativeStageBankWitness.save(p),"The settled native player must be durably saved");
+                    var settled=directory.resolve(kind.name().toLowerCase(Locale.ROOT)+"-bank.original.nbt");
+                    Files.copy(playerFile,settled);
+                    var data=NbtIo.readCompressed(settled,NbtAccounter.create(8L*1024*1024));
+                    var cap=data.getCompound("neoforge:attachments").getCompound("sololeveling:player_variables");
+                    h.assertTrue(data.hasUUID("UUID")&&data.getUUID("UUID").equals(p.getUUID())
+                                    &&cap.getDouble("Level")==f.state().Level&&cap.getDouble("Xp")==f.state().Xp
+                                    &&cap.getDouble("SkillPoints")==f.state().SkillPoints,
+                            "Original level, points and remaining XP persist after the native tick");
+                    System.out.println("HG_AUTHORITY_SETTLED_BANK "+kind.name()+" "+hash(settled));
+                }
                 var worldCheckpoint=directory.resolve(kind.name().toLowerCase(Locale.ROOT)+"-world.original.nbt");Files.copy(saved,worldCheckpoint);
                 snapshots.add(Map.of("kind",kind.name(),"attempt",original.attempt().toString(),"return",original.returned().orElseThrow().receipt().toString(),
                         "world_file",worldCheckpoint.toString(),"world_sha256",hash(worldCheckpoint),"player_file",checkpoint.toString(),"player_sha256",hash(checkpoint)));

@@ -106,18 +106,19 @@ public final class RangedBlasterPresentation {
             proxy.presentAutonomous(true);
             // Rendering and native clearance share the exact kind. The old
             // raw donor-model scales exceeded the validated skull envelope.
-            float scale=node.kind().modelScale;
+            float scale=node.kind().scale(frame.fullSize());
+            double mouth=node.kind().mouthRadius(frame.fullSize());
             scale*=visibility;
             var offset=node.origin().subtract(source.position());pose.pushPose();pose.translate(offset.x,offset.y,offset.z);
             pose.pushPose();pose.translate(0,-6.5/16*scale,0);pose.scale(scale,scale,scale);
             heads.render(proxy,proxy.getYRot(),partial,pose,buffers,15728880);pose.popPose();
             Vec3 observer=camera.subtract(node.origin());
-            if(firing&&length>1e-7)RangedBeamPresentation.draw(pose,buffers,Vec3.ZERO,delta,observer,node.beamWidth(),node.kind().mouthRadius(),appearance,quality);
+            if(firing&&length>1e-7)RangedBeamPresentation.draw(pose,buffers,Vec3.ZERO,delta,observer,node.beamWidth(),mouth,appearance,quality);
             else if(node.phase()==RangedBlasterFrame.Phase.CHARGING){
                 Vec3 facing=observer.normalize(),right=facing.cross(new Vec3(0,1,0)).normalize();
                 if(right.lengthSqr()<.5)right=new Vec3(1,0,0);Vec3 up=right.cross(facing).normalize();
                 double progress=Math.min(1,(localAge+partial)/(double)node.charge());
-                AnimatedPowerEffects.charge(pose,buffers,Vec3.ZERO,right,up,node.kind().mouthRadius()*1.6,progress,
+                AnimatedPowerEffects.charge(pose,buffers,Vec3.ZERO,right,up,mouth*1.6,progress,
                         appearance.intensity(),PowerEffectStyle.sans(appearance),quality);
             }
             pose.popPose();

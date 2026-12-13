@@ -670,7 +670,17 @@ public final class NativeSansRangedJourneyServer {
             // Re-evaluate the original paid admission on every input decision;
             // ordinary ineligible/cooling paths retain their free fallback.
             boolean recoveryPause=classProjectile(p,target,mobs,nearest);
-            if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
+            // The 2f3764001 witness waited at 1.31/66.5 HP instead of
+            // attempting a basic. Keep every area reserve and paid input check.
+            if(ChamberRetreat.urgentBasic(p.getHealth(),p.getMaxHealth(),
+                    target instanceof net.minecraft.world.entity.monster.RangedAttackMob,
+                    target.getTarget()==p,p.distanceToSqr(target))){
+                int count=basicInputs.size();
+                nativeBasic(p,target,mobs);
+                if(basicInputs.size()>count)s.report.put("native_job_last_critical_basic",Map.of(
+                        "native_tick",s.server.getTickCount(),"hp",p.getHealth(),"max_hp",p.getMaxHealth(),
+                        "target",target.getStringUUID(),"paid_wait",recoveryPause));
+            }else if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
                     s.report.get("native_job_last_paid_input_recovery_pause"));
             else if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);

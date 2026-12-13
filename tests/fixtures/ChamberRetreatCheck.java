@@ -10,6 +10,13 @@ public final class ChamberRetreatCheck {
     public static void main(String[] args) {
         // Replay the last Frost ray with a synthetic corner predicate.
         // These coordinates do not certify the native floor or visibility.
+        require(ChamberRetreat.urgentBasic(1.3121232,66.5,true,true,18*18));
+        require(!ChamberRetreat.urgentBasic(14,66.5,true,true,1));
+        require(!ChamberRetreat.urgentBasic(1,66.5,true,false,1));
+        require(!ChamberRetreat.urgentBasic(1,66.5,false,true,1));
+        require(!ChamberRetreat.urgentBasic(1,66.5,true,true,325));
+        require(!ChamberRetreat.urgentBasic(1,66.5,true,true,Double.NaN));
+        require(!ChamberRetreat.urgentBasic(0,66.5,true,true,1));
         var approach=new ChamberRetreat.Approach();
         var caster=new Point(36795.67736315868,36002.67451799001);
         var boss=new Point(36788.779851509964,36008.906449266586);

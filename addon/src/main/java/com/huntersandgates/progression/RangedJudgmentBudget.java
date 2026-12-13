@@ -43,10 +43,26 @@ public final class RangedJudgmentBudget {
                 .map(q->new Plan(standard,titan,q.capacityUsed(),q.outputRawIntelligence(),q.nativeManaCost()));
     }
     /** New source output may not use full caster Intelligence after a lower-output quote.
-     * Retain the legacy numerical curve in this illustrative adapter until actual damage tuning. */
+     * The plan contains effective INT after selection, before the damage square root. */
     public static float beamDamage(Plan plan, double base, boolean titan) {
         if (plan == null || (titan ? plan.titan() : plan.standard()) <= 0) throw new IllegalArgumentException("No such paid planned node");
-        return UncappedStatChannels.legacyMagic(base, plan.outputRawIntelligence()) * (titan ? 2.5f : 1f);
+        if(base!=12||plan.nativeManaCost()<1)throw new IllegalArgumentException("Original priced Gaster required");
+        return gasterPulse(plan.outputRawIntelligence(),titan,1);
+    }
+
+    /** One pre-defense shot. This is neither a debit nor permission to fire.
+     * Preserve ordinary float rounding at the Standard boundary. At the native
+     * exact stat limit even a charged Titan stays below 3.1e8 per pulse.
+     * 72 nodes times three such pulses fit in a finite native damage event. */
+    public static float gasterPulse(double selected,boolean titan,double share){
+        if(!Double.isFinite(selected)||selected<0||selected>UncappedProgressionRules.MAX_EXACT_INTEGER_STAT
+                ||!Double.isFinite(share)||share<=0||share>2)
+            throw new IllegalArgumentException("Invalid Gaster output or share");
+        float standard=(float)(12.0+.65*Math.sqrt(selected));
+        double amount=standard*(titan?2.5:1.0)*share;
+        if(!Double.isFinite(amount)||amount>Float.MAX_VALUE||(float)amount<=0)
+            throw new IllegalArgumentException("Unrepresentable Gaster pulse");
+        return (float)amount;
     }
     public enum Spending { EMERGENCY, CONSERVATIVE, BALANCED, AGGRESSIVE, OVERWHELMING }
     /** Read-only recommendation using actual permitted rolling regeneration and existing commitments.

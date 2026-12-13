@@ -1,6 +1,10 @@
 package com.huntersandgates.families.sans.ranged;
 
 import java.util.List;
+import com.huntersandgates.progression.RangedJudgmentBudget;
+import com.huntersandgates.progression.UncappedProgressionRules;
+import com.huntersandgates.progression.UncappedStatChannels;
+import static com.huntersandgates.progression.RangedJudgmentBudget.gasterPulse;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,6 +14,58 @@ import static com.huntersandgates.families.sans.ranged.RangedPreferences.Firing.
 
 /** Numerical schedule controls only, never a paid source or native hit. */
 class RangedGasterChargeScheduleTest {
+    @Test void ordinaryHitsMatchLegacyButOnlyGasterCrossesTheOldCeiling(){
+        for(double raw:new double[]{0,.5,1,25,500,1_000,50_000,1_000_000,2_400_000}){
+            float old=UncappedStatChannels.legacyMagic(12,raw);
+            assertEquals(old,gasterPulse(raw,false,1));
+            assertEquals((float)(old*2.5),gasterPulse(raw,true,1));
+        }
+        float previous=0;
+        for(int[] row:new int[][]{{1_000_000,662,1655},{4_000_000,1312,3280},{100_000_000,6512,16280}}){
+            float standard=gasterPulse(row[0],false,1);
+            assertTrue(standard>previous);
+            assertEquals(row[1],standard);
+            assertEquals(row[2],gasterPulse(row[0],true,1));
+            previous=standard;
+        }
+        assertTrue(gasterPulse(2_400_000,false,1)<1024);
+        assertTrue(gasterPulse(2_440_000,false,1)>1024);
+        assertEquals(1024f,UncappedStatChannels.legacyMagic(12,100_000_000));
+    }
+    @Test void paidPlanEstimateUsesSelectedNotAvailableIntelligence(){
+        var s=new RangedJudgmentBudget.Snapshot(100_000_000,10_000_000,200,8,0,0);
+        var plan=RangedJudgmentBudget.quoteBlasters(s,1,1,4_000_000,1,UncappedProgressionRules.Band.NOMINAL).orElseThrow();
+        assertEquals(1312f,RangedJudgmentBudget.beamDamage(plan,12,false));
+        assertEquals(3280f,RangedJudgmentBudget.beamDamage(plan,12,true));
+        assertTrue(plan.nativeManaCost()>0);
+        assertTrue(RangedJudgmentBudget.quoteBlasters(s,1,1,100_000_001,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
+    }
+    @Test void allScheduledPulsesAndOnlyThosePulsesCountTowardExposure(){
+        var kinds=List.of(STANDARD,TITAN);
+        for(var mode:List.of(VOLLEY,RAPID,CONTINUOUS,SWEEPING,CHARGED,DELAYED,SEQUENTIAL)){
+            var shots=RangedGasterEmissionProgram.schedule(mode,kinds,RangedGasterPlanning.chargeSchedule(mode,kinds,null));
+            double share=switch(mode){case RAPID,CHARGED->2;case CONTINUOUS->3;case SWEEPING->1.5;default->1;};
+            assertEquals((6512+16280)*share,RangedGasterEmissionProgram.aggregate(100_000_000,kinds,shots));
+            double last=0;
+            for(double raw:new double[]{1e6,2.4e6,2.44e6,4e6,1e8,1e10,UncappedProgressionRules.MAX_EXACT_INTEGER_STAT}){
+                double total=RangedGasterEmissionProgram.aggregate(raw,kinds,shots);
+                assertTrue(total>last&&Float.isFinite((float)total));
+                last=total;
+            }
+        }
+        var max=java.util.Collections.nCopies(72,TITAN);
+        var all=RangedGasterEmissionProgram.schedule(CONTINUOUS,max,RangedGasterPlanning.chargeSchedule(CONTINUOUS,max,null));
+        assertEquals(216,all.size());
+        double peak=UncappedProgressionRules.MAX_EXACT_INTEGER_STAT;
+        assertEquals(216d*gasterPulse(peak,true,1),RangedGasterEmissionProgram.aggregate(peak,max,all));
+    }
+    @Test void invalidOutputsCannotBecomeNativeDamage(){
+        for(double raw:new double[]{-1,Double.NaN,Double.POSITIVE_INFINITY,Double.NEGATIVE_INFINITY,Double.MAX_VALUE,
+                UncappedProgressionRules.MAX_EXACT_INTEGER_STAT+1})
+            assertThrows(IllegalArgumentException.class,()->gasterPulse(raw,true,1));
+        for(double share:new double[]{-1,0,Double.NaN,Double.MIN_VALUE,2.1,Double.POSITIVE_INFINITY})
+            assertThrows(IllegalArgumentException.class,()->gasterPulse(1,false,share));
+    }
     @Test void manualDelayAndSequenceOffsetsRemainAfterActualChargeAcceleration(){
         var one=List.of(STANDARD);
         assertEquals(28,RangedGasterPlanning.chargeSchedule(DELAYED,one,null).getFirst().firstFireInTicks());

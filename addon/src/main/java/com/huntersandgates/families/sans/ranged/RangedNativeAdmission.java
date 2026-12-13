@@ -169,7 +169,7 @@ public final class RangedNativeAdmission {
             if(verdict!=null)return verdict.maximumDamage();
             if(utility!=null||flight!=null||authority!=null||manifestation!=null||shortcut!=null||evasion!=null)throw new IllegalStateException("Utility has no independent damage budget");
             double total=gravity!=null?gravity.program().totalNativeDamage():bones==null?0:bones.program().totalNativeDamage();
-            if(gravity==null&&bones==null)for(var shot:program.shots())total+=program.nativeDamage(shot);
+            if(gravity==null&&bones==null)total=program.totalNativeDamage();
             if(!Double.isFinite(total)||total<=0)throw new IllegalStateException("Invalid committed ranged exposure budget");return total;
         }
         public void close(){

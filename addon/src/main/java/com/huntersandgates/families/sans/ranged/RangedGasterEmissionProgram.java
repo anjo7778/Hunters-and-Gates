@@ -1,6 +1,6 @@
 package com.huntersandgates.families.sans.ranged;
 
-import com.huntersandgates.progression.UncappedStatChannels;
+import com.huntersandgates.progression.RangedJudgmentBudget;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -46,19 +46,32 @@ public final class RangedGasterEmissionProgram {
             var retained=restoreOriginalTiming(shots,originalShots,emitted);
             return new Program(retained,retained,kinds,selectedRawOutput,nativeEntryPrice);
         }
-        /** This is the selected output's one original square-root curve.
-         * The source must not add full actor INT or legacy stage multipliers.
-         * A Titan uses the same curve at2.5x; no lower1024 cap can make it weaker
-         * than its Standard counterpart at extreme native intelligence. */
+        /** One selected-output curve for each scheduled pulse, once per paid cycle. */
         public float nativeDamage(Shot shot){
             if(!shots.contains(shot))throw new IllegalArgumentException("Shot belongs to another prepared program");
-            double damage=UncappedStatChannels.legacyMagic(12,selectedRawOutput)
-                    *(kinds.get(shot.node())==RangedBlasterGeometryPlan.Kind.TITAN?2.5:1)*shot.damageShare();
-            if(!Double.isFinite(damage)||damage<=0)throw new IllegalStateException("Unrepresentable native Gaster output");
-            return (float)Math.min(Float.MAX_VALUE,damage);
+            return pulse(selectedRawOutput,kinds,shot);
         }
+        public double totalNativeDamage(){return aggregate(selectedRawOutput,kinds,shots);}
     }
     private RangedGasterEmissionProgram(){}
+    private static float pulse(double selected,List<RangedBlasterGeometryPlan.Kind> kinds,Shot shot){
+        return RangedJudgmentBudget.gasterPulse(selected,
+                kinds.get(shot.node())==RangedBlasterGeometryPlan.Kind.TITAN,shot.damageShare());
+    }
+    // Reuse for both entry exposure and a freshly paid continuation. The sum
+    // includes only actual shot identities, never the number of visible frames.
+    static double aggregate(double selected,List<RangedBlasterGeometryPlan.Kind> kinds,List<Shot> shots){
+        if(kinds.isEmpty()||kinds.size()>72||shots.isEmpty()||shots.size()>3*kinds.size())
+            throw new IllegalArgumentException("Invalid Gaster workload");
+        double sum=0;
+        for(var shot:shots){
+            double next=sum+pulse(selected,kinds,shot);
+            if(!Double.isFinite(next)||next>Float.MAX_VALUE||next<=sum)
+                throw new IllegalArgumentException("Unrepresentable Gaster exposure");
+            sum=next;
+        }
+        return sum;
+    }
     public static Program prepare(RangedGasterPlanning.Prepared prepared){
         Objects.requireNonNull(prepared);
         var resource=prepared.resource().numerical();var nodes=prepared.geometry().nodes();

@@ -54,7 +54,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             if(volley!=null&&!volley.chargeBenefitCurrent())return null;
             if(volley!=null&&(source.elapsedNativePaidTicks()-source.cycleStart<source.program.expiresAtTick()
                     ||source.elapsedNativePaidTicks()<source.nextVolleyAttempt))return null;
-            double damage=0;if(program!=null)for(var shot:program.shots())damage+=program.nativeDamage(shot);
+            double damage=program==null?0:program.totalNativeDamage();
             if(!Double.isFinite(damage)||damage<0)return null;
             int price=program==null?maintenance.numerical().nativeManaCost():program.nativeEntryPrice();
             double reserve=program==null?maintenance.reserveMana():Math.max(maintenance.reserveMana(),volley.resource().reserveMana());

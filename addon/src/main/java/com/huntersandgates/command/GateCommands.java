@@ -31,6 +31,15 @@ public final class GateCommands {
                 .then(Commands.literal("raidplan").then(Commands.argument("threat", IntegerArgumentType.integer(1,9))
                         .executes(context -> raidPlan(context.getSource(),IntegerArgumentType.getInteger(context,"threat")))));
 
+        if(com.huntersandgates.society.gate.ContextualSolo.enabled()){
+            root.then(Commands.literal("challenge").then(Commands.literal("confirm").executes(context->{
+                var p=context.getSource().getPlayerOrException();
+                if(!com.huntersandgates.society.gate.ContextualSolo.request(p,GateAccessService.nearestGate(p)))
+                    return fail(context.getSource(),"Contextual entry unavailable. Check the Gate, solo rights, earned Divine counter, health, mana and food.");
+                p.sendSystemMessage(Component.literal("Solo request sent. Wait for native Gate confirmation."));
+                return 1;
+            })));
+        }
         var permit = Commands.literal("permit");
         var grantTarget = Commands.argument("player", EntityArgument.player());
         for (GateRightsState.Mode mode : GateRightsState.Mode.values()) {

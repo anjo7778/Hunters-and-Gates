@@ -239,7 +239,27 @@ def admission_console(console: str,expected: dict) -> dict:
     return expected
 
 
-def evidence(runtime: Path,identity: str,starting: dict) -> dict:
+CHALLENGE='huntersgates:alpha21_iron_body_contextual_solo'
+
+
+def contextual_receipt(donor: dict, console: str) -> dict:
+    marker='HG_ALPHA21_CONTEXTUAL_ADMISSION '
+    lines=[line.split(marker,1)[1] for line in console.splitlines() if marker in line]
+    require(len(lines)==1,'Expected one independent contextual admission observation')
+    observed=json.loads(lines[0])
+    require(isinstance(observed,dict) and observed==donor.get('contextual')
+            and donor.get('identity')=='iron_body' and observed.get('case')==CHALLENGE
+            and observed.get('actor')==donor.get('actor') and observed.get('gate')==donor.get('gate')
+            and observed.get('native_rank')==9 and observed.get('solo_state')=='SPECIAL_AUTHORIZATION_REQUIRED'
+            and observed.get('ordinary_denied') is True and observed.get('challenge_registered') is True
+            and type(observed.get('power')) is int and observed['power']>0
+            and type(observed.get('gold_before')) is int and type(observed.get('gold_after')) is int
+            and observed['gold_before']==observed['gold_after']>=0,
+            'Wrong gate, claimant, original refusal or wallet at challenge admission')
+    return observed
+
+
+def evidence(runtime: Path,identity: str,starting: dict,*,challenge_console: str|None=None) -> dict:
     directory=runtime/'shared-monarch-evidence'/identity
     path=directory/'journey.original.json'
     require(original_file(path,1024*1024),'Missing bounded original journey evidence')
@@ -271,10 +291,18 @@ def evidence(runtime: Path,identity: str,starting: dict) -> dict:
                     and digest(artifact)==stage[source+'_sha256'],'Original saved '+source+' checkpoint is missing or changed')
     for source in ('player','world'):
         require(len({s[source+'_sha256'] for s in stages})==5,'Each original '+source+' return must retain its own changed native checkpoint')
-    god=directory/'god.original.json'
+    challenge=challenge_console is not None
+    god=directory/('god.contextual.json' if challenge else 'god.original.json')
+    if challenge:
+        require(identity=='iron_body' and not (directory/'god.original.json').exists(),
+                'Separate Iron Body challenge evidence required')
     require(original_file(god,1024*1024),
             'Separate actual donor God original observations are required')
     donor=json.loads(god.read_text(encoding='utf-8'))
+    if challenge:
+        contextual_receipt(donor,challenge_console)
+    else:
+        require('contextual' not in donor,'Contextual evidence cannot satisfy the original solo campaign')
     require(donor.get('schema')==1 and donor.get('status')=='passed' and donor.get('identity')==identity and donor.get('actor')==row['actor'],
             'God observations must be from the same original earned actor and identity')
     require(donor.get('scope')=='actual_protected_donor_GOD_combat_routes_not_God_victory_or_loot'
@@ -437,6 +465,7 @@ def failed_stage_diagnostic(runtime: Path, identity: str, console_path: Path) ->
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
+    parser.add_argument('--contextual-solo',action='store_true')
     parser.add_argument('--identity',choices=IDENTITIES,required=True)
     parser.add_argument('--gradle',default='gradlew.bat' if os.name=='nt' else './gradlew')
     parser.add_argument('--timeout',type=int,default=2400)
@@ -445,6 +474,9 @@ def main() -> int:
     require(re.fullmatch('[a-f0-9]{40}',args.source) is not None and args.source==source,'Exact committed source is required')
     require(not original.git('status','--porcelain','--untracked-files=all'),'Native evidence requires clean committed source')
     hashes={p:digest(ROOT/p) for p in SUPPORTING};selected=cases(args.identity)
+    if args.contextual_solo:
+        require(args.identity=='iron_body','Contextual test has a distinct Iron Body case')
+        selected=[CHALLENGE]
     build=ROOT/'addon/build';require(not build.is_symlink(),'Native build cannot be linked');build.mkdir(exist_ok=True)
     run=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]
     output=build/'alpha2-shared-monarch'/args.identity/run;output.mkdir(parents=True,exist_ok=False)
@@ -456,7 +488,9 @@ def main() -> int:
              '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',
              '-Palpha2SharedMonarchNativeClock=true',
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
-    record={'schema':1,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
+    if args.contextual_solo:
+        command.insert(command.index('-Palpha2SharedMonarchNativeClock=true'),'-Palpha21ContextualSolo=true')
+    record={'schema':1,'contextual_solo':args.contextual_solo,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
             'status':'failed','source_files':hashes,'required_cases':selected,'command':command,'native_process_exit':None,
             'initial_free_bytes':free,'natural_first_job_qualified':False,'rendered_survival_qualified':False,
             'limitations':['Historical Job, native class, Transcendent/research, S licence and finite initial resources are explicit inputs.',
@@ -483,7 +517,8 @@ def main() -> int:
         original_console=console.read_text(encoding='utf-8',errors='replace')
         record['original_native_clock']=native_clock(original_console)
         record['original_profile']=profile(original_console,args.identity)
-        record['original_journey']=evidence(world,args.identity,record['original_profile'])
+        record['original_journey']=evidence(world,args.identity,record['original_profile'],
+                                              challenge_console=original_console if args.contextual_solo else None)
         record['authority_stage_banks']=stage_banks(world,record['original_journey']['journey'],original_console)
         record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])
         record['saved_policy']=original.observe_saved(world,original.PHASES[1])

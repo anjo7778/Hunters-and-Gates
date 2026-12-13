@@ -1,0 +1,68 @@
+package com.huntersandgates.assessment;
+
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class GateCombatReadinessTest {
+    private static final UUID KEY=UUID.fromString("e0cb33c8-00ff-4638-a4db-7cee58909137");
+    private static CompoundTag observed(){
+        var row=new CompoundTag();
+        row.putString("gateKey",KEY.toString());
+        row.putString("dungeonId","the_absolute_being");
+        row.putString("soloState","SPECIAL_AUTHORIZATION_REQUIRED");
+        row.putString("assessmentState","PROVISIONAL");
+        row.putInt("gateRank",9);row.putInt("hunterRankScore",6);
+        row.putLong("hunterPower",53704);row.putLong("playerGold",0);row.putLong("soloPermitCost",150000);
+        for(String key:new String[]{"valid","dungeonExpansion","entryCompatibilityReady","soloPowerRequirement"})
+            row.putBoolean(key,true);
+        for(String key:new String[]{"soloAllowed","occupied","matchmaking","playerLobbyActive","playerLobbyMember","publicPartySelected"})
+            row.putBoolean(key,false);
+        return row;
+    }
+    @Test void originalAssessmentAndPermitAreUnchanged(){
+        for(boolean national:new boolean[]{false,true}){
+            var row=observed();row.putBoolean("nationalLevel",national);var copy=row.copy();
+            assertTrue(GateCombatReadiness.candidate(row,KEY));assertEquals(copy,row);
+            assertFalse(GateCombatReadiness.candidate(row,UUID.randomUUID()));
+            assertFalse(GateCombatReadiness.candidate(row,null));
+        }
+    }
+    @Test void malformedOrConflictingEvidenceFailsClosed(){
+        for(var key:observed().getAllKeys()){
+            if(java.util.Set.of("playerGold","soloPermitCost","assessmentState").contains(key))continue;
+            var absent=observed();absent.remove(key);
+            assertFalse(GateCombatReadiness.candidate(absent,KEY),key);
+            var stale=observed();stale.putString(key,"");
+            assertFalse(GateCombatReadiness.candidate(stale,KEY),key);
+            var conflict=observed();
+            if(conflict.contains(key,1)){
+                conflict.putBoolean(key,!conflict.getBoolean(key));
+                assertFalse(GateCombatReadiness.candidate(conflict,KEY),key);
+                conflict.putByte(key,(byte)2);
+                assertFalse(GateCombatReadiness.candidate(conflict,KEY),key);
+            }
+        }
+        var lower=observed();lower.putInt("hunterRankScore",5);lower.putLong("hunterPower",Long.MAX_VALUE);
+        assertFalse(GateCombatReadiness.candidate(lower,KEY));
+        var other=observed();other.putString("soloState","BEYOND_S_RESTRICTED");
+        assertFalse(GateCombatReadiness.candidate(other,KEY));
+        var different=observed();different.putString("dungeonId","other");
+        assertFalse(GateCombatReadiness.candidate(different,KEY));
+    }
+    @Test void readinessUsesRealRecoveryBands(){
+        assertTrue(GateCombatReadiness.prepared(80,100,50,100,18));
+        for(double bad:new double[]{-1,0,Double.NaN,Double.POSITIVE_INFINITY,101}){
+            assertFalse(GateCombatReadiness.prepared(bad,100,60,100,20));
+            assertFalse(GateCombatReadiness.prepared(90,100,bad,100,20));
+            if(bad!=101){
+                assertFalse(GateCombatReadiness.prepared(90,bad,60,100,20));
+                assertFalse(GateCombatReadiness.prepared(90,100,60,bad,20));
+            }
+        }
+        assertFalse(GateCombatReadiness.prepared(79,100,60,100,18));
+        assertFalse(GateCombatReadiness.prepared(80,100,49,100,18));
+        assertFalse(GateCombatReadiness.prepared(80,100,50,100,17));
+    }
+}

@@ -811,6 +811,9 @@ neoForge {
             systemProperty 'huntersgates.alpha2MonarchAdmissionTests', alpha2MonarchAdmissionTests.toString()
             systemProperty 'huntersgates.alpha2LastJudgmentTests', alpha2LastJudgmentTests.toString()
             systemProperty 'huntersgates.alpha2SharedMonarchNativeClock', alpha2SharedMonarchNativeClock.toString()
+            if (alpha2SharedMonarchNativeClock && providers.gradleProperty('alpha21ContextualSolo').getOrElse('false') == 'true') {
+                systemProperty 'huntersgates.alpha21.contextualSolo', 'true'
+            }
             systemProperty 'huntersgates.roadHandlingSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')

@@ -72,6 +72,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private String walkingStatus="not_started";
     private float initialHealth,initialMaximum;
     private boolean closed,paidLeaseRejected,written;
+    private Map<String,Object> contextualReceipt;
 
     NativeSharedMonarchGodContinuation(GameTestHelper h,ServerPlayer player){
         this.h=h;p=player;home=p.server.overworld();
@@ -99,7 +100,18 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         &&!HunterMana.isFree(p)&&p.server.getPlayerList().getPlayer(p.getUUID())==p,
                 "The original vulnerable Survival owner survives without refill or replacement: "+status());
         if(age%200==0)System.out.println("HG_SHARED_GOD_PROGRESS "+status());
-        if(phase==0){open();next();return false;}
+        if(phase==0){
+            if(contextual()){
+                if(!com.huntersandgates.assessment.GateCombatReadiness.prepared(p.getHealth(),p.getMaxHealth(),
+                        com.huntersandgates.integration.NativeHunterAccess.mana(p),
+                        com.huntersandgates.integration.NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel())){
+                    h.assertTrue(age<1200,"Native recovery required before discretionary solo challenge: "+status());
+                    return false;
+                }
+                openContextual();
+            }else open();
+            next();return false;
+        }
         if(phase==1){
             h.assertTrue(age-phaseAt<1800,"Original public GOD entry must finish within its native bound: "+status());
             if(p.serverLevel()==home||p.isChangingDimension()||!DatapackDungeonGateHandler.isGenerated(gate))return false;
@@ -352,6 +364,45 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         }
         walk(Vec3.atBottomCenterOf(encounter.markers().getFirst().position()),null);
         return false;
+    }
+    private boolean contextual(){
+        return NativeSharedMonarchJourneyGameTests.CONTEXTUAL.equals(h.testInfo.getTestName());
+    }
+    private void openContextual(){
+        var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
+        h.assertTrue(identity.equals("iron_body")&&parent.current(p)&&NativeGodQualification.earned(p)
+                &&home.getEntitiesOfClass(DatapackGateEntity.class,area).isEmpty()
+                &&GateOpener.openAt(home,site,0,DUNGEON,DungeonRank.GOD),"Open separate contextual GOD encounter");
+        var gates=home.getEntitiesOfClass(DatapackGateEntity.class,area);
+        h.assertTrue(gates.size()==1,"Exactly one original GOD gate");
+        gate=gates.getFirst();
+        gate.mobInteract(p,InteractionHand.MAIN_HAND);
+        var before=GateEntryManager.buildSnapshot(p,gate,"");
+        System.out.println("HG_ALPHA21_CONTEXTUAL_BEFORE "+before);
+        h.assertTrue(DungeonExpansionCompatibility.gateRank(gate)==9
+                        &&com.huntersandgates.assessment.GateCombatReadiness.candidate(before,gate.getUUID()),
+                "Require the original numerical rejection and exact native Gate");
+        GateEntryManager.handleAction(p,gate.getStringUUID(),"solo");
+        var denied=GateEntryManager.buildSnapshot(p,gate,"");
+        h.assertTrue(!p.getPersistentData().hasUUID("hs_active_gate")
+                        &&com.huntersandgates.assessment.GateCombatReadiness.candidate(denied,gate.getUUID())
+                        &&before.getLong("hunterPower")==denied.getLong("hunterPower")
+                        &&before.getLong("playerGold")==denied.getLong("playerGold"),
+                "Standard solo must remain rejected without changing estimate or wallet");
+        long gold=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(p);
+        home.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(),"huntergates challenge confirm");
+        h.assertTrue(p.getPersistentData().hasUUID("hs_active_gate")
+                        &&p.getPersistentData().getUUID("hs_active_gate").equals(gate.getUUID())
+                        &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(p)==gold
+                        &&!before.getBoolean("soloAllowed")&&parent.current(p)
+                        &&!com.huntersandgates.society.gate.ContextualSolo.consider(p,gate.getStringUUID(),"solo",gate),
+                "Exact native participant, retained Divine, no permit, no retained authorization");
+        contextualReceipt=Map.of("case",h.testInfo.getTestName(),"actor",p.getStringUUID(),
+                "gate",gate.getStringUUID(),"native_rank",DungeonExpansionCompatibility.gateRank(gate),
+                "solo_state",denied.getString("soloState"),"ordinary_denied",true,"challenge_registered",true,
+                "power",denied.getLong("hunterPower"),"gold_before",gold,
+                "gold_after",com.nexshey.huntersociety.market.PlayerGuildFunds.balance(p));
+        System.out.println("HG_ALPHA21_CONTEXTUAL_ADMISSION "+new GsonBuilder().create().toJson(contextualReceipt));
     }
     private void open(){
         var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
@@ -696,11 +747,12 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         row.put("final_boss_health",boss.getHealth());row.put("final_boss_max",boss.getMaxHealth());
         row.put("routes",observations);row.put("required_routes",required);row.put("paid_inputs",paidInputs);
         row.put("public_scope_rejected",true);row.put("original_paid_lease_replay_rejected",paidLeaseRejected);
+        if(contextual())row.put("contextual",java.util.Objects.requireNonNull(contextualReceipt));
         row.put("native_ticks",age);row.put("maximum_ticks",MAX_TICKS);row.put("boss_defeated",false);
         row.put("walking",Map.of("inputs",walkingInputs,"plans",walkingPlans,"prefixes",walkingPrefixes,
                 "observed_regions",walkingRegions.size(),"last_status",walkingStatus));
         try{
-            var path=Path.of("shared-monarch-evidence",identity,"god.original.json");Files.createDirectories(path.getParent());
+            var path=Path.of("shared-monarch-evidence",identity,contextual()?"god.contextual.json":"god.original.json");Files.createDirectories(path.getParent());
             Files.writeString(path,new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n",StandardOpenOption.CREATE_NEW);
         }catch(java.io.IOException failure){throw new IllegalStateException("Preserve original GOD observation",failure);}
         written=true;

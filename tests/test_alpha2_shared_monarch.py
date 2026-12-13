@@ -62,6 +62,26 @@ def s_admission(actor,identity='frost'):
 
 
 class SharedMonarchEvidenceChecks(unittest.TestCase):
+    def test_challenge_requires_one_matching_refusal_and_distinct_registration(self):
+        gate=str(uuid.uuid4())
+        actor=str(uuid.uuid4())
+        observation=dict(case=runner.CHALLENGE,actor=actor,gate=gate,native_rank=9,
+                         solo_state='SPECIAL_AUTHORIZATION_REQUIRED',ordinary_denied=True,
+                         challenge_registered=True,power=53704,gold_before=0,gold_after=0)
+        data=dict(identity='iron_body',actor=actor,gate=gate,contextual=observation)
+        marker='HG_ALPHA21_CONTEXTUAL_ADMISSION '
+        console=marker+json.dumps(observation)
+        self.assertEqual(observation,runner.contextual_receipt(data,console))
+        for invalid in ('',console+'\n'+console,marker+'{}'):
+            with self.assertRaises(ValueError):
+                runner.contextual_receipt(data,invalid)
+        for k,v in dict(case='old',actor=gate,gate=actor,native_rank=8,solo_state='FREE_SOLO',
+                        ordinary_denied=False,challenge_registered=False,power=0,gold_after=1).items():
+            changed={**observation,k:v}
+            with self.subTest(key=k),self.assertRaises(ValueError):
+                runner.contextual_receipt(dict(data,contextual=changed),marker+json.dumps(changed))
+
+
     def test_native_clock_requires_one_original_normal_server_schedule(self):
         row={'schema':1,'scope':'shared_monarch_entire_native_process',
              'wait_owner':'net.minecraft.server.MinecraftServer#waitUntilNextTick',

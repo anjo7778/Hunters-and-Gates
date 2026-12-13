@@ -71,6 +71,16 @@ public final class NativeSharedMonarchJourneyGameTests {
                 "huntersgates:formation_arena",90_000,4,true,
                 h->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->run(h,id)))).toList();
     }
+    static final String CONTEXTUAL="huntersgates:alpha21_iron_body_contextual_solo";
+    // Additional isolated experiment. It cannot satisfy the historical
+    // numerical-only solo campaign or alter the other seven test identities.
+    @GameTestGenerator public static Collection<TestFunction> contextualIronBody(){
+        if(!Boolean.getBoolean(Alpha2ConfiguredMonarchAdmissionGameTests.PROPERTY)
+                ||!Boolean.getBoolean("huntersgates.alpha21.contextualSolo"))return List.of();
+        return List.of(new TestFunction("alpha21_contextual_solo",CONTEXTUAL,
+                "huntersgates:formation_arena",90_000,4,true,
+                h->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->run(h,"iron_body"))));
+    }
     private static void run(GameTestHelper h,String identity){
         var start=new OrdinarySStart(h);var original=new Journey[1];
         h.testInfo.addListener(new GameTestListener(){
@@ -136,6 +146,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         if(ordinal<0||ordinal>=7)throw new IllegalArgumentException("Unknown original shared Monarch identity");
         int component;
         if(caseName.equals("huntersgates:alpha2_"+identity+"_original_paid_authority_and_god_journey"))component=0;
+        else if(identity.equals("iron_body")&&CONTEXTUAL.equals(caseName))component=1;
         else if(identity.equals("plague"))component=switch(caseName){
             case "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal"->1;
             case "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal"->2;
@@ -187,7 +198,11 @@ public final class NativeSharedMonarchJourneyGameTests {
         Journey(GameTestHelper h,String identity,boolean positiveComponent){
             this.h=h;this.identity=identity;this.positiveComponent=positiveComponent;var server=h.getLevel().getServer();
             caseName=h.testInfo.getTestName();galleryOrigin=galleryOrigin(identity,caseName);
-            h.assertTrue(positiveComponent==caseName.equals("huntersgates:alpha2_"+identity+"_original_paid_authority_and_god_journey"),
+            if(CONTEXTUAL.equals(caseName)){
+                h.assertTrue(positiveComponent&&identity.equals("iron_body")
+                                &&com.huntersandgates.society.gate.ContextualSolo.enabled(),
+                        "Only the explicit Iron Body development test owns the alternate Gallery");
+            }else h.assertTrue(positiveComponent==caseName.equals("huntersgates:alpha2_"+identity+"_original_paid_authority_and_god_journey"),
                     "The exact original case identity owns its declared native Gallery site before actor admission");
             h.assertTrue(server instanceof GameTestServer&&!server.isPublished()&&h.getLevel()==server.overworld()
                             &&Alpha1Profile.monarchsDevelopment()&&Alpha1Profile.newMonarchsWorld()

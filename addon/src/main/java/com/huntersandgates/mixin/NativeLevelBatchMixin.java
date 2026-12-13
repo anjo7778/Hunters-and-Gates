@@ -1,6 +1,9 @@
 package com.huntersandgates.mixin;
 
 import com.huntersandgates.progression.NativeLevelBatchPlan;
+import com.huntersandgates.monarch.MonarchNativeAccess;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.release.Alpha1Profile;
 import com.huntersandgates.progression.NativeStatProjectionConfig;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -21,8 +24,8 @@ import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.injection.At;
 
 /** DEVELOPMENT ONLY until the pinned class, local capture and native fixtures are qualified.
- * Replace only the first isCapped predicate (the loop boundary); the native commit,
- * later cap announcement, reward method, rank/skill promotion and effects remain intact. */
+ * The bounded loop leaves the native commit and rewards in SLR. For the
+ * adopted Judgment owner a private level cannot itself promote a public licence. */
 @Mixin(value = LevelUpProcedure.class, remap = false)
 public abstract class NativeLevelBatchMixin {
     @Unique private static final Logger HG_LEVEL_BATCH_LOG = LoggerFactory.getLogger("HuntersGates.NativeLevelBatch");
@@ -37,6 +40,29 @@ public abstract class NativeLevelBatchMixin {
                     player.getUUID(), status);
         }
     }
+    // SLR 1.3.3 otherwise raises the licence to the new level's floor before
+    // granting rank skills. Keep the current licence in native Math.max here.
+    // Never restore an old rank after rewards, and never affect reassessment.
+    @WrapOperation(method = "lambda$execute$0", at = @At(value = "INVOKE",
+            target = "Lnet/solocraft/util/HunterEvaluationRules;rankFloorForLevel(I)I"), require = 1, allow = 1)
+    private static int hg$judgmentPrivateLevel(int level, Operation<Integer> original,
+            @Local(argsOnly = true) Entity actor,
+            @Local(argsOnly = true) SololevelingModVariables.PlayerVariables state) {
+        int floor = original.call(level);
+        if (!(actor instanceof ServerPlayer p) || p.server == null || !p.server.isSameThread()
+                || !Alpha1Profile.monarchsDevelopment() || state == null || state.Level != level
+                || !(state.HunterRank >= 1 && state.HunterRank <= 6 && state.HunterRank == Math.rint(state.HunterRank))
+                || state.HunterRank >= floor || !PowerPolicyServer.healthy(p.server)
+                || PowerPolicyServer.sharedProgressionVersion(p.server) != 1 || PowerPolicyServer.sansRangedVersion(p.server) != 1
+                || p.server.getPlayerList().getPlayer(p.getUUID()) != p
+                || p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElse(null) != state)
+            return floor;
+        var owner = MonarchNativeAccess.definition(p).filter(d -> d.id().equals("judgment"));
+        if (owner.flatMap(MonarchNativeAccess::claimKey)
+                .filter(key -> MonarchNativeAccess.holdsClaim(p.server,p.getUUID(),key)).isEmpty()) return floor;
+        return (int)state.HunterRank;
+    }
+
     @WrapOperation(method = "lambda$execute$0", at = @At(value = "INVOKE",
             target = "Lnet/solocraft/util/LevelCapRules;isCapped(II)Z", ordinal = 0), require = 1, allow = 1)
     private static boolean hg$boundedLevelBatch(int level, int cap, Operation<Boolean> original,

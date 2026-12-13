@@ -49,3 +49,36 @@ The shared pilot through e213a9bc4 authenticates the historical Judgment return 
 ### Windows evidence checks
 
 A Windows 3.12 path lookup and an open handle can expose different ctime fields for the same log. Compare the shared birth time, stable device and nonzero file number, size and modification time between them, retaining full before/after identity checks within each lookup method. Extracts use canonical LF while the stored digest covers every raw byte. Windows could not create test symbolic links (error 1314). Keep those checks required on Linux.
+
+## First Citadel observation
+
+The Windows native Iron Body run with source manifest `215ad2929964162d8d1b96fe8500514bfd3cd83b54a42dda28055c8db1a5b8bb` matched all 4,434 tracked addon source files in 3172c6f59. Two docs and three Windows evidence/test files differed outside the addon. The dev JAR SHA-256 was `e64af621d46fec862d7859bbc15da797259845e86e6051075794752840185e3f`. This was a controlled 20 TPS configuration. World generation caused long real-time stalls.
+
+All five return pairs and the three settled banks validated. The same actor invested 364 points in 40 inputs and entered the original S Citadel at level 168 and 123.76 HP. The run failed on death at test tick 8,845. Four placement warnings reported mobs that did not fit. The last two recorded Iron Body payments had occurred in the Divine chamber at world ticks 9,061 and 9,069. At death the world clock read 9,245. Neither skill had completed its native cooldown. The failed run does not identify a killer or establish earned raid XP, a legal exit or a time to God readiness. Retain the original console, combat observations, failure JSON and unmodified NBTs.
+
+The follow-up waits for the two native cooldowns at home, tries the same paid techniques on visible approach and records actual incoming damage. This option leaves the original enemies, health, mana, waits and exit checks in force. The separate First Job movement adjustment rates already safe walking prefixes near an active paid Frozen Ground pulse. It cannot order an extra step or replace clearance and support checks.
+
+A separate malformed-save regression reproduced acceptance of a later payout with a missing predecessor. Each identity must have a continuous prefix of stage payments. Reject damaged histories without backfilling them. This check cannot detect loss of an entire receipt sequence or certify arbitrary rollback safety.
+
+
+## Second Linux pilot and Windows follow-up
+
+The [shared campaign run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066016935) used `3172c6f59f493f93ec17f293a7175ff7a66fcd0d` (tree `3548d8871cd9762ea4cb44ea11ffe6101f497ba5`). The seven shared campaigns **all failed**. Reading the original player and world checkpoints and settled banks still yields useful measurements.
+
+| Route | Returned stages | Last outcome |
+| --- | ---: | --- |
+| Void | 0 | Died in Discovery |
+| Creation | 4 | Died in Divine after level 157 |
+| Frost, Plague, Evolution, Iron Body, Destruction | 5 each | Solo God admission denied |
+
+The five survivors each followed the controlled 150 to 168 curve above. Their 53,704 power after investment fell 85,796 short. These observations do not establish a natural time to readiness, justify a permit or measure God damage. The second Windows S Citadel attempt stopped earlier during Partial preparation at tick 1,201. It provides no additional raid balance sample. The independent [First Job journey](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066017010/job/150928406948) also ended in death.
+
+The [Last Judgment run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066016935/job/150928406833) exposed a real interaction with native level conversion. Partial XP advanced the controlled level 150 owner to 152 and the native level floor promoted their public C licence to S ahead of the intended evaluation. The follow-up keeps the current licence at the native promotion decision only for the live, authenticated Judgment owner in the adopted pilot. The current licence therefore also governs native rank skills there. Check earned reassessment independently.
+
+The [rendered client failure](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066017023/job/150928407356) recorded the original observer unloading with 100 HP before the paid cast. The disposable scene now retains the loaded area with an expiring ticket, releases it during cleanup and records caster details on loss. Pursuit, a fresh observation, paid casting and the original image and movement requirements remain mandatory. This needs a new client run.
+
+The original tournament case in [the broad build](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066017023/job/150928407149), [cities](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066017023/job/150928407527) and [legacy wallet](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49066017023/job/150928407759) recorded two, two and one incoming contacts respectively. All five were canceled. Both contestants initiated Reinforcement, and native defense cooldowns became positive near contact. This does not identify the canceling listener. Keep the 160-tick damage assertion. The city run also failed to restore a paid block. The legacy wallet run also recorded a Tanker with two native attack rolls and no hit. All remain failures. The only production differences between e4b3ef062 and 3172c6f59 were in Monarch Authority reward and qualification code.
+
+The Windows follow-up passed 550 focused Python checks and 21 focused JUnit cases with JDK 21.0.12. An initial import error in the evidence suite required supplying its normal tests directory on the Python path. The new Windows Last Judgment development run uses source manifest SHA-256 `dc317cf3b7797ce4de98dd5197773588730e7f77d2c9614929f10ae70f8f3c3e` and dev JAR SHA-256 `48edab9d7bc7d689cc945706eecadfc2d74db6c2cabc19878d5e3fbb375b03d1`. The client scene correction postdates that snapshot. The run starts from controlled historical progression and cannot qualify an ordinary launch, Association awakening, physical controls, or migration.
+
+On that follow-up the original boss reached zero health, the owner returned to the Overworld and the original Gate entry snapshot recorded level 152, 5,103 personal power, rank C (score 3), zero gold and solo permission. This is evidence for the previously failing entry checkpoint only. The first Job and prior C licence were supplied historical conditions.

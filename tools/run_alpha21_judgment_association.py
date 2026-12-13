@@ -235,7 +235,10 @@ def capture(path, dest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True)
-    expected = parser.parse_args().source
+    parser.add_argument("--retain-client-input", action="store_true",
+                        help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
+    args = parser.parse_args()
+    expected = args.source
     check_tree(expected)
     run = str(uuid.uuid4())
     dest = ADDON / "build" / "alpha2-association-evidence" / run
@@ -273,6 +276,18 @@ def main():
         capture(world / "logs/latest.log", dest / (phase + "-latest.log"))
         capture(world / "native-world/data/huntersgates_world_powers.dat", dest / (phase + "-policy.dat"))
         check_tree(expected)
+        if phase == "first" and args.retain_client_input:
+            # A later restart earns Intermediate. Never roll that world back to
+            # prove Beginner input or edit its owner, history, controls or gear.
+            import world_backup
+            saved = world / "closed-beginner"
+            require(shutil.disk_usage(world).free >= 4 * 1024**3, "Insufficient client copy reserve")
+            manifest = world_backup.create(world / "native-world", saved)
+            require(world_backup.verify(saved) == manifest, "First process backup mismatch")
+            require(manifest["files"]["playerdata/" + owner + ".dat"] == world_backup.digest(dest / "first-player.dat")
+                    and manifest["files"]["data/huntersgates_world_powers.dat"] == world_backup.digest(dest / "first-policy.dat"),
+                    "Client input does not match this run's original player and policy")
+            capture(saved / "manifest.json", dest / "closed-beginner.json")
     capture(world / "config/huntersgates-release.toml", dest / "huntersgates-release.toml")
     capture(
         world / "native-world/data/huntersgates_world_powers.dat", dest / "huntersgates_world_powers.dat"

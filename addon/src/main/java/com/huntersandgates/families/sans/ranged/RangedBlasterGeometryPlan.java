@@ -265,7 +265,14 @@ public final class RangedBlasterGeometryPlan {
         double projection=Math.max(Math.abs(forward.x),Math.abs(forward.z));
         double wingGap=fullSize?(largeGrid?6.67:2.67)/projection:(largeGrid?3.74:1.50);
         double wingDepth=((total-1)/2*.5-index/2)*wingGap;
-        double wingSide=total>1&&(largeGrid||fullSize)?Math.max(1.6,wingGap*.5):fullSize&&largeGrid?2.1:1.6;
+        double wingSide=total>1&&(largeGrid||fullSize)?Math.max(1.6,wingGap*.5):1.6;
+        if(formation==RangedPreferences.Formation.WING&&fullSize&&largeGrid&&total==1){
+            // A single full Titan sits forward on the opposite shoulder
+            // from Standard. Leave headroom for its horns and keep the jaw
+            // clear of the upper-left HUD in the default third-person view.
+            wingSide=-1.55;
+            wingDepth=1.8;
+        }
         if(formation==RangedPreferences.Formation.WING&&fullSize&&!largeGrid&&total>=3&&total<=4){
             // Fit both ranks into the three-block recall radius, including
             // the vertical component and a margin for packet quantization.

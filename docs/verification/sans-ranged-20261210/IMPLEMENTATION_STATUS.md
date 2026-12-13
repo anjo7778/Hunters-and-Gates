@@ -2049,3 +2049,6 @@ User requested a Standard a little larger than the 94bcd09 Titan and a Titan 2.5
 
 
 Retained 026be8a advanced artifact 16651162578 SHA256 71e9408f0f95c88c0f2d9acea0469959a73b220a1f1a39e6595cec726bcb9cbc. Full-size three-head Wing failed the original recall radius with fixed diagonal spacing even for an axis-aligned aim. Match row separation to horizontal projection and account for height in the recall radius. Keep the full sizes, original native recall and every payment and capacity check. Native Job Change still pending.
+
+
+The full-size Titan in 5793f0e passed actual client checks but the top of the model overlapped the upper-left native HUD. Move the single full-size Titan forward on the other shoulder. Retain both requested model sizes, paid geometry, three-block eye reach, native clearance, damage widths and costs. Keep original native Job Change failure artifact 16651289577. No pack activation.

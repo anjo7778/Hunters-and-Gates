@@ -29,17 +29,29 @@ public final class RangedPresentationConfig {
             if(!Files.exists(path,LinkOption.NOFOLLOW_LINKS))return value;
             if(Files.isSymbolicLink(path)||!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||Files.size(path)>32768)
                 throw new IOException("Invalid local settings file");
-            var root=JsonParser.parseString(Files.readString(path)).getAsJsonObject();
-            if(!root.keySet().equals(Set.of("schema","preferences"))||root.get("schema").getAsInt()!=1)
-                throw new IOException("Unknown local settings version");
-            var prefs=root.getAsJsonObject("preferences");
-            if(!prefs.keySet().equals(Set.of("hud","audio","playedTrials"))
-                    ||!prefs.getAsJsonObject("hud").keySet().equals(Set.of("visible","x","y","scale","opacity"))
-                    ||!prefs.getAsJsonObject("audio").keySet().equals(Set.of("enabled","file","loop","volume","fadeTicks","resume")))
-                throw new IOException("Unknown local settings fields");
-            value=JSON.fromJson(prefs,RangedPresentationPreferences.class);
+            value=decode(Files.readString(path));
         }catch(IOException|RuntimeException invalid){writable=false;problem="preserved_invalid_settings";}
         return value;
+    }
+    /** Legacy layouts were always visible when enabled. Upgrade only
+     * on a deliberate settings change, without touching character saves. */
+    public static RangedPresentationPreferences decode(String text)throws IOException{
+        var root=JsonParser.parseString(text).getAsJsonObject();
+        if(!root.keySet().equals(Set.of("schema","preferences"))||
+                !root.get("schema").getAsJsonPrimitive().isNumber()||!root.get("schema").getAsString().matches("[12]"))
+            throw new IOException("Unknown local settings version");
+        var prefs=root.getAsJsonObject("preferences");
+        var hud=prefs.getAsJsonObject("hud");
+        boolean legacy=root.get("schema").getAsInt()==1;
+        if(!prefs.keySet().equals(Set.of("hud","audio","playedTrials"))
+                ||!hud.keySet().equals(legacy?Set.of("visible","x","y","scale","opacity")
+                        :Set.of("visible","x","y","scale","opacity","autoHide"))
+                ||!hud.get("visible").getAsJsonPrimitive().isBoolean()
+                ||!legacy&&!hud.get("autoHide").getAsJsonPrimitive().isBoolean()
+                ||!prefs.getAsJsonObject("audio").keySet().equals(Set.of("enabled","file","loop","volume","fadeTicks","resume")))
+            throw new IOException("Unknown local settings fields");
+        if(legacy)hud.addProperty("autoHide",false);
+        return JSON.fromJson(prefs,RangedPresentationPreferences.class);
     }
     public static String problem(){get();return problem;}
     public static boolean update(UnaryOperator<RangedPresentationPreferences> change){
@@ -48,7 +60,7 @@ public final class RangedPresentationConfig {
         try{
             Path path=file();Files.createDirectories(path.getParent());
             if(Files.isSymbolicLink(path))throw new IOException("Linked local settings file");
-            var root=new JsonObject();root.addProperty("schema",1);root.add("preferences",JSON.toJsonTree(next));
+            var root=new JsonObject();root.addProperty("schema",2);root.add("preferences",JSON.toJsonTree(next));
             pending=Files.createTempFile(path.getParent(),"hg-sans-presentation-",".tmp");
             Files.writeString(pending,JSON.toJson(root)+"\n",StandardOpenOption.TRUNCATE_EXISTING);
             try{Files.move(pending,path,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}

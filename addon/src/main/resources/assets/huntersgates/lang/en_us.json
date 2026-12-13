@@ -701,6 +701,7 @@
   "gui.huntersgates.sans.presentation.local_only": "These settings stay on this computer.",
   "gui.huntersgates.sans.presentation.hud": "Supplementary HUD",
   "gui.huntersgates.sans.presentation.audio": "Local soundtrack",
+  "gui.huntersgates.sans.presentation.auto_hide": "Hide when idle",
   "gui.huntersgates.sans.presentation.visible": "Show supplementary HUD",
   "gui.huntersgates.sans.presentation.scale": "HUD scale",
   "gui.huntersgates.sans.presentation.opacity": "HUD opacity",

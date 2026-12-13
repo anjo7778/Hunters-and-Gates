@@ -10,6 +10,30 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RangedPresentationTest {
+    @Test void existingHudRetainsItsVisibilityAndNewAutoHideSurvivesDrag() throws Exception {
+        var gson=new com.google.gson.Gson();
+        var root=new com.google.gson.JsonObject();root.addProperty("schema",2);
+        var prefs=RangedPresentationPreferences.DEFAULT.played(UUID.randomUUID());
+        root.add("preferences",gson.toJsonTree(prefs));
+        var saved=com.huntersandgates.families.sans.client.ranged.RangedPresentationConfig.decode(root.toString());
+        assertEquals(prefs,saved);
+        assertFalse(saved.hud().shows(false));
+        assertTrue(saved.hud().placed(.4,.5).autoHide());
+        var active=snapshot(false,0,false,0,0,false,0);
+        assertTrue(active.activity());
+        assertTrue(saved.hud().shows(active.activity()));
+        assertFalse(active.unavailable(101,active.world()).activity());
+        var hud=root.getAsJsonObject("preferences").getAsJsonObject("hud");
+        hud.remove("autoHide");
+        assertThrows(java.io.IOException.class,()->com.huntersandgates.families.sans.client.ranged.RangedPresentationConfig.decode(root.toString()));
+        root.addProperty("schema",1);
+        var legacy=com.huntersandgates.families.sans.client.ranged.RangedPresentationConfig.decode(root.toString());
+        assertTrue(legacy.hud().shows(false));
+        assertEquals(prefs.audio(),legacy.audio());
+        assertEquals(prefs.playedTrials(),legacy.playedTrials());
+        root.addProperty("schema",3);
+        assertThrows(java.io.IOException.class,()->com.huntersandgates.families.sans.client.ranged.RangedPresentationConfig.decode(root.toString()));
+    }
     @Test void onlyTheCurrentReadyControlSessionMayPresentAndWithdrawalWinsATie(){
         var state=snapshot(false,0,false,0,0,false,0);
         var ready=MonarchControlStatePacket.Status.READY;

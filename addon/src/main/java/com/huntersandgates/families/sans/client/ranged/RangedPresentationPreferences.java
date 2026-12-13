@@ -9,7 +9,12 @@ import java.util.UUID;
 /** Local display/audio choices only; never attached to a player or sent to a server. */
 public record RangedPresentationPreferences(Hud hud,Audio audio,List<UUID> playedTrials){
     public static final int MAX_TRIALS=32;
-    public record Hud(boolean visible,double x,double y,double scale,double opacity){
+    public record Hud(boolean visible,double x,double y,double scale,double opacity,boolean autoHide){
+        public Hud(boolean visible,double x,double y,double scale,double opacity){
+            this(visible,x,y,scale,opacity,false);
+        }
+        public boolean shows(boolean activity){return visible&&(!autoHide||activity);}
+        public Hud placed(double x,double y){return new Hud(visible,x,y,scale,opacity,autoHide);}
         public Hud{range(x,0,1);range(y,0,1);range(scale,.6,1.5);range(opacity,.2,1);}
     }
     public record Audio(boolean enabled,String file,boolean loop,double volume,int fadeTicks,boolean resume){
@@ -20,7 +25,7 @@ public record RangedPresentationPreferences(Hud hud,Audio audio,List<UUID> playe
         }
     }
     public static final RangedPresentationPreferences DEFAULT=new RangedPresentationPreferences(
-            new Hud(true,1,.55,.85,.85),new Audio(false,"sans.ogg",true,.55,15,false),List.of());
+            new Hud(true,1,.55,.85,.85,true),new Audio(false,"sans.ogg",true,.55,15,false),List.of());
     public RangedPresentationPreferences{
         Objects.requireNonNull(hud);Objects.requireNonNull(audio);playedTrials=List.copyOf(playedTrials);
         if(playedTrials.size()>MAX_TRIALS||playedTrials.stream().anyMatch(Objects::isNull)

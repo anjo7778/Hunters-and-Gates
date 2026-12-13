@@ -28,6 +28,11 @@ public record RangedHudSnapshot(UUID owner,UUID session,String world,long native
                     "JOB_REQUIRED","SKILL_REQUIRED","UNAVAILABLE").contains(manifestation))throw new IllegalArgumentException("Unobserved display values");
     }
     private static boolean finite(double value){return Double.isFinite(value)&&value>=0;}
+    public boolean activity(){
+        return available&&(blasters>0||bones>0||pending>0||actualQuantity>0||dodgeTicks>0||focusVisible
+                ||manifestationSource!=null||trial!=null||domain.startsWith("ACTIVE")||gate.equals("ACTIVE")
+                ||verdict.equals("COOLDOWN")||netObserved&&netMana<0);
+    }
     public boolean belongsTo(MonarchControlStatePacket.State controls){
         return controls!=null&&controls.status()==MonarchControlStatePacket.Status.READY
                 &&"sans".equals(controls.family())&&owner.equals(controls.owner())&&session.equals(controls.session());

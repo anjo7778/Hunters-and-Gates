@@ -54,7 +54,8 @@ public final class RangedHudClient {
     }
     @SubscribeEvent public static void render(RenderGuiEvent.Post event){
         var mc=Minecraft.getInstance();
-        if(mc.options.hideGui||mc.screen!=null||!RangedPresentationConfig.get().hud().visible()||observation()==null)return;
+        var state=observation();
+        if(mc.options.hideGui||mc.screen!=null||state==null||!RangedPresentationConfig.get().hud().shows(state.activity()))return;
         renderPanel(event.getGuiGraphics(),RangedPresentationConfig.get().hud(),false);
     }
     public record Bounds(int x,int y,int width,int height){public boolean contains(double px,double py){return px>=x&&px<x+width&&py>=y&&py<y+height;}}

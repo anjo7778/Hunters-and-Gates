@@ -5,6 +5,7 @@
     "gui.huntersgates.sans.presentation.audio",
     "gui.huntersgates.sans.presentation.audio_hint",
     "gui.huntersgates.sans.presentation.audio_unavailable",
+    "gui.huntersgates.sans.presentation.auto_hide",
     "gui.huntersgates.sans.presentation.default_position",
     "gui.huntersgates.sans.presentation.drag_hint",
     "gui.huntersgates.sans.presentation.enabled",

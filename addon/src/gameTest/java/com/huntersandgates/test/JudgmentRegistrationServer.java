@@ -330,8 +330,16 @@ public final class JudgmentRegistrationServer {
         if(age==8&&first){
             require(!HunterClassRegistry.isAwakened(p)&&JudgmentAwakening.selected(p)&&JudgmentAwakening.available(p)
                     &&PowerPolicyServer.judgmentReceipt(p)==null&&!JudgmentAwakening.awakened(p),"Selection alone cannot awaken");
-            var pos=p.blockPosition().offset(2,0,0);
+            // The pinned evaluator extends beyond its anchor. Keep it in
+            // native interaction range on the opposite side of the platform,
+            // clear of the +X shoulder used by the default full-sized Gaster.
+            var pos=p.blockPosition().offset(-4,0,0);
+            require(p.canInteractWithBlock(pos,0),"Evaluator must remain within ordinary block interaction range");
             p.serverLevel().setBlockAndUpdate(pos,net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get().defaultBlockState());
+            var shoulder=p.position().add(1.6,1.8,0);
+            var hull=new net.minecraft.world.phys.AABB(shoulder,shoulder).inflate(1.33);
+            require(!p.serverLevel().getBlockCollisions(p,hull).iterator().hasNext(),
+                    "The evaluator must leave the full Standard shoulder volume clear");
             net.solocraft.procedures.RankEvaluatorOnBlockRightClickedProcedure.execute(p.level(),pos.getX(),pos.getY(),pos.getZ(),p);
         }
         var root=p.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");

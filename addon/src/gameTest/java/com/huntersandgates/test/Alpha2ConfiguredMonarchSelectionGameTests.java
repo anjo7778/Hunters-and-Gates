@@ -100,8 +100,21 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                 helper.assertTrue(VesselRegistry.of(old).orElse(null)==vessel&&JobChangeQuestManager.isFinished(old)
                                 &&MonarchNativeAccess.holdsClaim(server,uuid,key)&&ledger.count(key)==1,
                         "The original selector must succeed before the first real logout");
-                var snapshot=first.state().serializeNBT(old.registryAccess()).copy();
+                // Native JobSkillManager may serialize without the class list's
+                // sentinel. Run SLR's own class canonicalizer on the original
+                // player before logout, then compare every byte across login.
+                var selected=first.state().serializeNBT(old.registryAccess()).copy();
                 var claims=Alpha2NativeMonarchClaimsGameTests.claims(helper);
+                var raw=first.state().Plist;
+                net.solocraft.procedures.ClassProgressionHelper.reconcileAliases(old);
+                var formatted=first.state().Plist;
+                helper.assertTrue(formatted.equals(raw)||(!raw.startsWith(".")&&formatted.equals("."+raw)),
+                        "Original class formatting must preserve every learned skill and its order for "+id);
+                var expected=selected.copy();
+                expected.putString("Plist",formatted); // comparator only, never loaded into the player
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,old,expected,claims,
+                        "Only the original list sentinel may change in pre-save class reconciliation");
+                var snapshot=first.state().serializeNBT(old.registryAccess()).copy();
                 var mana=HunterMana.current(old);
                 first.close();
                 helper.assertTrue(old.isRemoved()&&server.getPlayerList().getPlayer(uuid)==null

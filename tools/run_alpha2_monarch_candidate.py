@@ -104,7 +104,7 @@ def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict
         require(str(profile)==owner and owner not in seen,'Rejoin case requires its own independent character')
         seen.add(owner)
         # PlayerDataStorage rotates the first logout to .dat_old during the second logout.
-        hashes=[];banks=[]
+        hashes=[];banks=[];skills=[]
         for suffix in ('.dat_old','.dat'):
             path=players/(owner+suffix)
             require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=16*1024*1024,
@@ -119,8 +119,10 @@ def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict
             require(all(math.isfinite(v) and v>=0 for v in bank.values()) and bank['JOB']==int(job)
                     and bank['Level']>=100 and bank['Level'].is_integer() and bank['SkillPoints'].is_integer(),
                     'Invalid progression or different job on disk')
+            skills.append(closed.tag(stats,'Plist',8))
             banks.append(bank)
             hashes.append(digest(path))
+        require(skills[0]==skills[1],'Native learned list changed across terminal player files')
         require(banks[0]==banks[1],'Native progression changed after the disk login and respawn')
         require(hashes[0]==saved,'Archived pre-login player data does not match the original observation')
         results.append(dict(identity=identity,owner=owner,before_sha256=saved,after_sha256=hashes[1],

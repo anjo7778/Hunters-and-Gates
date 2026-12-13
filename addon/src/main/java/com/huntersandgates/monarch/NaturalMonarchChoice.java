@@ -53,7 +53,7 @@ public final class NaturalMonarchChoice {
     }
     static String denial(ServerPlayer p,String id){
         if(!enabled(p)||!PATHS.contains(id))return "This path is unavailable in this world.";
-        if(!p.isAlive()||p.isRemoved()||p.gameMode.getGameModeForPlayer()!=GameType.SURVIVAL
+        if(!MonarchEndgameQualification.rewardActor(p)||p.gameMode.getGameModeForPlayer()!=GameType.SURVIVAL
                 ||p.server.getPlayerList().getPlayer(p.getUUID())!=p||p.serverLevel().getEntity(p.getUUID())!=p
                 ||HunterMana.isFree(p)||!JobChangeQuestManager.isOverworld(p)||NativeHunterAccess.isInDungeon(p)
                 ||p.getPersistentData().getBoolean("slr_command_vessel_selection_authorized"))
@@ -119,6 +119,10 @@ public final class NaturalMonarchChoice {
             row.putUUID("owner",p.getUUID());row.putString("vessel",vessel.id().toString());
             saved.put(KEY,row);p.getPersistentData().put(PERSISTED,saved);
             VesselProgressionManager.reconcileEntitlements(p);
+            HunterClassAccess.ensurePlayer(p);
+            // The native login path adds its class-list sentinel. Use the same
+            // formatter before the first save rather than accepting unequal lists.
+            net.solocraft.procedures.ClassProgressionHelper.reconcileAliases(p);
             return true;
         }finally{
             CURRENT.remove();

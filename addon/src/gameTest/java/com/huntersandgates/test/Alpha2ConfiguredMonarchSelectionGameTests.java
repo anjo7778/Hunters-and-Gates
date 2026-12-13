@@ -170,6 +170,35 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }
     }
 
+    private static void independentSkills(GameTestHelper helper,ServerPlayer player,String id){
+        var path=MonarchRoster.byId(id).orElseThrow();
+        var portfolio=HunterAdvancements.portfolio(player).orElseThrow();
+        var catalog=com.huntersandgates.platform.PowerCatalog.get().abilities();
+        helper.assertTrue(portfolio.families().keySet().equals(path.supportedFamilies())
+                &&portfolio.families().values().stream().allMatch(f->f.earned()==com.huntersandgates.policy.PowerMastery.BEGINNER
+                        &&f.completed().isEmpty()&&f.evidence().isEmpty()),"No automatic mastery for "+id);
+        for(String family:path.supportedFamilies()){
+            for(int i=1;i<=2;i++){
+                String expected=family.equals("spirit_arsenal")?(i==1?"spirit_arsenal":"arsenal_guard"):family+"_"+i;
+                var root=catalog.get(expected);
+                helper.assertTrue(root!=null&&HunterAdvancements.supports(path,root)
+                        &&com.huntersandgates.platform.PowerEvolution.canUse(player,root)
+                        &&net.solocraft.api.skill.HunterSkills.hasLearned(player,root.name()),
+                        "Original learned starter "+expected+" on "+id);
+            }
+        }
+        for(var skill:com.huntersandgates.monarch.MonarchTechniques.abilityIds(id)){
+            var root=catalog.get(skill);
+            helper.assertTrue(root!=null&&!com.huntersandgates.platform.PowerEvolution.canUse(player,root)
+                    &&!net.solocraft.api.skill.HunterSkills.hasLearned(player,root.name()),
+                    "Unearned signature cannot be learned at acquisition "+skill);
+        }
+        for(var root:catalog.values())if(root.tier().equals("authority")&&HunterAdvancements.supports(path,root)
+                &&!HunterClassAccess.role(player).orElseThrow().permits(root.id()))
+            helper.assertTrue(!com.huntersandgates.platform.PowerEvolution.canUse(player,root)
+                    &&!net.solocraft.api.skill.HunterSkills.hasLearned(player,root.name()),
+                    "No unearned Authority at level 100 "+root.id());
+    }
     private static int choose(ServerPlayer p,String id,boolean confirm){
         try{
             return p.server.getCommands().getDispatcher().execute("huntermonarch path "+id+(confirm?" confirm":""),
@@ -226,6 +255,9 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                         &&state.Player&&state.Level==level&&state.Xp==xp&&state.golds==gold&&state.SkillPoints==points
                         &&HunterMana.current(p)==mana&&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
                         "No Job completion, second attempt, progression replacement or payment for "+id);
+                independentSkills(helper,p,id);
+                helper.assertTrue(state.Plist.startsWith("."),"Canonical native list before first logout");
+                var learnedOnChoice=state.Plist;
                 var snapshot=state.serializeNBT(p.registryAccess()).copy();var claims=Alpha2NativeMonarchClaimsGameTests.claims(helper);
                 for(String path:JOBS)helper.assertTrue(choose(p,path,true)==0,"Claim replay denied");
                 Alpha2NativeMonarchClaimsGameTests.unchanged(helper,p,snapshot,claims,"One identity only");
@@ -233,6 +265,8 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                 try(var second=TestHunters.reopenIdentity(helper,p.getGameProfile())){
                     second.observeNativePresences();
                     var live=second.player;var saved=second.state();
+                    independentSkills(helper,live,id);
+                    helper.assertTrue(learnedOnChoice.equals(saved.Plist),"Identical native skills across disk login");
                     helper.assertTrue(live!=p&&uuid.equals(live.getUUID())&&VesselRegistry.of(live).orElse(null)==vessel
                             &&com.huntersandgates.monarch.NaturalMonarchChoice.independent(live)
                             &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&ledger.count(key)==1
@@ -248,6 +282,9 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&!JobChangeQuestManager.isFinished(respawn)&&JobChangeQuestManager.advancementPoints(respawn)==0
                             &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&choose(respawn,id,true)==0,
                             "No synthetic Job, loss or duplicate after native death");
+                    independentSkills(helper,respawn,id);
+                    helper.assertTrue(learnedOnChoice.equals(respawn.getCapability(net.solocraft.network.SololevelingModVariables
+                            .PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().Plist),"Identical native skills across respawn");
                     com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA21_INDEPENDENT id={} owner={} claim={} points=0 rejoin=true respawn=true",id,uuid,key);
                 }
             }finally{ledger.release(uuid);}

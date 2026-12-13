@@ -53,6 +53,11 @@ public final class PowerEvolution {
                 ||com.huntersandgates.progression.PowerProgression.effective(actor,ability.family()).ordinal()>=ability.requiredMastery().ordinal()
                 ||com.huntersandgates.progression.PowerProgression.legacyAbility(actor,ability.id());
         if(!(actor instanceof ServerPlayer player)||!NativeHunterAccess.isSystemPlayer(player))return false;
+        // Additional legacy family Authority roots cannot open merely because
+        // independent selection already requires a high System level. Ordinary
+        // class skills and authenticated routes above retain their own owner.
+        if(com.huntersandgates.monarch.NaturalMonarchChoice.independent(player)
+                &&com.huntersandgates.monarch.MonarchEndgameQualification.earnedAuthority(player).isEmpty())return false;
         var state=player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         return state!=null&&state.isPresent()&&Double.isFinite(state.get().Level)&&state.get().Level>=AUTHORITY_NATIVE_LEVEL;
     }

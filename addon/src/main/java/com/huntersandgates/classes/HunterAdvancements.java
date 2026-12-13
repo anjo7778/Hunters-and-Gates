@@ -157,7 +157,13 @@ public final class HunterAdvancements {
                             if (legacy.owns(family)) next = next.acquire(family).progress(family, legacy.families().get(family));
                 } catch (RuntimeException unknownLegacy) { /* Original remains untouched. */ }
             }
-            next = certify(next, job,PowerMastery.min(PowerMastery.MASTER,PowerMastery.fromNativeLevel(NativeHunterAccess.level(player))));
+            // A native trial winner keeps the historical baseline. An independent
+            // choice only enrolls its families. Previously earned progress above
+            // Beginner is retained by certify, and existing portfolios return above.
+            var baseline=com.huntersandgates.monarch.NaturalMonarchChoice.independent(player)
+                    ?PowerMastery.BEGINNER
+                    :PowerMastery.min(PowerMastery.MASTER,PowerMastery.fromNativeLevel(NativeHunterAccess.level(player)));
+            next = certify(next, job,baseline);
             return write(player, next) ? Optional.of(next) : Optional.empty();
         } catch (RuntimeException unknown) { return Optional.empty(); }
     }

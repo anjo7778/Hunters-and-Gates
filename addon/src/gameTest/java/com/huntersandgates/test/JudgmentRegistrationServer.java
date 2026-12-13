@@ -262,10 +262,17 @@ public final class JudgmentRegistrationServer {
         require(!p.getPersistentData().getCompound("PlayerPersisted").contains("huntersgates:monarch_stage_xp_v1"),
                 "Association registration and a paid starter cannot earn Authority XP");
         report.put("unearned_authority_credit",false);
+        // This observer runs at ServerTick.Post, after damage and mastery are
+        // already committed. Require the exact transition on the finishing hit.
+        boolean finishingHit=checkedOriginal&&reopenedContacts.size()==2&&casts.size()==1&&target!=null
+                &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
+        var expectedMastery=finishingHit?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
+        require(PowerProgression.earned(p,"sans")==expectedMastery,
+                "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
         require(vars.HunterRank==1&&vars.Level==0&&!vars.Player&&vars.JOB>0&&JobChangeQuestManager.advancementPoints(p)==0
-                &&!JobChangeQuestManager.isFinished(p)&&PowerProgression.earned(p,"sans")==PowerMastery.BEGINNER
+                &&!JobChangeQuestManager.isFinished(p)
                 &&!HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_authority").name()),
-                "No Job Change, System, levels, advanced mastery or Authority granted");
+                "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
         if(checkedOriginal){

@@ -15,6 +15,9 @@ import fr.saruki.slrdungeons.api.DungeonRank;
 import fr.saruki.slrdungeons.compat.solocraft.GateOpener;
 import java.nio.file.Files;
 import java.util.*;
+import com.huntersandgates.test.NativeSharedMonarchGodContinuation.Walking;
+import static com.huntersandgates.test.NativeSharedMonarchGodContinuation.point;
+import static com.huntersandgates.test.NativeSharedMonarchGodContinuation.vector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -73,6 +76,9 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     private int failedCastObservations,nextCastObservation;
     private int missingBodyTicks,blockedSightTicks,clockWaitTicks,unknownRootTicks,admissionRefusals;
     private String lastRoot="none";
+    private final Deque<Walking.Point> sightPath=new ArrayDeque<>();
+    private LivingEntity sightTarget;
+    private int lastSightPlan=-20,sightPlans,sightInputs;
     private long gesture,paidMana;
     private boolean closed,completed,fullOutput;
 
@@ -145,8 +151,16 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         }
         var target=step==3&&gravityTarget!=null&&targets.stream().anyMatch(body->body==gravityTarget)
                 ?gravityTarget:chooseTarget(targets);face(target);
-        if(step!=3&&f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24)moveToward(anchor,target);
-        if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){blockedSightTicks++;moveToward(target.position(),target);return false;}
+        if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){
+            blockedSightTicks++;
+            h.assertTrue(age-stepAt<=3_000,"Blocked sight cannot extend the original mechanic bound; "+diagnostic());
+            seekSight(target);return false;
+        }
+        sightPath.clear();sightTarget=null;
+        if(step!=3&&f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24){
+            moveToward(anchor,target);
+            if(!PowerCombat.hasLoadedLineOfSight(f.player,target))return false;
+        }
         focus(target);
         // Gate coordination needs two different original hostiles. Perform it
         // before the one-target territorial follow-up: the original native
@@ -258,6 +272,16 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         targets.sort(Comparator.comparingDouble(f.player::distanceToSqr));return List.copyOf(targets);
     }
     private LivingEntity chooseTarget(List<LivingEntity> targets){
+        // 16686467958 spent both Medium hits on the two opponents already
+        // used for Gate coordination. The last achievement needs a third body.
+        if(step==4){
+            var progress=PowerPolicyServer.judgmentCompletion(f.player.server,f.player.getUUID()).orElse(null);
+            if(progress!=null&&progress.achievements().size()==2){
+                var seen=new HashSet<UUID>();
+                progress.achievements().values().forEach(a->a.hits().forEach(hit->seen.add(hit.target())));
+                if(seen.size()<3)for(var body:targets)if(!seen.contains(body.getUUID()))return body;
+            }
+        }
         var current=RangedCombatRuntime.current(f.player).flatMap(RangedCombatRuntime::focus).orElse(null);
         if(current!=null)for(var target:targets)if(target.getUUID().equals(current))return target;return targets.getFirst();
     }
@@ -272,6 +296,42 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         if(runtime.focus().filter(target.getUUID()::equals).isPresent())return;
         if(runtime.focus().isPresent())RangedPlayerControls.intent(f.player,new MonarchInputArbiter.Intent(MonarchInputArbiter.Action.FOCUS,MonarchInputArbiter.Kind.PRESS,++gesture));
         RangedPlayerControls.intent(f.player,new MonarchInputArbiter.Intent(MonarchInputArbiter.Action.FOCUS,MonarchInputArbiter.Kind.PRESS,++gesture));
+    }
+    // Test movement only. The real loaded ray is checked on the next tick
+    // before requesting focus or any paid ability. No guessed shot can count.
+    private void seekSight(LivingEntity target){
+        var player=f.player;
+        if(!PowerCombat.hasLoadedBlockSupport(dungeon,player))return;
+        var start=point(player.position());
+        var body=NativeSharedMonarchGodContinuation.box(player.getBoundingBox().move(player.position().scale(-1)));
+        var room=NativeSharedMonarchGodContinuation.bounds(instance.rooms().getFirst().bounds());
+        var terrain=NativeSharedMonarchGodContinuation.walkingTerrain(dungeon,player);
+        double rise=Math.min(.6,Math.max(0,player.maxUpStep()));
+        if(target!=sightTarget){sightPath.clear();sightTarget=target;}
+        if(age-lastSightPlan>=16){
+            lastSightPlan=age;sightPlans++;sightPath.clear();
+            var end=target.getEyePosition();
+            var plan=Walking.sightPath(start,point(end),body,rise,terrain,room::contains,
+                    at->PowerCombat.blockedEnd(dungeon,player,vector(at).add(0,player.getEyeHeight(),0),end)
+                            .distanceToSqr(end)<1.0e-8);
+            sightPath.addAll(plan.points());
+            if(sightPlans<=8||sightPlans%32==0)
+                System.out.println("HG_JUDGMENT_SIGHT age="+age+" from="+start+" eye="+end+" target="+target.getUUID()
+                        +" cells="+plan.visited()+" complete="+plan.complete()+" route="+sightPath.size());
+        }
+        while(!sightPath.isEmpty()&&vector(sightPath.getFirst()).distanceToSqr(player.position())<1e-8)sightPath.removeFirst();
+        if(sightPath.isEmpty())return;
+        var next=Walking.advance(start,sightPath.getFirst(),.24,body,rise,terrain,room::contains);
+        if(next==null){sightPath.clear();return;}
+        var before=player.position();var mana=HunterMana.current(player);var health=player.getHealth();
+        player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x(),next.y(),next.z(),
+                player.getYRot(),player.getXRot(),player.onGround()));
+        sightInputs++;
+        h.assertTrue(Math.hypot(player.getX()-before.x,player.getZ()-before.z)<=.240001
+                        &&Math.abs(player.getY()-before.y)<=rise+1e-6&&PowerCombat.hasLoadedBlockSupport(dungeon,player)
+                        &&mana==HunterMana.current(player)&&health==player.getHealth(),
+                "Sight movement preserves native footing, step, health and mana");
+        if(player.position().distanceToSqr(before)<1e-10)sightPath.clear();
     }
     private void moveToward(Vec3 destination,LivingEntity target){
         var offset=destination.subtract(f.player.position()).multiply(1,0,1);
@@ -443,7 +503,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     private String diagnostic(){return "phase="+step+", ticks="+age+", casts="+casts+", positiveHits="+paid.size()
             +", originalBodies="+originalBodies.size()+", mana="+HunterMana.current(f.player)
             +", position="+f.player.position()+", lastRoot="+lastRoot+", missingBodyTicks="+missingBodyTicks
-            +", blockedSightTicks="+blockedSightTicks+", clockWaitTicks="+clockWaitTicks
+            +", sightPlans="+sightPlans+", sightInputs="+sightInputs+", blockedSightTicks="+blockedSightTicks+", clockWaitTicks="+clockWaitTicks
             +", unknownRootTicks="+unknownRootTicks+", refused="+admissionRefusals+", progress="+RangedCompletionAchievements.status(f.player);}
     /** A following mechanism probe may observe the same earned actor without
      * removing its native gate, restoring preferences or closing its fixture. */

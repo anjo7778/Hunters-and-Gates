@@ -75,6 +75,8 @@
     "addon/build.gradle",
     "tools/run_alpha2_last_judgment.py",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionProbe.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentVerdictProbe.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionProbe.java"
   ],

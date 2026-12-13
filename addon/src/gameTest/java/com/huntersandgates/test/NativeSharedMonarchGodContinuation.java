@@ -423,19 +423,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         float pitch=(float)-Math.toDegrees(Math.atan2(d.y,Math.sqrt(d.x*d.x+d.z*d.z)));
         p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Rot(yaw,pitch,p.onGround()));
     }
-    private static Walking.Point point(Vec3 value){return new Walking.Point(value.x,value.y,value.z);}
-    private static Vec3 vector(Walking.Point value){return new Vec3(value.x(),value.y(),value.z());}
-    private static Walking.Box box(AABB value){
+    static Walking.Point point(Vec3 value){return new Walking.Point(value.x,value.y,value.z);}
+    static Vec3 vector(Walking.Point value){return new Vec3(value.x(),value.y(),value.z());}
+    static Walking.Box box(AABB value){
         return new Walking.Box(value.minX,value.minY,value.minZ,value.maxX,value.maxY,value.maxZ);
     }
     private static AABB box(Walking.Box value){
         return new AABB(value.minX(),value.minY(),value.minZ(),value.maxX(),value.maxY(),value.maxZ());
     }
-    private static Walking.Box bounds(DungeonInstanceSavedData.Bounds value){
+    static Walking.Box bounds(DungeonInstanceSavedData.Bounds value){
         return new Walking.Box(value.min().getX(),value.min().getY(),value.min().getZ(),
                 value.max().getX()+1.0,value.max().getY()+1.0,value.max().getZ()+1.0);
     }
-    private boolean loaded(AABB area){
+    private static boolean loaded(ServerLevel dungeon,AABB area){
         if(area.minY<dungeon.getMinBuildHeight()||area.maxY>dungeon.getMaxBuildHeight()
                 ||!dungeon.getWorldBorder().isWithinBounds(area))return false;
         for(int x=(int)Math.floor(area.minX)>>4;x<=((int)Math.floor(Math.nextDown(area.maxX))>>4);x++)
@@ -443,17 +443,17 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 if(dungeon.getChunkSource().getChunkNow(x,z)==null)return false;
         return true;
     }
-    private Walking.Terrain walkingTerrain(){
+    static Walking.Terrain walkingTerrain(ServerLevel dungeon,ServerPlayer p){
         var view=PowerCombat.loadedTerrainView(dungeon);
         return new Walking.Terrain(){
             public List<Walking.Box> floors(Walking.Box query){
-                var area=box(query);if(!loaded(area))return List.of();
+                var area=box(query);if(!loaded(dungeon,area))return List.of();
                 var result=new ArrayList<Walking.Box>();
                 for(var shape:view.getBlockCollisions(p,area))for(var part:shape.toAabbs())result.add(box(part));
                 return result;
             }
             public boolean clear(Walking.Box query){
-                var area=box(query);if(!loaded(area)||!view.noCollision(p,area))return false;
+                var area=box(query);if(!loaded(dungeon,area)||!view.noCollision(p,area))return false;
                 var min=BlockPos.containing(area.minX,area.minY,area.minZ);
                 var max=BlockPos.containing(Math.nextDown(area.maxX),Math.nextDown(area.maxY),Math.nextDown(area.maxZ));
                 for(var at:BlockPos.betweenClosed(min,max))if(!view.getFluidState(at).isEmpty())return false;
@@ -468,7 +468,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     }
     private void walk(Vec3 destination,Entity target){
         if(!PowerCombat.hasLoadedBlockSupport(dungeon,p)){walkingStatus="waiting_for_native_floor_support";return;}
-        var terrain=walkingTerrain();var start=point(p.position());
+        var terrain=walkingTerrain(dungeon,p);var start=point(p.position());
         var body=box(p.getBoundingBox().move(p.position().scale(-1)));
         double step=Math.min(.6,Math.max(0,p.maxUpStep()));
         if(route.isEmpty()||age-lastPlan>=20){
@@ -630,6 +630,13 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             if(next!=null&&Math.abs(next.y-from.y)<=step+EPS)return next;
             if(amount<=SAMPLE)return null;
             return advance(from,goal,SAMPLE,body,step,terrain,allowed);
+        }
+        static Plan sightPath(Point start,Point target,Box body,double step,Terrain terrain,
+                              Predicate<Point> allowed,Predicate<Point> visible){
+            if(!start.finite()||!target.finite()||!allowed.test(start))return new Plan(List.of(),0,false);
+            return search(start,256,16,at->neighbors(at,body,step,terrain,allowed),
+                    at->at.horizontalDistance(target)<=16&&visible.test(at),
+                    at->Math.max(0,at.horizontalDistance(target)-16));
         }
         private record Open(Point at,double cost,double estimate,long order){}
         static Plan search(Point start,int maximum,int radius,Function<Point,List<Point>> neighbors,

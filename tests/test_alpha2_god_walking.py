@@ -161,6 +161,19 @@ public final class GodWalkingProbe {
         world.entities.clear();world.liquids.add(new Box(.8,1,0,2,3,1));
         need(advance(start,next,.24,BODY,.6,world,ALL)==null,"Native walking cannot silently become liquid travel");
     }
+    static void firingPosition(){
+        var start=new Point(2.5,1,2.5);var end=new Point(10.5,1,2.5);
+        var world=new World().floor();
+        world.blocks.add(new Box(3,1,0,4,5,5));
+        var room=new Box(0,1,0,13,7,9);
+        Predicate<Point> sight=at->at.x()>4.4&&at.z()>5.4;
+        var path=sightPath(start,end,BODY,.6,world,room::contains,sight);
+        need(path.complete()&&path.visited()<=256&&sight.test(path.points().getLast()),"Find a clear stance around a blocking wall");
+        checkedPath(start,path.points(),world,room::contains);
+        need(!sightPath(start,end,BODY,.6,world,room::contains,at->false).complete(),"Blocked sight cannot qualify a shot");
+        world.loaded=new Box(0,0,0,3,6,4);
+        need(!sightPath(start,end,BODY,.6,world,room::contains,sight).complete(),"No detour through unloaded terrain");
+    }
     static void bounds(){
         Point start=new Point(.5,1,.5),end=new Point(500.5,1,.5);var world=new World().floor();
         var result=search(start,32,48,at->neighbors(at,BODY,.6,world,ALL),end::equals,at->at.horizontalDistance(end));
@@ -175,7 +188,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -220,7 +233,7 @@ class GodWalkingJdkControls(unittest.TestCase):
             "source_sha256": hashlib.sha256(raw.encode()).hexdigest(),
             "planner_sha256": hashlib.sha256(planner.encode()).hexdigest(),
             "column_helper_sha256": hashlib.sha256(COLUMNS.read_bytes()).hexdigest(),
-            "declared_controls": 10,
+            "declared_controls": 11,
         }, sort_keys=True))
 
     def control(self, name):
@@ -229,6 +242,7 @@ class GodWalkingJdkControls(unittest.TestCase):
         self.assertEqual(result.returncode, 0, (result.stdout + result.stderr)[-12000:])
         self.assertEqual(result.stdout.strip(), "PASS " + name)
 
+    def test_paid_ranged_stance_requires_observed_sight(self): self.control("sight")
     def test_raised_marker_uses_native_reachable_floor_stance(self): self.control("raised_marker")
     def test_distant_rooms_use_recorded_connections_and_advancing_prefixes(self): self.control("distant_rooms")
     def test_shell_or_corner_contact_does_not_invent_a_connection(self): self.control("unrecorded_connections")

@@ -140,6 +140,18 @@ public final class GodWalkingProbe {
         need(traverse(start,end.x(),end.z(),BODY,1,world,ALL)==null,"Caller cannot introduce a larger step grant");
         need(advance(start,end,.25,BODY,.6,world,ALL)==null,"Caller cannot increase native horizontal input speed");
     }
+    static void visibleFlank(){
+        var a=new Point(0,1,0);var threat=new Point(3,1,0);var floor=new World().floor();
+        var first=flank(a,threat,BODY,.6,floor,ALL);
+        need(first!=null&&a.horizontalDistance(first)<=.240001&&first.z()<0&&first.horizontalDistance(threat)>3,"supported tangent");
+        var other=flank(a,threat,BODY,.6,floor,v->v.z()>=0);
+        need(other!=null&&other.z()>0&&other.horizontalDistance(threat)>3,"blocked side");
+        need(flank(a,threat,BODY,.6,floor,v->false)==null&&flank(a,threat,BODY,.6,new World(),ALL)==null,"no region or support");
+        need(flank(a,a,BODY,.6,floor,ALL)==null&&flank(a,new Point(9,1,0),BODY,.6,floor,ALL)==null,"bounded");
+        floor.liquids.add(new Box(-2,1,-2,2,2,-.31));
+        floor.entities.add(new Box(-2,1,.31,2,2,2));
+        need(flank(a,threat,BODY,.6,floor,ALL)==null,"both swept lanes blocked");
+    }
     static void sweptObstructions(){
         var diagonal=new World().floor();diagonal.blocks.add(new Box(1,1,0,2,5,1));
         Point start=new Point(.5,1,.5),end=new Point(1.5,1,1.5),turn=new Point(.5,1,1.5);
@@ -188,7 +200,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -233,7 +245,7 @@ class GodWalkingJdkControls(unittest.TestCase):
             "source_sha256": hashlib.sha256(raw.encode()).hexdigest(),
             "planner_sha256": hashlib.sha256(planner.encode()).hexdigest(),
             "column_helper_sha256": hashlib.sha256(COLUMNS.read_bytes()).hexdigest(),
-            "declared_controls": 11,
+            "declared_controls": 12,
         }, sort_keys=True))
 
     def control(self, name):
@@ -252,6 +264,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_full_block_wall_or_larger_movement_grant_is_rejected(self): self.control("too_high")
     def test_clear_endpoints_do_not_authorize_corner_or_ceiling_collision(self): self.control("swept_obstructions")
     def test_each_input_rechecks_current_entities_and_liquids(self): self.control("changed_terrain")
+    def test_supported_flank_retains_input_and_floor_limits(self): self.control("flank")
     def test_finite_original_limits_and_immutable_path(self): self.control("bounds")
 
 

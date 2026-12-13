@@ -245,6 +245,12 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                     source.getDirectEntity().getType()).toString());
             row.put("armor",p.getArmorValue());row.put("maximum",p.getMaxHealth());row.put("mana",HunterMana.current(p));
             row.put("boss",boss!=null&&boss==attacker);
+            row.put("approach_payments",approachInputs.size());
+            row.put("approach_swings",approachSwings);
+            row.put("approach_hits",approachHits);
+            row.put("lateral_steps",lateralSteps);
+            row.put("original_damage",event.getOriginalDamage());
+            row.put("pre_hit_snapshot",lastApproach);
         }
         System.out.println((!measuringCitadel&&contextual()?"HG_CHALLENGE_IMPACT ":"HG_CITADEL_IMPACT ")+new GsonBuilder().serializeNulls().create().toJson(row));
     }
@@ -490,7 +496,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         var observed=probe.observations().get(value);return observed!=null&&observed.hits()>0&&observed.damage()>0;
     }
     private final List<Map<String,Object>> approachInputs=new ArrayList<>();
-    private int approachSwings;
+    private int approachSwings,approachHits,lateralSteps;
+    private Map<String,Object> lastApproach;
     // The first field comparison walked into a visible First Draft at age 155.
     // Hold the current cell against approaching guards rather than walking
     // through them. Keep every gate debit separate from the protected God probe.
@@ -511,6 +518,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                     +BuiltInRegistries.ENTITY_TYPE.getKey(threat.getType())+" health="+threat.getHealth()
                     +" distance="+p.distanceTo(threat)+" actor="+p.getUUID()+" instance="+instance.id());
         }
+        lastApproach=Map.of("tick",p.server.getTickCount(),"target",threat.getStringUUID(),
+                "health",p.getHealth(),"max_health",p.getMaxHealth(),"armor",p.getArmorValue(),
+                "active",List.copyOf(PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
+                        PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF)));
         face(threat.getEyePosition());
         if(age-lastCast>=24){
             for(String root:List.of("monarch_iron_rebuke","super_strength_2","reinforcement_2")){
@@ -532,10 +543,30 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 break;
             }
         }
-        if(p.canInteractWithEntity(threat,0)){
+        // c34ea449d stood still between swings with a live First Draft
+        // approaching. Never use a movement packet in the same decision
+        // as a melee input. Recheck loaded body space on every attempt.
+        boolean reach=p.canInteractWithEntity(threat,0);
+        boolean swing=reach&&age-lastMelee>=20&&p.getAttackStrengthScale(0)>=.99f&&threat.invulnerableTime<=10;
+        if(!swing&&nearest<=64&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
+            var start=point(p.position());
+            var body=box(p.getBoundingBox().move(p.position().scale(-1)));
+            double step=Math.min(.6,Math.max(0,p.maxUpStep()));
+            var next=Walking.flank(start,point(threat.position()),body,step,walkingTerrain(dungeon,p),
+                    at->walkingRegions.stream().anyMatch(region->region.bounds().contains(at)));
+            if(next!=null){
+                route.clear();
+                walkingStatus="visible_guard_flank";
+                moveSupported(next,step);
+                if(p.position().distanceToSqr(vector(start))>1e-10)lateralSteps++;
+                return true;
+            }
+        }
+        if(reach){
             if(age-lastMelee>=20&&p.getAttackStrengthScale(0)>=.99f&&threat.invulnerableTime<=10){
                 float before=threat.getHealth();
                 p.attack(threat);lastMelee=age;
+                if(threat.getHealth()<before)approachHits++;
                 if(++approachSwings<=128)System.out.println("HG_FIELD_CONTACT age="+age+" target="+threat.getUUID()
                         +" before="+before+" after="+threat.getHealth()+" player_health="+p.getHealth());
             }
@@ -655,6 +686,9 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         var next=Walking.advance(start,route.peekFirst(),.24,body,step,terrain,observed);
         if(next==null){route.clear();walkingStatus="current_loaded_sweep_blocked";return;}
         if(target!=null)face(target.getEyePosition());else face(vector(next).add(0,p.getEyeHeight(),0));
+        moveSupported(next,step);
+    }
+    private void moveSupported(Walking.Point next,double step){
         var before=p.position();double mana=HunterMana.current(p);float health=p.getHealth();
         p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x(),next.y(),next.z(),p.getYRot(),p.getXRot(),p.onGround()));
         walkingInputs++;
@@ -784,6 +818,20 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             if(next!=null&&Math.abs(next.y-from.y)<=step+EPS)return next;
             if(amount<=SAMPLE)return null;
             return advance(from,goal,SAMPLE,body,step,terrain,allowed);
+        }
+        static Point flank(Point at,Point threat,Box body,double step,Terrain terrain,Predicate<Point> allowed){
+            double distance=at.horizontalDistance(threat);
+            if(!at.finite()||!threat.finite()||distance<=EPS||distance>8)return null;
+            double dx=(at.x-threat.x)/distance,dz=(at.z-threat.z)/distance;
+            // Keep the same tangent until blocked, keeping some separation
+            // inside reach. Both alternatives use the ordinary swept step.
+            double back=distance<4?.65:0;
+            for(int side:new int[]{1,-1}){
+                var goal=new Point(at.x+back*dx-side*dz,at.y,at.z+back*dz+side*dx);
+                var next=advance(at,goal,.24,body,step,terrain,allowed);
+                if(next!=null&&next.horizontalDistance(threat)>distance)return next;
+            }
+            return null;
         }
         static Plan sightPath(Point start,Point target,Box body,double step,Terrain terrain,
                               Predicate<Point> allowed,Predicate<Point> visible){

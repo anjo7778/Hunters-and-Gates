@@ -124,8 +124,83 @@ public final class PowerPolicySavedData extends SavedData {
         if (!ownership.observe(holder, family)) return false;
         changed(); return true;
     }
+    // The initial evaluation and each distinct encounter live on the original
+    // holder. Neither a player attachment nor a trial payout creates a receipt.
+    java.util.UUID judgmentReceipt(PowerHolder holder) {
+        var row = originalHolderFields.get(holder);
+        return healthy() && !holder.npc() && judgmentWorld() && row != null
+                && ownership.families(holder).contains("sans") && row.hasUUID("judgment_initial")
+                ? row.getUUID("judgment_initial") : null;
+    }
+    private boolean judgmentWorld() {
+        return sansRangedVersion == com.huntersandgates.families.sans.ranged.RangedWorldVersion.VERSION
+                && sharedProgressionVersion == com.huntersandgates.progression.SharedProgressionWorldPolicy.VERSION;
+    }
+    boolean recordJudgment(PowerHolder holder, java.util.UUID receipt) {
+        if (holder.npc() || receipt == null || !judgmentWorld() || !healthy() || legacyUniqueBlocked
+                || ownership.hasHolder(holder) || originalHolderFields.containsKey(holder)
+                || !ownership.uniqueAvailable(holder, "sans")) return false;
+        writable();
+        var row = new CompoundTag();
+        row.putUUID("judgment_initial", receipt);
+        if (!ownership.observe(holder, "sans")) return false;
+        originalHolderFields.put(holder, row);
+        changed();
+        return true;
+    }
+    CompoundTag judgmentHistory(PowerHolder holder) {
+        return judgmentReceipt(holder) == null ? new CompoundTag()
+                : originalHolderFields.get(holder).getCompound("judgment_history").copy();
+    }
+    static int judgmentLimit(String kind) {
+        return switch (kind) {
+            case "gates" -> 210;
+            case "apex" -> 70;
+            case "karma", "elite" -> 64;
+            case "mastery_1", "mastery_2", "mastery_3", "mastery_4", "mastery_5" -> 1;
+            default -> 0;
+        };
+    }
+    boolean witnessJudgment(PowerHolder holder, java.util.UUID receipt, String kind, java.util.UUID source) {
+        if (receipt == null || !receipt.equals(judgmentReceipt(holder)) || kind == null || source == null) return false;
+        var row = originalHolderFields.get(holder);
+        var history = row.getCompound("judgment_history");
+        var entries = history.getCompound(kind);
+        String key = source.toString();
+        if (entries.size() >= judgmentLimit(kind) || entries.contains(key) || duplicateVictory(history, kind, key)) return false;
+        writable();
+        entries.putUUID(key, receipt);
+        history.put(kind, entries);
+        row.put("judgment_history", history);
+        // Encounter evidence is outside policy editing and XP settlement.
+        setDirty();
+        return true;
+    }
+    private static boolean duplicateVictory(CompoundTag history, String kind, String key) {
+        return kind.equals("elite") && history.getCompound("apex").contains(key)
+                || kind.equals("apex") && history.getCompound("elite").contains(key);
+    }
+    private void validateJudgment(PowerHolder holder, CompoundTag row) {
+        if (!row.contains("judgment_initial") && !row.contains("judgment_history")) return;
+        var receipt = judgmentReceipt(holder);
+        if (receipt == null) throw new IllegalArgumentException("Unbound Judgment receipt");
+        if (!row.contains("judgment_history")) return;
+        require(row,"judgment_history",Tag.TAG_COMPOUND);
+        var history = row.getCompound("judgment_history");
+        for (String kind : history.getAllKeys()) {
+            require(history,kind,Tag.TAG_COMPOUND);
+            var entries = history.getCompound(kind);
+            if (judgmentLimit(kind) == 0 || entries.size() > judgmentLimit(kind))
+                throw new IllegalArgumentException("Unsupported Judgment history");
+            for (String key : entries.getAllKeys())
+                if (!java.util.UUID.fromString(key).toString().equals(key) || !entries.hasUUID(key)
+                        || !receipt.equals(entries.getUUID(key)) || duplicateVictory(history, kind, key))
+                    throw new IllegalArgumentException("Invalid Judgment evidence");
+        }
+    }
+
     boolean replace(PowerHolder holder, String family) {
-        if (ownership.soleFamily(holder).filter(family::equals).isPresent()) return false;
+        if (judgmentReceipt(holder) != null || ownership.soleFamily(holder).filter(family::equals).isPresent()) return false;
         writable();
         if (!ownership.replace(holder, family)) return false;
         changed(); return true;
@@ -173,6 +248,7 @@ public final class PowerPolicySavedData extends SavedData {
                 throw new IllegalArgumentException("Invalid ownership list");
             }
             var holders = new HashSet<PowerHolder>();
+            boolean judgmentRegistered = false;
             for (Tag raw : entries) {
                 var entry = (CompoundTag) raw;
                 require(entry, "holder", Tag.TAG_STRING); require(entry, "families", Tag.TAG_LIST);
@@ -184,6 +260,11 @@ public final class PowerPolicySavedData extends SavedData {
                         || families.getElementType() != Tag.TAG_STRING) throw new IllegalArgumentException("Invalid holder families");
                 for (Tag family : families) {
                     if (!result.ownership.observe(holder, family.getAsString())) throw new IllegalArgumentException("Duplicate saved family");
+                }
+                result.validateJudgment(holder,entry);
+                if (entry.contains("judgment_initial")) {
+                    if (judgmentRegistered) throw new IllegalArgumentException("Duplicate initial Judgment registration");
+                    judgmentRegistered = true;
                 }
             }
             result.setDirty(false);

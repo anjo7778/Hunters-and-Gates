@@ -12,6 +12,25 @@ import run_alpha2_monarch_candidate as runner
 
 
 class Alpha2MonarchCandidateChecks(unittest.TestCase):
+    def test_registration_cannot_be_copied_reused_or_start_with_victories(self):
+        from verify_native_parking_commission import NbtTag as T
+        from copy import deepcopy
+        def token(text):return T(11,list(struct.unpack('>4i',uuid.UUID(text).bytes)))
+        paths=[dict(identity=k,owner=str(uuid.uuid4())) for k in runner.EXPECTED]
+        rows={p['owner']+'/'+p['identity']:T(10,dict(owner=token(p['owner']),monarch=T(8,p['identity']),
+              registration=token(str(uuid.uuid4())),gates=T(10,{}),elites=T(10,{}),apex=T(10,{}))) for p in paths}
+        def observe(source):return runner.independent_world_records({'independent_monarch_evidence_v1':T(10,source)},paths)
+        self.assertEqual(len(observe(rows)),7)
+        first,second,*_=rows
+        for field,replacement in [('monarch',rows[second].value['monarch']),('owner',token(paths[1]['owner'])),
+                ('registration',rows[second].value['registration']),('registration',token(paths[0]['owner'])),
+                ('registration',token(str(uuid.UUID(int=0)))),('registration',T(11,[1,2,3])),
+                ('apex',T(10,{'0':token(str(uuid.uuid4()))})),('gates',T(9,[])),('extra',T(3,1))]:
+            bad=deepcopy(rows);bad[first].value[field]=replacement
+            with self.assertRaises(ValueError):observe(bad)
+        del rows[first]
+        with self.assertRaises(ValueError):observe(rows)
+
     def test_paid_starters_bind_the_actual_rejoined_body_and_effect(self):
         actors=[dict(identity=identity,owner=str(uuid.uuid4())) for identity in runner.EXPECTED]
         rows=[]

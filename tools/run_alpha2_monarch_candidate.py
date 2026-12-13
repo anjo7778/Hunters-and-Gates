@@ -156,6 +156,32 @@ def paid_starters(console,paths):
     return sorted(results,key=lambda r:r['identity'])
 
 
+def independent_world_records(saved,paths):
+    """Every tested acquisition has its own world proof and starts with zero victories."""
+    rows=closed.tag(saved,'independent_monarch_evidence_v1',10)
+    wanted={p['owner']+'/'+p['identity'] for p in paths}
+    require(len(wanted)==len(paths)==7 and set(rows)==wanted,'World registration count or holder mismatch')
+    def stored_uuid(row,key):
+        raw=closed.tag(row,key,11)
+        require(len(raw)==4,'UUID must have four words')
+        return str(uuid.UUID(bytes=b''.join(value.to_bytes(4,'big',signed=True) for value in raw)))
+    seen={p['owner'] for p in paths}|{str(uuid.UUID(int=0))}
+    results=[]
+    for p in paths:
+        owner=p['owner'];name=p['identity']
+        row=closed.tag(rows,owner+'/'+name,10)
+        require(set(row)=={'owner','monarch','registration','gates','elites','apex'}
+                and stored_uuid(row,'owner')==owner and closed.tag(row,'monarch',8)==name,
+                'Independent world and native player must refer to the same claim')
+        registration=stored_uuid(row,'registration')
+        require(registration not in seen,'Original registration must be unique')
+        seen.add(registration)
+        for field in ('gates','elites','apex'):
+            require(closed.tag(row,field,10)=={},'Starter or login fabricated a Gate or exceptional victory')
+        results.append(dict(identity=name,registration=registration,owner=owner))
+    return sorted(results,key=lambda r:r['identity'])
+
+
 def independent_record(record,owner,identity):
     native,job,_=EXPECTED[identity]
     profile=uuid.UUID(owner)
@@ -268,6 +294,8 @@ def main() -> int:
                     item['independent_paths']=validate_independent(log_text,world/'world'/'playerdata',
                                                                    item['original_observations'],item['disk_rejoins'])
                     item['paid_starters']=paid_starters(log_text,item['independent_paths'])
+                    policy=closed.read_nbt(world/'world/data/huntersgates_world_powers.dat',limit=64*1024*1024)
+                    item['world_registrations']=independent_world_records(closed.tag(policy,'data',10),item['independent_paths'])
                 require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')
                         and inventory()[1]==hashes,'Original source changed during native candidate qualification')
                 item['status']='passed'

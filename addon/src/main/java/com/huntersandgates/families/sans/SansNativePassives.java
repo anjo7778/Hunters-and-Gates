@@ -17,6 +17,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -56,8 +57,19 @@ public final class SansNativePassives {
         if(ModList.get().isLoaded("epicfight"))EpicAttributes.retire(p);
     }
     public static double maximumMana(Entity actor,double original) {
-        if(!(actor instanceof ServerPlayer p)||!Double.isFinite(original)||original<=0)return original;
-        double result=original*(1+SansPassiveRules.stage(p).mana());
+        if(!Double.isFinite(original)||original<=0)return original;
+        double bonus;
+        if(actor instanceof ServerPlayer p)bonus=SansPassiveRules.stage(p).mana();
+        else if(actor instanceof Player p&&p.level().isClientSide){
+            // Read the native replicated stage modifier; qualification remains
+            // server-owned and the locally recomputed Mana cache is not authority.
+            var attribute=p.getAttribute(Attributes.MAX_HEALTH);
+            var stage=attribute==null?null:attribute.getModifier(STAGE);
+            if(stage==null||stage.operation()!=AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)return original;
+            bonus=SansManaProjection.bonus(stage.amount());
+            if(bonus==0)return original;
+        }else return original;
+        double result=original*(1+bonus);
         return com.huntersandgates.tournament.TournamentSuppression.limitManaMaximum(actor,Double.isFinite(result)?result:original);
     }
     public static double manaRegenBonus(ServerPlayer p) {

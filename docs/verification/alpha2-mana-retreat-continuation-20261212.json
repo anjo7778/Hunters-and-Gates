@@ -1,0 +1,259 @@
+{
+  "schema": "alpha2_mana_retreat_continuation_v1",
+  "recorded_utc": "2026-12-12T21:59:50.240857+00:00",
+  "status": "development_integration_not_accepted",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/alpha2-monarch-integration-20261211",
+  "pull_request": 342,
+  "published_predecessor": "5c3e33dc97932006f9e12316812e2c1d1faabf17",
+  "tested_source_commit": "c5b5579f67184d079545f2ca5693d4fa5415504d",
+  "tested_source_tree": "9a7c0dcff638e87098051ffa8d10c7134d847865",
+  "code_commits": [
+    "19620f5a73d60aa4c87c65f4c1cf184b4ee6470c",
+    "c5b5579f67184d079545f2ca5693d4fa5415504d"
+  ],
+  "changed_source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java",
+      "sha256": "2ef0834cb47de96a44223d3fdd32789ceba747d4fc4f7de7aa7700fb1f451268"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansManaProjection.java",
+      "sha256": "8b30dca243f334dad1647e0589a68a61c94edcffe9229a46d1fdc74b0a012b5f"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansNativePassives.java",
+      "sha256": "77ecfedefbd2d89d10815248726ec6ddeeda60ca7f87b1f6e0158fe9cd67da8f"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/families/sans/SansManaProjectionTest.java",
+      "sha256": "08ad76b6331991f835c74693ba6d5ced61efb713d02d690e4d5aa29f382cab50"
+    }
+  ],
+  "changes": {
+    "client_mana": "Read existing server-synchronized native MAX_HEALTH sans_job_stage modifier on client Player only; exact ADD_MULTIPLIED_TOTAL .10/.20/.30 maps to .10/.20/.25 mana bonus, with existing final tournament cap and unchanged server qualification.",
+    "shared_retreat": "Before submitting the original direct .24 retreat packet, require the same all-original clearance+1e-7 improvement used by the unchanged tangents; refuse before packet and fall through to them."
+  },
+  "source_proven_mana_mismatch": {
+    "evidence_source": "62ec841f3337ba9839328b4a6e4ad86f202ebcf8",
+    "original_server_uncapped_mana": 12100.000000000002,
+    "original_effective_intelligence": 100,
+    "native_unbonused_formula_result": 11000,
+    "server_warden_bonus": 0.1,
+    "old_local_player_bonus": 0,
+    "observed_post_clear_client_values": false,
+    "all_other_clear_conditions_proven": false
+  },
+  "validation": {
+    "gradle": {
+      "source_commit": "c5b5579f67184d079545f2ca5693d4fa5415504d",
+      "source_tree": "9a7c0dcff638e87098051ffa8d10c7134d847865",
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2",
+        "-Palpha1Runtime=true",
+        "-Palpha2MonarchAdmissionTests=true",
+        "-Palpha2LastJudgmentTests=true",
+        "-Pmod_version=0.8.0-alpha.1",
+        ":test",
+        "--tests",
+        "com.huntersandgates.families.sans.SansManaProjectionTest",
+        ":compileGameTestJava",
+        ":compileClientTestJava",
+        ":verifyGameTestRuntimeIsolation"
+      ],
+      "started_utc": "2026-12-12T21:52:48.785066+00:00",
+      "scope": "Actual mana-projection JUnit inventory and production/native/client compilation; no native client packet, rendered restoration or campaign acceptance.",
+      "exit_code": 0,
+      "duration_seconds": 25.431,
+      "source_unchanged": true,
+      "console_sha256": "de21f54c993063fe16edad914b06ee0605d7774f33d30ced29cf1d1619079c77",
+      "xml": [
+        {
+          "class": "com.huntersandgates.families.sans.SansManaProjectionTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "9b7cd4e4bee73c4a24606422732b39156e602be8327cca2bef8649d39658fa68"
+        }
+      ]
+    },
+    "compiled_game_test_holders": 321,
+    "source_delivery_tests": 2178,
+    "source_delivery_result": {
+      "source_commit": "c5b5579f67184d079545f2ca5693d4fa5415504d",
+      "source_tree": "9a7c0dcff638e87098051ffa8d10c7134d847865",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_utc": "2026-12-12T21:55:44.666890+00:00",
+      "scope": "Original complete Python source/delivery gate on unchanged combined client mana projection/shared retreat source with the verified Java21 environment; initial missing-JDK attempt is retained separately. No game process or native journey.",
+      "exit_code": 0,
+      "duration_seconds": 156.58,
+      "source_unchanged": true,
+      "console_sha256": "656309b472148bcb923c7ed4524084ea515e37aec9a55d752cfc4247615cd240"
+    },
+    "source_delivery_log": {
+      "path": "build-c5b5579-source-gate-jdk21/console.original.log",
+      "bytes": 397734,
+      "sha256": "656309b472148bcb923c7ed4524084ea515e37aec9a55d752cfc4247615cd240"
+    },
+    "initial_failed_environment_attempt": {
+      "result": {
+        "source_commit": "c5b5579f67184d079545f2ca5693d4fa5415504d",
+        "source_tree": "9a7c0dcff638e87098051ffa8d10c7134d847865",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "started_utc": "2026-12-12T21:52:48.714092+00:00",
+        "scope": "Original complete Python source/delivery gate on combined client mana projection and shared retreat correction; no game JVM or native journey.",
+        "exit_code": 1,
+        "duration_seconds": 141.846,
+        "source_unchanged": true,
+        "console_sha256": "d012e37367d9857be9494bcabd6f6d9a327c6aa13526fa308af28d34c3cabd7a"
+      },
+      "tests_executed": 2134,
+      "setup_errors": 5,
+      "cause": "Launch omitted verified Java21 environment; five test classes explicitly refused to skip actual JDK controls. Full unchanged source rerun passed.",
+      "log": {
+        "path": "build-c5b5579-source-gate/console.original.log",
+        "bytes": 391358,
+        "sha256": "d012e37367d9857be9494bcabd6f6d9a327c6aa13526fa308af28d34c3cabd7a"
+      }
+    },
+    "method_model": {
+      "baseline_checks": 34,
+      "baseline_expected_failures": 4,
+      "candidate_checks": 34,
+      "candidate_failures": 0,
+      "scope": "Exact extracted production method with explicit platform stand-ins; not Minecraft or actual native synchronization.",
+      "receipt": {
+        "path": "ci-audit/mana-5c3e33d/final/result.json",
+        "bytes": 12564,
+        "sha256": "27a4e0ffe163cfa808434b8666c0a11c48af2a2a178d654cb331b1ae3bcbaa3e"
+      }
+    },
+    "focused_shared_controls": {
+      "tests": 8,
+      "status": "passed",
+      "included_in_full_source_total": true
+    },
+    "counts_not_added": "Repeated four-case mapping JUnit is the same inventory; method-model checks and original native inventories remain separate."
+  },
+  "reviews": [
+    {
+      "path": "review-notes/alpha2-rendered-mana-projection-5c3e33d-review.json",
+      "bytes": 23482,
+      "sha256": "cbee8cf27a0fbf70fd600d4cf200a08d8759d85f7ddb959fbed18d18e749fc5c"
+    },
+    {
+      "path": "review-notes/alpha2-sans-client-mana-projection-5c3e33d-independent-review.json",
+      "bytes": 7932,
+      "sha256": "e02ff7c69cab7329c9bcc98e034ac6fbd415ed326f7696d955492e19ddde294d"
+    },
+    {
+      "path": "review-notes/alpha2-rendered-tournament-mana-owner-62ec841.json",
+      "bytes": 37036,
+      "sha256": "42ac12cae39d2f7436c959de2b675d4a3f2c5c53896de197a9a7ef5c862176c3"
+    },
+    {
+      "path": "review-notes/alpha2-rendered-native-mana-cache-62ec841.json",
+      "bytes": 24769,
+      "sha256": "6cc13e0ad1403eeebb8919d3f574d19f7dc16c2b920961dd19f3f182ee43d21c"
+    },
+    {
+      "path": "review-notes/alpha2-destruction-direct-retreat-5c3e33d-review.json",
+      "bytes": 13680,
+      "sha256": "74b9d020818957a11176ad634317c2d775619a8c3ec60a6cf067999eefbb825b"
+    }
+  ],
+  "original_evidence_archive": {
+    "archive": "HuntersGates-Alpha2-c5b5579-Mana-Retreat-Evidence-20261212.tar.gz",
+    "bytes": 195695,
+    "sha256": "fe0df5f9a8d47ec98706bcf8989983e5c5e787d8f69197bbe1139a7e2db9ea54",
+    "verified_original_members": 62,
+    "source_commit": "c5b5579f67184d079545f2ca5693d4fa5415504d",
+    "source_tree": "9a7c0dcff638e87098051ffa8d10c7134d847865",
+    "scope": "Actual mana-projection controls and combined compilation/source gate; original retained failure audits. Full rendered packet restoration and native campaign acceptance remain pending.",
+    "gradle_exit": 0,
+    "source_gate_exit": 0,
+    "source_tests": 2178,
+    "library_file_id": "libfile_fde3_f-3a176b3ab500819193121dcc28ce1f86_3c48ec1653ac8191ac8799fb660ce026",
+    "verification_library_file_id": "libfile_fde3_f-dba1814cba9c8191af16bf500120c57a_3c48ec1653ac8191ac8799fb660ce026",
+    "verification_sha256": "8dd752503dc4fe5db7304b5c9b42d82bebc2cb629c969a43f940b22460b75454"
+  },
+  "separate_earlier_native_source": {
+    "source": "62ec841f3337ba9839328b4a6e4ad86f202ebcf8",
+    "first_job": {
+      "status": "failed",
+      "actual_single_step_passage_rows": 5,
+      "actual_legacy_passage_rows": 6,
+      "original_actor_death": true,
+      "authentication": {
+        "path": "ci-audit/github-62ec841/firstjob-original-authentication.json",
+        "bytes": 70000,
+        "sha256": "08a174afc7d64ae32d924825b156d4f2c88eb25a4101014f4d8d3bb194c71fda"
+      },
+      "passage_audit": {
+        "path": "ci-audit/github-62ec841/firstjob-passage-original-audit.json",
+        "bytes": 13412,
+        "sha256": "5d9180681455c2defa8986dad7d1c68ec615e54d00df14e5b37bb786caea4a33"
+      }
+    },
+    "destruction": {
+      "status": "failed",
+      "returned_stages": [
+        "DISCOVERY",
+        "ATTUNEMENT",
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "failure_stage": "DIVINE",
+      "lessons_completed": 4,
+      "lessons_required": 5,
+      "defeats_completed": 0,
+      "defeats_required": 6,
+      "authentication": {
+        "path": "ci-audit/github-62ec841/shared-destruction-original-authentication.json",
+        "bytes": 26738,
+        "sha256": "7f7056905931c88f190d3ff25ddd35092d3f55307344a79c987a0d97f15d262f"
+      }
+    },
+    "broad_system": {
+      "jvm_tests": 1889,
+      "jvm_failed": 0,
+      "native_tests": 1294,
+      "native_failed": 1,
+      "failure": "normalnativeaidealsrealdamagetoitsdrawnopponent",
+      "verification": {
+        "path": "ci-audit/github-62ec841/powers-test-results-62ec841-verification.json",
+        "bytes": 5884,
+        "sha256": "cf0412c8134844b8e753e4f5aa829add8b5bc0bb9fcb70067da5e28849e11a79"
+      }
+    },
+    "validates_new_source": false
+  },
+  "limitations": [
+    "Actual rendered restoration, native replication/lifecycle and full campaigns still require the assembled source replay.",
+    "The client projection adds no packet, pool or independent entitlement; native attribute replication/update lag remains.",
+    "Retained original geometry does not prove the tangent will remain clear under later native entity movement or will survive the campaign.",
+    "First Job, shared Monarch, Last Judgment, full rendered and ordinary Survival acceptance remain open.",
+    "No main/release merge, release publication, installed-pack replacement, Test Studio activation or existing-world conversion."
+  ]
+}

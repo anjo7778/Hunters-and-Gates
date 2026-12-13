@@ -412,8 +412,10 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> crowdEscapeInputs=new ArrayList<>();Vec3 crowdEscapeHeading;int crowdEscapeAt;
         final List<Map<String,Object>> crowdPassageInputs=new ArrayList<>();CrowdPassageState crowdPassageState;int crowdPassageSequence;
         int crowdGreedyInspected;List<Vec3> crowdGreedyHeadings=List.of();List<Boolean> crowdGreedyFirstClear=List.of();
+        List<NativeJobWalkPlanner.GreedyRay> crowdGreedyRays=List.of();
         final List<Map<String,Object>> walkDecisions=new ArrayList<>();
         List<Map<String,Object>> walkCandidates;String walkPlanner="none";
+        Map<String,Object> crowdDirectionDecision;
         double walkSelectedTravel;boolean walkReusedGoal;
         int nextWalkObservation,walkObservationBytes,walkDecisionCount;
         final Map<net.minecraft.resources.ResourceKey<Level>,Long> domainDeadlines=new HashMap<>();
@@ -449,7 +451,7 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_crowd_escape_controller","original_supported_input_increases_observed_clearance");
             s.report.put("native_job_crowd_escape_inputs",crowdEscapeInputs);
-            s.report.put("native_job_crowd_passage_controller","null_greedy_fixed_floor_eight_tick_native_prefix");
+            s.report.put("native_job_crowd_passage_controller","null_or_single_step_fixed_floor_eight_tick_native_prefix");
             s.report.put("native_job_crowd_passage_inputs",crowdPassageInputs);
             s.report.put("native_job_walk_decision_observations",walkDecisions);
             s.report.put("native_job_walk_decision_limits",Map.of("rows",12,"bodies_per_row",LIVE_ENEMY_LIMIT,
@@ -663,10 +665,14 @@ public final class NativeSansRangedJourneyServer {
             // original attacking ranged body may also receive one supplemental
             // paid shot. The04cf original escaped its crowd but then died to
             // two active archers while this exception excluded every archer.
-            // The original free basic remains available after that one input;
-            // refusals spend nothing and leave the same window available.
-            classProjectile(p,target,mobs,nearest);
-            if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);
+            // A genuinely unaffordable paid input waits for native recovery.
+            // The free basic would restart mana_refresh40 in that same tick.
+            // Re-evaluate the original paid admission on every input decision;
+            // ordinary ineligible/cooling paths retain their free fallback.
+            boolean recoveryPause=classProjectile(p,target,mobs,nearest);
+            if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
+                    s.report.get("native_job_last_paid_input_recovery_pause"));
+            else if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
         }
         void equipNativeBasic(ServerPlayer p){
@@ -728,8 +734,8 @@ public final class NativeSansRangedJourneyServer {
                     net.solocraft.util.FireMageSpellManager.outputStage(p),net.solocraft.util.QTEResult.MISS);
             check(nativeQuote==0,"The default native basic must retain its actual original zero mana quote");
             // Native mana_refresh 40 still delays recovery after this input.
-            // A paid spell's reserve is not an admission requirement for a
-            // zero-cost attack: low MP cannot suppress the fallback.
+            // Low MP alone does not suppress this fallback. Its caller waits
+            // only after a current eligible paid input's quote/reserve refusal.
             check(nativeBasicSlot>=1&&nativeBasicSlot<=16&&NATIVE_BASIC.equals(net.solocraft.procedures.SkillSlotHelper.getSlot(state(p),nativeBasicSlot))
                     &&HunterSkills.hasLearned(p,NATIVE_BASIC)&&net.solocraft.util.MageSpellProgression.canCastLearnedSkill(p,NATIVE_BASIC),
                     "Only the actually equipped learned native basic may enter its ordinary key handler");
@@ -810,14 +816,14 @@ public final class NativeSansRangedJourneyServer {
             }
             return selected;
         }
-        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs,
+        boolean classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs,
                 net.minecraft.world.entity.Mob nearby){
             // Pinned native LivingEntity.hurt compares invulnerableTime>10:
             // overlapping equal hits are refused and stronger hits retain
             // only their difference. Observe that original window; never
             // reset it, force damage, refund a shot or skip a native cooldown.
-            int spacing=ticks-lastClassShot;if(spacing<CLASS_SHOT_SPACING)return;
-            int observedHurtWindow=target.invulnerableTime;if(observedHurtWindow>10)return;
+            int spacing=ticks-lastClassShot;if(spacing<CLASS_SHOT_SPACING)return false;
+            int observedHurtWindow=target.invulnerableTime;if(observedHurtWindow>10)return false;
             int basicCooldown=CooldownManager.getRemainingTicks(p,NATIVE_BASIC);
             boolean opening=classCastInputs.isEmpty();
             boolean rooted=PowerOperations.controlled(target,"root"),slowed=target.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
@@ -847,9 +853,10 @@ public final class NativeSansRangedJourneyServer {
                     &&supplementPredicate(diagnostic,"native_active_attempt",net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,target));
             if(!opening&&!emergency&&!rangedSupplement){
                 observeOriginalBodyMismatch(diagnostic,original,target);
-                keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return;
+                keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return false;
             }
             var rotation=emergency||rangedSupplement?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
+            boolean recoveryPause=false;
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
                 int originalCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
@@ -858,7 +865,7 @@ public final class NativeSansRangedJourneyServer {
                 var ability=PowerCatalog.get().abilities().get(id);check(HunterSkills.hasLearned(p,ability.name()),"Ordinary class projectile must remain natively learned");
                 double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;float targetHealth=target.getHealth();
                 boolean currentRay=clearObservedClassShot(p,target,mobs),targetOwner=target.getTarget()==p;
-                if(!currentRay)return;
+                if(!currentRay)return false;
                 var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();
                 int nativeQuote=HunterMana.cost(p,nativeAbility.cost());
                 check(nativeQuote>0,"The original paid class attack must retain a positive native quote");
@@ -875,6 +882,7 @@ public final class NativeSansRangedJourneyServer {
                     var pause=new LinkedHashMap<String,Object>();pause.put("native_tick",s.server.getTickCount());pause.put("ability",id);
                     pause.put("mana",before);pause.put("native_quote",nativeQuote);pause.put("native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"));
                     pause.put("tactical_floor",tacticalFloor);pause.put("domain_budget",domain);s.report.put("native_job_last_paid_input_recovery_pause",pause);
+                    recoveryPause=true;
                     continue;
                 }
                 var receipts=new ArrayList<NativeCastCommits.Receipt>();
@@ -917,8 +925,9 @@ public final class NativeSansRangedJourneyServer {
                     proof.put("native_projectile_cooldown_before",originalCooldown);input.put("ranged_supplement",proof);
                 }
                 classCastInputs.add(input);
-                lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
+                lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return false;
             }
+            return recoveryPause;
         }
         Map<String,Object> supplementDiagnostic(UUID target,int spacing,int hurtWindow,int basicCooldown,double distance){
             var row=new LinkedHashMap<String,Object>();row.put("scope","diagnostic_only_first_original_ranged_refusal");
@@ -1276,12 +1285,25 @@ public final class NativeSansRangedJourneyServer {
             }
             return selected;
         }
-        record CrowdEscape(Vec3 offset,List<net.minecraft.world.entity.Mob> bodies,Map<String,Object> observation){}
+        record CrowdEscape(Vec3 offset,List<net.minecraft.world.entity.Mob> bodies,Map<String,Object> observation,
+                           int maximumPrefixSteps,int selectedDirection){}
         CrowdEscape crowdedEscape(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
-            crowdGreedyInspected=0;crowdGreedyHeadings=new ArrayList<>();crowdGreedyFirstClear=new ArrayList<>();
+            crowdGreedyInspected=0;crowdGreedyHeadings=new ArrayList<>();crowdGreedyFirstClear=new ArrayList<>();crowdGreedyRays=new ArrayList<>();
             if(walkCandidates!=null)walkPlanner="crowded_escape";
-            double before=observedClearance(nearby,p.position());
-            if(nearby.isEmpty()||before>=4)return null;
+            // One last-only decision supplements the unchanged20-tick history.
+            // Cache the existing clearance pass, at most64 original bodies;
+            // no second position/collision/support/LOS query is introduced.
+            var directionBodies=new ArrayList<Map<String,Object>>();var directionOrigin=p.position();
+            double before=nearby.stream().mapToDouble(m->{var position=m.position();
+                directionBodies.add(Map.of("id",m.getUUID(),"native_entity_id",m.getId(),"position",position));
+                return position.distanceToSqr(directionOrigin);}).min().orElse(64);
+            var directions=new ArrayList<Map<String,Object>>();crowdDirectionDecision=new LinkedHashMap<>();
+            crowdDirectionDecision.put("native_tick",s.server.getTickCount());crowdDirectionDecision.put("origin",directionOrigin);
+            crowdDirectionDecision.put("native_step",step);crowdDirectionDecision.put("bodies",List.copyOf(directionBodies));
+            crowdDirectionDecision.put("nearest_original_enemy_squared_before",before);
+            crowdDirectionDecision.put("limits",Map.of("retained_decisions",1,"directions",16,"steps_per_direction",8,"bodies",LIVE_ENEMY_LIMIT));
+            crowdDirectionDecision.put("candidate_directions",List.of());
+            if(nearby.isEmpty()||before>=4){crowdDirectionDecision.put("scan_status","not_crowded");return null;}
             // The original aed34723 actor became surrounded. Every safe
             // retreat was correctly refused once an enemy was within2 blocks,
             // then the unscored lateral fallback reversed near the doorway.
@@ -1290,25 +1312,41 @@ public final class NativeSansRangedJourneyServer {
             // clearance, without claiming that it has already reached safety.
             Vec3 previous=ticks-crowdEscapeAt<=12?crowdEscapeHeading:null;
             Vec3 basis=previous==null?lateral:previous;
-            if(basis.lengthSqr()<1e-8)return null;
+            crowdDirectionDecision.put("previous_heading",previous==null?Vec3.ZERO:previous);
+            if(basis.lengthSqr()<1e-8){crowdDirectionDecision.put("scan_status","no_basis");return null;}
             Vec3 selected=null;double best=-Double.MAX_VALUE,selectedTravel=0,selectedClearance=before;
+            int selectedDirection=-1,maximumPrefixSteps=0;
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0,clearance=before;
                 crowdGreedyHeadings.add(heading);
-                int inspected=0;String stop="eight_step_prefix_complete";
+                int inspected=0,acceptedSteps=0;String stop="eight_step_prefix_complete";
+                var evaluatedSteps=new ArrayList<Map<String,Object>>();
                 for(int n=1;n<=8;n++){
                     var offset=heading.scale(step*n);double next=observedClearance(nearby,p.position().add(offset));inspected=n;
                     crowdGreedyInspected++;boolean supported=supportedWalk(p,offset);if(n==1)crowdGreedyFirstClear.add(supported);
+                    var evaluated=new LinkedHashMap<String,Object>();evaluated.put("step",n);evaluated.put("supported",supported);
+                    evaluated.put("clearance_squared",next);evaluated.put("previous_clearance_squared",clearance);
+                    evaluated.put("clearance_guard_rejected","unevaluated");evaluatedSteps.add(evaluated);
                     if(!supported){stop="loaded_support_or_collision";break;}
-                    if(next<=clearance+1e-7){stop="no_clearance_gain";break;}
-                    travel=step*n;clearance=next;
+                    boolean clearanceRejected=next<=clearance+1e-7;evaluated.put("clearance_guard_rejected",clearanceRejected);
+                    if(clearanceRejected){stop="no_clearance_gain";break;}
+                    travel=step*n;clearance=next;acceptedSteps=n;
                 }
+                maximumPrefixSteps=Math.max(maximumPrefixSteps,acceptedSteps);
+                crowdGreedyRays.add(new NativeJobWalkPlanner.GreedyRay(crowdPoint(heading),inspected,acceptedSteps,crowdGreedyFirstClear.get(i)));
                 observeWalkCandidate(i,heading,inspected,travel,stop);
+                var candidate=new LinkedHashMap<String,Object>();candidate.put("direction",i);candidate.put("heading",heading);
+                candidate.put("inspected_steps",inspected);candidate.put("accepted_prefix_travel",travel);candidate.put("stopped_by",stop);
+                candidate.put("evaluated_steps",List.copyOf(evaluatedSteps));candidate.put("score","unevaluated");directions.add(candidate);
                 if(travel==0)continue;
                 double score=4*travel+Math.min(clearance-before,16)+(previous==null?0:2*heading.dot(previous));
-                if(score>best){best=score;selected=heading.scale(step);selectedTravel=travel;selectedClearance=clearance;if(walkCandidates!=null)walkSelectedTravel=travel;}
+                candidate.put("score",score);
+                if(score>best){best=score;selected=heading.scale(step);selectedTravel=travel;selectedClearance=clearance;if(walkCandidates!=null)walkSelectedTravel=travel;selectedDirection=i;}
                 if(previous!=null&&i==0&&travel>=8*step-1e-7)break;
             }
+            crowdDirectionDecision.put("candidate_directions",List.copyOf(directions));
+            crowdDirectionDecision.put("scan_status",selected==null?"no_admissible_direction":"selected");
+            crowdDirectionDecision.put("selected_direction",selectedDirection);crowdDirectionDecision.put("selected_prefix_travel",selectedTravel);
             if(selected==null)return null;
             var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("input","ServerboundMovePlayerPacket.PosRot");
             row.put("origin",p.position());row.put("requested",p.position().add(selected));row.put("native_step",step);
@@ -1319,7 +1357,7 @@ public final class NativeSansRangedJourneyServer {
             row.put("health_before",p.getHealth());row.put("mana_before",HunterMana.current(p));
             row.put("bodies",nearby.stream().map(m->Map.of("id",m.getUUID(),"position",m.position(),"visible",p.hasLineOfSight(m),
                     "current",p.serverLevel().getEntity(m.getUUID())==m,"alive",m.isAlive())).toList());
-            return new CrowdEscape(selected,List.copyOf(nearby),row);
+            return new CrowdEscape(selected,List.copyOf(nearby),row,maximumPrefixSteps,selectedDirection);
         }
         void observeCrowdedInput(ServerPlayer p,CrowdEscape choice,Vec3 origin,double step){
             var row=choice.observation();var actual=p.position();double travel=actual.distanceTo(origin);
@@ -1339,9 +1377,15 @@ public final class NativeSansRangedJourneyServer {
         }
         static final class CrowdPassageState {
             final NativeJobWalkPlanner.CrowdRoute route;final Set<UUID> bodies;final int id;
+            final String admissionReason;final Map<String,Object> singleStepGreedy;
             int completed;boolean closed;
             CrowdPassageState(NativeJobWalkPlanner.CrowdRoute route,List<net.minecraft.world.entity.Mob> bodies,int id){
+                this(route,bodies,id,"null_greedy",Map.of());
+            }
+            CrowdPassageState(NativeJobWalkPlanner.CrowdRoute route,List<net.minecraft.world.entity.Mob> bodies,int id,
+                              String admissionReason,Map<String,Object> singleStepGreedy){
                 this.route=route;this.bodies=Set.copyOf(bodies.stream().map(net.minecraft.world.entity.Entity::getUUID).toList());this.id=id;
+                this.admissionReason=admissionReason;this.singleStepGreedy=Map.copyOf(singleStepGreedy);
             }
         }
         record CrowdPassage(Vec3 offset,List<net.minecraft.world.entity.Mob> bodies,Map<String,Object> observation){}
@@ -1385,11 +1429,33 @@ public final class NativeSansRangedJourneyServer {
             crowdPassageState=new CrowdPassageState(result.route(),nearby,++crowdPassageSequence);
             return crowdPassageChoice(p,nearby,true,crowdGreedyInspected,result.inspected(),result.minimumDistance(),result.endpointDistance());
         }
+        CrowdPassage compareSingleStepPassage(ServerPlayer p,double step,List<net.minecraft.world.entity.Mob> nearby,CrowdEscape greedy){
+            // A complete scan can have improving one-step inputs but no
+            // continuing greedy prefix. Compare a genuinely longer verified
+            // passage using only the remainder of the same128 inspections.
+            // Failure retains the exact scored greedy choice and its observer.
+            if(greedy.maximumPrefixSteps()!=1||crowdGreedyRays.size()!=16||nearby.isEmpty())return null;
+            if(crowdPassageState!=null){
+                if(Math.sqrt(observedClearance(nearby,p.position()))<crowdPassageState.route.requiredDistance())return null;
+                crowdPassageState=null;
+            }
+            var result=NativeJobWalkPlanner.crowdRouteAfterSingleStep(crowdPoint(p.position()),crowdGreedyRays,step,crowdPoints(nearby),
+                    crowdGreedyInspected,greedy.selectedDirection(),s.server.getTickCount(),(from,to)->supportedCrowdSegment(p,from,to));
+            crowdDirectionDecision.put("passage_comparison",Map.of("admission_reason","single_step_dead_end",
+                    "greedy_inspected",crowdGreedyInspected,"segment_inspections",result.inspected(),"maximum_segment_inspections",128,
+                    "selected_owner",result.route()==null?"greedy":"passage"));
+            if(result.route()==null)return null;
+            var proof=Map.<String,Object>of("selected_direction",greedy.selectedDirection(),
+                    "previous_heading",crowdDirectionDecision.get("previous_heading"),"candidate_directions",crowdDirectionDecision.get("candidate_directions"));
+            crowdPassageState=new CrowdPassageState(result.route(),nearby,++crowdPassageSequence,"single_step_dead_end",proof);
+            return crowdPassageChoice(p,nearby,true,crowdGreedyInspected,result.inspected(),result.minimumDistance(),result.endpointDistance());
+        }
         CrowdPassage crowdPassageChoice(ServerPlayer p,List<net.minecraft.world.entity.Mob> nearby,boolean admitted,int greedyInspected,
                                         int totalInspected,double minimum,double endpoint){
             var state=crowdPassageState;var route=state.route;var requested=crowdVector(route.at(state.completed+1));
             var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("input","ServerboundMovePlayerPacket.PosRot");
             row.put("route_id",state.id);row.put("admitted",admitted);row.put("started_at",route.startedAt());row.put("expires_at",route.expiresAt());
+            row.put("admission_reason",state.admissionReason);row.put("single_step_greedy",admitted?state.singleStepGreedy:Map.of());
             row.put("route_origin",crowdVector(route.origin()));row.put("heading",crowdVector(route.heading()));row.put("native_step",route.step());
             row.put("route_steps",route.steps());row.put("completed_inputs",state.completed);row.put("initial_distance",route.initialDistance());
             row.put("minimum_distance",route.minimumDistance());row.put("required_distance",route.requiredDistance());
@@ -1398,7 +1464,7 @@ public final class NativeSansRangedJourneyServer {
             row.put("greedy_inspected",greedyInspected);row.put("segment_inspections",totalInspected);row.put("maximum_segment_inspections",128);
             row.put("full_remaining_native_geometry_verified",true);row.put("health_before",p.getHealth());row.put("mana_before",HunterMana.current(p));
             var candidates=new ArrayList<Map<String,Object>>();
-            if(admitted)for(int i=0;i<crowdGreedyHeadings.size();i++)candidates.add(Map.of("heading",crowdGreedyHeadings.get(i),"native_supported_first_step",crowdGreedyFirstClear.get(i)));
+            if(admitted&&state.admissionReason.equals("null_greedy"))for(int i=0;i<crowdGreedyHeadings.size();i++)candidates.add(Map.of("heading",crowdGreedyHeadings.get(i),"native_supported_first_step",crowdGreedyFirstClear.get(i)));
             row.put("null_greedy_candidates",candidates);
             row.put("bodies",nearby.stream().map(m->Map.of("id",m.getUUID(),"position",m.position(),"visible",p.hasLineOfSight(m),
                     "current",p.serverLevel().getEntity(m.getUUID())==m,"alive",m.isAlive())).toList());
@@ -1494,6 +1560,7 @@ public final class NativeSansRangedJourneyServer {
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
             boolean observeWalk=visibleThreat&&!observedBodies.isEmpty()&&ticks>=nextWalkObservation;
             walkCandidates=observeWalk?new ArrayList<>():null;walkPlanner="none";walkSelectedTravel=0;walkReusedGoal=false;
+            crowdDirectionDecision=null;
             if(observeWalk)nextWalkObservation=ticks+20;
             List<UUID> steeringBodies=List.of();List<BlockPos> cancelledPrefix=List.of();int cancelledLength=0;
             CrowdEscape crowded=null;CrowdPassage passage=null;
@@ -1507,9 +1574,9 @@ public final class NativeSansRangedJourneyServer {
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
                     if(observeWalk)steeringBodies=nearby.stream().map(net.minecraft.world.entity.Entity::getUUID).toList();
-                    // Choose one bounded planner, never both searches in the
-                    // same tick. Existing safe retreats retain their>=2block
-                    // assertion; an already crowded body has separate evidence.
+                    // Safe retreats retain their>=2block assertion. Crowded
+                    // greedy/passage work shares one128-inspection budget and
+                    // emits only the selected owner's ordinary native input.
                     Vec3 selected;
                     if(observedClearance(nearby,p.position())<4){
                         boolean hadPassage=crowdPassageState!=null&&!crowdPassageState.closed;
@@ -1522,6 +1589,10 @@ public final class NativeSansRangedJourneyServer {
                         }else if(passage==null){
                             crowded=crowdedEscape(p,direction,step,nearby);selected=crowded==null?null:crowded.offset();
                             if(crowded==null){passage=beginCrowdPassage(p,step,nearby);selected=passage==null?null:passage.offset();}
+                            else if(crowded.maximumPrefixSteps()==1){
+                                passage=compareSingleStepPassage(p,step,nearby,crowded);
+                                if(passage!=null){selected=passage.offset();crowded=null;}
+                            }
                         }
                         // Both bounded crowd planners can refuse every input.
                         // That refusal consumes this decision: the generic lateral
@@ -1568,6 +1639,11 @@ public final class NativeSansRangedJourneyServer {
             if(crowded!=null)observeCrowdedInput(p,crowded,origin,step);
             if(passage!=null)observeCrowdPassage(p,passage,origin,step);
             s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
+            if(crowdDirectionDecision!=null){
+                crowdDirectionDecision.put("following_passage",passage!=null);
+                crowdDirectionDecision.put("ordinary_input",s.report.get("native_job_last_ordinary_walk"));
+                s.report.put("native_job_last_crowd_direction_decision",Map.copyOf(crowdDirectionDecision));
+            }
             if(decision!=null){decision.put("ordinary_input",s.report.get("native_job_last_ordinary_walk"));keepWalkDecision(decision);}
             walkCandidates=null;
         }

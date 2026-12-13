@@ -26,8 +26,8 @@ final class NativeJobWalkPlanner {
     private record Node(Cell cell,double cost){}
     private NativeJobWalkPlanner(){}
 
-    // Separate crowded-footwork policy. The existing greedy native caller
-    // must return no choice before this finite ray search is considered.
+    // Separate crowded-footwork policies: the original null-greedy fallback
+    // and an explicitly bounded comparison after a complete one-step scan.
     static final int CROWD_DIRECTIONS=16,CROWD_STEPS=8,CROWD_BODIES=64,CROWD_SEGMENTS=128;
     record Point(double x,double y,double z) {
         Point {
@@ -118,6 +118,14 @@ final class NativeJobWalkPlanner {
     }
     record CrowdSearch(CrowdRoute route,int inspected,double minimumDistance,double endpointDistance){}
     record CrowdCheck(boolean valid,int inspected,double minimumDistance,double endpointDistance){}
+    record GreedyRay(Point heading,int inspected,int acceptedSteps,boolean firstStepSupported){
+        GreedyRay{
+            if(heading==null||acceptedSteps<0||acceptedSteps>CROWD_STEPS
+                    ||inspected!=(acceptedSteps==CROWD_STEPS?CROWD_STEPS:acceptedSteps+1)
+                    ||!firstStepSupported&&acceptedSteps!=0)
+                throw new IllegalArgumentException("A greedy ray retains its actual inspected and accepted prefix");
+        }
+    }
 
     static double crowdDistance(List<Point> bodies,Point at){
         return Math.sqrt(bodies.stream().mapToDouble(at::distanceSquared).min().orElse(Double.POSITIVE_INFINITY));
@@ -140,12 +148,36 @@ final class NativeJobWalkPlanner {
         if(headings.size()!=CROWD_DIRECTIONS||greedyInspected<0||greedyInspected>CROWD_SEGMENTS||now<0||now>Long.MAX_VALUE-CROWD_STEPS)
             throw new IllegalArgumentException("Crowd lookahead shares the existing direction and segment budget");
         if(greedyAvailable)return new CrowdSearch(null,greedyInspected,Double.NaN,Double.NaN);
+        return crowdRouteSearch(origin,headings,step,bodies,greedyInspected,now,floor,null,1,0);
+    }
+    static CrowdSearch crowdRouteAfterSingleStep(Point origin,List<GreedyRay> greedy,double step,List<Point> bodies,
+                                                 int greedyInspected,int selectedDirection,long now,CrowdFloor floor){
+        crowdInputs(step,bodies);
+        if(greedy.size()!=CROWD_DIRECTIONS||greedyInspected<0||greedyInspected>CROWD_SEGMENTS
+                ||selectedDirection<0||selectedDirection>=greedy.size()||now<0||now>Long.MAX_VALUE-CROWD_STEPS
+                ||greedy.stream().mapToInt(GreedyRay::inspected).sum()!=greedyInspected
+                ||greedy.stream().map(GreedyRay::heading).distinct().count()!=CROWD_DIRECTIONS)
+            throw new IllegalArgumentException("A single-step comparison retains the complete actual greedy work budget");
+        if(greedy.stream().mapToInt(GreedyRay::acceptedSteps).max().orElse(0)!=1
+                ||greedy.get(selectedDirection).acceptedSteps()!=1)
+            return new CrowdSearch(null,greedyInspected,Double.NaN,Double.NaN);
+        double retainedEndpoint=crowdDistance(bodies,origin.add(greedy.get(selectedDirection).heading(),step));
+        return crowdRouteSearch(origin,greedy.stream().map(GreedyRay::heading).toList(),step,bodies,greedyInspected,now,floor,
+                greedy.stream().map(GreedyRay::firstStepSupported).toList(),2,retainedEndpoint);
+    }
+    private static CrowdSearch crowdRouteSearch(Point origin,List<Point> headings,double step,List<Point> bodies,
+                                                int greedyInspected,long now,CrowdFloor floor,List<Boolean> firstSupported,
+                                                int minimumSteps,double retainedEndpoint){
         double initial=crowdDistance(bodies,origin),minimum=Math.max(0,initial-step),required=initial+step;
         if(initial>=2)return new CrowdSearch(null,greedyInspected,Double.NaN,Double.NaN);
         int inspected=greedyInspected;
-        for(var heading:headings){
+        for(int i=0;i<headings.size();i++){
+            var heading=headings.get(i);
             if(Math.abs(heading.y)>1e-7||Math.abs(heading.distanceSquared(new Point(0,0,0))-1)>1e-6)
                 throw new IllegalArgumentException("Crowd lookahead uses normalized horizontal native headings");
+            // A rejected endpoint cannot authorize its swept segment. A clear
+            // endpoint still requires the original complete native floor check.
+            if(firstSupported!=null&&!firstSupported.get(i))continue;
             var previous=origin;double observedMinimum=initial;
             for(int n=1;n<=CROWD_STEPS;n++){
                 if(inspected==CROWD_SEGMENTS)return new CrowdSearch(null,inspected,Double.NaN,Double.NaN);
@@ -153,7 +185,7 @@ final class NativeJobWalkPlanner {
                 observedMinimum=Math.min(observedMinimum,crowdSegmentDistance(bodies,previous,next));
                 if(observedMinimum+1e-7<minimum||!floor.clear(previous,next))break;
                 double endpoint=crowdDistance(bodies,next);
-                if(endpoint>=required)
+                if(endpoint>=required&&(minimumSteps==1||n>=minimumSteps&&endpoint>retainedEndpoint+1e-7))
                     return new CrowdSearch(new CrowdRoute(origin,heading,step,n,now,initial,minimum,required),inspected,observedMinimum,endpoint);
                 previous=next;
             }

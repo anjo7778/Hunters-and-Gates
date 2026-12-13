@@ -47,13 +47,23 @@ public final class MonarchInputArbiter {
         return ++sequence;
     }
 
+    /** Compatibility for callers with an observed focused physical reading. */
+    public void update(Action action,boolean down,long tick,boolean allowed){
+        update(action,down,tick,allowed,true);
+    }
     /** Called once for every mapping in a client tick. allowed includes only
      * normal gameplay or this exact owned wheel; ordinary menus, lost focus,
-     * death, identity/session change and disconnect must cancel the arbiter. */
-    public void update(Action action,boolean down,long tick,boolean allowed){
+     * death, identity/session change and disconnect must cancel the arbiter.
+     * An unavailable focus reading cannot establish a physical key release. */
+    public void update(Action action,boolean down,long tick,boolean allowed,boolean focused){
         Objects.requireNonNull(action);
         if(tick<0||lastTick>tick)throw new IllegalArgumentException("Monotonic client tick required");
         lastTick=tick;
+        if(!focused){
+            // This also covers keys first pressed while focus was absent.
+            // Only a later focused release may clear their suppression.
+            suppressed.add(action);cancel();return;
+        }
         if(!allowed){
             if(down)suppressed.add(action);else suppressed.remove(action);
             cancel();return;

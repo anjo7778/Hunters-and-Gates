@@ -22,7 +22,192 @@ identity. Follow-up fixture corrections are separately checkpointed and require
 their own strict native results; a later commit does not inherit a passed result
 merely because it contains the earlier source.
 
-## Current checkpoint — verified baseline and Last Judgment; full journeys remain open
+## Current checkpoint — client mana projection and bounded retreat guard
+
+The tested combined source is local **`c5b5579f67184d079545f2ca5693d4fa5415504d`**,
+tree **`9a7c0dcff638e87098051ffa8d10c7134d847865`**, after published
+**`5c3e33dc97932006f9e12316812e2c1d1faabf17`**. It retains the held-key focus fix
+and adds two independently reviewed corrections.
+
+**Client mana:** the original rendered fixture recorded a server maximum of
+12,100 with effective Intelligence 100 and the Soul Warden job. The pinned native
+formula produces 11,000 before Warden's 10% bonus. The old passive applied that
+bonus only to `ServerPlayer`; the client recomputes the native formula and also
+overwrites its HUD cache from it. The old restoration comparison therefore could
+not match that recorded server capacity under the authenticated state. Individual
+post-clear client values were not retained, so this does not assert that every
+other restoration condition succeeded.
+
+The client now reads the existing server-synchronized `sans_job_stage` health
+modifier, accepting only its exact id, operation and known stage amounts.
+Warden, Sovereign and Absolute health amounts .10/.20/.30 map to their existing
+mana bonuses .10/.20/.25. Server qualification and computation stay with their
+original owners. The projection creates no resource pool, cached entitlement or
+new packet. Ordinary native attribute replication lag remains; actual rendered
+restoration still requires replay.
+
+**Shared retreat:** an original Destruction observation contains a direct step
+that moves away from the selected nearest enemy but closer to another original.
+The already-existing left tangent improves the same all-original clearance.
+The direct branch now checks that clearance before submitting its original .24
+step, then falls through to the existing two tangents when refused. All original
+movement, collision, timing, roster and single-packet guards remain. Retained
+geometry supports the policy correction; it does not prove a surviving route.
+
+The combined clean source passed **4/4 actual Gradle mana-projection JUnit tests**
+and compiled production, native-test and client-test sources with **321 GameTest
+holders** linked, in 25.431 seconds. The full source/delivery gate passed
+**2,178 tests with no failures, errors or skips** in 156.580 seconds. An earlier
+launch lacked Java 21 and retained five setup errors; it is kept as failed
+environment evidence. The corrected launch reran the full unchanged source.
+The separately run four-case mapping inventory is not counted twice. The 34-check
+method model uses explicit platform stand-ins, not a native Minecraft client.
+
+Earlier hosted `62ec841` originals remain separate: First Job exercised the new
+single-step passage admission with five actual retained inputs, then died later;
+Destruction returned all four stages through Complete before dying in Divine at
+4/5 lessons and 0/6 defeats. Its full System suite recorded 1,293 passing native
+cases and one failed NPC tournament damage observation; 1,889 JVM unit tests
+passed. These results do not qualify the new source or complete Alpha 2.
+
+Source hashes, original controls, initial environment failure, corrected build,
+retained geometry and durable evidence are bound in
+[`alpha2-mana-retreat-continuation-20261212.json`](verification/alpha2-mana-retreat-continuation-20261212.json).
+Full rendered, First Job, shared Monarch, Last Judgment and ordinary Survival
+acceptance remain open.
+
+## Previous checkpoint — held-key focus correction (`5c3e33d`)
+
+The focus correction is recorded at local source
+**`a65b86da4cc35945a472ac1d4b3fe7236a705e63`**, tree
+**`214d5ee03a78de50e63ae22b0b36184056e8b0f1`**, directly after the published
+**`62ec841f3337ba9839328b4a6e4ad86f202ebcf8`** checkpoint. The connected upload
+may assign different commit metadata; the exact tested source tree and original
+receipts remain authoritative.
+
+The production client previously supplied a synthetic key-up reading while its
+window was unfocused. Repeated updates could clear suppression without an
+observed focused release, allowing a held key to emit another press when focus
+returned. The input arbiter now receives the explicit focus state, cancels active
+gestures while unfocused, and keeps every action suppressed until a focused
+release is observed. The existing focused input path, wheel/session cleanup,
+server admission owners and bindings remain intact.
+
+Two semantic reproductions using the original arbiter failed on `62ec841`: one
+key was held before focus loss, and another was first held while unfocused.
+Both pass with the correction. The original 13 arbiter tests are retained, with
+five added cases. A real Gradle build on clean `a65b86da` passed **18 arbiter and
+16 session JUnit tests**, with no failures, errors or skips, and compiled the
+production, native-test and client-test code with **321 GameTest holders** linked.
+It completed in 82.523 seconds with unchanged source. The separately invoked
+18-test inventory is the same inventory and is not added to that total.
+
+These controls model the logical client update sequence. They do not establish
+physical Alt-Tab/GLFW behavior or human visual acceptance. No native campaign
+pass is attributed to this correction. The original tests, build XML, logs and
+independent review are bound in
+[`alpha2-focus-continuation-20261212.json`](verification/alpha2-focus-continuation-20261212.json).
+
+The separate hosted `62ec841` build passed its 2,178-test source gate. Its Alpha 1
+native log reports 78/78 original cases and strict verifier success; that is
+log-level evidence pending an archive audit. The full rendered log progresses
+through the corrected squad preparation, healing, attributed beam kill and loot
+capture, then times out while checking tournament limiter removal. The individual
+failed condition is not established by that log. First Job, shared Monarch
+campaigns, Last Judgment and full rendered acceptance remain open. All older
+original failures below retain their own source identities.
+
+## Prior fixture checkpoint — source-equivalent to published `62ec841`
+
+The published predecessor is **`34ed03dc5a947b761a82644190fac7677c1678fa`**,
+tree **`a8d5c3e25cb8ccccb31b36122725232cbf01a775`**. It retains the concurrent
+controls, Judgment HUD/audio and localization implementation at `cf32744d`.
+Its only additional change restores the required word `translations` in two
+asset-purpose descriptions. Resource bytes, permission records and dependency
+pins are unchanged. The exact source-equivalent local tree passed **2,157 Python
+tests with no failures, errors or skips**; both previously failing hosted source
+gates subsequently passed.
+
+The combined implementation is **`dba2061d86adf27ba91f7c378ad3170c60ed593a`**,
+tree **`390ea2a56702f2eb641aa79699c583c95a090717`**. Its production, native-test
+and client-test sources compile, with **321 GameTest holders** linked, in
+22.889 seconds. Source remained unchanged. This compile did not rerun JVM unit
+tests. The changes below are native test-controller or observation changes;
+they do not alter production damage, enemies, costs, cooldowns or progression.
+
+| Implemented follow-up | Evidence and boundary |
+| --- | --- |
+| First Job recovery scheduling (`0487b888`) | An eligible paid spell could be waiting for mana while the fallback basic input repeatedly reset the native recovery timer. The controller now withholds only that decision's basic input while the existing financial refusal is active. The fresh original replay observed recovery and later paid spells, but still ended in ordinary melee death. |
+| Creation Discovery approach (`56c59613`) | The previous original repeatedly aimed into an authored pillar after completing its lessons. After a direct step is refused before packet submission, the controller may try at most two same-sign axes using the existing loaded-terrain, support, collision, liquid and 0.24-step rules. The fresh combined replay returned Discovery, Attunement, Partial and Complete, then died in Divine. Its bounded last-only record retains direct inputs only, so the replay does not prove the axis fallback was exercised. |
+| Rendered squad state (`8917bb15`) | Eligibility checks can legitimately materialize earned NPC progression. The fixture now reads the current state after those checks before its existing resource update. The production guard that rejects progression rollback is unchanged. Both `cf32744d` and `34ed03d` original rendered runs failed at the old stale-state write; the correction still needs rendered replay. |
+| Last Judgment observation (`effd9158`) | A failed original cast had sufficient mana, no active cooldown and no paid receipt. A bounded diagnostic now observes the existing native action lock at the original cast boundary. Optional attachments are checked without creating them; the diagnostic never blocks or retries the original input. No cast-refusal cause or behavioral repair is claimed yet. |
+| Final First Job steering observation (`31d88092`) | The failed original's movement packets were accepted, but its sampled direction history ended before its final alternating steps. A separate last-only record now retains only the already evaluated direction, support and clearance facts and links them to the unchanged packet receipt. It keeps the existing 20-tick sampled history, input decisions and bounds intact. The maximum is one decision, 16 headings, eight evaluated steps per heading and 64 current bodies. |
+| Three Last Judgment failure observations (`4e6096f3`) | Separate bounded snapshots now retain original roster lookup/readiness at JOIN, cached Gate state and existing paid-attack counters before Authority cleanup, and the independent persistent-Gaster receipt/debit/feedback. The original inputs, deliberate Final Verdict wheel selection, targets, assertions and deadlines remain. These diagnostics still need their original native replay; they are not behavioral fixes. |
+| First Job passage comparison (`dba2061d`) | After a complete 16-heading scan allows only one-step greedy choices, the controller can compare an at-least-two-step passage using the remainder of the original 128-inspection budget. The existing swept support/collision checks, fixed distance requirements, eight-tick expiry and prior-route no-rearm guard remain. A refused comparison keeps the exact original greedy choice. Separate strict evidence identifies this admission honestly. |
+
+The existing focused controls passed: **340** First Job/evidence-reader controls,
+**8** shared-journey controls, **5** squad controls and **4** Last Judgment controls.
+These are separate focused inventories, not additional native campaign passes.
+The final steering observer independently reran the same 340-control group with
+all passing; this repeat is not added to the earlier count. The new passage
+change retains all those original controls: **356/356** Python reader controls
+(340 existing plus 16 new) and **18/18** pure-JDK planner controls (13 existing
+plus five new) passed. The combined three Last Judgment observations separately
+passed the same four existing host controls. These focused checks do not execute
+a native Minecraft campaign.
+
+The complete source/delivery gate on clean `dba2061d` also passed **2,178 tests
+with no failures, errors or skips**. The original command completed in 159.181
+seconds with unchanged source. Its log digest is retained in the verification
+record; this full inventory includes the focused controls above and is not added
+to them as a separate test total.
+
+### Exact original results from this continuation
+
+| Original source | Verified result | What remains open |
+| --- | --- | --- |
+| Local `0487b888`, fresh First Job checkout | Seed and adopted native processes both exited normally. All 3,701 selected source files and 6,453 compiled/resource files were authenticated. Eight supplements retained the genuine original bodies and exact native payments. Mana recovered and funded later spells; the Survival actor died at native tick 2,963. | The first legitimate Job is still not qualified. The old 420-mana recovery loop is not the final failure in this replay. |
+| Local `31d88092`, fresh First Job checkout | Both native processes exited normally, without host timeout; the adopted original still failed through actor death with 7,780 mana remaining. The 3,701 source files, 6,453 compiled/resource files and three genuine supplements were authenticated. The final new observation retained all 16 headings and 21 evaluated segments at tick 1,545. Five directions allowed one step; none allowed a longer straight prefix. | The observer worked. A valid longer passage and successful first Job are not established by this failed original. |
+| Local `dba2061d`, fresh First Job checkout | Both native processes exited normally, without host timeout. All 3,701 source files, 6,454 compiled/resource files and 11 runtime JARs match the prepared original. The living-Survival assertion failed with 950 mana remaining. The strict passage reader passed for two retained inputs using the older null-greedy admission. | The new single-step passage admission was not observed; no survival improvement or completed first Job is claimed. The ten ranged supplements retained genuine original bodies and exact payments. The last-only history cannot exclude earlier refused comparisons. |
+| Local `effd9158`, Creation | Both required cases ran: the native-Job negative passed and the positive journey failed. All 40 bound source hashes and four physical return pairs were authenticated. Complete returned with 4/4 mechanics and 5/5 paid original defeats. Divine ended in death at age 6,028 with 1/5 mechanics and 0/6 defeats. Native exit 1 retained normal save/shutdown and no host timeout. | Complete Authority progress is observed; a returned Divine/God journey is not qualified. The Complete checkpoint has about 1.6 HP, food 13 and no food/healing item; idle waiting alone cannot activate ordinary food regeneration. |
+| Hosted `34ed03d`, First Job | The original actor died five ticks after a paid Earth spell, with 1,040 mana remaining. The retained escape moved 0.28 and improved distance from the nearest original enemy. | This separate death does not prove the old mana-loop cause, a collision refusal, or a missing escape route. |
+| Hosted `34ed03d`, all seven shared journeys | All 16 exact cases ran: nine negatives passed and all seven positives failed. Frost, Evolution, Plague, Iron Body and Void returned the four stages through Complete, then died in Divine. Creation returned three stages, then died in Complete at 4/4 mechanics and 0/5 defeats. Destruction returned three stages, then its Complete same-Breath/different-target lesson expired at 2/4 while the actor was alive. | No complete journey pass. All 40 bound source hashes per identity, original clock/profile and closed save/shutdown were checked. No construction timeout occurred in this batch; the earlier `cf32744d` Plague construction failure remains valid separate evidence. |
+| Hosted `34ed03d`, controlled native and Alpha 1 component originals | Controlled native cases **39/39**, legacy classes **170/170**, and explicit optional-Society absence **10/10** passed. Installed evidence retained two distinct normal processes and same-world save/reopen observations. | Component results do not establish ordinary Survival, physical input, human visual acceptance or a complete Alpha 2 campaign. |
+
+The `34ed03d` hosted Alpha 1 native original passed **78/78** cases and 78 finished
+batches, with zero errors or skips. All 65 columns became ready in 317.565 seconds
+under the unchanged 360-second preparation bound. Native finish and closed
+save/shutdown records are retained. All six hosted Alpha 1 jobs completed
+successfully. The original rendered readers also passed independently, retaining
+12 baseline frames, 16 attestations and 298 checks, plus 11 navigation frames,
+23 attestations, four finite purchases and two native Waystone interactions.
+This is automated development-client evidence, not human acceptance.
+
+The `34ed03d` Last Judgment original ran all 32 cases: **29 passed and three
+failed**, with no errors or skips and normal save/shutdown. Its long continuation
+failed before reaching the explicit unpaid-fatal room after waiting for the
+original roster's native tracking. The Partial-authority follow-up reached its
+600-tick limit with the actor alive at step 3. The independent persistent-Gaster
+Karma control failed its paid-source assertion while deliberately selecting
+Verdict on the Authority wheel. Their missing refusal/target facts are separate
+diagnostic gaps; the previous `cf32744d` refusal is not assigned as their cause.
+
+The older `dcaba39` Last Judgment inventory passed 32/32, while the subsequent
+`cf32744d` original passed 31/32 and failed the first Gaster input in the long
+continuation's explicit unpaid-fatal Beyond attempt, after earlier paid stages.
+Earlier passing inventories remain historical evidence, not acceptance
+for a later source. Similarly, same-tree broad native runs previously disagreed;
+one successful run does not establish reproducibility.
+
+### Acceptance still open
+
+The naturally earned first Job, all seven complete shared Authority/God
+journeys, reproducible Last Judgment continuation, corrected full rendered
+regression, ordinary Survival playthrough and human control/visual acceptance
+remain open. This is a draft development integration. The current source-bound
+record is [the continuation verification record](verification/alpha2-current-continuation-20261212.json).
+
+## Earlier checkpoint — verified baseline and Last Judgment; full journeys remained open
 
 The latest combined implementation is locally compiled **`3faee90160a1dbef3042712c0805aa00c6ebb616`**,
 tree **`51e5122190fb055b48f95e3dd3dfd0cc463b6732`**. Its production, native-test and

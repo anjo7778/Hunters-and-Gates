@@ -25,6 +25,19 @@ class SansCastGestureTest {
         }
         assertEquals(6,poses.size());
     }
+    @Test void aimingHandMovesThroughExtensionAndRelease(){
+        var clip=SansCastGesture.AIM;
+        assertEquals(10,clip.durationTicks());
+        for(var joint:clip.animatedJoints()){
+            var early=clip.sample(joint,3.14f/20);
+            var extended=clip.sample(joint,.325f);
+            var release=clip.sample(joint,.40f);
+            assertNotEquals(early,extended);assertNotEquals(extended,release);
+            assertNotEquals(SansCastGesture.Angles.REST,release);
+            assertNotEquals(release,clip.sample(joint,.45f));
+            assertEquals(SansCastGesture.Angles.REST,clip.sample(joint,.50f));
+        }
+    }
     @Test void originalClipsAreFiniteArmOnlyAndReturnToRest(){
         for(var gesture:SansCastGesture.values())if(gesture!=SansCastGesture.NONE){
             assertTrue(gesture.durationTicks()>=8&&gesture.durationTicks()<=10);

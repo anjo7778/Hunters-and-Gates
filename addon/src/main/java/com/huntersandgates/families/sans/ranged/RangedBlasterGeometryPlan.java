@@ -21,9 +21,9 @@ import net.minecraft.world.phys.Vec3;
 public final class RangedBlasterGeometryPlan {
     public enum Kind {
         STANDARD(RangedDevelopmentLimits.STANDARD_BLASTER_WEIGHT,RangedDevelopmentLimits.STANDARD_BEAM_WIDTH,
-                .35,.09f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
+                .525,.135f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
         TITAN(RangedDevelopmentLimits.TITAN_BLASTER_WEIGHT,RangedDevelopmentLimits.TITAN_BEAM_WIDTH,
-                .35*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,.225f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
+                .525*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,.3375f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
         public final int points,chargeTicks;
         public final double beamWidth,skullRadius;
         /** Pinned licensed mesh, all bone rotations/linear animation keyframes,
@@ -31,6 +31,8 @@ public final class RangedBlasterGeometryPlan {
          * inside the SAME server terrain envelope. Titan remains2.5x Standard.
          * The asset envelope regression must pass before changing these. */
         public final float modelScale;
+        /** Open jaw spans about twenty model pixels across its two hinges. */
+        public double mouthRadius(){return modelScale*10.0/16.0;}
         Kind(int points,double width,double radius,float modelScale,int charge){this.points=points;beamWidth=width;skullRadius=radius;this.modelScale=modelScale;chargeTicks=charge;}
     }
     public enum Denial { NONE,BAD_CONTEXT,STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED,
@@ -237,18 +239,26 @@ public final class RangedBlasterGeometryPlan {
         // and Titan nodes different row/column systems can overlap a later
         // Standard with an already placed Titan in a Mixed formation.
         double height=largeGrid?2.8:1.8;
-        double spacing=largeGrid?1.9:.8;
+        // Space the enlarged animated skulls on the same grid for a
+        // mixed batch. Centre paired ranks to retain the three-block reach.
+        double spacing=largeGrid?2.7:1.1;
+        double ring=largeGrid?2.7:2.5;
+        // The collision boxes stay world-aligned as the player turns.
+        // At 45 degrees either axis covers only sqrt(1/2) of the gap.
+        double wingGap=largeGrid?3.74:1.50;
+        double wingDepth=((total-1)/2*.5-index/2)*wingGap;
+        double wingSide=largeGrid&&total>1?wingGap*.5:1.6;
         Vec3 targetForward=flat(target.position().subtract(owner.position()));
         Vec3 targetRight=new Vec3(-targetForward.z,0,targetForward.x);
-        int columns=Math.min(largeGrid?4:7,total),row=index/columns,column=index%columns;
+        int columns=Math.min(formation==RangedPreferences.Formation.WALL?(largeGrid?2:5):(largeGrid?4:7),total),row=index/columns,column=index%columns;
         double across=(column-(columns-1)*.5)*spacing;
         double angle=2*Math.PI*column/columns;
         return switch(formation){
-            case WING -> center.add(right.scale((index%2==0?-1:1)*1.6))
-                    .add(forward.scale(-(index/2)*spacing)).add(0,height,0);
+            case WING -> center.add(right.scale((index%2==0?-1:1)*wingSide))
+                    .add(forward.scale(wingDepth)).add(0,height,0);
             case WALL -> center.add(forward.scale(1.5)).add(right.scale(across)).add(0,height+row*spacing,0);
-            case OVERHEAD -> target.position().add(right.scale(Math.cos(angle)*2.5))
-                    .add(forward.scale(Math.sin(angle)*2.5)).add(0,height+2+row*spacing,0);
+            case OVERHEAD -> target.position().add(right.scale(Math.cos(angle)*ring))
+                    .add(forward.scale(Math.sin(angle)*ring)).add(0,height+2+row*spacing,0);
             case CIRCLE,ENCIRCLEMENT -> target.position().add(targetRight.scale(Math.cos(angle)*3))
                     .add(targetForward.scale(Math.sin(angle)*3)).add(0,height+row*spacing,0);
             case CROSSFIRE -> target.position().add(targetRight.scale((index%2==0?-1:1)*3))

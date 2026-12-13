@@ -6,7 +6,7 @@ import java.util.*;
  * These contain no donor keyframes, root motion, timing or combat behavior. */
 public enum SansCastGesture {
     NONE(0), FLICK(8), RAISE(10), SLAM(8),
-    AIM(8), FAN(9), PULL(10), PUSH(8), CONVERGE(10), PRONOUNCE(10);
+    AIM(10), FAN(9), PULL(10), PUSH(8), CONVERGE(10), PRONOUNCE(10);
     public boolean ranged(){return ordinal()>=AIM.ordinal();}
     public record Angles(float x,float y,float z){
         public static final Angles REST=new Angles(0,0,0);
@@ -44,6 +44,13 @@ public enum SansCastGesture {
             case PRONOUNCE->{first=switch(joint){case "Shoulder_R"->new Angles(-1.56f,-.17f,-.27f);case "Arm_R"->new Angles(-.68f,0,0);default->new Angles(.38f,0,.24f);};
                 second=switch(joint){case "Shoulder_R"->new Angles(-.91f,.11f,-.02f);case "Arm_R"->new Angles(-.08f,0,0);default->new Angles(.54f,0,-.24f);};}
             default->{return List.of();}
+        }
+        if(this==AIM){
+            // Set the wrist, extend, then draw back slightly as the beam
+            // leaves. Only the original three arm joints move. No events or
+            // timing for the charged source are derived from these frames.
+            return List.of(new Key(0,Angles.REST),new Key(.125f,first),
+                    new Key(.325f,second),new Key(.40f,second.lerp(first,.18f)),new Key(seconds(),Angles.REST));
         }
         if(ranged())return List.of(new Key(0,Angles.REST),new Key(seconds()*.30f,first),
                 new Key(seconds()*.60f,second),new Key(seconds()*.73f,second),new Key(seconds(),Angles.REST));

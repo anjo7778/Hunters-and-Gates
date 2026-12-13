@@ -28,10 +28,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-/** Grouped heads are unspawned, unticked presentation instances only. One
- * future paid controller owns all native actions; this renderer never does.
- * Uses original licensed skull mesh/animations, exact new scale and width.
- * Staged/unregistered; native visual and performance qualification required. */
+/** Grouped heads are unspawned, unticked presentation instances only.
+ * The paid controller owns all actions. The renderer only presents them. */
 @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT)
 public final class RangedBlasterPresentation {
     private static final WeakHashMap<RangedBlasterPresentation,Boolean> INSTANCES=new WeakHashMap<>();
@@ -39,6 +37,15 @@ public final class RangedBlasterPresentation {
     private final SansConstructRenderer heads;
     private final IdentityHashMap<Entity,Group> groups=new IdentityHashMap<>();
     private Level world;
+    // Resolve one material per client tick once this player has the real
+    // ranged controls. Avoid decoding every texture during the short first
+    // charge. The resource manager owns texture lifetime and reloads.
+    private static final java.util.List<net.minecraft.resources.ResourceLocation> MATERIALS=java.util.List.of(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"textures/entity/sans/gaster_blaster.png"),
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"textures/entity/sans/gaster_blaster_eyes.png"),
+            com.huntersandgates.appearance.SansEffectTexture.CHARGE.location(),
+            com.huntersandgates.appearance.SansEffectTexture.BEAM_PROFILE.location());
+    private static int nextMaterial;
     private static final class Group {
         long revision=-1,arrived;
         RangedBlasterFrame frame;
@@ -56,6 +63,11 @@ public final class RangedBlasterPresentation {
         // Do not retain a prior world's entities via proxy -> world -> entity
         // lists while waiting for another Sans cast in the replacement world.
         for(var instance:new java.util.ArrayList<>(INSTANCES.keySet()))instance.cleanup();
+        if(nextMaterial<MATERIALS.size()&&!INSTANCES.isEmpty()
+                &&RangedHudClient.observation()!=null){
+            Minecraft.getInstance().getTextureManager().getTexture(MATERIALS.get(nextMaterial));
+            nextMaterial++;
+        }
     }
     public void draw(Entity source,String ability,RangedBlasterFrame frame,SansAppearance appearance,Optional<UUID> visualOwner,
                      float partial,PoseStack pose,MultiBufferSource buffers,int light){
@@ -100,12 +112,12 @@ public final class RangedBlasterPresentation {
             pose.pushPose();pose.translate(0,-6.5/16*scale,0);pose.scale(scale,scale,scale);
             heads.render(proxy,proxy.getYRot(),partial,pose,buffers,15728880);pose.popPose();
             Vec3 observer=camera.subtract(node.origin());
-            if(firing&&length>1e-7)RangedBeamPresentation.draw(pose,buffers,Vec3.ZERO,delta,observer,node.beamWidth(),appearance,quality);
+            if(firing&&length>1e-7)RangedBeamPresentation.draw(pose,buffers,Vec3.ZERO,delta,observer,node.beamWidth(),node.kind().mouthRadius(),appearance,quality);
             else if(node.phase()==RangedBlasterFrame.Phase.CHARGING){
                 Vec3 facing=observer.normalize(),right=facing.cross(new Vec3(0,1,0)).normalize();
                 if(right.lengthSqr()<.5)right=new Vec3(1,0,0);Vec3 up=right.cross(facing).normalize();
                 double progress=Math.min(1,(localAge+partial)/(double)node.charge());
-                AnimatedPowerEffects.charge(pose,buffers,Vec3.ZERO,right,up,node.beamWidth()*.35,progress,
+                AnimatedPowerEffects.charge(pose,buffers,Vec3.ZERO,right,up,node.kind().mouthRadius()*1.6,progress,
                         appearance.intensity(),PowerEffectStyle.sans(appearance),quality);
             }
             pose.popPose();

@@ -2127,3 +2127,6 @@ Retain a93cb9594 run 49170056095. The native high-output lifecycle delivered Sta
 
 
 Retain 24dec8e58 run 49172840961. Standard failed at the original server target check after the camera readiness wait. Keep the original eight frame readiness window, server target check, one unchanged vanilla Husk, one physical gesture, same keydown readiness, timed native debit and render checks. Spawn only after camera warmup. Record initial server tick and the original server target observation before input. No production changes.
+
+
+Retain af68587d5 run 49174867563. The controlled vanilla Standard visual target was alive and visible at arm time, down to 2.7645855 HP at keydown 27 server ticks later, absent at failure, no receipt. The specific external cause is unknown. Set only the disposable open-air Standard render Husk to 500 initial HP before registration. No healing, invulnerability, force-hit, retargeting, replacement, extra gesture or deadline change. Native player and combat qualification targets are unchanged.

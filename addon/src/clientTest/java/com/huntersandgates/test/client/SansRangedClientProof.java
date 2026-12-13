@@ -655,6 +655,15 @@ public final class SansRangedClientProof {
             // Keep it in the original sight line without changing the player,
             // real mastery opponent, world blocks, targeting or native damage.
             target.setNoGravity(true);target.setPersistenceRequired();
+            // The ordinary open-air spawn can receive unrelated native hits
+            // before F13. Give only this single visual fixture a larger initial
+            // health pool. No immunity, healing, replacement or target lock.
+            if(!titan&&associationReceipt==null){
+                var health=Objects.requireNonNull(target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH));
+                health.setBaseValue(500);target.setHealth(target.getMaxHealth());
+                require(target.getHealth()==500&&!target.isInvulnerable(),"Damageable Standard visual fixture required");
+            }
+            evidence.put("visual_initial_health",target.getHealth());
             evidence.put("visual_spawn",at);evidence.put("visual_spawn_tick",p.server.getTickCount());
             require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
             require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());

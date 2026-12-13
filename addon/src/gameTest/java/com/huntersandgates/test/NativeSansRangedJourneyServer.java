@@ -1239,7 +1239,10 @@ public final class NativeSansRangedJourneyServer {
             if(doorway==null)return false;
             var level=p.serverLevel();
             if(breaking!=null&&p.getHealth()<miningHealth){stopMining(p,"actual_native_damage");doorway=null;walkingRoute.clear();return false;}
-            for(BlockPos at:List.of(doorway,doorway.above()))if(level.getBlockState(at).is(Blocks.IRON_BARS)){
+            // Inspect the upper opening before committing to a full entry.
+            // The existing visible-hostile interrupt, paid spell ray, return
+            // path and ordinary mining duration still apply to both cells.
+            for(BlockPos at:List.of(doorway.above(),doorway))if(level.getBlockState(at).is(Blocks.IRON_BARS)){
                 if(breakNativeBars(p,at))return true;
                 stopMining(p,"original_mining_target_unreachable");doorway=null;walkingRoute.clear();return false;
             }
@@ -1726,7 +1729,7 @@ public final class NativeSansRangedJourneyServer {
             }
             if(blocked&&!visibleThreat&&offset.lengthSqr()>0){
                 var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
-                for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){
+                for(int y=(int)Math.floor(moved.maxY);y>=(int)Math.floor(moved.minY)&&obstacle==null;y--)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){
                     var at=new BlockPos(x,y,z);if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS))continue;
                     for(var shape:level.getBlockState(at).getCollisionShape(level,at).toAabbs())if(shape.move(x,y,z).intersects(moved)){obstacle=at;break;}
                 }

@@ -2121,3 +2121,6 @@ Alpha 2.1 roadmap section 3.1.7. Standard uses 12 plus 0.65 times the square roo
 
 
 Retain run 49168812883. Selected 4M INT produced the original 43,926 mana debit and 1,312 incoming event on tick 598. The Advanced combat case then correctly hit its original 600-tick limit before cleanup. Run the independent controlled high-output checks after native death and new body custody on the reopened Advanced lifecycle player. Preserve all original timeouts and prior checks. Add Titan and overlapping repeat checks under their actual separate cooldowns, charges and debits.
+
+
+Retain a93cb9594 run 49170056095. The native high-output lifecycle delivered Standard 1312, Titan 3280 and one 2624 overlap event per paid volley including an 87851 continuation debit. Standard rendered proof saw a physical key press but no receipt. The original failure frame did not show the target. Cause unconfirmed. Establish focus before creating the controlled visual body, verify the same living tracked Husk and line of sight at keydown, and record client target state on failure. One gesture and all original receipt, camera, frame and deadline requirements remain.

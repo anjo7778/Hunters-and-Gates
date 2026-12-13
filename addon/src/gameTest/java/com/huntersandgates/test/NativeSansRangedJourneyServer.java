@@ -1314,7 +1314,7 @@ public final class NativeSansRangedJourneyServer {
                     &&"ice_2".equals(domainInputs.getLast().get("ability"))
                     &&p.level().dimension().location().toString().equals(domainInputs.getLast().get("world"))
                     &&com.huntersandgates.platform.PowerRuntime.activeTechniques(p,PowerCatalog.Operator.DOMAIN).contains("ice_2");
-            if(!(pulsePlan&&now%20==12)&&retreatGoal!=null&&ticks-retreatAt<12
+            if(!(pulsePlan&&now%20==12)&&retreatGoal!=null&&ticks-retreatAt<(nearby.size()>=4?4:12)
                     &&!NativeJobWalkPlanner.converging(crowdPoint(retreatGoal),hostiles)){
                 var to=retreatGoal.subtract(p.position()).multiply(1,0,1);
                 if(to.lengthSqr()>.01){
@@ -1352,6 +1352,7 @@ public final class NativeSansRangedJourneyServer {
                         heading.dot(lateral),previous==null?0:heading.dot(previous));
                 if(nearby.size()>=2)score+=NativeJobWalkPlanner.turningRoom(measured,i,step)
                         -NativeJobWalkPlanner.narrowLaneCost(measured,i)
+                        -NativeJobWalkPlanner.flankCost(measured,i,step,nearby.size())
                         -footwork.revisit(crowdPoint(goal),ticks)-NativeJobWalkPlanner.enclosure(crowdPoint(goal),hostiles);
                 if(pulsePlan)score+=NativeJobWalkPlanner.frozenCoverage(crowdPoint(goal),hostiles,now,until);
                 if(score>best){
@@ -1369,6 +1370,7 @@ public final class NativeSansRangedJourneyServer {
                 row.put("native_step",step);row.put("maximum_directions",16);row.put("maximum_supported_steps",8);row.put("observed_original_bodies",nearby.size());
                 row.put("supported_travel_by_heading",measured);row.put("chosen_index",chosen);
                 row.put("narrow_lane_cost",nearby.size()>=2?NativeJobWalkPlanner.narrowLaneCost(measured,chosen):0);
+                row.put("flank_cost",NativeJobWalkPlanner.flankCost(measured,chosen,step,nearby.size()));
                 if(retreatInputs.size()<128)retreatInputs.add(row);s.report.put("native_job_last_retained_retreat",row);
             }
             return selected;

@@ -259,6 +259,23 @@ public final class NativeJobWalkPlannerProbe {
     }
     static void escapeFan(){
         for(double step:new double[]{.18,.28})for(int i=0;i<16;i++){
+            // Original movement reports 16690211180 tick 2118 and
+            // 16692609693 tick 1346. Entries start opposite the chosen
+            // heading. Rotate the replay through the entire supported fan.
+            for(String raw:new String[]{"8421112388888888","8888888876522288"}){
+                double[] fan=new double[16];
+                for(int j=0;j<16;j++)fan[(j+i+8)&15]=(raw.charAt(j)-'0')*step;
+                double corner=NativeJobWalkPlanner.flankCost(fan,i,step,14);
+                need(corner>0&&corner<=4,"Crowd approach to recorded dead end");
+                int turn=(i+(raw.startsWith("842")?2:14))&15;
+                need(fan[turn]>=fan[i]&&NativeJobWalkPlanner.flankCost(fan,turn,step,14)<corner,
+                        "Supported turn retains more escape space");
+                need(NativeJobWalkPlanner.flankCost(fan,i,step,3)==0,"No crowd penalty on sparse pursuit");
+                Arrays.fill(fan,0);fan[i]=8*step;
+                need(4*fan[i]>NativeJobWalkPlanner.flankCost(fan,i,step,64),"Isolated legal exit remains available");
+                Arrays.fill(fan,8*step);
+                need(NativeJobWalkPlanner.flankCost(fan,i,step,64)==0,"Open floor remains neutral");
+            }
             double[] measured=new double[16];
             measured[i]=8*step;
             need(NativeJobWalkPlanner.turningRoom(measured,i,step)==0,"Isolated spoke");

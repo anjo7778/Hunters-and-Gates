@@ -38,6 +38,21 @@ final class NativeJobWalkPlanner {
         Point add(Point heading,double amount){return new Point(x+heading.x*amount,y+heading.y*amount,z+heading.z*amount);}
         double distanceSquared(Point b){double dx=x-b.x,dy=y-b.y,dz=z-b.z;return dx*dx+dy*dy+dz*dz;}
     }
+    /** A long straight prefix can end against a wall even with one clear
+     * neighbor. Under pressure, prefer a direction where both adjacent
+     * turns remain usable for the next few inputs. Reuse the existing fan,
+     * without probing beyond its 128 support checks or admitting a new ray. */
+    static double flankCost(double[] measured,int i,double step,int visible) {
+        if(measured.length!=16||i<0||i>=16||step!=.18&&step!=.28||visible<0||visible>64)
+            throw new IllegalArgumentException("Current retreat fan required");
+        if(visible<4||measured[i]<=0)return 0;
+        double room=measured[i];
+        for(int offset=1;offset<=2;offset++){
+            room=Math.min(room,Math.min(measured[(i-offset)&15],measured[(i+offset)&15]));
+        }
+        // At most one block's score. A sole legal exit always remains legal.
+        return Math.min(4,Math.max(0,Math.min(measured[i],6*step)-room)*3);
+    }
     /** The test player remembers its own recent decisions, never hidden
      * enemies. Rank endpoints already admitted by the current supported fan.
      * A dead end can still require a U-turn, so this is never a veto. */

@@ -86,7 +86,11 @@ public final class RangedHudTelemetry {
             return "ACTIVE";
         }
         String root=mode.destination.canonicalRoot;var a=PowerCatalog.get().abilities().get(root);
-        if(!RangedLastJudgmentQualification.hasInitialAuthority(owner))return "TRIAL_REQUIRED";
+        if(!RangedLastJudgmentQualification.permits(owner,mode)){
+            if(JudgmentAwakening.awakened(owner))
+                return mode==RangedAuthorityRules.Mode.DOMAIN?"COMPLETE_REQUIRED":"PARTIAL_REQUIRED";
+            return "TRIAL_REQUIRED";
+        }
         if(!RangedAuthorityEligibility.available(owner,a))return "UNAVAILABLE";
         if(!learned(owner,root))return "SKILL_REQUIRED";
         return RangedNativeCooldownMigration.currentGroupRemaining(owner,root)>0?"COOLDOWN":"IDLE";

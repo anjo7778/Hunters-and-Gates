@@ -52,7 +52,7 @@ public final class GateReadiness {
                 lines.add("Mana is below half. Allow recovery or prepare a cheaper opening.");
         }
         if (returnedDivine)
-            lines.add("Your Divine return is recorded. Gate permission and victory are separate.");
+            lines.add("Your Divine qualification is current. Gate permission and victory are separate.");
         return List.copyOf(lines);
     }
 

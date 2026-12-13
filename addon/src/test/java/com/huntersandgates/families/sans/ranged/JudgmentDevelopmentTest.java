@@ -93,6 +93,16 @@ class JudgmentDevelopmentTest {
             assertEquals(next.unlocks(),p.earned());
         }
     }
+    @Test void naturalGateBeforeHallWithoutCreatingTrialReceipts(){
+        for(var tier:RangedDevelopmentLimits.values()){
+            boolean complete=switch(tier){case COMPLETE_AUTHORITY,TRANSCENDENT,DIVINE -> true; default -> false;};
+            boolean partial=tier==RangedDevelopmentLimits.PARTIAL_AUTHORITY;
+            assertEquals(partial||complete,RangedLastJudgmentQualification.permits(tier,RangedAuthorityRules.Mode.GATE),tier.name());
+            assertEquals(complete,RangedLastJudgmentQualification.permits(tier,RangedAuthorityRules.Mode.DOMAIN),tier.name());
+            assertEquals(partial||complete,RangedLastJudgmentQualification.authority(tier).isPresent(),tier.name());
+            assertFalse(RangedLastJudgmentQualification.permits(tier,null));
+        }
+    }
     @Test void divineIsSeparateFromGodOfJudgment(){
         var divine=RangedDevelopmentLimits.DIVINE;
         var mastery=PowerMastery.TRANSCENDENT;

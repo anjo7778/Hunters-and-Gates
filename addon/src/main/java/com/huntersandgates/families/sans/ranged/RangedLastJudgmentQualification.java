@@ -13,7 +13,40 @@ public final class RangedLastJudgmentQualification {
     private RangedLastJudgmentQualification() {}
 
     public static Optional<AuthorityLedger.Stage> earnedStage(ServerPlayer player) {
-        return returnedStage(player);
+        if (!JudgmentAwakening.awakened(player)) return returnedStage(player);
+        return natural(player).flatMap(q -> authority(q.tier()));
+    }
+
+    /** Read-only combat permissions. No trial or reward code may use these as a receipt. */
+    public static Optional<JudgmentDevelopment.Qualification> natural(ServerPlayer p) {
+        if(!JudgmentAwakening.awakened(p) || !PowerPolicyServer.authorityHealthy(p.server)
+                || !RangedJobTrial.adopted(p) || p.isCreative() || p.isInvulnerable() || p.noPhysics
+                || net.solocraft.api.HunterMana.isFree(p)
+                || p.getPersistentData().getBoolean("slr_command_vessel_selection_authorized")
+                || p.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION)
+                || com.huntersandgates.citylife.TrainingService.active(p)
+                || com.huntersandgates.tournament.TournamentService.protectedEntity(p)
+                || com.huntersandgates.tournament.TournamentSuppression.limited(p)
+                || PowerPolicyServer.lastJudgmentReturnPending(p.server,p.getUUID())
+                || PowerPolicyServer.judgmentAscensionReturnPending(p.server,p.getUUID())
+                || RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isEmpty()) return Optional.empty();
+        return JudgmentDevelopment.qualification(p).filter(q->q.current(p));
+    }
+    static Optional<AuthorityLedger.Stage> authority(RangedDevelopmentLimits tier) {
+        return switch(tier){
+            case PARTIAL_AUTHORITY -> Optional.of(AuthorityLedger.Stage.PARTIAL);
+            case COMPLETE_AUTHORITY,TRANSCENDENT,DIVINE -> Optional.of(AuthorityLedger.Stage.COMPLETE);
+            default -> Optional.empty();
+        };
+    }
+    static boolean permits(ServerPlayer player,RangedAuthorityRules.Mode mode){
+        if(mode==null)return false;
+        if(!JudgmentAwakening.awakened(player))return hasInitialAuthority(player);
+        return natural(player).filter(q->permits(q.tier(),mode)).isPresent();
+    }
+    static boolean permits(RangedDevelopmentLimits tier,RangedAuthorityRules.Mode mode){
+        return authority(tier).filter(s->mode==RangedAuthorityRules.Mode.GATE
+                ||mode==RangedAuthorityRules.Mode.DOMAIN&&s==AuthorityLedger.Stage.COMPLETE).isPresent();
     }
 
     /** Trial-only payout eligibility. Association mastery and displayed

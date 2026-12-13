@@ -229,7 +229,7 @@ public final class RangedLastJudgmentTrial {
         var live = ACTIVE.get(p.server);
         if (live != null && live.owner == p) return "Last Judgment: " + live.step + ". " + live.reason;
         if (PowerPolicyServer.lastJudgmentInheritance(p.server, p.getUUID()).isPresent())
-            return RangedLastJudgmentQualification.hasInitialAuthority(p)
+            return RangedLastJudgmentQualification.returnedStage(p).isPresent()
                     ? "Last Judgment: original victory and return recorded; initial Authority inherited."
                     : "Last Judgment history is recorded; current native ownership or return-receipt custody has not settled.";
         return PowerPolicyServer.lastJudgmentReturnPending(p.server, p.getUUID())

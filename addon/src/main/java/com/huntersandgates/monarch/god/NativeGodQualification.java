@@ -1,6 +1,8 @@
 package com.huntersandgates.monarch.god;
 
 import com.huntersandgates.families.sans.ranged.RangedAscensionQualification;
+import com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification;
+import com.huntersandgates.families.sans.ranged.JudgmentDevelopment;
 import com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits;
 import com.huntersandgates.monarch.MonarchEndgameQualification;
 import com.huntersandgates.policy.JudgmentAscension;
@@ -18,10 +20,15 @@ public final class NativeGodQualification {
     static final class Earned {
         private final ServerPlayer owner;
         private final JudgmentAscension original;
+        private final JudgmentDevelopment.Qualification natural;
         private final MonarchEndgameQualification.EarnedGod shared;
-        private Earned(ServerPlayer owner,JudgmentAscension original) { this.owner=owner;this.original=original;shared=null; }
-        private Earned(ServerPlayer owner,MonarchEndgameQualification.EarnedGod shared) { this.owner=owner;this.shared=shared;original=null; }
+        private Earned(ServerPlayer owner,JudgmentAscension original) { this.owner=owner;this.original=original;shared=null;natural=null; }
+        private Earned(ServerPlayer owner,MonarchEndgameQualification.EarnedGod shared) { this.owner=owner;this.shared=shared;original=null;natural=null; }
+        private Earned(ServerPlayer owner,JudgmentDevelopment.Qualification natural) {
+            this.owner=owner;this.natural=natural;original=null;shared=null;
+        }
         boolean current() {
+            if(natural!=null)return physical(owner)&&naturalDivine(owner).isPresent()&&natural.current(owner);
             return physical(owner)&&(shared!=null?shared.current(owner)
                     :RangedAscensionQualification.earned(owner).orElse(null)==RangedDevelopmentLimits.DIVINE
                     &&PowerPolicyServer.judgmentAscension(owner.server,owner.getUUID(),JudgmentAscension.Kind.DIVINE)
@@ -37,8 +44,18 @@ public final class NativeGodQualification {
                 &&owner.serverLevel().getEntity(owner.getUUID())==owner;
     }
 
+    // Natural Divine permits the same original, scoped counter as a returned
+    // Divine trial. It grants neither a God title nor any trial payment.
+    private static Optional<JudgmentDevelopment.Qualification> naturalDivine(ServerPlayer p) {
+        if(!com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(p)
+                ||PowerPolicyServer.sharedProgressionVersion(p.server)!=1
+                ||!com.huntersandgates.monarch.MonarchWorldSettings.active(p.server))return Optional.empty();
+        return RangedLastJudgmentQualification.natural(p).filter(q->q.tier()==RangedDevelopmentLimits.DIVINE);
+    }
     static Optional<Earned> original(ServerPlayer owner) {
         if(!physical(owner))return Optional.empty();
+        var natural=naturalDivine(owner);
+        if(natural.isPresent())return Optional.of(new Earned(owner,natural.get()));
         if(RangedAscensionQualification.earned(owner).orElse(null)==RangedDevelopmentLimits.DIVINE)
             return PowerPolicyServer.judgmentAscension(owner.server,owner.getUUID(),JudgmentAscension.Kind.DIVINE)
                     .filter(JudgmentAscension::returnedVictory).map(record->new Earned(owner,record)).filter(Earned::current);

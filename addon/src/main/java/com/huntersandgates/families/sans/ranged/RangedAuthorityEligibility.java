@@ -15,6 +15,6 @@ public final class RangedAuthorityEligibility {
             return false;
         var mode=RangedAuthorityRules.mode(original.id()).orElse(null);
         return mode!=null&&(original.id().equals(mode.destination.canonicalRoot)||HunterSkills.hasLearned(player,original.name()))
-                &&HunterAdvancements.permits(player,original)&&RangedLastJudgmentQualification.hasInitialAuthority(player);
+                &&HunterAdvancements.permits(player,original)&&RangedLastJudgmentQualification.permits(player,mode);
     }
 }

@@ -215,6 +215,11 @@ public final class JudgmentRegistrationServer {
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
         if(age-awakened<45||RangedPlayerSessions.ready(p).isEmpty()||!learned.equals(STARTERS))return false;
+        var proof=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
+        require(proof.current(p)&&proof.tier()==com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.BEGINNER
+                &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.returnedStage(p).isEmpty()
+                &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.earnedStage(p).isEmpty()
+                &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p),"Receipt cannot supply trial, Authority or Divine");
         if(first&&!paidContact(p))return false;
         if(!first){
             var prior=com.google.gson.JsonParser.parseString(Files.readString(world.getParent().resolve("first.json"))).getAsJsonObject();

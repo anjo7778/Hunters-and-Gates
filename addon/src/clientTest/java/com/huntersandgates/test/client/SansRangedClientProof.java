@@ -704,7 +704,10 @@ public final class SansRangedClientProof {
             // The original serializer runs on the body clock. Server uptime
             // has a different origin after the initial integrated join.
             int phase=Math.floorMod(p.tickCount,40);
-            if(phase<1||phase>8)return false;
+            // Native MageSpellProgression.removeInvalidMageSkills restores
+            // the same sentinel at player phase 5. Start after both writers
+            // with the same eight-tick input window and exact raw comparisons.
+            if(phase<6||phase>13)return false;
             evidence.put("aerial_start_phase",phase);
             evidence.put("aerial_server_phase",Math.floorMod(p.server.getTickCount(),40));
             nativeAerialSamples.clear();observeAerialCustody=true;

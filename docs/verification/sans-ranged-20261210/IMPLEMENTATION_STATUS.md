@@ -2073,3 +2073,6 @@ Preserve 72b1748 failure 16657576099. Original native playerdata has the Ranger 
 
 
 33fc0aa recorded original Association aerial debit 38, natural recovery between landing and the next save, only one sampled Standard pose frame and full upward correction at hover start. Preserve artifact 16658043456 and exact raw save checks. Observe bounded, ordered original recovery calls on the same Association body only. Every balance change must match the original procedure. Keep original hover time, displacement, payment, input and deadline gates. Require actual neutral force at entry, two original rendered pose frames within the same active gesture and no replay. Focused evidence parser controls passed 209 and 53 tests. No runtime, XP or shared owner edits.
+
+
+9366042 CI 49072618382 retained 16659034000, including all original passing Standard, Titan and utility clients. Fresh owner reached paid dodge but the second native writer restored the leading skill sentinel on player tick 325. Native formatter samples on three independent registrations show removal at phase zero and restoration at phase five. Schedule one physical attempt in the same eight-tick window immediately after both original writers. No change to production, raw custody, timing limits or acceptance.

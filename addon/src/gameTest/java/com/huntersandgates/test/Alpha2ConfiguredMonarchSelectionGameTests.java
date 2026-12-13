@@ -23,6 +23,8 @@ import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.solocraft.api.HunterMana;
+import net.solocraft.api.AbilityCooldowns;
+import com.huntersandgates.power.NativeCastCommits;
 import net.solocraft.api.hunter.HunterClassRegistry;
 import net.solocraft.api.vessel.Vessel;
 import net.solocraft.api.vessel.VesselRegistry;
@@ -207,6 +209,61 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
     }
     // Controlled native class and System level only. No attempt, points,
     // trial winner or pending Job state. This is not an earned campaign.
+    /** Controlled post-login cast. The preceding checks and both stopped player
+     * records must still preserve all original skills, XP and native Job state. */
+    private static void paidStarter(GameTestHelper h,ServerPlayer p,String id){
+        String root=switch(id){
+            case "destruction"->"destruction_1";
+            case "frost"->"ice_2";
+            case "plague"->"poison_2";
+            case "evolution"->"adaptation_1";
+            case "iron_body"->"super_strength_1";
+            case "creation"->"creation_1";
+            case "void"->"dimensional_manipulation_1";
+            default->throw new AssertionError(id);
+        };
+        var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get(root);
+        var name=com.huntersandgates.power.PowerAbilities.byId(root).name();
+        var at=h.absolutePos(new net.minecraft.core.BlockPos(8,2,8));
+        p.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);p.setYRot(0);p.setXRot(0);
+        var mob=net.minecraft.world.entity.EntityType.HUSK.create(p.serverLevel());
+        h.assertTrue(mob!=null,"Original living combat target");
+        mob.setPos(p.position().add(0,0,3));
+        h.assertTrue(p.serverLevel().addFreshEntity(mob)&&p.hasLineOfSight(mob),"Real opponent at cast");
+        var events=new java.util.ArrayList<NativeCastCommits.Receipt>();
+        try(var witness=NativeCastCommits.observe(p,2,events::add).orElseThrow()){
+            double before=HunterMana.current(p);int cost=NativeCastCommits.previewPlayerMana(p,ability);
+            h.assertTrue(p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!HunterMana.isFree(p)
+                    &&cost>0&&before>=cost&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",root),
+                    "Survival readiness after rejoin "+root+" mana="+before+" cost="+cost);
+            float hp=mob.getHealth();
+            net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name);
+            int remaining=AbilityCooldowns.remainingTicks(p,"huntersgates",root);
+            h.assertTrue(events.size()==1&&events.getFirst().actorId().equals(p.getUUID())
+                    &&events.getFirst().ability()==ability&&!events.getFirst().borrowed()
+                    &&events.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                    &&events.getFirst().paidAmount()==cost&&before-HunterMana.current(p)==cost&&remaining>0,
+                    "Original paid commit "+root+" receipts="+events.size()+" debit="+(before-HunterMana.current(p))+" cooldown="+remaining);
+            var type=ability.steps().getFirst().type();
+            boolean effect=switch(type){
+                case BEAM->p.serverLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,
+                        p.getBoundingBox().inflate(4),beam->beam.ownedBy(p)&&beam.abilityId().equals(root)
+                        &&beam.kind()==com.huntersandgates.entity.PowerConstructEntity.SPELL_BEAM).size()==1;
+                case DOMAIN,BARRIER->com.huntersandgates.platform.PowerRuntime.activeTechniques(p,type).contains(root);
+                case SUMMON->com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(p).stream()
+                        .anyMatch(body->body instanceof net.minecraft.world.entity.animal.IronGolem);
+                case AREA_ATTACK->mob.getHealth()<hp&&mob.getKillCredit()==p;
+                default->false;
+            };
+            h.assertTrue(effect,"Original live effect for "+root);
+            h.assertTrue(!net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name)&&events.size()==1
+                    &&HunterMana.current(p)==before-cost&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==remaining,
+                    "Immediate second input denied without another payment or restart "+root);
+            com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA21_STARTER id={} owner={} root={} paid={} cd={} effect={} repeat=false",
+                    id,p.getUUID(),root,cost,remaining,type);
+        }finally{mob.discard();}
+    }
+
     private static void independent(GameTestHelper helper,String id,Vessel vessel,String key){
         var server=helper.getLevel().getServer();
         var ledger=VesselClaimSavedData.get(server.overworld());
@@ -274,6 +331,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&saved.jobadvpoint==0&&finished.equals(saved.finished_quests)
                             &&!JobChangeQuestManager.isFinished(live)&&choose(live,id,true)==0,
                             "Native disk login keeps independent lineage without a Job award");
+                    paidStarter(helper,live,id);
                     helper.assertTrue(live.hurt(live.damageSources().genericKill(),1_000_000)&&live.isDeadOrDying(),"Native death");
                     var respawn=second.respawnForLogout();
                     helper.assertTrue(respawn!=live&&respawn.isAlive()&&respawn.getUUID().equals(uuid)

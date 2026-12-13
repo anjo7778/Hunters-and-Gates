@@ -134,6 +134,28 @@ INDEPENDENT_PREFIX='HG_ALPHA21_INDEPENDENT'
 INDEPENDENT=re.compile(INDEPENDENT_PREFIX+r' id=([a-z_]+) owner=([a-f0-9-]{36}) claim=([a-z0-9_:]+) points=0 rejoin=true respawn=true(?=\s|$)')
 
 
+STARTER_PREFIX='HG_ALPHA21_STARTER'
+STARTER=re.compile(STARTER_PREFIX+r' id=([a-z_]+) owner=([a-f0-9-]{36}) root=([a-z0-9_]+) paid=([1-9][0-9]{0,9}) cd=([1-9][0-9]{0,9}) effect=([A-Z_]+) repeat=false(?=\s|$)')
+STARTER_ROOTS={'destruction':('destruction_1','BEAM'),'frost':('ice_2','DOMAIN'),
+               'evolution':('adaptation_1','BARRIER'),'plague':('poison_2','DOMAIN'),
+               'iron_body':('super_strength_1','AREA_ATTACK'),'creation':('creation_1','SUMMON'),
+               'void':('dimensional_manipulation_1','BEAM')}
+
+
+def paid_starters(console,paths):
+    owners={r['identity']:r['owner'] for r in paths}
+    matches=STARTER.findall(console)
+    require(len(paths)==len(owners)==len(set(owners.values()))==len(matches)==console.count(STARTER_PREFIX)==7
+            and set(owners)==set(STARTER_ROOTS)=={m[0] for m in matches},'Expected one paid starter per independent holder')
+    results=[]
+    for identity,owner,root,paid,cooldown,effect in matches:
+        require(owner==owners[identity] and (root,effect)==STARTER_ROOTS[identity]
+                and max(int(paid),int(cooldown))<=2147483647,'Mismatched starter receipt or invalid payment')
+        results.append(dict(identity=identity,owner=owner,root=root,paid=int(paid),cooldown=int(cooldown),
+                            effect=effect,repeat_denied=True,controlled_start=True,full_combat_verified=False))
+    return sorted(results,key=lambda r:r['identity'])
+
+
 def independent_record(record,owner,identity):
     native,job,_=EXPECTED[identity]
     profile=uuid.UUID(owner)
@@ -245,6 +267,7 @@ def main() -> int:
                     item['disk_rejoins']=validate_rejoins(log_text,world/'world'/'playerdata',item['original_observations'])
                     item['independent_paths']=validate_independent(log_text,world/'world'/'playerdata',
                                                                    item['original_observations'],item['disk_rejoins'])
+                    item['paid_starters']=paid_starters(log_text,item['independent_paths'])
                 require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')
                         and inventory()[1]==hashes,'Original source changed during native candidate qualification')
                 item['status']='passed'

@@ -12,6 +12,22 @@ import run_alpha2_monarch_candidate as runner
 
 
 class Alpha2MonarchCandidateChecks(unittest.TestCase):
+    def test_paid_starters_bind_the_actual_rejoined_body_and_effect(self):
+        actors=[dict(identity=identity,owner=str(uuid.uuid4())) for identity in runner.EXPECTED]
+        rows=[]
+        for actor in actors:
+            key=actor['identity']
+            root,effect=runner.STARTER_ROOTS[key]
+            rows.append(f"HG_ALPHA21_STARTER id={key} owner={actor['owner']} root={root} paid=100 cd=80 effect={effect} repeat=false")
+        console='\n'.join(rows)
+        self.assertEqual(7,len(runner.paid_starters(console,actors)))
+        for bad in (console+'\n'+rows[0],console+'\nHG_ALPHA21_STARTER bad',console.replace(rows[0],rows[1]),
+                    console.replace(rows[1],''),console.replace(actors[0]['owner'],actors[1]['owner']),
+                    console.replace('root=','root=wrong_'),console.replace('paid=100','paid=0'),
+                    console.replace('cd=80','cd=0'),console.replace('cd=80','cd=2147483648'),
+                    console.replace('effect=','effect=FAKE'),console.replace('repeat=false','repeat=true')):
+            with self.assertRaises(ValueError):runner.paid_starters(bad,actors)
+
     def test_independent_native_record_rejects_invented_credit_wrong_body_and_corrupt_identity(self):
         from verify_native_parking_commission import NbtTag as T
         owner=uuid.UUID('9914b07f-1a40-4e40-b341-777d34401c8d')

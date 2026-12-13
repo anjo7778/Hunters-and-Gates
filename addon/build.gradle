@@ -2107,7 +2107,20 @@ def verifyCitySupportColumns = tasks.register('verifyCitySupportColumns', JavaEx
 }
 tasks.named('check').configure { dependsOn verifyCitySupportColumns }
 
+// Build-only, isolated second pass. Resolve the compressor only when Ant's
+// level-9 output still exceeds the existing release ceiling. The Gradle
+// distribution supplying Commons Compress is pinned by the wrapper digest.
+def compactTool = file('gradle/CompactAddon.java')
+def compactHash = '4f4865d28368344feefbec0c5784a4d4f1044fbf5bcf24c5f7b40e1d0e384b93'
+def compactDependency = configurations.detachedConfiguration(dependencies.create('com.github.depsypher:pngtastic:1.8'))
+compactDependency.transitive = false
+def compactJava = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+def compactLibs = fileTree(new File(gradle.gradleHomeDir, 'lib')) {
+    include 'commons-compress-*.jar', 'commons-io-*.jar', 'commons-codec-*.jar', 'commons-lang3-*.jar'
+}
 tasks.named('jar', Jar) {
+    inputs.file(compactTool).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.property('compactToolSha256', compactHash)
     preserveFileTimestamps = false
     reproducibleFileOrder = true
     dependsOn wukongRuntimeJar, wukongSourcesJar
@@ -2121,6 +2134,7 @@ tasks.named('jar', Jar) {
         File original = archiveFile.get().asFile
         if (original.length() <= 22L * 1024 * 1024) return
         def temporary = java.nio.file.Files.createTempDirectory(original.parentFile.toPath(), 'compact-').resolve('packed.jar')
+        def compact = temporary.resolveSibling('classes.jar')
         try {
             def stamp = new java.util.zip.ZipFile(original).withCloseable { it.entries().nextElement().time }
             ant.zip(modificationtime: stamp.toString(), destfile: temporary.toFile(), level: 9, duplicate: 'fail', encoding: 'UTF-8',
@@ -2128,6 +2142,20 @@ tasks.named('jar', Jar) {
                 // JarInputStream expects the manifest before the payload.
                 zipfileset(src: original, includes: 'META-INF/MANIFEST.MF', defaultexcludes: false)
                 zipfileset(src: original, excludes: 'META-INF/MANIFEST.MF', defaultexcludes: false)
+            }
+            if (temporary.toFile().length() > 22L * 1024 * 1024) {
+                def localTool = providers.gradleProperty('compactCompressorJar').orNull
+                File compressor = localTool == null ? compactDependency.singleFile : file(localTool)
+                if (MessageDigest.getInstance('SHA-256').digest(compressor.bytes).encodeHex().toString() != compactHash)
+                    throw new GradleException('Unexpected build compressor SHA-256')
+                def run = providers.exec {
+                    commandLine compactJava.get().executablePath.asFile, '-Xmx256m',
+                            '-cp', files(compressor, compactLibs).asPath, compactTool, temporary.toFile(), compact.toFile()
+                }
+                run.result.get().assertNormalExitValue()
+                logger.lifecycle(run.standardOutput.asText.get().trim())
+                if (compact.toFile().length() < temporary.toFile().length())
+                    java.nio.file.Files.move(compact, temporary, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
             }
             if (temporary.toFile().length() < original.length()) {
                 new java.util.zip.ZipFile(original).withCloseable { before ->
@@ -2153,6 +2181,7 @@ tasks.named('jar', Jar) {
                 java.nio.file.Files.move(temporary, original.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
             }
         } finally {
+            java.nio.file.Files.deleteIfExists(compact)
             java.nio.file.Files.deleteIfExists(temporary)
             java.nio.file.Files.deleteIfExists(temporary.parent)
         }

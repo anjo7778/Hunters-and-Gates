@@ -48,6 +48,13 @@ public final class MonarchCommands {
                                     }
                                     return routes(c.getSource());
                                 }))))
+                .then(Commands.literal("path")
+                        .requires(source->source.getEntity() instanceof ServerPlayer p&&NaturalMonarchChoice.enabled(p))
+                        .executes(c->paths(c.getSource()))
+                        .then(Commands.argument("identity",StringArgumentType.word())
+                                .suggests((c,b)->SharedSuggestionProvider.suggest(NaturalMonarchChoice.PATHS,b))
+                                .executes(c->path(c.getSource(),StringArgumentType.getString(c,"identity"),false))
+                                .then(Commands.literal("confirm").executes(c->path(c.getSource(),StringArgumentType.getString(c,"identity"),true)))))
                 .then(Commands.literal("selection").executes(c -> {
                     var player = c.getSource().getPlayerOrException();
                     var denial = MonarchNativeAccess.requestSelection(player);
@@ -92,12 +99,34 @@ public final class MonarchCommands {
         return 1;
     }
 
+    private static int paths(CommandSourceStack source)throws CommandSyntaxException{
+        for(var id:NaturalMonarchChoice.PATHS)path(source,id,false);
+        return 1;
+    }
+    private static int path(CommandSourceStack source,String id,boolean confirm)throws CommandSyntaxException{
+        var player=source.getPlayerOrException();
+        var denial=NaturalMonarchChoice.denial(player,id);
+        if(!denial.isEmpty()){source.sendFailure(Component.literal(id+" — "+denial));return 0;}
+        var name=MonarchRoster.byId(id).orElseThrow().name();
+        if(!confirm){
+            source.sendSuccess(()->Component.literal(name+" uses your only Vessel slot and closes the Shadow path. "
+                    +"No Igris credit is awarded. Choose permanently with /huntermonarch path "+id+" confirm"),false);
+            return 1;
+        }
+        if(!NaturalMonarchChoice.choose(player,id)){
+            source.sendFailure(Component.literal("The native Vessel claim failed. Check /huntermonarch status."));return 0;
+        }
+        source.sendSuccess(()->Component.literal("You chose "+name+". Use /huntermonarch development to view your progress."),false);
+        return 1;
+    }
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         var player = source.getPlayerOrException();
         var monarch = MonarchNativeAccess.definition(player);
         source.sendSuccess(() -> Component.literal(monarch.map(d -> d.name() + " lineage. Native level: " + NativeHunterAccess.level(player)
                 + ". Authority, trial stages and abilities retain their earned requirements.")
-                .orElse("No registered Monarch lineage. Complete the native Job Change requirements and your power's trial before selection.")), false);
+                .orElse(NaturalMonarchChoice.enabled(player)
+                        ?"Use /huntermonarch path for independent lineages. Shadow requires the original Job Change. Judgment is an initial awakening."
+                        :"No registered Monarch lineage. Complete the native Job Change requirements and your power's trial before selection.")), false);
         source.sendSuccess(() -> Component.literal("Use /huntermonarch authority, /huntermonarch development, /huntermonarch roster, /huntermonarch selection, /huntermonarch inspect or /huntermonarch world."), false);
         return 1;
     }

@@ -170,6 +170,90 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }
     }
 
+    private static int choose(ServerPlayer p,String id,boolean confirm){
+        try{
+            return p.server.getCommands().getDispatcher().execute("huntermonarch path "+id+(confirm?" confirm":""),
+                    p.createCommandSourceStack().withPermission(0));
+        }catch(com.mojang.brigadier.exceptions.CommandSyntaxException e){throw new AssertionError(e);}
+    }
+    // Controlled native class and System level only. No attempt, points,
+    // trial winner or pending Job state. This is not an earned campaign.
+    private static void independent(GameTestHelper helper,String id,Vessel vessel,String key){
+        var server=helper.getLevel().getServer();
+        var ledger=VesselClaimSavedData.get(server.overworld());
+        try(var first=TestHunters.unawakened(helper)){
+            first.observeNativePresences();
+            var p=first.player;var uuid=p.getUUID();
+            p.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(p.getAbilities());p.onUpdateAbilities();
+            helper.assertTrue(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Original class fixture");
+            var state=first.state();
+            var base=HunterClassAccess.role(p);
+            var before=Alpha2NativeMonarchClaimsGameTests.claims(helper);
+            state.Level=state.prevLevel=100;
+            helper.assertTrue(!state.Player&&choose(p,id,true)==0,"Class and level alone cannot grant a Vessel");
+            state.Player=true;state.Level=state.prevLevel=99;
+            helper.assertTrue(choose(p,id,true)==0,"Existing native level requirement remains");
+            state.Level=state.prevLevel=Math.max(100,p.level().getGameRules().getInt(
+                    net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL));
+            JobChangeQuestManager.unlockIfEligible(p.serverLevel(),p,(int)state.Level);
+            helper.assertTrue(JobChangeQuestManager.isUnlocked(p)&&!JobChangeQuestManager.isFinished(p)
+                    &&!JobChangeQuestManager.isSelectionPending(p)&&state.jobadvpoint==0,"Native unlocked quest only");
+            var prior=state.serializeNBT(p.registryAccess()).copy();
+            var finished=state.finished_quests;
+            double level=state.Level,xp=state.Xp,gold=state.golds,points=state.SkillPoints,mana=HunterMana.current(p);
+            helper.assertTrue(choose(p,"shadow",true)==0&&choose(p,"judgment",true)==0,"No reserved routes");
+            p.getPersistentData().putBoolean("slr_command_vessel_selection_authorized",true);
+            helper.assertTrue(choose(p,id,true)==0,"No command-authorized assignment");
+            p.getPersistentData().remove("slr_command_vessel_selection_authorized");
+            var foreign=UUID.randomUUID();
+            try{
+                ledger.claimExisting(key,foreign);
+                helper.assertTrue(choose(p,id,true)==0&&MonarchNativeAccess.holdsClaim(server,foreign,key),
+                        "Prior native holder is retained");
+            }finally{ledger.release(foreign);}
+            helper.assertTrue(choose(p,id,false)==1,"Eligible independent path preview "+id+" jobtimer="+state.jobtimer
+                    +" timer="+state.JobChange_timer+" attempt="+JobChangeQuestManager.activeAttemptId(p));
+            Alpha2NativeMonarchClaimsGameTests.unchanged(helper,p,prior,before,"Denials and preview are read only");
+            try{
+                helper.assertTrue(choose(p,id,true)==1,"Confirm the real native path "+id);
+                JobChangeQuestManager.unlockIfEligible(p.serverLevel(),p,(int)level);
+                helper.assertTrue(VesselRegistry.of(p).orElse(null)==vessel&&MonarchNativeAccess.holdsClaim(server,uuid,key)
+                        &&ledger.count(key)==1&&com.huntersandgates.monarch.NaturalMonarchChoice.independent(p)
+                        &&HunterAdvancements.definition(p).filter(d->d.id().equals(id)).isPresent()
+                        &&!JobChangeQuestManager.isFinished(p)&&!JobChangeQuestManager.isVisible(p)
+                        &&!JobChangeQuestManager.isSelectionPending(p)&&!JobChangeQuestManager.startDungeonRun(p)
+                        &&state.jobadvpoint==0&&finished.equals(state.finished_quests)&&base.equals(HunterClassAccess.role(p))
+                        &&state.Player&&state.Level==level&&state.Xp==xp&&state.golds==gold&&state.SkillPoints==points
+                        &&HunterMana.current(p)==mana&&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
+                        "No Job completion, second attempt, progression replacement or payment for "+id);
+                var snapshot=state.serializeNBT(p.registryAccess()).copy();var claims=Alpha2NativeMonarchClaimsGameTests.claims(helper);
+                for(String path:JOBS)helper.assertTrue(choose(p,path,true)==0,"Claim replay denied");
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,p,snapshot,claims,"One identity only");
+                first.close();
+                try(var second=TestHunters.reopenIdentity(helper,p.getGameProfile())){
+                    second.observeNativePresences();
+                    var live=second.player;var saved=second.state();
+                    helper.assertTrue(live!=p&&uuid.equals(live.getUUID())&&VesselRegistry.of(live).orElse(null)==vessel
+                            &&com.huntersandgates.monarch.NaturalMonarchChoice.independent(live)
+                            &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&ledger.count(key)==1
+                            &&saved.Player&&saved.Level==level&&saved.Xp==xp&&saved.golds==gold&&saved.SkillPoints==points
+                            &&saved.jobadvpoint==0&&finished.equals(saved.finished_quests)
+                            &&!JobChangeQuestManager.isFinished(live)&&choose(live,id,true)==0,
+                            "Native disk login keeps independent lineage without a Job award");
+                    helper.assertTrue(live.hurt(live.damageSources().genericKill(),1_000_000)&&live.isDeadOrDying(),"Native death");
+                    var respawn=second.respawnForLogout();
+                    helper.assertTrue(respawn!=live&&respawn.isAlive()&&respawn.getUUID().equals(uuid)
+                            &&com.huntersandgates.monarch.NaturalMonarchChoice.independent(respawn)
+                            &&VesselRegistry.of(respawn).orElse(null)==vessel&&MonarchNativeAccess.holdsClaim(server,uuid,key)
+                            &&!JobChangeQuestManager.isFinished(respawn)&&JobChangeQuestManager.advancementPoints(respawn)==0
+                            &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&choose(respawn,id,true)==0,
+                            "No synthetic Job, loss or duplicate after native death");
+                    com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA21_INDEPENDENT id={} owner={} claim={} points=0 rejoin=true respawn=true",id,uuid,key);
+                }
+            }finally{ledger.release(uuid);}
+        }
+    }
+
     private static void selection(GameTestHelper helper,String id){
         profile(helper,id);var server=helper.getLevel().getServer();
         var entry=MonarchRoster.byId(id).orElseThrow();var vessel=MonarchNativeAccess.vessel(entry).orElseThrow();
@@ -278,6 +362,9 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         diskRejoin(helper,id,vessel,key);
         helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
                 "The independent disk rejoin releases only its own test claim");
+        independent(helper,id,vessel,key);
+        helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
+                "The independent path restores the prior claim ledger and policy");
         helper.succeed();
     }
 }

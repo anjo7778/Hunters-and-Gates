@@ -157,6 +157,12 @@ public final class Alpha2NativeMonarchClaims {
             boolean enforceLimit,boolean grantEntitlements,Supplier<VesselManager.AssignmentResult> original){
         var entry=lineage(definition);var selection=SELECTING.get();var restore=RESTORING.get();
         if(entry==null||!entry.registered()||definition!=entry.definition())return VesselManager.AssignmentResult.INVALID;
+        if(selection==null&&restore==null&&enforceLimit&&!grantEntitlements
+                &&NaturalMonarchChoice.consume(player,entry.vessel())){
+            var result=original.get();
+            return result==VesselManager.AssignmentResult.SUCCESS&&canonicalOwner(player,entry)
+                    ?result:VesselManager.AssignmentResult.INVALID;
+        }
         if(selection!=null&&restore==null){
             if(selection.owner!=player||selection.lineage!=entry||selection.attempted||!enforceLimit||grantEntitlements
                     ||!ready(player,entry))return VesselManager.AssignmentResult.INVALID;

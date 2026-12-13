@@ -1,7 +1,9 @@
 package com.huntersandgates.mixin;
 
 import com.huntersandgates.families.sans.ranged.JudgmentAwakening;
+import com.huntersandgates.monarch.NaturalMonarchChoice;
 import net.minecraft.server.level.ServerPlayer;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.world.entity.Entity;
 import net.solocraft.util.JobChangeQuestManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,10 +21,18 @@ abstract class JudgmentQuestIsolationMixin {
     private static double hg$questMirror(net.solocraft.network.SololevelingModVariables.PlayerVariables variables,
             com.llamalad7.mixinextras.injector.wrapoperation.Operation<Double> original,Entity actor) {
         // Keep actual unlocked_quests / finished_quests evidence intact.
-        return actor instanceof ServerPlayer p && JudgmentAwakening.registered(p) ? 0 : original.call(variables);
+        return actor instanceof ServerPlayer p && (JudgmentAwakening.registered(p)||NaturalMonarchChoice.independent(p)) ? 0 : original.call(variables);
+    }
+    @Inject(method="isVisible",at=@At("HEAD"),cancellable=true)
+    private static void hg$hideIncompatibleQuest(Entity actor,CallbackInfoReturnable<Boolean> ci){
+        if(actor instanceof ServerPlayer p&&NaturalMonarchChoice.independent(p))ci.setReturnValue(false);
+    }
+    @Inject(method="startDungeonRun",at=@At("HEAD"),cancellable=true)
+    private static void hg$noSecondJob(ServerPlayer player,CallbackInfoReturnable<Boolean> ci){
+        if(NaturalMonarchChoice.independent(player))ci.setReturnValue(false);
     }
     @Inject(method="finish",at=@At("HEAD"),cancellable=true)
     private static void hg$noSyntheticCompletion(Entity actor,CallbackInfo ci) {
-        if (actor instanceof ServerPlayer p && JudgmentAwakening.registered(p)) ci.cancel();
+        if (actor instanceof ServerPlayer p && (JudgmentAwakening.registered(p)||NaturalMonarchChoice.independent(p))) ci.cancel();
     }
 }

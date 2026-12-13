@@ -129,6 +129,8 @@ public final class MonarchVessels {
         var entry = vessel == null ? null : contribution(vessel.id().toString());
         if (entry == null) return original.getAsBoolean();
         var scope = SELECTING.get();
+        if(scope==null&&actor instanceof ServerPlayer player&&vessel==entry.vessel()
+                &&NaturalMonarchChoice.consume(player,vessel))return original.getAsBoolean();
         if (scope == null || scope.attempted || scope.owner != actor || scope.contribution != entry
                 || vessel != entry.vessel() || !ready(scope.owner, entry)) return false;
         scope.attempted = true;

@@ -95,8 +95,52 @@ public final class JudgmentRegistrationServer {
         report.put("victim",key);
         report.put("outcome",progress.events().iterator().next().toString());
     }
+    private static final List<Map<String,Object>> reopenedContacts=new ArrayList<>();
+    private static boolean checkedOriginal;
+    private static int lastHit;
+    private static void reopenedOutcome(ServerPlayer p){
+        int additional=reopenedContacts.size()+1;
+        var history=PowerPolicyServer.judgmentHistory(p);
+        var marks=history.getCompound("karma");
+        var receipt=PowerPolicyServer.judgmentReceipt(p);
+        String key=target.getUUID().toString();
+        require(marks.size()==additional+1 && marks.hasUUID(key) && receipt.equals(marks.getUUID(key))
+                && marks.hasUUID((String)report.get("victim"))&&receipt.equals(marks.getUUID((String)report.get("victim"))),
+                "The original and every new paid hostile must have distinct marks");
+        var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+        var progress=family.evidence().get("judgment_contact");
+        var proof=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
+        if(additional<3){
+            require(progress!=null&&progress.outcomes()==additional+1&&progress.targets().size()==additional+1
+                    &&progress.targets().contains(target.getUUID())&&progress.encounters().size()>=2
+                    &&progress.events().contains(UUID.fromString((String)report.get("outcome")))
+                    &&family.earned()==PowerMastery.BEGINNER&&!history.contains("mastery_1"),
+                    "New paid contacts must add to the saved outcome before promotion");
+        }else{
+            var witness=history.getCompound("mastery_1");
+            require(progress==null&&family.completed().contains("judgment_contact")&&family.earned()==PowerMastery.INTERMEDIATE
+                    &&proof.tier()==com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.INTERMEDIATE
+                    &&witness.size()==1,"Fourth paid outcome must earn the first milestone and its world witness");
+            String event=witness.getAllKeys().iterator().next();
+            require(witness.hasUUID(event)&&receipt.equals(witness.getUUID(event))&&!event.equals(report.get("outcome")),
+                    "The original evaluation must own the distinct finishing event");
+            report.put("earned_milestone",event);
+            report.put("earned_mastery",family.earned().name());
+            report.put("gaster_points",proof.tier().blasterPoints);
+        }
+        require(proof.current(p)&&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.earnedStage(p).isEmpty()
+                &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.returnedStage(p).isEmpty()
+                &&!p.getPersistentData().getCompound("PlayerPersisted").contains("huntersgates:monarch_stage_xp_v1")
+                &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p),"Early mastery grants no Authority, payment or God");
+        reopenedContacts.add(Map.of("age",age,"target",key,"paid",casts.getFirst().paidAmount(),
+                "loss",health-target.getHealth(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after")));
+        report.put("reopened_contacts",reopenedContacts);
+        lastHit=age;
+    }
     private static boolean paidContact(ServerPlayer p){
         if(target==null){
+            if(checkedOriginal&&(age-lastHit<25||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0))
+                return false;
             if(body.controls==null||body.controls.status()!=com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY)return false;
             int slot=-1;
             for(int i=0;i<p.getInventory().getContainerSize();i++){
@@ -136,15 +180,22 @@ public final class JudgmentRegistrationServer {
         }
         if(casts.isEmpty()||target.getHealth()>=health)return false;
         require(casts.size()==1&&target.getLastHurtByMob()==p&&!target.isOnFire(),"Paid contact by this player");
-        verifyProgress(p,target.getUUID());
+        if(checkedOriginal)reopenedOutcome(p);
+        else verifyProgress(p,target.getUUID());
         inventory.forEach((slot,item)->require(net.minecraft.world.item.ItemStack.matches(item,p.getInventory().getItem(slot)),
                 "Original registration items remain in place"));
         report.put("loss",health-target.getHealth());
         watch.close();target.discard();
+        if(checkedOriginal){
+            casts.clear();target=null;
+            if(reopenedContacts.size()<3)return false;
+        }
         return true;
     }
     private static boolean step(MinecraftServer server,Path world)throws Exception{
-        require(++age<=600,"Bounded native evaluation or starter readiness timed out");
+        ++age;
+        if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
+        else require(age<=600,"Bounded native evaluation or starter readiness timed out");
         boolean first=PHASE.equals("first");
         if(age==1){
             var id=UUID.fromString(System.getProperty("huntersgates.judgment.player"));
@@ -217,6 +268,11 @@ public final class JudgmentRegistrationServer {
                 "No Job Change, System, levels, advanced mastery or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
+        if(checkedOriginal){
+            require(!first&&learned.equals(STARTERS),"All original skills remain learned on reopen");
+            if(!paidContact(p))return false;
+            return finish(server);
+        }
         if(age-awakened<45||RangedPlayerSessions.ready(p).isEmpty()||!learned.equals(STARTERS))return false;
         var proof=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
         require(proof.current(p)&&proof.tier()==com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.BEGINNER
@@ -244,6 +300,14 @@ public final class JudgmentRegistrationServer {
                 &&unchanged.equals(PowerProgression.get(p).orElseThrow())&&history.equals(PowerPolicyServer.judgmentHistory(p))
                 &&HunterMana.current(p)==mana,"Private command must show the saved objective without changing progression or resources");
         report.put("objective",body.feedback.stream().filter(line->line.contains("1/4 outcomes")).findFirst().orElseThrow());
+        if(!first){
+            checkedOriginal=true;
+            lastHit=age;
+            return false;
+        }
+        return finish(server);
+    }
+    private static boolean finish(MinecraftServer server) {
         body.close();server.saveEverything(true,true,true);
         net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
         return true;

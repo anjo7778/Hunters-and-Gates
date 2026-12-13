@@ -2118,3 +2118,6 @@ Retained 2030309879 run 49162875197. The native test spent 57 mana on tick 3 aga
 
 
 Alpha 2.1 roadmap section 3.1.7. Standard uses 12 plus 0.65 times the square root of selected Intelligence. Titan applies 2.5 once. Share and budget use the same Judgment-specific curve across assignment, initial and persistent Gaster and Gate beams. No change to legacyMagic or cadence. Added a separate controlled half-output probe at the end of the disposable Advanced adopted process after existing checks. Native validation pending.
+
+
+Retain run 49168812883. Selected 4M INT produced the original 43,926 mana debit and 1,312 incoming event on tick 598. The Advanced combat case then correctly hit its original 600-tick limit before cleanup. Run the independent controlled high-output checks after native death and new body custody on the reopened Advanced lifecycle player. Preserve all original timeouts and prior checks. Add Titan and overlapping repeat checks under their actual separate cooldowns, charges and debits.

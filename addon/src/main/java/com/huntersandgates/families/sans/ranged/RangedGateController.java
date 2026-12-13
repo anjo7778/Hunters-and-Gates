@@ -90,7 +90,7 @@ public final class RangedGateController extends LeasedFamilyController implement
             if(age>=b.fireTick())contacts(e,ray.start(),ray.end(),ray.width(),JudgmentGateLayout.ZONES+b.id(),gate.bone(b),damage);
         }
         if(rods.isEmpty()&&skulls.isEmpty()){discard();return;}
-        entityData.set(SKULLS,new RangedBlasterFrame(age+1L,position(),skulls).encode());
+        entityData.set(SKULLS,new RangedBlasterFrame(age+1L,position(),skulls,gate.geometry().fullSize()).encode());
         entityData.set(BONES,new RangedBoneFrame(age+1L,position(),rods).encode());
         for(var hit:damage.entrySet()){
             if(!active()||!e.paidSource())return;

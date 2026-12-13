@@ -40,7 +40,7 @@ public final class RangedBeamPresentation {
                            double radius,double length,int planes,int tint,float lowV,float highV){
         // Reuse each camera-facing plane's axis for both sections. Clipped
         // beams end within the flare and never extend beyond the paid ray.
-        double flare=mouth*18;
+        double flare=Math.min(mouth*18,Math.max(1.5,radius*3.3));
         double t=Math.min(1,length/flare);
         Point join=a.add(b.sub(a).scale(Math.min(1,flare/Math.max(length,1e-8))));
         var strips=new java.util.ArrayList<EffectMesh.Quad>(planes*2);

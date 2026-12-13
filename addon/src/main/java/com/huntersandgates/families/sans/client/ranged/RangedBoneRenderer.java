@@ -53,7 +53,7 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
                     if(forward.lengthSqr()<.9)continue;
                     var right=forward.cross(Math.abs(forward.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0)).normalize();
                     var up=right.cross(forward).normalize();
-                    double r=n.kind().skullRadius*(.85+.15*Math.min(1,(n.age()+partial)/8.));
+                    double r=n.kind().radius(frame.fullSize())*(.85+.15*Math.min(1,(n.age()+partial)/8.));
                     var center=n.origin().subtract(origin).subtract(forward.scale(.15));
                     var prev=center.add(right.scale(r));
                     for(int i=1;i<=16;i++){

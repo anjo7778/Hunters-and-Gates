@@ -797,6 +797,10 @@ public final class SansRangedClientProof {
         var data=new LinkedHashMap<String,Object>();data.put("actual_source_uuid",body.getUUID().toString());data.put("actual_visual_owner",body.visualOwner().orElseThrow().toString());
         require(frame.nodes().size()==1,"One original paid visual node required");var node=frame.nodes().getFirst();
         require(node.kind().name().equals(titan?"TITAN":"STANDARD")&&node.charge()==(titan?24:8)&&node.beamWidth()==(titan?4:1),"Actual original rendered node must retain its paid type, full charge and beam width");
+        require(frame.fullSize()&&node.kind().scale(true)==(titan?.875f:.35f),
+                "The open arena must show the full-size paid skull");
+        data.put("actual_model_scale",node.kind().scale(frame.fullSize()));
+        data.put("actual_mouth_radius",node.kind().mouthRadius(frame.fullSize()));
         data.put("actual_beam_width",node.beamWidth());
         data.put("actual_phase",phase.name());data.put("actual_frame",frame);data.put("camera",mc.options.getCameraType().name());data.put("native_screen","none");data.put("original_render_admitted",true);return data;
     }

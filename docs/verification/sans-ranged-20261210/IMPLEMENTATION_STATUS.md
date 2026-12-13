@@ -2043,3 +2043,6 @@ Enlarge both skull meshes and their complete animated clearance by 50 percent. P
 
 
 Original d011f6d native failure retained as artifact 16649661807 SHA256 0b17796d45c0350394c0380a01f268a465a6168b73c9e107c217ae393e1bdcb5. Two enlarged Standard heads exceeded a two-block clear passage. Fit the licensed animated envelope with .495 clearance and .995 spacing, 44.4 percent larger than 9d0ef5d with Titan still 2.5x. Preserve every original native stone, payment and repricing check. Keep the fitted jaw beam and unchanged damage area. Native Job Change remains unqualified.
+
+
+User requested a Standard a little larger than the 94bcd09 Titan and a Titan 2.5 times the new Standard. Use .35 and .875 at full size with shared animated clearance and fitted jaw width. Keep the complete compact fit for crowded sites under unchanged work and native space checks. Require full-size paid Standard and Titan in the open client arena. Original Job Change failure artifact 16650316706 retained. No activation, release or earned progression claim.

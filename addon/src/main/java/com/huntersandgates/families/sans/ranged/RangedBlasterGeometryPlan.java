@@ -31,8 +31,16 @@ public final class RangedBlasterGeometryPlan {
          * inside the SAME server terrain envelope. Titan remains2.5x Standard.
          * The asset envelope regression must pass before changing these. */
         public final float modelScale;
+        // Retain the previous measured footprint as the tight-space
+        // alternative. Only the server can select the wider common grid.
+        public float scale(boolean fullSize){
+            return fullSize?(this==STANDARD?.35f:.875f):modelScale;
+        }
+        public double radius(boolean fullSize){
+            return fullSize?1.33*(this==STANDARD?1:RangedDevelopmentLimits.TITAN_VISUAL_SCALE):skullRadius;
+        }
         /** Open jaw spans about twenty model pixels across its two hinges. */
-        public double mouthRadius(){return modelScale*10.0/16.0;}
+        public double mouthRadius(boolean fullSize){return scale(fullSize)*10.0/16.0;}
         Kind(int points,double width,double radius,float modelScale,int charge){this.points=points;beamWidth=width;skullRadius=radius;this.modelScale=modelScale;chargeTicks=charge;}
     }
     public enum Denial { NONE,BAD_CONTEXT,STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED,
@@ -51,13 +59,15 @@ public final class RangedBlasterGeometryPlan {
         private final RangedPreferences.Gaster requested;
         private final RangedPreferences.Formation actualFormation;
         private final List<Node> nodes;
+        private final boolean fullSize;
+        public boolean fullSize(){return fullSize;}
         private final Map<UUID,LivingEntity> originalBodies;
         private Plan(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster requested,
-                     RangedPreferences.Formation formation,List<Node> nodes,Map<UUID,LivingEntity> originalBodies){
+                     RangedPreferences.Formation formation,List<Node> nodes,Map<UUID,LivingEntity> originalBodies,boolean fullSize){
             this.owner=owner;world=(ServerLevel)owner.level();session=PowerCombat.castSession(owner);
             ownerPosition=owner.position();this.observation=observation;
             this.requested=requested;actualFormation=formation;this.nodes=List.copyOf(nodes);
-            this.originalBodies=Map.copyOf(originalBodies);
+            this.originalBodies=Map.copyOf(originalBodies);this.fullSize=fullSize;
         }
         public List<Node> nodes(){return nodes;}
         public RangedPreferences.Gaster requested(){return requested;}
@@ -74,7 +84,7 @@ public final class RangedBlasterGeometryPlan {
         RangedLoadedSpace.Result muzzleStatus(){
             if(owner.level()!=world||!world.getServer().isSameThread())return RangedLoadedSpace.Result.INVALID;
             for(var node:nodes){
-                var result=RangedLoadedSpace.terrain(owner,new AABB(node.origin(),node.origin()).inflate(node.kind().skullRadius));
+                var result=RangedLoadedSpace.terrain(owner,new AABB(node.origin(),node.origin()).inflate(node.kind().radius(fullSize)));
                 if(result!=RangedLoadedSpace.Result.CLEAR)return result;
             }
             return RangedLoadedSpace.Result.CLEAR;
@@ -142,6 +152,15 @@ public final class RangedBlasterGeometryPlan {
     private static boolean retryGeometry(Denial denial){return denial==Denial.NO_CLEAR_MUZZLE||denial==Denial.NODE_OVERLAP||denial==Denial.OBSTRUCTED_TARGET||denial==Denial.OUT_OF_REACH;}
     private static Result prepareFormation(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
             List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement,RangedPreferences.Formation automaticAlternative){
+        // First try a full-size batch. A cramped formation may use the
+        // compact grid only after a fresh complete check at the same cost,
+        // count, type and targeting intent. Never retry a work-budget denial.
+        var large=fit(owner,observation,settings,kinds,nativeReach,assigned,placement,automaticAlternative,true);
+        return retryGeometry(large.denial())
+                ?fit(owner,observation,settings,kinds,nativeReach,assigned,placement,automaticAlternative,false):large;
+    }
+    private static Result fit(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
+            List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement,RangedPreferences.Formation automaticAlternative,boolean fullSize){
         if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||!owner.isAlive()||owner.isRemoved()||settings==null)return denied(Denial.BAD_CONTEXT);
         if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
@@ -164,7 +183,7 @@ public final class RangedBlasterGeometryPlan {
         }
         var formation=settings.formation();
         if(formation==RangedPreferences.Formation.AUTO){
-            formation=automaticAlternative!=null?automaticAlternative:kinds.size()<=(titan?4:8)||owner.position().distanceTo(targets.getFirst().position())>nativeReach-4
+            formation=automaticAlternative!=null?automaticAlternative:kinds.size()<=(fullSize?(titan?1:4):(titan?4:8))||owner.position().distanceTo(targets.getFirst().position())>nativeReach-4
                     ?RangedPreferences.Formation.WING:RangedPreferences.Formation.CIRCLE;
         }
         boolean hallAngle=automaticAlternative==RangedPreferences.Formation.OVERHEAD;
@@ -190,14 +209,14 @@ public final class RangedBlasterGeometryPlan {
                 return denied(Denial.NO_CLEAR_MUZZLE);
             bodies.put(target.id(),body);
             Vec3 center=placement!=null&&placement.pursue()?target.position():owner.position();
-            Vec3 origin=placement!=null&&placement.fixed()!=null?placement.fixed().get(i):origin(owner,center,target,formation,titan,i,kinds.size(),forward,right);
+            Vec3 origin=placement!=null&&placement.fixed()!=null?placement.fixed().get(i):origin(owner,center,target,formation,titan,i,kinds.size(),forward,right,fullSize);
             if(hallAngle&&!hall.contains(origin.x,origin.y,origin.z))
                 return denied(Denial.NO_CLEAR_MUZZLE);
             if(!finite(origin)||owner.getEyePosition().distanceToSqr(origin)>nativeReach*nativeReach)
                 return denied(Denial.OUT_OF_REACH);
             if(placement==null&&(formation==RangedPreferences.Formation.WING||formation==RangedPreferences.Formation.WALL)
                     &&owner.getEyePosition().distanceToSqr(origin)>9)return denied(Denial.NO_CLEAR_MUZZLE);
-            var hull=new AABB(origin,origin).inflate(kind.skullRadius);
+            var hull=new AABB(origin,origin).inflate(kind.radius(fullSize));
             if(hulls.stream().anyMatch(other->other.intersects(hull)))return denied(Denial.NODE_OVERLAP);
             if(!RangedWorldWorkBudget.tryUse(owner,new AABB(owner.getEyePosition(),origin),
                     8+3*(int)Math.ceil(owner.getEyePosition().distanceTo(origin))))return denied(Denial.WORK_BUDGET);
@@ -227,28 +246,29 @@ public final class RangedBlasterGeometryPlan {
             hulls.add(hull);chosen.add(new Node(i,kind,target.id(),origin,aim,ray.end()));
         }
         if(!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
-        return new Result(Denial.NONE,Optional.of(new Plan(owner,observation,settings,formation,chosen,bodies)));
+        return new Result(Denial.NONE,Optional.of(new Plan(owner,observation,settings,formation,chosen,bodies,fullSize)));
     }
     private static Vec3 origin(LivingEntity owner,Vec3 center,RangedCombatObservation.Target target,
-                               RangedPreferences.Formation formation,boolean largeGrid,int index,int total,Vec3 forward,Vec3 right){
+                               RangedPreferences.Formation formation,boolean largeGrid,int index,int total,Vec3 forward,Vec3 right,boolean fullSize){
         // One physical grid for the entire immutable batch. Giving Standard
         // and Titan nodes different row/column systems can overlap a later
         // Standard with an already placed Titan in a Mixed formation.
-        double height=largeGrid?2.8:1.8;
+        double height=largeGrid?(fullSize?3.4:2.8):1.8;
         // Space the enlarged animated skulls on the same grid for a
         // mixed batch. Centre paired ranks to retain the three-block reach.
         // Two Standard heads fit a two-block gap with .005 between
         // their hulls and .0025 clearance on each side when axis aligned.
-        double spacing=largeGrid?2.7:.995;
-        double ring=largeGrid?2.7:2.5;
+        double spacing=fullSize?(largeGrid?6.75:2.7):(largeGrid?2.7:.995);
+        double ring=fullSize?(largeGrid?6.75:3):(largeGrid?2.7:2.5);
         // The collision boxes stay world-aligned as the player turns.
         // At 45 degrees either axis covers only sqrt(1/2) of the gap.
-        double wingGap=largeGrid?3.74:1.50;
+        double wingGap=fullSize?(largeGrid?9.44:3.8):(largeGrid?3.74:1.50);
         double wingDepth=((total-1)/2*.5-index/2)*wingGap;
-        double wingSide=largeGrid&&total>1?wingGap*.5:1.6;
+        double wingSide=total>1&&(largeGrid||fullSize)?wingGap*.5:fullSize&&largeGrid?2.1:1.6;
         Vec3 targetForward=flat(target.position().subtract(owner.position()));
         Vec3 targetRight=new Vec3(-targetForward.z,0,targetForward.x);
-        int columns=Math.min(formation==RangedPreferences.Formation.WALL?(largeGrid?2:5):(largeGrid?4:7),total),row=index/columns,column=index%columns;
+        int limit=formation==RangedPreferences.Formation.WALL?(largeGrid||fullSize?2:5):(largeGrid||fullSize?4:7);
+        int columns=Math.min(limit,total),row=index/columns,column=index%columns;
         double across=(column-(columns-1)*.5)*spacing;
         double angle=2*Math.PI*column/columns;
         return switch(formation){
@@ -257,8 +277,8 @@ public final class RangedBlasterGeometryPlan {
             case WALL -> center.add(forward.scale(1.5)).add(right.scale(across)).add(0,height+row*spacing,0);
             case OVERHEAD -> target.position().add(right.scale(Math.cos(angle)*ring))
                     .add(forward.scale(Math.sin(angle)*ring)).add(0,height+2+row*spacing,0);
-            case CIRCLE,ENCIRCLEMENT -> target.position().add(targetRight.scale(Math.cos(angle)*3))
-                    .add(targetForward.scale(Math.sin(angle)*3)).add(0,height+row*spacing,0);
+            case CIRCLE,ENCIRCLEMENT -> target.position().add(targetRight.scale(Math.cos(angle)*Math.max(3,ring)))
+                    .add(targetForward.scale(Math.sin(angle)*Math.max(3,ring))).add(0,height+row*spacing,0);
             case CROSSFIRE -> target.position().add(targetRight.scale((index%2==0?-1:1)*3))
                     .add(targetForward.scale(((index/2)%3-1)*spacing)).add(0,height+(index/6)*spacing,0);
             case AMBUSH -> target.position().add(targetForward.scale(3)).add(targetRight.scale(across)).add(0,height+row*spacing,0);

@@ -99,6 +99,16 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         h.assertTrue(p.isAlive()&&!p.isRemoved()&&!p.isCreative()&&!p.isSpectator()&&!p.isInvulnerable()&&!p.noPhysics
                         &&!HunterMana.isFree(p)&&p.server.getPlayerList().getPlayer(p.getUUID())==p,
                 "The original vulnerable Survival owner survives without refill or replacement: "+status());
+        if(contextual()){
+            if(age==1){
+                NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,raidObserver);
+                observingImpacts=true;
+            }
+            if(age==1||age<=240&&age%10==0)
+                System.out.println("HG_CHALLENGE_APPROACH "+status()+" max_hp="+p.getMaxHealth()
+                        +" armor="+p.getArmorValue()+" food="+p.getFoodData().getFoodLevel()
+                        +" world_tick="+p.serverLevel().getGameTime()+" fall="+p.fallDistance+" floor="+p.onGround());
+        }
         if(age%200==0)System.out.println("HG_SHARED_GOD_PROGRESS "+status());
         if(phase==0){
             if(contextual()){
@@ -212,7 +222,16 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             row.put("attacker_distance",p.distanceTo(attacker));
             row.put("attacker_visible",p.hasLineOfSight(attacker));
         }
-        System.out.println("HG_CITADEL_IMPACT "+new GsonBuilder().serializeNulls().create().toJson(row));
+        if(contextual()){
+            row.put("phase",phase);row.put("world",p.serverLevel().dimension().location().toString());
+            row.put("position",p.position());row.put("fall",p.fallDistance);row.put("supported",p.onGround());
+            row.put("instance",instance==null?null:instance.id());
+            row.put("direct",source.getDirectEntity()==null?null:BuiltInRegistries.ENTITY_TYPE.getKey(
+                    source.getDirectEntity().getType()).toString());
+            row.put("armor",p.getArmorValue());row.put("maximum",p.getMaxHealth());row.put("mana",HunterMana.current(p));
+            row.put("boss",boss!=null&&boss==attacker);
+        }
+        System.out.println((contextual()?"HG_CHALLENGE_IMPACT ":"HG_CITADEL_IMPACT ")+new GsonBuilder().serializeNulls().create().toJson(row));
     }
     private boolean exitUsed;
     private final Set<UUID> witnessed=new HashSet<>();
@@ -454,7 +473,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         if(receipts.isEmpty()){
             h.assertTrue(HunterMana.current(p)==before,"A refused native input cannot secretly withdraw or supply mana");
             if(observingImpacts&&citadelRefusals++<32)
-                System.out.println("HG_CITADEL_REFUSED actor="+p.getUUID()+" age="+age+" ability="+root+" mana="+before);
+                System.out.println((contextual()?"HG_CHALLENGE_REFUSED actor=":"HG_CITADEL_REFUSED actor=")+p.getUUID()+" age="+age+" ability="+root+" mana="+before);
             return;
         }
         h.assertTrue(receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())

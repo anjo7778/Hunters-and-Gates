@@ -242,6 +242,37 @@ def admission_console(console: str,expected: dict) -> dict:
 CHALLENGE='huntersgates:alpha21_iron_body_contextual_solo'
 
 
+def contextual_investment(console,actor,points):
+    """The optional controller can spend only the actual final native bank."""
+    marker='HG_AUTHORITY_INVESTMENT '
+    rows=[json.loads(line.split(marker,1)[1]) for line in console.splitlines() if marker in line]
+    require(0<len(rows)<=128 and finite(points) and 180<points<=1000 and int(points)==points,
+            'Expected original final bank and bounded panel actions')
+    tick=-1
+    vitality=strength=None
+    spent=0
+    for row in rows:
+        require(isinstance(row,dict) and row.get('actor')==actor and type(row.get('tick')) is int
+                and row['tick']>tick and type(row.get('button')) is int and type(row.get('amount')) is int
+                and all(finite(row.get(k)) and row[k]>=0 for k in
+                        ('before','after','strength_before','strength_after','vitality_before','vitality_after')),
+                'Malformed or repeated native stat input')
+        amount=10 if points>=10 else 1
+        bolster=spent<180
+        require(row['amount']==amount and row['button']==(3 if bolster else 0)
+                and points==row['before'] and points-amount==row['after']
+                and (strength is None or (row['strength_before']==strength and row['vitality_before']==vitality))
+                and row['strength_after']==row['strength_before']+(0 if bolster else amount)
+                and row['vitality_after']==row['vitality_before']+(amount if bolster else 0),
+                'Native return stat allocation mismatch')
+        tick=row['tick']
+        strength,vitality=row['strength_after'],row['vitality_after']
+        spent+=amount
+        points-=amount
+    require(points==0,'Unspent balance or missing native input')
+    return dict(vitality=180,strength=spent-180,actions=len(rows))
+
+
 def contextual_receipt(donor: dict, console: str) -> dict:
     marker='HG_ALPHA21_CONTEXTUAL_ADMISSION '
     lines=[line.split(marker,1)[1] for line in console.splitlines() if marker in line]
@@ -520,6 +551,9 @@ def main() -> int:
         record['original_journey']=evidence(world,args.identity,record['original_profile'],
                                               challenge_console=original_console if args.contextual_solo else None)
         record['authority_stage_banks']=stage_banks(world,record['original_journey']['journey'],original_console)
+        if args.contextual_solo:
+            record['investment']=contextual_investment(original_console,record['original_journey']['journey']['actor'],
+                                                         record['authority_stage_banks'][-1]['points'])
         record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])
         record['saved_policy']=original.observe_saved(world,original.PHASES[1])
         require(original.git('rev-parse','HEAD')==source and not original.git('status','--porcelain','--untracked-files=all')

@@ -62,6 +62,28 @@ def s_admission(actor,identity='frost'):
 
 
 class SharedMonarchEvidenceChecks(unittest.TestCase):
+    def test_contextual_panel_consumes_only_original_divine_bank(self):
+        actor=str(uuid.uuid4())
+        rows=[]
+        points,strength,vitality=364,248,198
+        while points:
+            amount=10 if points>=10 else 1
+            guard=len(rows)<18
+            rows.append(dict(actor=actor,tick=6891+len(rows),amount=amount,button=3 if guard else 0,
+                             before=points,after=points-amount,strength_before=strength,vitality_before=vitality,
+                             strength_after=strength+(0 if guard else amount),vitality_after=vitality+(amount if guard else 0)))
+            points,strength,vitality=points-amount,rows[-1]['strength_after'],rows[-1]['vitality_after']
+        def observe(items):
+            return runner.contextual_investment('\n'.join('HG_AUTHORITY_INVESTMENT '+json.dumps(r) for r in items),actor,364)
+        self.assertEqual(observe(rows),dict(vitality=180,strength=184,actions=40))
+        for change in (dict(actor=str(uuid.uuid4())),dict(amount=True),dict(strength_before=300,strength_after=310),
+                       dict(vitality_after=500),dict(after=0),dict(button=3),dict(tick=6891)):
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                observe(rows[:18]+[dict(rows[18],**change)]+rows[19:])
+        for invalid in (rows[1:],rows[:-1],rows+[rows[-1]],[]):
+            with self.assertRaises(ValueError):
+                observe(invalid)
+
     def test_challenge_requires_one_matching_refusal_and_distinct_registration(self):
         gate=str(uuid.uuid4())
         actor=str(uuid.uuid4())

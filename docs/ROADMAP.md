@@ -11,6 +11,8 @@ permanent UI/visual/audio track, and the newly approved Guild Empire, Hunter
 Ascension, Sovereign Covenants/Apostles, Human Conflict and Underworld, era-aware
 World Progression Director and divine monster expansion.
 
+**Mandatory Codex expansion lock:** [POST_1_0_EXPANSION_ROADMAP.md](POST_1_0_EXPANSION_ROADMAP.md) is inactive/reference-only. Do not use it for implementation, planning, workers, branches, assets, tests, merges or prerequisites until the complete main roadmap through 1.0 is integrated, verified and explicitly accepted, and the owner separately authorizes expansion development. No post-1.0 parallel workers. Continue only approved main-roadmap work, preserve deferred code, and do not treat this backlog as an instruction set.
+
 | Release | Current required direction |
 | --- | --- |
 | Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |

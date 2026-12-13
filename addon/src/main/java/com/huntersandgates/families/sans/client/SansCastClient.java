@@ -17,7 +17,12 @@ import net.neoforged.neoforge.client.event.*;
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class SansCastClient {
     private static final boolean AUDIT=Boolean.getBoolean("huntersgates.clientSmoke")||Boolean.getBoolean("huntersgates.sansRangedClient");
-    private record Active(long generation,String source,SansCastGesture gesture,long began,int bodyTick){}
+    private static long clientTicks;
+    private record Active(long generation,String source,SansCastGesture gesture,long began,int bodyTick,long clientTick){
+        long age(LivingEntity actor){
+            return gesture.presentationAge(actor.level().getGameTime()-began,(long)actor.tickCount-bodyTick,clientTicks-clientTick);
+        }
+    }
     private record Prepared(long generation,long frame,float x,float y,float z,boolean otherPartsUntouched,float finalX,float finalY,float finalZ){}
     public record Draw(long generation,String source,SansCastGesture gesture,String renderer,long frame,float elapsed,
                        float armX,float armY,float armZ,boolean otherPartsUntouched,float[] hand,float[] root,float[] thigh){}
@@ -46,7 +51,7 @@ public final class SansCastClient {
         if(previous!=null)clear(actor,previous);
         if(ACTIVE.size()>=256)return;
         var gesture=SansCastGesture.values()[hint.gesture()];
-        ACTIVE.put(actor,new Active(hint.generation(),hint.source(),gesture,mc.level.getGameTime(),actor.tickCount));
+        ACTIVE.put(actor,new Active(hint.generation(),hint.source(),gesture,mc.level.getGameTime(),actor.tickCount,clientTicks));
         if(gesture.ranged()&&SansEpicFightClient.isPatchedRendering(actor))SansEpicFightClient.playRanged(actor,gesture);
     }
     private static void resetWorld(net.minecraft.client.multiplayer.ClientLevel current){
@@ -56,25 +61,24 @@ public final class SansCastClient {
     private static void clear(LivingEntity actor,Active active){
         if(ACTIVE.get(actor)!=active)return;
         if(AUDIT&&auditStops++<64)
-            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_CASTER_CLIENT_STOP generation={} source={} actor={} tick={} began={} duration={} frame={} swinging={} hurtTicks={} usingItem={} lastDraw={}",
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_CASTER_CLIENT_STOP generation={} source={} actor={} tick={} began={} duration={} frame={} swinging={} hurtTicks={} usingItem={} bodyAge={} clientAge={} lastDraw={}",
                     active.generation(),active.source(),actor.getUUID(),actor.level().getGameTime(),active.began(),active.gesture().durationTicks(),frame,
-                    actor.swinging,actor.hurtTime,actor.isUsingItem(),DRAWN.get(actor.getUUID()));
+                    actor.swinging,actor.hurtTime,actor.isUsingItem(),(long)actor.tickCount-active.bodyTick(),clientTicks-active.clientTick(),DRAWN.get(actor.getUUID()));
         SansEpicFightClient.stop(actor,active.gesture());ACTIVE.remove(actor);PREPARED.remove(actor);
     }
     private static void tick(ClientTickEvent.Post event){
         var mc=Minecraft.getInstance();if(world!=mc.level)resetWorld(mc.level);
         if(mc.level==null)return;
+        if(!mc.isPaused())clientTicks++;
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             var actor=entry.getKey();if(actor==null)continue;
             var cue=entry.getValue();
-            long age=mc.level.getGameTime()-cue.began();
-            int bodyAge=actor.tickCount-cue.bodyTick();
-            if(actor.level()!=mc.level||SansCastMotions.busy(actor)||age>=cue.gesture().durationTicks()
-                    ||cue.gesture().ranged()&&(age<0||bodyAge<0||bodyAge>=cue.gesture().durationTicks()))clear(actor,cue);
+            if(actor.level()!=mc.level||SansCastMotions.busy(actor)
+                    ||cue.age(actor)>=cue.gesture().durationTicks())clear(actor,cue);
         }
     }
     private static void beginFrame(RenderLevelStageEvent event){if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){frame++;PREPARED.clear();}}
-    private static float elapsed(LivingEntity actor,Active active,float partial){return actor.level().getGameTime()-active.began()+Math.max(0,Math.min(1,partial));}
+    private static float elapsed(LivingEntity actor,Active active,float partial){return active.age(actor)+Math.max(0,Math.min(1,partial));}
     private static float[] otherParts(HumanoidModel<?> model){return new float[]{model.leftArm.xRot,model.leftArm.yRot,model.leftArm.zRot,
             model.head.xRot,model.head.yRot,model.head.zRot,model.body.xRot,model.body.yRot,model.body.zRot,
             model.leftLeg.xRot,model.leftLeg.yRot,model.leftLeg.zRot,model.rightLeg.xRot,model.rightLeg.yRot,model.rightLeg.zRot};}

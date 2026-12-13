@@ -2097,3 +2097,6 @@ ca8750619 retained the exact server mana maximum on the Association client throu
 
 
 Retain e5faa3f6e, where the unarmed payment was 57 and the native zombie moved off the original line with health still 20 at the 70-tick deadline. The player test now watches actual relative motion and line of sight before committing a single paid volley. Keep all native trajectory frames, the original spawn and AI, the same total deadline from spawn, real HP loss, Karma, cooldown and mastery assertions. No cast retry, hitbox change, forced motion or artificial outcome.
+
+
+The e5faa3f6e Standard client received Gaster at world time 1433 then stopped at 1432 without an Epic Fight draw. Track the ranged gesture against the original body and expire it independently on client ticks. Preserve the ten-tick aiming duration, world teardown, native interruption, foreign animation protection, and two distinct drawn hand matrices. No effect on payment, server duration, leveling, other gestures or gameplay timing. The regression covers backward and forward time sync and stopped or reset bodies.

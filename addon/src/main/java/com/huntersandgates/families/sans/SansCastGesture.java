@@ -18,6 +18,14 @@ public enum SansCastGesture {
     SansCastGesture(int ticks){this.ticks=ticks;}
     public int durationTicks(){return ticks;}
     public float seconds(){return ticks/20f;}
+    /** A world-time sync can jump either way during a paid gesture. The native
+     * arm animation advances with this body. Client ticks independently bound
+     * the lifetime if that body stops ticking. No combat clock reads this. */
+    public long presentationAge(long worldAge,long bodyAge,long clientAge){
+        if(!ranged())return worldAge;
+        if(bodyAge<0||clientAge<0||clientAge>=ticks)return ticks;
+        return bodyAge;
+    }
     public Set<String> animatedJoints(){return this==NONE?Set.of():Set.of("Shoulder_R","Arm_R","Hand_R");}
     public List<Key> keyframes(String joint){
         if(!animatedJoints().contains(joint))return List.of();

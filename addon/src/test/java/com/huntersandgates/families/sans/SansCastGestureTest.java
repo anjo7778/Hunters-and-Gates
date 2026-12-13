@@ -5,6 +5,16 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class SansCastGestureTest {
+    @Test void rangedPlaybackSurvivesTimeSyncWithoutReplayingOrExtending(){
+        var aim=SansCastGesture.AIM;
+        assertEquals(1,aim.presentationAge(-1,1,1));
+        assertEquals(4,aim.presentationAge(200,4,4));
+        assertEquals(9,aim.presentationAge(0,9,9));
+        assertEquals(10,aim.presentationAge(0,0,10));
+        assertEquals(10,aim.presentationAge(0,-1,2));
+        assertEquals(10,aim.presentationAge(0,10,9));
+        assertEquals(7,SansCastGesture.FLICK.presentationAge(7,3,4));
+    }
     @Test void distinctRangedClipsPreserveLegacyIdsAndNeverMoveTheRoot(){
         assertEquals(0,SansCastGesture.NONE.ordinal());
         assertEquals(1,SansCastGesture.FLICK.ordinal());

@@ -2037,3 +2037,6 @@ At 4476051 the scripted actor blinked past the first gate at tick 1940 seven tic
 
 
 babe29e retained Job artifact 16648168011 SHA256 7cd2c55bbffc4524b573c5a301d4ebcf8d85f326191b81ea4bf8e1f0b6f7917c. At tick 1932 the player left cover with 51 HP. Fifteen arrow observations during recovery. Prefer cover from the nearest currently visible bow for legal footwork and Shortcut requests. Separately the Standard paid arm on 6e2c24f stopped at client age five despite a ten tick clip. Separate natural ranged completion from interruption. Keep the same ten ticks or less from receipt with independent body and level clocks. Preserve immediate cancellation on invalid leases, busy actors or explicit replacement. No attack, payment or proof threshold change.
+
+
+Enlarge both skull meshes and their complete animated clearance by 50 percent. Preserve the 2.5x Titan ratio, original licensed assets, real beam widths, charge time and hit checks. Start the charge and luminous jet at the jaw and keep the full damage field visible on Low. Separate wing ranks for diagonal views. Original asset hashes and conservative animated clearance controls passed. Native Job Change remains unqualified (9d0ef5d artifact 16648712261).

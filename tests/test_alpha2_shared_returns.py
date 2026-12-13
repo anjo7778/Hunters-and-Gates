@@ -18,8 +18,8 @@ def field(kind, name, payload):
     return struct.pack(">BH", kind, len(key)) + key + payload
 
 
-def player():
-    stats = b"".join(field(6, key, struct.pack(">d", 1.5)) for key in
+def player(*, settled=False):
+    stats = b"".join(field(6, key, struct.pack(">d", (150 if key == "Level" else 310) if settled and key in ("Level", "SkillPoints") else 1.5)) for key in
                      ("Xp", "Level", "SkillPoints", "Strength", "MP", "golds"))
     attachment = field(10, "sololeveling:player_variables", stats + b"\0")
     raw = (field(11, "UUID", struct.pack(">I", 4) + uuid.UUID(int=1).bytes)
@@ -61,6 +61,33 @@ class DiagnosticTests(unittest.TestCase):
             self.assertTrue(result["diagnostic_only"])
             self.assertEqual(result["host_status"], "failed")
             self.assertEqual(result["returns"][0]["Xp"], 1.5)
+
+    def test_bank_inspection_requires_the_host_console_and_stays_diagnostic(self):
+        saved = player(settled=True)
+        (self.root / "discovery-player.original.nbt").write_bytes(saved)
+        self.stage["player_sha256"] = hashlib.sha256(saved).hexdigest()
+        self.observe()
+        console = self.run_dir / "console.original.log"
+        host = self.run_dir / "result.json"
+        with self.assertRaisesRegex(ValueError, "Missing or linked native console"):
+            reader.inspect(self.run_dir, banks=True)
+        def attach(raw):
+            console.write_bytes(raw)
+            doc = json.loads(host.read_bytes())
+            doc["console_sha256"] = hashlib.sha256(raw).hexdigest()
+            host.write_text(json.dumps(doc))
+        attach(b"native output\n")
+        result = reader.inspect(self.run_dir, banks=True)
+        self.assertTrue(result["diagnostic_only"])
+        self.assertEqual(result["journey_status"], "failed")
+        self.assertEqual(result["settled_banks"], [
+            dict(kind="DISCOVERY", level=150, xp=1.5, points=310, award=0)])
+        console.write_bytes(b"other log\n")
+        with self.assertRaisesRegex(ValueError, "Changed native console"):
+            reader.inspect(self.run_dir, banks=True)
+        attach(b"HG_AUTHORITY_SETTLED_BANK PARTIAL " + b"a"*64 + b"\n")
+        with self.assertRaisesRegex(ValueError, "post-level native checkpoint"):
+            reader.inspect(self.run_dir, banks=True)
 
     def test_reject_changed_world(self):
         (self.root / "discovery-world.original.nbt").write_bytes(b"changed")

@@ -4,6 +4,7 @@ An emitted summary never authorizes a stage or resumes a world. The host
 runner and its original native observations remain the acceptance owners.
 """
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -11,7 +12,7 @@ import re
 import struct
 import uuid
 
-from run_alpha2_shared_monarch import IDENTITIES, KINDS, original_file, original_uuid, require
+from run_alpha2_shared_monarch import IDENTITIES, KINDS, original_file, original_uuid, require, stage_banks
 from verify_native_parking_commission import digest, read_nbt, tag
 
 
@@ -29,7 +30,7 @@ def player_values(path, actor):
     return values
 
 
-def inspect(run):
+def inspect(run, *, banks=False):
     result = run / 'result.json'
     require(original_file(result, 1024 * 1024), 'Missing or linked host result')
     host = json.loads(result.read_bytes())
@@ -72,12 +73,25 @@ def inspect(run):
                     'Missing, changed or linked ' + source + ' record')
         output.append({'kind': kind, 'player_sha256': stage['player_sha256'], 'world_sha256': stage['world_sha256'],
                        **player_values(root / (kind.lower() + '-player.original.nbt'), actor)})
-    return {'diagnostic_only': True, 'source': host['source_commit'], 'tree': host['source_tree'],
+    result = {'diagnostic_only': True, 'source': host['source_commit'], 'tree': host['source_tree'],
             'host_status': host['status'], 'journey_status': row['status'], 'identity': identity,
             'host_sha256': digest(result), 'journey_sha256': digest(journey), 'actor': actor, 'returns': output}
+
+    if banks:
+        # Verify the original host digest even on a failed run. Never use
+        # previously exported summaries to establish a post-level balance.
+        console = run / 'console.original.log'
+        require(original_file(console, 64 * 1024 * 1024), 'Missing or linked native console')
+        raw = console.read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == host['console_sha256'], 'Changed native console')
+        result['console_sha256'] = host['console_sha256']
+        result['settled_banks'] = stage_banks(run / 'runtime', row, raw.decode('utf-8', 'strict'))
+    return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run', type=Path, help='Retained directory containing result.json and runtime/')
-    print(json.dumps(inspect(parser.parse_args().run.absolute()), indent=2, allow_nan=False))
+    parser.add_argument('--banks', action='store_true', help='Require original console and post-level native files')
+    args = parser.parse_args()
+    print(json.dumps(inspect(args.run.absolute(), banks=args.banks), indent=2, allow_nan=False))

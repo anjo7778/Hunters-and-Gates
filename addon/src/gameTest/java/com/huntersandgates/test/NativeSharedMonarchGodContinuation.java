@@ -176,6 +176,127 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         if(required.contains(Route.FROST_GUARDIAN)&&!positive(Route.FROST_GUARDIAN)){cast("monarch_frost_domain");return false;}
         write(probe.assertQualified(required));return true;
     }
+    // Diagnostic S expedition only. Use a separate traversal object so
+    // the original GOD phase, payments, ward checks and limits start clean.
+    private static final ResourceLocation CITADEL=ResourceLocation.parse("slrdungeons:corrupted_celestial_citadel");
+    private double initialLevel,initialXp,initialPoints,observedXp;
+    private int raidHits;
+    private boolean exitUsed;
+    private final Set<UUID> witnessed=new HashSet<>();
+
+    private void sample(String step){
+        var state=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        if(age==1){initialLevel=state.Level;initialXp=state.Xp;initialPoints=state.SkillPoints;}
+        double gain=8*(state.Level*state.Level-initialLevel*initialLevel)+state.Xp-initialXp;
+        h.assertTrue(Double.isFinite(gain)&&state.Level>=initialLevel&&state.Level==Math.rint(state.Level)
+                        &&state.Xp>=0&&state.SkillPoints==initialPoints+3*(state.Level-initialLevel)
+                        &&gain>=observedXp-1e-6,"Original Citadel native XP and unspent point conservation");
+        if(step!=null||Math.abs(gain-observedXp)>1e-6||age%200==0){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("actor",p.getStringUUID());row.put("identity",identity);row.put("age",age);
+            row.put("step",step==null?"observed":step);row.put("gate",gate==null?null:gate.getStringUUID());
+            row.put("instance",instance==null?null:instance.id());row.put("health",p.getHealth());
+            row.put("mana",HunterMana.current(p));row.put("level",state.Level);row.put("xp",state.Xp);
+            row.put("points",state.SkillPoints);row.put("cumulative_native_xp_delta",gain);
+            row.put("observed_targets",witnessed.size());row.put("actual_contacts",raidHits);
+            row.put("route",walkingStatus);row.put("walk_inputs",walkingInputs);
+            System.out.println("HG_ALPHA21_CITADEL "+new GsonBuilder().serializeNulls().create().toJson(row));
+        }
+        observedXp=gain;
+    }
+    boolean tickCitadel(){
+        h.assertTrue(!closed&&++age<=18000&&parent.current(p)&&NativeGodQualification.earned(p)
+                        &&identity.equals("iron_body")&&p.isAlive()&&!p.isRemoved()
+                        &&p.server.getPlayerList().getPlayer(p.getUUID())==p,
+                "Same living Divine owner throughout the bounded actual Citadel run");
+        sample(age==1?"before":null);
+        if(phase==0){
+            var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
+            h.assertTrue(home.getEntitiesOfClass(DatapackGateEntity.class,area).isEmpty()
+                    &&GateOpener.openAt(home,site,0,CITADEL,DungeonRank.S),"Open shipped S Citadel");
+            var gates=home.getEntitiesOfClass(DatapackGateEntity.class,area);
+            h.assertTrue(gates.size()==1,"Exactly one original Citadel gate");gate=gates.getFirst();
+            gate.mobInteract(p,InteractionHand.MAIN_HAND);
+            var admission=GateEntryManager.buildSnapshot(p,gate,"");
+            h.assertTrue(DungeonExpansionCompatibility.gateRank(gate)==6&&admission.getBoolean("soloAllowed")
+                            &&admission.getBoolean("soloPowerRequirement"),
+                    "Original S admission must succeed after Divine without a bypass: "+admission);
+            GateEntryManager.handleAction(p,gate.getStringUUID(),"solo");
+            h.assertTrue(p.getPersistentData().hasUUID("hs_active_gate")
+                            &&gate.getUUID().equals(p.getPersistentData().getUUID("hs_active_gate")),
+                    "Same participant owns this Society admission");
+            next();return false;
+        }
+        if(phase==1){
+            h.assertTrue(age-phaseAt<1800,"Citadel must generate through actual native entry");
+            if(p.serverLevel()==home||p.isChangingDimension()||!DatapackDungeonGateHandler.isGenerated(gate))return false;
+            dungeon=p.serverLevel();
+            String id=p.getPersistentData().getString("slr_dungeon_instance");if(id.isBlank())return false;
+            instance=DungeonInstanceSavedData.get(p.server).getInstance(UUID.fromString(id)).orElseThrow();
+            h.assertTrue(instance.dungeonId().equals(CITADEL)&&instance.dimension().equals(dungeon.dimension())
+                            &&!instance.completed()&&instance.participants().equals(Set.of(p.getUUID()))
+                            &&id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
+                            &&instance.rooms().size()>=9&&instance.rooms().size()<=12,
+                    "Actual pinned Citadel instance, original room count and solo participant");
+            for(var placed:instance.rooms())walkingRegions.add(new Walking.Region(bounds(placed.bounds()),false));
+            for(var c:instance.carvedConnections())walkingRegions.add(new Walking.Region(bounds(c),true));
+            h.assertTrue(walkingRegions.size()<=256&&instance.encounters().size()<=128,"Bounded Citadel geometry");
+            sample("entered");next();return false;
+        }
+        if(p.isChangingDimension())return false;
+        if(p.serverLevel()==home){
+            h.assertTrue(exitUsed&&instance.completed()&&raidHits>0&&!paidInputs.isEmpty()&&walkingInputs>0,
+                    "A real Citadel clear, paid combat, walking and portal interaction precede return");
+            if(phase==2){next();return false;}
+            if(age-phaseAt<20)return false;
+            h.assertTrue(observedXp>0&&!p.getPersistentData().hasUUID("hs_active_gate"),
+                    "Observed native XP gain and real participant release required after return");
+            sample("returned");return true;
+        }
+        h.assertTrue(phase==2&&p.serverLevel()==dungeon,"Original Citadel dimension only");
+        if(instance.completed()){
+            var exits=dungeon.getEntitiesOfClass(net.solocraft.entity.Portal12Entity.class,
+                    p.getBoundingBox().inflate(64),e->e.isAlive()&&!e.isRemoved());
+            h.assertTrue(exits.size()<=1,"Unambiguous physical exit");if(exits.isEmpty())return false;
+            var exit=exits.getFirst();
+            if(!p.canInteractWithEntity(exit,0)||!p.hasLineOfSight(exit))walk(exit.position(),exit);
+            else if(!exitUsed){face(exit.getEyePosition());exit.mobInteract(p,InteractionHand.MAIN_HAND);exitUsed=true;}
+            return false;
+        }
+        net.minecraft.world.entity.Mob nearest=null;
+        for(var candidate:instance.encounters())for(var id:candidate.trackedMobs()){
+            if(!(dungeon.getEntity(id) instanceof net.minecraft.world.entity.Mob body)||!body.isAlive()||body.isRemoved())continue;
+            h.assertTrue(instance.id().toString().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.INSTANCE_TAG))
+                            &&body.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                            &&!body.isNoAi()&&!body.noPhysics,"Only actual active original Citadel enemies");
+            witnessed.add(id);h.assertTrue(witnessed.size()<=256,"Bounded combat inventory");
+            if(nearest==null||p.distanceToSqr(body)<p.distanceToSqr(nearest))nearest=body;
+        }
+        if(nearest!=null){
+            face(nearest.getEyePosition());
+            if(!p.hasLineOfSight(nearest)||!p.canInteractWithEntity(nearest,0)){walk(nearest.position(),nearest);return false;}
+            route.clear();
+            if(!PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot))cast(manifestationRoot);
+            if(age-lastMelee>=20&&p.getAttackStrengthScale(0)>=.99f&&nearest.invulnerableTime<=10){
+                float before=nearest.getHealth();p.attack(nearest);lastMelee=age;
+                if(nearest.getHealth()<before)raidHits++;
+            }
+            return false;
+        }
+        var nextEncounter=instance.encounters().stream().filter(e->!e.completed()&&!e.markers().isEmpty())
+                .min(Comparator.comparing((DungeonInstanceSavedData.EncounterState e)->e.boss())
+                        .thenComparingDouble(e->p.distanceToSqr(Vec3.atBottomCenterOf(e.markers().getFirst().position()))))
+                .orElse(null);
+        if(nextEncounter==null)return false;
+        if(nextEncounter!=encounter){
+            encounter=nextEncounter;route.clear();
+            room=instance.rooms().stream().filter(r->r.bounds().contains(encounter.markers().getFirst().position()))
+                    .findFirst().orElseThrow();
+            lairRegion=instance.rooms().indexOf(room);
+        }
+        walk(Vec3.atBottomCenterOf(encounter.markers().getFirst().position()),null);
+        return false;
+    }
     private void open(){
         var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
         h.assertTrue(home.getEntitiesOfClass(DatapackGateEntity.class,area).isEmpty()
@@ -302,7 +423,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             var current=walkingRegions.get(rooms.getFirst()).bounds();
             var next=rooms.size()>1?walkingRegions.get(rooms.get(1)).bounds():current;
             Predicate<Walking.Point> allowed=at->current.contains(at)||next.contains(at);
-            var activation=encounter.triggerBounds().map(NativeSharedMonarchGodContinuation::bounds).orElse(bounds(room.bounds()));
+            var activation=target!=null?current:encounter.triggerBounds()
+                    .map(NativeSharedMonarchGodContinuation::bounds).orElse(bounds(room.bounds()));
             Predicate<Walking.Point> goal=rooms.size()>1?next::contains
                     :target==null?activation::contains:at->walkingReach(at,target);
             ToDoubleFunction<Walking.Point> distance=rooms.size()>1?next::horizontalDistance

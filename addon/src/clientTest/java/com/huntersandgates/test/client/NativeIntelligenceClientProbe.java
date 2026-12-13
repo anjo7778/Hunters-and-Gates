@@ -48,6 +48,9 @@ public final class NativeIntelligenceClientProbe {
     private static final int OBSERVATION_TICKS = 45;
     private static final int PRESET_FRAME_SAMPLES = 20;
     private static volatile UUID observerId, constructId;
+    // Keep only the original test instance for identity/removal diagnostics.
+    // Lookup by UUID alone cannot distinguish removal from a replacement.
+    private static CaveSpider originalObserver;
     private static volatile Vec3 start, side;
     private static volatile boolean active, screenshotCaptured;
     private static volatile String failure;
@@ -167,6 +170,7 @@ public final class NativeIntelligenceClientProbe {
             require(!observer.isNoAi() && !observer.isNoGravity() && level.addFreshEntity(observer),
                     "The evidence creature must join with its ordinary native movement owner");
             observer.setTarget(player);
+            originalObserver = observer;
             observerId = observer.getUUID(); spawnedAt = now(player);
             var record = new LinkedHashMap<>(serverEvidence);
             record.put("observer_uuid", observerId.toString());
@@ -576,7 +580,7 @@ public final class NativeIntelligenceClientProbe {
                         && Boolean.TRUE.equals(serverEvidence.get("frame_sweep_settings_restored")),
                 "Actual native combat, its rendered frame and the restored preset sweep must finish before cleanup");
         CaveSpider observer = observer(player);
-        observer.discard(); PowerCombat.clear(player);
+        observer.discard(); originalObserver = null; PowerCombat.clear(player);
         require(com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString().equals(previousNativeClass)
                 &&com.huntersandgates.classes.HunterAdvancements.definition(player).filter(job->job.id().equals(previousNativeJob)).isPresent()
                 &&!player.hasData(PowerProfiles.FAMILY),"Cognition scene preserves its exact pre-existing native class, job and claim without family reassignment");
@@ -679,8 +683,28 @@ public final class NativeIntelligenceClientProbe {
     }
     private static CaveSpider observer(ServerPlayer player) {
         Entity entity = observerId == null ? null : player.serverLevel().getEntity(observerId);
-        require(entity instanceof CaveSpider && entity.isAlive() && !entity.isRemoved(),
-                "The actual native intelligence observer disappeared or died");
+        if (!(entity instanceof CaveSpider) || entity != originalObserver || !entity.isAlive() || entity.isRemoved()) {
+            var original = originalObserver;
+            var record = new LinkedHashMap<>(serverEvidence);
+            var lost = new LinkedHashMap<String,Object>();
+            lost.put("tick", now(player)); lost.put("spawned_at", spawnedAt);
+            lost.put("cast_at", castAt); lost.put("lookup_present", entity != null);
+            lost.put("same_instance", entity != null && entity == original);
+            lost.put("caster_world", player.level().dimension().location().toString());
+            if (original != null) {
+                lost.put("observer_world", original.level().dimension().location().toString());
+                lost.put("body_ticks", original.tickCount);
+                lost.put("last_position", point(original.position()));
+                lost.put("alive", original.isAlive()); lost.put("health", original.getHealth());
+                lost.put("removed", original.isRemoved());
+                lost.put("removal_reason", String.valueOf(original.getRemovalReason()));
+                var damage = original.getLastDamageSource();
+                if (damage != null) lost.put("last_damage", damage.getMsgId());
+            }
+            record.put("original_body_loss", Map.copyOf(lost));
+            serverEvidence = Map.copyOf(record);
+            throw new IllegalStateException("The actual native intelligence observer disappeared or died: " + lost);
+        }
         return (CaveSpider) entity;
     }
     private static Entity clientEntity(UUID id) {

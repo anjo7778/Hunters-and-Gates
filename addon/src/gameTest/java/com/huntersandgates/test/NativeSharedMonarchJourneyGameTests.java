@@ -155,7 +155,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         final List<MonarchAuthorityJourney> returned=new ArrayList<>();final List<Map<String,Object>> snapshots=new ArrayList<>();
         final Map<String,Object> ordinarySAdmission=new LinkedHashMap<>();
         final Set<String> historicalResearch;final long startNanos=System.nanoTime();
-        Kind kind=Kind.DISCOVERY,observedAdmissionCooldownKind;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god;
+        Kind kind=Kind.DISCOVERY,observedAdmissionCooldownKind;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god,citadel;
         int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed,failureEvidenceAttempted,initialDiscoveryCohortChecked;
         final List<Map<String,Object>> firstCombatObservations=new ArrayList<>();
         final Deque<Map<String,Object>> recentCombatObservations=new ArrayDeque<>();
@@ -282,7 +282,19 @@ public final class NativeSharedMonarchJourneyGameTests {
             }
             if(phase==3){
                 if(!investReturnedBank())return false;
+                // Optional additional work on this exact actor. It cannot
+                // complete the case, replace GOD or change the case limits.
+                if(!citadelMeasured && "iron_body".equals(identity)
+                        &&"1".equals(System.getenv("HG_ALPHA21_MEASURE_CITADEL"))){
+                    citadel=new NativeSharedMonarchGodContinuation(h,p);
+                    phase=4;return false;
+                }
                 phase=2;god=new NativeSharedMonarchGodContinuation(h,p);return false;
+            }
+            if(phase==4){
+                if(!citadel.tickCitadel())return false;
+                citadel.close();citadel=null;citadelMeasured=true;
+                phase=3;return false;
             }
             if(phase==2){h.assertTrue(god!=null,"A real separate donor God continuation is mandatory");return god.tick();}
             if(!admitted){
@@ -451,6 +463,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                             &&snapshot.getLong("targetPower")==21_000,
                     "Only the unchanged original ordinary S Gate and native power requirement own this assessment: "+snapshot);
         }
+        private boolean citadelMeasured;
         private int earnedInputs;
         /** Separate from the historical S licence setup. Spend only the live
          * remaining bank, one public panel input per tick, after all five
@@ -578,7 +591,9 @@ public final class NativeSharedMonarchJourneyGameTests {
                 // remained outside melee reach at one position for 120+
                 // ticks. Reuse the same physical detour for armed Discovery.
                 if((identity.equals("frost")||identity.equals("plague")
-                        ||identity.equals("destruction")&&kind==Kind.DISCOVERY)
+                        // Evolution 16654886919 made 8,978 visits
+                        // to melee logic, ending with a stalled straight-line approach.
+                        ||(identity.equals("destruction")||identity.equals("evolution"))&&kind==Kind.DISCOVERY)
                         &&active&&selected.isAlive()&&!selected.isRemoved()){
                     if(identity.equals("plague")&&MonarchAuthorityRules.combat(kind)
                             &&ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected))){
@@ -1170,6 +1185,6 @@ public final class NativeSharedMonarchJourneyGameTests {
             try(var in=Files.newInputStream(p)){var d=MessageDigest.getInstance("SHA-256");byte[] b=new byte[65536];int n;while((n=in.read(b))>=0)d.update(b,0,n);return HexFormat.of().formatHex(d.digest());}
             catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
         }
-        public void close(){if(closed)return;writeCombatObservations();writeBroodEvents();closed=true;try{if(god!=null)god.close();}finally{f.close();}}
+        public void close(){if(closed)return;writeCombatObservations();writeBroodEvents();closed=true;try{if(citadel!=null)citadel.close();if(god!=null)god.close();}finally{f.close();}}
     }
 }

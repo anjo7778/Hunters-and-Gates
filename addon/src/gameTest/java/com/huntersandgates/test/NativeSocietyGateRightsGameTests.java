@@ -699,6 +699,46 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void readinessReportsRealPublicStaffingWithoutBookingOrPaying(GameTestHelper helper) {
+        withReadyFixture(helper, f -> {
+            var visitor = f.player(false);
+            var player = visitor.player;
+            f.online(player);
+            Entity gate = f.gate();
+            helper.assertTrue(GateAccessService.nearestGate(player) == gate && player.hasLineOfSight(gate)
+                            && GateAccessService.authorize(player, gate, Mode.SOLO).allowed()
+                            && GateAccessService.authorize(player, gate, Mode.PARTY).allowed(),
+                    "The independent visitor has both legal permissions at this visible public Gate");
+            var before = GateEntryManager.buildSnapshot(player, gate, "");
+            int available = before.getInt("availableIndependentHunters");
+            int required = before.getInt("publicMinimumHunters");
+            helper.assertTrue(before.getBoolean("valid") && !before.getBoolean("soloAllowed")
+                            && before.getBoolean("entryCompatibilityReady") && !before.getBoolean("occupied")
+                            && !before.getBoolean("playerLobbyActive") && required > 0 && available >= 0,
+                    "The actual low-rank visitor needs an alternative to ordinary solo admission");
+            var wallet = PlayerGuildFunds.balance(player);
+            var inventory = player.getInventory().save(new ListTag()).copy();
+            var reply = visitor.observeNativeCastFeedback(() -> {
+                player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "huntergates readiness");
+                return true;
+            });
+            String text = String.join(" ", reply.messages());
+            helper.assertTrue(!reply.truncated() && text.contains("Solo entry is unavailable.")
+                            && text.contains("lists " + available + " independent Hunters")
+                            && text.contains("requires " + required + " helpers")
+                            && text.contains(available < required ? "needs " + (required - available) + " more" : "No helpers are reserved"),
+                    "The real command must privately report native staffing without claiming admission: " + text);
+            var after = GateEntryManager.buildSnapshot(player, gate, "");
+            helper.assertTrue(!after.getBoolean("soloAllowed") && !after.getBoolean("playerLobbyActive")
+                            && after.getInt("availableIndependentHunters") == available
+                            && after.getBoolean("publicPartySelected") == before.getBoolean("publicPartySelected")
+                            && inventory.equals(player.getInventory().save(new ListTag())),
+                    "No new lobby, reserve, inventory change or clearance follows advice");
+            f.assertNoEntry(player, gate, wallet, "Assessing access must not spend money or start a raid");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void publicUnclaimedGatePreservesNaturalFreeIndependentSolo(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var visitor = f.player(true);

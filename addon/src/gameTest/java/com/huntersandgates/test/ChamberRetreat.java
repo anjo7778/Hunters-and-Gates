@@ -16,6 +16,17 @@ final class ChamberRetreat {
         return null;
     }
 
+    /** 0b49b80ad took repeated hits at 3-5 blocks between defenses.
+     * Use at most one reserve technique. Don't preempt the next main guard. */
+    static String citadelCover(double distanceSquared,boolean transformed,boolean guarded,
+                                int guardCooldown,java.util.function.Predicate<String> ready){
+        if(!Double.isFinite(distanceSquared)||distanceSquared<0||distanceSquared>64
+                ||guarded||guardCooldown<24)return null;
+        if(!transformed&&ready.test("monarch_iron_manifestation"))return null;
+        if(ready.test("reinforcement_2"))return "reinforcement_2";
+        return ready.test("reinforcement_1")?"reinforcement_1":null;
+    }
+
     /** A mixed group can benefit from Ice control even when a susceptible
      * archer momentarily stands closest. Consider only the next pulse window. */
     static boolean preferMixedIce(double immuneDistanceSquared,boolean learned,int cooldown,int quote,double mana){

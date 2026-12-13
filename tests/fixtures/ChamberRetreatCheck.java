@@ -19,6 +19,15 @@ public final class ChamberRetreatCheck {
         require(ChamberRetreat.citadelInput(25,true,id->id.equals("super_strength_1"))==null);
         require(ChamberRetreat.citadelInput(1,true,id->id.endsWith("manifestation"))==null);
         require(ChamberRetreat.citadelInput(1,false,id->false)==null);
+        double gap=3.7072916*3.7072916;
+        require("reinforcement_2".equals(ChamberRetreat.citadelCover(gap,true,false,60,id->true)));
+        require("reinforcement_1".equals(ChamberRetreat.citadelCover(gap,false,false,24,id->id.equals("reinforcement_1"))));
+        require(ChamberRetreat.citadelCover(gap,true,true,60,id->true)==null);
+        require(ChamberRetreat.citadelCover(gap,false,false,60,id->true)==null);
+        require(ChamberRetreat.citadelCover(gap,true,false,23,id->true)==null);
+        require(ChamberRetreat.citadelCover(gap,true,false,60,id->false)==null);
+        for(double outside:new double[]{-1,Double.NaN,Double.POSITIVE_INFINITY,65})
+            require(ChamberRetreat.citadelCover(outside,true,false,60,id->true)==null);
 
         // The prior 12 ticks and available mana are from the failed Fire input.
         // Distances are synthetic eligibility boundaries, not inferred contacts.

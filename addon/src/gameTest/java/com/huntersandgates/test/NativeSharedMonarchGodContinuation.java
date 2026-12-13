@@ -219,6 +219,9 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             row.put("instance",instance==null?null:instance.id());row.put("health",p.getHealth());
             row.put("mana",HunterMana.current(p));row.put("level",state.Level);row.put("xp",state.Xp);
             row.put("points",state.SkillPoints);row.put("cumulative_native_xp_delta",gain);
+            row.put("food",p.getFoodData().getFoodLevel());
+            row.put("active_defenses",PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
+                    PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF));
             row.put("observed_targets",witnessed.size());row.put("actual_contacts",raidHits);
             row.put("route",walkingStatus);row.put("walk_inputs",walkingInputs);
             System.out.println("HG_ALPHA21_CITADEL "+new GsonBuilder().serializeNulls().create().toJson(row));
@@ -309,13 +312,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             // fatal melee blow. Save them for actual approach and contact.
             if(exposed!=null&&age-lastCast>=24){
                 int before=paidInputs.size();
-                String input=ChamberRetreat.citadelInput(p.distanceToSqr(exposed),
-                        PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot),
-                        id->{
-                            var ability=PowerCatalog.get().abilities().get(id);
-                            return ability!=null&&HunterSkills.hasLearned(p,ability.name())
-                                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",id)<=0;
-                        });
+                var active=PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
+                        PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF);
+                boolean transformed=active.contains(manifestationRoot);
+                Predicate<String> ready=id->{
+                    var ability=PowerCatalog.get().abilities().get(id);
+                    return ability!=null&&HunterSkills.hasLearned(p,ability.name())
+                            &&AbilityCooldowns.remainingTicks(p,"huntersgates",id)<=0;
+                };
+                boolean guarded=active.contains("monarch_iron_rebuke")||active.contains("reinforcement_1")
+                        ||active.contains("reinforcement_2");
+                String input=ChamberRetreat.citadelCover(p.distanceToSqr(exposed),transformed,guarded,
+                        AbilityCooldowns.remainingTicks(p,"huntersgates","monarch_iron_rebuke"),ready);
+                if(input==null)input=ChamberRetreat.citadelInput(p.distanceToSqr(exposed),transformed,ready);
                 if(input!=null)cast(input);
                 if(paidInputs.size()>before){
                     System.out.println("HG_CITADEL_PAID "+new GsonBuilder().create().toJson(paidInputs.getLast()));

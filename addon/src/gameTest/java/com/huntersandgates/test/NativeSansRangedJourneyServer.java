@@ -78,6 +78,9 @@ public final class NativeSansRangedJourneyServer {
     @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
         var s=active;if(s==null||s.finished||event.getEntity()!=s.target&&!((s.jobJourney!=null||s.meleeJourney!=null)&&event.getEntity()==s.player.p))return;
         if(s.meleeJourney!=null&&event.getSource().getEntity()==s.meleeJourney.enemy&&event.getAmount()>0)s.meleeJourney.originalIncoming++;
+        if(s.highRequested>0&&event.getEntity()==s.target&&event.getSource().getEntity()==s.player.p){
+            s.highIncoming=event.getAmount();s.highEvents.add(s.highIncoming);
+        }
         if(s.damageTraces.size()>=64){s.report.put("native_damage_traces_omitted",++s.omittedDamageTraces);s.damageTraces.remove(32);}
         var row=new LinkedHashMap<String,Object>();var damage=event.getSource();var victim=event.getEntity();
         row.put("native_tick",s.server.getTickCount());row.put("scenario_tick",s.ticks);row.put("victim",victim.getUUID().toString());row.put("amount",event.getAmount());row.put("type",damage.getMsgId());
@@ -1919,6 +1922,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void tick()throws Exception{
             ticks++;check(ticks<1100,"Separate bounded original-source lifecycle scenario timed out");s.player.acknowledge();
+            if(s.highAt>0){s.highGaster(ticks);return;}
             int elapsed=s.server.getTickCount()-nativeEntryTick;var p=s.player.p;
             if(s.stage.equals("adopted")){
                 if(!source.isRemoved()){
@@ -1963,7 +1967,8 @@ public final class NativeSansRangedJourneyServer {
                     "New body must obtain original saved custody proof without any resurrected source or future budget");
             s.ready=ready;s.custody();s.report.put("replacement_ready_tick",s.server.getTickCount()-s.startedNativeTick);s.report.put("gaster_lifecycle_actual_death_source_cleanup",true);
             s.report.put("gaster_lifecycle_new_body_fresh_custody",true);s.report.put("gaster_lifecycle_unfinished_charge_revoked",true);
-            damage.close();s.target.discard();s.finish();
+            damage.close();s.target.discard();
+            s.highAt=ticks;s.report.put("high_gaster_started",ticks);
         }
     }
     private static final class Scenario {
@@ -2618,6 +2623,15 @@ public final class NativeSansRangedJourneyServer {
             evasionArrow.discard();automaticDodge(true);evasionAt=0;
             persistentQueuedAt=ticks;
         }
+        // Only the disposable Advanced lifecycle after all death, old-packet
+        // refusal and fresh-body custody checks. No natural progression save.
+        private int highAt,highRequested,highPrice,highPaid,highPhase;
+        private boolean highDismissed;
+        private List<Float> highEvents;
+        private double savedInt,savedMaximum,savedBank,highBefore;
+        private float highIncoming;
+        private RangedPreferences highOriginal;
+        private final List<FamilyExecution.PaidDamage> highFacts=new ArrayList<>();
         void afterPersistent()throws Exception{
             if(stage.equals("adopted")){finish();return;}
             priorBodyReady=ready;ready=null;var old=player.p;
@@ -2625,6 +2639,83 @@ public final class NativeSansRangedJourneyServer {
             player.respawn();
             check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
             respawnAt=ticks;castAt=0;
+        }
+        void highGaster(int ticks)throws Exception{
+            var p=player.p;var data=state(p);
+            boolean pair=highPhase==2,titan=highPhase==1;
+            String key=titan?"high_titan_":pair?"high_pair_":"high_standard_";
+            int expected=titan?3280:pair?2624:1312;
+            int sequence=30+4*highPhase;
+            if(player.controls==null||player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            if(highOriginal==null){
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return;
+                check(FamilyConstructs.count(p)==0,"High-output fixture requires a clean original source boundary");
+                highOriginal=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var old=highOriginal;
+                highPaid=0;highDismissed=false;highFacts.clear();highEvents=new ArrayList<>();
+                report.put(key+"events",highEvents);
+                p.teleportTo(.5,ARENA_FEET,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
+                var single=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,
+                        pair?RangedPreferences.Firing.VOLLEY:RangedPreferences.Firing.SINGLE,
+                        titan?RangedPreferences.BlasterType.TITAN:RangedPreferences.BlasterType.STANDARD,
+                        pair?2:1,.5,RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW);
+                var request=new RangedPreferences(old.revision(),single,old.bones(),old.gravity(),old.utility(),old.authority(),
+                        old.spending(),old.reserveMana(),old.automaticDodge());
+                check(RangedPreferencesStore.update(p,old.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled half-output settings");
+                savedInt=data.Intelligence;savedMaximum=data.Mana;savedBank=data.MP;
+                data.Intelligence=8_000_000;data.Mana=40_000_000;data.MP=32_000_000;
+                target=new PhysicsTarget(server.overworld());target.setPos(p.getX(),ARENA_FEET,p.getZ()+10);
+                target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);
+                check(server.overworld().addFreshEntity(target),"Original high-output target joins world");originalHealth=target.getHealth();
+                report.put("high_gaster_controlled_fixture",true);return;
+            }
+            if(highRequested==0){
+                highBefore=HunterMana.current(p);
+                var quote=RangedNativeAdmission.prepare(p,PowerCatalog.get().abilities().get("gaster_blaster"));
+                report.put(key+"quote",Map.of("reason",String.valueOf(quote.reason()),"int",data.Intelligence,"mana",highBefore));
+                var prepared=quote.prepared().orElseThrow();highPrice=prepared.nativePrice();
+                var program=prepared.program();double amount=prepared.totalNativeDamage();
+                report.put(key+"selected",program.selectedRawOutput());report.put(key+"budget",amount);
+                check(program.selectedRawOutput()==4_000_000&&program.shots().size()==(pair?2:1)&&amount==expected
+                        &&highPrice>0&&HunterMana.current(p)==highBefore&&FamilyConstructs.count(p)==0,"Half-output quote without free activation");
+                castWatch=NativeCastCommits.observe(p,80,r->{
+                    check(highPaid==0&&r.ability()==PowerCatalog.get().abilities().get("gaster_blaster")
+                            &&!r.borrowed()&&r.paidAmount()==highPrice&&highBefore-HunterMana.current(p)==highPrice,
+                            "One exact high-output native debit");
+                    highPaid=r.paidAmount();report.put(key+"paid",highPaid);
+                }).orElseThrow();
+                damageWatch=FamilyDamageObservations.open(p,()->true,body->body==target,highFacts::add).orElseThrow();
+                prepared.close();highRequested=ticks;report.put(key+"requested_tick",ticks);
+                if(pair)persistentInput(sequence,4,MonarchInputArbiter.Kind.PRESS);
+                else{
+                    persistentInput(sequence,1,MonarchInputArbiter.Kind.HOLD_BEGIN);
+                    persistentInput(sequence+1,1,MonarchInputArbiter.Kind.HOLD_END);
+                }
+                return;
+            }
+            check(ticks-highRequested<80,"High-output source must land and retire");
+            report.put(key+"facts",highFacts.size());
+            if(pair&&highFacts.size()==2&&!highDismissed){
+                var debit=highFacts.getLast().continuingDebit().orElseThrow();
+                check(debit.damaging()&&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana(),
+                        "Overlapping pulse repeat must spend a fresh native debit");
+                report.put(key+"continuation_debit",debit.paidMana());
+                persistentInput(sequence+1,5,MonarchInputArbiter.Kind.DISMISS_ALL);highDismissed=true;return;
+            }
+            if(highPaid==0||FamilyConstructs.count(p)>0)return;
+            check(highIncoming==expected&&highFacts.size()==(pair?2:1)&&highEvents.size()==highFacts.size()
+                    &&highEvents.stream().allMatch(value->value==expected)&&highFacts.getFirst().continuingDebit().isEmpty()
+                    &&(!pair||highDismissed)&&target.getHealth()<originalHealth,
+                    "One original incoming event and paid health loss per high-output pulse");
+            report.put(key+"actual_hp_loss",originalHealth-target.getHealth());
+            castWatch.close();damageWatch.close();target.discard();
+            var now=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            var restore=new RangedPreferences(now.revision(),highOriginal.gaster(),now.bones(),now.gravity(),now.utility(),
+                    now.authority(),now.spending(),now.reserveMana(),now.automaticDodge());
+            check(RangedPreferencesStore.update(p,now.revision(),restore).status()==RangedPreferencesStore.Status.SAVED,"Restore pre-probe choices");
+            data.Intelligence=savedInt;data.Mana=savedMaximum;data.MP=savedBank;
+            report.put(key+"cleanup_tick",ticks);highRequested=0;highOriginal=null;
+            if(++highPhase==3){highAt=0;finish();}
         }
         void persistentInput(int sequence,int action,MonarchInputArbiter.Kind kind){
             player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(

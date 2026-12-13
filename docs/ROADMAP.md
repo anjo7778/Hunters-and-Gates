@@ -1,5 +1,44 @@
 # Hunters & Gates development scope
 
+## Revised master release roadmap — 2026-12-12
+
+**Current owner-approved design direction for future release scope.** Read the
+[consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first.
+It includes the previously agreed hybrid city generation, reuse-first and zero-cost
+asset policies, latest local Sans redesign requirement, parallel worker workflow,
+permanent UI/visual/audio track, and the newly approved Guild Empire, Hunter
+Ascension, Sovereign Covenants/Apostles, Human Conflict and Underworld, era-aware
+World Progression Director and divine monster expansion.
+
+| Release | Current required direction |
+| --- | --- |
+| Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |
+| Alpha 2 — Age of Monarchs | Finish current nine-Monarch development and latest integrated Sans redesign. No new Alpha 3/4 features in active Alpha 2. |
+| Alpha 3 — Hunter Civilization | Tellus/CityWorld and free licensed building templates, functional cities, Society/Gates/intelligence, autonomous Guild Empire/deputy management, Hunter Ascension, Covenant/Apostle foundations, human conflicts, selected-era initialization and World Progression Director. |
+| Alpha 4 — War of Sovereigns | Dynamic historical eras, Ruler-related progression, advanced Ascension and Covenants, Saints and Divine Champions, international guild empires, hostile factions, God-level monsters and dimensional conflict, disaster response and reconstruction. |
+| Beta — Complete Experience | Integrated ordinary gameplay, balancing, performance, persistence, visuals/UI/audio, compatibility and acceptance. |
+| 1.0 | Stable, polished and documented RPG. |
+| Post-1.0 | Beyond the Sovereigns/Outer Gods and other optional expansions. |
+
+The future-release additions supersede contradictory older **design scope** only
+where the master roadmap explicitly states a change, including the ordinary-human
+power ceiling exceptions, selected starting-era threat eligibility, and optional
+physical transport/utility depth. Preserve all existing native authorities,
+earned progression, compatibility and acceptance constraints. Historical
+implementation receipts below remain unchanged and are not evidence that newly
+approved features exist.
+
+Finish current Alpha 2, prepare independent future-alpha work in isolated
+worktrees, and qualify releases sequentially. No main/release merge, publication,
+Test Studio activation, existing-save conversion or other deployment is authorized
+by this documentation update. The previously discussed timeline is provisional
+and must be reassessed for the enlarged scope using actual milestone evidence.
+
+---
+
+The December 10 roadmap and subsequent historical record follow unchanged.
+
+
 ## Approved playable release roadmap - 2026-12-10
 
 This is the current release prioritization approved by the project owner. It

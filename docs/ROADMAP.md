@@ -52,6 +52,8 @@ Full Alpha 3/4 gameplay remains deferred. No arbitrary threshold reduction,
 test bypass, unearned progression or existing-world conversion is authorized.
 These are design requirements; implementation and qualification remain open.
 
+**Judgment damage scaling correction:** [section 3.1.7](MASTER_RELEASE_ROADMAP_20261212.md#317-judgment-gaster-damage-scaling--remove-the-fixed-gameplay-ceiling) removes the fixed 1,024 pre-multiplier Standard Gaster damage ceiling while retaining the existing square-root Intelligence curve, 12 base damage, Titan 2.5x multiplier, paid output and native safety. Apply narrowly to Gasters; retain unrelated legacy spell limits and qualify actual high-stat delivery. No firing cadence change or implementation pass is implied.
+
 ---
 
 ### Revised Monarch trial policy

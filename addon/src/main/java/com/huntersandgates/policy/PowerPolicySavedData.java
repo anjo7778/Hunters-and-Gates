@@ -31,6 +31,23 @@ public final class PowerPolicySavedData extends SavedData {
         setDirty();
     }
 
+    // Only called by the creation factory. Loaded saves never opt in implicitly.
+    void newJudgmentWorld() {
+        sharedProgressionVersion = 1;
+        sansRangedVersion = 1;
+        setDirty();
+    }
+    java.util.UUID judgmentReceipt(PowerHolder holder) {
+        var row = originalHolderFields.get(holder);
+        return row != null && row.hasUUID("judgment_initial") ? row.getUUID("judgment_initial") : null;
+    }
+    void recordJudgment(PowerHolder holder, java.util.UUID receipt) {
+        writable();
+        if (holder.npc() || !ownership.families(holder).contains("sans") || judgmentReceipt(holder) != null)
+            throw new IllegalStateException("Invalid initial Judgment receipt");
+        originalHolderFields.computeIfAbsent(holder, key -> new CompoundTag()).putUUID("judgment_initial", receipt);
+        changed();
+    }
     public PowerPolicy policy() { return policy; }
     public int sharedProgressionVersion() { return sharedProgressionVersion; }
     /** Metadata only; every actor still needs completed native custody/migration. */

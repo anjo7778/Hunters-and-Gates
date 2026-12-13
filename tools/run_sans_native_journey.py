@@ -325,7 +325,21 @@ def verify_melee_results(output,host):
                 'Actual original hostile incoming damage must create bounded separately attributed Karma, reject fabricated entry, and never impersonate paid outgoing damage')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
+def verify_association(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and host['development']=='beginner' and len(host['processes'])==3,'Three completed Association processes required')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3,'Reuse of a native process')
+    require(rows[0]['initial_station'] and rows[0]['report_received'] and rows[1]['respawned'],'Missing evaluation, report or respawn')
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['stage']==stage and row['status']=='passed' and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Foreign Association result')
+        require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign Association process')
+        require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Changed Association evidence')
+        require(row['qualification_scenario']=='association' and not row['controlled_mastery_fixture'] and row['receipt']==rows[0]['receipt'] and str(uuid.UUID(row['receipt']))==row['receipt'],'Receipt changed or controlled character')
+        require(row['npc_rejected'] and row['rank']==1 and row['quest_points']==0 and not row['quest_finished'] and row['starter_count']==5 and row['native_actual_player_ticks']>=2,'Wrong starter capabilities or fabricated qualification')
+    return dict(status='passed',source=host['source'],run=host['run'],scenario='association',distinct_native_processes=3,scope='Fresh native evaluator, real policy and identity, five learned roots, quest isolation, death and disk custody. Combat and higher achievements have separate checks.')
+
 def verify_results(output,host):
+    if host.get('scenario')=='association':return verify_association(output,host)
     if host.get('scenario')=='eye':
         import verify_sans_awakened_eye as eye
         return eye.verify(output,host)
@@ -449,12 +463,12 @@ def reuse_original_lifecycle_prepared(output,source):
     return prepared,manifest
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced','master'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job','melee','levitation','eye'],default='combat');parser.add_argument('--prepared-from-lifecycle',action='store_true');args=parser.parse_args()
-    require(args.scenario in ('combat','learning','native-job','melee','levitation','eye') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
-    require(args.scenario not in ('learning','native-job','melee') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced','master'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','association','native-job','melee','levitation','eye'],default='combat');parser.add_argument('--prepared-from-lifecycle',action='store_true');args=parser.parse_args()
+    require(args.scenario in ('combat','learning','association','native-job','melee','levitation','eye') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
+    require(args.scenario not in ('learning','association','native-job','melee') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
     require((args.development=='master')==(args.scenario in ('levitation','eye')),'Controlled Master fixture is exclusive to separate personal Sans utility proofs')
     require(not args.prepared_from_lifecycle or args.scenario in ('levitation','eye') and args.development=='master','Immutable lifecycle preparation reuse is exclusive to the separate personal utility profiles')
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-eye' if args.scenario=='eye' else '-levitation' if args.scenario=='levitation' else '-melee' if args.scenario=='melee' else '-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-eye' if args.scenario=='eye' else '-levitation' if args.scenario=='levitation' else '-melee' if args.scenario=='melee' else '-association' if args.scenario=='association' else '-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
@@ -476,11 +490,13 @@ def main():
         cp=output/'classpath.args';cp.write_text('-classpath\n"'+os.pathsep.join(launch['classpath']).replace('\\','/')+'"\n',encoding='utf-8')
         for stage in STAGES:
             verify_manifest(prepared,args.source);reserve(output)
-            if stage=='adopted':
+            if stage=='adopted' and args.scenario!='association':
                 native_adopt('shared',output/'native-world',output/'shared-backup',java,launch,output)
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
+                     '-Dhuntersgates.judgment.legacyTrials='+str(args.scenario=='native-job').lower(),
+                     *(['-Dhuntersgates.judgment.player='+str(uuid.UUID(bytes=hashlib.md5(('HG-Sans-disk-'+host['run']).encode()).digest(),version=3))] if args.scenario=='association' else []),
                      '-Dhuntersgates.sansAwakenedEyeJourney='+str(args.scenario=='eye').lower(),'-Dhuntersgates.sansLevitationJourney='+str(args.scenario=='levitation').lower(),'-Dhuntersgates.sansMeleeJourney='+str(args.scenario=='melee').lower(),'-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)

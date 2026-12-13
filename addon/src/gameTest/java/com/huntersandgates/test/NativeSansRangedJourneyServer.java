@@ -2384,6 +2384,65 @@ public final class NativeSansRangedJourneyServer {
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Map<String,Object> seedSkillSerialization;
+        final boolean association=!System.getProperty("huntersgates.judgment.player","").isBlank();
+        boolean station,respawned;
+        int awakeAt;
+        void associationTick()throws Exception{
+            if(ticks==1){
+                var file=world.resolve("playerdata").resolve(owner+".dat");
+                check(Files.exists(file)!=stage.equals("seed"),"Fresh character only on first process");
+                player=new Player(server,owner);
+                player.join();
+                player.p.teleportTo(.5,ARENA_FEET,.5);
+            }
+            player.acknowledge();
+            var p=player.p;
+            if(ticks<8)return;
+            if(stage.equals("seed")&&!station){
+                check(!HunterClassRegistry.isAwakened(p)&&PowerProfiles.family(p).isEmpty()&&state(p).JOB==0,"Unmodified unawakened player required");
+                check(JudgmentAwakening.selected(p)&&JudgmentAwakening.available(p),"Association option must be effective before the evaluation");
+                var pos=new net.minecraft.core.BlockPos(2,ARENA_FEET,0);
+                p.serverLevel().setBlockAndUpdate(pos,net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get().defaultBlockState());
+                net.solocraft.procedures.RankEvaluatorOnBlockRightClickedProcedure.execute(p.level(),2,ARENA_FEET,0,p);
+                station=true;report.put("initial_station",true);
+            }
+            var root=p.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
+            if(stage.equals("seed")&&!root.getBoolean("InitialComplete")){
+                var session=root.getCompound("Session");
+                check(session.hasUUID("Id"),"Native evaluator must open a session");
+                var phase=net.solocraft.util.HunterEvaluationRules.Phase.fromId(session.getInt("Phase"));
+                report.put("last_phase",phase.name());
+                if(phase==net.solocraft.util.HunterEvaluationRules.Phase.CONTACT&&session.getLong("Deadline")<=0)
+                    net.solocraft.util.HunterEvaluationManager.handleAction(p,session.getUUID("Id"),net.solocraft.util.HunterEvaluationRules.Action.BEGIN_CONTACT);
+                if(phase==net.solocraft.util.HunterEvaluationRules.Phase.DECISION)
+                    net.solocraft.util.HunterEvaluationManager.handleAction(p,session.getUUID("Id"),net.solocraft.util.HunterEvaluationRules.Action.ACCEPT_RESULT);
+                return;
+            }
+            check(root.getBoolean("InitialComplete")&&JudgmentAwakening.awakened(p),"Association identity and native owner must agree");
+            if(awakeAt==0){
+                awakeAt=ticks;
+                if(stage.equals("seed")){
+                    check(player.feedback.contains(JudgmentAwakening.REPORT),"Original report must reach the owner");
+                    report.put("report_received",true);
+                    var session=root.getCompound("Session");
+                    net.solocraft.util.HunterEvaluationManager.handleAction(p,session.getUUID("Id"),net.solocraft.util.HunterEvaluationRules.Action.ACKNOWLEDGE);
+                }
+            }
+            if(ticks-awakeAt<45||RangedPlayerSessions.ready(p).isEmpty())return;
+            var starters=List.of("gaster_blaster","bone_barrage","sans_instinctive_dodge","sans_emergency_shortcut","sans_soul_grip");
+            if(!starters.stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
+            check(state(p).HunterRank==1&&!net.solocraft.util.JobChangeQuestManager.isFinished(p)
+                &&net.solocraft.util.JobChangeQuestManager.advancementPoints(p)==0&&!RangedJobTrial.certified(p),"Provisional rank without Job Change or trial credit");
+            check(!com.huntersandgates.policy.PowerSelection.baseEligible(PowerPolicyServer.policy(server),PowerCatalog.get(),"sans",true),"No NPC draw");
+            if(stage.equals("adopted")&&!respawned){
+                p.kill();player.respawn();respawned=true;awakeAt=ticks;report.put("respawned",true);return;
+            }
+            report.put("npc_rejected",true);report.put("starter_count",starters.size());report.put("rank",state(p).HunterRank);
+            report.put("quest_points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));
+            report.put("quest_finished",net.solocraft.util.JobChangeQuestManager.isFinished(p));
+            report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
+            learned=state(p).Plist;finish();
+        }
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
@@ -2398,7 +2457,7 @@ public final class NativeSansRangedJourneyServer {
             check(!jobRequested||!advanced,"Actual native Job Change uses no seeded earned mastery");
             check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
-            report.put("qualification_scenario",eyeRequested?"eye":levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
+            report.put("qualification_scenario",association?"association":eyeRequested?"eye":levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("original_job_projectile_incoming_before_conversion",originalProjectileIncoming);
             report.put("original_job_gaster_controller_tick_observations",originalGasterTicks);
@@ -2412,7 +2471,10 @@ public final class NativeSansRangedJourneyServer {
             if(levitationRequested)report.put("scope","Controlled fresh native level80/Expert personal Sans utility fixture, not earned progression, Job, Authority, trial, real-client input or physical hover proof. Actual native root/opaque upkeep/controller/cleanup only; original server connection ticks the player.");
             if(eyeRequested)report.put("scope","Separate controlled fresh level80/Expert original learned Karma fixture for paid awakened Eye only. Actual native mana/cooldown/source/replay/upkeep and original rear arrow perception; never earned learning/mastery/Job/Authority, actual hostile damage or real-client Eye acceptance.");
             if(jobRequested)report.put("scope","Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.");
-            check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
+            if(association){
+                report.put("scope","New native Association character, ownership and disk lifecycle. No level, class, mana, skill or job fixture.");
+                check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==1&&PowerPolicyServer.sansRangedVersion(server)==1,"New exclusive world must start on the ranged profile");
+            }else check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
             prepareArena(server.overworld());report.put("native_source_arena_real_enclosure",true);report.put("native_source_arena_feet_y",ARENA_FEET);
             server.overworld().getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
             server.overworld().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true,server);
@@ -2438,6 +2500,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void tick()throws Exception{
             ticks++;check(ticks<600,"Bounded actual native Sans journey timed out");
+            if(association){associationTick();return;}
             if(ticks==1){
                 player=new Player(server,owner);var p=player.p;var file=world.resolve("playerdata").resolve(owner+".dat");
                 if(stage.equals("seed")){
@@ -3244,12 +3307,12 @@ public final class NativeSansRangedJourneyServer {
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
-            if(!stage.equals("seed")&&!meleeRequested&&!levitationRequested&&!eyeRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
+            if(!association&&!stage.equals("seed")&&!meleeRequested&&!levitationRequested&&!eyeRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
                     &&!Boolean.getBoolean("huntersgates.sansGasterLifecycle")&&!Boolean.getBoolean("huntersgates.sansGravityJourney"))manualSettings();
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
             if(stage.equals("seed")&&(meleeRequested||levitationRequested||eyeRequested))seedSkillSerialization.put("saved_format",state(player.p).Plist);
-            custody();
+            if(!association)custody();
             if(levitationRequested||meleeRequested||eyeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_save",nativeSkillSample(player.p));
             storage(server).save(player.p);player.close();
             if(levitationRequested||meleeRequested||eyeRequested){

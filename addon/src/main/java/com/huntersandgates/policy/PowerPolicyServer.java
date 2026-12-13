@@ -44,6 +44,22 @@ public final class PowerPolicyServer {
     public static PowerPolicy policy(MinecraftServer server) { return data(server).policy(); }
     public static int sharedProgressionVersion(MinecraftServer server) { return data(server).sharedProgressionVersion(); }
     /** Read-only world metadata, never actor migration or casting permission. */
+    public static boolean judgmentSelected(MinecraftServer server, PowerHolder holder) {
+        if (holder.npc() || !healthy(server)) return false;
+        if (!isOwner(server,holder) && !(server.isDedicatedServer()
+                && holder.id().toString().equalsIgnoreCase(System.getProperty("huntersgates.judgment.player","")))) return false;
+        var saved = data(server);
+        var start = saved.policy().playerStart();
+        return saved.sansRangedVersion() == 1 && start.mode() == PowerPolicy.StartMode.FAMILY
+                && "sans".equals(start.familyId()) && allowed(server,saved,holder,"sans");
+    }
+    public static UUID judgmentReceipt(ServerPlayer player) {
+        return data(player.server).judgmentReceipt(PowerHolder.player(player.getUUID()));
+    }
+    public static void recordJudgment(ServerPlayer player, UUID receipt) {
+        requireThread(player.server);
+        data(player.server).recordJudgment(PowerHolder.player(player.getUUID()),receipt);
+    }
     public static int sansRangedVersion(MinecraftServer server) { return data(server).sansRangedVersion(); }
     public static long revision(MinecraftServer server) { return data(server).revision(); }
     public static boolean healthy(MinecraftServer server) {
@@ -160,7 +176,7 @@ public final class PowerPolicyServer {
         if (!data.healthy() || data.revision() == Long.MAX_VALUE) return Optional.empty();
         // Recover a committed acquisition even if a separate character save had not caught up.
         if (data.ownership().hasHolder(holder)) return data.ownership().soleFamily(holder);
-        var selection = isOwner(server, holder) ? data.policy().playerStart() : RANDOM;
+        var selection = isOwner(server, holder) || judgmentSelected(server,holder) ? data.policy().playerStart() : RANDOM;
         var family = PowerSelection.choose(data.policy(), PowerCatalog.get(), holder,
                 server.overworld().getSeed(), selection, id -> capability.test(id) && allowed(server, data, holder, id));
         if (family.isEmpty()) return Optional.empty();
@@ -259,7 +275,14 @@ public final class PowerPolicyServer {
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable saved policy file untouched and disabled new acquisition.");
             } else {
                 var initial = fresh && creation.isPresent() ? validate(creation.get()) : PowerPolicy.defaults();
+                if (fresh && creation.isEmpty() && server.isDedicatedServer() && !System.getProperty("huntersgates.judgment.player","").isBlank()) {
+                    initial = validate(new PowerPolicy(initial.families(),initial.playerPools(),initial.npcPools(),
+                            initial.npcMastery(),new PowerPolicy.PlayerStart(PowerPolicy.StartMode.FAMILY,
+                            PowerPolicy.Rarity.RESTRICTED,"sans"),initial.monarchs()));
+                }
                 data = new PowerPolicySavedData(initial, !fresh);
+                if (fresh && initial.playerStart().mode() == PowerPolicy.StartMode.FAMILY
+                        && "sans".equals(initial.playerStart().familyId())) data.newJudgmentWorld();
                 storage.set(PowerPolicySavedData.NAME, data);
             }
         }

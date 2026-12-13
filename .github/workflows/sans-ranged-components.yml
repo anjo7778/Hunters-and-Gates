@@ -4,6 +4,11 @@ on:
   push:
     branches: ['development/sans-ranged-redesign-20261210']
   workflow_dispatch:
+    inputs:
+      legacy_trials:
+        description: Run the archived Job Change journey in the optional trial profile
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [unit, native, journey, journey-advanced, journey-lifecycle, journey-gravity, journey-learning, journey-native-job, journey-melee]
+        mode: [unit, native, journey, journey-advanced, journey-lifecycle, journey-gravity, journey-learning, journey-association, journey-melee]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -43,9 +48,12 @@ jobs:
             if [ '${{ matrix.mode }}' = 'journey-lifecycle' ]; then development=advanced; scenario=lifecycle; fi
             if [ '${{ matrix.mode }}' = 'journey-gravity' ]; then development=advanced; scenario=gravity; fi
             if [ '${{ matrix.mode }}' = 'journey-learning' ]; then scenario=learning; fi
-            if [ '${{ matrix.mode }}' = 'journey-native-job' ]; then scenario=native-job; fi
+            if [ '${{ matrix.mode }}' = 'journey-association' ]; then scenario=association; fi
             if [ '${{ matrix.mode }}' = 'journey-melee' ]; then scenario=melee; fi
             timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development "$development" --scenario "$scenario"
+            if [ "$scenario" = association ] && [ '${{ inputs.legacy_trials }}' = true ]; then
+              timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development beginner --scenario native-job
+            fi
             if [ '${{ matrix.mode }}' = 'journey-lifecycle' ]; then
               timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development master --scenario levitation --prepared-from-lifecycle
               timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development master --scenario eye --prepared-from-lifecycle

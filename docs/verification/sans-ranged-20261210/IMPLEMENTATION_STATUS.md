@@ -2052,3 +2052,6 @@ Retained 026be8a advanced artifact 16651162578 SHA256 71e9408f0f95c88c0f2d9acea0
 
 
 The full-size Titan in 5793f0e passed actual client checks but the top of the model overlapped the upper-left native HUD. Move the single full-size Titan forward on the other shoulder. Retain both requested model sizes, paid geometry, three-block eye reach, native clearance, damage widths and costs. Keep original native Job Change failure artifact 16651289577. No pack activation.
+
+
+Judgment now uses native initial evaluation for a selected player in a fresh ranged world. Preserve the previous native Job Change test and evidence as an optional profile. Native server confirmation, gameplay and progression acceptance remain open.

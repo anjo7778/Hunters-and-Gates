@@ -16,7 +16,7 @@ import java.util.Optional;
 public final class JudgmentNativeAccess {
     public static final ResourceLocation SOUL_WARDEN=ResourceLocation.fromNamespaceAndPath("huntersgates","soul_warden");
     private static final Vessel DEFINITION=Vessel.of(SOUL_WARDEN,Vessel.Kind.MONARCH,"Soul Warden","Soul Warden",
-            "Awaken Sans, complete the native Job Change requirements and all six chambers of the Trial of Judgment.");
+            "Judgment awakens at the Hunter Association. Legacy trials are optional.");
     private JudgmentNativeAccess(){}
     /** The native contributed-vessel API is registered before data pack loading, on both sides. */
     static void register(){VesselRegistry.register(DEFINITION);}

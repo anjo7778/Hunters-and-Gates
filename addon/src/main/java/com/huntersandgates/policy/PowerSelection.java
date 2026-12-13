@@ -15,6 +15,7 @@ public final class PowerSelection {
 
     public static boolean baseEligible(PowerPolicy policy, PowerCatalog.Snapshot catalog,
                                        String id, boolean npc) {
+        if (npc && "sans".equals(id)) return false;
         var family = catalog.families().get(id);
         var rule = policy.families().get(id);
         if (family == null || rule == null || !family.enabled()

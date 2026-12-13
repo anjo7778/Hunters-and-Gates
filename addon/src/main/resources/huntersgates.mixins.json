@@ -39,6 +39,8 @@
     "ChargedDamageCommitMixin",
     "JudgmentVesselSelectionMixin",
     "JudgmentVesselAssignmentMixin",
+    "JudgmentAssociationMixin",
+    "JudgmentQuestIsolationMixin",
     "MonarchVesselSelectionMixin",
     "MonarchVesselClaimMixin",
     "MonarchVesselAssignmentMixin",

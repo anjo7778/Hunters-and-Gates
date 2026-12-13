@@ -30,6 +30,10 @@ public final class PowerProfiles {
             "monarch_routes",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
                 .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
 
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> JUDGMENT=ATTACHMENTS.register(
+            "judgment_initial",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+
     private PowerProfiles() {}
 
     public static Optional<PowerFamily> family(Player player) {
@@ -56,7 +60,7 @@ public final class PowerProfiles {
             player.setData(FAMILY, "1:" + acquired.get());
             family(player).ifPresent(family -> player.displayClientMessage(Component.literal(
                     family==PowerFamily.SANS&&com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(player)
-                    ?"You awakened as a Soul Mage (Sans). Open Key Binds and find Monarch controls. "
+                    ?"You awakened Judgment. Open Key Binds and find Monarch controls. "
                         +"Use Primary cast for Gaster, Secondary cast for bones and Control for gravity. "
                         +"Check /hunterjudgment status for your next step."
                     :"Awakened power: " + family.displayName() + ". New abilities use your native hunter skill slots."

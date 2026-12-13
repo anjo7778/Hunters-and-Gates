@@ -95,7 +95,7 @@ public final class GateCommands {
                 player.getHealth(),player.getMaxHealth(),
                 com.huntersandgates.integration.NativeHunterAccess.mana(player),
                 com.huntersandgates.integration.NativeHunterAccess.maxMana(player),
-                com.huntersandgates.monarch.MonarchEndgameQualification.earnedGod(player).isPresent());
+                com.huntersandgates.monarch.god.NativeGodQualification.earned(player));
         for(var line:lines)player.sendSystemMessage(Component.literal(line));
         return 1;
     }

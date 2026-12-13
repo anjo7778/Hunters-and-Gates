@@ -22,8 +22,23 @@ public final class GateReadiness {
                 .map(Enum::name).orElse("unrated");
         var lines=new ArrayList<String>();
         lines.add("Your native power is "+power+" (provisional band "+band+"). Your licence is separate.");
-        if (!snapshot.getBoolean("soloAllowed"))
-            lines.add("Solo entry is unavailable. Check party or permit options at the Gate.");
+        if ("PROVISIONAL".equals(snapshot.getString("assessmentState")))
+            lines.add("The Gate rating is provisional. Prepare for unseen threats.");
+        if (snapshot.contains("entryCompatibilityReady") && (!flag(snapshot,"entryCompatibilityReady")
+                || !snapshot.getBoolean("entryCompatibilityReady"))) {
+            lines.add("Gate entry is unavailable. Check the Gate menu for compatibility.");
+        } else if (snapshot.contains("occupied") && (!flag(snapshot,"occupied") || snapshot.getBoolean("occupied"))) {
+            lines.add("Solo entry is unavailable. Check the current raid and its joining rules.");
+        } else if (!snapshot.getBoolean("soloAllowed")) {
+            lines.add("Solo entry is unavailable. Check party options at the Gate.");
+            if (flag(snapshot,"soloPermitAvailable") && snapshot.getBoolean("soloPermitAvailable")
+                    && flag(snapshot,"soloPermitAffordable") && snapshot.contains("soloPermitCost",Tag.TAG_LONG)
+                    && snapshot.getLong("soloPermitCost")>0) {
+                lines.add("The listed solo permit costs "+snapshot.getLong("soloPermitCost")+" gold."
+                        +(snapshot.getBoolean("soloPermitAffordable")?" Confirm eligibility at the Gate."
+                                :" You cannot currently afford it."));
+            }
+        }
         else if (!snapshot.getBoolean("soloPowerRequirement"))
             lines.add("Solo power checks are disabled. Judge the encounter before entering.");
         else lines.add("The solo check passed. Confirm costs and entry at the Gate.");

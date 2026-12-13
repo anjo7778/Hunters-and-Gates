@@ -201,7 +201,7 @@ def main():
     world = ADDON / "build" / "alpha2-association" / run
     require(not world.exists(), "Dedicated world already exists")
     dest.mkdir(parents=True)
-    gradle = "gradlew.bat" if os.name == "nt" else "./gradlew"
+    gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     for phase in ("first", "reopen"):
         with (dest / (phase + ".log")).open("xb") as output:
             result = sp.run(

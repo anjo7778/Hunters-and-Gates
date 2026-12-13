@@ -13,7 +13,10 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,6 +45,12 @@ import net.solocraft.api.HunterMana;
 public final class RangedLastJudgmentTrial {
     private static final String TAG = "huntersgates_last_judgment";
     private static final int CUSTODY_TICKS = 1200, ENCOUNTER_TICKS = 12_000;
+    // This one authored spawn is across the chunk boundary from the
+    // arrival pad. Loaded terrain alone cannot guarantee entity tracking.
+    private static final BlockPos SPAWN = new BlockPos(0, RangedJobTrial.FEET, 8);
+    private static final ChunkPos SPAWN_CHUNK = new ChunkPos(SPAWN);
+    private static final TicketType<UUID> JUDGE = TicketType.create("huntersgates_last_judge",
+            UUID::compareTo, CUSTODY_TICKS + ENCOUNTER_TICKS + 1);
     private static final IdentityHashMap<MinecraftServer, Session> ACTIVE = new IdentityHashMap<>();
     private static final System.Logger LOG = System.getLogger(RangedLastJudgmentTrial.class.getName());
     private RangedLastJudgmentTrial() {}
@@ -251,7 +260,7 @@ public final class RangedLastJudgmentTrial {
         Step step = Step.RESERVE;
         Mob boss;
         BossPermit permit;
-        boolean bossAdded, enteredArena, closed, retired;
+        boolean bossAdded, enteredArena, closed, retired, spawnHeld;
         int started, buildCursor;
         String reason = "";
         PaidWitness paid;
@@ -329,7 +338,7 @@ public final class RangedLastJudgmentTrial {
             if (checkpoint == null || PowerPolicyServer.authorityLedger(server).lastJudgments().get(attempt) != checkpoint) { close(); return; }
             if (step != Step.RETURN && !RangedJobTrial.completedNativeJob(owner)) { returning("Native Job ownership changed; original return retained."); return; }
             int now = server.getTickCount();
-            if (step != Step.COMBAT && step != Step.RETURN && now - started > CUSTODY_TICKS) { returning("Native encounter custody did not settle."); return; }
+            if (step != Step.COMBAT && step != Step.RETURN && now - started > CUSTODY_TICKS) { returning("Native encounter custody did not settle at " + step + ". " + reason); return; }
             switch (step) {
                 case RESERVE -> returning("Admission was interrupted before original custody settled.");
                 case BUILD -> {
@@ -348,10 +357,17 @@ public final class RangedLastJudgmentTrial {
                 case CUSTODY -> {
                     if (!solo() || !RangedJobTrial.inside(owner.position())) { returning("Solo arena custody changed."); return; }
                     if (!ready()) return;
+                    if (!spawnHeld) {
+                        level.getChunkSource().addRegionTicket(JUDGE, SPAWN_CHUNK, 2, attempt);
+                        spawnHeld = true;
+                    }
+                    if (!level.areEntitiesLoaded(SPAWN_CHUNK.toLong()) || !level.isPositionEntityTicking(SPAWN)) {
+                        reason = "Waiting for native Judge spawn chunk entity ticking."; return;
+                    }
                     if (boss == null) {
                         boss = RangedLastJudgeBoss.create(level);
                         if (boss == null) { returning("Original Last Judge body is unavailable."); return; }
-                        boss.setUUID(bossId); boss.moveTo(.5, RangedJobTrial.FEET, 8.5, 180, 0); boss.setYBodyRot(180); boss.setYHeadRot(180);
+                        boss.setUUID(bossId); boss.moveTo(SPAWN.getX() + .5, SPAWN.getY(), SPAWN.getZ() + .5, 180, 0); boss.setYBodyRot(180); boss.setYHeadRot(180);
                         boss.setPersistenceRequired(); boss.setCanPickUpLoot(false); boss.setTarget(owner);
                         boss.getPersistentData().putUUID(TAG, attempt); boss.getPersistentData().putBoolean("huntersgates_mastery_farm", true);
                         permit = new BossPermit(this, boss); actorSession = PowerCombat.castSession(owner);
@@ -446,6 +462,10 @@ public final class RangedLastJudgmentTrial {
         }
         void retire() {
             if (retired) return; retired = true;
+            if (spawnHeld) {
+                level.getChunkSource().removeRegionTicket(JUDGE, SPAWN_CHUNK, 2, attempt);
+                spawnHeld = false;
+            }
             if (outcomes != null) { outcomes.close(); outcomes = null; }
             if (permit != null) RangedLastJudgeBoss.close(permit);
             if (boss != null && !boss.isRemoved()) boss.discard();

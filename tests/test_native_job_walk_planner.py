@@ -262,6 +262,15 @@ public final class NativeJobWalkPlannerProbe {
             double[] measured=new double[16];
             measured[i]=8*step;
             need(NativeJobWalkPlanner.turningRoom(measured,i,step)==0,"Isolated spoke");
+            double cost=NativeJobWalkPlanner.narrowLaneCost(measured,i);
+            need(cost>0&&4*measured[i]-cost>0,"A lone safe exit stays available");
+            need(4*measured[i]-cost<4*step*6,"A broad six-step lane beats an isolated eight-step cul-de-sac at equal pressure");
+            measured[(i+1)&15]=4*step;
+            need(Math.abs(NativeJobWalkPlanner.narrowLaneCost(measured,i)-12*step)<1e-8,"Discount only the isolated tail");
+            measured[(i+1)&15]=8*step;
+            need(NativeJobWalkPlanner.narrowLaneCost(measured,i)==0,"One supported turn is sufficient");
+            measured[(i+1)&15]=0;measured[(i-1)&15]=8*step;
+            need(NativeJobWalkPlanner.narrowLaneCost(measured,i)==0,"A wall on the opposite side is symmetric");
             for(int j=1;j<=3;j++)measured[(i+j)&15]=measured[(i-j)&15]=8*step;
             need(NativeJobWalkPlanner.turningRoom(measured,i,step)==3,"Room to turn past index zero");
             measured[(i-1)&15]=0;

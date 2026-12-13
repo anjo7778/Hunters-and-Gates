@@ -47,9 +47,12 @@ public final class NativeIntelligenceClientProbe {
     public static final String SCREENSHOT = "intelligence_combat";
     private static final String ABILITY = "gaster_blaster";
     private static final Vec3 ORIGIN = new Vec3(128.5, 81, 128.5);
-    // Keep the area loaded during client synchronization and camera setup.
-    // Retain only this already-loaded encounter, never
-    // recreate a removed observer. Aborted probes stop renewing automatically.
+    // Preload all seven chunks across the +/-48 survey before transferring
+    // the player. The outermost chunks need to be accessible, the arena
+    // itself entity-ticking. Aborted probes expire without renewal.
+    private static final int ARENA_RADIUS = 5;
+    private static volatile boolean clientFloor;
+    private static long transferredAt = -1;
     private static final TicketType<UUID> ENCOUNTER = TicketType.create(
             "huntersgates_intelligence_probe", UUID::compareTo, 200);
     private static final ChunkPos CENTER = new ChunkPos(BlockPos.containing(ORIGIN));
@@ -134,8 +137,10 @@ public final class NativeIntelligenceClientProbe {
         AbilityCooldowns.clear(player, "huntersgates", ABILITY);
         player.setNoGravity(true);
         player.setHealth(player.getMaxHealth());
-        player.connection.teleport(ORIGIN.x, ORIGIN.y, ORIGIN.z, 0, 0);
-        player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+        clientFloor = false;
+        transferredAt = -1;
+        player.serverLevel().getChunkSource().addRegionTicket(ENCOUNTER, CENTER, ARENA_RADIUS, player.getUUID());
+        retainedAt = now(player);
         vars.Mana = HunterMana.maximum(player); vars.MP = vars.Mana;
         CooldownManager.set(player, "mana_refresh", 12000);
         vars.syncPlayerVariables(player);
@@ -153,21 +158,38 @@ public final class NativeIntelligenceClientProbe {
         serverEvidence = Map.copyOf(record);
     }
 
-    /** Native player chunk loading and five ordinary entity ticks settle the fixture. */
+    /** Build before transfer. Never recover a fallen caster by teleporting a second time. */
     public static boolean awaitSettled(ServerPlayer player) {
         require(active && now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
         var level = player.serverLevel();
-        if (observerId == null) {
-            BlockPos center = BlockPos.containing(ORIGIN);
+        require(player.isAlive() && failure == null, "The original caster must survive arena setup");
+        BlockPos center = BlockPos.containing(ORIGIN);
+        if (transferredAt < 0) {
             if (!MonsterTerrain.loadedArea(level, center, 48)) return false;
-            require(level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(24)).isEmpty(),
+            var destination = player.getBoundingBox().move(ORIGIN.subtract(player.position()));
+            require(level.getEntitiesOfClass(Mob.class, destination.inflate(24)).isEmpty(),
                     "The combat evidence arena must contain no unrelated native mobs");
             for (int x = -18; x <= 18; x++) for (int z = -18; z <= 18; z++) {
                 level.setBlockAndUpdate(center.offset(x, -1, z), Blocks.STONE.defaultBlockState());
                 for (int y = 0; y < 4; y++) level.setBlockAndUpdate(center.offset(x, y, z), Blocks.AIR.defaultBlockState());
             }
-            level.getChunkSource().addRegionTicket(ENCOUNTER, CENTER, 3, player.getUUID());
-            retainedAt = now(player);
+            require(level.getBlockState(center.below()).is(Blocks.STONE)
+                    && level.noCollision(player, destination), "The arena must support the original caster before transfer");
+            player.connection.teleport(ORIGIN.x, ORIGIN.y, ORIGIN.z, 0, 0);
+            player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+            transferredAt = now(player);
+            var transfer = new LinkedHashMap<>(serverEvidence);
+            transfer.put("arena_transfer", Map.of("loaded_after_ticks", transferredAt - preparedAt,
+                    "tick", transferredAt, "position", point(player.position())));
+            serverEvidence = Map.copyOf(transfer);
+            return false;
+        }
+        if (observerId == null) {
+            if (!clientFloor || now(player) - transferredAt < 3) return false;
+            require(player.position().distanceToSqr(ORIGIN) < .25 && level.getBlockState(center.below()).is(Blocks.STONE),
+                    "The client and server must agree on the supported caster position");
+            require(level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(24)).isEmpty(),
+                    "The transferred arena must still contain no unrelated native mobs");
             CaveSpider observer = EntityType.CAVE_SPIDER.create(level);
             require(observer != null, "The native cave spider is registered");
             observer.setPos(ORIGIN.add(0, 0, 10));
@@ -186,6 +208,8 @@ public final class NativeIntelligenceClientProbe {
             var record = new LinkedHashMap<>(serverEvidence);
             record.put("observer_uuid", observerId.toString());
             record.put("arena_ticket_chunk", CENTER.toString());
+            record.put("client_floor_confirmed", clientFloor);
+            record.put("arena_settle_ticks", spawnedAt - transferredAt);
             record.put("movement_speed_before", speedBefore); record.put("attack_damage_before", damageBefore);
             record.put("max_health_before", maxHealthBefore); record.put("health_before", healthBefore);
             serverEvidence = Map.copyOf(record);
@@ -198,6 +222,7 @@ public final class NativeIntelligenceClientProbe {
     public static boolean castWhenReady(ServerPlayer player) {
         require(active && castAt < 0, "The real intelligence attack may be cast only once");
         require(now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
+        require(player.isAlive() && failure == null, "The original caster must survive until the paid cast");
         var observer = observer(player);
         if (!observer.onGround() || !MonsterIntelligenceRuntime.canSee(observer, player)) {
             var waiting = new LinkedHashMap<>(serverEvidence);
@@ -292,10 +317,18 @@ public final class NativeIntelligenceClientProbe {
 
     /** Read-only sampling. No tick, decision, navigation, velocity, damage or gaze is injected. */
     public static void serverTick(ServerPlayer player) {
+        if (active && castAt < 0 && failure == null && !player.isAlive()) {
+            var lost = new LinkedHashMap<>(serverEvidence);
+            lost.put("precast_death", Map.of("tick", now(player), "position", point(player.position()),
+                    "last_damage", String.valueOf(player.getLastDamageSource()), "client_floor", clientFloor,
+                    "observer_spawned", observerId != null, "transferred_at", transferredAt));
+            serverEvidence = Map.copyOf(lost);
+            failure = "Original survival caster died before the paid attack";
+        }
         if (active && failure == null && originalObserver != null && !originalObserver.isRemoved()
                 && originalObserver.level() == player.serverLevel() && now(player) - retainedAt >= 80
                 && now(player) - preparedAt <= 1200) {
-            player.serverLevel().getChunkSource().addRegionTicket(ENCOUNTER, CENTER, 3, player.getUUID());
+            player.serverLevel().getChunkSource().addRegionTicket(ENCOUNTER, CENTER, ARENA_RADIUS, player.getUUID());
             retainedAt = now(player);
         }
         if (!active || castAt < 0 || outcomeChecked || failure != null || lastSample == now(player)) return;
@@ -448,6 +481,13 @@ public final class NativeIntelligenceClientProbe {
     }
 
     public static void beginFrame() {
+        if (active && !clientFloor && observerId == null) {
+            var mc = Minecraft.getInstance();
+            if (mc.player != null && mc.level != null && mc.player.isAlive()
+                    && mc.player.position().distanceToSqr(ORIGIN) < .25
+                    && mc.level.getBlockState(BlockPos.containing(ORIGIN).below()).is(Blocks.STONE))
+                clientFloor = true;
+        }
         bodyDrawn = false; currentFrameReady = false; bodyRenderer = null;
         if (ModList.get().isLoaded("epicfight")) EpicRenderAudit.beginFrame();
     }
@@ -603,7 +643,7 @@ public final class NativeIntelligenceClientProbe {
                         && Boolean.TRUE.equals(serverEvidence.get("frame_sweep_settings_restored")),
                 "Actual native combat, its rendered frame and the restored preset sweep must finish before cleanup");
         CaveSpider observer = observer(player);
-        player.serverLevel().getChunkSource().removeRegionTicket(ENCOUNTER, CENTER, 3, player.getUUID());
+        player.serverLevel().getChunkSource().removeRegionTicket(ENCOUNTER, CENTER, ARENA_RADIUS, player.getUUID());
         observer.discard(); originalObserver = null; PowerCombat.clear(player);
         require(com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString().equals(previousNativeClass)
                 &&com.huntersandgates.classes.HunterAdvancements.definition(player).filter(job->job.id().equals(previousNativeJob)).isPresent()

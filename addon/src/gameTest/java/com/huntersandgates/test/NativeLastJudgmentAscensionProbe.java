@@ -35,7 +35,7 @@ import net.solocraft.util.VesselClaimSavedData;
  * Deliberately unpaid damage belongs only to the explicit negative attempt. */
 final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTests.Continuation {
     private enum Step { ABANDON_ENTER, ABANDON_RETURN, FAULT_ENTER, FAULT_COMBAT, FAULT_RETURN,
-        BEYOND_ENTER, BEYOND_COMBAT, BEYOND_RETURN, DIVINE_ENTER, DIVINE_COMBAT, DIVINE_RETURN }
+        BEYOND_ENTER, BEYOND_COMBAT, BEYOND_RETURN, DIVINE_ENTER, DIVINE_COMBAT, DIVINE_RETURN, DIVINE_BANK }
     private static final String GASTER=RangedLegacyRoutes.Destination.GASTER_DOMINION.canonicalRoot;
     private static final String BONES=RangedLegacyRoutes.Destination.BONE_DOMINION.canonicalRoot;
     private static final String GRAVITY=RangedLegacyRoutes.Destination.SOUL_GRAVITY.canonicalRoot;
@@ -50,6 +50,10 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     private final Consumer<LivingDeathEvent> deaths=this::died;
     private NativeCastCommits.Subscription watch;private ServerLevel watchedWorld;private UUID watchedSession;
     private Step step=Step.ABANDON_ENTER;private int age,stepAt,lastCastAt=-20,watchUntil,lastTrace=-500,room=-1,casts;
+    private static final String REWARDS="huntersgates:monarch_stage_xp_v1";
+    private CompoundTag priorMarkers;
+    private double priorLevel,priorXp,priorPoints;
+    private int returnedAt;
     private UUID attempt,abandoned,failed,beyondAttempt,divineAttempt,preSession;
     private Mob target;private JudgmentAscension beyond,divine;private double output=-1,committedMana;
     private RangedAscensionTrials.Observation lastNativeObservation;private int lastNativeObservationAt=-1;
@@ -116,14 +120,71 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
                         "Only the real returned three-room result yields Transcendent development");
                 rejectCopiedDivineReceipt();target=null;next(Step.DIVINE_ENTER);
             }}
-            case DIVINE_ENTER->{choose(.15);enter(JudgmentAscension.Kind.DIVINE);divineAttempt=attempt;next(Step.DIVINE_COMBAT);}
+            case DIVINE_ENTER->{captureBank();choose(.15);enter(JudgmentAscension.Kind.DIVINE);divineAttempt=attempt;next(Step.DIVINE_COMBAT);}
             case DIVINE_COMBAT->{fight();if(!RangedAscensionTrials.active(f.player))next(Step.DIVINE_RETURN);}
             case DIVINE_RETURN->{if(returned()){
-                divine=record(divineAttempt);verifyVictory(divine,JudgmentAscension.Kind.DIVINE);verifyFinal();done=true;return true;
+                divine=record(divineAttempt);verifyVictory(divine,JudgmentAscension.Kind.DIVINE);verifyFinal();
+                returnedAt=f.player.server.getTickCount();next(Step.DIVINE_BANK);
+            }}
+            case DIVINE_BANK->{if(verifyBank()){
+                done=true;return true;
             }}
             default->throw new AssertionError("Unexpected ordered trial phase");
         }
         return false;
+    }
+    private net.solocraft.network.SololevelingModVariables.PlayerVariables bank(){
+        return f.player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+    }
+    private void captureBank(){
+        var state=bank();
+        priorLevel=state.Level;priorXp=state.Xp;priorPoints=state.SkillPoints;
+        priorMarkers=f.player.getPersistentData().getCompound("PlayerPersisted").getCompound(REWARDS).copy();
+        h.assertTrue(priorMarkers.getAllKeys().equals(Set.of("judgment/PARTIAL","judgment/COMPLETE"))
+                &&priorMarkers.getCompound("judgment/PARTIAL").getInt("xp")==4928
+                &&priorMarkers.getCompound("judgment/COMPLETE").getInt("xp")==13312
+                &&state.HunterRank==3,"The historical C licence and only the two original awards precede Divine");
+    }
+    private boolean verifyBank(){
+        var p=f.player;var state=bank();int elapsed=p.server.getTickCount()-returnedAt;
+        h.assertTrue(elapsed>=0&&elapsed<=240&&p.serverLevel()==p.server.overworld()
+                &&p.server.getPlayerList().getPlayer(p.getUUID())==p&&state.HunterRank==3
+                &&RangedAscensionQualification.earned(p).orElse(null)==RangedDevelopmentLimits.DIVINE,
+                "Same returned Divine owner, public licence and bounded settlement window");
+        // Observe two ordinary 100-tick reconciliation cycles plus level conversion.
+        // Never invoke the reward owner, edit XP, reset a clock or grant another input.
+        if(elapsed<205)return false;
+        var expected=com.huntersandgates.progression.UncappedProgressionRules.advance(
+                (int)priorLevel,new java.math.BigDecimal(priorXp+29952),0);
+        var markers=p.getPersistentData().getCompound("PlayerPersisted").getCompound(REWARDS).copy();
+        var marker=markers.getCompound("judgment/DIVINE");
+        markers.remove("judgment/DIVINE");
+        h.assertTrue(markers.equals(priorMarkers)&&marker.getInt("schema")==1&&marker.getInt("xp")==29952
+                &&marker.hasUUID("owner")&&p.getUUID().equals(marker.getUUID("owner"))
+                &&marker.hasUUID("attempt")&&divineAttempt.equals(marker.getUUID("attempt"))
+                &&marker.hasUUID("receipt")&&divine.returned().orElseThrow().receipt().equals(marker.getUUID("receipt")),
+                "Exactly one Divine award with the original owner, attempt and return, no Beyond payment: "+marker);
+        markers.put("judgment/DIVINE",marker);
+        h.assertTrue(state.Level==expected.level()&&state.SkillPoints==priorPoints+expected.skillPointsGained()
+                &&Math.abs(state.Xp-expected.remainingXp().doubleValue())<1e-7,
+                "Native bank must conserve one payment, level costs and points: before="+priorLevel+"/"+priorXp+"/"+priorPoints
+                        +" after="+state.Level+"/"+state.Xp+"/"+state.SkillPoints);
+        h.assertTrue(NativeStageBankWitness.save(p),"The native PlayerList persists the settled Divine award");
+        try{
+            var disk=read(p.server.getWorldPath(LevelResource.ROOT).resolve("playerdata").resolve(p.getStringUUID()+".dat"));
+            var cap=disk.getCompound("neoforge:attachments").getCompound("sololeveling:player_variables");
+            h.assertTrue(disk.hasUUID("UUID")&&disk.getUUID("UUID").equals(p.getUUID())
+                    &&cap.getDouble("HunterRank")==3&&cap.getDouble("Level")==state.Level
+                    &&cap.contains("Xp",Tag.TAG_DOUBLE)&&cap.getDouble("Xp")==state.Xp
+                    &&cap.getDouble("SkillPoints")==state.SkillPoints
+                    &&disk.getCompound("NeoForgeData").getCompound("PlayerPersisted").getCompound(REWARDS).equals(markers),
+                    "The real settled player file must contain all three original awards and the exact native bank");
+        }catch(java.io.IOException failure){throw new IllegalStateException("Unreadable settled native player",failure);}
+        System.out.println("HG_LAST_JUDGMENT_DIVINE_BANK "+new com.google.gson.Gson().toJson(Map.of(
+                "owner",p.getStringUUID(),"attempt",divineAttempt.toString(),"reward",29952,"elapsed",elapsed,
+                "level_before",priorLevel,"level",state.Level,"xp_before",priorXp,"xp",state.Xp,
+                "points_before",priorPoints,"points",state.SkillPoints)));
+        return true;
     }
     private void next(Step next){step=next;stepAt=age;room=-1;lastTrace=-500;}
     private JudgmentAscension record(UUID id){return Objects.requireNonNull(PowerPolicyServer.authorityLedger(f.player.server).judgmentAscensions().get(id));}

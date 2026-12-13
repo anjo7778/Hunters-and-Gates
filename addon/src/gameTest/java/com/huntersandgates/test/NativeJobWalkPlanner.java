@@ -138,6 +138,16 @@ final class NativeJobWalkPlanner {
         }
         return room;
     }
+    /** Discount the last part of a retreat when neither adjacent heading
+     * reaches as far. In a tight lane the longest prefix can be a dead end.
+     * Keep one quarter of its travel value so an isolated exit is still
+     * usable. A wall on just one side leaves the other turn available.
+     * This ranks existing samples only and never admits an extra step. */
+    static double narrowLaneCost(double[] measured,int i) {
+        if(measured.length!=16||i<0||i>=16)throw new IllegalArgumentException("Fixed retreat fan");
+        double turn=Math.max(measured[(i+15)&15],measured[(i+1)&15]);
+        return 3*Math.max(0,measured[i]-turn);
+    }
     interface CrowdFloor {
         /** The native caller checks the complete current swept body, loaded
          * chunks and supporting floor. Endpoints alone cannot authorize it. */

@@ -227,6 +227,13 @@ public final class NativeLastJudgmentGameTests {
             var observation=RangedLastJudgmentTrial.observe(f.player).orElse(null);
             if (observation!=null&&observation.paidDamage()) paidSeen=true;
             if (observation!=null&&observation.step().equals("COMBAT")) {
+                if (combatTicks == 0) {
+                    var arena = f.player.serverLevel();
+                    h.assertTrue(boss != null && arena.getEntity(observation.boss()) == boss
+                                    && arena.areEntitiesLoaded(boss.chunkPosition().toLong())
+                                    && arena.isPositionEntityTicking(boss.blockPosition()),
+                            "The original tracked Judge must be in an entity-ticking arena before combat: "+diagnostic());
+                }
                 combatTicks++;
                 h.assertTrue(RangedLastJudgmentQualification.earnedStage(f.player).isEmpty(),
                         "No phase, paid hit or still-active boss encounter grants premature Authority");
@@ -262,7 +269,7 @@ public final class NativeLastJudgmentGameTests {
             var original=PowerPolicyServer.authorityLedger(f.player.server).lastJudgments().get(attempt);
             h.assertTrue(original!=null&&original.returned().isPresent()&&boss!=null&&boss.isRemoved()
                             &&permit!=null&&!permit.current()&&!permit.mayAct(),
-                    "The original body and capability retire before a completed real safe return");
+                    "The original body and capability retire before a completed real safe return: "+diagnostic());
             var retired=RangedLastJudgeBoss.observe(permit).orElseThrow();
             h.assertTrue(retired.closed()&&retired.sources()==0&&retired.blasterPoints()==0&&retired.bonePoints()==0
                             &&boss.visualCues().isEmpty(),

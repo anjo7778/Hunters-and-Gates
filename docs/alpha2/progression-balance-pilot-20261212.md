@@ -82,3 +82,19 @@ The original tournament case in [the broad build](https://github.com/anjo7778/Hu
 The Windows follow-up passed 550 focused Python checks and 21 focused JUnit cases with JDK 21.0.12. An initial import error in the evidence suite required supplying its normal tests directory on the Python path. The new Windows Last Judgment development run uses source manifest SHA-256 `dc317cf3b7797ce4de98dd5197773588730e7f77d2c9614929f10ae70f8f3c3e` and dev JAR SHA-256 `48edab9d7bc7d689cc945706eecadfc2d74db6c2cabc19878d5e3fbb375b03d1`. The client scene correction postdates that snapshot. The run starts from controlled historical progression and cannot qualify an ordinary launch, Association awakening, physical controls, or migration.
 
 On that follow-up the original boss reached zero health, the owner returned to the Overworld and the original Gate entry snapshot recorded level 152, 5,103 personal power, rank C (score 3), zero gold and solo permission. This is evidence for the previously failing entry checkpoint only. The first Job and prior C licence were supplied historical conditions.
+
+### Returned Judgment gallery
+
+The same Windows actor completed the native Mithril Crypt. The game recorded 15 direct casts, 1,065 direct mana, nine distinct damaging events, three original enemies and all three required mechanics. The game returned the actor to the Overworld through its original portal. Current and previous player saves after return had the same Partial and Complete reward identities. The Complete payment matched the original portfolio and completion receipt. The original event extract has SHA-256 `d75a5ae695d5dc19cfbfaade452106f1d6294d2837a143deab12cd230bf390f5`. The independent comparison of the four player files has SHA-256 `dd7def8090d432697e1a26666f8f8a71b4657ab7d762ee476f96ccef80ad7440`.
+
+| Checkpoint | Public licence | Level | XP remaining | Unspent points | Stage awards in player save |
+| --- | --- | ---: | ---: | ---: | --- |
+| Gallery admission | C | 152 | 96 | 396 | 4,928 |
+| Dungeon complete, before return | C | 152 | 142.768963 | 396 | 4,928 |
+| After return | C | 157 | 1,094.768963 | 411 | 4,928 and 13,312 |
+
+The five levels cost 12,360 XP. The pre-return bank plus the Complete award balances to within 1e-7 XP. This does not establish full-process persistence, replay after rollback, Beyond or Divine.
+
+For shared Monarch GameTests, `TestHunters.close` releases the job before removing the player. `MonarchQualificationFixture.Scope.close` restores the original capability and persistent tags, which explains the controlled starting level 150 and 390 points in final cleanup files. Use the retained pre-cleanup player files for bank measurements. A separate same-owner restart remains necessary.
+
+A 35-second Windows JFR sample during Manifestation found `RangedJobJournal.regularDirectory` on 339 of 958 sampled server-thread stacks. This is a count of sampled stacks, not a wall-time fraction or proof of the cause of every stall. The subsequent change passes the same validated journal into the immediate certificate check on the same thread without crossing any callbacks. Each new eligibility check still validates disk paths. No measured performance improvement is claimed yet.

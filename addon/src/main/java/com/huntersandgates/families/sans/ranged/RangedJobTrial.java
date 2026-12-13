@@ -88,7 +88,10 @@ public final class RangedJobTrial {
         return RangedTrialSkills.ROOTS;
     }
     private static boolean returnedCertificate(ServerPlayer p){
-        var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());
+        return returnedCertificate(p,RangedJobJournal.get(p.server));
+    }
+    private static boolean returnedCertificate(ServerPlayer p,RangedJobJournal journal){
+        var saved=journal.read(p.getUUID());
         if(saved==null||saved.pendingReturn()||saved.completed()!=6||!journal.durable())return false;
         var active=ACTIVE.get(p.server);return active==null||active.owner!=p;
     }
@@ -108,7 +111,9 @@ public final class RangedJobTrial {
         var active=ACTIVE.get(p.server);if(active!=null&&active.owner==p)return false;
         var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return false;
         var saved=journal.read(p.getUUID());if(saved!=null&&saved.pendingReturn())return false;
-        return returnedCertificate(p)||JudgmentTrialStore.read(p).filter(state->state.certified(JudgmentTrialProgress.Trial.JOB_CHANGE)).isPresent();
+        // No callback between the pending-return test and certificate check.
+        // Reuse this validated journal only within the same server-thread read.
+        return returnedCertificate(p,journal)||JudgmentTrialStore.read(p).filter(state->state.certified(JudgmentTrialProgress.Trial.JOB_CHANGE)).isPresent();
     }
     private static boolean learned(ServerPlayer p,RangedLegacyRoutes.Destination destination){
         return RangedLegacyRoutes.legacyIds().stream().filter(id->RangedLegacyRoutes.route(id).orElseThrow().destination()==destination)

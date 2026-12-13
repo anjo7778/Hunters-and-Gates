@@ -10,6 +10,7 @@ import prepare_alpha21_judgment_client as prep
 import run_alpha21_judgment_client as client
 import prepare_sans_x11_keys as xkeys
 import world_backup
+import run_alpha21_judgment_association as association
 
 
 def fresh():
@@ -24,6 +25,25 @@ class ClientReceipts(unittest.TestCase):
                 for t in ("BEGINNER", "BEGINNER", "INTERMEDIATE")]
         self.result = dict(client_mastery_hits=hits, receipts=[dict(event=fresh())],
                            second_encounter=dict(hits[-1]), second_encounter_receipt=hits[-1]["event"])
+
+    def test_paid_practice(self):
+        ticks = [70, 180, 290, 920, 1030, 1140, 1770, 1880]
+        prior, original = fresh(), fresh()
+        hits = [dict(target=fresh(), event=fresh(), age=t, loss=9, mana_before=60, mana_after=40, paid=20,
+                     tier="ADVANCED" if t == ticks[-1] else "INTERMEDIATE") for t in ticks]
+        row = dict(owner=fresh(), receipt=fresh(), age=ticks[-1], practice=hits)
+        check = lambda: association.practice_contacts(row, [prior], [original])
+        self.assertEqual(check(), ([h["target"] for h in hits], hits[-1]["event"]))
+        for index, key, value in [(0, "loss", 0), (2, "tier", "ADVANCED"), (3, "age", 890), (1, "age", 90),
+                                  (4, "paid", 0), (5, "mana_after", 20), (7, "target", prior),
+                                  (6, "target", hits[0]["target"]), (0, "event", original),
+                                  (7, "event", hits[0]["event"]), (7, "tier", "INTERMEDIATE")]:
+            with self.subTest(field=key, i=index):
+                old = hits[index][key]
+                hits[index][key] = value
+                with self.assertRaises(ValueError):
+                    check()
+                hits[index][key] = old
 
     def test_contacts(self):
         client.verify_earned_hits(self.result, self.marker)

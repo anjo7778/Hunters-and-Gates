@@ -49,7 +49,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye","practice").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -61,7 +61,7 @@ public final class JudgmentRegistrationServer {
                     .equals(List.of("profile = \"alpha2-age-of-monarchs-v1\"")),"Exact release configuration");
             String digest=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(profile)));
             report.put("release_sha256",digest);
-            if(PHASE.equals("reopen")||PHASE.equals("eye")){
+            if(!PHASE.equals("first")){
                 var prior=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve("first.json"))).getAsJsonObject();
                 require(digest.equals(prior.get("release_sha256").getAsString()),"Same native release file after restart");
             }
@@ -203,7 +203,8 @@ public final class JudgmentRegistrationServer {
         }
         if(casts.isEmpty()||target.getHealth()>=health)return false;
         require(casts.size()==1&&target.getLastHurtByMob()==p&&!target.isOnFire(),"Paid contact by this player");
-        if(checkedOriginal)reopenedOutcome(p);
+        if(PHASE.equals("practice"))practiceOutcome(p);
+        else if(checkedOriginal)reopenedOutcome(p);
         else verifyProgress(p,target.getUUID());
         inventory.forEach((slot,item)->require(net.minecraft.world.item.ItemStack.matches(item,p.getInventory().getItem(slot)),
                 "Original registration items remain in place"));
@@ -211,9 +212,69 @@ public final class JudgmentRegistrationServer {
         watch.close();target.discard();
         if(checkedOriginal){
             casts.clear();target=null;
+            if(PHASE.equals("practice"))return practice.size()==8;
             if(reopenedContacts.size()<3)return false;
         }
         return true;
+    }
+    private static final List<Map<String,Object>> practice=new ArrayList<>();
+    private static final Set<UUID> practiceEvents=new HashSet<>();
+    private static boolean practiceStep(ServerPlayer p,boolean starters){
+        require(JudgmentAwakening.awakened(p)&&JudgmentControl.currentDisclosure(p)
+                &&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
+                &&RangedUtilityController.eye(p).isEmpty(),"Same holder and disclosure, no active Eye after logout");
+        var abilities=PowerCatalog.get().abilities();
+        require(!HunterSkills.hasLearned(p,abilities.get("sans_soul_levitation").name()),
+                "Practice cannot skip Expert flight requirement");
+        if(age<45||!starters||!HunterSkills.hasLearned(p,abilities.get("sans_awakened_eye").name())
+                ||RangedPlayerSessions.ready(p).filter(s->s.current(p)).isEmpty())return false;
+        if(!checkedOriginal){
+            var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+            var history=PowerPolicyServer.judgmentHistory(p);
+            require(family.completed().contains("judgment_contact")&&!family.evidence().containsKey("judgment_practice")
+                    &&history.getCompound("karma").size()==4&&history.getCompound("mastery_1").size()==1
+                    &&history.size()==2,"Paid Eye must leave original practice and witnesses intact");
+            checkedOriginal=true;
+            report.put("explicit_disclosure",true);
+        }
+        // Let the native encounter lapse twice. No clock, cooldown or resource writes.
+        if((practice.size()==3||practice.size()==6)&&age-lastHit<=600)return false;
+        return paidContact(p);
+    }
+    private static void practiceOutcome(ServerPlayer p){
+        var history=PowerPolicyServer.judgmentHistory(p);
+        var receipt=PowerPolicyServer.judgmentReceipt(p);
+        int n=practice.size()+1;
+        var marks=history.getCompound("karma");
+        String victim=target.getUUID().toString();
+        require(marks.size()==4+n&&marks.hasUUID(victim)&&receipt.equals(marks.getUUID(victim))
+                &&history.size()==(n==8?3:2),"Exactly one new bound mark per paid contact");
+        var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+        var progress=family.evidence().get("judgment_practice");
+        UUID event;
+        if(n<8){
+            require(progress!=null&&progress.outcomes()==n&&progress.events().size()==n
+                    &&progress.events().containsAll(practiceEvents)&&progress.targets().size()==n
+                    &&progress.targets().contains(target.getUUID())&&progress.encounters().size()==1+(n-1)/3
+                    &&!history.contains("mastery_2"),"Actual practice target, event and encounter counts at "+n);
+            event=progress.events().stream().filter(id->!practiceEvents.contains(id)).findFirst().orElseThrow();
+        }else{
+            var witness=history.getCompound("mastery_2");
+            require(progress==null&&family.completed().containsAll(Set.of("judgment_contact","judgment_practice"))
+                    &&witness.size()==1,"Advanced on the eighth useful outcome");
+            String id=witness.getAllKeys().iterator().next();
+            require(witness.hasUUID(id)&&receipt.equals(witness.getUUID(id)),"Evaluation owns final practice witness");
+            event=UUID.fromString(id);
+        }
+        var q=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
+        require(practiceEvents.add(event)&&q.current(p)&&q.tier().blasterPoints==(n<8?2:3)
+                &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
+                &&!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p),
+                "Live tier and distinct practice events, no God or Manifestation");
+        practice.add(Map.of("age",age,"target",victim,"event",event.toString(),"paid",casts.getFirst().paidAmount(),
+                "loss",health-target.getHealth(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after"),
+                "tier",q.tier().name()));
+        report.put("practice",practice);lastHit=age;
     }
     private static int eyeCastAt;
     private static UUID eyeSource;
@@ -293,7 +354,8 @@ public final class JudgmentRegistrationServer {
     }
     private static boolean step(MinecraftServer server,Path world)throws Exception{
         ++age;
-        if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
+        if(PHASE.equals("practice"))require(age<=2400,"Three real encounters and eight paid attacks");
+        else if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
         else require(age<=600,"Bounded native evaluation or starter readiness timed out");
         boolean first=PHASE.equals("first");
         if(age==1){
@@ -373,7 +435,10 @@ public final class JudgmentRegistrationServer {
         // already committed. Require the exact transition on the finishing hit.
         boolean finishingHit=checkedOriginal&&reopenedContacts.size()==2&&casts.size()==1&&target!=null
                 &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
-        var expectedMastery=finishingHit||PHASE.equals("eye")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
+        if(PHASE.equals("practice"))finishingHit=practice.size()==7&&target!=null&&casts.size()==1
+                &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
+        var expectedMastery=PHASE.equals("practice")?(finishingHit?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE)
+                :finishingHit||PHASE.equals("eye")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
         require(PowerProgression.earned(p,"sans")==expectedMastery,
                 "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
         require(vars.HunterRank==1&&vars.Level==0&&!vars.Player&&vars.JOB>0&&JobChangeQuestManager.advancementPoints(p)==0
@@ -382,6 +447,7 @@ public final class JudgmentRegistrationServer {
                 "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
+        if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish(server);
         if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish(server);
         if(checkedOriginal){
             require(!first&&learned.equals(STARTERS),"All original skills remain learned on reopen");

@@ -214,6 +214,82 @@ def verify(dest, expected, run):
     print(dest, digest(dest / "evidence.json"))
 
 
+def practice_contacts(row, victims, prior_events):
+    hits = row["practice"]
+    require(type(hits) is list and len(hits) == 8, "eight practice hits")
+    used = set(victims) | set(prior_events) | {row["owner"], row["receipt"]}
+    prior = 0
+    for i, hit in enumerate(hits):
+        age = hit["age"]
+        require(type(age) is int and 45 <= age <= 2400 and age - prior > (600 if i in (3, 6) else 20)
+                and (i in (0, 3, 6) or age - prior <= 600), "practice spacing")
+        require(paid(hit) and hit["tier"] == ("ADVANCED" if i == 7 else "INTERMEDIATE"), "paid tier")
+        for key in ("target", "event"):
+            value = hit[key]
+            require(value not in used and str(uuid.UUID(value)) == value, "duplicate or invalid evidence")
+            used.add(value)
+        prior = age
+    require(prior == row["age"], "finish tick")
+    return [item["target"] for item in hits], hits[-1]["event"]
+
+
+def verify_practice(dest, expected, run):
+    baseline = read(dest / "evidence.json")
+    require(all(digest(dest / key) == value for key, value in baseline["sha256"].items()), "prior evidence changed")
+    first, reopen, eye, row = [read(dest / (phase + ".json")) for phase in ("first", "reopen", "eye", "practice")]
+    owner, rec = first["owner"], first["receipt"]
+    require(row["source"] == expected and row["run"] == run and row["stage"] == "practice"
+            and row["status"] == "passed" and type(row["pid"]) is int and row["pid"] > 0
+            and row["pid"] not in baseline["processes"] and row["copied_control_rejected"] is True
+            and row["explicit_disclosure"] is True and row["unearned_authority_credit"] is False
+            and all(row[k] == eye[k] for k in ("receipt", "owner", "job", "level", "rank", "learned", "release_sha256")),
+            "same owner, fourth process, original controls")
+    victims = [first["victim"]] + [h["target"] for h in reopen["reopened_contacts"]]
+    targets, event = practice_contacts(row, victims, [first["outcome"], reopen["earned_milestone"],
+                                                      eye["eye_source"], eye["eye_victim"]])
+    policy = tag(read_nbt(dest / "practice-policy.dat"), "data", 10)
+    records = [x.value for x in tag(policy, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
+    require(ident(policy, "judgment_candidate") == owner and tag(policy, "shared_progression_version", 3) == 1
+            and len(records) == 1 and ident(records[0], "judgment_initial") == rec
+            and [x.value for x in tag(records[0], "families", 9)] == ["sans"], "practice owner")
+    hist = tag(records[0], "judgment_history", 10)
+    groups = {"karma": victims + targets, "mastery_1": [reopen["earned_milestone"]], "mastery_2": [event]}
+    require(set(hist) == set(groups), "unexpected practice history")
+    for key, ids in groups.items():
+        entries = tag(hist, key, 10)
+        require(set(entries) == set(ids) and all(ident(entries, k) == rec for k in ids), "practice binding")
+    player = read_nbt(dest / "practice-player.dat", limit=8 * 1024 * 1024)
+    require(ident(player, "UUID") == owner and tag(player, "playerGameType", 3) == 0
+            and "huntersgates:monarch_stage_xp_v1" not in tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10),
+            "practice survival without stage reward")
+    z = tag(player, "neoforge:attachments", 10)
+    stats = tag(z, "sololeveling:player_variables", 10)
+    a = tag(z, "huntersgates:judgment_initial", 10)
+    require(tag(stats, "Player", 1) == tag(stats, "Level", 6) == tag(stats, "Xp", 6) == 0
+            and tag(stats, "JOB", 6) == eye["job"] and tag(stats, "HunterRank", 6) == 1
+            and ident(a, "owner") == owner and ident(a, "receipt") == rec and tag(a, "mode", 8) == "AUTOMATIC"
+            and tag(a, "disclosed", 1) == 1 and tag(a, "disclosed_as", 8) == "Judgment"
+            and tag(a, "disclosed_stage", 8) == "SOUL_WARDEN", "practice native state")
+    portfolio = tag(z, "huntersgates:class_advancements", 10)
+    payload = tag(portfolio, "payload", 7)
+    require(hashlib.sha256(payload).hexdigest() == tag(portfolio, "sha256", 8), "practice class digest")
+    path = dest / "practice-derived-portfolio.nbt.gz"
+    with path.open("xb") as out:
+        out.write(gzip.compress(payload, mtime=0))
+    family = read_nbt(path)
+    for key in ("jobs", "huntersgates:soul_warden", "families", "sans"):
+        family = tag(family, key, 10)
+    require(tag(family, "earned", 8) == "ADVANCED"
+            and {x.value for x in tag(family, "completed", 9)} == {"judgment_contact", "judgment_practice"},
+            "saved practice milestones")
+    result = dict(source=expected, run=run, processes=baseline["processes"] + [row["pid"]],
+                  controlled_dedicated=True, mastery="ADVANCED", paid_targets=12,
+                  natural_campaign_verified=False, authority_credit_verified=False,
+                  sha256={p.name: digest(p) for p in sorted(dest.iterdir())})
+    with (dest / "practice-evidence.json").open("x", encoding="utf8") as out:
+        json.dump(result, out, indent=2)
+
+
 def check_tree(expected):
     def git(*args):
         return sp.check_output(["git", *args], cwd=ROOT, text=True).strip()
@@ -237,6 +313,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--retain-client-input", action="store_true",
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
+    parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
     args = parser.parse_args()
     expected = args.source
     check_tree(expected)
@@ -246,7 +323,8 @@ def main():
     require(not world.exists(), "Dedicated world already exists")
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
-    for phase in ("first", "reopen", "eye"):
+    phases = ("first", "reopen", "eye") + (("practice",) if args.practice else ())
+    for phase in phases:
         with (dest / (phase + ".log")).open("xb") as output:
             result = sp.run(
                 [
@@ -288,12 +366,15 @@ def main():
                     and manifest["files"]["data/huntersgates_world_powers.dat"] == world_backup.digest(dest / "first-policy.dat"),
                     "Client input does not match this run's original player and policy")
             capture(saved / "manifest.json", dest / "closed-beginner.json")
-    capture(world / "config/huntersgates-release.toml", dest / "huntersgates-release.toml")
-    capture(
-        world / "native-world/data/huntersgates_world_powers.dat", dest / "huntersgates_world_powers.dat"
-    )
-    capture(world / "alpha1-runtime-inputs.json", dest / "alpha1-runtime-inputs.json")
-    verify(dest, expected, run)
+        if phase == "eye":
+            capture(world / "config/huntersgates-release.toml", dest / "huntersgates-release.toml")
+            capture(
+                world / "native-world/data/huntersgates_world_powers.dat", dest / "huntersgates_world_powers.dat"
+            )
+            capture(world / "alpha1-runtime-inputs.json", dest / "alpha1-runtime-inputs.json")
+            verify(dest, expected, run)
+        elif phase == "practice":
+            verify_practice(dest, expected, run)
 
 
 if __name__ == "__main__":

@@ -55,6 +55,8 @@ public final class NativeSocietyClientProbe {
     private static float targetHealthBefore;
     private static int fatigueBefore;
     private static long skillsBefore;
+    private static long releaseTick, releaseSkills;
+    private static int releaseProfileFatigue, releaseBodyFatigue;
     private static volatile UUID observedConstructId;
     private static volatile Map<String, Object> combatEvidence = Map.of();
 
@@ -201,8 +203,21 @@ public final class NativeSocietyClientProbe {
         }
     }
 
+    private static int observedBodyFatigue(HunterEntity hunter) {
+        var data = hunter.getPersistentData();
+        return data.contains(HunterCombatAIManager.TAG_FATIGUE, net.minecraft.nbt.Tag.TAG_INT)
+                ? data.getInt(HunterCombatAIManager.TAG_FATIGUE) : -1;
+    }
+
     public static void startCombat(ServerPlayer player) {
         HunterEntity hunter = hunter(player);
+        // Independent observation only. Keep the original pre-capture counters
+        // as the assertion baseline even if the profile changes before release.
+        var current = profile(player);
+        releaseTick = player.serverLevel().getGameTime();
+        releaseSkills = current.combatSkillsUsed;
+        releaseProfileFatigue = current.combatFatigue;
+        releaseBodyFatigue = observedBodyFatigue(hunter);
         hunter.setNoAi(false);
         hunter.setTarget(target(player));
         hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
@@ -229,7 +244,13 @@ public final class NativeSocietyClientProbe {
         require(!state.ready(sourceAbility,player.serverLevel().getGameTime()),
                 "NPC's successful cast must record its persistent cooldown");
         require(profile.combatFatigue > fatigueBefore && profile.combatSkillsUsed == skillsBefore + 1,
-                "NPC cast must charge native fatigue and count one skill use");
+                "NPC cast must charge native fatigue and count one skill use"
+                        + " ability=" + sourceAbility + " elapsed=" + (player.serverLevel().getGameTime()-releaseTick)
+                        + " projectile_age=" + constructs.getFirst().tickCount
+                        + " profile_fatigue(setup/release/observed)=" + fatigueBefore + "/" + releaseProfileFatigue + "/" + profile.combatFatigue
+                        + " body_fatigue(release/observed, -1=absent)=" + releaseBodyFatigue + "/" + observedBodyFatigue(hunter)
+                        + " skills(setup/release/observed)=" + skillsBefore + "/" + releaseSkills + "/" + profile.combatSkillsUsed
+                        + " same_profile=" + (profile == originalProfile) + " same_body=" + hunter.getUUID().equals(originalPresenceId));
         // Prevent unrelated native skills from damaging the target while this
         // already-created beam charges. Its damage is still the real engine path.
         hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY,

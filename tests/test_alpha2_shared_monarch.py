@@ -62,6 +62,24 @@ def s_admission(actor,identity='frost'):
 
 
 class SharedMonarchEvidenceChecks(unittest.TestCase):
+    def test_distinct_approach_receipts_cannot_qualify_boss_combat(self):
+        uid=lambda:str(uuid.uuid4())
+        actor,instance,boss,event=uid(),uid(),uid(),uid()
+        example=dict(actor=actor,instance=instance,boss=boss,native_ticks=500,
+                     paid_inputs=[dict(native_tick=300,receipt=event)])
+        payment=dict(actor=actor,instance=instance,ability='monarch_iron_rebuke',receipt=uid(),target=uid(),
+                     age=127,native_tick=210,paid=40,mana_before=200,mana_after=160,cooldown=300)
+        def verify(rows,reported=None):
+            runner.field_defense(dict(example,approach_inputs=rows),
+                                 '\n'.join('HG_FIELD_PAID '+json.dumps(x) for x in (rows if reported is None else reported)))
+        verify([payment])
+        with self.assertRaises(ValueError):verify([payment],[])
+        with self.assertRaises(ValueError):verify([payment,dict(payment,native_tick=255)])
+        for key,value in [('receipt',event),('ability','monarch_iron_manifestation'),('target',boss),
+                          ('actor',uid()),('instance',uid()),('native_tick',310),('mana_after',200),('cooldown',0)]:
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                verify([dict(payment,**{key:value})])
+
     def test_contextual_panel_consumes_only_original_divine_bank(self):
         actor=str(uuid.uuid4())
         rows=[]

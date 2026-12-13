@@ -167,6 +167,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 "Native dimension custody retains the exact earned Divine parent");
         if(phase==2){
             h.assertTrue(age-phaseAt<2400,"Original GOD activation and supported approach must finish: "+status());
+            if(contextual()&&"1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))&&defendApproach())return false;
             if(!encounter.activated()||encounter.trackedMobs().isEmpty()){
                 walk(Vec3.atBottomCenterOf(encounter.markers().getFirst().position()),null);return false;
             }
@@ -488,7 +489,63 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private boolean positive(Route value){
         var observed=probe.observations().get(value);return observed!=null&&observed.hits()>0&&observed.damage()>0;
     }
-    private void cast(String root){
+    private final List<Map<String,Object>> approachInputs=new ArrayList<>();
+    private int approachSwings;
+    // The first field comparison walked into a visible First Draft at age 155.
+    // Hold the current cell against approaching guards rather than walking
+    // through them. Keep every gate debit separate from the protected God probe.
+    private boolean defendApproach(){
+        net.minecraft.world.entity.Mob threat=null;
+        double nearest=18*18;
+        for(var mob:dungeon.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(18))){
+            if(!mob.isAlive()||mob.isRemoved()||mob.isNoAi()||mob.noPhysics||mob.getTarget()!=p
+                    ||BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).equals(BOSS)
+                    ||!p.canAttack(mob)||p.isAlliedTo(mob)||p.distanceToSqr(mob)>nearest
+                    ||!PowerCombat.hasLoadedLineOfSight(p,mob))continue;
+            threat=mob;nearest=p.distanceToSqr(mob);
+        }
+        if(threat==null)return false;
+        if(witnessed.add(threat.getUUID())){
+            h.assertTrue(witnessed.size()<=256,"Bounded approach contacts");
+            System.out.println("HG_FIELD_THREAT age="+age+" target="+threat.getUUID()+" type="
+                    +BuiltInRegistries.ENTITY_TYPE.getKey(threat.getType())+" health="+threat.getHealth()
+                    +" distance="+p.distanceTo(threat)+" actor="+p.getUUID()+" instance="+instance.id());
+        }
+        face(threat.getEyePosition());
+        if(age-lastCast>=24){
+            for(String root:List.of("monarch_iron_rebuke","super_strength_2","reinforcement_2")){
+                int range=switch(root){case "monarch_iron_rebuke"->12;case "reinforcement_2"->7;default->18;};
+                if(nearest>range*range||AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0)continue;
+                var ability=PowerCatalog.get().abilities().get(root);
+                if(ability==null||!HunterSkills.hasLearned(p,ability.name()))continue;
+                int before=approachInputs.size();
+                cast(root,approachInputs);
+                if(approachInputs.size()>before){
+                    var paid=new LinkedHashMap<>(approachInputs.getLast());
+                    paid.put("actor",p.getStringUUID());paid.put("instance",instance.id());
+                    paid.put("target",threat.getStringUUID());paid.put("age",age);
+                    paid.put("cooldown",AbilityCooldowns.remainingTicks(p,"huntersgates",root));
+                    approachInputs.set(before,Map.copyOf(paid));
+                    System.out.println("HG_FIELD_PAID "+new GsonBuilder().create().toJson(paid));
+                    return true;
+                }
+                break;
+            }
+        }
+        if(p.canInteractWithEntity(threat,0)){
+            if(age-lastMelee>=20&&p.getAttackStrengthScale(0)>=.99f&&threat.invulnerableTime<=10){
+                float before=threat.getHealth();
+                p.attack(threat);lastMelee=age;
+                if(++approachSwings<=128)System.out.println("HG_FIELD_CONTACT age="+age+" target="+threat.getUUID()
+                        +" before="+before+" after="+threat.getHealth()+" player_health="+p.getHealth());
+            }
+            return true;
+        }
+        return nearest<=25&&threat.getDeltaMovement().dot(p.position().subtract(threat.position()))>0;
+    }
+
+    private void cast(String root){cast(root,paidInputs);}
+    private void cast(String root,List<Map<String,Object>> ledger){
         if(age-lastCast<24||AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0)return;
         var ability=PowerCatalog.get().abilities().get(root);
         h.assertTrue(ability!=null&&HunterSkills.hasLearned(p,ability.name()),"Only an originally learned native kit enters GOD combat: "+root);
@@ -509,8 +566,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         &&before-HunterMana.current(p)==receipts.getFirst().paidAmount()
                         &&AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0,
                 "Every positive native GOD kit input owns one exact canonical payment and clock");
-        h.assertTrue(paidInputs.size()<128,"Original GOD input observations remain bounded");
-        paidInputs.add(Map.of("ability",root,"receipt",receipts.getFirst().eventId().toString(),
+        h.assertTrue(paidInputs.size()+approachInputs.size()<128,"Original GOD input observations remain bounded");
+        ledger.add(Map.of("ability",root,"receipt",receipts.getFirst().eventId().toString(),
                 "native_tick",p.server.getTickCount(),"paid",receipts.getFirst().paidAmount(),
                 "mana_before",before,"mana_after",HunterMana.current(p)));
     }
@@ -793,7 +850,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         row.put("final_boss_health",boss.getHealth());row.put("final_boss_max",boss.getMaxHealth());
         row.put("routes",observations);row.put("required_routes",required);row.put("paid_inputs",paidInputs);
         row.put("public_scope_rejected",true);row.put("original_paid_lease_replay_rejected",paidLeaseRejected);
-        if(contextual())row.put("contextual",java.util.Objects.requireNonNull(contextualReceipt));
+        if(contextual()){
+            row.put("contextual",java.util.Objects.requireNonNull(contextualReceipt));
+            row.put("approach_inputs",List.copyOf(approachInputs));
+        }
         row.put("native_ticks",age);row.put("maximum_ticks",MAX_TICKS);row.put("boss_defeated",false);
         row.put("walking",Map.of("inputs",walkingInputs,"plans",walkingPlans,"prefixes",walkingPrefixes,
                 "observed_regions",walkingRegions.size(),"last_status",walkingStatus));

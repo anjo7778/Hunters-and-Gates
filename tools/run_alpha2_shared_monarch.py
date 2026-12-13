@@ -361,6 +361,32 @@ def expedition_investment(console,actor,settled):
     return dict(initial=initial,expedition=result)
 
 
+def field_defense(donor, console):
+    marker='HG_FIELD_PAID '
+    rows=[json.loads(line.split(marker,1)[1]) for line in console.splitlines() if marker in line]
+    inputs=donor.get('approach_inputs',[])
+    require(type(inputs) is list and inputs==rows and len(inputs)+len(donor['paid_inputs'])<=128,
+            'Separate observed approach debits required')
+    receipts={item['receipt'] for item in donor['paid_inputs']}
+    previous=-24
+    for item in inputs:
+        event=original_uuid(item.get('receipt'),'Approach receipt')
+        target=original_uuid(item.get('target'),'Approach target')
+        require(event not in receipts and target not in (donor['actor'],donor['boss'])
+                and item.get('actor')==donor['actor'] and item.get('instance')==donor['instance']
+                and item.get('ability') in ('monarch_iron_rebuke','super_strength_2','reinforcement_2')
+                and type(item.get('age')) is int and 0<item['age']<=donor['native_ticks']
+                and type(item.get('native_tick')) is int and item['native_tick']-previous>=24
+                and item['native_tick']<donor['paid_inputs'][0]['native_tick']
+                and type(item.get('cooldown')) is int and item['cooldown']>0
+                and type(item.get('paid')) is int and item['paid']>0
+                and finite(item.get('mana_before')) and finite(item.get('mana_after'))
+                and item['mana_before']-item['mana_after']==item['paid'] and item['mana_after']>=0,
+                'Invalid or recycled field defense')
+        receipts.add(event)
+        previous=item['native_tick']
+
+
 def contextual_receipt(donor: dict, console: str) -> dict:
     marker='HG_ALPHA21_CONTEXTUAL_ADMISSION '
     lines=[line.split(marker,1)[1] for line in console.splitlines() if marker in line]
@@ -469,6 +495,8 @@ def evidence(runtime: Path,identity: str,starting: dict,*,challenge_console: str
         identities.add(receipt);previous=item['native_tick']
     require({manifestation,PAID_ATTACKS[identity]}<={item['ability'] for item in paid},
             'The original manifestation replay control and actual paid kit input are both required')
+    if challenge:
+        field_defense(donor,challenge_console)
     return {'journey_sha256':digest(path),'god_sha256':digest(god),'journey':row,'god':donor}
 
 

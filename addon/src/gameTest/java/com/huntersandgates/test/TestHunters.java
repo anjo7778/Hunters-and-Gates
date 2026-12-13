@@ -321,11 +321,34 @@ public final class TestHunters implements AutoCloseable {
         }
     }
 
+    // A terminal test action. Never redirect a stale body's logout over a
+    // subsequent same-profile login. Only the original listener can hand off.
+    private ServerPlayer respawnedOwner;
+    ServerPlayer respawnForLogout(){
+        var list=player.server.getPlayerList();
+        var listener=player.connection;
+        if(closed||!observing||tickingConnection||job!=null||respawnedOwner!=null||player.isAlive()
+                ||list.getPlayer(player.getUUID())!=player||listener.player!=player||transport.getPacketListener()!=listener)
+            throw new IllegalStateException("Expected this registered dead player and its original transport");
+        try{
+            listener.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(
+                    net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+        }finally{
+            var current=list.getPlayer(player.getUUID());
+            if(current!=null&&current!=player&&current.connection==listener&&listener.player==current
+                    &&transport.getPacketListener()==listener)respawnedOwner=current;
+        }
+        if(respawnedOwner==null||!respawnedOwner.isAlive())
+            throw new IllegalStateException("The original listener did not receive its living replacement");
+        return respawnedOwner;
+    }
+
     @Override
     public void close() {
         if(closed)return;closed=true;
+        var owner=respawnedOwner==null?player:respawnedOwner;
         PvpBatchFixture.cleanupAll(this::releaseNativeConnectionTicking,this::releaseJob,
-                ()->{if(observing){player.server.getPlayerList().remove(player);observing=false;}},
-                player::discard,channel::finishAndReleaseAll);
+                ()->{if(observing){player.server.getPlayerList().remove(owner);observing=false;}},
+                owner::discard,channel::finishAndReleaseAll);
     }
 }

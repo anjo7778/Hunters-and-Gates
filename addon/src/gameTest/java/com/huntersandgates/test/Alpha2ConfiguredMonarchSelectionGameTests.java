@@ -125,10 +125,31 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             "Disk login retains the sole current Survival owner, base class, entitlement and mana for "+id);
                     for(String other:JOBS)select(live,MonarchNativeAccess.vessel(MonarchRoster.byId(other).orElseThrow()).orElseThrow());
                     Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,snapshot,claims,"No duplicate or replacement after disk login");
+                    var state=second.state();
+                    double level=state.Level,xp=state.Xp,points=state.SkillPoints,gold=state.golds;
+                    double job=state.JOB,questPoints=state.jobadvpoint;
+                    helper.assertTrue(live.isAlive()&&live.hurt(live.damageSources().genericKill(),1_000_000)
+                                    &&live.isDeadOrDying()&&!live.isAlive(),
+                            "Controlled lethal native damage after disk login for "+id);
+                    var replacement=second.respawnForLogout();
+                    var restored=replacement.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+                    helper.assertTrue(replacement!=live&&replacement!=old&&replacement.getUUID().equals(uuid)
+                                    &&replacement.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&restored.Player
+                                    &&restored.Level==level&&restored.Xp==xp&&restored.SkillPoints==points&&restored.golds==gold
+                                    &&restored.JOB==job&&restored.jobadvpoint==questPoints&&HunterClassAccess.role(replacement).equals(baseClass)
+                                    &&VesselRegistry.of(replacement).orElse(null)==vessel&&JobChangeQuestManager.isFinished(replacement)
+                                    &&!JobChangeQuestManager.isSelectionPending(replacement)&&MonarchNativeAccess.holdsClaim(server,uuid,key)
+                                    &&HunterAdvancements.definition(replacement).filter(d->d.id().equals(id)).isPresent()
+                                    &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&ledger.count(key)==1
+                                    &&!SansQualification.trueAuthority(replacement)&&!SansQualification.godQualified(replacement),
+                            "Native death clone must retain only the original character and claim for "+id);
+                    var postDeath=restored.serializeNBT(replacement.registryAccess()).copy();
+                    select(replacement,vessel);
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,replacement,postDeath,claims,"No post-death reacquisition or payout");
                     com.mojang.logging.LogUtils.getLogger().info(
-                            "HG_ALPHA21_MONARCH_REJOIN id={} native={} job={} claim={} owner={} saved={} holders={}",
-                            MonarchNativeAccess.identity(live).orElseThrow(),VesselRegistry.of(live).orElseThrow().id(),
-                            (int)second.state().JOB,key,uuid,digest,ledger.count(key));
+                            "HG_ALPHA21_MONARCH_REJOIN id={} native={} job={} claim={} owner={} saved={} holders={} respawned={}",
+                            MonarchNativeAccess.identity(replacement).orElseThrow(),VesselRegistry.of(replacement).orElseThrow().id(),
+                            (int)restored.JOB,key,uuid,digest,ledger.count(key),replacement.isAlive());
                 }
             }catch(java.io.IOException|java.security.NoSuchAlgorithmException failure){
                 throw new AssertionError("Cannot identify the original native player save",failure);

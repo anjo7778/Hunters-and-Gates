@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -88,7 +89,7 @@ def validate_native_observations(console: str) -> dict:
 
 
 REJOIN_PREFIX='HG_ALPHA21_MONARCH_REJOIN'
-REJOIN=re.compile(REJOIN_PREFIX+r' id=([a-z_]+) native=([a-z0-9_:]+) job=(\d+) claim=([a-z0-9_:]+) owner=([a-f0-9-]{36}) saved=([a-f0-9]{64}) holders=(\d+)(?=\s|$)')
+REJOIN=re.compile(REJOIN_PREFIX+r' id=([a-z_]+) native=([a-z0-9_:]+) job=(\d+) claim=([a-z0-9_:]+) owner=([a-f0-9-]{36}) saved=([a-f0-9]{64}) holders=(\d+) respawned=true(?=\s|$)')
 
 
 def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict]:
@@ -103,7 +104,7 @@ def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict
         require(str(profile)==owner and owner not in seen,'Rejoin case requires its own independent character')
         seen.add(owner)
         # PlayerDataStorage rotates the first logout to .dat_old during the second logout.
-        hashes=[]
+        hashes=[];banks=[]
         for suffix in ('.dat_old','.dat'):
             path=players/(owner+suffix)
             require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=16*1024*1024,
@@ -112,10 +113,18 @@ def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict
             words=closed.tag(record,'UUID',11)
             require(len(words)==4 and b''.join(w.to_bytes(4,'big',signed=True) for w in words)==profile.bytes,
                     'Player file belongs to another profile')
+            require(closed.tag(record,'Health',5)>0,'Dead profile persisted instead of the living body')
+            stats=closed.tag(closed.tag(record,'neoforge:attachments',10),'sololeveling:player_variables',10)
+            bank={k:closed.tag(stats,k,6) for k in ('Level','Xp','SkillPoints','golds','JOB')}
+            require(all(math.isfinite(v) and v>=0 for v in bank.values()) and bank['JOB']==int(job)
+                    and bank['Level']>=100 and bank['Level'].is_integer() and bank['SkillPoints'].is_integer(),
+                    'Invalid progression or different job on disk')
+            banks.append(bank)
             hashes.append(digest(path))
+        require(banks[0]==banks[1],'Native progression changed after the disk login and respawn')
         require(hashes[0]==saved,'Archived pre-login player data does not match the original observation')
         results.append(dict(identity=identity,owner=owner,before_sha256=saved,after_sha256=hashes[1],
-                            controlled_start=True,whole_process_restart=False))
+                            controlled_start=True,whole_process_restart=False,native_respawn=True,bank=banks[1]))
     return sorted(results,key=lambda item:item['identity'])
 
 

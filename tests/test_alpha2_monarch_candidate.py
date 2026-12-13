@@ -3,6 +3,7 @@ import sys
 import unittest
 import uuid
 import gzip
+import struct
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -60,21 +61,31 @@ class Alpha2MonarchCandidateChecks(unittest.TestCase):
             records=[]
             for index,(identity,(native,job,key)) in enumerate(runner.EXPECTED.items(),20):
                 owner=uuid.UUID(int=(1<<127)+index)
-                encoded=gzip.compress(b'\x0a\0\0\x0b\0\x04UUID\0\0\0\x04'+owner.bytes+b'\0')
+                def name(key):
+                    return struct.pack('>H',len(key))+key.encode()
+                def player_save(xp):
+                    bank={'Level':100,'Xp':xp,'SkillPoints':12,'golds':70,'JOB':job}
+                    return gzip.compress(b'\x0a\0\0\x0b\0\x04UUID\0\0\0\x04'+owner.bytes
+                        +b'\x05'+name('Health')+struct.pack('>f',20)
+                        +b'\x0a'+name('neoforge:attachments')+b'\x0a'+name('sololeveling:player_variables')
+                        +b''.join(b'\x06'+name(k)+struct.pack('>d',v) for k,v in bank.items())+b'\0\0\0',mtime=0)
+                encoded=player_save(10)
                 for suffix in ('.dat_old','.dat'):
                     path=players/(str(owner)+suffix)
                     path.write_bytes(encoded)
-                records.append(f'{runner.REJOIN_PREFIX} id={identity} native={native} job={job} claim={key} owner={owner} saved={runner.digest(path)} holders=1')
+                records.append(f'{runner.REJOIN_PREFIX} id={identity} native={native} job={job} claim={key} owner={owner} saved={runner.digest(path)} holders=1 respawned=true')
             log='\n'.join(records)
             self.assertEqual(7,len(runner.validate_rejoins(log,players,selections)))
             for bad in ('\n'.join(records[1:]),log+'\n'+records[0],log.replace('holders=1','holders=10'),
-                        log.replace('saved=','saved=0'),log.replace('id=void','id=frost'),log.replace('job=10 ','job=9 '),
+                        log.replace('respawned=true','respawned=false'),log.replace('saved=','saved=0'),log.replace('id=void','id=frost'),log.replace('job=10 ','job=9 '),
                         log.replace(str(owner),str(uuid.UUID(int=1))),log.replace(str(owner),str(uuid.UUID(int=owner.int-1)))):
                 with self.assertRaises(ValueError):runner.validate_rejoins(bad,players,selections)
             previous=players/(str(owner)+'.dat_old')
             previous.write_bytes(gzip.compress(gzip.decompress(encoded),mtime=42))
             with self.assertRaises(ValueError):runner.validate_rejoins(log,players,selections)
             previous.write_bytes(encoded)
+            path.write_bytes(player_save(11))
+            with self.assertRaises(ValueError):runner.validate_rejoins(log,players,selections)
             path.write_bytes(next(file for file in players.glob('*.dat') if file!=path).read_bytes())
             with self.assertRaises(ValueError):runner.validate_rejoins(log,players,selections)
             path.unlink()

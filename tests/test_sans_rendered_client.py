@@ -407,6 +407,21 @@ class ActualNativeSaveBoundaryControls(unittest.TestCase):
     def reject(self,change):
         data=self.fixture();change(data)
         with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_native_save_boundary(data)
+    def test_association_regen_is_body_bound_ordered_and_contiguous(self):
+        d=self.fixture()
+        d.update(visual_variant='association',native_association_recovery=[
+            dict(owner='same',body=1,tick=289,observation=2,before=10999,after=11000)])
+        d['after_aerial_native_save_baseline'].update(mana=10999,observation=1)
+        d['native_idle_before_save_samples'][0]['before']['observation']=3
+        d['actual_native_before_save']['observation']=4
+        d['reopened_expected_before_save']['observation']=4
+        self.assertTrue(rendered.verify_native_save_boundary(d))
+        for field,value in [('body',2),('tick',321),('before',10998),('after',11001),('owner','other'),('observation',1)]:
+            broken=copy.deepcopy(d)
+            broken['native_association_recovery'][0][field]=value
+            with self.assertRaises(ValueError):rendered.verify_native_save_boundary(broken)
+        for variant in ('standard','titan'):
+            with self.assertRaises(ValueError):rendered.verify_native_save_boundary(dict(d,visual_variant=variant))
     def test_explicit_original_idle_formatter_and_exact_raw_reopen(self):self.assertTrue(rendered.verify_native_save_boundary(self.fixture()))
     def test_action_time_sample_cannot_be_relabelled_as_save_time(self):self.reject(lambda d:d.update(actual_native_before_save=d['after_aerial_native_save_baseline']))
     def test_idle_cannot_grant_resources(self):self.reject(lambda d:d['native_idle_before_save_samples'][0]['before'].update(mana=12000))

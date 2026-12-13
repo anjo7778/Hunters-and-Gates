@@ -177,6 +177,38 @@ public final class SansRangedClientProof {
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
                           double level,double job,double points,String learned,long revision,int quantity,String blasterType,boolean automaticDodge,long observation){}
 
+    private record Recovery(UUID owner,int body,int tick,long observation,double before,double after){}
+    private final List<Recovery> recovered=new ArrayList<>();
+    private double recoveryHead=Double.NaN;
+    public static void nativeRecovery(ServerPlayer p,boolean head){
+        var proof=serializerObserver;
+        if(proof==null||proof.associationReceipt==null||!proof.observeNativeIdle||!p.server.isSameThread()
+                ||!proof.owner.equals(p.getUUID())||p.server.getPlayerList().getPlayer(proof.owner)!=p)return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4)
+                .anyMatch(f->f.getDeclaringClass()==net.solocraft.procedures.ManaRegenProcedure.class
+                        &&f.getMethodName().equals("onPlayerTick"))))return;
+        var bank=HunterMana.current(p);
+        if(head){
+            require(Double.isNaN(proof.recoveryHead),"No nested recovery");
+            proof.recoveryHead=bank;return;
+        }
+        double start=proof.recoveryHead;proof.recoveryHead=Double.NaN;
+        require(Double.isFinite(start)&&bank>=start&&bank<=proof.afterAerial.maximum(),"Only bounded natural recovery");
+        if(bank>start){
+            require(proof.recovered.size()<512,"Bounded recovery evidence");
+            proof.recovered.add(new Recovery(p.getUUID(),System.identityHashCode(p),p.tickCount,++proof.observationSequence,start,bank));
+        }
+    }
+    private double verifiedMana(Sample sample){
+        double expected=afterAerial.mana();
+        for(var gain:recovered){
+            if(gain.observation()>=sample.observation())break;
+            require(gain.owner().equals(sample.owner())&&gain.body()==sample.body()&&gain.before()==expected
+                    &&gain.tick()<=sample.tick(),"No unexplained recovery between observed native gains");
+            expected=gain.after();
+        }
+        return expected;
+    }
     public static void observeOriginalSkillSerializer(ServerPlayer player,boolean before){
         var proof=serializerObserver;
         if(proof==null||(!proof.observeNativeIdle&&!proof.observeBetweenActions&&!proof.observeSettings&&!proof.observeAerialCustody)||!player.server.isSameThread()
@@ -628,16 +660,21 @@ public final class SansRangedClientProof {
         phase("gaster-charging",RangedBlasterFrame.Phase.CHARGING);
         phase("gaster-firing",RangedBlasterFrame.Phase.FIRING);
         waitFor("actual optional HUD rendered during the same original paid source",()->captures.containsKey("hud-combat"));
-        action("verify the real caster moved the aiming arm after physical input",()->{
+        waitFor("verify the real caster moved the aiming arm after physical input",()->{
             var draw=com.huntersandgates.families.sans.client.SansCastClient.lastDraw(owner).orElse(null);
             var motion=com.huntersandgates.families.sans.client.SansCastClient.motion(owner).orElse(null);
             if(draw!=null)evidence.put("native_paid_aim_draw",draw);
             if(motion!=null)evidence.put("native_paid_aim_motion",motion);
+            // Two client ticks can run inside a single render. Only wait while
+            // this original paid gesture is still playing. Never replay it.
+            if((motion==null||motion.frames()<2)&&mc.player!=null
+                    &&com.huntersandgates.families.sans.client.SansCastClient.active(mc.player))return false;
             require(draw!=null&&motion!=null&&draw.frame()>beforePoseFrame&&draw.generation()==motion.generation()
                     &&draw.source().equals("gaster_blaster")&&draw.gesture()==com.huntersandgates.families.sans.SansCastGesture.AIM
                     &&draw.otherPartsUntouched()&&motion.frames()>=2&&Float.isFinite(motion.maximumHandChange())&&motion.maximumHandChange()>0
                     &&(draw.renderer().equals("native_humanoid")||draw.renderer().equals("epicfight_native")),
                     "Actual paid Gaster needs its own changing arm pose on the rendered owner");
+            return true;
         });
         server("finish paid source under original native lifetime",p->{if(FamilyConstructs.count(p)!=0)return false;
             require(receipts.size()==1,"One physical gesture must have exactly one actual original native root receipt");subscription.close();evidence.put("receipts",List.copyOf(receipts));
@@ -732,9 +769,11 @@ public final class SansRangedClientProof {
         server("observe original native serializer before actual save",p->{
             var transactions=List.copyOf(nativeIdleSaveSamples);if(transactions.isEmpty())return false;
             evidence.put("native_idle_before_save_samples",transactions);
+            if(associationReceipt!=null)evidence.put("native_association_recovery",List.copyOf(recovered));
             var transaction=transactions.getLast();var current=transaction.after();
             for(var entry:transactions){
                 var first=entry.before();var last=entry.after();
+                require(first.mana()==verifiedMana(first),"Every balance change requires a native recovery observation");
                 require(first.tick()==last.tick()&&first.body()==last.body()&&first.owner().equals(last.owner())
                         &&first.mana()==last.mana()&&first.maximum()==last.maximum()&&first.sources()==last.sources()
                         &&first.level()==last.level()&&first.job()==last.job()&&first.points()==last.points()
@@ -742,13 +781,14 @@ public final class SansRangedClientProof {
                         &&(first.learned().equals(last.learned())||first.learned().equals("."+last.learned())),"Actual original native serializer may change only its leading sentinel");
             }
             require(current.owner().equals(afterAerial.owner())&&current.body()==afterAerial.body()
-                    &&current.mana()==afterAerial.mana()&&current.maximum()==afterAerial.maximum()&&current.sources()==afterAerial.sources()
+                    &&current.mana()==verifiedMana(current)&&current.maximum()==afterAerial.maximum()&&current.sources()==afterAerial.sources()
                     &&current.level()==afterAerial.level()&&current.job()==afterAerial.job()&&current.points()==afterAerial.points()
                     &&sameNativeSkillFormatting(current.learned(),afterAerial.learned())&&current.revision()==afterAerial.revision()
                     &&current.quantity()==afterAerial.quantity()&&current.blasterType().equals(afterAerial.blasterType())&&current.automaticDodge()==afterAerial.automaticDodge(),
                     "Actual native pre-save observation cannot grant or remove skills/resources/preferences");
             // Observe the ORIGINAL handler's actual return; no periodic client
             // polling can miss this narrow native formatter boundary.
+            if(associationReceipt!=null&&current.mana()!=current.maximum())return false;
             if(current.tick()<=afterAerial.tick()||current.tick()%40!=0||current.learned().startsWith(".")||p.tickCount-current.tick()>4)return false;
             actualBeforeSave=current;observeNativeIdle=false;evidence.put("actual_native_before_save",current);evidence.put("native_before_save_poll",sample(p));return true;
         });

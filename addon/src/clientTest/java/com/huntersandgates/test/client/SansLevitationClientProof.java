@@ -367,6 +367,12 @@ public final class SansLevitationClientProof {
         action("release actual forward and ascend keys",()->{input.up("w");input.up("space");});
         server("neutral native motion settles before hover observation",p->{var b=sample(p);if(b.accepted()==null||b.accepted().jumping()||b.accepted().forward()!=0||b.accepted().strafe()!=0||Math.abs(b.velocity().y)>.12)return false;
             if(hoverStart<0){hoverStart=b.nativeTick()+8;return false;}if(b.nativeTick()<hoverStart)return false;
+            // Neutral keys can arrive while the same paid body is still
+            // correcting at full ascent speed. Require actual support first.
+            // Retain all transition frames. Never reset a begun hover.
+            if(b.force()==null||b.force().input().jumping()||b.force().input().descending()
+                    ||b.force().input().forward()!=0||b.force().input().strafe()!=0
+                    ||Math.abs(b.force().desired().y)>.04)return false;
             require(b.position().y>groundY+1&&flightSource.equals(b.paidSource()),"Actually airborne original source required for hover");hoverFirst=b;hoverStart=b.nativeTick();evidence.put("hover_first",b);return true;});
         server("one hundred consecutive actual native airborne hover ticks",p->{var b=sample(p);if(b.nativeTick()-hoverStart<100)return false;
             var trace=nativeBodies.stream().filter(v->v.nativeTick()>=hoverStart&&v.nativeTick()<=b.nativeTick()).toList();

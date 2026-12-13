@@ -67,6 +67,9 @@ def verify_proof(result,marker):
             and force['desired']['y']>0 and sum(force['desired'][k]**2 for k in ('x','z'))>0,'Actual native source must apply original physical forward/up input and translate the unmounted body')
     require(direction['sequence']>0 and force['input']['sequence']>0,'Actual accepted source-bound physical intent required')
     start,end=result['hover_first'],result['hover_last'];require(end['nativeTick']-start['nativeTick']>=100,'At least100actual native hover ticks required')
+    settled=start['force'];neutral=settled['input']
+    require(abs(settled['desired']['y'])<=.04 and neutral['jumping'] is False and neutral['descending'] is False
+            and neutral['forward']==neutral['strafe']==0,'Hover must start on actual neutral support after the ascent transition')
     observations=result['native_bodies'];require(isinstance(observations,list) and len(observations)<=512,'Bounded original native body observations required')
     trace=[b for b in observations if start['nativeTick']<=b['nativeTick']<=end['nativeTick']]
     require(len(trace)>=100 and result['hover_native_ticks']==len(trace),'Every actual consecutive hover body must be retained')

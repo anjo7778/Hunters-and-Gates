@@ -177,16 +177,35 @@ def verify_native_save_boundary(result):
     transactions=result['native_idle_before_save_samples'];poll=result['native_before_save_poll']
     require(1<=len(transactions)<=64 and transactions[-1]['after']==saved,'Retain bounded actual native serializer calls and exact original return snapshot')
     previous=action['tick']
+    gains=result.get('native_association_recovery',[])
+    require(len(gains)<=512 and (not gains or result.get('visual_variant')=='association'),'Only real Association recovery may affect idle balance')
+    balance=action['mana']
+    index=0
+    if result.get('visual_variant')=='association':
+        require(saved['mana']==saved['maximum'],'Wait for native full recovery before saving')
+        previous_observation=action['observation']
     for transaction in transactions:
         require(transaction['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only the pinned original native serializer can supply this observation')
         first,last=transaction['before'],transaction['after']
         require(type(first['tick']) is int and first['tick']==last['tick'] and first['tick']>previous,'Record the actual same-tick original native invocation')
         previous=last['tick']
+        if result.get('visual_variant')=='association':
+            while index<len(gains) and gains[index]['observation']<first['observation']:
+                gain=gains[index]
+                require(gain['owner']==action['owner'] and gain['body']==action['body']
+                        and action['tick']<=gain['tick']<=first['tick'] and gain['observation']>previous_observation
+                        and gain['before']==balance<gain['after']<=action['maximum'],'Foreign or discontinuous native recovery')
+                index+=1
+                balance=gain['after']
+                previous_observation=gain['observation']
+            require(previous_observation<first['observation']<last['observation'],'Original formatter and recovery order required')
+            previous_observation=last['observation']
         for sample in (first,last):
             for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
-                require(sample[key]==action[key],'Original native formatter changed custody: '+key)
+                require(sample[key]==(balance if key=='mana' else action[key]),'Original native formatter changed custody: '+key)
             require(native_skill_format_only(sample['learned'],action['learned']),'Original idle formatter cannot grant, remove or reorder learned skills')
         require(first['learned'] in (last['learned'],'.'+last['learned']),'Pinned original serializer may only remove its one leading sentinel')
+    require(index==len(gains),'Unconsumed native gain')
     require(saved['tick']>action['tick'] and saved['tick']%40==0 and not saved['learned'].startswith('.') and reopened['tick']>=80,
             'Observe the naturally scheduled original40tick native serializer, without invoking or rewriting it')
     require(0<=poll['tick']-saved['tick']<=4,'Actual pre-disconnect poll must follow the observed native return within four ticks')

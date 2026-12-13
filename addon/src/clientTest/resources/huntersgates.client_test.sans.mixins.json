@@ -6,6 +6,7 @@
   "mixins": [
     "JudgmentStoreClientTestAccess",
     "NativeSansSkillSerializationObservationMixin",
+    "NativeSansRecoveryObservationMixin",
     "NativeSansClassSkillSerializationObservationMixin",
     "NativeSansMageSkillSerializationObservationMixin",
     "NativeSansUtilityInputObservationMixin",

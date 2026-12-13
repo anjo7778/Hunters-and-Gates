@@ -62,6 +62,8 @@ class OriginalUtilityClientControls(unittest.TestCase):
     def test_upward_intent_cannot_impersonate_neutral_hover(self):self.reject(lambda d,m:d['native_bodies'][50]['accepted'].update(jumping=True))
     def test_unbounded_fall_cannot_impersonate_hover(self):self.reject(lambda d,m:d['native_bodies'][50]['position'].update(y=65))
     def test_stale_force_cannot_support_hover(self):self.reject(lambda d,m:d['native_bodies'][50]['force'].update(nativeTick=0))
+    def test_ascent_correction_cannot_start_a_settled_hover(self):
+        self.reject(lambda d,m:d['hover_first']['force']['desired'].update(y=.18))
     def test_same_bank_cannot_impersonate_paid_hover(self):self.reject(lambda d,m:d['hover_last'].update(mana=d['hover_first']['mana']))
     def test_no_client_frames_is_rejected(self):self.reject(lambda d,m:d.update(client_bodies=[]))
     def test_original_jump_key_must_actually_be_held(self):self.reject(lambda d,m:d['client_bodies'][0].update(original_jump_key_down=False))

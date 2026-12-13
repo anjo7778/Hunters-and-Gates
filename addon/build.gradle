@@ -415,8 +415,8 @@ def alpha1RunId = UUID.randomUUID().toString()
 def associationRun = providers.gradleProperty('associationRun').getOrElse(alpha1RunId)
 def associationPhase = providers.gradleProperty('associationPhase').getOrElse('first')
 if (!(associationRun ==~ /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)
-        || !(associationPhase in ['first','reopen']))
-    throw new GradleException('Expected a disposable Association UUID and first or reopen.')
+        || !(associationPhase in ['first','reopen','eye']))
+    throw new GradleException('Expected a disposable Association UUID and first, reopen or eye.')
 def associationDirectory = "alpha2-association/${associationRun}"
 def associationOwner = UUID.nameUUIDFromBytes(("HG-Association-" + associationRun).getBytes('UTF-8')).toString()
 def alpha1NativeDirectory = "alpha1-native/${alpha1RunId}"
@@ -1277,10 +1277,18 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
                     first.source!=providers.environmentVariable('GITHUB_SHA').getOrElse('') ||
                     new File(directory,'alpha1-association.marker').text.trim()!=associationRun ||
                     !new File(directory,'native-world/level.dat').isFile() ||
-                    new File(directory,'reopen.json').exists() || !exactProfile(original) || !exactProfile(target) ||
+                    new File(directory,associationPhase+'.json').exists() || !exactProfile(original) || !exactProfile(target) ||
                     !Arrays.equals(original.bytes,release.bytes) ||
                     first.release_sha256!=MessageDigest.getInstance('SHA-256').digest(target.bytes).encodeHex().toString())
                 throw new GradleException('Reopen requires the original successful marked world and identical source.')
+            if (associationPhase == 'eye') {
+                def reopened = new groovy.json.JsonSlurper().parse(new File(directory,'reopen.json'))
+                if (reopened.status!='passed' || reopened.run!=associationRun || reopened.stage!='reopen' ||
+                        reopened.owner!=associationOwner || reopened.source!=first.source || reopened.receipt!=first.receipt ||
+                        reopened.release_sha256!=first.release_sha256 || reopened.earned_mastery!='INTERMEDIATE' ||
+                        reopened.eye_learning_allowed!=true || reopened.pid==first.pid)
+                    throw new GradleException('Eye requires the original paid Intermediate result after restart.')
+            }
         }
     }
 }

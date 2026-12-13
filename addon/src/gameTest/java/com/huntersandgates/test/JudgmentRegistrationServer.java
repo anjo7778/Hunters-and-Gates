@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.families.sans.ranged.JudgmentControl;
+import com.huntersandgates.families.sans.ranged.RangedUtilityController;
 import com.huntersandgates.families.sans.ranged.RangedPresence;
 import com.huntersandgates.immersion.ManaPerceptionPolicy;
 import com.huntersandgates.families.sans.ranged.JudgmentAwakening;
@@ -48,7 +49,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -60,7 +61,7 @@ public final class JudgmentRegistrationServer {
                     .equals(List.of("profile = \"alpha2-age-of-monarchs-v1\"")),"Exact release configuration");
             String digest=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(profile)));
             report.put("release_sha256",digest);
-            if(PHASE.equals("reopen")){
+            if(PHASE.equals("reopen")||PHASE.equals("eye")){
                 var prior=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve("first.json"))).getAsJsonObject();
                 require(digest.equals(prior.get("release_sha256").getAsString()),"Same native release file after restart");
             }
@@ -212,6 +213,64 @@ public final class JudgmentRegistrationServer {
         }
         return true;
     }
+    private static int eyeCastAt;
+    private static UUID eyeSource;
+    private static boolean paidEye(ServerPlayer p,boolean starters){
+        var abilities=PowerCatalog.get().abilities();
+        var eye=abilities.get("sans_awakened_eye");
+        var flight=abilities.get("sans_soul_levitation");
+        require(JudgmentAwakening.awakened(p)&&JudgmentControl.currentDisclosure(p)
+                &&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
+                &&!HunterSkills.hasLearned(p,flight.name())
+                &&PowerProgression.get(p).orElseThrow().families().get("sans").completed().contains("judgment_contact")
+                &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow().tier()
+                    ==com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.INTERMEDIATE,
+                "Original Intermediate receipt, public category and unearned flight lock after second restart");
+        report.put("explicit_disclosure",true);
+        if(age<45||!starters||RangedPlayerSessions.ready(p).isEmpty()||body.controls==null
+                ||body.controls.status()!=com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY
+                ||!HunterSkills.hasLearned(p,eye.name()))return false;
+        require(p.getMainHandItem().isEmpty()&&!HunterMana.isFree(p),"Original unarmed paid character required");
+        if(target==null){
+            require(RangedUtilityController.eye(p).isEmpty(),"No active Eye carries over");
+            p.setXRot(0);p.setYRot(0);body.acknowledge();
+            target=new Zombie(net.minecraft.world.entity.EntityType.ZOMBIE,p.serverLevel());
+            target.setPos(p.getX(),p.getY(),p.getZ()+11);
+            require(p.serverLevel().addFreshEntity(target),"Observation hostile joined");
+            target.setTarget(p);health=target.getHealth();contactStart=age;
+            return false;
+        }
+        require(target.isAlive()&&target.getHealth()==health&&target.getLastHurtByMob()!=p,"Eye cannot deal free damage");
+        if(age-contactStart<3)return false;
+        if(eyeSource==null){
+            double before=HunterMana.current(p);
+            watch=NativeCastCommits.observe(p,60,casts::add).orElseThrow();
+            HunterAbilityRegistry.cast(p,eye.name());
+            var seen=RangedUtilityController.eye(p).orElseThrow();
+            double after=HunterMana.current(p);
+            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",eye.id());
+            require(casts.size()==1&&casts.getFirst().ability()==eye&&casts.getFirst().actorId().equals(p.getUUID())
+                    &&!casts.getFirst().borrowed()&&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                    &&casts.getFirst().paidAmount()==seen.manaPaid()&&seen.manaPaid()>0&&before-after==seen.manaPaid()
+                    &&cooldown>0&&seen.active()&&seen.samples()==1&&seen.visibleTargets()==1,"One paid Eye on the visible hostile");
+            eyeSource=seen.source();eyeCastAt=age;
+            report.put("eye_source",eyeSource);report.put("eye_victim",target.getUUID());
+            report.put("mana_before",before);report.put("mana_after",after);report.put("paid",seen.manaPaid());
+            report.put("cooldown",cooldown);report.put("cast_age",age);
+            HunterAbilityRegistry.cast(p,eye.name());
+            require(casts.size()==1&&HunterMana.current(p)==after&&AbilityCooldowns.remainingTicks(p,"huntersgates",eye.id())==cooldown
+                    &&RangedUtilityController.eye(p).orElseThrow().source().equals(eyeSource),"Repeat input cannot spend, refresh or replace Eye");
+            report.put("repeat_blocked",true);
+            return false;
+        }
+        var observed=RangedUtilityController.eye(p).orElseThrow();
+        require(observed.source().equals(eyeSource)&&observed.active()&&casts.size()==1,"Original paid source retained");
+        if(observed.samples()<2)return false;
+        require(observed.samples()==2&&observed.visibleTargets()==1&&age-eyeCastAt==20,"Second live sample at native cadence");
+        report.put("samples",observed.samples());report.put("visible",observed.visibleTargets());
+        watch.close();target.discard();
+        return true;
+    }
     private static boolean step(MinecraftServer server,Path world)throws Exception{
         ++age;
         if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
@@ -286,7 +345,7 @@ public final class JudgmentRegistrationServer {
         // already committed. Require the exact transition on the finishing hit.
         boolean finishingHit=checkedOriginal&&reopenedContacts.size()==2&&casts.size()==1&&target!=null
                 &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
-        var expectedMastery=finishingHit?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
+        var expectedMastery=finishingHit||PHASE.equals("eye")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
         require(PowerProgression.earned(p,"sans")==expectedMastery,
                 "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
         require(vars.HunterRank==1&&vars.Level==0&&!vars.Player&&vars.JOB>0&&JobChangeQuestManager.advancementPoints(p)==0
@@ -295,6 +354,7 @@ public final class JudgmentRegistrationServer {
                 "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
+        if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish(server);
         if(checkedOriginal){
             require(!first&&learned.equals(STARTERS),"All original skills remain learned on reopen");
             if(!paidContact(p))return false;

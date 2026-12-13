@@ -1,4 +1,4 @@
-"""Controlled native Judgment registration and paid mastery across two dedicated processes."""
+"""Controlled native Judgment registration and paid mastery and paid Eye across three dedicated processes."""
 
 import argparse
 import gzip
@@ -42,12 +42,12 @@ def paid(hit):
 
 
 def verify(dest, expected, run):
-    first, reopen = [read(dest / (phase + ".json")) for phase in ("first", "reopen")]
+    first, reopen, eye = [read(dest / (phase + ".json")) for phase in ("first", "reopen", "eye")]
     require(
         digest(dest / "reopen-player.dat") != digest(dest / "first-player.dat"),
         "second player checkpoint is unchanged",
     )
-    for phase, report in (("first", first), ("reopen", reopen)):
+    for phase, report in (("first", first), ("reopen", reopen), ("eye", eye)):
         require(
             report["stage"] == phase
             and report["run"] == run
@@ -60,7 +60,16 @@ def verify(dest, expected, run):
             report["unearned_authority_credit"] is False and report["rank"] == 1 and report["level"] == 0,
             "unexpected starter state",
         )
-        require(report["concealed"] is True, "missing private output setting")
+        if phase in ("first", "reopen"):
+            require(report["concealed"] is True, "missing private output setting")
+    require(len({first["pid"], reopen["pid"], eye["pid"]}) == 3, "three separate JVMs required")
+    require(
+        eye["owner"] == first["owner"] and eye["receipt"] == first["receipt"]
+        and eye["repeat_blocked"] is True and eye["samples"] == 2 and eye["visible"] == 1
+        and eye["age"] - eye["cast_age"] == 20 and eye["cooldown"] > 0
+        and eye["mana_before"] - eye["mana_after"] == eye["paid"] > 0 and eye["mana_after"] >= 0,
+        "missing paid Eye, repeat denial or useful observation",
+    )
     require(reopen["restored_auto"] is True, "output controls unavailable after restart")
     require(first["pid"] != reopen["pid"], "missing restart")
     require(first["last_phase"] == "DECISION" and first["copied_control_rejected"] is True, "evaluation")
@@ -99,6 +108,22 @@ def verify(dest, expected, run):
             "new payment",
         )
         victims.append(contact["target"])
+    require(
+        eye["eye_victim"] != eye["eye_source"] and all(
+            str(uuid.UUID(eye[key])) == eye[key] and eye[key] not in victims + [owner, rec]
+            for key in ("eye_source", "eye_victim")
+        ), "reused Eye subject or source"
+    )
+    # Verify the original Intermediate evidence independently of the last save.
+    prior = tag(read_nbt(dest / "reopen-policy.dat"), "data", 10)
+    original = [x.value for x in tag(prior, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
+    require(len(original) == 1 and ident(original[0], "judgment_initial") == rec, "reopened receipt")
+    previous = tag(original[0], "judgment_history", 10)
+    require(set(previous) == {"karma", "mastery_1"} and all(
+        set(tag(previous, k, 10)) == set(tag(hist, k, 10))
+        and all(ident(tag(previous, k, 10), v) == rec for v in tag(hist, k, 10))
+        for k in ("karma", "mastery_1")
+    ), "observation changed progress")
     event = tag(hist, "mastery_1", 10)
     require(len(event) == 1 and ident(event, reopen["earned_milestone"]) == rec, "witness")
     require(
@@ -107,17 +132,18 @@ def verify(dest, expected, run):
         and all(ident(marks, x) == rec for x in victims),
         "karma witnesses",
     )
-    for phase, obj in [("first", first), ("reopen", reopen)]:
+    for phase, obj in [("first", first), ("reopen", reopen), ("eye", eye)]:
         require(obj["release_sha256"] == digest(dest / "huntersgates-release.toml"), "changed config")
         require(
             obj["learned"]
             == ["gaster_blaster", "bone_barrage", "shortcut", "sans_emergency_shortcut", "sans_soul_grip"],
             "starter kit",
         )
-        require(
-            all(obj[k] == first[k] for k in ["owner", "receipt", "victim", "outcome", "objective"]),
-            "lost evidence",
-        )
+        if phase in ("first", "reopen"):
+            require(
+                all(obj[k] == first[k] for k in ["owner", "receipt", "victim", "outcome", "objective"]),
+                "lost evidence",
+            )
         p = read_nbt(dest / (phase + "-player.dat"), limit=8 * 1024 * 1024)
         require(ident(p, "UUID") == owner and tag(p, "playerGameType", 3) == 0, "original survival body")
         require(
@@ -152,7 +178,7 @@ def verify(dest, expected, run):
         family = read_nbt(chk)
         for name in ["jobs", "huntersgates:soul_warden", "families", "sans"]:
             family = tag(family, name, 10)
-        if phase == "reopen":
+        if phase in ("reopen", "eye"):
             require(
                 tag(family, "earned", 8) == "INTERMEDIATE"
                 and "judgment_contact" in [x.value for x in tag(family, "completed", 9)],
@@ -170,7 +196,8 @@ def verify(dest, expected, run):
     result = dict(
         source=expected,
         run=run,
-        processes=[first["pid"], reopen["pid"]],
+        processes=[first["pid"], reopen["pid"], eye["pid"]],
+        paid_eye=eye["paid"],
         controlled_dedicated=True,
         natural_campaign_verified=False,
         authority_credit_verified=False,
@@ -212,7 +239,7 @@ def main():
     require(not world.exists(), "Dedicated world already exists")
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
-    for phase in ("first", "reopen"):
+    for phase in ("first", "reopen", "eye"):
         with (dest / (phase + ".log")).open("xb") as output:
             result = sp.run(
                 [

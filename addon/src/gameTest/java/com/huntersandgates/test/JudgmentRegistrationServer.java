@@ -47,6 +47,16 @@ public final class JudgmentRegistrationServer {
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
         try{
             if(!step(server,world))return;
+            Path profile=dir.resolve("config/huntersgates-release.toml");
+            require(!Files.isSymbolicLink(profile)&&Files.readAllLines(profile).stream()
+                    .filter(line->!line.isBlank()&&!line.startsWith("#")).toList()
+                    .equals(List.of("profile = \"alpha2-age-of-monarchs-v1\"")),"Exact release configuration");
+            String digest=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(profile)));
+            report.put("release_sha256",digest);
+            if(PHASE.equals("reopen")){
+                var prior=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve("first.json"))).getAsJsonObject();
+                require(digest.equals(prior.get("release_sha256").getAsString()),"Same native release file after restart");
+            }
             report.put("status","passed");
         }catch(Throwable error){
             error.printStackTrace();report.put("status","failed");report.put("failure",error.toString());

@@ -1249,9 +1249,20 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
         def target = new File(directory,'config/huntersgates-release.toml')
         if (!release.isFile() || java.nio.file.Files.isSymbolicLink(release.toPath()))
             throw new GradleException('Missing Alpha 2 development release configuration.')
+        // NeoForge rewrites the template's comments. Bind both exact byte streams
+        // and require the same single active setting in each.
+        def original = new File(directory,'association-release.original')
+        def exactProfile = { File config ->
+            config.isFile() && !java.nio.file.Files.isSymbolicLink(config.toPath()) &&
+                    config.readLines('UTF-8').findAll { it.trim() && !it.startsWith('#') } ==
+                            ['profile = "alpha2-age-of-monarchs-v1"']
+        }
+        if (!exactProfile(release)) throw new GradleException('Unexpected Association release profile.')
         if (associationPhase == 'first') {
             prepareAlpha1Run(directory,'association',associationRun)
-            target.bytes = release.bytes
+            java.nio.file.Files.copy(release.toPath(),original.toPath())
+            target.bytes = original.bytes
+            if (!Arrays.equals(target.bytes,release.bytes)) throw new GradleException('Profile copy changed.')
             new File(directory,'eula.txt').text = 'eula=true\n'
             new File(directory,'server.properties').text =
                     'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
@@ -1263,7 +1274,9 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
                     first.source!=providers.environmentVariable('GITHUB_SHA').getOrElse('') ||
                     new File(directory,'alpha1-association.marker').text.trim()!=associationRun ||
                     !new File(directory,'native-world/level.dat').isFile() ||
-                    new File(directory,'reopen.json').exists() || !Arrays.equals(target.bytes,release.bytes))
+                    new File(directory,'reopen.json').exists() || !exactProfile(original) || !exactProfile(target) ||
+                    !Arrays.equals(original.bytes,release.bytes) ||
+                    first.release_sha256!=MessageDigest.getInstance('SHA-256').digest(target.bytes).encodeHex().toString())
                 throw new GradleException('Reopen requires the original successful marked world and identical source.')
         }
     }

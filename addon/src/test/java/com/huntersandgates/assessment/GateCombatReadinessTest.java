@@ -51,6 +51,22 @@ class GateCombatReadinessTest {
         var different=observed();different.putString("dungeonId","other");
         assertFalse(GateCombatReadiness.candidate(different,KEY));
     }
+    @Test void conditionalAdviceCoversTheObservedDenialWithoutOfferingFreeEntry(){
+        var row=observed();var copy=row.copy();
+        for(int hp:new int[]{79,80})for(int mana:new int[]{0,49,50})for(int food:new int[]{17,18}){
+            String message=GateCombatReadiness.advice(row,KEY,hp,100,mana,100,food);
+            assertEquals(hp==80&&mana==50&&food==18,message.contains("/huntergates challenge confirm"));
+            assertEquals(hp<80,message.contains("80% health"));
+            assertEquals(mana<50,message.contains("50% mana"));
+            assertEquals(food<18,message.contains("9 full hunger icons"));
+        }
+        assertEquals(copy,row);
+        assertFalse(GateCombatReadiness.advice(row,KEY,Double.NaN,100,60,100,18).contains("confirm"));
+        assertTrue(GateCombatReadiness.advice(row,UUID.randomUUID(),90,100,60,100,18).isEmpty());
+        row.putBoolean("occupied",true);
+        assertTrue(GateCombatReadiness.advice(row,KEY,90,100,60,100,18).isEmpty());
+    }
+
     @Test void readinessUsesRealRecoveryBands(){
         assertTrue(GateCombatReadiness.prepared(80,100,50,100,18));
         for(double bad:new double[]{-1,0,Double.NaN,Double.POSITIVE_INFINITY,101}){

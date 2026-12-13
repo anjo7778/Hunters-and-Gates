@@ -409,6 +409,15 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         &&before.getLong("playerGold")==denied.getLong("playerGold"),
                 "Standard solo must remain rejected without changing estimate or wallet");
         long gold=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(p);
+        var advice=com.huntersandgates.society.gate.ContextualSolo.advice(p,gate,denied);
+        home.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(),"huntergates readiness");
+        h.assertTrue(advice.contains("/huntergates challenge confirm")
+                        &&!p.getPersistentData().hasUUID("hs_active_gate")
+                        &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(p)==gold
+                        &&!com.huntersandgates.society.gate.ContextualSolo.consider(p,gate.getStringUUID(),"solo",gate)
+                        &&com.huntersandgates.assessment.GateCombatReadiness.candidate(
+                                GateEntryManager.buildSnapshot(p,gate,""),gate.getUUID()),
+                "Reading private advice must neither reserve entry nor accept the challenge");
         home.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(),"huntergates challenge confirm");
         h.assertTrue(p.getPersistentData().hasUUID("hs_active_gate")
                         &&p.getPersistentData().getUUID("hs_active_gate").equals(gate.getUUID())

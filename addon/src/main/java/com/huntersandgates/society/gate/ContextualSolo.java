@@ -26,7 +26,7 @@ public final class ContextualSolo {
         return Boolean.getBoolean("huntersgates.alpha21.contextualSolo")&&Alpha1Profile.monarchsDevelopment();
     }
 
-    private static boolean ready(ServerPlayer p,Entity gate){
+    private static boolean eligible(ServerPlayer p,Entity gate){
         if(!enabled()||p==null||gate==null||!p.server.isSameThread()||!p.isAlive()||p.isRemoved()
                 ||p.isSpectator()||p.isCreative()||p.noPhysics||p.isInvulnerable()||HunterMana.isFree(p)
                 ||p.serverLevel().dimension()!=Level.OVERWORLD||p.level()!=gate.level()||gate.isRemoved()
@@ -38,7 +38,17 @@ public final class ContextualSolo {
                 ||DungeonExpansionCompatibility.gateRank(gate)!=9)return false;
         // Same live, earned counter that authorizes resistance in the encounter.
         // A stage label, a National licence or a large estimate cannot create it.
-        return NativeGodQualification.earned(p)
+        return NativeGodQualification.earned(p);
+    }
+
+    public static String advice(ServerPlayer p,Entity gate,net.minecraft.nbt.CompoundTag snapshot){
+        if(!eligible(p,gate))return "";
+        return GateCombatReadiness.advice(snapshot,gate.getUUID(),p.getHealth(),p.getMaxHealth(),
+                NativeHunterAccess.mana(p),NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel());
+    }
+
+    private static boolean ready(ServerPlayer p,Entity gate){
+        return eligible(p,gate)
                 &&GateCombatReadiness.prepared(p.getHealth(),p.getMaxHealth(),NativeHunterAccess.mana(p),
                     NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel())
                 &&GateCombatReadiness.candidate(GateEntryManager.buildSnapshot(p,gate,""),gate.getUUID());

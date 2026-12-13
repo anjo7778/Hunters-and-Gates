@@ -109,6 +109,8 @@ public final class GateCommands {
                 com.huntersandgates.integration.NativeHunterAccess.maxMana(player),
                 com.huntersandgates.monarch.god.NativeGodQualification.earned(player),party.allowed());
         for(var line:lines)player.sendSystemMessage(Component.literal(line));
+        var advice=com.huntersandgates.society.gate.ContextualSolo.advice(player,gate,snapshot);
+        if(!advice.isEmpty()) player.sendSystemMessage(Component.literal(advice));
         return 1;
     }
 

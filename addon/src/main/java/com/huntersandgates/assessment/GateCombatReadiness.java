@@ -26,6 +26,26 @@ public final class GateCombatReadiness {
     private static boolean flag(CompoundTag view,String key,boolean value){
         return view.contains(key,Tag.TAG_BYTE)&&view.getByte(key)==(value?1:0);
     }
+    /** Explain a fresh restricted decision privately. Never a permit or reservation. */
+    public static String advice(CompoundTag view, UUID gate, double hp, double maxHp,
+                                double mana, double maxMana, int food) {
+        if (!candidate(view, gate)) return "";
+        if (prepared(hp,maxHp,mana,maxMana,food))
+            return "Your earned Divine counter allows a separate solo challenge request. "
+                    + "The Absolute Being can still kill you. To request entry, use /huntergates challenge confirm";
+        if (!Double.isFinite(maxHp) || !(hp>0 && hp<=maxHp) || !Double.isFinite(maxMana)
+                || !(mana>=0 && mana<=maxMana) || maxMana<=0 || food<0 || food>20)
+            return "Your current condition could not be verified for a solo challenge.";
+        var missing = new java.util.ArrayList<String>();
+        if (com.huntersandgates.monarch.MonarchTrialPreparationRules.injured(hp,maxHp))
+            missing.add("80% health");
+        if (com.huntersandgates.monarch.MonarchTrialPreparationRules.lowMana(mana,maxMana))
+            missing.add("50% mana");
+        if (food<18) missing.add("9 full hunger icons");
+        return "Before requesting a solo challenge, recover to at least " + String.join(", ",missing)
+                + ". Then check /huntergates readiness again.";
+    }
+
     public static boolean prepared(double hp,double maxHp,double mana,double maxMana,int food){
         // Share the existing between-trial recovery thresholds. Missing, free
         // or inconsistent banks cannot be interpreted as preparedness.

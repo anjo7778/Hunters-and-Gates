@@ -36,7 +36,7 @@ public final class GateReadiness {
         } else if (snapshot.contains("occupied") && (!flag(snapshot,"occupied") || snapshot.getBoolean("occupied"))) {
             lines.add("Solo entry is unavailable. Check the current raid and its joining rules.");
         } else if (!snapshot.getBoolean("soloAllowed")) {
-            lines.add("Solo entry is unavailable.");
+            lines.add("Standard solo entry is unavailable.");
             if (partyAccess) addPartyAdvice(snapshot,lines);
             if (flag(snapshot,"soloPermitAvailable") && snapshot.getBoolean("soloPermitAvailable")
                     && flag(snapshot,"soloPermitAffordable") && snapshot.contains("soloPermitCost",Tag.TAG_LONG)

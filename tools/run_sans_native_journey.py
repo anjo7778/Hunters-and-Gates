@@ -124,6 +124,21 @@ def verify_walk_start_plans(row,enemies):
                     'An empty plan cannot claim an invented first connector or completed route')
         previous=tick
 
+def verify_retreat_holds(row):
+    decisions=row.get('native_job_walk_decision_observations')
+    require(type(decisions)is list and len(decisions)<=12,'Missing bounded native walk decisions')
+    for decision in decisions:
+        if decision['planner']!='retained_retreat' or decision['selected_travel']!=0:
+            continue
+        move=decision['ordinary_input']
+        origin=decision['origin']
+        require(type(origin)is dict and set(origin)=={'x','y','z'}
+                and all(type(v)in(int,float) and math.isfinite(v) and abs(v)<=30_000_000 for v in origin.values())
+                and move['native_tick']==decision['native_tick'] and move['origin']==origin
+                and move['requested']==origin,
+                'An exhausted retreat may turn or cast but cannot request an unchecked strafe')
+
+
 def verify_crowded_native_inputs(row,enemies):
     require(row.get('native_job_crowd_escape_controller')=='original_supported_input_increases_observed_clearance',
             'Crowded native footwork must remain distinct from a qualified two-block safe retreat')
@@ -786,6 +801,7 @@ def verify_native_job_results(output,host):
                         'Selecting ice again for fire immunity cannot bypass its original longer160-tick cooldown')
                 native_receipts.add(domain['native_receipt']);deadlines[world]=domain['paid_until'];prior_domain_tick=domain['native_tick']
                 require(len(deadlines)<=4,'Native domain evidence cannot expand its bounded world record')
+            verify_retreat_holds(row)
             verify_crowded_native_inputs(row,enemies)
             verify_crowd_passage_inputs(row,enemies)
             retreat=row['native_job_retained_retreat_inputs'];require(len(retreat)<=128,'Ordinary retained retreat observations must remain bounded')

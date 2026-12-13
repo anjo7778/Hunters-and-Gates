@@ -381,6 +381,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'duration_ticks':120,'pulse_ticks':20,'mana_before':1000,'mana_after':560,'native_quote':440,'native_cooldown_after':160,
                            'native_receipt':str(__import__('uuid').UUID(int=501+i)),'receipt_actor':row['owner'],'receipt_paid':440}
                            for i,ability in enumerate(['ice_2','fire_2'])],
+                       native_job_walk_decision_observations=[],
                        native_job_retained_retreat_inputs=[{'native_tick':89+i*8,'origin':{'x':i*2.24,'y':64,'z':0},'supported_goal':{'x':(i+1)*2.24,'y':64,'z':0},
                            'travel':2.24,'nearest_original_enemy_squared':9,'heading':{'x':1,'y':0,'z':0},'previous_heading':{'x':i,'y':0,'z':0},
                            'continued_tangent':bool(i),'native_step':.28,'maximum_directions':16,'maximum_supported_steps':8,'observed_original_bodies':1}for i in range(2)],
@@ -688,6 +689,18 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_existing_native_domain_cooldown_can_make_its_input_unready(self):
         self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget'].update(nativeCooldown=1,ready=False,reserve=0)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_refused_retreat_cannot_fall_back_to_a_strafe(self):
+        origin=dict(x=4128.486419980428,y=98.0,z=4107.679270210935)
+        packet=dict(native_tick=1609,origin=origin,requested=origin)
+        decision=dict(native_tick=1609,origin=origin,planner='retained_retreat',selected_travel=0,ordinary_input=packet)
+        row=self.rows['adopted']
+        row['native_job_walk_decision_observations']=[decision]
+        gate.verify_retreat_holds(row)
+        packet['requested']=dict(x=4128.231056276217,y=98.0,z=4107.56442519114)
+        self.rejected()
+    def test_missing_walk_observations_cannot_pass(self):
+        del self.rows['adopted']['native_job_walk_decision_observations']
+        self.rejected()
     def test_continuous_tangent_cannot_enlarge_original_geometry_search(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['maximum_directions']=32;self.rejected()
     def walk_start(self):return self.rows['adopted']['native_job_walk_start_plans'][0]
     def test_start_path_cannot_force_the_blocked_current_cell_center(self):

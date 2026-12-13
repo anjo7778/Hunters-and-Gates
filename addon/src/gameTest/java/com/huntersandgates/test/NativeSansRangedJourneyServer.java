@@ -1672,9 +1672,12 @@ public final class NativeSansRangedJourneyServer {
                         // Both bounded crowd planners can refuse every input.
                         // That refusal consumes this decision: the generic lateral
                         // fallback otherwise undoes the last safe step into melee.
-                        if(selected==null)selected=Vec3.ZERO;
                     }else{if(crowdPassageState!=null)crowdPassageState.closed=true;selected=retainedRetreat(p,direction,step,nearby);}
-                    if(selected!=null){offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;}
+                    // Tick 1609 in the fd73694f7 run rejected every heading,
+                    // then the default strafe closed a 2.09 gap to 1.87.
+                    // Hold facing and casting when no supported retreat exists.
+                    offset=selected==null?Vec3.ZERO:selected;
+                    destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;
                 }
                 // Walk around actual collision rather than beginning another
                 // long mining action while a visible enemy is attacking.

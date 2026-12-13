@@ -921,6 +921,17 @@ public final class NativeSansRangedJourneyServer {
                 int nativeQuote=HunterMana.cost(p,nativeAbility.cost());
                 check(nativeQuote>0,"The original paid class attack must retain a positive native quote");
                 var domain=domainBudget(p,nearby);
+                if(!opening&&emergency){
+                    var prior=classCastInputs.getLast();
+                    if(ChamberRetreat.preferBasicOnRepeat(targetId.equals(prior.get("target")),spacing,
+                            ((Number)prior.get("target_health")).doubleValue(),targetHealth,
+                            domain.learned(),domain.nativeCooldown(),basicCooldown)){
+                        s.report.put("native_job_last_repeat_paced",Map.of("target",targetId,
+                                "prior_tick",prior.get("native_tick"),"tick",s.server.getTickCount(),
+                                "hp",targetHealth,"domain_cooldown",domain.nativeCooldown()));
+                        return false;
+                    }
+                }
                 // The pinned registry returns true for a recognized input even
                 // when it refuses insufficient mana. Wait for its real bank;
                 // a handled input must never be mistaken for a paid cast.

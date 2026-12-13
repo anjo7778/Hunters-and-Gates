@@ -57,6 +57,15 @@ final class ChamberRetreat {
                 && attacking&&distanceSquared>=0&&distanceSquared<=9
                 && mana>=0&&mana<quote;
     }
+    /** At 1432, 1444 and 1456 in 16697479840 the same knight still had
+     * 6.17 HP. Keep a normal basic available instead of spending three
+     * quotes on an unchanged target just before the next area input. */
+    static boolean preferBasicOnRepeat(boolean sameBody,int elapsed,double priorHp,double hp,
+                                       boolean domainLearned,int cooldown,int basicCooldown){
+        return sameBody&&elapsed>=0&&elapsed<40&&Double.isFinite(hp)&&hp>0&&hp==priorHp
+                &&domainLearned&&cooldown>0&&cooldown<=40&&basicCooldown==0;
+    }
+
     /** Pilot input pacing only. On e4b3ef062 every one of the last
      * 69 gaps was shorter than the native 40-tick mana refresh delay.
      * Withhold basics for one bounded recovery opportunity. Re-arm after

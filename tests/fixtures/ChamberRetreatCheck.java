@@ -98,6 +98,18 @@ public final class ChamberRetreatCheck {
         require(!ChamberRetreat.cornered(1,66.5,true,4,Double.NaN,440));
         require(!ChamberRetreat.cornered(1,66.5,true,Double.NaN,250,440));
         require(!ChamberRetreat.cornered(0,66.5,true,4,250,440));
+        // Original 16697479840. The second cluster was three different
+        // living attackers. Never infer the same target just from timing.
+        for(int repeatTicks:new int[]{12,24}){
+            require(ChamberRetreat.preferBasicOnRepeat(true,repeatTicks,6.17,6.17,true,32-repeatTicks,0));
+            require(!ChamberRetreat.preferBasicOnRepeat(false,repeatTicks,6.17,6.17,true,32-repeatTicks,0));
+        }
+        require(!ChamberRetreat.preferBasicOnRepeat(true,12,6.17,5,true,20,0));
+        require(!ChamberRetreat.preferBasicOnRepeat(true,40,6,6,true,20,0));
+        require(!ChamberRetreat.preferBasicOnRepeat(true,12,6,6,true,41,0));
+        require(!ChamberRetreat.preferBasicOnRepeat(true,12,6,6,true,0,0));
+        require(!ChamberRetreat.preferBasicOnRepeat(true,12,6,6,false,20,0));
+        require(!ChamberRetreat.preferBasicOnRepeat(true,12,6,6,true,20,1));
         var respite=new ChamberRetreat.BasicRespite();
         // e4b3ef062, final available balance and first real input times
         for(int now:new int[]{2792,2808,2820,2832,2844,2856,2868,2880})

@@ -120,7 +120,8 @@ public final class RangedGasterPlanning {
             return denied(Denial.BAD_CONTEXT);
         // Upper bound for automatic head count only. Final allocation below
         // and actual pulses use the output selected by the native-priced plan.
-        double potential=RangedJudgmentBudget.gasterPulse(intelligence,g.type()==RangedPreferences.BlasterType.TITAN,1);
+        double forecast=JudgmentControl.forecast(JudgmentControl.mode(owner),intelligence,g.outputFraction());
+        double potential=RangedJudgmentBudget.gasterPulse(forecast,g.type()==RangedPreferences.BlasterType.TITAN,1);
         double unmet=0;for(var target:targets)unmet+=remaining.get(target.id());
         // A durable boss can use more than one available point. Head count
         // follows genuinely observed remaining health/absorption and shared

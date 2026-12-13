@@ -45,6 +45,11 @@ public final class JudgmentControl {
             case AUTOMATIC, UNRESTRICTED -> intelligence;
         };
     }
+    // Zero selects automatic output. Automatic head counts can assume at most
+    // the player's permitted ceiling, even before the affordable quote exists.
+    static double forecast(Mode mode,double intelligence,double fraction) {
+        return fraction==0?ceiling(mode,intelligence):requested(mode,intelligence,fraction);
+    }
     static double requested(Mode mode,double intelligence,double fraction) {
         return Math.min(ceiling(mode,intelligence),intelligence*fraction);
     }

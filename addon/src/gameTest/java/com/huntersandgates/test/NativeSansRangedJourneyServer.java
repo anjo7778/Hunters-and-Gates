@@ -1289,9 +1289,11 @@ public final class NativeSansRangedJourneyServer {
                 observeWalkCandidate(i,heading,inspected,travel,stop);
                 measured[i]=travel;headings[i]=heading;
             }
+            double floor=NativeJobWalkPlanner.retreatFloor(measured,step,
+                    NativeJobWalkPlanner.converging(crowdPoint(p.position()),hostiles));
             for(int i=0;i<16;i++){
                 double travel=measured[i];var heading=headings[i];
-                if(travel==0)continue;
+                if(travel==0||travel+1e-7<floor)continue;
                 var goal=p.position().add(heading.scale(travel));
                 // A fully supported continuation can still lead back into
                 // a pack. Compare all sixteen existing candidate prefixes.

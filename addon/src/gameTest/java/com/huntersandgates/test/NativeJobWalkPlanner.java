@@ -95,6 +95,18 @@ final class NativeJobWalkPlanner {
         }
         return 4*travel+Math.sqrt(nearest)+lateral+previous-.65*pressure;
     }
+    /** When several enemies are closing, avoid bouncing against a wall if
+     * two adjacent measured directions offer a longer supported walk. The
+     * caller already checked each prefix for support and separation from
+     * the visible enemies. Never turn a failed prefix into a legal one. */
+    static double retreatFloor(double[] measured,double step,boolean pressured){
+        if(measured.length!=16||step!=.18&&step!=.28)throw new IllegalArgumentException("Fixed retreat fan");
+        if(!pressured)return 0;
+        for(int i=0;i<16;i++){
+            if(Math.min(measured[i],measured[(i+1)&15])>=4*step-1e-7)return 3*step;
+        }
+        return 0;
+    }
     /** A retained destination is only a hint. At 1598 in bfeddd733
      * a 21-body group closed around a still legal final step. Re-score the
      * current fan before contact when at least two visible enemies can

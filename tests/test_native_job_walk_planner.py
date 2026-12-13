@@ -357,12 +357,38 @@ public final class NativeJobWalkPlannerProbe {
         need(result.route()==null&&result.inspected()==128&&calls[0]==128-work,
                 "An exhausted comparison must keep its original greedy fallback without resetting or enlarging the shared128 inspections");
     }
+    static void wallPocket(){
+        // Actual accepted step counts in direction order, ba4dc0733,
+        // artifact 16677415978, native ticks 2855 and 2895. At least
+        // three visible steering bodies within four blocks in each row.
+        double[][] cases={{7,4,4,3,3,4,3,1,1,1,1,2,2,2,2,3},
+                          {1,1,1,1,1,2,5,5,4,5,4,6,2,1,1,1}};
+        int[] chosen={12,0};
+        for(int n=0;n<cases.length;n++){
+            double[] fan=Arrays.stream(cases[n]).map(x->x*.28).toArray();
+            var before=fan.clone();
+            double floor=NativeJobWalkPlanner.retreatFloor(fan,.28,true);
+            need(fan[chosen[n]]<floor&&Arrays.stream(fan).anyMatch(x->x>=floor),
+                    "Exclude the stalled wall input and preserve measured routes");
+            need(NativeJobWalkPlanner.retreatFloor(fan,.28,false)==0&&Arrays.equals(before,fan),
+                    "No crowd restriction on ordinary movement and no changed measurements");
+        }
+        for(double step:new double[]{.18,.28}){
+            double[] fan=new double[16];fan[0]=8*step;fan[15]=2*step;
+            need(NativeJobWalkPlanner.retreatFloor(fan,step,true)==0,"Isolated long ray cannot eliminate short turns");
+            fan[15]=4*step;
+            need(NativeJobWalkPlanner.retreatFloor(fan,step,true)==3*step,"The supported fan wraps across zero");
+            Arrays.fill(fan,step);
+            need(NativeJobWalkPlanner.retreatFloor(fan,step,true)==0,"Tight paths keep original choices");
+        }
+    }
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
             case "retained_pressure"->compareSupportedHeadings();
             case "footwork"->footwork();
             case "turning_room"->escapeFan();
+            case "wall_pocket"->wallPocket();
             case "recorded_blocked_center"->recordedBlockedCenter();
             case "blocked_connector"->blockedConnector();
             case "body_blocks_connector"->bodyBlocksOnlyReachableConnector();
@@ -427,6 +453,9 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True, timeout=15, check=False)
         self.assertEqual(result.returncode, 0, (result.stdout + result.stderr)[-16384:])
         self.assertEqual(result.stdout.strip(), 'PASS ' + case)
+
+    def test_two_observed_short_wall_inputs_with_clear_adjacent_routes(self):
+        self.run_probe('wall_pocket')
 
     def test_recorded_clear_pose_uses_open_gate_without_forcing_blocked_center(self):
         self.run_probe('recorded_blocked_center')

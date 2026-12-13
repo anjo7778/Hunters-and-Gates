@@ -9,10 +9,13 @@ import net.minecraft.core.BlockPos;
 final class MonarchChamberLayout {
     private MonarchChamberLayout() {}
 
+    // Observed natural cooldowns between paid stages took 224-373 ticks
+    // in run 49126799891. Cover one 20-second preparation window without
+    // changing any player cooldown, trial deadline or later cold admission.
     // One short-lived native cache ticket per chunk, with no player/attempt
     // reference. The vanilla ticket manager expires it even if nobody returns.
     static final net.minecraft.server.level.TicketType<Integer> BETWEEN_STAGES =
-            net.minecraft.server.level.TicketType.create("huntersgates_chamber_handoff", Integer::compare, 200);
+            net.minecraft.server.level.TicketType.create("huntersgates_chamber_handoff", Integer::compare, 400);
 
     static boolean keepLoaded(Kind stage, boolean returnedVictory) {
         return returnedVictory && (stage == Kind.PARTIAL || stage == Kind.COMPLETE);

@@ -35,7 +35,8 @@ final class MonarchChamberLayoutTest {
     }
 
     @Test void handoffIsTemporaryAndOnlyForReturnedIntermediateVictories() {
-        assertEquals(200L,MonarchChamberLayout.BETWEEN_STAGES.timeout());
+        long lifetime=MonarchChamberLayout.BETWEEN_STAGES.timeout();
+        assertTrue(lifetime>373 && lifetime<=400,"Cover observed cooldowns within twenty seconds at 20 TPS");
         for (var stage:Kind.values()) {
             assertFalse(MonarchChamberLayout.keepLoaded(stage,false));
             assertEquals(stage==Kind.PARTIAL||stage==Kind.COMPLETE,MonarchChamberLayout.keepLoaded(stage,true));

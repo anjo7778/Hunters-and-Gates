@@ -886,6 +886,21 @@ neoForge {
             systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
             systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
         }
+        sansRangedClient {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            def sansVariant = providers.gradleProperty('sansRangedClientVariant').getOrElse('association')
+            if (sansVariant != 'association') throw new GradleException('Unknown Sans visual qualification variant')
+            gameDirectory = layout.buildDirectory.dir('sans-ranged-client-association-ci').get().asFile
+            jvmArgument '-Xms512m'
+            jvmArgument '-Xmx3072m'
+            systemProperty 'huntersgates.sansRangedClient', 'true'
+            systemProperty 'huntersgates.sansRangedClientVariant', sansVariant
+            systemProperty 'huntersgates.sansRangedClientSource', providers.environmentVariable('GITHUB_SHA').getOrElse('unqualified')
+            def sansOwner = providers.gradleProperty('sansRangedClientOwner').getOrElse('unqualified')
+            programArguments.addAll('--username', 'HG_Sans_Disk', '--uuid', sansOwner, '--width', '1280', '--height', '720')
+        }
         alpha1Client {
             client()
             sourceSet = sourceSets.clientTest
@@ -1217,16 +1232,7 @@ def prepareCurrencyEnvironment = { File directory, String selectedBackend = curr
     selection.text = '# Explicit disposable test selection; production preserves saved world authority.\n[worldCurrency]\nbackend = "' + selectedBackend + '"\n'
 }
 
-// Both Alpha runners use the real candidate policy and genuine normal-world
-// startup. A random run directory retains every failed world and original report.
-def prepareAlpha1Run = { File directory, String kind, String markerId = alpha1RunId ->
-    if (!alpha1Runtime) throw new GradleException('Alpha 1 native/client launches require -Palpha1Runtime=true.')
-    def sourceCommit = providers.environmentVariable('GITHUB_SHA').getOrElse('')
-    if (!(sourceCommit ==~ /[a-f0-9]{40}/))
-        throw new GradleException('Alpha 1 evidence requires the exact source commit in GITHUB_SHA.')
-    if (java.nio.file.Files.exists(directory.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
-        throw new GradleException('Preserve the existing Alpha 1 test directory; use a new invocation.')
-    directory.mkdirs()
+def copyAlphaRuntime = { File directory ->
     lockedPack.overrides.each { name, expectedHash ->
         if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
         def source = file('../' + name)
@@ -1239,6 +1245,19 @@ def prepareAlpha1Run = { File directory, String kind, String markerId = alpha1Ru
     }
     prepareCurrencyEnvironment(directory)
     prepareAlpha1Environment(directory)
+}
+
+// Both Alpha runners use the real candidate policy and genuine normal-world
+// startup. A random run directory retains every failed world and original report.
+def prepareAlpha1Run = { File directory, String kind, String markerId = alpha1RunId ->
+    if (!alpha1Runtime) throw new GradleException('Alpha 1 native/client launches require -Palpha1Runtime=true.')
+    def sourceCommit = providers.environmentVariable('GITHUB_SHA').getOrElse('')
+    if (!(sourceCommit ==~ /[a-f0-9]{40}/))
+        throw new GradleException('Alpha 1 evidence requires the exact source commit in GITHUB_SHA.')
+    if (java.nio.file.Files.exists(directory.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+        throw new GradleException('Preserve the existing Alpha 1 test directory; use a new invocation.')
+    directory.mkdirs()
+    copyAlphaRuntime(directory)
     new File(directory, "alpha1-${kind}.marker").text = markerId + '\n'
 }
 
@@ -2521,5 +2540,28 @@ tasks.register('prepareSansRangedJourneyEnvironment') {
         }
         new File(directory,'prepared-source.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
                 [schema:1,runtime_profile:gameTestProfile,runtime_mods:natives,source_files:hashes(sources),compiled_files:hashes(compiled),launch:launch]))+'\n'
+    }
+}
+
+// The writable world has already been copied and verified before invoking Gradle.
+// Use the same reduced runtime and configuration as the original dedicated server.
+tasks.named('runSansRangedClient').configure {
+    dependsOn verifyPinnedDependencies
+    doFirst {
+        def directory = layout.buildDirectory.dir('sans-ranged-client-association-ci').get().asFile
+        def input = new JsonSlurper().parse(new File(directory,'sans-ranged-client.marker.json'))
+        if (!alpha1Runtime || alpha2MonarchAdmissionTests || System.getenv('CI') != 'true' ||
+            input.source != System.getenv('GITHUB_SHA') || input.visual_variant != 'association' ||
+            input.owner != providers.gradleProperty('sansRangedClientOwner').getOrElse('') ||
+            input.owner != UUID.nameUUIDFromBytes(('HG-Association-' + input.native_run).getBytes('UTF-8')).toString() ||
+            !new File(directory, "saves/world/playerdata/${input.owner}.dat").isFile())
+            throw new GradleException('Missing original Association character or source')
+        copyAlphaRuntime(directory)
+        def release = file('../profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml')
+        def original = layout.buildDirectory.dir("alpha2-association/${input.native_run}").get().asFile
+        if (!Arrays.equals(release.bytes,new File(original,'association-release.original').bytes) ||
+            !Arrays.equals(new File(directory,'alpha1-runtime-inputs.json').bytes,new File(original,'alpha1-runtime-inputs.json').bytes))
+            throw new GradleException('Client dependency or development settings differ from dedicated run')
+        new File(directory,'config/huntersgates-release.toml').bytes = release.bytes
     }
 }

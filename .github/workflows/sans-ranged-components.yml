@@ -20,7 +20,7 @@ jobs:
   components:
     if: ${{ github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/feature/alpha2-monarch-integration-') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: ${{ matrix.mode == 'journey-association' && 65 || 40 }}
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +41,7 @@ jobs:
       - name: Exercise Sans player components and require original reports
         run: |
           if [ '${{ matrix.mode }}' = 'journey-association' ]; then
-            timeout --signal=TERM --kill-after=30s 30m python tools/run_alpha21_judgment_association.py --source '${{ github.sha }}'
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_alpha21_judgment_association.py --retain-client-input --source '${{ github.sha }}'
           elif [[ '${{ matrix.mode }}' == journey* ]]; then
             development=beginner
             scenario=combat
@@ -80,5 +80,23 @@ jobs:
             addon/build/test-results/test/
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-world/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Install isolated X11 for Association controls
+        if: matrix.mode == 'journey-association'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool x11-xserver-utils libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Observe real GLFW inputs and earned progression on the closed Beginner copy
+        if: matrix.mode == 'journey-association'
+        run: timeout --signal=TERM --kill-after=30s 25m python tools/run_alpha21_judgment_client.py --source '${{ github.sha }}' --variant association
+      - name: Preserve graphical results separately including prelaunch failures
+        if: always() && matrix.mode == 'journey-association'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: judgment-association-client-${{ github.sha }}
+          path: |
+            addon/build/sans-ranged-client-association-preflight.json
+            addon/build/sans-ranged-client-association-ci/
+            addon/build/classes/java/clientTest/
+            addon/build/resources/clientTest/
           if-no-files-found: warn
           retention-days: 14

@@ -1,0 +1,81 @@
+import json
+import sys
+import tempfile
+import unittest
+import uuid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import prepare_alpha21_judgment_client as prep
+import run_alpha21_judgment_client as client
+import prepare_sans_x11_keys as xkeys
+import world_backup
+
+
+def fresh():
+    return str(uuid.uuid4())
+
+
+class ClientReceipts(unittest.TestCase):
+    def setUp(self):
+        self.marker = dict(victim=fresh(), source="a"*40, native_development="beginner",
+                           visual_variant="association", owner=fresh())
+        hits = [dict(target=fresh(), event=fresh(), tier=t, paid=20, age=17, loss=12.5)
+                for t in ("BEGINNER", "BEGINNER", "INTERMEDIATE")]
+        self.result = dict(client_mastery_hits=hits, receipts=[dict(event=fresh())],
+                           second_encounter=dict(hits[-1]), second_encounter_receipt=hits[-1]["event"])
+
+    def test_contacts(self):
+        client.verify_earned_hits(self.result, self.marker)
+        for field, value in [("loss", 0), ("loss", float("nan")), ("age", 100),
+                             ("paid", False), ("tier", "INTERMEDIATE"),
+                             ("event", self.result["receipts"][0]["event"]), ("target", self.marker["victim"])]:
+            hit = self.result["client_mastery_hits"][1]
+            old, hit[field] = hit[field], value
+            with self.assertRaises(ValueError):
+                client.verify_earned_hits(self.result, self.marker)
+            hit[field] = old
+
+    def test_isolated_command(self):
+        command = ["./gradlew", "--no-daemon", "--max-workers=2", "-Dorg.gradle.jvmargs=-Xmx1536m",
+                   "-Dorg.gradle.parallel=false", "-Palpha1Runtime=true",
+                   "-PsansRangedClientOwner="+self.marker["owner"], "-PsansRangedClientVariant=association",
+                   ":runSansRangedClient"]
+        self.assertEqual(xkeys.client_command(command, self.marker, "a"*40, "association"), command)
+        for invalid in [command+["runClient"], command[:5]+["-PfullPackRuntime=true"]+command[6:]]:
+            with self.assertRaises(ValueError):
+                xkeys.client_command(invalid, self.marker, "a"*40, "association")
+
+    def test_first_process_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run = fresh()
+            record = root/"alpha2-association-evidence"/run
+            backup = root/"alpha2-association"/run/"closed-beginner"
+            world = backup/"world"
+            record.mkdir(parents=True)
+            (world/"playerdata").mkdir(parents=True)
+            (world/"data").mkdir()
+            player = world/"playerdata"/(self.marker["owner"]+".dat")
+            policy = world/"data/huntersgates_world_powers.dat"
+            player.write_bytes(b"original")
+            policy.write_bytes(b"policy")
+            (world/"level.dat").write_bytes(b"level")
+            (record/"first-player.dat").write_bytes(player.read_bytes())
+            (record/"first-policy.dat").write_bytes(policy.read_bytes())
+            manifest = json.dumps(world_backup.describe(world))
+            (backup/"manifest.json").write_text(manifest)
+            (record/"closed-beginner.json").write_text(manifest)
+            first = dict(self.marker, run=run, receipt=fresh(), outcome=fresh(), pid=11, status="passed")
+            (record/"first.json").write_text(json.dumps(first))
+            proof = dict(source="a"*40, run=run, paid_targets=4, processes=[11,12,13],
+                         paid_eye=15, mastery="INTERMEDIATE", sha256={p.name: prep.digest(p) for p in record.iterdir()})
+            (record/"evidence.json").write_text(json.dumps(proof))
+            original, _, marker = prep.verified_input(root, "a"*40)
+            self.assertEqual(original, backup)
+            self.assertEqual(marker["association_receipt"], first["receipt"])
+            with self.assertRaises(ValueError):
+                prep.verified_input(root, "b"*40)
+            player.write_bytes(b"later")
+            with self.assertRaises(world_backup.BackupError):
+                prep.verified_input(root, "a"*40)

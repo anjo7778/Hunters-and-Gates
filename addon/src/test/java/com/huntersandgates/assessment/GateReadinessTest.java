@@ -15,6 +15,19 @@ class GateReadinessTest {
         return tag;
     }
 
+    @Test void standardDenialAndOccupiedGateGiveDistinctAdvice() {
+        var tag=snapshot(false,104);
+        tag.putBoolean("entryCompatibilityReady",true);
+        tag.putBoolean("occupied",false);
+        var denied=GateReadiness.describe(tag,100,100,100,100,false);
+        assertTrue(denied.contains("Your native power is 104 (provisional band E). Your licence is separate."));
+        assertTrue(denied.contains("Standard solo entry is unavailable."));
+        tag.putBoolean("occupied",true);
+        var occupied=GateReadiness.describe(tag,100,100,100,100,false);
+        assertFalse(occupied.contains("Standard solo entry is unavailable."));
+        assertTrue(occupied.contains("Solo entry is unavailable. Check the current raid and its joining rules."));
+    }
+
     @Test void neitherAuthorityNorPowerOverridesDenial() {
         var tag=snapshot(false,Long.MAX_VALUE);
         var original=tag.copy();

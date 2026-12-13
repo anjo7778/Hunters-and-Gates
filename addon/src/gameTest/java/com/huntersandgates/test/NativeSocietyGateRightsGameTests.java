@@ -723,7 +723,11 @@ public final class NativeSocietyGateRightsGameTests {
                 return true;
             });
             String text = String.join(" ", reply.messages());
-            helper.assertTrue(!reply.truncated() && text.contains("Solo entry is unavailable.")
+            helper.assertTrue(!reply.truncated() && text.contains("Standard solo entry is unavailable.")
+                            && text.contains("Your native power is " + before.getLong("hunterPower") + " (provisional band ")
+                            && text.contains("Your licence is separate.")
+                            && !text.contains("/huntergates challenge confirm")
+                            && !text.contains("Check the current raid and its joining rules.")
                             && text.contains("lists " + available + " independent Hunters")
                             && text.contains("requires " + required + " helpers")
                             && text.contains(available < required ? "needs " + (required - available) + " more" : "No helpers are reserved"),

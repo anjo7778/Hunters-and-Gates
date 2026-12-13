@@ -53,6 +53,23 @@ These are design requirements; implementation and qualification remain open.
 
 ---
 
+### Revised Monarch trial policy
+
+The [master roadmap section 3.2](MASTER_RELEASE_ROADMAP_20261212.md#32-monarch-acquisition-and-natural-advancement--shadow-exception)
+supersedes the earlier default requirement for non-Shadow Monarch trials.
+Shadow retains its native Job Change and Igris. Destruction, Judgment, Frost,
+Evolution, Plague, Iron Body, Creation and Void instead acquire and develop
+through legitimate natural awakening/claim, ordinary gameplay, mastery and
+earned milestones, without mandatory bespoke trials. Judgment specifically
+retains guaranteed exclusive player Association awakening, no minimum level.
+Keep existing trials, assets and evidence for optional profiles/later content;
+do not extend Judgment's special acquisition eligibility to all Monarchs.
+Authority/God qualification, native resource/claim checks, contextual power
+assessment, the eight correction lanes and genuine gameplay qualification
+remain mandatory. This is an approved design change, not a gameplay-pass claim.
+
+---
+
 The December 10 roadmap and subsequent historical record follow unchanged.
 
 

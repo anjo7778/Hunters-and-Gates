@@ -117,7 +117,27 @@ public final class SansRangedClientProof {
     private JudgmentDevelopment.Qualification originalTier;
     /** After every original client check, start a distinct encounter on the same
      * reopened body. Never edit mastery or resources to prepare the upgrade. */
+    private record EncounterPoll(int nativeTick,int bodyTick,int hits,double mana,double maximum,int cooldown,
+                                 int constructs,String target,float health,double distance,boolean visible,
+                                 int age,int price,boolean committed,boolean ready){}
+    private final ArrayDeque<EncounterPoll> recentEncounter=new ArrayDeque<>();
+    private volatile List<EncounterPoll> encounterPolls=List.of();
     private boolean secondEncounter(ServerPlayer p){
+        // The integrated client can stall while real server clocks advance.
+        // Record the actual boundary without advancing either clock.
+        var poll=new EncounterPoll(p.server.getTickCount(),p.tickCount,earnedHits.size(),HunterMana.current(p),
+                HunterMana.maximum(p),AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster"),
+                FamilyConstructs.count(p),masteryOpponent==null?"none":masteryOpponent.getStringUUID(),
+                masteryOpponent==null?0:masteryOpponent.getHealth(),masteryOpponent==null?0:p.distanceTo(masteryOpponent),
+                masteryOpponent!=null&&p.hasLineOfSight(masteryOpponent),masteryOpponent==null?0:p.tickCount-masteryStart,
+                masteryPrice,currentCast!=null,RangedPlayerSessions.ready(p).isPresent());
+        var last=recentEncounter.peekLast();
+        if(last==null||poll.nativeTick()-last.nativeTick()>=10||last.hits()!=poll.hits()
+                ||!last.target().equals(poll.target())||last.committed()!=poll.committed()){
+            if(recentEncounter.size()>=200)recentEncounter.removeFirst();
+            recentEncounter.addLast(poll);
+            encounterPolls=List.copyOf(recentEncounter);
+        }
         if(masteryOpponent==null){
             if(HunterMana.current(p)!=HunterMana.maximum(p)||FamilyConstructs.count(p)!=0
                     ||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0)return false;
@@ -1100,6 +1120,7 @@ public final class SansRangedClientProof {
         if(status.equals("running")&&(watchAerialFrames||watchGasterFrames&&beamRead.getCount()!=0)
                 &&now-lastProgressWrite<250_000_000L)return;
         lastProgressWrite=now;
+        if(!encounterPolls.isEmpty())evidence.put("earned_contact_polls",encounterPolls);
         evidence.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
         evidence.put("native_aerial_serializer_samples",List.copyOf(nativeAerialSamples));
         try{

@@ -208,6 +208,9 @@ public final class JudgmentRegistrationServer {
         var vars=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         report.put("rank",vars.HunterRank);report.put("level",vars.Level);report.put("job",vars.JOB);
         report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
+        require(!p.getPersistentData().getCompound("PlayerPersisted").contains("huntersgates:monarch_stage_xp_v1"),
+                "Association registration and a paid starter cannot earn Authority XP");
+        report.put("unearned_authority_credit",false);
         require(vars.HunterRank==1&&vars.Level==0&&!vars.Player&&vars.JOB>0&&JobChangeQuestManager.advancementPoints(p)==0
                 &&!JobChangeQuestManager.isFinished(p)&&PowerProgression.earned(p,"sans")==PowerMastery.BEGINNER
                 &&!HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_authority").name()),

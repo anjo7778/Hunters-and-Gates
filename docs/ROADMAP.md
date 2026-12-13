@@ -1,9 +1,10 @@
 # Hunters & Gates development scope
 
-## Revised master release roadmap — 2026-12-12
+## Revised master release roadmap — 2026-12-13
 
-**Current owner-approved design direction for future release scope.** Read the
-[consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first.
+**Current owner-approved Judgment-first, living-world-first release scope.** Read the
+[consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first,
+particularly section 3.3 for the streamlined pre-1.0 scope and acceptance matrix.
 It includes the previously agreed hybrid city generation, reuse-first and zero-cost
 asset policies, latest local Sans redesign requirement, parallel worker workflow,
 permanent UI/visual/audio track, and the newly approved Guild Empire, Hunter
@@ -13,12 +14,12 @@ World Progression Director and divine monster expansion.
 | Release | Current required direction |
 | --- | --- |
 | Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |
-| Alpha 2 — Age of Monarchs | Finish current nine-Monarch development and latest integrated Sans redesign. No new Alpha 3/4 features in active Alpha 2. |
+| Alpha 2 — Age of Monarchs | Full Judgment, reused native Shadow, seven functional simplified Monarchs, shared progression and representative endgame qualification; no seven separate bespoke God campaigns. |
 | Alpha 3 — Hunter Civilization | Tellus/CityWorld and free licensed building templates, functional cities, Society/Gates/intelligence, autonomous Guild Empire/deputy management, Hunter Ascension, Covenant/Apostle foundations, human conflicts, selected-era initialization and World Progression Director. |
-| Alpha 4 — War of Sovereigns | Dynamic historical eras, Ruler-related progression, advanced Ascension and Covenants, Saints and Divine Champions, international guild empires, hostile factions, God-level monsters and dimensional conflict, disaster response and reconstruction. |
+| Alpha 4 — War of Sovereigns | Dynamic eras, rival Monarchs and patron factions, shared advanced Ascension/Covenants, international guild branches, human and supernatural conflicts, small divine roster and functional disaster recovery. |
 | Beta — Complete Experience | Integrated ordinary gameplay, balancing, performance, persistence, visuals/UI/audio, compatibility and acceptance. |
 | 1.0 | Stable, polished and documented RPG. |
-| Post-1.0 | Beyond the Sovereigns/Outer Gods and other optional expansions. |
+| Post-1.0 | Full individual Monarch expansions, extensive custom quests and inherited movesets, advanced civilian/corporate/industrial simulation and transport, larger divine civilizations, Beyond the Sovereigns/Outer Gods and optional expansions. |
 
 The future-release additions supersede contradictory older **design scope** only
 where the master roadmap explicitly states a change, including the ordinary-human
@@ -53,25 +54,59 @@ These are design requirements; implementation and qualification remain open.
 
 ---
 
-The prior Alpha 2 integration plan and historical evidence follow unchanged.
+### Revised Monarch trial policy
 
+The [master roadmap section 3.2](MASTER_RELEASE_ROADMAP_20261212.md#32-monarch-acquisition-and-natural-advancement--shadow-exception)
+supersedes the earlier default requirement for non-Shadow Monarch trials.
+Shadow retains its native Job Change and Igris. Destruction, Judgment, Frost,
+Evolution, Plague, Iron Body, Creation and Void instead acquire and develop
+through legitimate natural awakening/claim, ordinary gameplay, mastery and
+earned milestones, without mandatory bespoke trials. Judgment specifically
+retains guaranteed exclusive player Association awakening, no minimum level.
+Keep existing trials, assets and evidence for optional profiles/later content;
+do not extend Judgment's special acquisition eligibility to all Monarchs.
+Authority/God qualification, native resource/claim checks, contextual power
+assessment, the eight correction lanes and genuine gameplay qualification
+remain mandatory. This is an approved design change, not a gameplay-pass claim.
 
-## Master release plan — 2026-12-12
+---
 
-This plan supersedes earlier scheduling and scope where they conflict. The complete dated roadmap follows for historical implementation and verification records. Numbered phases are reusable work, not release approvals.
+### Latest release scope reduction — approved 2026-12-13
 
-| Milestone | Responsibility and exit |
-| --- | --- |
-| [Alpha 1 — Awakening](ALPHA1_AWAKENING_HANDOFF.md) | Preserve six native classes, awakening, Gates, Association, guilds, progression, equipment, economy, combat, movement, settlements and Waystones. Finish natural Survival, physical controls, client restart and Windows performance separately. |
-| [Alpha 2 — Age of Monarchs](ALPHA2_AGE_OF_MONARCHS_HANDOFF.md) | **Active integration.** Start at [draft #342](https://github.com/anjo7778/Hunters-and-Gates/pull/342). Qualify all nine earned campaigns, uncapped player progression, six-stage mastery, Authority Fragments, attunement, trials, earned God qualification before applicable ascension, native NPC progression, summon controls, Power Wheel and balance. Retain Alpha 1 regressions and save isolation. |
-| [Alpha 3 — Hunter Civilization](ALPHA3_HUNTER_CIVILIZATION_HANDOFF.md) | Parallel preparation only. Hybrid geography and functional cities, Society, guilds, professions, public smartphone, Gates, dungeons and monster intelligence. Waystones primary. |
-| [Alpha 4 — War of Sovereigns](ALPHA4_WAR_OF_SOVEREIGNS_HANDOFF.md) | Emergent eras and history, supernatural factions, crises, consequences, reconstruction, dimensions and endgame. |
-| [Beta — Complete Experience](BETA_COMPLETE_EXPERIENCE_HANDOFF.md) | Integrated gameplay, balance, accessibility, presentation, performance, migrations and long human sessions. Freeze mandatory gameplay scope. |
-| [Version 1.0](VERSION_1_0_HANDOFF.md) | Stable, reproducible distribution, documented limitations and approved promotion. |
+The [master roadmap section 3.3](MASTER_RELEASE_ROADMAP_20261212.md#33-judgment-first-release-scope-and-streamlined-qualification--approved-2026-12-13)
+is the binding minimum scope and acceptance policy for Alpha 2 through 1.0.
+Full Judgment remains mandatory; reuse native Shadow, keep the other seven
+custom Monarchs functional with distinct core kits, shared natural mastery,
+Authority, basic manifestations and existing assets. They remain credible
+independent NPC allies, rivals, enemies and patrons. Do not require seven
+full bespoke God campaigns, unique advancement quests, cinematic transformations
+or expanded individual movesets before 1.0. Shadow alone retains the
+native mandatory Job Change; Judgment remains player-exclusive from awakening.
 
-Shadow, Destruction, Judgment (Sans), Frost, Evolution, Plague, Iron Body, Creation and Void are the nine identities. The latest local **Implement progression and Sans redesign** work governs Judgment. Reconcile its staged changes and committed source with the [ranged contract](SANS_RANGED_REDESIGN_SPEC.md) before qualification. Preserve player-authorized ranged combat, bones, Gaster Blasters, souls, Karma, Judgment, HUD, controls, visuals, sound and optional local music. Do not substitute legacy code or install standalone Sans. Keep cities, detailed transport and civilization outside Alpha 2.
+All nine need real per-kit verification, plus full Judgment, native Shadow
+compatibility, representative shared endgame qualification and integrated
+release regressions. Keep all eight correction lanes and God admission audit.
+Preserve historical tests and failures; report optional/deferred scope separately,
+never as passes. Do not waive assertions for required gameplay.
 
-Use the [worker registry](development/workers.json), [source audit](development/source-audit.md) and [common qualification contract](development/qualification.md). Future components stay on isolated branches until the preceding release qualifies. Physical vehicles, detailed freight, advanced industry and full municipal utilities remain optional. The lead owns shared APIs, integration, evidence and promotion requests.
+Retain modern functional cities, roads and Waystones, finite economy,
+autonomous Guild Empire with vice leadership, branches and raids, shared
+Hunter Ascension and Covenants/Apostles, intelligent NPCs/monsters, basic
+relationships, world progression/starting eras, major conflicts, a small
+distinct divine-boss roster and functional reconstruction. Defer deep
+interiors everywhere, full public transport, physical industrial logistics,
+complex corporate management, extensive bespoke inherited/class campaigns,
+large scripted/voice-acted stories, deep families/generations, large divine
+civilizations and individual Monarch expansions until after 1.0. Preserve
+working existing code and qualified assets. No feature removal or automatic
+release approval. Reassess schedule after measured Alpha 2/3 qualification.
+This owner-approved revision supersedes contradictory earlier breadth targets
+without erasing their historical records.
+
+---
+
+The December 10 roadmap and subsequent historical record follow unchanged.
+
 
 ## Approved playable release roadmap - 2026-12-10
 

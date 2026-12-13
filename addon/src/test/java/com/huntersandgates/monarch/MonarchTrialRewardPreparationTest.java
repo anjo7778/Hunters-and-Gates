@@ -34,6 +34,90 @@ final class MonarchTrialRewardPreparationTest {
         for(double invalid:new double[]{-1,Double.NaN,Double.POSITIVE_INFINITY,Double.MAX_VALUE,Math.scalb(1.0,54)})
             assertTrue(MonarchTrialRewardRules.credit(invalid,"DIVINE").isEmpty());
     }
+    private static CompoundTag encounters(UUID receipt) {
+        var history=new CompoundTag();
+        for (String kind:new String[]{"mastery_1","mastery_2","mastery_3","mastery_4","mastery_5","gates","karma","elite","apex"}) {
+            int count=switch(kind){case "gates","elite" -> 18; case "karma" -> 16; case "apex" -> 6; default -> 1;};
+            var row=new CompoundTag();
+            for (int i=0;i<count;i++) row.putUUID(UUID.randomUUID().toString(),receipt);
+            history.put(kind,row);
+        }
+        return history;
+    }
+    @Test void associationNeedsOriginalStageEvidenceEvenAfterALaterGate() {
+        var owner=UUID.randomUUID();
+        var receipt=UUID.randomUUID();
+        var history=encounters(receipt);
+        var markers=new CompoundTag();
+        for(var stage:new Kind[]{Kind.PARTIAL,Kind.COMPLETE,Kind.DIVINE}) {
+            var initial=MonarchAuthorityRewards.naturalMarker(owner,receipt,history,stage,null);
+            assertNotNull(initial);
+            markers.put("judgment/"+stage,initial);
+            assertTrue(MonarchAuthorityRewards.valid(markers,owner));
+            assertFalse(MonarchAuthorityRewards.valid(markers,UUID.randomUUID()));
+            var more=history.copy();
+            more.getCompound("gates").putUUID("00000000-0000-0000-0000-000000000001",receipt);
+            assertEquals(initial,MonarchAuthorityRewards.naturalMarker(owner,receipt,more,stage,initial.copy()));
+            String old=initial.getCompound("events").getCompound("gates").getAllKeys().iterator().next();
+            more.getCompound("gates").remove(old);
+            assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,more,stage,initial));
+            more.getCompound("gates").putUUID(old,UUID.randomUUID());
+            assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,more,stage,initial));
+            assertNull(MonarchAuthorityRewards.naturalMarker(owner,UUID.randomUUID(),history,stage,initial));
+            assertNull(MonarchAuthorityRewards.naturalMarker(UUID.randomUUID(),receipt,history,stage,initial));
+        }
+        var wrong=markers.copy();
+        wrong.remove("judgment/COMPLETE");
+        assertFalse(MonarchAuthorityRewards.valid(wrong,owner));
+        wrong=markers.copy();
+        wrong.put("void/PARTIAL",markers.getCompound("judgment/PARTIAL"));
+        assertFalse(MonarchAuthorityRewards.valid(wrong,owner));
+        wrong=markers.copy();
+        wrong.getCompound("judgment/DIVINE").putInt("xp",29953);
+        assertFalse(MonarchAuthorityRewards.valid(wrong,owner));
+    }
+    @Test void partialAndCompleteCannotClaimDivineOrReuseAForeignTrial() {
+        var owner=UUID.randomUUID();
+        var receipt=UUID.randomUUID();
+        var history=encounters(receipt);
+        for(String kind:history.getAllKeys()) {
+            var missing=history.copy();
+            var set=missing.getCompound(kind);
+            set.remove(set.getAllKeys().iterator().next());
+            assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,missing,Kind.DIVINE,null),kind);
+        }
+        var marks=history.getCompound("karma");
+        marks.remove(marks.getAllKeys().iterator().next());
+        marks.putUUID("invalid",receipt);
+        assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,history,Kind.PARTIAL,null));
+        history=encounters(receipt);
+        var legacy=new CompoundTag();
+        legacy.putInt("schema",1);legacy.putUUID("owner",owner);legacy.putInt("xp",4928);
+        legacy.putUUID("attempt",UUID.randomUUID());legacy.putUUID("receipt",UUID.randomUUID());
+        assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,history,Kind.PARTIAL,legacy));
+        var both=new CompoundTag();
+        both.put("judgment/PARTIAL",legacy);
+        both.put("judgment/COMPLETE",MonarchAuthorityRewards.naturalMarker(owner,receipt,history,Kind.COMPLETE,null));
+        assertTrue(MonarchAuthorityRewards.valid(both,owner));
+        legacy.putUUID("receipt",receipt);
+        assertFalse(MonarchAuthorityRewards.valid(both,owner));
+    }
+    @Test void everyTierHasAnExplicitNativePaymentCeiling() {
+        for(var tier:com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.values()){
+            int total=0;
+            for(var stage:Kind.values())if(MonarchAuthorityRewards.covers(tier,stage)){
+                int amount=MonarchTrialRewardRules.amount(stage.name());
+                assertTrue(amount>0);
+                total+=amount;
+            }
+            assertEquals(switch(tier) {
+                case DIVINE -> 48192;
+                case TRANSCENDENT, COMPLETE_AUTHORITY -> 18240;
+                case PARTIAL_AUTHORITY -> 4928;
+                default -> 0;
+            },total);
+        }
+    }
     @Test void receiptValidationRefusesMalformedAndForeignEntries() {
         var owner=UUID.randomUUID();
         var tag=new CompoundTag();tag.putInt("schema",1);tag.putUUID("owner",owner);

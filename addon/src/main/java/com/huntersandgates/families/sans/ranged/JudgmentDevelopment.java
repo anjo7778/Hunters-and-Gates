@@ -136,9 +136,10 @@ public final class JudgmentDevelopment {
         return new Record(count(row,"karma",token),count(row,"gates",token),count(row,"elite",token)+apex,apex);
     }
     // These are the same cumulative requirements used by the private readout.
+    private static final int REQUIRED_MARKS=16;
     private record Goal(String name,int gates,int victories,int apex,RangedDevelopmentLimits tier) {
         boolean reached(Record h){
-            return h.marks>=16 && h.gates>=gates && h.victories>=victories && h.apex>=apex;
+            return h.marks>=REQUIRED_MARKS && h.gates>=gates && h.victories>=victories && h.apex>=apex;
         }
     }
     private static final List<Goal> GOALS=List.of(
@@ -155,6 +156,43 @@ public final class JudgmentDevelopment {
         }
         return tier;
     }
+    // A compact record of the actual events that supported a first payout.
+    // This never authorizes progression. The caller must also recheck the
+    // live portfolio, native owner, world, System and current qualification.
+    public static CompoundTag rewardEvidence(RangedDevelopmentLimits tier, UUID receipt, CompoundTag history) {
+        var goal=GOALS.stream().filter(g->g.tier==tier && tier!=RangedDevelopmentLimits.TRANSCENDENT)
+                .findFirst().orElse(null);
+        if(goal==null || receipt==null || history==null)return null;
+        var proof=new CompoundTag();
+        for(int i=1;i<=NATURAL.size();i++)
+            if(!retain(proof,history,receipt,"mastery_"+i,1))return null;
+        int apex=Math.min(goal.victories,count(history,"apex",receipt));
+        if(apex<goal.apex || !retain(proof,history,receipt,"karma",REQUIRED_MARKS)
+                || !retain(proof,history,receipt,"gates",goal.gates)
+                || !retain(proof,history,receipt,"apex",apex)
+                || !retain(proof,history,receipt,"elite",goal.victories-apex))return null;
+        var victories=proof.getCompound("apex").getAllKeys();
+        if(!java.util.Collections.disjoint(victories,proof.getCompound("elite").getAllKeys()))return null;
+        return proof;
+    }
+    private static boolean retain(CompoundTag proof,CompoundTag history,UUID receipt,String kind,int quantity) {
+        if(quantity==0)return true;
+        var rows=history.getCompound(kind);
+        if(rows.size()>historyLimit(kind)||rows.size()<quantity)return false;
+        var selected=new CompoundTag();
+        for(String key:new java.util.TreeSet<>(rows.getAllKeys())){
+            if(!rows.hasUUID(key)||!receipt.equals(rows.getUUID(key)))return false;
+            try {
+                var id=UUID.fromString(key);
+                if(!key.equals(id.toString())||id.equals(receipt)||id.equals(new UUID(0,0)))return false;
+            } catch(IllegalArgumentException malformed){return false;}
+            selected.putUUID(key,receipt);
+            if(selected.size()==quantity)break;
+        }
+        proof.put(kind,selected);
+        return true;
+    }
+
     static String objective(PowerMastery mastery,com.huntersandgates.progression.ChallengeProgress progress,Record h){
         if(mastery.ordinal()<NATURAL.size()){
             var goal=NATURAL.get(mastery.ordinal());

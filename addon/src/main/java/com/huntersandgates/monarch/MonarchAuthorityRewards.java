@@ -7,6 +7,7 @@ import com.huntersandgates.families.sans.ranged.RangedAscensionQualification;
 import com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits;
 import com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification;
 import com.huntersandgates.policy.JudgmentAscension;
+import com.huntersandgates.families.sans.ranged.JudgmentDevelopment;
 import com.huntersandgates.policy.AuthorityLedger;
 import java.util.List;
 import java.util.Set;
@@ -19,7 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.solocraft.network.SololevelingModVariables;
 
 /** Candidate native XP adapter for the seven shared Monarchs and Judgment.
- * Only a real durable returned certificate can earn a stage reward. The XP
+ * Each payment needs its durable return or original Association evidence. The XP
  * bank remains native SLR, and the receipt is in the same persisted player
  * snapshot as that bank. No kill XP, new experience owner or level grant.
  * Native death, relog and integrated-player checkpoint replay must still
@@ -28,6 +29,7 @@ final class MonarchAuthorityRewards {
     static final String KEY = "huntersgates:monarch_stage_xp_v1";
     private static final String PERSISTED = "PlayerPersisted";
     private static final Set<String> MARKER_KEYS = Set.of("schema","owner","attempt","receipt","xp");
+    private static final Set<String> NATURAL_KEYS = Set.of("schema","owner","association","events","xp");
     private static final List<Kind> STAGES = List.of(Kind.PARTIAL,Kind.COMPLETE,Kind.DIVINE);
     private static final UUID ZERO = new UUID(0,0);
     private static final WeakHashMap<ServerPlayer,Boolean> PENDING = new WeakHashMap<>();
@@ -66,22 +68,22 @@ final class MonarchAuthorityRewards {
         for (var stage : STAGES) {
             String key = key(identity,stage);
             if (!markers.contains(key)) continue;
-            var original = certificate(player,identity,stage);
+            var original = certificate(player,identity,stage,markers.getCompound(key));
             if (original == null || !markers.getCompound(key).equals(original.marker())) return;
         }
         for (var stage : STAGES) {
             String key = key(identity,stage);
             if (markers.contains(key)) continue;
-            var original = certificate(player,identity,stage);
+            var original = certificate(player,identity,stage,null);
             if (original == null) return;
             double previous = cap.Xp;
             var next = MonarchTrialRewardRules.credit(previous,stage.name());
             if (next.isEmpty()) return;
-            // The world return must already exist durably. If that checkpoint
+            // The original world evidence must already exist durably. If that checkpoint
             // fails, no player XP or receipt has been written.
             var baseline = markers.copy();
             if (!PowerPolicyServer.checkpointAuthority(player.server)
-                    || !identity.equals(route(player)) || !original.same(certificate(player,identity,stage))
+                    || !identity.equals(route(player)) || !original.same(certificate(player,identity,stage,null))
                     || MonarchAuthorityTrials.ownsReturn(player)
                     || player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElse(null) != cap
                     || Double.compare(previous,cap.Xp)!=0 || player.getPersistentData()!=root
@@ -119,7 +121,9 @@ final class MonarchAuthorityRewards {
         var shared = MonarchEndgameQualification.identity(p).orElse(null);
         if (shared != null) return shared.id();
         return MonarchEndgameQualification.rewardActor(p)
-                && RangedLastJudgmentQualification.returnedStage(p).isPresent() ? "judgment" : null;
+                && (RangedLastJudgmentQualification.returnedStage(p).isPresent()
+                    || RangedLastJudgmentQualification.natural(p).filter(q -> covers(q.tier(),Kind.PARTIAL)).isPresent())
+                ? "judgment" : null;
     }
 
     // A certificate is constructed only from a live, authenticated owner.
@@ -129,7 +133,61 @@ final class MonarchAuthorityRewards {
             return other != null && other.source == source && other.marker.equals(marker);
         }
     }
-    private static Certificate certificate(ServerPlayer p,String identity,Kind stage) {
+    private static Certificate certificate(ServerPlayer p,String identity,Kind stage,CompoundTag retained) {
+        // Both routes spend the same identity/stage key. Retained evidence
+        // must still match its own origin, even after the other path unlocks.
+        if ("judgment".equals(identity) && (retained==null || retained.getInt("schema")==2)) {
+            var q=RangedLastJudgmentQualification.natural(p).orElse(null);
+            if (q!=null && q.current(p) && covers(q.tier(),stage)) {
+                var marker=naturalMarker(p.getUUID(),PowerPolicyServer.judgmentReceipt(p),
+                        PowerPolicyServer.judgmentHistory(p),stage,retained);
+                return marker==null ? null : new Certificate(p,marker);
+            }
+            if (retained!=null) return null;
+        }
+        return returnedCertificate(p,identity,stage);
+    }
+
+    private static RangedDevelopmentLimits threshold(Kind stage) {
+        return switch(stage) {
+            case PARTIAL -> RangedDevelopmentLimits.PARTIAL_AUTHORITY;
+            case COMPLETE -> RangedDevelopmentLimits.COMPLETE_AUTHORITY;
+            case DIVINE -> RangedDevelopmentLimits.DIVINE;
+            default -> null;
+        };
+    }
+    static boolean covers(RangedDevelopmentLimits tier,Kind stage) {
+        if (tier==null) return false;
+        return switch(tier) {
+            case DIVINE -> STAGES.contains(stage);
+            case TRANSCENDENT, COMPLETE_AUTHORITY -> stage==Kind.PARTIAL || stage==Kind.COMPLETE;
+            case PARTIAL_AUTHORITY -> stage==Kind.PARTIAL;
+            default -> false;
+        };
+    }
+    static CompoundTag naturalMarker(UUID owner,UUID association,CompoundTag history,Kind stage,CompoundTag retained) {
+        if (owner==null || association==null || history==null || ZERO.equals(owner) || ZERO.equals(association)
+                || owner.equals(association) || !STAGES.contains(stage)) return null;
+        // Keep the original subset across new encounters and NBT key reordering.
+        // Rebuilding from today's first N keys would invalidate legitimate saves.
+        var events=JudgmentDevelopment.rewardEvidence(threshold(stage),association,
+                retained==null ? history : retained.getCompound("events"));
+        if (events==null) return null;
+        for (String kind:events.getAllKeys()) {
+            var current=history.getCompound(kind);
+            for (String id:events.getCompound(kind).getAllKeys())
+                if (!current.hasUUID(id) || !association.equals(current.getUUID(id))) return null;
+        }
+        var result=new CompoundTag();
+        result.putInt("schema",2);
+        result.putUUID("owner",owner);
+        result.putUUID("association",association);
+        result.put("events",events);
+        result.putInt("xp",MonarchTrialRewardRules.amount(stage.name()));
+        return retained==null || retained.equals(result) ? result : null;
+    }
+
+    private static Certificate returnedCertificate(ServerPlayer p,String identity,Kind stage) {
         int xp = MonarchTrialRewardRules.amount(stage.name());
         if (xp == 0) return null;
         if (!"judgment".equals(identity)) {
@@ -177,6 +235,7 @@ final class MonarchAuthorityRewards {
         var seen = new java.util.HashSet<UUID>();
         seen.add(owner);
         seen.add(ZERO);
+        UUID registration=null;
         for (String name : markers.getAllKeys()) {
             String[] parts = name.split("/",-1);
             if (parts.length != 2 || !(MonarchAuthorityRules.IDENTITIES.contains(parts[0]) || "judgment".equals(parts[0]))
@@ -187,6 +246,18 @@ final class MonarchAuthorityRewards {
             if ("COMPLETE".equals(parts[1]) && !markers.contains(key(parts[0],Kind.PARTIAL))
                     || "DIVINE".equals(parts[1]) && !markers.contains(key(parts[0],Kind.COMPLETE))) return false;
             var tag = markers.getCompound(name);
+            if (tag.getInt("schema")==2) {
+                if (!"judgment".equals(parts[0]) || !tag.getAllKeys().equals(NATURAL_KEYS)
+                        || !tag.hasUUID("association")) return false;
+                UUID receipt=tag.getUUID("association");
+                if (registration==null) {
+                    if (!seen.add(receipt)) return false;
+                    registration=receipt;
+                }
+                if (!receipt.equals(registration) || naturalMarker(owner,receipt,tag.getCompound("events"),
+                        Kind.valueOf(parts[1]),tag)==null) return false;
+                continue;
+            }
             if (!tag.getAllKeys().equals(MARKER_KEYS) || !tag.contains("schema",Tag.TAG_INT) || tag.getInt("schema") != 1
                     || !tag.hasUUID("owner") || !owner.equals(tag.getUUID("owner"))
                     || !tag.hasUUID("attempt") || !seen.add(tag.getUUID("attempt"))

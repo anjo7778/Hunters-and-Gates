@@ -50,6 +50,27 @@ final class MonarchTrialRewardPreparationTest {
         assertFalse(MonarchAuthorityRewards.valid(all,owner));
         assertFalse(MonarchAuthorityRewards.valid(new CompoundTag(),new UUID(0,0)));
     }
+    @Test void judgmentReceiptsShareDuplicateProtectionButNeverCreateAnExtraRewardStage() {
+        var owner=UUID.randomUUID();
+        var all=new CompoundTag();
+        var tag=new CompoundTag();
+        tag.putInt("schema",1);tag.putUUID("owner",owner);
+        for(String stage:java.util.List.of("PARTIAL","COMPLETE","DIVINE")){
+            tag.putUUID("attempt",UUID.randomUUID());tag.putUUID("receipt",UUID.randomUUID());
+            tag.putInt("xp",MonarchTrialRewardRules.amount(stage));
+            all.put("judgment/"+stage,tag.copy());
+        }
+        assertTrue(MonarchAuthorityRewards.valid(all,owner));
+        for(String key:java.util.List.of("judgment/BEYOND_SOVEREIGN","judgment/ATTUNEMENT","shadow/DIVINE")){
+            var bad=all.copy();var other=tag.copy();
+            other.putUUID("attempt",UUID.randomUUID());other.putUUID("receipt",UUID.randomUUID());
+            bad.put(key,other);
+            assertFalse(MonarchAuthorityRewards.valid(bad,owner));
+        }
+        var crossed=tag.copy();crossed.putUUID("attempt",UUID.randomUUID());
+        all.put("frost/DIVINE",crossed);
+        assertFalse(MonarchAuthorityRewards.valid(all,owner));
+    }
     @Test void observedNativeBankRemainsFractionalAcrossAllThreeAwards() {
         double bank=157.30543304186392;
         for(String stage:new String[]{"PARTIAL","COMPLETE","DIVINE"})

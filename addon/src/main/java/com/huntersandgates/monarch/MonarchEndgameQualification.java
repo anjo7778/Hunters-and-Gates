@@ -14,20 +14,25 @@ import net.solocraft.util.JobChangeQuestManager;
 public final class MonarchEndgameQualification {
     private MonarchEndgameQualification(){}
     static Optional<MonarchRoster.Definition> identity(ServerPlayer p){
-        if(p==null||p.server==null||!p.server.isSameThread()||!p.isAlive()||p.isRemoved()||p.isCreative()||p.isSpectator()
-                ||p.isInvulnerable()||p.noPhysics||HunterMana.isFree(p)||p.server.getPlayerList().getPlayer(p.getUUID())!=p
-                ||p.serverLevel().getEntity(p.getUUID())!=p||!com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
-                ||!PowerPolicyServer.authorityHealthy(p.server)||PowerPolicyServer.sharedProgressionVersion(p.server)!=1
-                ||!MonarchWorldSettings.active(p.server)||!NativeHunterAccess.isSystemPlayer(p)||!JobChangeQuestManager.isFinished(p)
-                ||p.getPersistentData().getBoolean("slr_command_vessel_selection_authorized")
-                ||p.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION)
-                ||com.huntersandgates.citylife.TrainingService.active(p)
-                ||com.huntersandgates.tournament.TournamentService.protectedEntity(p)
-                ||com.huntersandgates.tournament.TournamentSuppression.limited(p))return Optional.empty();
+        if(!rewardActor(p)||!JobChangeQuestManager.isFinished(p))return Optional.empty();
         var definition=HunterAdvancements.definition(p).orElse(null);
         if(definition==null||!MonarchAuthorityRules.IDENTITIES.contains(definition.id()))return Optional.empty();
         var claim=MonarchNativeAccess.claimKey(definition).orElse(null);
         return claim!=null&&MonarchNativeAccess.holdsClaim(p.server,p.getUUID(),claim)?Optional.of(definition):Optional.empty();
+    }
+    // Physical participation and world policy only. Each route must also
+    // prove its native job and original trial chain independently.
+    static boolean rewardActor(ServerPlayer p){
+        return !(p==null||p.server==null||!p.server.isSameThread()||!p.isAlive()||p.isRemoved()||p.isCreative()||p.isSpectator()
+                ||p.isInvulnerable()||p.noPhysics||HunterMana.isFree(p)||p.server.getPlayerList().getPlayer(p.getUUID())!=p
+                ||p.serverLevel().getEntity(p.getUUID())!=p||!com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
+                ||!PowerPolicyServer.authorityHealthy(p.server)||PowerPolicyServer.sharedProgressionVersion(p.server)!=1
+                ||!MonarchWorldSettings.active(p.server)||!NativeHunterAccess.isSystemPlayer(p)
+                ||p.getPersistentData().getBoolean("slr_command_vessel_selection_authorized")
+                ||p.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION)
+                ||com.huntersandgates.citylife.TrainingService.active(p)
+                ||com.huntersandgates.tournament.TournamentService.protectedEntity(p)
+                ||com.huntersandgates.tournament.TournamentSuppression.limited(p));
     }
     static boolean mayBegin(ServerPlayer p){
         var identity=identity(p).orElse(null);if(identity==null)return false;

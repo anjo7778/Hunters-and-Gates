@@ -3,6 +3,11 @@ package com.huntersandgates.monarch;
 import com.huntersandgates.policy.MonarchAuthorityJourney;
 import com.huntersandgates.policy.MonarchAuthorityJourney.Kind;
 import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.families.sans.ranged.RangedAscensionQualification;
+import com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits;
+import com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification;
+import com.huntersandgates.policy.JudgmentAscension;
+import com.huntersandgates.policy.AuthorityLedger;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -13,7 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.solocraft.network.SololevelingModVariables;
 
-/** Candidate native XP adapter for the seven shared Monarch trials.
+/** Candidate native XP adapter for the seven shared Monarchs and Judgment.
  * Only a real durable returned certificate can earn a stage reward. The XP
  * bank remains native SLR, and the receipt is in the same persisted player
  * snapshot as that bank. No kill XP, new experience owner or level grant.
@@ -40,7 +45,7 @@ final class MonarchAuthorityRewards {
     }
 
     private static void settle(ServerPlayer player) {
-        var identity = MonarchEndgameQualification.identity(player).orElse(null);
+        String identity = route(player);
         if (identity == null) return;
         if (PENDING.containsKey(player)) {
             if (!MonarchAuthorityNativeCheckpoint.player(player)) return;
@@ -59,15 +64,16 @@ final class MonarchAuthorityRewards {
         // Check every retained reward before mutating any native field.
         // A malformed, conflicting or foreign receipt is preserved, not reset.
         for (var stage : STAGES) {
-            var original = MonarchEndgameQualification.returned(player,identity.id(),stage).orElse(null);
-            String key = key(identity.id(),stage);
-            if (markers.contains(key) && (original == null || !matches(markers.getCompound(key),original))) return;
+            String key = key(identity,stage);
+            if (!markers.contains(key)) continue;
+            var original = certificate(player,identity,stage);
+            if (original == null || !markers.getCompound(key).equals(original.marker())) return;
         }
         for (var stage : STAGES) {
-            String key = key(identity.id(),stage);
+            String key = key(identity,stage);
             if (markers.contains(key)) continue;
-            var original = MonarchEndgameQualification.returned(player,identity.id(),stage).orElse(null);
-            if (original == null) continue;
+            var original = certificate(player,identity,stage);
+            if (original == null) return;
             double previous = cap.Xp;
             var next = MonarchTrialRewardRules.credit(previous,stage.name());
             if (next.isEmpty()) return;
@@ -75,7 +81,7 @@ final class MonarchAuthorityRewards {
             // fails, no player XP or receipt has been written.
             var baseline = markers.copy();
             if (!PowerPolicyServer.checkpointAuthority(player.server)
-                    || !MonarchEndgameQualification.retained(player,original)
+                    || !identity.equals(route(player)) || !original.same(certificate(player,identity,stage))
                     || MonarchAuthorityTrials.ownsReturn(player)
                     || player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElse(null) != cap
                     || Double.compare(previous,cap.Xp)!=0 || player.getPersistentData()!=root
@@ -86,7 +92,7 @@ final class MonarchAuthorityRewards {
                     || !baseline.equals(markers)) return;
             int amount = MonarchTrialRewardRules.amount(stage.name());
             var proposed = markers.copy();
-            proposed.put(key,marker(original,amount));
+            proposed.put(key,original.marker());
             if (!valid(proposed,player.getUUID())) return;
             persisted.put(KEY,proposed);
             // Both fields belong to the original native player serialization.
@@ -109,23 +115,71 @@ final class MonarchAuthorityRewards {
         }
     }
 
+    private static String route(ServerPlayer p) {
+        var shared = MonarchEndgameQualification.identity(p).orElse(null);
+        if (shared != null) return shared.id();
+        return MonarchEndgameQualification.rewardActor(p)
+                && RangedLastJudgmentQualification.earnedStage(p).isPresent() ? "judgment" : null;
+    }
+
+    // A certificate is constructed only from a live, authenticated owner.
+    // Re-read after the world checkpoint and require the very same object.
+    private record Certificate(Object source, CompoundTag marker) {
+        boolean same(Certificate other) {
+            return other != null && other.source == source && other.marker.equals(marker);
+        }
+    }
+    private static Certificate certificate(ServerPlayer p,String identity,Kind stage) {
+        int xp = MonarchTrialRewardRules.amount(stage.name());
+        if (xp == 0) return null;
+        if (!"judgment".equals(identity)) {
+            var original = MonarchEndgameQualification.returned(p,identity,stage).orElse(null);
+            return original == null ? null : new Certificate(original,marker(original,xp));
+        }
+        // Last Judgment returns Partial. The independently checkpointed
+        // portfolio completes that inheritance. Beyond is a prerequisite to
+        // Divine, never a fourth payout. Legacy stage flags have no value.
+        var earned = RangedLastJudgmentQualification.earnedStage(p).orElse(null);
+        if (earned == null) return null;
+        var owner = p.getUUID();
+        if (stage == Kind.PARTIAL) {
+            var h = PowerPolicyServer.lastJudgmentInheritance(p.server,owner).orElse(null);
+            if (h == null || !h.returnedVictory() || !owner.equals(h.owner())) return null;
+            return new Certificate(h,marker(owner,h.attempt(),h.returned().orElseThrow().receipt(),xp));
+        }
+        if (earned != AuthorityLedger.Stage.COMPLETE) return null;
+        if (stage == Kind.COMPLETE) {
+            var h = PowerPolicyServer.judgmentCompletion(p.server,owner).orElse(null);
+            if (h == null || !h.completed() || !owner.equals(h.owner())) return null;
+            return new Certificate(h,marker(owner,h.identity(),h.completion().orElseThrow().receipt(),xp));
+        }
+        if (stage != Kind.DIVINE || RangedAscensionQualification.earned(p).orElse(null) != RangedDevelopmentLimits.DIVINE)
+            return null;
+        var h = PowerPolicyServer.judgmentAscension(p.server,owner,JudgmentAscension.Kind.DIVINE).orElse(null);
+        if (h == null || !h.returnedVictory() || !owner.equals(h.owner())) return null;
+        return new Certificate(h,marker(owner,h.attempt(),h.returned().orElseThrow().receipt(),xp));
+    }
+
     private static String key(String identity,Kind stage) { return identity + "/" + stage.name(); }
     static CompoundTag marker(MonarchAuthorityJourney original,int amount) {
+        return marker(original.owner(),original.attempt(),original.returned().orElseThrow().receipt(),amount);
+    }
+    private static CompoundTag marker(UUID owner,UUID attempt,UUID receipt,int amount) {
         var tag = new CompoundTag();
-        tag.putInt("schema",1);tag.putUUID("owner",original.owner());
-        tag.putUUID("attempt",original.attempt());tag.putUUID("receipt",original.returned().orElseThrow().receipt());
+        tag.putInt("schema",1);tag.putUUID("owner",owner);
+        tag.putUUID("attempt",attempt);tag.putUUID("receipt",receipt);
         tag.putInt("xp",amount);
         return tag;
     }
     static boolean valid(CompoundTag markers,UUID owner) {
         if (markers == null || owner == null || ZERO.equals(owner)
-                || markers.getAllKeys().size() > MonarchAuthorityRules.IDENTITIES.size()*STAGES.size()) return false;
+                || markers.getAllKeys().size() > (MonarchAuthorityRules.IDENTITIES.size()+1)*STAGES.size()) return false;
         var seen = new java.util.HashSet<UUID>();
         seen.add(owner);
         seen.add(ZERO);
         for (String name : markers.getAllKeys()) {
             String[] parts = name.split("/",-1);
-            if (parts.length != 2 || !MonarchAuthorityRules.IDENTITIES.contains(parts[0])
+            if (parts.length != 2 || !(MonarchAuthorityRules.IDENTITIES.contains(parts[0]) || "judgment".equals(parts[0]))
                     || MonarchTrialRewardRules.amount(parts[1]) == 0 || !markers.contains(name,Tag.TAG_COMPOUND)) return false;
             var tag = markers.getCompound(name);
             if (!tag.getAllKeys().equals(MARKER_KEYS) || !tag.contains("schema",Tag.TAG_INT) || tag.getInt("schema") != 1

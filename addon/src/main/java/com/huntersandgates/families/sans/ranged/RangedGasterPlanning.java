@@ -176,20 +176,59 @@ public final class RangedGasterPlanning {
             if(bestPrice!=null){kinds=new ArrayList<>(kinds.subList(0,best));priced=bestPrice;}
         }
         if(priced.quote().isEmpty())return new Result(Denial.RESOURCE,Optional.empty(),priced.denial(),RangedBlasterGeometryPlan.Denial.NONE);
+        Result first=null;
+        // Only a NEW Auto-count request may reduce its selected batch after
+        // known geometry failure. Manual counts and occupied retained sources
+        // remain exact. Every candidate is rebuilt/repriced before any debit.
+        var variants=new ArrayList<List<RangedBlasterGeometryPlan.Kind>>();variants.add(List.copyOf(kinds));
+        // Type Auto may choose Standard when its optional Titan cannot fit.
+        // Explicit types and retained allocated sources never change here;
+        // manual count/output/formation/firing remain exactly requested.
+        if(retained==null&&g.type()==RangedPreferences.BlasterType.AUTO&&kinds.contains(RangedBlasterGeometryPlan.Kind.TITAN))
+            variants.add(java.util.Collections.nCopies(kinds.size(),RangedBlasterGeometryPlan.Kind.STANDARD));
+        for(var composition:variants)for(int count:geometryCounts(composition.size(),!manualCount&&retained==null,g.type())){
+            if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),16+count*(1+targets.size()/8)))
+                return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.WORK_BUDGET);
+            var selected=List.copyOf(composition.subList(0,count));
+            var candidate=composition==variants.getFirst()&&count==kinds.size()?priced:price(owner,choices,capacity,limits,selected,work,emergencyNativePrice,commitments,previous,retained);
+            if(candidate.quote().isEmpty()){
+                if(retryable(candidate))continue;
+                return new Result(Denial.RESOURCE,Optional.empty(),candidate.denial(),RangedBlasterGeometryPlan.Denial.NONE);
+            }
+            var result=place(owner,choices,observation,capacity,occupied,candidate.quote().orElseThrow(),selected,firing,targets,remaining,nativeReach,placement);
+            if(result.plan().isPresent())return result;
+            if(first==null)first=result;
+            if(result.denial()!=Denial.GEOMETRY||!retryGeometry(result.geometryReason()))return result;
+        }
+        return first==null?denied(Denial.RESOURCE):first;
+    }
+    static List<Integer> geometryCounts(int count,boolean canReduce,RangedPreferences.BlasterType type){
+        int minimum=type==RangedPreferences.BlasterType.MIXED?2:1;
+        if(type==null||count<minimum||count>72)throw new IllegalArgumentException("Complete bounded blaster batch required");
+        if(!canReduce)return List.of(count);
+        var result=new ArrayList<Integer>();
+        for(int next=count;next>=minimum;next=next==minimum?0:Math.max(minimum,next/2))result.add(next);
+        return List.copyOf(result);
+    }
+    private static boolean retryGeometry(RangedBlasterGeometryPlan.Denial reason){
+        return reason==RangedBlasterGeometryPlan.Denial.NO_CLEAR_MUZZLE||reason==RangedBlasterGeometryPlan.Denial.NODE_OVERLAP
+                ||reason==RangedBlasterGeometryPlan.Denial.OBSTRUCTED_TARGET||reason==RangedBlasterGeometryPlan.Denial.OUT_OF_REACH;
+    }
+    private static Result place(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,RangedCapacityLedger capacity,
+            RangedCapacityLedger.Occupied occupied,RangedManaPlanner.Quote resource,List<RangedBlasterGeometryPlan.Kind> kinds,RangedPreferences.Firing firing,
+            List<RangedCombatObservation.Target> targets,Map<UUID,Double> unmet,double nativeReach,RangedBlasterGeometryPlan.Placement placement){
+        var g=choices.gaster();var remaining=new double[targets.size()];
+        for(int i=0;i<targets.size();i++)remaining[i]=unmet.get(targets.get(i).id());
         if(g.firing()==RangedPreferences.Firing.AUTO&&kinds.size()==1)firing=RangedPreferences.Firing.SINGLE;
-        var resource=priced.quote().orElseThrow();
         var assignment=new ArrayList<UUID>(kinds.size());
         for(var kind:kinds){
             // Estimate only observed health plus absorption minus already
             // committed output. Unknown resistance is never treated as a hit.
-            // Stable order breaks ties; focus stays within its sole allowed body.
-            var selected=targets.getFirst();
-            for(var candidate:targets)if(remaining.get(candidate.id())>remaining.get(selected.id()))selected=candidate;
-            assignment.add(selected.id());
             // The private paid path applies this selected-output curve once.
             // This remains only a forecast; actual native events prove hits.
             double damage=RangedJudgmentBudget.beamDamage(resource.numerical(),12,kind==RangedBlasterGeometryPlan.Kind.TITAN);
-            remaining.compute(selected.id(),(id,value)->Math.max(0,value-damage));
+            int selected=usefulTarget(remaining,damage);assignment.add(targets.get(selected).id());
+            remaining[selected]=Math.max(0,remaining[selected]-damage);
         }
         if(g.firing()==RangedPreferences.Firing.AUTO&&new java.util.HashSet<>(assignment).size()<assignment.size())
             firing=RangedPreferences.Firing.VOLLEY;
@@ -200,6 +239,26 @@ public final class RangedGasterPlanning {
         var charges=benefit==null?originalCharges:chargeSchedule(firing,kinds,benefit.intensity());
         var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges,originalCharges,benefit);
         return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
+    }
+    /** Forecast-only priority over the SAME already observed allowed bodies.
+     * Finish the largest useful killable remainder; otherwise concentrate on
+     * the most wounded uncovered body. Stable observation order breaks ties.
+     * Already committed damage is subtracted before this policy. Unknown
+     * resistance remains unknown: no predicted kill is an actual outcome.
+     * Explicit focus is already a one-body list. If exact manual/retained
+     * counts cover everything, retain that original first body rather than
+     * silently changing the paid count, type, output or target entitlement. */
+    static int usefulTarget(double[] unmet,double forecast){
+        if(unmet==null||unmet.length<1||unmet.length>RangedCombatObservation.MAX_TARGETS||!Double.isFinite(forecast)||forecast<=0)
+            throw new IllegalArgumentException("Bounded finite observed unmet health and original shot forecast required");
+        int finish=-1,wounded=-1;
+        for(int i=0;i<unmet.length;i++){
+            double value=unmet[i];if(!Double.isFinite(value)||value<0)throw new IllegalArgumentException("Invalid observed remaining health");
+            if(value==0)continue;
+            if(value<=forecast&&(finish<0||value>unmet[finish]))finish=i;
+            if(wounded<0||value<unmet[wounded])wounded=i;
+        }
+        return finish>=0?finish:wounded>=0?wounded:0;
     }
     /** Pure bounded scheduling, never source, payment or activation rights. */
     static List<Charge> chargeSchedule(RangedPreferences.Firing firing,List<RangedBlasterGeometryPlan.Kind> kinds,RangedManifestationRules.Intensity intensity){

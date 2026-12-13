@@ -8,6 +8,8 @@ This pilot combines the Alpha 2 work through `3b546dc6da94702b105988f8dbc58b7fbd
 
 The independent ranged redesign was inspected through `d011f6d6f48e0af3986d16ef49d8a1549f5e8247`. This revision adapts the hand clip, controller expiry, material warmup and jaw/beam geometry through the integrated HUD observation. Existing provider resources, authority, payment, protective controls and original powers remain in charge. The independent flight input, neutral support correction, contested Hall logic and quest controls differ from the integrated implementation. They require explicit reconciliation and native proof. The pilot does not claim the full redesign or the donor's later changes.
 
+The next pilot includes the two-block passage correction from local ranged source `94bcd094d96a9f50b28558b03df46d231f4403bd` and the related planning and test changes. Source d011f6d recorded a native placement failure in artifact 16649661807 (reported SHA-256 0b17796d45c0350394c0380a01f268a465a6168b73c9e107c217ae393e1bdcb5). New automatic requests can reprice a smaller batch after a known obstruction. Retained or manually specified counts remain fixed. Target selection stays within the original observed bodies. Each retry must pass work, clearance and resource checks. The extra native test requires a real stone passage and verifies that planning is free of payment and source side effects. Acceptance needs a fresh integrated run.
+
 ## What determines the schedule
 
 Retire the old calendar windows. There is no measured release date yet. Use these source-bound observations to plan each next verification cycle.

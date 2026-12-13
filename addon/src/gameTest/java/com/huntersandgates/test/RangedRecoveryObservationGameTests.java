@@ -80,4 +80,43 @@ public final class RangedRecoveryObservationGameTests {
         }
         h.succeed();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="alpha2_ranged_automaticgasterrepricesonlyitsownsmallerbatchthroughactualnativegeometry")
+    public static void automaticGasterRepricesOnlyItsOwnSmallerBatchThroughActualNativeGeometry(GameTestHelper h){
+        for(var pos:net.minecraft.core.BlockPos.betweenClosed(new net.minecraft.core.BlockPos(2,2,2),new net.minecraft.core.BlockPos(26,12,26)))h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);
+        try(var f=owner(h)){
+            f.state().Mana=10_000;f.state().MP=10_000;
+            f.player.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(9,2,10.5)));f.player.setYRot(0);f.player.setXRot(0);
+            for(int x:new int[]{7,10})for(int y=2;y<=5;y++)for(int z=11;z<=14;z++)h.setBlock(new net.minecraft.core.BlockPos(x,y,z),net.minecraft.world.level.block.Blocks.STONE);
+            var target=h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK,new net.minecraft.core.BlockPos(8,2,20));
+            try{
+                target.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(9,2,20.5)));
+                target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);
+                var observed=com.huntersandgates.families.sans.ranged.RangedCombatObservation.capture(f.player,32,target.getUUID(),body->body==target).orElseThrow();
+                var base=RangedPreferences.DEFAULT;
+                var manual=new RangedPreferences(base.revision(),new RangedPreferences.Gaster(RangedPreferences.Formation.WALL,RangedPreferences.Firing.AUTO,
+                        RangedPreferences.BlasterType.STANDARD,4,1,RangedPreferences.Targeting.FOCUS,RangedPreferences.Persistence.FOLLOW),base.bones(),base.gravity(),base.utility(),base.authority(),base.spending(),base.reserveMana(),base.automaticDodge());
+                var capacity=new RangedCapacityLedger(f.player.getUUID(),PowerCombat.castSession(f.player));var occupied=capacity.occupied();double mana=HunterMana.current(f.player);
+                int sources=com.huntersandgates.platform.extensions.FamilyConstructs.count(f.player);
+                var blocked=com.huntersandgates.families.sans.ranged.RangedGasterPlanning.prepare(f.player,manual,observed,capacity,
+                        com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.MASTER,false,List.of(),java.util.Map.of(),null,10,32);
+                h.assertTrue(blocked.plan().isEmpty()&&blocked.denial()==com.huntersandgates.families.sans.ranged.RangedGasterPlanning.Denial.GEOMETRY,
+                        "Manual four Standard nodes must refuse real stone, never silently shrink: "+blocked.denial()+"/"+blocked.resourceReason()+"/"+blocked.geometryReason());
+                var g=manual.gaster();
+                var automatic=new RangedPreferences(manual.revision(),new RangedPreferences.Gaster(g.formation(),g.firing(),g.type(),0,g.outputFraction(),g.targeting(),g.persistence()),
+                        manual.bones(),manual.gravity(),manual.utility(),manual.authority(),manual.spending(),manual.reserveMana(),manual.automaticDodge());
+                var selected=com.huntersandgates.families.sans.ranged.RangedGasterPlanning.prepare(f.player,automatic,observed,capacity,
+                        com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits.MASTER,false,List.of(),java.util.Map.of(),null,10,32);
+                h.assertTrue(selected.plan().isPresent(),"Auto must rebuild and reprice a real smaller clear native batch: "+selected.denial()+"/"+selected.resourceReason()+"/"+selected.geometryReason());
+                var plan=selected.plan().orElseThrow();
+                h.assertTrue(plan.geometry().nodes().size()==2&&plan.geometry().weightedPoints()==2&&plan.geometry().actualFormation()==RangedPreferences.Formation.WALL
+                                &&plan.geometry().nodes().stream().allMatch(node->node.kind()==com.huntersandgates.families.sans.ranged.RangedBlasterGeometryPlan.Kind.STANDARD)
+                                &&plan.resource().numerical().nativeManaCost()>0&&plan.resource().numerical().outputRawIntelligence()==net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(f.player),
+                        "Actual reduced quote preserves explicit formation/type/full output and prices exactly its two real nodes");
+                h.assertTrue(plan.current(f.player,automatic)&&HunterMana.current(f.player)==mana&&capacity.occupied().equals(occupied)
+                                &&com.huntersandgates.platform.extensions.FamilyConstructs.count(f.player)==sources,
+                        "Native read-only planning cannot debit/refill, reserve capacity, spawn a source or grant an earned stage");
+            }finally{target.discard();}
+        }
+        h.succeed();
+    }
 }

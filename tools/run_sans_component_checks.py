@@ -6,7 +6,8 @@ from run_alpha2_native_components import gradle_launcher
 
 # Keep the original 46-case manifest byte-identical for Last Judgment.
 FOCUS_CASES = ['renewedsubsetkeepsoriginalpressurebutcannotborrowfocusvisibilityorrights', 'renewalhintsuseobjectidentityandcannotexpandoriginalbounds', 'focusedactioncannotborrowvisibilityrangeorencounteradmission']
-BLASTER_CASES = ['preparedgastercannotactivateafteritsactualskullhullbecomesstone']
+BLASTER_CASES = ['preparedgastercannotactivateafteritsactualskullhullbecomesstone',
+                 'automaticgasterrepricesonlyitsownsmallerbatchthroughactualnativegeometry']
 EYE_CASES = ['passiveclosewarningusesoriginalnativeeyesfacingandsilence']
 BONE_CASES = [
     'centerederuptionkeepstheactualnativefloorrodandtelegraphguards',

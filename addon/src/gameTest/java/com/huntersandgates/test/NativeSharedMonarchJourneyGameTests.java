@@ -294,6 +294,13 @@ public final class NativeSharedMonarchJourneyGameTests {
                         h.assertTrue(citadelWait<=400,"Original Iron kit must recover normally before the raid");
                         return false;
                     }
+                    if(splitCitadelBank()){
+                        h.assertTrue(citadelVitalitySpent==180&&f.state().SkillPoints==0,
+                                "Measured split uses exactly 180 existing points for Vitality and spends the balance on Strength");
+                        System.out.println("HG_CITADEL_SPLIT health="+p.getHealth()+" max="+p.getMaxHealth()
+                                +" armor="+p.getArmorValue()+" vit="+f.state().Vitality+" str="+f.state().Strength
+                                +" food="+p.getFoodData().getFoodLevel());
+                    }
                     citadel=new NativeSharedMonarchGodContinuation(h,p);
                     phase=4;return false;
                 }
@@ -472,7 +479,14 @@ public final class NativeSharedMonarchJourneyGameTests {
                     "Only the unchanged original ordinary S Gate and native power requirement own this assessment: "+snapshot);
         }
         private boolean citadelMeasured;
-        private int earnedInputs;
+        private int earnedInputs, citadelVitalitySpent;
+        // Optional comparison to the original all-Strength raid. Only distribute
+        // points already held after all five returns. Preserve the S entry path.
+        private boolean splitCitadelBank(){
+            return !citadelMeasured && identity.equals("iron_body")
+                    &&"1".equals(System.getenv("HG_ALPHA21_MEASURE_CITADEL"))
+                    &&"1".equals(System.getenv("HG_ALPHA21_CITADEL_SPLIT"));
+        }
         /** Separate from the historical S licence setup. Spend only the live
          * remaining bank, one public panel input per tick, after all five
          * original checkpoints. The original GOD gate still decides entry. */
@@ -487,26 +501,32 @@ public final class NativeSharedMonarchJourneyGameTests {
             if(state.SkillPoints==0)return true;
             h.assertTrue(++earnedInputs<=109,"Finite original 10/1 stat panel input budget");
             int amount=state.SkillPoints>=10?10:1;
-            double points=state.SkillPoints,strength=state.Strength;
-            var other=nonInvestmentNativeState();var resources=sAdmissionResources();
+            double points=state.SkillPoints,strength=state.Strength,vitality=state.Vitality;
+            boolean bolster=splitCitadelBank()&&citadelVitalitySpent+amount<=180;
+            int button=bolster?3:0;
+            var other=nonInvestmentNativeState(bolster?"Vitality":"Strength");var resources=sAdmissionResources();
             var inv=p.getInventory().save(new ListTag());var persisted=p.getPersistentData().copy();
             var session=PowerCombat.castSession(p);var position=p.position();
             var authority=PowerPolicyServer.authorityLedger(p.server);
-            PanelRework2ButtonMessage.handleButtonAction(p,0,feet.getX(),feet.getY(),feet.getZ(),amount);
-            h.assertTrue(f.state()==state&&state.SkillPoints==points-amount&&state.Strength==strength+amount
-                            &&other.equals(nonInvestmentNativeState())&&resources.equals(sAdmissionResources())
+            PanelRework2ButtonMessage.handleButtonAction(p,button,feet.getX(),feet.getY(),feet.getZ(),amount);
+            h.assertTrue(f.state()==state&&state.SkillPoints==points-amount
+                            &&state.Strength==strength+(bolster?0:amount)&&state.Vitality==vitality+(bolster?amount:0)
+                            &&other.equals(nonInvestmentNativeState(bolster?"Vitality":"Strength"))&&resources.equals(sAdmissionResources())
                             &&inv.equals(p.getInventory().save(new ListTag()))&&persisted.equals(p.getPersistentData())
                             &&PowerCombat.isCurrentSession(p,session)&&authority==PowerPolicyServer.authorityLedger(p.server)
                             &&p.serverLevel()==level&&p.position().equals(position)&&level.getEntity(p.getUUID())==p,
-                    "GOD preparation spends only existing points through the original Strength button");
+                    "Preparation spends only existing points through the selected native panel button "+button);
+            if(bolster)citadelVitalitySpent+=amount;
             System.out.println("HG_AUTHORITY_INVESTMENT "+new com.google.gson.Gson().toJson(Map.of(
-                    "actor",p.getStringUUID(),"tick",p.server.getTickCount(),"button",0,"amount",amount,
-                    "before",points,"after",state.SkillPoints,"strength_before",strength,"strength_after",state.Strength)));
+                    "actor",p.getStringUUID(),"tick",p.server.getTickCount(),"button",button,"amount",amount,
+                    "before",points,"after",state.SkillPoints,"strength_before",strength,"strength_after",state.Strength,
+                    "vitality_before",vitality,"vitality_after",state.Vitality)));
             return false;
         }
-        CompoundTag nonInvestmentNativeState(){
+        CompoundTag nonInvestmentNativeState(){return nonInvestmentNativeState("Strength");}
+        CompoundTag nonInvestmentNativeState(String stat){
             var copy=f.state().serializeNBT(p.registryAccess()).copy();
-            copy.remove("Strength");copy.remove("SkillPoints");return copy;
+            copy.remove(stat);copy.remove("SkillPoints");return copy;
         }
         Map<String,Object> sAdmissionState(CompoundTag snapshot){
             var state=f.state();var row=new LinkedHashMap<String,Object>(Map.of("points",state.SkillPoints,

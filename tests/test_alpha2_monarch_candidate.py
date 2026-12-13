@@ -12,6 +12,30 @@ import run_alpha2_monarch_candidate as runner
 
 
 class Alpha2MonarchCandidateChecks(unittest.TestCase):
+    def test_independent_native_record_rejects_invented_credit_wrong_body_and_corrupt_identity(self):
+        from verify_native_parking_commission import NbtTag as T
+        owner=uuid.UUID('9914b07f-1a40-4e40-b341-777d34401c8d')
+        token=T(11,struct.unpack('>4i',owner.bytes))
+        for identity,(native,job,claim) in runner.EXPECTED.items():
+            stats={k:T(6,v) for k,v in dict(jobadvpoint=0.,jobtimer=0.,Level=100.,Xp=12.,SkillPoints=3.,golds=8.,JOB=float(job)).items()}
+            stats.update(Player=T(1,1),vesselType=T(8,'monarch'),vesselIdentity=T(8,native if job==1000 else native.split(':')[1]),
+                         finished_quests=T(8,'other,'),Plist=T(8,'.skills'))
+            marker={'owner':token,'vessel':T(8,native)}
+            data={'UUID':token,'Health':T(5,10.),'playerGameType':T(3,0),
+                  'NeoForgeData':T(10,{'PlayerPersisted':T(10,{'huntersgates:independent_vessel_v1':T(10,marker)})}),
+                  'neoforge:attachments':T(10,{'sololeveling:player_variables':T(10,stats)})}
+            self.assertEqual(job,runner.independent_record(data,str(owner),identity)[0]['JOB'])
+            for obj,key,bad in [(marker,'owner',T(11,(0,0,0,1))),(marker,'vessel',T(8,'sololeveling:ashborn')),
+                                 (data,'Health',T(5,0.)),(data,'playerGameType',T(3,1)),(stats,'Player',T(1,0)),
+                                 (stats,'jobadvpoint',T(6,1.)),(stats,'jobtimer',T(6,50.)),
+                                 (stats,'finished_quests',T(8,'other,job_change,')),(stats,'Level',T(6,99.)),
+                                 (stats,'vesselIdentity',T(8,'foreign')),(stats,'JOB',T(6,0.)),(stats,'Xp',T(6,float('nan')))]:
+                original=obj[key]
+                obj[key]=bad
+                with self.assertRaises(ValueError):runner.independent_record(data,str(owner),identity)
+                obj[key]=original
+        with self.assertRaises(ValueError):runner.validate_independent('',None,{},[])
+
     def observations(self):
         result=[runner.PROFILE_PREFIX+' alpha2=true fresh=true shared=1 ranged=1 mode=LIVING_WORLD']
         for index,(identity,(native,job,key)) in enumerate(runner.EXPECTED.items(),1):

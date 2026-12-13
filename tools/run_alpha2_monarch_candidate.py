@@ -130,6 +130,63 @@ def validate_rejoins(console: str, players: Path, selections: dict) -> list[dict
     return sorted(results,key=lambda item:item['identity'])
 
 
+INDEPENDENT_PREFIX='HG_ALPHA21_INDEPENDENT'
+INDEPENDENT=re.compile(INDEPENDENT_PREFIX+r' id=([a-z_]+) owner=([a-f0-9-]{36}) claim=([a-z0-9_:]+) points=0 rejoin=true respawn=true(?=\s|$)')
+
+
+def independent_record(record,owner,identity):
+    native,job,_=EXPECTED[identity]
+    profile=uuid.UUID(owner)
+    def check_owner(obj,key):
+        words=closed.tag(obj,key,11)
+        require(len(words)==4 and b''.join(w.to_bytes(4,'big',signed=True) for w in words)==profile.bytes,
+                'Profile or independent choice belongs to another owner')
+    check_owner(record,'UUID')
+    hp=closed.tag(record,'Health',5)
+    require(math.isfinite(hp) and hp>0 and closed.tag(record,'playerGameType',3)==0,'Living Survival owner required')
+    persisted=closed.tag(closed.tag(record,'NeoForgeData',10),'PlayerPersisted',10)
+    marker=closed.tag(persisted,'huntersgates:independent_vessel_v1',10)
+    check_owner(marker,'owner')
+    require(set(marker)=={'owner','vessel'} and closed.tag(marker,'vessel',8)==native,
+            'Independent player path and canonical Vessel must agree')
+    stats=closed.tag(closed.tag(record,'neoforge:attachments',10),'sololeveling:player_variables',10)
+    stored=native.split(':')[1] if job!=1000 else native
+    require(closed.tag(stats,'Player',1)==1 and closed.tag(stats,'vesselType',8)=='monarch'
+            and closed.tag(stats,'vesselIdentity',8)==stored,'Native identity or System mismatch')
+    require(closed.tag(stats,'jobadvpoint',6)==closed.tag(stats,'jobtimer',6)==0
+            and 'job_change' not in {x.strip() for x in closed.tag(stats,'finished_quests',8).split(',')},
+            'Unexpected native Job progress for independent acquisition')
+    bank={k:closed.tag(stats,k,6) for k in ('Level','Xp','SkillPoints','golds','JOB')}
+    require(all(math.isfinite(v) and v>=0 for v in bank.values()) and bank['JOB']==job
+            and bank['Level']>=100 and bank['Level'].is_integer() and bank['SkillPoints'].is_integer(),
+            'Invalid native independent progression')
+    return bank,closed.tag(stats,'finished_quests',8),closed.tag(stats,'Plist',8)
+
+
+def validate_independent(console,players,selections,rejoins):
+    rows=INDEPENDENT.findall(console)
+    require(console.count(INDEPENDENT_PREFIX)==len(rows)==7 and {r[0] for r in rows}==set(EXPECTED),
+            'One independent native claim per shared identity is required')
+    seen={row['native_owner'] for row in selections['original_native_selections']}|{row['owner'] for row in rejoins}
+    results=[]
+    for identity,owner,key in rows:
+        require(owner not in seen and str(uuid.UUID(owner))==owner and key==EXPECTED[identity][2],
+                'Distinct native profiles and matching claim keys required')
+        seen.add(owner)
+        hashes=[];records=[]
+        for suffix in ('.dat_old','.dat'):
+            path=players/(owner+suffix)
+            require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=16*1024*1024,
+                    'Missing independent player save')
+            records.append(independent_record(closed.read_nbt(path,limit=16*1024*1024),owner,identity))
+            hashes.append(digest(path))
+        require(records[0]==records[1],'Progression, completed quests or skills changed on independent login and respawn')
+        results.append(dict(identity=identity,owner=owner,claim=key,controlled_start=True,bank=records[1][0],
+                            before_sha256=hashes[0],after_sha256=hashes[1],whole_process_restart=False,
+                            native_respawn=True,job_credit=False,earned_campaign_qualified=False))
+    return sorted(results,key=lambda row:row['identity'])
+
+
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
@@ -186,6 +243,8 @@ def main() -> int:
                     log_text=console.read_text(encoding='utf-8',errors='replace')
                     item['original_observations']=validate_native_observations(log_text)
                     item['disk_rejoins']=validate_rejoins(log_text,world/'world'/'playerdata',item['original_observations'])
+                    item['independent_paths']=validate_independent(log_text,world/'world'/'playerdata',
+                                                                   item['original_observations'],item['disk_rejoins'])
                 require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')
                         and inventory()[1]==hashes,'Original source changed during native candidate qualification')
                 item['status']='passed'

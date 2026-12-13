@@ -71,6 +71,8 @@ public final class SansRangedClientProof {
     private record PrecastFrame(int clientTick,int renderFrame,long preToPostNanos,long postToPostNanos){}
     private final Deque<PrecastFrame> precastFrames=new ArrayDeque<>();
     private boolean watchPrecastFrames;
+    private volatile int receiptArmedAt=-1;
+    private long primaryPressedAt;
     private String capture;
     private RangedBlasterFrame.Phase capturePhase;
     private int captureAfter;
@@ -652,7 +654,7 @@ public final class SansRangedClientProof {
             if(precastFrames.size()!=8)return false;
             var rows=List.copyOf(precastFrames);
             if(frames-rows.getLast().renderFrame()>1||rows.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
-            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");watchPrecastFrames=false;return true;
+            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");return true;
         });
         server("arm original receipt after actual scene readiness",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("gaster_blaster")),"Original learned native root must still be available after actual frame readiness");
@@ -662,7 +664,7 @@ public final class SansRangedClientProof {
                     &&visual.position().distanceToSqr((Vec3)evidence.get("visual_spawn"))<.0001,
                     "Actual original visual target must still be present and visible at input");
             evidence.put("visual_at_input",visual.position());
-            before=sample(p);evidence.put("before_input",before);
+            before=sample(p);evidence.put("before_input",before);receiptArmedAt=p.server.getTickCount();
             subscription=NativeCastCommits.observe(p,200,r->{
                 require(r.abilityId().equals("gaster_blaster")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,"Actual original learned player-mana Gaster receipt required");
                 require(!titan||r.paidAmount()==originalTitanPrice,"Actual graphical Titan must pay the same native workload price as its original verified Advanced journey");
@@ -672,13 +674,25 @@ public final class SansRangedClientProof {
         });
         action("focus actual native gameplay",()->input.focus());delay("allow original native focus event",3);
         waitFor("production focused input is ready",()->{var observed=physicalInputObservation();return Boolean.TRUE.equals(observed.get("window_active"))&&Boolean.TRUE.equals(observed.get("production_current"))&&!Boolean.TRUE.equals(observed.get("primary_suppressed"));});
-        action("press actual default primary F13",()->{
+        waitFor("press actual default primary F13",()->{
+            // Focus and server observer installation can outlast the first
+            // window of rendered frames. Check the current window at keydown.
+            int elapsed=mc.getSingleplayerServer().getTickCount()-receiptArmedAt;
+            require(receiptArmedAt>=0&&elapsed>=0&&elapsed<200,"Original Gaster receipt observer expired before keydown");
+            if(precastFrames.size()!=8||frames-precastFrames.getLast().renderFrame()>1
+                    ||ticks-precastFrames.getLast().clientTick()>2
+                    ||precastFrames.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
+            var inputState=physicalInputObservation();
+            if(!Boolean.TRUE.equals(inputState.get("window_active"))||!Boolean.TRUE.equals(inputState.get("production_current"))
+                    ||Boolean.TRUE.equals(inputState.get("primary_suppressed")))return false;
+            evidence.put("precast_frames_at_keydown",List.copyOf(precastFrames));watchPrecastFrames=false;
             beforePoseFrame=com.huntersandgates.families.sans.client.SansCastClient.frame();
             evidence.put("native_pose_frame_before_input",beforePoseFrame);
             require(mc.screen==null&&mc.getOverlay()==null,"Original gameplay must be unobstructed before physical casting; no menu guard bypass");
             require(MonarchKeyBindings.mapping(MonarchInputArbiter.Action.PRIMARY_CAST).saveString().equals("key.keyboard.f13"),"Original rebindable primary mapping must match tested native input");
             var before=physicalInputObservation();sequenceBeforePhysicalInput=((Number)before.get("production_sequence")).longValue();evidence.put("before_physical_input",before);
-            watchGasterFrames=true;input.down("F13");holdStarted=ticks;evidence.put("input_press_client_tick",ticks);evidence.put("input_press_native_screen","none");});
+            watchGasterFrames=true;primaryPressedAt=System.nanoTime();input.down("F13");holdStarted=ticks;
+            evidence.put("input_press_client_tick",ticks);evidence.put("input_press_native_screen","none");return true;});
         waitFor("actual GLFW key and original primary intent",()->{
             var observed=physicalInputObservation();if(physicalPolls.size()<8)physicalPolls.add(observed);evidence.put("physical_primary_polls",physicalPolls);
             boolean accepted=Boolean.TRUE.equals(observed.get("glfw_down"))&&Boolean.TRUE.equals(observed.get("primary_active"))
@@ -1010,6 +1024,9 @@ public final class SansRangedClientProof {
         // are in flight. All input, motion, timing and capture evidence stays
         // in memory and every success or failure is flushed immediately.
         long now=System.nanoTime();
+        // Avoid serializing the entire trace between two real Epic Fight
+        // draws during the first second of this one physical press.
+        if(status.equals("running")&&watchGasterFrames&&beamRead.getCount()!=0&&now-primaryPressedAt<1_000_000_000L)return;
         if(status.equals("running")&&(watchAerialFrames||watchGasterFrames&&beamRead.getCount()!=0)
                 &&now-lastProgressWrite<250_000_000L)return;
         lastProgressWrite=now;

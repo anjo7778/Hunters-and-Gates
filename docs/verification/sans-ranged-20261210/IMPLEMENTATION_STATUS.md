@@ -2091,3 +2091,6 @@ fbfab77 passed the Association, Standard and Titan clients together and all nine
 
 
 The old HUD rejected the first earned point beyond Divine and the Association client showed 1638/1500 against a real maximum of 1650. Retain that original evidence and the failed 49-point reproduction. Use the mechanical ceiling through 72, exercise Divine and God boundaries separately, and carry only the observed server maximum on the optional version 4 Sans owner HUD. Both ends need this revision for the overlay. Check the original display again after reopen. No MP, cost, XP, trial or shared qualification edits. Full native acceptance remains pending.
+
+
+ca8750619 retained the exact server mana maximum on the Association client through reopen, paid 19 for the second hostile hit and passed all nine component jobs. Its separate Standard sample saw only one usable Epic Fight draw after readiness ended nine frames before the press. Check the same uninterrupted gameplay window at keydown, bound it by the existing native receipt lifetime and coalesce the initial intermediate progress file writes while charging. Preserve every frame, final and failure report, animation duration, input and changing hand requirement. No production change.

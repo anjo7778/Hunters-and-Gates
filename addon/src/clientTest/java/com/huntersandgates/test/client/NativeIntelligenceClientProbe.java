@@ -24,6 +24,8 @@ import net.minecraft.client.renderer.entity.CaveSpiderRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -45,6 +47,13 @@ public final class NativeIntelligenceClientProbe {
     public static final String SCREENSHOT = "intelligence_combat";
     private static final String ABILITY = "gaster_blaster";
     private static final Vec3 ORIGIN = new Vec3(128.5, 81, 128.5);
+    // Keep the area loaded during client synchronization and camera setup.
+    // Retain only this already-loaded encounter, never
+    // recreate a removed observer. Aborted probes stop renewing automatically.
+    private static final TicketType<UUID> ENCOUNTER = TicketType.create(
+            "huntersgates_intelligence_probe", UUID::compareTo, 200);
+    private static final ChunkPos CENTER = new ChunkPos(BlockPos.containing(ORIGIN));
+    private static long retainedAt;
     private static final int OBSERVATION_TICKS = 45;
     private static final int PRESET_FRAME_SAMPLES = 20;
     private static volatile UUID observerId, constructId;
@@ -157,6 +166,8 @@ public final class NativeIntelligenceClientProbe {
                 level.setBlockAndUpdate(center.offset(x, -1, z), Blocks.STONE.defaultBlockState());
                 for (int y = 0; y < 4; y++) level.setBlockAndUpdate(center.offset(x, y, z), Blocks.AIR.defaultBlockState());
             }
+            level.getChunkSource().addRegionTicket(ENCOUNTER, CENTER, 3, player.getUUID());
+            retainedAt = now(player);
             CaveSpider observer = EntityType.CAVE_SPIDER.create(level);
             require(observer != null, "The native cave spider is registered");
             observer.setPos(ORIGIN.add(0, 0, 10));
@@ -174,6 +185,7 @@ public final class NativeIntelligenceClientProbe {
             observerId = observer.getUUID(); spawnedAt = now(player);
             var record = new LinkedHashMap<>(serverEvidence);
             record.put("observer_uuid", observerId.toString());
+            record.put("arena_ticket_chunk", CENTER.toString());
             record.put("movement_speed_before", speedBefore); record.put("attack_damage_before", damageBefore);
             record.put("max_health_before", maxHealthBefore); record.put("health_before", healthBefore);
             serverEvidence = Map.copyOf(record);
@@ -188,6 +200,11 @@ public final class NativeIntelligenceClientProbe {
         require(now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
         var observer = observer(player);
         if (!observer.onGround() || !MonsterIntelligenceRuntime.canSee(observer, player)) {
+            var waiting = new LinkedHashMap<>(serverEvidence);
+            waiting.put("waiting_for_ground_or_sight", Map.of("tick", now(player),
+                    "observer", point(observer.position()), "ground", observer.onGround(),
+                    "caster", point(player.position()), "alive", player.isAlive()));
+            serverEvidence = Map.copyOf(waiting);
             nativeFacingSince = -1;
             return false;
         }
@@ -275,6 +292,12 @@ public final class NativeIntelligenceClientProbe {
 
     /** Read-only sampling. No tick, decision, navigation, velocity, damage or gaze is injected. */
     public static void serverTick(ServerPlayer player) {
+        if (active && failure == null && originalObserver != null && !originalObserver.isRemoved()
+                && originalObserver.level() == player.serverLevel() && now(player) - retainedAt >= 80
+                && now(player) - preparedAt <= 1200) {
+            player.serverLevel().getChunkSource().addRegionTicket(ENCOUNTER, CENTER, 3, player.getUUID());
+            retainedAt = now(player);
+        }
         if (!active || castAt < 0 || outcomeChecked || failure != null || lastSample == now(player)) return;
         lastSample = now(player);
         try {
@@ -580,6 +603,7 @@ public final class NativeIntelligenceClientProbe {
                         && Boolean.TRUE.equals(serverEvidence.get("frame_sweep_settings_restored")),
                 "Actual native combat, its rendered frame and the restored preset sweep must finish before cleanup");
         CaveSpider observer = observer(player);
+        player.serverLevel().getChunkSource().removeRegionTicket(ENCOUNTER, CENTER, 3, player.getUUID());
         observer.discard(); originalObserver = null; PowerCombat.clear(player);
         require(com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString().equals(previousNativeClass)
                 &&com.huntersandgates.classes.HunterAdvancements.definition(player).filter(job->job.id().equals(previousNativeJob)).isPresent()
@@ -690,6 +714,9 @@ public final class NativeIntelligenceClientProbe {
             lost.put("tick", now(player)); lost.put("spawned_at", spawnedAt);
             lost.put("cast_at", castAt); lost.put("lookup_present", entity != null);
             lost.put("same_instance", entity != null && entity == original);
+            lost.put("caster_position", point(player.position()));
+            lost.put("caster_alive", player.isAlive());
+            lost.put("arena_retained_at", retainedAt);
             lost.put("caster_world", player.level().dimension().location().toString());
             if (original != null) {
                 lost.put("observer_world", original.level().dimension().location().toString());

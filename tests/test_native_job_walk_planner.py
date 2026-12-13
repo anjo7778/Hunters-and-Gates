@@ -220,6 +220,15 @@ public final class NativeJobWalkPlannerProbe {
         var close=new NativeJobWalkPlanner.Point(4119.84,98,4107.66);
         var back=new NativeJobWalkPlanner.Point(4115.44,98,4107.66);
         var far=new NativeJobWalkPlanner.Point(4117.64,98,4113.66);
+        var ring=new NativeJobWalkPlanner.Point(4117.64,98,4111.66);
+        var high=new NativeJobWalkPlanner.Point(4117.64,102,4111.66);
+        need(NativeJobWalkPlanner.frozenCoverage(goal,List.of(ring,far),112,160)==2.5,"One observed target in pulse band");
+        need(NativeJobWalkPlanner.frozenCoverage(goal,List.of(ring,close),112,160)==0,"Contact threat overrides pulse");
+        need(NativeJobWalkPlanner.frozenCoverage(goal,List.of(high),112,160)==0,"Vertical separation counts");
+        need(NativeJobWalkPlanner.frozenCoverage(goal,List.of(ring),111,160)==0,"No distant pulse influence");
+        need(NativeJobWalkPlanner.frozenCoverage(goal,List.of(ring),119,120)==0,"Expiry beats next pulse");
+        need(NativeJobWalkPlanner.frozenCoverage(goal,Collections.nCopies(64,ring),120,161)==4.25,"Coverage capped at eight");
+        need(NativeJobWalkPlanner.frozenCoverage(goal,List.of(ring),Long.MAX_VALUE-1,Long.MAX_VALUE)==0,"No overflow");
         need(!NativeJobWalkPlanner.converging(goal,List.of(close,far)),"Single visible pursuer");
         need(NativeJobWalkPlanner.converging(goal,List.of(close,back)),"Reconsider stale final step");
         need(NativeJobWalkPlanner.enclosure(goal,List.of(close,close))<1e-7,"One-sided pack");

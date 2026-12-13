@@ -1253,7 +1253,12 @@ public final class NativeSansRangedJourneyServer {
         Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
             if(walkCandidates!=null)walkPlanner="retained_retreat";
             var hostiles=crowdPoints(nearby);
-            if(retreatGoal!=null&&ticks-retreatAt<12
+            long now=p.level().getGameTime(),until=domainDeadlines.getOrDefault(p.level().dimension(),0L);
+            boolean pulsePlan=now>=0&&until>now&&(now%20>=12||now%20==0)&&!domainInputs.isEmpty()
+                    &&"ice_2".equals(domainInputs.getLast().get("ability"))
+                    &&p.level().dimension().location().toString().equals(domainInputs.getLast().get("world"))
+                    &&com.huntersandgates.platform.PowerRuntime.activeTechniques(p,PowerCatalog.Operator.DOMAIN).contains("ice_2");
+            if(!(pulsePlan&&now%20==12)&&retreatGoal!=null&&ticks-retreatAt<12
                     &&!NativeJobWalkPlanner.converging(crowdPoint(retreatGoal),hostiles)){
                 var to=retreatGoal.subtract(p.position()).multiply(1,0,1);
                 if(to.lengthSqr()>.01){
@@ -1289,6 +1294,7 @@ public final class NativeSansRangedJourneyServer {
                         heading.dot(lateral),previous==null?0:heading.dot(previous));
                 if(nearby.size()>=2)score+=NativeJobWalkPlanner.turningRoom(measured,i,step)
                         -footwork.revisit(crowdPoint(goal),ticks)-NativeJobWalkPlanner.enclosure(crowdPoint(goal),hostiles);
+                if(pulsePlan)score+=NativeJobWalkPlanner.frozenCoverage(crowdPoint(goal),hostiles,now,until);
                 if(score>best){
                     best=score;selected=heading.scale(step);retreatGoal=goal;
                     continued=previous!=null&&i==0&&travel>=8*step-1e-7;

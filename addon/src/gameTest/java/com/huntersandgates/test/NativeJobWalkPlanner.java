@@ -63,6 +63,23 @@ final class NativeJobWalkPlanner {
         }
     }
 
+    /** A paid Frozen Ground pulse is centered on the current caster. At
+     * most one already checked prefix can be walked before the next plan.
+     * Keep a small margin inside the five-block sphere without rewarding
+     * movement into contact or stacking more than the eight-body limit. */
+    static double frozenCoverage(Point goal,List<Point> visible,long now,long paidUntil) {
+        if(visible.size()>64 || now<0 || paidUntil<=now || paidUntil-now>120)return 0;
+        int untilPulse=(int)((20-now%20)%20);
+        if(untilPulse>8 || untilPulse>=paidUntil-now)return 0;
+        int covered=0;
+        for(var hostile:visible){
+            double distance=goal.distanceSquared(hostile);
+            if(distance<3.5*3.5)return 0;
+            if(distance<=4.9*4.9)covered++;
+        }
+        return covered==0?0:2.25+.25*Math.min(8,covered);
+    }
+
     /** Rank only endpoints of already checked, supported walking prefixes.
      * Only currently visible opponents participate. A compact group threatens
      * multiple directions even if the nearest enemy stays the same distance. */

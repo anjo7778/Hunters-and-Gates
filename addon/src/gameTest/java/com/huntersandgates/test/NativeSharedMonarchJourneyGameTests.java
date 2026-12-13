@@ -168,6 +168,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         Kind recoveryKind;int recoveryStarted=-1,recoveryLastFood=-100;
         TrialSupplyInputs supplies;
         boolean recoveryFinished;
+        int citadelWait;
         final ChamberRetreat.Approach coveredApproach=new ChamberRetreat.Approach();
         final ChamberRetreat.BreathOpening breathOpening=new ChamberRetreat.BreathOpening();
         Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of(),lastApproachInput=Map.of();
@@ -286,6 +287,13 @@ public final class NativeSharedMonarchJourneyGameTests {
                 // complete the case, replace GOD or change the case limits.
                 if(!citadelMeasured && "iron_body".equals(identity)
                         &&"1".equals(System.getenv("HG_ALPHA21_MEASURE_CITADEL"))){
+                    int remaining=Math.max(AbilityCooldowns.remainingTicks(p,"huntersgates",manifestation()),
+                            AbilityCooldowns.remainingTicks(p,"huntersgates","monarch_iron_rebuke"));
+                    if(remaining>0){
+                        if(citadelWait++==0)System.out.println("HG_CITADEL_COOLDOWN actor="+p.getUUID()+" remaining="+remaining);
+                        h.assertTrue(citadelWait<=400,"Original Iron kit must recover normally before the raid");
+                        return false;
+                    }
                     citadel=new NativeSharedMonarchGodContinuation(h,p);
                     phase=4;return false;
                 }

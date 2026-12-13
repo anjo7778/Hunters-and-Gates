@@ -32,6 +32,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.*;
 import net.solocraft.dungeon.DatapackDungeonGateHandler;
@@ -180,7 +181,23 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     // the original GOD phase, payments, ward checks and limits start clean.
     private static final ResourceLocation CITADEL=ResourceLocation.parse("slrdungeons:corrupted_celestial_citadel");
     private double initialLevel,initialXp,initialPoints,observedXp;
-    private int raidHits;
+    private int raidHits,impactSamples;
+    private boolean observingImpacts;
+    private final Consumer<LivingDamageEvent.Post> raidObserver=this::observeRaidDamage;
+
+    private void observeRaidDamage(LivingDamageEvent.Post event){
+        if(closed||!observingImpacts||event.getEntity()!=p||impactSamples>=128)return;
+        impactSamples++;
+        var source=event.getSource();var attacker=source.getEntity();
+        var row=new LinkedHashMap<String,Object>();
+        row.put("actor",p.getStringUUID());row.put("age",age);row.put("tick",p.server.getTickCount());
+        row.put("damage",event.getNewDamage());row.put("health",p.getHealth());row.put("kind",source.getMsgId());
+        row.put("attacker",attacker==null?null:attacker.getStringUUID());
+        row.put("type",attacker==null?null:BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType()).toString());
+        row.put("tracked",attacker!=null&&witnessed.contains(attacker.getUUID()));
+        row.put("walking",walkingStatus);row.put("contacts",raidHits);row.put("paid",paidInputs.size());
+        System.out.println("HG_CITADEL_IMPACT "+new GsonBuilder().serializeNulls().create().toJson(row));
+    }
     private boolean exitUsed;
     private final Set<UUID> witnessed=new HashSet<>();
 
@@ -191,7 +208,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         h.assertTrue(Double.isFinite(gain)&&state.Level>=initialLevel&&state.Level==Math.rint(state.Level)
                         &&state.Xp>=0&&state.SkillPoints==initialPoints+3*(state.Level-initialLevel)
                         &&gain>=observedXp-1e-6,"Original Citadel native XP and unspent point conservation");
-        if(step!=null||Math.abs(gain-observedXp)>1e-6||age%200==0){
+        if(step!=null||Math.abs(gain-observedXp)>1e-6||age%200==0||age<=200&&age%20==0){
             var row=new LinkedHashMap<String,Object>();
             row.put("actor",p.getStringUUID());row.put("identity",identity);row.put("age",age);
             row.put("step",step==null?"observed":step);row.put("gate",gate==null?null:gate.getStringUUID());
@@ -209,6 +226,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         &&identity.equals("iron_body")&&p.isAlive()&&!p.isRemoved()
                         &&p.server.getPlayerList().getPlayer(p.getUUID())==p,
                 "Same living Divine owner throughout the bounded actual Citadel run");
+        if(age==1){
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,raidObserver);
+            observingImpacts=true;
+        }
         sample(age==1?"before":null);
         if(phase==0){
             var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
@@ -274,9 +295,20 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         }
         if(nearest!=null){
             face(nearest.getEyePosition());
-            if(!p.hasLineOfSight(nearest)||!p.canInteractWithEntity(nearest,0)){walk(nearest.position(),nearest);return false;}
+            boolean visible=p.hasLineOfSight(nearest);
+            // Use ordinary paid defensive actions on approach, before melee contact.
+            if(visible&&p.distanceToSqr(nearest)<=14*14){
+                int before=paidInputs.size();
+                if(!PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot)
+                        &&AbilityCooldowns.remainingTicks(p,"huntersgates",manifestationRoot)<=0)cast(manifestationRoot);
+                else if(p.distanceToSqr(nearest)<=10*10)cast("monarch_iron_rebuke");
+                if(paidInputs.size()>before){
+                    System.out.println("HG_CITADEL_PAID "+new GsonBuilder().create().toJson(paidInputs.getLast()));
+                    sample("defense");
+                }
+            }
+            if(!visible||!p.canInteractWithEntity(nearest,0)){walk(nearest.position(),nearest);return false;}
             route.clear();
-            if(!PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION).contains(manifestationRoot))cast(manifestationRoot);
             if(age-lastMelee>=20&&p.getAttackStrengthScale(0)>=.99f&&nearest.invulnerableTime<=10){
                 float before=nearest.getHealth();p.attack(nearest);lastMelee=age;
                 if(nearest.getHealth()<before)raidHits++;
@@ -640,7 +672,9 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         written=true;
     }
     @Override public void close(){
-        if(closed)return;closed=true;if(probe!=null)probe.close();NeoForge.EVENT_BUS.unregister(joined);
+        if(closed)return;closed=true;
+        if(observingImpacts){observingImpacts=false;NeoForge.EVENT_BUS.unregister(raidObserver);}
+        if(probe!=null)probe.close();NeoForge.EVENT_BUS.unregister(joined);
         if(dungeon!=null)for(var entry:priorForced.entrySet())if(!entry.getValue())
             dungeon.setChunkForced(entry.getKey().x,entry.getKey().z,false);
         // The outer original actor owns travel/cleanup. No clear, defeat,

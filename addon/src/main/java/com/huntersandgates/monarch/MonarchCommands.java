@@ -39,6 +39,7 @@ public final class MonarchCommands {
                                 }))))
                 .then(Commands.literal("selection").executes(c -> {
                     var player = c.getSource().getPlayerOrException();
+                    if(com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(player))return status(c.getSource());
                     var denial = MonarchNativeAccess.requestSelection(player);
                     if (denial.isPresent()) { c.getSource().sendFailure(Component.literal(denial.get())); return 0; }
                     return 1;
@@ -68,6 +69,7 @@ public final class MonarchCommands {
     }
 
     private static int development(CommandSourceStack source) throws CommandSyntaxException {
+        if(com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(source.getPlayerOrException()))return status(source);
         for (var line : MonarchDevelopment.describe(source.getPlayerOrException()))
             source.sendSuccess(() -> Component.literal(line), false);
         return 1;
@@ -75,6 +77,10 @@ public final class MonarchCommands {
 
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         var player = source.getPlayerOrException();
+        if(com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(player)){
+            source.sendSuccess(()->Component.literal(com.huntersandgates.families.sans.ranged.JudgmentControl.status(player)),false);
+            return 1;
+        }
         var monarch = MonarchNativeAccess.definition(player);
         source.sendSuccess(() -> Component.literal(monarch.map(d -> d.name() + " lineage. Native level: " + NativeHunterAccess.level(player)
                 + ". Authority, trial stages and abilities retain their earned requirements.")

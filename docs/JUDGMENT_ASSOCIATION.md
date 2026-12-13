@@ -49,7 +49,7 @@ This setting does not cap player level. Balance and full earned progression requ
 
 The optional profile uses `-Dhuntersgates.judgment.legacyTrials=true`. Keep its original trials,
 bosses, journals, qualification records, CI journey and failure artifacts. The optional dispatch input
-`legacy_trials` runs that journey separately. Igris stays on the relevant native routes.
+`legacy_trials` runs that journey separately. The controlled legacy learning test also keeps this profile to verify its original exact denial at level 10. Igris stays on the relevant native routes.
 Keep legacy awards separate from natural history. The correction at `1608293f5` awards XP for
 seven other profiles and supplies recovery guidance. Do not duplicate those payouts here.
 The Alpha 2 pilot owns shared fixes and later trial certificates.

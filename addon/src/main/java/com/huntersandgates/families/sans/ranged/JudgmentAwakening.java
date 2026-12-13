@@ -19,7 +19,13 @@ import net.solocraft.util.VesselManager;
  * or a copied character attachment alone never proves this route. */
 public final class JudgmentAwakening {
     private JudgmentAwakening() {}
+    private static final StackWalker CALLER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final String CLAIM = "vessel:" + JudgmentNativeAccess.SOUL_WARDEN;
+    private static final ThreadLocal<ServerPlayer> ENROLLING = new ThreadLocal<>();
+    public static boolean initialEnrollment(net.minecraft.server.MinecraftServer server,PowerHolder holder) {
+        var p=ENROLLING.get();
+        return p!=null && p.server==server && holder.equals(PowerHolder.player(p.getUUID())) && identity(p);
+    }
     private static final ThreadLocal<ServerPlayer> ASSIGNING = new ThreadLocal<>();
     public static final String REPORT = "Hunter Association · Initial evaluation\nAbility: Judgment\n"
             + "Classification: Unknown\nPrevious recorded holders: None\nPotential: Undetermined\n"
@@ -52,7 +58,8 @@ public final class JudgmentAwakening {
     }
     /** Only invoked inside SLR commitInitial after native class, rank and reward handling. */
     public static void complete(ServerPlayer p,CompoundTag evaluation,int rank) {
-        if (!selected(p) || !evaluation.getBoolean("InitialComplete") || rank != 1
+        if (CALLER.getCallerClass()!=net.solocraft.util.HunterEvaluationManager.class
+                || !selected(p) || !evaluation.getBoolean("InitialComplete") || rank != 1
                 || !NativeHunterAccess.isAwakened(p) || !available(p)) return;
         var claims = VesselClaimSavedData.get(p.serverLevel());
         if (!claims.tryClaim(CLAIM,p.getUUID(),VesselManager.vesselLimit(p))) return;
@@ -65,7 +72,11 @@ public final class JudgmentAwakening {
             if (VesselRegistry.of(p).isEmpty() && MonarchNativeAccess.holdsClaim(p.server,p.getUUID(),CLAIM))
                 claims.release(p.getUUID());
         }
-        PowerProfiles.ensureAwakening(p);
+        ENROLLING.set(p);
+        try {
+            if(!PowerProfiles.ensureAwakening(p) || !PowerProgression.owns(p,"sans"))
+                throw new IllegalStateException("Association family was not acquired");
+        } finally { ENROLLING.remove(); }
         var receipt = UUID.randomUUID();
         PowerPolicyServer.recordJudgment(p,receipt);
         var data = new CompoundTag();

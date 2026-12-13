@@ -2058,3 +2058,6 @@ Judgment now uses native initial evaluation for a selected player in a fresh ran
 
 
 Association CI 49064322904 delivered the provisional report and native roots. The stale test alias and native JOB reader were exposed. Keep artifact 16655172040 intact. Exercise the original five roots, no quest credit or premature Authority, concealment through respawn and a native paid unarmed attack after reopen. Shared pilot qualification and live advancement still require acceptance.
+
+
+The first native Association process on 683494f gained its own provisional registration at level zero with no Job Change completion or points. Preserve the subsequent enclosure failure 16656107194, original unit failure 16655458227 and exact legacy learning denial failure 16656356208. Explicitly run the previous learning fixture under its original trial policy. Restore only the test evaluator to air before reopening, keep the strict enclosure and anti-training checks, and verify session-bound eligibility. Four focused original Judgment unit methods passed after correction. No claim of full progression, God, assessment or rendered acceptance.

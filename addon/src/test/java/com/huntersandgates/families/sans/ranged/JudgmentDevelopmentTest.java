@@ -53,6 +53,17 @@ class JudgmentDevelopmentTest {
             assertEquals(next.unlocks(),p.earned());
         }
     }
+    @Test void chargeSpeedsRemainBounded(){
+        for(int ticks:new int[]{8,24}){
+            int previous=ticks;
+            for(var tier:RangedDevelopmentLimits.values()){
+                int ready=RangedManifestIntensity.chargeTicks(ticks,RangedGasterPlanning.masteryCharge(tier));
+                assertTrue(ready<=previous && ready>=ticks*3/4);
+                previous=ready;
+            }
+            assertTrue(previous<ticks);
+        }
+    }
     @Test void controlCeilingsAreBounded(){
         assertEquals(.25,JudgmentControl.limit(JudgmentControl.Mode.CONCEALED));
         assertEquals(.5,JudgmentControl.limit(JudgmentControl.Mode.RESTRAINED));

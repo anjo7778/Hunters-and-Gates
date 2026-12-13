@@ -186,7 +186,11 @@ public final class PowerPolicyServer {
         if (!data.healthy() || data.revision() == Long.MAX_VALUE) return Optional.empty();
         // Recover a committed acquisition even if a separate character save had not caught up.
         if (data.ownership().hasHolder(holder)) return data.ownership().soleFamily(holder);
-        var selection = isOwner(server, holder) || judgmentSelected(server,holder) ? data.policy().playerStart() : RANDOM;
+        boolean judgment=judgmentSelected(server,holder);
+        if (judgment && !com.huntersandgates.families.sans.ranged.JudgmentAwakening.trialsEnabled()
+                && !com.huntersandgates.families.sans.ranged.JudgmentAwakening.initialEnrollment(server,holder))
+            return Optional.empty();
+        var selection = isOwner(server, holder) || judgment ? data.policy().playerStart() : RANDOM;
         var family = PowerSelection.choose(data.policy(), PowerCatalog.get(), holder,
                 server.overworld().getSeed(), selection, id -> capability.test(id) && allowed(server, data, holder, id));
         if (family.isEmpty()) return Optional.empty();

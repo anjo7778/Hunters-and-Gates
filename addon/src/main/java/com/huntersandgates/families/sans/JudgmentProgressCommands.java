@@ -64,6 +64,9 @@ public final class JudgmentProgressCommands {
     private static int enter(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
         var p=source.getPlayerOrException();
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)){
+            if(JudgmentAwakening.awakened(p) || !JudgmentAwakening.trialsEnabled()){
+                tell(source,"Archived encounters are disabled for this profile. Use /hunterjudgment status for natural advancement.");return 1;
+            }
             if(trial==JudgmentTrialProgress.Trial.JOB_CHANGE){
                 tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p));return 1;
             }

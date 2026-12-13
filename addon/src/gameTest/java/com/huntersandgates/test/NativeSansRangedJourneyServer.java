@@ -2386,6 +2386,7 @@ public final class NativeSansRangedJourneyServer {
         Map<String,Object> seedSkillSerialization;
         final boolean association=!System.getProperty("huntersgates.judgment.player","").isBlank();
         boolean station,respawned;
+        JudgmentDevelopment.Qualification beforeDeath;
         int awakeAt;
         void associationTick()throws Exception{
             if(ticks==1){
@@ -2401,6 +2402,8 @@ public final class NativeSansRangedJourneyServer {
             if(stage.equals("seed")&&!station){
                 check(!HunterClassRegistry.isAwakened(p)&&PowerProfiles.family(p).isEmpty()&&state(p).JOB==0,"Unmodified unawakened player required");
                 check(JudgmentAwakening.selected(p)&&JudgmentAwakening.available(p),"Association option must be effective before the evaluation");
+                check(PowerPolicyServer.acquireInitial(server,com.huntersandgates.policy.PowerHolder.player(owner)).isEmpty(),
+                        "Choosing a power cannot assign it before the real evaluation");
                 var pos=new net.minecraft.core.BlockPos(2,ARENA_FEET,0);
                 p.serverLevel().setBlockAndUpdate(pos,net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get().defaultBlockState());
                 net.solocraft.procedures.RankEvaluatorOnBlockRightClickedProcedure.execute(p.level(),2,ARENA_FEET,0,p);
@@ -2445,13 +2448,30 @@ public final class NativeSansRangedJourneyServer {
                 &&net.solocraft.util.JobChangeQuestManager.advancementPoints(p)==0&&!RangedJobTrial.certified(p),"Provisional rank without Job Change or trial credit");
             check(!com.huntersandgates.policy.PowerSelection.baseEligible(PowerPolicyServer.policy(server),PowerCatalog.get(),"sans",true),"No NPC draw");
             if(stage.equals("adopted")&&!respawned){
-                p.kill();player.respawn();respawned=true;awakeAt=ticks;report.put("respawned",true);return;
+                beforeDeath=JudgmentDevelopment.qualification(p).orElseThrow();
+                check(beforeDeath.current(p),"Living owner must hold the original receipt");
+                p.kill();player.respawn();
+                check(!beforeDeath.current(player.p)&&!beforeDeath.current(p),"Dead-body eligibility cannot transfer");
+                respawned=true;awakeAt=ticks;report.put("respawned",true);return;
             }
             report.put("npc_rejected",true);report.put("starter_count",starters.size());report.put("rank",state(p).HunterRank);
             report.put("quest_points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));
             report.put("quest_finished",net.solocraft.util.JobChangeQuestManager.isFinished(p));
             report.put("receipt",PowerPolicyServer.judgmentReceipt(p).toString());
+            var proof=JudgmentDevelopment.qualification(p).orElseThrow();
+            check(proof.current(p)&&proof.title()==com.huntersandgates.families.sans.JudgmentTrialRules.Stage.SOUL_WARDEN,
+                    "Only current receipt qualifies the new character");
+            var history=PowerPolicyServer.judgmentHistory(p);
+            JudgmentDevelopment.cleared(p,UUID.randomUUID(),6,true);
+            check(history.equals(PowerPolicyServer.judgmentHistory(p)),"An artificial Gate clear is powerless");
             if(stage.equals("reopened")&&!associationCombat(p))return;
+            if(stage.equals("seed")){
+                var placed=new BlockPos(2,ARENA_FEET,0);
+                check(station&&p.serverLevel().getBlockState(placed).is(net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get()),
+                        "Only the temporary evaluation station can be removed");
+                check(p.serverLevel().removeBlock(placed,false)&&p.serverLevel().isEmptyBlock(placed),"Restore original disposable arena air");
+                report.put("station_removed",true);
+            }
             learned=state(p).Plist;finish();
         }
         boolean associationCombat(ServerPlayer p){

@@ -45,12 +45,31 @@ public final class JudgmentControl {
     static double limit(Mode mode){
         return switch(mode){case CONCEALED -> .25;case RESTRAINED -> .50;default -> 1;};
     }
+    private static String next(ServerPlayer p){
+        var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+        for(var goal:JudgmentDevelopment.NATURAL)if(goal.unlocks().ordinal()==family.earned().ordinal()+1){
+            var progress=family.evidence().getOrDefault(goal.id(),com.huntersandgates.progression.ChallengeProgress.EMPTY);
+            return "Next mastery · "+goal.unlocks()+" · "+progress.outcomes()+"/"+goal.outcomes()
+                    +(goal.tactics().isEmpty()?" useful outcomes":" combinations")
+                    +" · "+progress.targets().size()+"/"+goal.distinctTargets()+" opponents · "
+                    +progress.encounters().size()+"/"+goal.distinctEncounters()+" encounters";
+        }
+        return switch(JudgmentDevelopment.current(p)){
+            case MONARCH -> "Partial Authority needs 16 Karma targets, 2 difficult Gates and 3 exceptional victories.";
+            case PARTIAL_AUTHORITY -> "Complete Authority needs 5 difficult Gates and 8 exceptional victories including 1 apex.";
+            case COMPLETE_AUTHORITY -> "Transcendence needs 10 difficult Gates and 16 exceptional victories including 3 apex.";
+            case TRANSCENDENT -> "Divine advancement needs 18 difficult Gates and 24 exceptional victories including 6 apex.";
+            default -> JudgmentDevelopment.title(p)==com.huntersandgates.families.sans.JudgmentTrialRules.Stage.GOD_OF_JUDGMENT
+                    ?"God of Judgment earned. Difficult Gates and apex victories develop capacity."
+                    :"God of Judgment needs 30 difficult Gates and 40 exceptional victories including 12 apex.";
+        };
+    }
     public static String status(ServerPlayer p){
         var tier=JudgmentDevelopment.current(p);
         var h=JudgmentDevelopment.history(p);
         return identity(p)+" · "+tier.id+" · "+PowerProgression.earned(p,"sans")+" mastery · "
                 +JudgmentDevelopment.capacity(p,tier,0)+" Gaster points · "+mode(p).name().toLowerCase(Locale.ROOT)
-                +"\nKarma targets "+h.marks()+" · Difficult Gates "+h.gates()+" · Exceptional victories "+h.victories()
+                +"\n"+next(p)+"\nKarma targets "+h.marks()+" · Difficult Gates "+h.gates()+" · Exceptional victories "+h.victories()
                 +" ("+h.apex()+" apex). Use different abilities together against active enemies."
                 +"\n/hunterjudgment mode <concealed|restrained|automatic|unrestricted> · /hunterjudgment reveal announces your identity to witnesses.";
     }

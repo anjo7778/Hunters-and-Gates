@@ -38,8 +38,9 @@ public final class RangedGasterPlanning {
         private final int tier;
         int chargeTier(){return tier;}
         boolean chargeCurrent(ServerPlayer player){
-            return owner==player&&(accelerator==null||RangedCombatRuntime.paidManifest(player)==accelerator
-                    &&accelerator.paidIntensity(player)==tier);
+            if (owner!=player) return false;
+            if (accelerator!=null && RangedCombatRuntime.paidManifest(player)!=accelerator) return false;
+            return tier==chargeSpeed(player,accelerator);
         }
         private Prepared(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger capacity,
                 RangedCapacityLedger.Occupied occupied,RangedManaPlanner.Quote resource,
@@ -233,7 +234,7 @@ public final class RangedGasterPlanning {
         if(placed.plan().isEmpty())return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,placed.denial());
         var charges=new ArrayList<Charge>(kinds.size());
         var accelerator=RangedCombatRuntime.paidManifest(owner);
-        int tier=accelerator==null?0:accelerator.paidIntensity(owner);
+        int tier=chargeSpeed(owner,accelerator);
         int sharedCharge=kinds.stream().mapToInt(kind->RangedManifestIntensity.chargeTicks(kind.chargeTicks,tier)).max().orElseThrow();
         for(int i=0;i<kinds.size();i++){
             int ready=RangedManifestIntensity.chargeTicks(kinds.get(i).chargeTicks,tier);
@@ -243,6 +244,19 @@ public final class RangedGasterPlanning {
         }
         var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges,accelerator,tier);
         return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
+    }
+    private static int chargeSpeed(ServerPlayer owner,RangedManifestController source){
+        int paid=source==null?0:source.paidIntensity(owner);
+        return JudgmentAwakening.awakened(owner)
+                ?Math.max(paid,masteryCharge(JudgmentDevelopment.current(owner))):paid;
+    }
+    static int masteryCharge(RangedDevelopmentLimits stage){
+        return switch(stage){
+            case BEGINNER,INTERMEDIATE -> 0;
+            case ADVANCED -> 1;
+            case MASTER,MONARCH,PARTIAL_AUTHORITY -> 2;
+            default -> 3;
+        };
     }
     /** Forecast-only priority over the SAME already observed allowed bodies.
      * Finish the largest useful killable remainder; otherwise concentrate on

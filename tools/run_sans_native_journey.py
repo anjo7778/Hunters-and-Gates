@@ -330,7 +330,7 @@ def verify_association(output,host):
     require(host['status']=='passed' and host['development']=='beginner' and len(host['processes'])==3,'Three completed Association processes required')
     require(len({(r['pid'],r['process_started']) for r in rows})==3,'Reuse of a native process')
     require(rows[2]['native_cast_cost']>0 and rows[2]['native_hit_loss']>0 and rows[2]['starter_mastery_outcomes']==1,'Missing fresh paid combat or duplicate mastery')
-    require(rows[0]['initial_station'] and rows[0]['report_received'] and rows[1]['respawned'],'Missing evaluation, report or respawn')
+    require(rows[0]['initial_station'] and rows[0]['station_removed'] and rows[0]['report_received'] and rows[1]['respawned'],'Missing evaluation, report or respawn')
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['stage']==stage and row['status']=='passed' and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Foreign Association result')
         require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign Association process')
@@ -496,7 +496,8 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.judgment.legacyTrials='+str(args.scenario=='native-job').lower(),
+                     # Preserve the original level-10 learning case and exact Job Change denial on its legacy profile.
+                     '-Dhuntersgates.judgment.legacyTrials='+str(args.scenario in ('native-job','learning')).lower(),
                      *(['-Dhuntersgates.judgment.player='+str(uuid.UUID(bytes=hashlib.md5(('HG-Sans-disk-'+host['run']).encode()).digest(),version=3))] if args.scenario=='association' else []),
                      '-Dhuntersgates.sansAwakenedEyeJourney='+str(args.scenario=='eye').lower(),'-Dhuntersgates.sansLevitationJourney='+str(args.scenario=='levitation').lower(),'-Dhuntersgates.sansMeleeJourney='+str(args.scenario=='melee').lower(),'-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]

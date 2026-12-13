@@ -22,6 +22,7 @@ import static com.huntersandgates.progression.MasteryEvidence.Kind.*;
  * achievements are distinct, receipt-bound world records, never XP or trial bits. */
 public final class JudgmentDevelopment {
     private JudgmentDevelopment() {}
+    private static final StackWalker CALLER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final Set<MasteryEvidence.Kind> USEFUL=Set.of(HIT,BEAM,CONTROL,DODGE,TELEPORT,CHAIN,DOMAIN,SUMMON_ASSIST);
     static final List<MasteryChallenge> NATURAL=List.of(
             milestone("judgment_contact",PowerMastery.INTERMEDIATE,4,3,2,false),
@@ -42,11 +43,20 @@ public final class JudgmentDevelopment {
                 && !RangedJobTrial.isTrialEntity(target) && !net.solocraft.api.HunterMana.isFree(p);
     }
     public static boolean observe(ServerPlayer p,LivingEntity target,MasteryEvidence event) {
-        if (!JudgmentAwakening.awakened(p) || !real(p,target) || !event.hostile() || event.training()
+        if (CALLER.getCallerClass()!=com.huntersandgates.progression.PowerMasteryEvents.class
+                || !JudgmentAwakening.awakened(p) || !real(p,target) || !event.hostile() || event.training()
                 || event.temporary() || !event.targetId().equals(target.getUUID())
                 || event.tick()!=p.server.overworld().getGameTime() || !USEFUL.contains(event.kind())
                 || RangedLegacyRoutes.route(event.abilityId()).isEmpty()) return false;
-        PowerProgression.observe(p,"sans",NATURAL,event);
+        var before=PowerProgression.earned(p,"sans");
+        if(PowerProgression.observe(p,"sans",NATURAL,event)){
+            var after=PowerProgression.earned(p,"sans");
+            if(after.ordinal()==before.ordinal()+1){
+                PowerPolicyServer.judgmentWitness(p,new Witness(p,"mastery_"+after.ordinal(),event.eventId()));
+                p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                        "Judgment mastery · "+after+" · "+current(p).blasterPoints+" shared Gaster points"));
+            }
+        }
         return true;
     }
     public static final class Witness {
@@ -72,7 +82,10 @@ public final class JudgmentDevelopment {
     }
     /** Invoked by the native career owner only after its actual count increased. */
     public static void cleared(ServerPlayer p,UUID gate,int rank,boolean red) {
-        if(gate==null || !JudgmentAwakening.awakened(p) || p.isCreative() || TrainingService.active(p)
+        // The RETURN injection runs in the actual native career class. A copied
+        // gate UUID, including a command or test call, is never an award.
+        if(!CALLER.getCallerClass().getName().equals("com.nexshey.huntersociety.ranker.RankerCareerManager")
+                || gate==null || !JudgmentAwakening.awakened(p) || p.isCreative() || TrainingService.active(p)
                 || (rank<4 && !red) || rank<1 || rank>7 || net.solocraft.api.HunterMana.isFree(p))return;
         PowerPolicyServer.judgmentWitness(p,new Witness(p,"gates",gate));
     }
@@ -100,8 +113,40 @@ public final class JudgmentDevelopment {
     }
     public static RangedDevelopmentLimits current(ServerPlayer p) {
         var mastery=PowerProgression.earned(p,"sans");
-        return mastery==PowerMastery.TRANSCENDENT&&JudgmentAwakening.awakened(p)
-                ?earned(mastery,history(p)):RangedBaselineDevelopment.fromMastery(mastery);
+        if(mastery==PowerMastery.BEGINNER || !JudgmentAwakening.awakened(p))
+            return RangedBaselineDevelopment.fromMastery(mastery);
+        // A copied portfolio, a trial label or a world record without the
+        // original completed family outcomes cannot advance natural mastery.
+        var progress=PowerProgression.get(p).orElseThrow().families().get("sans");
+        var row=PowerPolicyServer.judgmentHistory(p);
+        var token=PowerPolicyServer.judgmentReceipt(p);
+        for(int i=0;i<mastery.ordinal();i++)
+            if(!progress.completed().contains(NATURAL.get(i).id())||count(row,"mastery_"+(i+1),token)!=1)
+                return RangedBaselineDevelopment.fromMastery(PowerMastery.values()[i]);
+        return mastery==PowerMastery.TRANSCENDENT?earned(mastery,history(p)):RangedBaselineDevelopment.fromMastery(mastery);
+    }
+    /** Read-only projection for the shared pilot. It cannot be constructed
+     * from a level, an identity label or a legacy trial completion. */
+    public static final class Qualification {
+        private final ServerPlayer owner;
+        private final UUID receipt;
+        private final RangedDevelopmentLimits tier;
+        private final Stage title;
+        private Qualification(ServerPlayer p){
+            owner=p;receipt=PowerPolicyServer.judgmentReceipt(p);
+            tier=JudgmentDevelopment.current(p);title=JudgmentDevelopment.title(p);
+        }
+        public RangedDevelopmentLimits tier(){return tier;}
+        public Stage title(){return title;}
+        public boolean current(ServerPlayer p){
+            return p==owner && JudgmentAwakening.awakened(p) && !p.getAbilities().instabuild
+                    && receipt.equals(PowerPolicyServer.judgmentReceipt(p))
+                    && tier==JudgmentDevelopment.current(p) && title==JudgmentDevelopment.title(p);
+        }
+    }
+    public static java.util.Optional<Qualification> qualification(ServerPlayer p){
+        if(!JudgmentAwakening.awakened(p)||p.getAbilities().instabuild)return java.util.Optional.empty();
+        return java.util.Optional.of(new Qualification(p));
     }
     public static Stage title(ServerPlayer p) {
         if(!JudgmentAwakening.awakened(p))return Stage.UNCLAIMED;

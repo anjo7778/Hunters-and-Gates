@@ -503,7 +503,7 @@ public final class MonarchAuthorityTrials {
                     if(server.getTickCount()-started>1200){traceBuildTimeout();returning("Native chamber construction did not settle.");return;}
                     if(owner.serverLevel()!=server.overworld()||!owner.position().equals(home)){returning("Original admission position changed.");return;}
                     boolean nativeHomeReady=homeCustody.ready();buildHomeReady=nativeHomeReady;buildHomeObservationTick=server.getTickCount();
-                    if(!nativeHomeReady){reason=homeCustody.reason();return;}if(arena==null||!arena.prepare())return;
+                    if(!nativeHomeReady){reason=homeCustody.reason();return;}if(arena==null||!arena.prepare(kind))return;
                     PowerCombat.clear(owner);owner.stopRiding();owner.teleportTo(arena.level,MonarchAuthorityArena.ENTRY.x,MonarchAuthorityArena.ENTRY.y,MonarchAuthorityArena.ENTRY.z,0,0);
                     if(!arena.inside(owner)){returning("Native chamber travel did not complete.");return;}
                     owner.setDeltaMovement(Vec3.ZERO);owner.fallDistance=0;step=Step.CUSTODY;started=server.getTickCount();

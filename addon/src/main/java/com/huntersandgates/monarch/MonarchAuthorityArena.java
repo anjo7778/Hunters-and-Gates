@@ -34,6 +34,7 @@ final class MonarchAuthorityArena implements AutoCloseable {
     private int preparationTick=-1;
     private Boolean preparationCurrent,preparationChunks,preparationConstructed,preparationSafe,preparationEntityTicking;
     private ChunkPos preparationMissingChunk;
+    private BlockPos preparationInactive;
     private MonarchAuthorityArena(ServerPlayer owner,ServerLevel level,UUID attempt){this.owner=owner;this.level=level;this.attempt=attempt;}
     static Optional<MonarchAuthorityArena> acquire(ServerPlayer owner,UUID attempt){
         if(owner==null||attempt==null||!owner.server.isSameThread()||ACTIVE.containsKey(owner.server))return Optional.empty();
@@ -57,12 +58,12 @@ final class MonarchAuthorityArena implements AutoCloseable {
         }
     }
     boolean current(){return !closed&&owner.server.isSameThread()&&ACTIVE.get(owner.server)==this;}
-    boolean prepare(){
+    boolean prepare(Kind kind){
         // Retain only results of the original short-circuited checks. A missing
         // observation is distinct from a native check that actually returned false.
         preparationTick=owner.server.getTickCount();
         preparationCurrent=preparationChunks=preparationConstructed=preparationSafe=preparationEntityTicking=null;
-        preparationMissingChunk=null;
+        preparationMissingChunk=null;preparationInactive=null;
         boolean nativeCurrent=current();preparationCurrent=nativeCurrent;
         if(!nativeCurrent)return false;
         for(var c:chunks)if(level.getChunkSource().getChunkNow(c.x,c.z)==null){
@@ -81,8 +82,9 @@ final class MonarchAuthorityArena implements AutoCloseable {
         if(!constructed)return false;
         boolean safeEntry=safe(level,owner,ENTRY);preparationSafe=safeEntry;
         if(!safeEntry)return false;
-        boolean entityTicking=level.isPositionEntityTicking(new BlockPos(16,81,25));preparationEntityTicking=entityTicking;
-        return entityTicking;
+        preparationInactive=MonarchChamberLayout.firstInactive(kind,level::isPositionEntityTicking).orElse(null);
+        preparationEntityTicking=preparationInactive==null;
+        return preparationEntityTicking;
     }
     /** Terminal diagnostic only: no readiness call, chunk request or future wait. */
     Map<String,Object> preparationObservation(){
@@ -91,7 +93,8 @@ final class MonarchAuthorityArena implements AutoCloseable {
         row.put("current",observed(preparationCurrent));row.put("core_chunks_present",observed(preparationChunks));
         row.put("construction_complete",observed(preparationConstructed));row.put("entry_safe",observed(preparationSafe));
         row.put("required_position_entity_ticking",observed(preparationEntityTicking));
-        row.put("required_entity_ticking_position",List.of(16,81,25));
+        var probe=preparationInactive==null?MonarchChamberLayout.READINESS:preparationInactive;
+        row.put("required_entity_ticking_position",List.of(probe.getX(),probe.getY(),probe.getZ()));
         row.put("first_missing_core_chunk",preparationMissingChunk==null?List.of():List.of(preparationMissingChunk.x,preparationMissingChunk.z));
         row.put("holder_observation_tick",owner.server.getTickCount());
         row.put("pending_main_thread_tasks",level.getChunkSource().getPendingTasksCount());
@@ -117,7 +120,7 @@ final class MonarchAuthorityArena implements AutoCloseable {
         // Native prepareEntityTickingChunk requires FULL at radius two around
         // this exact readiness position. Observe its fixed 25 dependencies;
         // getAllFutures reads existing future references without scheduling.
-        var required=new ChunkPos(new BlockPos(16,81,25));
+        var required=new ChunkPos(probe);
         var neighbors=new ArrayList<Map<String,Object>>();
         for(int x=required.x-2;x<=required.x+2;x++)for(int z=required.z-2;z<=required.z+2;z++){
             var detail=new LinkedHashMap<String,Object>();detail.put("chunk",List.of(x,z));
@@ -196,6 +199,8 @@ final class MonarchAuthorityArena implements AutoCloseable {
     boolean inside(ServerPlayer p){return p.serverLevel()==level&&p.getX()>1&&p.getX()<31&&p.getZ()>1&&p.getZ()<31&&p.getY()>=80.8&&p.getY()<91;}
     List<Mob> spawn(Kind kind){
         if(!current()||!bodies.isEmpty()||!inside(owner)||!MonarchAuthorityRules.combat(kind))return List.of();
+        // Revalidate after travel and checkpointing, before allocating the instance.
+        if(MonarchChamberLayout.firstInactive(kind,level::isPositionEntityTicking).isPresent())return List.of();
         int nativeLevel=MonarchAuthorityRules.nativeLevel(kind),count=MonarchAuthorityRules.opponents(kind);
         var result=DungeonInstanceSavedData.get(level).create(attempt,DUNGEON,DIMENSION,level.getSeed(),nativeLevel,level.getGameTime());
         if(!result.success())return List.of();var instance=result.value();instance.setReturnPortalSuppressed(true);instance.setReturnPortalDeferred(true);
@@ -204,7 +209,7 @@ final class MonarchAuthorityArena implements AutoCloseable {
         var encounter=instance.createEncounter("original_guardians",DUNGEON,true,true,nativeLevel,nativeLevel);
         if(!encounter.success()||!encounter.value().activate())return List.of();
         for(int i=0;i<count;i++){
-            var at=new BlockPos(8+(i%3)*8,81,17+(i/3)*8);
+            var at=MonarchChamberLayout.guardian(i);
             if(!level.isPositionEntityTicking(at))return List.of();
             String marker="original_"+i;boolean boss=i==count-1;encounter.value().addMarker(marker,boss?"boss":"elite",at);
             var spec=new DungeonMobLevelAdapter.SpawnSpec(attempt.toString(),"original_guardians",marker,

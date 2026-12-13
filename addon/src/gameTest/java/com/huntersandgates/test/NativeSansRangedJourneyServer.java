@@ -709,7 +709,7 @@ public final class NativeSansRangedJourneyServer {
                         return;
                     }
                 }
-                classDomain(p,nearest);
+                classDomain(p,areaFocus(p,nearest,mobs));
             }
         }
         void equipNativeBasic(ServerPlayer p){
@@ -1049,6 +1049,29 @@ public final class NativeSansRangedJourneyServer {
                     nearby.getUUID(),immune,nextDomain);
         }
         int openingGroupTick=-1;
+        net.minecraft.world.entity.Mob areaFocus(ServerPlayer p,net.minecraft.world.entity.Mob nearest,
+                List<net.minecraft.world.entity.Mob> mobs){
+            // Keep movement and projectile reserves bound to the nearest threat.
+            // Choose a fresh area focus only after single-target inputs. In
+            // 16681910656 a paid Fire field recorded no contacts while Ice
+            // had only 12 ticks left to cool. Reobserve each tick, never queue.
+            if(nextDomain!=1||nearest.fireImmune()||p.level().getGameTime()<domainDeadlines.getOrDefault(p.level().dimension(),0L))
+                return nearest;
+            var immune=mobs.stream().filter(m->m.fireImmune()&&m.isAlive()&&!m.isRemoved()&&m.level()==p.level()
+                    &&p.distanceToSqr(m)<25&&p.serverLevel().getEntity(m.getUUID())==m
+                    &&nativeEnemies.contains(m.getUUID())&&PowerCombat.hasLoadedLineOfSight(p,m)
+                    &&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(p,m))
+                    .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+            if(immune==null)return nearest;
+            var ice=domainBudget(p,immune);
+            if(!ChamberRetreat.preferMixedIce(p.distanceToSqr(immune),ice.learned(),ice.nativeCooldown(),
+                    ice.nativeQuote(),HunterMana.current(p)))return nearest;
+            s.report.put(ice.ready()?"native_job_last_mixed_ice_focus":"native_job_last_mixed_ice_wait",
+                    Map.of("native_tick",s.server.getTickCount(),"movement_threat",nearest.getUUID(),
+                            "immune",immune.getUUID(),"distance_squared",p.distanceToSqr(immune),
+                            "cooldown",ice.nativeCooldown(),"quote",ice.nativeQuote(),"mana",HunterMana.current(p)));
+            return immune;
+        }
         void classDomain(ServerPlayer p,net.minecraft.world.entity.Mob nearby){
             var world=p.level().dimension();long now=p.level().getGameTime(),previousUntil=domainDeadlines.getOrDefault(world,0L);
             if(now<previousUntil)return;

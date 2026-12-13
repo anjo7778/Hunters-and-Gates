@@ -8,6 +8,19 @@ public final class ChamberRetreatCheck {
         if (!condition) throw new AssertionError("retreat invariant");
     }
     public static void main(String[] args) {
+        // The prior 12 ticks and available mana are from the failed Fire input.
+        // Distances are synthetic eligibility boundaries, not inferred contacts.
+        require(ChamberRetreat.preferMixedIce(12,true,12,440,7160));
+        require(ChamberRetreat.preferMixedIce(24.99,true,20,440,440));
+        require(ChamberRetreat.preferMixedIce(0,true,0,440,440));
+        require(!ChamberRetreat.preferMixedIce(25,true,12,440,7160));
+        require(!ChamberRetreat.preferMixedIce(Double.NaN,true,12,440,7160));
+        require(!ChamberRetreat.preferMixedIce(12,true,21,440,7160));
+        require(!ChamberRetreat.preferMixedIce(12,true,-1,440,7160));
+        require(!ChamberRetreat.preferMixedIce(12,false,12,440,7160));
+        require(!ChamberRetreat.preferMixedIce(12,true,12,440,439));
+        require(!ChamberRetreat.preferMixedIce(12,true,12,0,440));
+        require(!ChamberRetreat.preferMixedIce(12,true,12,440,Double.NaN));
         // Real first cast range, synthetic single-archer and pressure controls.
         double firstCastSquared=6.292413576488704;
         require(ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,firstCastSquared,false));

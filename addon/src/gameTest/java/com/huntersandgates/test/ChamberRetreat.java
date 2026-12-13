@@ -5,6 +5,12 @@ import java.util.List;
 /** Test player only. Rank directions in the known 32x32 trial room.
  * The native movement and collision checks still own every submitted step. */
 final class ChamberRetreat {
+    /** A mixed group can benefit from Ice control even when a susceptible
+     * archer momentarily stands closest. Consider only the next pulse window. */
+    static boolean preferMixedIce(double immuneDistanceSquared,boolean learned,int cooldown,int quote,double mana){
+        return immuneDistanceSquared>=0 && immuneDistanceSquared<25 && learned
+                && cooldown>=0 && cooldown<=20 && quote>0 && Double.isFinite(mana) && mana>=quote;
+    }
     /** The opening Ice field in 16678135545 hit once before its ranged
      * opponent left. A healthy test player can wait at most one pulse for
      * company. This never defers the basic shot or single-target cast. */

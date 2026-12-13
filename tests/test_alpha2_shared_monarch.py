@@ -84,6 +84,26 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 observe(invalid)
 
+    def test_field_allocation_cannot_stand_in_for_initial_180_point_comparison(self):
+        actor=str(uuid.uuid4())
+        def log(budget):
+            marks=[]
+            points, strength, vitality=364,248,198
+            while points:
+                amount=10 if points>=10 else 1
+                guard=364-points<budget
+                row=dict(actor=actor,tick=7101+len(marks),amount=amount,button=3 if guard else 0,
+                         before=points,after=points-amount,strength_before=strength,vitality_before=vitality,
+                         strength_after=strength+(0 if guard else amount),vitality_after=vitality+(amount if guard else 0))
+                marks.append("HG_AUTHORITY_INVESTMENT "+json.dumps(row))
+                points,strength,vitality=row['after'],row['strength_after'],row['vitality_after']
+            return "\n".join(marks)
+        self.assertEqual(runner.contextual_investment(log(120),actor,364,field_balance=True),
+                         dict(vitality=120,strength=244,actions=40))
+        with self.assertRaises(ValueError):runner.contextual_investment(log(120),actor,364)
+        for other in (110,130,180):
+            with self.assertRaises(ValueError):runner.contextual_investment(log(other),actor,364,field_balance=True)
+
     def test_citadel_is_measured_separately_before_contextual_entry(self):
         actor,gate,instance=(str(uuid.uuid4()) for _ in range(3))
         settled=dict(kind="DIVINE",level=168,xp=123.5,points=190)

@@ -242,7 +242,9 @@ def admission_console(console: str,expected: dict) -> dict:
 CHALLENGE='huntersgates:alpha21_iron_body_contextual_solo'
 
 
-def contextual_investment(console,actor,points):
+def contextual_investment(console,actor,points,*,field_balance=False):
+    require(type(field_balance) is bool,'Invalid investment profile')
+    budget=120 if field_balance else 180
     """The optional controller can spend only the actual final native bank."""
     marker='HG_AUTHORITY_INVESTMENT '
     rows=[json.loads(line.split(marker,1)[1]) for line in console.splitlines() if marker in line]
@@ -258,7 +260,7 @@ def contextual_investment(console,actor,points):
                         ('before','after','strength_before','strength_after','vitality_before','vitality_after')),
                 'Malformed or repeated native stat input')
         amount=10 if points>=10 else 1
-        bolster=spent<180
+        bolster=spent<budget
         require(row['amount']==amount and row['button']==(3 if bolster else 0)
                 and points==row['before'] and points-amount==row['after']
                 and (strength is None or (row['strength_before']==strength and row['vitality_before']==vitality))
@@ -270,7 +272,7 @@ def contextual_investment(console,actor,points):
         spent+=amount
         points-=amount
     require(points==0,'Unspent balance or missing native input')
-    return dict(vitality=180,strength=spent-180,actions=len(rows))
+    return dict(vitality=budget,strength=spent-budget,actions=len(rows))
 
 
 def citadel_bank(console,actor,settled):
@@ -583,6 +585,8 @@ def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
     parser.add_argument('--contextual-solo',action='store_true')
+    parser.add_argument('--field-balance',action='store_true',
+                        help='Separate contextual comparison with 120 of the same returned points invested in Vitality')
     parser.add_argument('--measure-citadel',action='store_true',
                         help='Separate controlled S expedition on the same returned Divine Iron Body character.')
     parser.add_argument('--identity',choices=IDENTITIES,required=True)
@@ -590,7 +594,9 @@ def main() -> int:
     parser.add_argument('--timeout',type=int,default=2400)
     args=parser.parse_args();require(60<=args.timeout<=2700,'One native component process remains bounded')
     require(not args.measure_citadel or args.contextual_solo,'The measurement is separate from ordinary solo qualification')
-    require(not any(k in os.environ for k in ('HG_ALPHA21_MEASURE_CITADEL','HG_ALPHA21_CITADEL_SPLIT')),
+    require(not args.field_balance or (args.contextual_solo and not args.measure_citadel),
+            'The field comparison cannot qualify the original direct or Citadel allocation')
+    require(not any(k in os.environ for k in ('HG_ALPHA21_MEASURE_CITADEL','HG_ALPHA21_CITADEL_SPLIT','HG_ALPHA21_FIELD_BALANCE')),
             'Use the explicit --measure-citadel profile, not inherited controller flags')
     source=original.git('rev-parse','HEAD')
     require(re.fullmatch('[a-f0-9]{40}',args.source) is not None and args.source==source,'Exact committed source is required')
@@ -612,7 +618,7 @@ def main() -> int:
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
     if args.contextual_solo:
         command.insert(command.index('-Palpha2SharedMonarchNativeClock=true'),'-Palpha21ContextualSolo=true')
-    record={'schema':1,'measure_citadel':args.measure_citadel,'contextual_solo':args.contextual_solo,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
+    record={'schema':1,'field_balance':args.field_balance,'measure_citadel':args.measure_citadel,'contextual_solo':args.contextual_solo,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'identity':args.identity,
             'status':'failed','source_files':hashes,'required_cases':selected,'command':command,'native_process_exit':None,
             'initial_free_bytes':free,'natural_first_job_qualified':False,'rendered_survival_qualified':False,
             'limitations':['Historical Job, native class, Transcendent/research, S licence and finite initial resources are explicit inputs.',
@@ -626,6 +632,8 @@ def main() -> int:
         print('Running original '+args.identity+' shared Authority/God journey: '+str(output),flush=True)
         with (output/'console.original.log').open('xb') as log:
             env=os.environ.copy();env['GITHUB_SHA']=source
+            if args.field_balance:
+                env['HG_ALPHA21_FIELD_BALANCE']='1'
             if args.measure_citadel:
                 env.update(HG_ALPHA21_MEASURE_CITADEL='1', HG_ALPHA21_CITADEL_SPLIT='1')
             process=subprocess.Popen(command,cwd=ROOT/'addon',env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=os.name!='nt')
@@ -649,7 +657,7 @@ def main() -> int:
                                                          record['authority_stage_banks'][-1])
         elif args.contextual_solo:
             record['investment']=contextual_investment(original_console,record['original_journey']['journey']['actor'],
-                                                         record['authority_stage_banks'][-1]['points'])
+                                                         record['authority_stage_banks'][-1]['points'],field_balance=args.field_balance)
         record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])
         record['saved_policy']=original.observe_saved(world,original.PHASES[1])
         require(original.git('rev-parse','HEAD')==source and not original.git('status','--porcelain','--untracked-files=all')

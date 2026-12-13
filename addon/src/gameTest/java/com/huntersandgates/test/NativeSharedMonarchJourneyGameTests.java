@@ -320,8 +320,8 @@ public final class NativeSharedMonarchJourneyGameTests {
                     phase=4;return false;
                 }
                 if(CONTEXTUAL.equals(caseName))
-                    h.assertTrue(citadelVitalitySpent==180&&f.state().SkillPoints==0,
-                            "Contextual Iron Body invests 180 returned points in Vitality, then the remainder in Strength");
+                    h.assertTrue(citadelVitalitySpent==vitalityPlan()&&f.state().SkillPoints==0,
+                            "Contextual Iron Body invests exactly "+vitalityPlan()+" returned points in Vitality and all others in Strength");
                 phase=2;god=new NativeSharedMonarchGodContinuation(h,p);return false;
             }
             if(phase==4){
@@ -498,6 +498,10 @@ public final class NativeSharedMonarchJourneyGameTests {
         }
         private boolean citadelMeasured;
         private int earnedInputs, citadelVitalitySpent;
+        private int vitalityPlan(){
+            return CONTEXTUAL.equals(caseName)&&"1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))
+                    &&!"1".equals(System.getenv("HG_ALPHA21_MEASURE_CITADEL"))?120:180;
+        }
         // Optional comparison to the original all-Strength raid. Only distribute
         // points already held after all five returns. Preserve the S entry path.
         private boolean splitCitadelBank(){
@@ -520,7 +524,7 @@ public final class NativeSharedMonarchJourneyGameTests {
             h.assertTrue(++earnedInputs<=109,"Finite original 10/1 stat panel input budget");
             int amount=state.SkillPoints>=10?10:1;
             double points=state.SkillPoints,strength=state.Strength,vitality=state.Vitality;
-            boolean bolster=(CONTEXTUAL.equals(caseName)||splitCitadelBank())&&citadelVitalitySpent+amount<=180;
+            boolean bolster=(CONTEXTUAL.equals(caseName)||splitCitadelBank())&&citadelVitalitySpent+amount<=vitalityPlan();
             int button=bolster?3:0;
             var other=nonInvestmentNativeState(bolster?"Vitality":"Strength");var resources=sAdmissionResources();
             var inv=p.getInventory().save(new ListTag());var persisted=p.getPersistentData().copy();

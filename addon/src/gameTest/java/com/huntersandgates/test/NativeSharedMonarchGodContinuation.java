@@ -73,6 +73,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private float initialHealth,initialMaximum;
     private boolean closed,paidLeaseRejected,written;
     private Map<String,Object> contextualReceipt;
+    private TrialSupplyInputs provisions;
+    private int lastProvision=-100;
 
     NativeSharedMonarchGodContinuation(GameTestHelper h,ServerPlayer player){
         this.h=h;p=player;home=p.server.overworld();
@@ -104,7 +106,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,raidObserver);
                 observingImpacts=true;
             }
-            if(age==1||age<=240&&age%10==0)
+            if(age==1||age<=240&&age%10==0||phase==0&&age%100==0)
                 System.out.println("HG_CHALLENGE_APPROACH "+status()+" max_hp="+p.getMaxHealth()
                         +" armor="+p.getArmorValue()+" food="+p.getFoodData().getFoodLevel()
                         +" world_tick="+p.serverLevel().getGameTime()+" fall="+p.fallDistance+" floor="+p.onGround());
@@ -112,10 +114,22 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         if(age%200==0)System.out.println("HG_SHARED_GOD_PROGRESS "+status());
         if(phase==0){
             if(contextual()){
+                if(provisions==null)provisions=new TrialSupplyInputs(h,p,()->phase==0&&!closed&&parent.current(p)
+                        &&!com.huntersandgates.monarch.MonarchAuthorityTrials.ownsReturn(p));
+                if(!provisions.settled(age))return false;
                 if(!com.huntersandgates.assessment.GateCombatReadiness.prepared(p.getHealth(),p.getMaxHealth(),
                         com.huntersandgates.integration.NativeHunterAccess.mana(p),
                         com.huntersandgates.integration.NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel())){
-                    h.assertTrue(age<1200,"Native recovery required before discretionary solo challenge: "+status());
+                    int food=p.getFoodData().getFoodLevel();
+                    boolean hurt=com.huntersandgates.monarch.MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth());
+                    if(age<=600&&TrialSupplyRules.inputDue(age,age-lastProvision,hurt,p.isUsingItem())){
+                        lastProvision=age;
+                        provisions.tryInput(food);
+                        if(!provisions.settled(age))return false;
+                    }
+                    h.assertTrue(age<1200,"Native recovery required before discretionary solo challenge: "+status()
+                            +" max_hp="+p.getMaxHealth()+" food="+food+" saturation="+p.getFoodData().getSaturationLevel()
+                            +" available="+provisions.hasInput(food)+" shop="+provisions.shop());
                     return false;
                 }
                 openContextual();

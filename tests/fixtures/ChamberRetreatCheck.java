@@ -121,6 +121,23 @@ public final class ChamberRetreatCheck {
                 require(towards.z()>3.726 || towards.x()<28.023);
             }
         }
+        // Final Destruction Discovery coordinates in 16647298697.
+        // The positions are observed. Rejection and blindness below are
+        // separate controls, not a claim about the original terrain.
+        for(boolean blind : new boolean[]{false,true}){
+            Point start=new Point(36257.67849676211,36019.35686510235);
+            Point knight=new Point(36272.72509946465,36019.23252030625);
+            var route=new ChamberRetreat.Approach();
+            var moves=new java.util.ArrayList<Point>();
+            require(route.step(18164,knight,start,knight,blind,moves::add));
+            require(!route.step(18164,knight,start,knight,blind,moves::add));
+            require(route.step(18165,knight,start,knight,blind,moves::add));
+            require(moves.size()==2);
+            var turn=moves.getLast();
+            require(Math.abs(turn.z())>.1);
+            require(start.along(turn,ChamberRetreat.STEP).nearestSquared(List.of(knight))
+                    < start.nearestSquared(List.of(knight)));
+        }
         // Plague replay 16644395819. A sidestep is available at the
         // final recorded positions. The real native checks decide passage.
         {

@@ -490,7 +490,12 @@ public final class NativeSharedMonarchJourneyGameTests {
                 // stood behind cover, repeatedly spending on an unseen Cerberus.
                 // Plague replay 16644395819 also spent its final eight
                 // samples with no sight of Cerberus after both lessons.
-                if((identity.equals("frost")||identity.equals("plague"))&&active&&selected.isAlive()&&!selected.isRemoved()){
+                // Destruction 16647298697 completed all three lessons, but
+                // remained outside melee reach at one position for 120+
+                // ticks. Reuse the same physical detour for armed Discovery.
+                if((identity.equals("frost")||identity.equals("plague")
+                        ||identity.equals("destruction")&&kind==Kind.DISCOVERY)
+                        &&active&&selected.isAlive()&&!selected.isRemoved()){
                     if(identity.equals("plague")&&MonarchAuthorityRules.combat(kind)
                             &&ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected))){
                         retreat(selected,4.5,targets);return;

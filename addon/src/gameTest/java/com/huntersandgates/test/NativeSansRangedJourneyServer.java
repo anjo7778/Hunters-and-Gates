@@ -669,10 +669,18 @@ public final class NativeSansRangedJourneyServer {
             // The free basic would restart mana_refresh40 in that same tick.
             // Re-evaluate the original paid admission on every input decision;
             // ordinary ineligible/cooling paths retain their free fallback.
+            var area=domainBudget(p,nearest);
             boolean recoveryPause=classProjectile(p,target,mobs,nearest);
+            boolean resting=basicRespite.hold(ticks,area.learned(),HunterMana.current(p),
+                    HunterMana.maximum(p),area.nativeQuote(),target.getHealth());
             // The 2f3764001 witness waited at 1.31/66.5 HP instead of
             // attempting a basic. Keep every area reserve and paid input check.
-            if(ChamberRetreat.urgentBasic(p.getHealth(),p.getMaxHealth(),
+            if(resting){
+                s.report.put("native_job_last_low_mana_rest",Map.of(
+                        "native_tick",s.server.getTickCount(),"mana",HunterMana.current(p),
+                        "native_quote",area.nativeQuote(),"native_refresh_remaining",
+                        CooldownManager.getRemainingTicks(p,"mana_refresh"),"held_inputs",++heldLowMana));
+            }else if(ChamberRetreat.urgentBasic(p.getHealth(),p.getMaxHealth(),
                     target instanceof net.minecraft.world.entity.monster.RangedAttackMob,
                     target.getTarget()==p,p.distanceToSqr(target))){
                 int count=basicInputs.size();
@@ -720,7 +728,8 @@ public final class NativeSansRangedJourneyServer {
         // expired. While a paid area spell covers the opening, occasionally
         // leave space for the ordinary native tick. Do not pause movement,
         // emergency control, actual mana/cooldown clocks or finishing shots.
-        int heldBasicTicks;
+        int heldBasicTicks,heldLowMana;
+        final ChamberRetreat.BasicRespite basicRespite=new ChamberRetreat.BasicRespite();
         boolean paceBasic(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
             if(domainInputs.isEmpty()||basicInputs.isEmpty()||ticks-lastClassShot<CLASS_SHOT_SPACING
                     ||target.invulnerableTime>10||target.getHealth()<=5||CooldownManager.isOnCooldown(p,NATIVE_BASIC))return false;

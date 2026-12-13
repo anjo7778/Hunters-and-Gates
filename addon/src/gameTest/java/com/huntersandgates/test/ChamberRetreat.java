@@ -12,6 +12,29 @@ final class ChamberRetreat {
         return Double.isFinite(hp)&&Double.isFinite(max)&&max>0&&hp>0&&hp<=max*.20
                 && archer&&attacking&&distanceSquared>=0&&distanceSquared<=18*18;
     }
+    /** Pilot input pacing only. On e4b3ef062 every one of the last
+     * 69 gaps was shorter than the native 40-tick mana refresh delay.
+     * Withhold basics for one bounded recovery opportunity. Re-arm after
+     * two quotes or give a stalled actor a chance to attack again. */
+    static final class BasicRespite {
+        private long until=-1, retryAt=-1;
+        boolean hold(long now,boolean learned,double mana,double capacity,int quote,double targetHp) {
+            if(!learned||now<0||!Double.isFinite(mana)||!Double.isFinite(capacity)||mana<0
+                    ||quote<=0||capacity<quote||!Double.isFinite(targetHp)||targetHp<=5){
+                until=-1;
+                return false;
+            }
+            if(mana>=Math.min(capacity,2L*quote)){
+                until=retryAt=-1;
+                return false;
+            }
+            if(now<until)return true;
+            if(mana>=quote||now<retryAt)return false;
+            until=now+100;
+            retryAt=until+24;
+            return true;
+        }
+    }
     record Point(double x, double z) {
         Point along(Point direction, double distance) {
             return new Point(x + direction.x * distance, z + direction.z * distance);

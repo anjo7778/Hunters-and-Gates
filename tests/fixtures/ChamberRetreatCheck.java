@@ -17,6 +17,19 @@ public final class ChamberRetreatCheck {
         require(!ChamberRetreat.urgentBasic(1,66.5,true,true,325));
         require(!ChamberRetreat.urgentBasic(1,66.5,true,true,Double.NaN));
         require(!ChamberRetreat.urgentBasic(0,66.5,true,true,1));
+        var respite=new ChamberRetreat.BasicRespite();
+        // e4b3ef062, final available balance and first real input times
+        for(int now:new int[]{2792,2808,2820,2832,2844,2856,2868,2880})
+            require(respite.hold(now,true,190,11000,440,54.7));
+        require(!respite.hold(2892,true,190,11000,440,54.7));
+        require(!respite.hold(2906,true,190,11000,440,54.7));
+        require(respite.hold(2918,true,190,11000,440,54.7));
+        require(respite.hold(2973,true,500,11000,440,54.7));
+        require(!respite.hold(2985,true,880,11000,440,54.7));
+        require(!respite.hold(2997,true,440,11000,440,54.7));
+        require(!respite.hold(3009,true,190,11000,440,5));
+        require(!respite.hold(3021,true,190,300,440,54.7));
+        require(!respite.hold(3033,false,190,11000,440,54.7));
         var approach=new ChamberRetreat.Approach();
         var caster=new Point(36795.67736315868,36002.67451799001);
         var boss=new Point(36788.779851509964,36008.906449266586);

@@ -1462,6 +1462,10 @@ class ClientEvidenceTests(unittest.TestCase):
         good = deepcopy(self.result)
         for stage, field, bad in (("prepared_ranks", "actual_rank", ""),
                                   ("prepared_ranks", "hunter_rank", 0),
+                                  ("prepared_ranks", "system_player", True),
+                                  ("prepared_ranks", "level", 100),
+                                  ("entered_ranks", "system_player", True),
+                                  ("entered_ranks", "level", 100),
                                   ("entered_ranks", "registered_rank", "E"),
                                   ("entered_ranks", "rank_number", 1)):
             self.result = deepcopy(good)

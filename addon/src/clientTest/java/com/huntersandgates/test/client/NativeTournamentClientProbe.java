@@ -241,6 +241,9 @@ public final class NativeTournamentClientProbe {
     private static void recordRanks(ServerPlayer player, String stage) {
         var nativeState = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
         var registered = SocietyServices.state(player.server).civic().registration(player.getUUID());
+        require(!nativeState.Player && nativeState.Level == 1,
+                "Tournament entry requires the original level-one non-System fixture at " + stage
+                        + ", got level " + nativeState.Level + ", System=" + nativeState.Player);
         String actual = com.huntersandgates.integration.NativeHunterAccess.rank(player);
         require(registered != null && actual.equals("S") && registered.rank().equals("S")
                         && nativeState.HunterRank == 6 && nativeState.prevRank == 6 && nativeState.rankingnum == 6,

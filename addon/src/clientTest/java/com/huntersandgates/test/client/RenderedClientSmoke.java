@@ -1068,7 +1068,8 @@ public final class RenderedClientSmoke {
                     && mc.player.position().distanceToSqr(lootViewPosition) < .01);
             screenshot("npc_squad_loot", NATIVE_LOOT_CAPTURE);
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
-            prepareClassTechniqueGroup(PowerFamily.SANS);
+            // Leave the ordinary player restored by the prior Job scope in
+            // place for Association assessment, enrollment and withdrawal.
         }
         if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
         action("prepare actual Green Slime render camera", () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
@@ -2871,6 +2872,9 @@ public final class RenderedClientSmoke {
         societyApplied("tournament withdrawal");
         serverAction("tournament withdrawal releases entry without minting prizes", NativeTournamentClientProbe::withdrawn);
         serverAction("player tournament withdrawal preserves the native NPC entry",NativeTournamentEnrollmentClientProbe::playerWithdrawn);
+        // Only the following combat scenes need the level-100 System Job.
+        // Its setup must precede the separate limiter baseline and spend.
+        prepareClassTechniqueGroup(PowerFamily.SANS);
         serverAction("prepare isolated limiter neutral gear and retain original loadout",NativeTournamentClientProbe::prepareClientLease);
         serverAwait("independent limiter fixture waits for prior native combat effects to expire",NativeTournamentClientProbe::leaseEffectsSettled);
         serverAction("measure original neutral server stats after passive effects settle",NativeTournamentClientProbe::measureNeutral);

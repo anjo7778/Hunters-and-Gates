@@ -262,9 +262,16 @@ public final class RangedBlasterGeometryPlan {
         double ring=fullSize?(largeGrid?6.75:3):(largeGrid?2.7:2.5);
         // The collision boxes stay world-aligned as the player turns.
         // At 45 degrees either axis covers only sqrt(1/2) of the gap.
-        double wingGap=fullSize?(largeGrid?9.44:3.8):(largeGrid?3.74:1.50);
+        double projection=Math.max(Math.abs(forward.x),Math.abs(forward.z));
+        double wingGap=fullSize?(largeGrid?6.67:2.67)/projection:(largeGrid?3.74:1.50);
         double wingDepth=((total-1)/2*.5-index/2)*wingGap;
-        double wingSide=total>1&&(largeGrid||fullSize)?wingGap*.5:fullSize&&largeGrid?2.1:1.6;
+        double wingSide=total>1&&(largeGrid||fullSize)?Math.max(1.6,wingGap*.5):fullSize&&largeGrid?2.1:1.6;
+        if(formation==RangedPreferences.Formation.WING&&fullSize&&!largeGrid&&total>=3&&total<=4){
+            // Fit both ranks into the three-block recall radius, including
+            // the vertical component and a margin for packet quantization.
+            // At 45 degrees the widest pair still clears the floor.
+            height=Math.min(height,Math.sqrt(8.98-wingDepth*wingDepth-wingSide*wingSide));
+        }
         Vec3 targetForward=flat(target.position().subtract(owner.position()));
         Vec3 targetRight=new Vec3(-targetForward.z,0,targetForward.x);
         int limit=formation==RangedPreferences.Formation.WALL?(largeGrid||fullSize?2:5):(largeGrid||fullSize?4:7);

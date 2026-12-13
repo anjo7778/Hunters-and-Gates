@@ -213,6 +213,11 @@ public final class JudgmentRegistrationServer {
                     &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                     &&mana-HunterMana.current(p)==casts.getFirst().paidAmount()
                     &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"One native payment and cooldown");
+            if(PHASE.equals("practice")){
+                int cd=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");
+                require(cd==240,"Full native Gaster cooldown for every practice commitment");
+                report.put("practice_cd",cd);
+            }
             report.put("paid",casts.getFirst().paidAmount());
             return false;
         }
@@ -288,9 +293,11 @@ public final class JudgmentRegistrationServer {
                 &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
                 &&!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p),
                 "Live tier and distinct practice events, no God or Manifestation");
-        practice.add(Map.of("before_hp",health,"after_hp",target.getHealth(),"age",age,"target",victim,"event",event.toString(),"paid",casts.getFirst().paidAmount(),
+        var hit=new LinkedHashMap<String,Object>(Map.of("before_hp",health,"after_hp",target.getHealth(),"age",age,"target",victim,"event",event.toString(),"paid",casts.getFirst().paidAmount(),
                 "loss",health-target.getHealth(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after"),
                 "tier",q.tier().name()));
+        hit.put("cooldown",report.get("practice_cd"));
+        practice.add(Map.copyOf(hit));
         report.put("practice",practice);lastHit=age;
     }
     private static int eyeCastAt;
@@ -371,7 +378,9 @@ public final class JudgmentRegistrationServer {
     }
     private static boolean step(MinecraftServer server,Path world)throws Exception{
         ++age;
-        if(PHASE.equals("practice"))require(age<=2400,"Three real encounters and eight paid attacks");
+        // Five independent 240-tick cooldowns plus two 600-tick encounter breaks
+        // alone consume 2400 ticks, before initial login/aim and projectile travel.
+        if(PHASE.equals("practice"))require(age<=5*240+2*600+300,"Three real encounters and eight paid attacks");
         else if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
         else require(age<=600,"Bounded native evaluation or starter readiness timed out");
         boolean first=PHASE.equals("first");

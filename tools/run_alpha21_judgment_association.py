@@ -221,8 +221,10 @@ def practice_contacts(row, victims, prior_events):
     prior = 0
     for i, hit in enumerate(hits):
         age = hit["age"]
-        require(type(age) is int and 45 <= age <= 2400 and age - prior > (600 if i in (3, 6) else 20)
-                and (i in (0, 3, 6) or age - prior <= 600), "practice spacing")
+        require(type(age) is int and 45 <= age <= 5*240 + 2*600 + 300
+                and type(hit.get("cooldown")) is int and hit["cooldown"] == 240
+                and (age <= 240 if i == 0 else
+                     600 < age - prior <= 660 if i in (3, 6) else 240 <= age - prior <= 300), "practice spacing")
         require(all(type(hit[k]) in (float, int) and math.isfinite(hit[k]) for k in ("before_hp", "after_hp", "loss"))
                 and hit["before_hp"] > hit["after_hp"] > 0
                 and math.isclose(hit["before_hp"] - hit["after_hp"], hit["loss"], abs_tol=1e-5), "live paid target")

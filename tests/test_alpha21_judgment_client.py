@@ -43,14 +43,14 @@ class ClientReceipts(unittest.TestCase):
                 verify(dict(draw, **{key:value}))
 
     def test_paid_practice(self):
-        ticks = [70, 180, 290, 920, 1030, 1140, 1770, 1880]
+        ticks = [139, 382, 625, 1237, 1480, 1723, 2335, 2578]
         prior, original = fresh(), fresh()
-        hits = [dict(target=fresh(), event=fresh(), age=t, before_hp=100, after_hp=91, loss=9, mana_before=60, mana_after=40, paid=20,
+        hits = [dict(target=fresh(), event=fresh(), age=t, cooldown=240, before_hp=100, after_hp=91, loss=9, mana_before=60, mana_after=40, paid=20,
                      tier="ADVANCED" if t == ticks[-1] else "INTERMEDIATE") for t in ticks]
         row = dict(owner=fresh(), receipt=fresh(), age=ticks[-1], practice=hits)
         check = lambda: association.practice_contacts(row, [prior], [original])
         self.assertEqual(check(), ([h["target"] for h in hits], hits[-1]["event"]))
-        for index, key, value in [(0, "loss", 0), (3, "after_hp", 0), (5, "before_hp", 99), (2, "tier", "ADVANCED"), (3, "age", 890), (1, "age", 90),
+        for index, key, value in [(0, "loss", 0), (3, "after_hp", 0), (5, "before_hp", 99), (2, "tier", "ADVANCED"), (3, "age", 1225), (1, "age", 378), (1, "cooldown", 239), (7, "age", 2701),
                                   (4, "paid", 0), (5, "mana_after", 20), (7, "target", prior),
                                   (6, "target", hits[0]["target"]), (0, "event", original),
                                   (7, "event", hits[0]["event"]), (7, "tier", "INTERMEDIATE")]:

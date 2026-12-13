@@ -73,7 +73,7 @@ public final class SansRangedClientProof {
     private record PrecastFrame(int clientTick,int renderFrame,long preToPostNanos,long postToPostNanos){}
     private final Deque<PrecastFrame> precastFrames=new ArrayDeque<>();
     private boolean watchPrecastFrames;
-    private volatile int receiptArmedAt=-1;
+    private volatile int receiptArmedAt=-1,visualEntityId=-1;
     private long primaryPressedAt;
     private String capture;
     private RangedBlasterFrame.Phase capturePhase;
@@ -705,6 +705,17 @@ public final class SansRangedClientProof {
         });
         if(associationReceipt!=null)action("Association maximum visible in native HUD",()->checkDisplayedMana("mana_before_cast",before.maximum()));
         action("ordinary client third person camera",()->{mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);mc.player.setYRot(0);mc.player.setXRot(0);});
+        action("focus actual native gameplay",()->input.focus());delay("allow original native focus event",3);
+        waitFor("production focused input is ready",()->{var observed=physicalInputObservation();return Boolean.TRUE.equals(observed.get("window_active"))&&Boolean.TRUE.equals(observed.get("production_current"))&&!Boolean.TRUE.equals(observed.get("primary_suppressed"));});
+        action("begin actual world and camera frame readiness observation",()->{precastFrames.clear();watchPrecastFrames=true;});
+        waitFor("actual world and camera frames settle before one paid cast",()->{
+            if(precastFrames.size()!=8)return false;
+            var rows=List.copyOf(precastFrames);
+            if(frames-rows.getLast().renderFrame()>1||rows.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
+            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");return true;
+        });
+        // Wait for the world and camera first. A real mob can be hit by
+        // somebody else while the renderer warms up. Spawn exactly once.
         server("create only owned controlled vanilla visual target",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p))return false;
@@ -713,25 +724,30 @@ public final class SansRangedClientProof {
             // Keep it in the original sight line without changing the player,
             // real mastery opponent, world blocks, targeting or native damage.
             target.setNoGravity(true);target.setPersistenceRequired();
-            evidence.put("visual_spawn",at);
+            // The ordinary open-air spawn can receive unrelated native hits
+            // before F13. Give only this single visual fixture a larger initial
+            // health pool. No immunity, healing, replacement or target lock.
+            if(!titan&&associationReceipt==null){
+                var health=Objects.requireNonNull(target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH));
+                health.setBaseValue(500);target.setHealth(target.getMaxHealth());
+                require(target.getHealth()==500&&!target.isInvulnerable(),"Damageable Standard visual fixture required");
+            }
+            evidence.put("visual_initial_health",target.getHealth());
+            evidence.put("visual_spawn",at);evidence.put("visual_spawn_tick",p.server.getTickCount());
             require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
             require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());
             return true;
-        });
-        action("begin actual world and camera frame readiness observation",()->{precastFrames.clear();watchPrecastFrames=true;});
-        waitFor("actual world and camera frames settle before one paid cast",()->{
-            if(precastFrames.size()!=8)return false;
-            var rows=List.copyOf(precastFrames);
-            if(frames-rows.getLast().renderFrame()>1||rows.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
-            evidence.put("actual_precast_world_frames",rows);evidence.put("precast_readiness_scope","Eight actual unobstructed original world/camera frames before arming the original root observer; no fake model/source/cast, phase/tick delay or timeout/FPS/resolution/quality change.");return true;
         });
         server("arm original receipt after actual scene readiness",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("gaster_blaster")),"Original learned native root must still be available after actual frame readiness");
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p)||FamilyConstructs.count(p)!=0)return false;
             var visual=p.serverLevel().getEntity(UUID.fromString((String)evidence.get("controlled_visual_target")));
+            evidence.put("visual_server_at_arm",visual==null?"absent":Map.of("alive",visual.isAlive(),
+                    "position",visual.position(),"visible",p.hasLineOfSight(visual),"tick",p.server.getTickCount()));
             require(visual!=null&&visual.isAlive()&&p.hasLineOfSight(visual)
                     &&visual.position().distanceToSqr((Vec3)evidence.get("visual_spawn"))<.0001,
                     "Actual original visual target must still be present and visible at input");
+            visualEntityId=visual.getId();
             evidence.put("visual_at_input",visual.position());
             before=sample(p);evidence.put("before_input",before);receiptArmedAt=p.server.getTickCount();
             subscription=NativeCastCommits.observe(p,200,r->{
@@ -741,8 +757,6 @@ public final class SansRangedClientProof {
                 receipts.add(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",before.mana(),"bank_after",bank,"native_tick",r.tick()));
             }).orElseThrow();return true;
         });
-        action("focus actual native gameplay",()->input.focus());delay("allow original native focus event",3);
-        waitFor("production focused input is ready",()->{var observed=physicalInputObservation();return Boolean.TRUE.equals(observed.get("window_active"))&&Boolean.TRUE.equals(observed.get("production_current"))&&!Boolean.TRUE.equals(observed.get("primary_suppressed"));});
         waitFor("press actual default primary F13",()->{
             // Focus and server observer installation can outlast the first
             // window of rendered frames. Check the current window at keydown.
@@ -754,6 +768,15 @@ public final class SansRangedClientProof {
             var inputState=physicalInputObservation();
             if(!Boolean.TRUE.equals(inputState.get("window_active"))||!Boolean.TRUE.equals(inputState.get("production_current"))
                     ||Boolean.TRUE.equals(inputState.get("primary_suppressed")))return false;
+            // A native target can disappear while waiting for camera readiness.
+            // Require the actual tracked client body at this single gesture.
+            var visual=mc.level.getEntity(visualEntityId);
+            if(!(visual instanceof net.minecraft.world.entity.monster.Husk husk))return false;
+            require(husk.getUUID().toString().equals(evidence.get("controlled_visual_target"))&&husk.isAlive(),
+                    "The original visual target must survive to the one physical cast");
+            if(!mc.player.hasLineOfSight(husk))return false;
+            evidence.put("visual_at_keydown",Map.of("id",husk.getUUID().toString(),"health",husk.getHealth(),
+                    "position",husk.position(),"server_ticks_since_armed",elapsed));
             evidence.put("precast_frames_at_keydown",List.copyOf(precastFrames));watchPrecastFrames=false;
             beforePoseFrame=com.huntersandgates.families.sans.client.SansCastClient.frame();
             evidence.put("native_pose_frame_before_input",beforePoseFrame);
@@ -1140,6 +1163,11 @@ public final class SansRangedClientProof {
             state.put("actual_client_owner",mc.player==null?"none":mc.player.getUUID().toString());state.put("actual_integrated_server_present",mc.getSingleplayerServer()!=null);
             evidence.put("failure_native_ui",state);
             try{evidence.put("failure_physical_input",physicalInputObservation());}catch(RuntimeException diagnostic){evidence.put("failure_physical_input_error",diagnostic.toString());}
+            if(visualEntityId>=0&&mc.level!=null){
+                var visual=mc.level.getEntity(visualEntityId);
+                evidence.put("visual_at_failure",visual==null?"absent":Map.of("id",visual.getUUID().toString(),
+                        "alive",visual.isAlive(),"position",visual.position()));
+            }
             evidence.put("receipts_at_failure",List.copyOf(receipts));
             evidence.put("aerial_receipts_at_failure",List.copyOf(aerialReceipts));
             try(var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget())){

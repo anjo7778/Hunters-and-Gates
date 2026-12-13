@@ -2103,3 +2103,6 @@ The e5faa3f6e Standard client received Gaster at world time 1433 then stopped at
 
 
 The d3d455245 trace shows a live hostile targeting the owner in unobstructed sight 11 blocks away for 50+ ticks before its first lateral step. Requiring the target to approach within nine prevented even the first cast. Accept a steady line to this stationary active enemy as well as a direct approach, keeping the original spawn, actual autonomous AI, one volley, 70 ticks from spawn, exact payment, contact and Karma. No production change.
+
+
+a75d57387 passed the unarmed Association journey and actual Association, Titan and personal utility clients. The separate Standard CI display skipped from age 7 to 15 after 353 and 338 ms frame intervals. Record available CPUs and reserve room for the integrated server and client alongside software rasterization. All paid source phases, native resolution, timing, settings and frame checks remain intact. Only the rendered client launcher changed. Both parser suites passed 262 tests combined.

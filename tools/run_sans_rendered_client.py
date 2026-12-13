@@ -353,7 +353,13 @@ def main():
     command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--variant',args.variant,'--','./gradlew','--no-daemon','--max-workers=2',
              '-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
              '-PsansRangedClientOwner='+marker['owner'],'-PsansRangedClientVariant='+args.variant,':runSansRangedClient']
-    env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null')
+    # Keep the software rasterizer from taking the entire runner while
+    # the integrated server, JIT and client need CPU for their first volley.
+    # Preserve the original display, FPS limit, shaders and physical inputs.
+    cpus=len(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else (os.cpu_count() or 1)
+    workers=max(1,min(2,cpus-2))
+    env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null',LP_NUM_THREADS=str(workers))
+    receipt.update(available_cpus=cpus,software_render_threads=workers)
     started=time.monotonic()
     try:
         with (directory/'original-client-console.log').open('x') as log:

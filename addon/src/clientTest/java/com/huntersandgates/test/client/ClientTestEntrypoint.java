@@ -14,10 +14,12 @@ public final class ClientTestEntrypoint {
         boolean modern = Boolean.getBoolean("huntersgates.modernSmoke");
         boolean food = Boolean.getBoolean("huntersgates.foodSmoke");
         boolean alpha1 = Boolean.getBoolean("huntersgates.alpha1Client");
+        boolean judgment = Boolean.getBoolean("huntersgates.sansRangedClient");
         boolean natural = Boolean.getBoolean("huntersgates.alpha1NaturalObservation");
-        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) + (alpha1 ? 1 : 0) + (natural ? 1 : 0) != 1)
+        if ((judgment ? 1 : 0) + (powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) + (alpha1 ? 1 : 0) + (natural ? 1 : 0) != 1)
             throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (natural) {
+        if (judgment) new SansRangedClientProof();
+        else if (natural) {
             // The @EventBusSubscriber records native events itself. Do not
             // construct a fixture, watchdog, screen, world or player action.
             try { Class.forName("com.huntersandgates.test.client.Alpha1NaturalJourneyObservation"); }

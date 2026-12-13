@@ -119,7 +119,7 @@ final class MonarchAuthorityRewards {
         var shared = MonarchEndgameQualification.identity(p).orElse(null);
         if (shared != null) return shared.id();
         return MonarchEndgameQualification.rewardActor(p)
-                && RangedLastJudgmentQualification.earnedStage(p).isPresent() ? "judgment" : null;
+                && RangedLastJudgmentQualification.returnedStage(p).isPresent() ? "judgment" : null;
     }
 
     // A certificate is constructed only from a live, authenticated owner.
@@ -139,7 +139,7 @@ final class MonarchAuthorityRewards {
         // Last Judgment returns Partial. The independently checkpointed
         // portfolio completes that inheritance. Beyond is a prerequisite to
         // Divine, never a fourth payout. Legacy stage flags have no value.
-        var earned = RangedLastJudgmentQualification.earnedStage(p).orElse(null);
+        var earned = RangedLastJudgmentQualification.returnedStage(p).orElse(null);
         if (earned == null) return null;
         var owner = p.getUUID();
         if (stage == Kind.PARTIAL) {

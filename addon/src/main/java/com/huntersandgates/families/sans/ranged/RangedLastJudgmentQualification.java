@@ -13,6 +13,12 @@ public final class RangedLastJudgmentQualification {
     private RangedLastJudgmentQualification() {}
 
     public static Optional<AuthorityLedger.Stage> earnedStage(ServerPlayer player) {
+        return returnedStage(player);
+    }
+
+    /** Trial-only payout eligibility. Association mastery and displayed
+     * titles cannot replace the original death, return and portfolio. */
+    public static Optional<AuthorityLedger.Stage> returnedStage(ServerPlayer player) {
         return returnedParent(player).map(parent -> RangedCompletionAchievements.qualified(player, parent)
                 ? AuthorityLedger.Stage.COMPLETE : AuthorityLedger.Stage.PARTIAL);
     }

@@ -369,7 +369,8 @@ public final class NativeLastJudgmentGameTests {
         void victory(LastJudgmentInheritance original,RangedLastJudgeBoss.Observation retired) {
             var stage=RangedLastJudgmentQualification.earnedStage(f.player).orElse(null);
             h.assertTrue(paidSeen&&casts>0&&committedMana>0&&actualOriginalDeath&&deathEvents>0&&!boss.isAlive()
-                            &&original.returnedVictory()&&original.death().isPresent()&&stage==AuthorityLedger.Stage.PARTIAL,
+                            &&original.returnedVictory()&&original.death().isPresent()&&stage==AuthorityLedger.Stage.PARTIAL
+                            &&RangedLastJudgmentQualification.returnedStage(f.player).orElse(null)==stage,
                     "Only the real original paid fatal defeat and durable return confer initial Partial Authority: "+diagnostic());
             var death=original.death().orElseThrow(); var returned=original.returned().orElseThrow();
             h.assertTrue(death.actor().equals(f.player.getUUID())&&death.target().equals(boss.getUUID())
@@ -388,11 +389,13 @@ public final class NativeLastJudgmentGameTests {
             double mana=HunterMana.current(f.player); var session=PowerCombat.castSession(f.player);
             try {
                 persisted.remove(RECEIPT);
-                h.assertTrue(RangedLastJudgmentQualification.earnedStage(f.player).isEmpty(),
+                h.assertTrue(RangedLastJudgmentQualification.earnedStage(f.player).isEmpty()
+                                &&RangedLastJudgmentQualification.returnedStage(f.player).isEmpty(),
                         "A decoded original world award alone cannot replace the actual native player's return receipt");
             } finally { persisted.put(RECEIPT,saved); }
             h.assertTrue(RangedLastJudgmentQualification.earnedStage(f.player).orElse(null)==AuthorityLedger.Stage.PARTIAL
-                            &&HunterMana.current(f.player)==mana&&PowerCombat.isCurrentSession(f.player,session),
+                            &&HunterMana.current(f.player)==mana
+                            &&RangedLastJudgmentQualification.returnedStage(f.player).orElse(null)==stage&&PowerCombat.isCurrentSession(f.player,session),
                     "Restoring only the original receipt restores no resources, session or higher stage");
             var report=new LinkedHashMap<String,Object>(); report.put("case","paid_fatal_return");
             report.put("declared_start",f.startingRecord());

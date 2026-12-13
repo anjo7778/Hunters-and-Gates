@@ -36,6 +36,23 @@ and must be reassessed for the enlarged scope using actual milestone evidence.
 
 ---
 
+### Alpha 2.1 — Progression and Balance Overhaul
+
+The [master roadmap section 3.1](MASTER_RELEASE_ROADMAP_20261212.md#31-alpha-21--progression-and-balance-overhaul-within-alpha-2)
+adds the owner-approved shared progression and assessment corrections within
+Alpha 2, not a separate release. Retain all nine Monarchs and latest integrated
+ranged Sans. This explicit exception to the earlier scope restriction covers
+XP and one-time Authority rewards, calibrated Hunter and monster power brackets,
+imperfect observation and legal rank, contextual Gate readiness, fair First Job
+and God combat, between-trial recovery, mana/admission, navigation,
+client/server synchronization and safe supported save migration. All eight
+identified issues and the God admission gap have required evidence lanes.
+Full Alpha 3/4 gameplay remains deferred. No arbitrary threshold reduction,
+test bypass, unearned progression or existing-world conversion is authorized.
+These are design requirements; implementation and qualification remain open.
+
+---
+
 The December 10 roadmap and subsequent historical record follow unchanged.
 
 

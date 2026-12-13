@@ -75,6 +75,35 @@ class JudgmentDevelopmentTest {
             assertEquals(next.unlocks(),p.earned());
         }
     }
+    private static RangedHudSnapshot capacityHud(int spent,int limit){
+        return new RangedHudSnapshot(3,spent,limit,0,256,0,"READY","AUTO","AUTO","AUTO","BARRAGE",
+                true,false,0,false,0,false,0);
+    }
+    @Test void earnedCapacitySurvivesTheOwnerHud(){
+        for(int cap=48;cap<=72;cap++){
+            int points=JudgmentDevelopment.beyond(210,70,cap);
+            var limits=new RangedCapacityLedger.Limits(points,256);
+            assertEquals(cap,capacityHud(0,limits.blasters()).blasterLimit());
+            assertEquals(cap,capacityHud(points,limits.blasters()).blasters());
+        }
+        assertThrows(IllegalArgumentException.class,()->capacityHud(73,72));
+        assertThrows(IllegalArgumentException.class,()->capacityHud(0,73));
+    }
+    @Test void divineIsSeparateFromGodOfJudgment(){
+        var divine=RangedDevelopmentLimits.DIVINE;
+        var mastery=PowerMastery.TRANSCENDENT;
+        for(var h:java.util.List.of(new JudgmentDevelopment.Record(16,17,24,6),
+                new JudgmentDevelopment.Record(16,18,23,6),new JudgmentDevelopment.Record(16,18,24,5)))
+            assertEquals(RangedDevelopmentLimits.TRANSCENDENT,JudgmentDevelopment.earned(mastery,h));
+        for(var h:java.util.List.of(new JudgmentDevelopment.Record(16,29,40,12),
+                new JudgmentDevelopment.Record(16,30,39,12),new JudgmentDevelopment.Record(16,30,40,11))){
+            assertEquals(divine,JudgmentDevelopment.earned(mastery,h));
+            assertEquals(com.huntersandgates.families.sans.JudgmentTrialRules.Stage.ABSOLUTE_JUDGMENT,JudgmentDevelopment.divineTitle(h));
+        }
+        var complete=new JudgmentDevelopment.Record(16,30,40,12);
+        assertEquals(divine,JudgmentDevelopment.earned(mastery,complete));
+        assertEquals(com.huntersandgates.families.sans.JudgmentTrialRules.Stage.GOD_OF_JUDGMENT,JudgmentDevelopment.divineTitle(complete));
+    }
     @Test void chargeSpeedsRemainBounded(){
         for(int ticks:new int[]{8,24}){
             int previous=ticks;

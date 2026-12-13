@@ -12,8 +12,9 @@ import java.util.UUID;
  * independent mandatory checks before a caller may activate effects.
  * Temporary, persistent and Gate sources all use this same ledger. */
 public final class RangedCapacityLedger {
+    static final int MAX_BLASTER_POINTS=72;
     public record Limits(int blasters,int bones){
-        public Limits {if(blasters<0||blasters>72||bones<0||bones>384)throw new IllegalArgumentException("Unsupported mechanical limits");}
+        public Limits {if(blasters<0||blasters>MAX_BLASTER_POINTS||bones<0||bones>384)throw new IllegalArgumentException("Unsupported mechanical limits");}
     }
     public record Occupied(int blasters,int bones,int sources,int pending){}
     private enum State { PENDING,ACTIVE,CLOSED }
@@ -113,7 +114,7 @@ public final class RangedCapacityLedger {
     private Optional<Reservation> prepare(UUID id,UUID source,Lease previous,int blasters,int bones,Limits limits,long now){return prepare(id,source,previous,blasters,bones,limits,now,false);}
     private Optional<Reservation> prepare(UUID id,UUID source,Lease previous,int blasters,int bones,Limits limits,long now,boolean utility){
         Objects.requireNonNull(limits);identity(id);identity(source);time(now);
-        if(closed||pending.containsKey(id)||blasters<0||bones<0||blasters>72||bones>384||blasters+bones==0&&!utility)return Optional.empty();
+        if(closed||pending.containsKey(id)||blasters<0||bones<0||blasters>MAX_BLASTER_POINTS||bones>384||blasters+bones==0&&!utility)return Optional.empty();
         if(previous==null){
             if(active.containsKey(source)||pending.values().stream().anyMatch(r->r.source.equals(source)))return Optional.empty();
         }else if(previous.owner!=this||!previous.active()||active.get(source)!=previous||previous.revision==Long.MAX_VALUE

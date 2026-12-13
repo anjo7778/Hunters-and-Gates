@@ -2088,3 +2088,6 @@ d566066 retained 16661271675. Fresh registration, original client controls, paid
 
 
 fbfab77 passed the Association, Standard and Titan clients together and all nine non-render jobs. Retain its separate failed personal hover with the client advancing four ticks at native tick 201. Check the integrated clock as well as rendered frames before activation, retain all later stalls and keep the original hundred-tick physical limits, payment and support expiry. Test observer only. No shared acceptance claim.
+
+
+The old HUD rejected the first earned point beyond Divine and the Association client showed 1638/1500 against a real maximum of 1650. Retain that original evidence and the failed 49-point reproduction. Use the mechanical ceiling through 72, exercise Divine and God boundaries separately, and carry only the observed server maximum on the optional version 4 Sans owner HUD. Both ends need this revision for the overlay. Check the original display again after reopen. No MP, cost, XP, trial or shared qualification edits. Full native acceptance remains pending.

@@ -17,7 +17,8 @@ public record RangedHudSnapshot(int nativeTick,int blasters,int blasterLimit,int
         this(nativeTick,blasters,blasterLimit,bones,boneLimit,recovery,dodge,formation,firing,type,pattern,activity,focused,karma,recoveryObserved,recovered,netObserved,net,false);
     }
     public RangedHudSnapshot {
-        if(nativeTick<0||blasters<0||blasters>48||blasterLimit<1||blasterLimit>48||bones<0||bones>384||boneLimit<1||boneLimit>384
+        if(nativeTick<0||blasters<0||blasters>RangedCapacityLedger.MAX_BLASTER_POINTS
+                ||blasterLimit<1||blasterLimit>RangedCapacityLedger.MAX_BLASTER_POINTS||bones<0||bones>384||boneLimit<1||boneLimit>384
                 ||recovery<0||recovery>Integer.MAX_VALUE||!word(dodge)||!word(formation)||!word(firing)||!word(type)||!word(pattern)
                 ||!Double.isFinite(karma)||karma<0||karma>RangedKarmaLedger.TARGET_MAX||!focused&&karma!=0
                 ||!Double.isFinite(recovered)||recovered<0||!recoveryObserved&&recovered!=0

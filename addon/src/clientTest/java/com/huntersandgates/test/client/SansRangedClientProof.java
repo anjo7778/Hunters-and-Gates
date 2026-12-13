@@ -159,6 +159,15 @@ public final class SansRangedClientProof {
                 "before",originalTier.tier().blasterPoints,"after",advanced.tier().blasterPoints,"tier",advanced.tier().name()));
         subscription.close();masteryOpponent.discard();return true;
     }
+    private void checkDisplayedMana(String step,double maximum){
+        var packet=RangedCombatHud.receivedObservation().orElseThrow();
+        var vars=mc.player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        evidence.put(step,Map.of("server",maximum,"packet",packet.nativeMaximum(),"display",vars.Mana,
+                "current",vars.MP,"session",packet.session(),"native_tick",packet.snapshot().nativeTick()));
+        require(packet.owner().equals(owner)&&packet.session().equals(state().session())
+                &&packet.nativeMaximum()==maximum&&vars.Mana==maximum,
+                "Owner's native maximum must include earned Mana Affinity after the client refresh");
+    }
     private void associationBody(net.minecraft.server.level.ServerPlayer p,String entry){
         if(associationReceipt==null)return;
         UUID stored=com.huntersandgates.policy.PowerPolicyServer.judgmentReceipt(p);
@@ -623,6 +632,7 @@ public final class SansRangedClientProof {
                     &&RangedCombatHud.observation().isEmpty(),"Actual optional auto-hide must suppress the idle display");
             evidence.put("hud_idle_original_packet",packet);evidence.put("hud_idle_auto_hidden",true);return true;
         });
+        if(associationReceipt!=null)action("Association maximum visible in native HUD",()->checkDisplayedMana("mana_before_cast",before.maximum()));
         action("ordinary client third person camera",()->{mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);mc.player.setYRot(0);mc.player.setXRot(0);});
         server("create only owned controlled vanilla visual target",p->{
             require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
@@ -834,7 +844,11 @@ public final class SansRangedClientProof {
             require(reopened.quantity()==1&&reopened.revision()==actualBeforeSave.revision()&&reopened.body()!=actualBeforeSave.body()&&reopened.owner().equals(owner)
                     &&reopened.level()==actualBeforeSave.level()&&reopened.job()==actualBeforeSave.job()&&reopened.points()==actualBeforeSave.points()&&reopened.learned().equals(actualBeforeSave.learned())&&reopened.blasterType().equals(actualBeforeSave.blasterType()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
-        if(associationReceipt!=null)server("earn Intermediate through a separate live second encounter",this::secondEncounter);
+        if(associationReceipt!=null){
+            delay("observe an entire original mana display interval on the new body",21);
+            action("Association native HUD maximum survives reconnect",()->checkDisplayedMana("mana_after_reopen",((Sample)evidence.get("reopened")).maximum()));
+            server("earn Intermediate through a separate live second encounter",this::secondEncounter);
+        }
         action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");
         action("finish actual Sans client proof",()->{require(pendingCaptures.isEmpty(),"All original native framebuffer PNG writes must finish before success");report("passed",null);finished=true;imageIo.shutdown();input.close();mc.stop();});

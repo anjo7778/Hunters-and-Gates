@@ -36,13 +36,13 @@ public final class RangedControlWireGameTests {
             }
             for(boolean paidEye:new boolean[]{false,true}){
                 buffer.clear();var hud=new com.huntersandgates.families.sans.ranged.RangedHudSnapshot(17,0,4,0,32,0,"READY","AUTO","AUTO","AUTO","BARRAGE",paidEye,false,0,false,0,false,0,paidEye);
-                var packet=new RangedHudPacket(nonce,owner,hud);RangedHudPacket.CODEC.encode(buffer,packet);
+                var packet=new RangedHudPacket(nonce,owner,hud,1650.0000000000002);RangedHudPacket.CODEC.encode(buffer,packet);
                 h.assertTrue(RangedHudPacket.CODEC.decode(buffer).equals(packet)&&!buffer.isReadable(),"Native owner HUD wire preserves exact paid/passive Eye observation with no unread tail");
             }
             for(int tier=0;tier<=3;tier++){
                 buffer.clear();
-                var clocks=new com.huntersandgates.families.sans.ranged.RangedHudSnapshot(22,1,4,2,32,0,"READY","AUTO","AUTO","AUTO","BARRAGE",true,false,0,false,0,false,0,false,tier,tier>0,61,tier==3?0:-1);
-                var packet=new RangedHudPacket(nonce,owner,clocks);RangedHudPacket.CODEC.encode(buffer,packet);
+                var clocks=new com.huntersandgates.families.sans.ranged.RangedHudSnapshot(22,72,72,2,32,0,"READY","AUTO","AUTO","AUTO","BARRAGE",true,false,0,false,0,false,0,false,tier,tier>0,61,tier==3?0:-1);
+                var packet=new RangedHudPacket(nonce,owner,clocks,1500);RangedHudPacket.CODEC.encode(buffer,packet);
                 h.assertTrue(RangedHudPacket.CODEC.decode(buffer).equals(packet)&&!buffer.isReadable(),"Hall, Gate and Verdict clocks round trip without a tail");
             }
             for(var gesture:SansCastGesture.values()){

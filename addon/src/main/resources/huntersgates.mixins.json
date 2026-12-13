@@ -122,6 +122,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "client.RangedManaDisplayMixin",
     "client.RangedFlightAscentInputMixin",
     "client.RangedFlightJumpActionMixin",
     "client.HumanoidCastPoseMixin",

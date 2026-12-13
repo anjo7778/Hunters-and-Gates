@@ -190,11 +190,11 @@ public final class JudgmentDevelopment {
             case BEGINNER,INTERMEDIATE,ADVANCED,MASTER->Stage.SOUL_WARDEN;
             case MONARCH,PARTIAL_AUTHORITY->Stage.SOVEREIGN_OF_JUDGMENT;
             case COMPLETE_AUTHORITY,TRANSCENDENT->Stage.ABSOLUTE_JUDGMENT;
-            case DIVINE->{
-                var h=history(p);
-                yield h.gates>=30 && h.apex>=12 && h.victories>=40?Stage.GOD_OF_JUDGMENT:Stage.ABSOLUTE_JUDGMENT;
-            }
+            case DIVINE->divineTitle(history(p));
         };
+    }
+    static Stage divineTitle(Record h) {
+        return h.gates>=30 && h.apex>=12 && h.victories>=40?Stage.GOD_OF_JUDGMENT:Stage.ABSOLUTE_JUDGMENT;
     }
     static int capacity(ServerPlayer p,RangedDevelopmentLimits stage,int tier) {
         if(!JudgmentAwakening.awakened(p))return Math.min(48,RangedManifestIntensity.capacity(stage.blasterPoints,tier));
@@ -204,6 +204,6 @@ public final class JudgmentDevelopment {
     }
     static int beyond(int gates,int apex,int limit){
         int extra=Math.max(0,Math.min(gates-18,(apex-6)*3));
-        return Math.min(Math.clamp(limit,48,72),48+(int)Math.sqrt(3.0*extra));
+        return Math.min(Math.clamp(limit,48,RangedCapacityLedger.MAX_BLASTER_POINTS),48+(int)Math.sqrt(3.0*extra));
     }
 }

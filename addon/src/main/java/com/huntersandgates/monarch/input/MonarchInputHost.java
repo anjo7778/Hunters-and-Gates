@@ -117,7 +117,11 @@ public final class MonarchInputHost {
             var state=new MonarchControlStatePacket.State(nonce,owner.getUUID(),"sans",status,mask,settings==null?"":settings.encode().toString(),reason);
             if(!state.equals(last)&&connection.hasChannel(MonarchControlStatePacket.State.TYPE.id())){PacketDistributor.sendToPlayer(owner,state);last=state;}
             if(status==MonarchControlStatePacket.Status.READY&&connection.hasChannel(RangedHudPacket.TYPE.id()))
-                RangedCombatRuntime.current(owner).flatMap(RangedCombatRuntime::hud).ifPresent(snapshot->PacketDistributor.sendToPlayer(owner,new RangedHudPacket(nonce,owner.getUUID(),snapshot)));
+                RangedCombatRuntime.current(owner).flatMap(RangedCombatRuntime::hud).ifPresent(snapshot->{
+                    double maximum=net.solocraft.api.HunterMana.maximum(owner);
+                    if(Double.isFinite(maximum)&&maximum>0)
+                        PacketDistributor.sendToPlayer(owner,new RangedHudPacket(nonce,owner.getUUID(),snapshot,maximum));
+                });
         }
         void close(){if(closed)return;closed=true;input.retire();if(owner.connection==connection){publish(true);publishScene();}}
     }

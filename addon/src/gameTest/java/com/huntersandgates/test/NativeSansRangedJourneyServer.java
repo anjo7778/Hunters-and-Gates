@@ -208,6 +208,9 @@ public final class NativeSansRangedJourneyServer {
     @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
         var s=active;if(s==null||s.finished||event.getEntity()!=s.target&&!((s.jobJourney!=null||s.meleeJourney!=null)&&event.getEntity()==s.player.p))return;
         if(s.meleeJourney!=null&&event.getSource().getEntity()==s.meleeJourney.enemy&&event.getAmount()>0)s.meleeJourney.originalIncoming++;
+        if(s.highRequested>0&&event.getEntity()==s.target&&event.getSource().getEntity()==s.player.p){
+            s.highIncoming=event.getAmount();s.report.put("high_gaster_incoming",s.highIncoming);
+        }
         if(s.damageTraces.size()>=64){s.report.put("native_damage_traces_omitted",++s.omittedDamageTraces);s.damageTraces.remove(32);}
         var row=new LinkedHashMap<String,Object>();var damage=event.getSource();var victim=event.getEntity();
         row.put("native_tick",s.server.getTickCount());row.put("scenario_tick",s.ticks);row.put("victim",victim.getUUID().toString());row.put("amount",event.getAmount());row.put("type",damage.getMsgId());
@@ -2846,6 +2849,7 @@ public final class NativeSansRangedJourneyServer {
                 }
                 return;
             }
+            if(highAt>0){highGaster();return;}
             if(persistentQueuedAt>0){
                 check(ticks-persistentQueuedAt<300,"Original Gaster cooldown must expire within its native bound before a new deployment");
                 if(AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")>0)return;
@@ -3282,13 +3286,75 @@ public final class NativeSansRangedJourneyServer {
             evasionArrow.discard();automaticDodge(true);evasionAt=0;
             persistentQueuedAt=ticks;
         }
+        // Disposable Advanced fixture only, after all original persistent
+        // assertions. Never use the Association or natural advancement saves.
+        private int highAt,highRequested,highPrice,highPaid;
+        private double savedInt,savedMaximum,savedBank,highBefore;
+        private float highIncoming;
+        private RangedPreferences highOriginal;
+        private final List<FamilyExecution.PaidDamage> highFacts=new ArrayList<>();
         void afterPersistent()throws Exception{
+            if(advanced&&stage.equals("adopted")){
+                highAt=ticks;report.put("high_gaster_started",ticks);return;
+            }
             if(stage.equals("adopted")){finish();return;}
             priorBodyReady=ready;ready=null;var old=player.p;
             old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");
             player.respawn();
             check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
             respawnAt=ticks;castAt=0;
+        }
+        void highGaster()throws Exception{
+            var p=player.p;var data=state(p);
+            if(highOriginal==null){
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return;
+                check(FamilyConstructs.count(p)==0,"High-output fixture requires a clean original source boundary");
+                highOriginal=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var old=highOriginal;
+                var single=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,RangedPreferences.Firing.SINGLE,
+                        RangedPreferences.BlasterType.STANDARD,1,.5,RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW);
+                var request=new RangedPreferences(old.revision(),single,old.bones(),old.gravity(),old.utility(),old.authority(),
+                        old.spending(),old.reserveMana(),old.automaticDodge());
+                check(RangedPreferencesStore.update(p,old.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled Standard half-output settings");
+                savedInt=data.Intelligence;savedMaximum=data.Mana;savedBank=data.MP;
+                data.Intelligence=8_000_000;data.Mana=40_000_000;data.MP=32_000_000;
+                target=new PhysicsTarget(server.overworld());target.setPos(p.getX(),ARENA_FEET,p.getZ()+10);
+                target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);
+                check(server.overworld().addFreshEntity(target),"Original high-output target joins world");originalHealth=target.getHealth();
+                report.put("high_gaster_controlled_fixture",true);return;
+            }
+            if(highRequested==0){
+                highBefore=HunterMana.current(p);
+                var quote=RangedNativeAdmission.prepare(p,PowerCatalog.get().abilities().get("gaster_blaster"));
+                report.put("high_gaster_quote",Map.of("reason",String.valueOf(quote.reason()),"int",data.Intelligence,"mana",highBefore));
+                var prepared=quote.prepared().orElseThrow();highPrice=prepared.nativePrice();
+                var program=prepared.program();double amount=prepared.totalNativeDamage();
+                report.put("high_gaster_selected",program.selectedRawOutput());report.put("high_gaster_budget",amount);
+                check(program.selectedRawOutput()==4_000_000&&program.shots().size()==1&&amount==1312
+                        &&highPrice>0&&HunterMana.current(p)==highBefore&&FamilyConstructs.count(p)==0,"Half-output quote without free activation");
+                castWatch=NativeCastCommits.observe(p,80,r->{
+                    check(highPaid==0&&r.ability()==PowerCatalog.get().abilities().get("gaster_blaster")
+                            &&!r.borrowed()&&r.paidAmount()==highPrice&&highBefore-HunterMana.current(p)==highPrice,
+                            "One exact high-output native debit");
+                    highPaid=r.paidAmount();report.put("high_gaster_paid",highPaid);
+                }).orElseThrow();
+                damageWatch=FamilyDamageObservations.open(p,()->true,body->body==target,highFacts::add).orElseThrow();
+                highRequested=ticks;
+                persistentInput(30,1,MonarchInputArbiter.Kind.HOLD_BEGIN);
+                persistentInput(31,1,MonarchInputArbiter.Kind.HOLD_END);return;
+            }
+            check(ticks-highRequested<80,"High-output source must land and retire");
+            if(highPaid==0||FamilyConstructs.count(p)>0)return;
+            check(highIncoming==1312&&highFacts.size()==1&&target.getHealth()<originalHealth,
+                    "Original native incoming damage above 1024 and one paid post-defense health loss");
+            report.put("high_gaster_actual_hp_loss",originalHealth-target.getHealth());
+            castWatch.close();damageWatch.close();target.discard();
+            var now=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            var restore=new RangedPreferences(now.revision(),highOriginal.gaster(),now.bones(),now.gravity(),now.utility(),
+                    now.authority(),now.spending(),now.reserveMana(),now.automaticDodge());
+            check(RangedPreferencesStore.update(p,now.revision(),restore).status()==RangedPreferencesStore.Status.SAVED,"Restore pre-probe choices");
+            data.Intelligence=savedInt;data.Mana=savedMaximum;data.MP=savedBank;
+            highRequested=0;highAt=0;finish();
         }
         void persistentInput(int sequence,int action,MonarchInputArbiter.Kind kind){
             player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(

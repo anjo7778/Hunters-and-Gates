@@ -2,6 +2,7 @@ package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.progression.UncappedProgressionRules;
 import com.huntersandgates.progression.UncappedStatChannels;
+import com.huntersandgates.progression.RangedJudgmentBudget;
 import java.util.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
@@ -32,8 +33,8 @@ final class RangedGatePlanning {
             return true;
         }
         double beam(RangedBlasterGeometryPlan.Node node){
-            return UncappedStatChannels.legacyMagic(12,resource.numerical().outputRawIntelligence())
-                    *(node.kind()==RangedBlasterGeometryPlan.Kind.TITAN?2.5:1);
+            return RangedJudgmentBudget.gasterPulse(resource.numerical().outputRawIntelligence(),
+                    node.kind()==RangedBlasterGeometryPlan.Kind.TITAN,1);
         }
         double bone(RangedBoneProgram.Bone bone){
             return UncappedStatChannels.legacyMagic(6,resource.numerical().outputRawIntelligence())*bone.kind().damageMultiplier;

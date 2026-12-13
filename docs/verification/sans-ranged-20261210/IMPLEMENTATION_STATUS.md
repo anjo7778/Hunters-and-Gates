@@ -2115,3 +2115,6 @@ Keep distinct groups first, reserve spare mouths within three gates, commit stag
 
 
 Retained 2030309879 run 49162875197. The native test spent 57 mana on tick 3 against the initial stationary spawn, then missed the zombie moving sideways. Health remained 20. Rendered Association preflight required all three completed native stages and correctly refused launch. The test player now observes eight real motion intervals after the first sample before trusting the same three clear ticks. Original AI, 70-tick deadline from spawn, single debit, hit and mastery assertions remain unchanged. No production change.
+
+
+Alpha 2.1 roadmap section 3.1.7. Standard uses 12 plus 0.65 times the square root of selected Intelligence. Titan applies 2.5 once. Share and budget use the same Judgment-specific curve across assignment, initial and persistent Gaster and Gate beams. No change to legacyMagic or cadence. Added a separate controlled half-output probe at the end of the disposable Advanced adopted process after existing checks. Native validation pending.

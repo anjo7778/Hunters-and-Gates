@@ -3,7 +3,6 @@ package com.huntersandgates.families.sans.ranged;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.progression.RangedJudgmentBudget;
 import com.huntersandgates.progression.UncappedProgressionRules;
-import com.huntersandgates.progression.UncappedStatChannels;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -117,8 +116,12 @@ public final class RangedGasterPlanning {
         double intelligence=TemporaryStatBonusManager.effectiveIntelligence(owner);
         if(!Double.isFinite(intelligence)||intelligence<0||intelligence>UncappedProgressionRules.MAX_EXACT_INTEGER_STAT)
             return denied(Denial.BAD_CONTEXT);
-        double potential=UncappedStatChannels.legacyMagic(12,intelligence);
-        if(g.type()==RangedPreferences.BlasterType.TITAN)potential=potential*2.5;
+        // Upper bound for count selection before a concrete workload exists.
+        // Assignment below always uses the final affordable quote.
+        double ceiling=JudgmentControl.limit(JudgmentControl.mode(owner));
+        double fraction=g.outputFraction()>0?Math.min(ceiling,g.outputFraction()):ceiling;
+        double potential=RangedJudgmentBudget.gasterPulse(intelligence*fraction,
+                g.type()==RangedPreferences.BlasterType.TITAN,1);
         double unmet=0;for(var target:targets)unmet+=remaining.get(target.id());
         // A durable boss can use more than one available point. Head count
         // follows genuinely observed remaining health/absorption and shared

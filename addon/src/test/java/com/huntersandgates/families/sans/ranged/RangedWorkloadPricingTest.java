@@ -5,6 +5,38 @@ import com.huntersandgates.progression.*;
 import org.junit.jupiter.api.Test;
 
 final class RangedWorkloadPricingTest {
+    @Test void selectedGasterOutputHasNoLegacyPlateau(){
+        var bank=new RangedJudgmentBudget.Snapshot(100_000_000,1_000_000_000,500,72,0,0);
+        for(double[] row:new double[][]{{0,12},{100,18.5},{1_000_000,662},{4_000_000,1312},{100_000_000,6512}}){
+            var quote=RangedJudgmentBudget.quoteBlasters(bank,1,1,row[0],1,UncappedProgressionRules.Band.NOMINAL).orElseThrow();
+            assertEquals(row[1],RangedJudgmentBudget.beamDamage(quote,12,false),.001);
+            assertEquals(row[1]*2.5,RangedJudgmentBudget.beamDamage(quote,12,true),.001);
+            assertEquals(Math.min(1024,row[1]),UncappedStatChannels.legacyMagic(12,row[0]),.001);
+        }
+        double max=UncappedProgressionRules.MAX_EXACT_INTEGER_STAT;
+        for(var firing:RangedPreferences.Firing.values()){
+            if(firing==RangedPreferences.Firing.AUTO)continue;
+            int count=firing==RangedPreferences.Firing.SINGLE?1:24;
+            var kinds=java.util.Collections.nCopies(count,RangedBlasterGeometryPlan.Kind.TITAN);
+            var charges=java.util.stream.IntStream.range(0,count).mapToObj(i->new RangedGasterPlanning.Charge(i,48)).toList();
+            var shots=RangedGasterEmissionProgram.schedule(firing,kinds,charges);
+            double previous=0;
+            for(double selected:new double[]{1_000_000,2_420_000,2_430_000,4_000_000,100_000_000,max}){
+                double total=shots.stream().mapToDouble(shot->RangedJudgmentBudget.gasterPulse(selected,true,shot.damageShare())).sum();
+                assertTrue(total>previous&&Double.isFinite(total)&&total<Float.MAX_VALUE);
+                previous=total;
+            }
+        }
+        for(double invalid:new double[]{-1,Double.NaN,Double.NEGATIVE_INFINITY,Double.POSITIVE_INFINITY,max+2}){
+            assertThrows(IllegalArgumentException.class,()->RangedJudgmentBudget.gasterPulse(invalid,false,1));
+            assertThrows(IllegalArgumentException.class,()->RangedJudgmentBudget.gasterPulse(100,false,invalid));
+        }
+        assertThrows(IllegalArgumentException.class,()->RangedJudgmentBudget.gasterPulse(100,false,0));
+        assertThrows(IllegalArgumentException.class,()->RangedJudgmentBudget.gasterPulse(100,false,2.1));
+        var protectedBank=new RangedJudgmentBudget.Snapshot(100_000_000,1000,999,72,0,0);
+        assertTrue(RangedJudgmentBudget.quoteBlasters(protectedBank,72,0,100_000_000,3,UncappedProgressionRules.Band.NOMINAL).isEmpty());
+    }
+
     @org.junit.jupiter.api.Test void newAutomaticGeometryCountsStayBoundedAndRetainedOrManualCountsStayExact(){
         for(var type:RangedPreferences.BlasterType.values())for(int count=1;count<=72;count++){
             int minimum=type==RangedPreferences.BlasterType.MIXED?2:1;if(count<minimum)continue;

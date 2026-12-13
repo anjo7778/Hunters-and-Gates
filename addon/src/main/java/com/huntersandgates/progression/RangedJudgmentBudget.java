@@ -42,11 +42,24 @@ public final class RangedJudgmentBudget {
         return quoteWorkload(s,(int)weight,outputRawIntelligence,firingLoad,band)
                 .map(q->new Plan(standard,titan,q.capacityUsed(),q.outputRawIntelligence(),q.nativeManaCost()));
     }
-    /** New source output may not use full caster Intelligence after a lower-output quote.
-     * Retain the legacy numerical curve in this illustrative adapter until actual damage tuning. */
+    /** One Judgment-only curve for forecasts, paid Gaster pulses and Gate beams.
+     * The maximum supported selected stat gives less than 309 million even
+     * for a double-share Titan. Aggregate exposure uses double throughout. */
+    public static float gasterPulse(double selected,boolean titan,double share){
+        return pulse(12,selected,titan,share);
+    }
+    private static float pulse(double base,double selected,boolean titan,double share){
+        if(!Double.isFinite(selected)||selected<0||selected>UncappedProgressionRules.MAX_EXACT_INTEGER_STAT
+                ||!Double.isFinite(base)||base<0||!Double.isFinite(share)||share<=0||share>2)
+            throw new IllegalArgumentException("Invalid selected Judgment output");
+        double amount=(base+.65*Math.sqrt(selected))*(titan?2.5:1)*share;
+        if(!Double.isFinite(amount)||amount>Float.MAX_VALUE||!(amount>0)||!((float)amount>0))
+            throw new IllegalArgumentException("Unrepresentable native Judgment pulse");
+        return (float)amount;
+    }
     public static float beamDamage(Plan plan, double base, boolean titan) {
         if (plan == null || (titan ? plan.titan() : plan.standard()) <= 0) throw new IllegalArgumentException("No such paid planned node");
-        return UncappedStatChannels.legacyMagic(base, plan.outputRawIntelligence()) * (titan ? 2.5f : 1f);
+        return pulse(base,plan.outputRawIntelligence(),titan,1);
     }
     public enum Spending { EMERGENCY, CONSERVATIVE, BALANCED, AGGRESSIVE, OVERWHELMING }
     /** Read-only recommendation using actual permitted rolling regeneration and existing commitments.

@@ -1,5 +1,7 @@
 package com.huntersandgates.families.sans;
 
+import com.huntersandgates.families.sans.ranged.JudgmentControl;
+import com.huntersandgates.families.sans.ranged.JudgmentAwakening;
 import com.huntersandgates.families.sans.ranged.RangedAscensionTrials;
 import com.huntersandgates.families.sans.ranged.RangedCompletionAchievements;
 import com.huntersandgates.families.sans.ranged.RangedEarnedDevelopment;
@@ -21,7 +23,13 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 public final class JudgmentProgressCommands {
     private JudgmentProgressCommands(){}
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
+        var output=Commands.literal("output").requires(source->source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p
+                &&JudgmentAwakening.awakened(p)&&!p.isCreative());
+        for(var mode:JudgmentControl.Mode.values())
+            output.then(Commands.literal(mode.name().toLowerCase(java.util.Locale.ROOT))
+                    .executes(c->JudgmentControl.select(c.getSource().getPlayerOrException(),mode)));
         event.getDispatcher().register(Commands.literal("hunterjudgment")
+                .then(output)
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
                 .then(Commands.literal("trials").requires(JudgmentProgressCommands::mayEnter).executes(c->trials(c.getSource())))

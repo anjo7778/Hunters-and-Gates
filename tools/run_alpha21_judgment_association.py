@@ -60,6 +60,8 @@ def verify(dest, expected, run):
             report["unearned_authority_credit"] is False and report["rank"] == 1 and report["level"] == 0,
             "unexpected starter state",
         )
+        require(report["concealed"] is True, "missing private output setting")
+    require(reopen["restored_auto"] is True, "output controls unavailable after restart")
     require(first["pid"] != reopen["pid"], "missing restart")
     require(first["last_phase"] == "DECISION" and first["copied_control_rejected"] is True, "evaluation")
     require(paid(first), "unpaid")

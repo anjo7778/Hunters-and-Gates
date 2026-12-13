@@ -109,6 +109,7 @@ public final class RangedPlayerControls {
                     HunterAbilityRegistry.cast(p,ability.name());return;
                 }
                 if(choices.utility()==RangedPreferences.Utility.PRESENCE){
+                    if(JudgmentAwakening.awakened(p)){RangedPresence.cycle(p);return;}
                     var mode=RangedPresence.cycle(p).orElse(null);
                     feedback(p,mode==null?"Complete the Judgment Job before choosing presence; unreadable saved settings are preserved."
                             :switch(mode){case CONCEALED->"Mana presence concealed. Visible attacks and existing witnesses still count.";

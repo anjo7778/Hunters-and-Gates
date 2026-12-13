@@ -222,6 +222,7 @@ public final class JudgmentDevelopment {
         if(mastery.ordinal()<NATURAL.size())progress=family.evidence().getOrDefault(NATURAL.get(mastery.ordinal()).id(),progress);
         return List.of("Judgment · "+title(p).name().replace('_',' ')+" · "+mastery+" mastery · "+tier.blasterPoints+" base Gaster points",
                 objective(mastery,progress,history(p)),
+                "Output · "+JudgmentControl.mode(p)+" · /hunterjudgment output <concealed|restrained|automatic|unrestricted>",
                 "Your Association route progresses through combat and Gate clears. Igris and the Job Change trials are optional.");
     }
     public static RangedDevelopmentLimits current(ServerPlayer p) {

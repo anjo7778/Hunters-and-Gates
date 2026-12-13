@@ -1,6 +1,9 @@
 package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.families.sans.ranged.JudgmentControl;
+import com.huntersandgates.families.sans.ranged.RangedPresence;
+import com.huntersandgates.immersion.ManaPerceptionPolicy;
 import com.huntersandgates.families.sans.ranged.JudgmentAwakening;
 import com.huntersandgates.families.sans.ranged.RangedPlayerSessions;
 import com.huntersandgates.platform.PowerCatalog;
@@ -309,6 +312,23 @@ public final class JudgmentRegistrationServer {
                 &&unchanged.equals(PowerProgression.get(p).orElseThrow())&&history.equals(PowerPolicyServer.judgmentHistory(p))
                 &&HunterMana.current(p)==mana,"Private command must show the saved objective without changing progression or resources");
         report.put("objective",body.feedback.stream().filter(line->line.contains("1/4 outcomes")).findFirst().orElseThrow());
+        if(first){
+            require(JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC,"Fresh default");
+            server.getCommands().performPrefixedCommand(p.createCommandSourceStack(),"hunterjudgment output concealed");
+        }
+        require(JudgmentControl.concealed(p)&&RangedPresence.forVisibleWitness(p).orElseThrow()==ManaPerceptionPolicy.Signal.NONE,
+                "Presence must override native mana inference before Job and survive process exit");
+        report.put("concealed",true);
+        if(!first){
+            require(RangedPresence.cycle(p).isPresent()&&JudgmentControl.mode(p)==JudgmentControl.Mode.RESTRAINED,"Restrained");
+            require(RangedPresence.cycle(p).isPresent()&&JudgmentControl.mode(p)==JudgmentControl.Mode.UNRESTRICTED
+                    &&RangedPresence.forVisibleWitness(p).orElseThrow()==ManaPerceptionPolicy.Signal.STRONG,"Unrestricted");
+            require(RangedPresence.cycle(p).isPresent()&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC,"Automatic");
+            report.put("restored_auto",true);
+        }
+        require(unchanged.equals(PowerProgression.get(p).orElseThrow())&&history.equals(PowerPolicyServer.judgmentHistory(p))
+                &&HunterMana.current(p)==mana&&PowerPolicyServer.judgmentReceipt(p).toString().equals(report.get("receipt")),
+                "Output control must not grant mana, progression or another identity");
         if(!first){
             checkedOriginal=true;
             lastHit=age;

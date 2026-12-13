@@ -9,6 +9,31 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JudgmentDevelopmentTest {
+    @Test void outputModesCycleWithoutRevealingConcealedManaOrChangingExplicitLowSelections(){
+        var mode=JudgmentControl.Mode.AUTOMATIC;
+        for(var expected:java.util.List.of(JudgmentControl.Mode.CONCEALED,JudgmentControl.Mode.RESTRAINED,
+                JudgmentControl.Mode.UNRESTRICTED,JudgmentControl.Mode.AUTOMATIC)){
+            mode=JudgmentControl.nextMode(mode);
+            assertEquals(expected,mode);
+            assertEquals(10,JudgmentControl.requested(mode,100,.1));
+            assertEquals(switch(mode){case CONCEALED->25;case RESTRAINED->50;default->100;},
+                    JudgmentControl.requested(mode,100,1));
+            var presence=JudgmentControl.presence(mode);
+            assertEquals(mode==JudgmentControl.Mode.CONCEALED,
+                    RangedPresence.signal(presence,true)==com.huntersandgates.immersion.ManaPerceptionPolicy.Signal.NONE);
+            assertEquals(mode!=JudgmentControl.Mode.UNRESTRICTED,
+                    RangedPresence.signal(presence,false)==com.huntersandgates.immersion.ManaPerceptionPolicy.Signal.NONE);
+        }
+    }
+    @Test void unreadableOutputIsDistinctFromTheOriginalReceiptWithoutAMode(){
+        var row=new net.minecraft.nbt.CompoundTag();
+        assertEquals(JudgmentControl.Mode.AUTOMATIC,JudgmentControl.read(row).orElseThrow());
+        row.putInt("mode",1);
+        assertTrue(JudgmentControl.read(row).isEmpty());
+        row.putString("mode","FUTURE");
+        assertTrue(JudgmentControl.read(row).isEmpty());
+        assertEquals("FUTURE",row.getString("mode"));
+    }
     @Test void manifestationAndResistanceBeginAtEarnedMonarchTier() {
         for(var tier:RangedDevelopmentLimits.values()) {
             boolean unlocked=switch(tier) {

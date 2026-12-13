@@ -23,6 +23,7 @@ public final class RangedManaPlanner {
         private final ServerPlayer owner;
         private final RangedNativeRecovery.Snapshot resource;
         private final RangedPreferences choices;
+        private final JudgmentControl.Mode outputMode;
         private final RangedJudgmentBudget.Plan numerical;
         private final RangedJudgmentBudget.Spending spending;
         private final double intelligence,reserve,projectedNetSecond;
@@ -35,6 +36,7 @@ public final class RangedManaPlanner {
         private Quote(ServerPlayer owner,RangedNativeRecovery.Snapshot resource,RangedPreferences choices,
                 RangedJudgmentBudget.Plan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double projectedNetSecond,RetainedObservation retained){
             this.retained=retained;
+            this.outputMode=JudgmentControl.mode(owner);
             this.owner=owner;this.resource=resource;this.choices=choices;this.numerical=numerical;
             this.spending=spending;this.intelligence=intelligence;this.reserve=reserve;this.projectedNetSecond=projectedNetSecond;
         }
@@ -47,7 +49,7 @@ public final class RangedManaPlanner {
          * observation must be stale; retained native funding proves that later
          * transition rather than demanding an unchanged bank. */
         boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){
-            return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
+            return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)&&outputMode==JudgmentControl.mode(actor)
                     &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor));
         }
         public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return selectionCurrent(actor,liveChoices)&&resource.current(actor);}
@@ -55,7 +57,7 @@ public final class RangedManaPlanner {
     private RangedManaPlanner(){}
     private static Result denied(Denial reason){return new Result(reason,Optional.empty());}
     /** Exact selected counts/type are supplied by the shared tactical planner.
-     * Explicit output is never lowered; Auto may choose a smaller real output.
+     * Private output caps apply before pricing. Auto may choose a smaller real output.
      * Forecast recovery never pays an immediate cast. Failed native representable
      * debits remain failures even when the displayed reservoir is enormous. */
     public enum Pool { BLASTERS,BONES,UTILITY }
@@ -64,6 +66,7 @@ public final class RangedManaPlanner {
         private final ServerPlayer owner;
         private final RangedNativeRecovery.Snapshot resource;
         private final RangedPreferences choices;
+        private final JudgmentControl.Mode outputMode;
         private final RangedJudgmentBudget.WorkPlan numerical;
         private final RangedJudgmentBudget.Spending spending;
         private final double intelligence,reserve,projectedNetSecond;
@@ -81,6 +84,7 @@ public final class RangedManaPlanner {
                 RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net,
                 RetainedObservation retained,RangedManifestationController.ActionBenefit dodgeBenefit){
             this.retained=retained;
+            this.outputMode=JudgmentControl.mode(owner);
             this.dodgeBenefit=dodgeBenefit;
             this.owner=owner;this.resource=resource;this.choices=choices;this.numerical=numerical;this.spending=spending;
             this.intelligence=intelligence;this.reserve=reserve;projectedNetSecond=net;
@@ -91,7 +95,7 @@ public final class RangedManaPlanner {
         public double projectedNetSecond(){return projectedNetSecond;}
         public long preferencesRevision(){return choices.revision();}
         public boolean benefitCurrent(ServerPlayer actor){return actor==owner&&(dodgeBenefit==null||dodgeBenefit.current(actor));}
-        boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
+        boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)&&outputMode==JudgmentControl.mode(actor)
                 &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor))
                 &&benefitCurrent(actor);}
         public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return selectionCurrent(actor,liveChoices)&&resource.current(actor);}
@@ -187,6 +191,9 @@ public final class RangedManaPlanner {
         double discretionary=resource.nativeMana()-protectedNow;
         double horizonAllowance=Math.max(0,(resource.nativeMana()-reserve+5*recovered-forecast.dueFiveSeconds())/5);
         double automaticAllowance=Math.min(discretionary,Math.max(0,Math.min(discretionary*rateShare,horizonAllowance)));
+        var mode=JudgmentControl.mode(owner);
+        double ceiling=JudgmentControl.ceiling(mode,intelligence);
+        if(!fixedMotion&&outputFraction==0&&mode==JudgmentControl.Mode.UNRESTRICTED)outputFraction=1;
         boolean manual=outputFraction>0;Optional<RangedJudgmentBudget.WorkPlan> plan;
         // Only actual evasion spends the emergency pool. Ordinary Shortcut,
         // flight, utility and attacks never inherit this dodge-only discount.
@@ -208,12 +215,12 @@ public final class RangedManaPlanner {
             }
         }
         if(dodgeBenefit!=null)plan=discounted;
-        else if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
+        else if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:JudgmentControl.requested(mode,intelligence,outputFraction),firingLoad,band);
         else{
             var automatic=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),resource.nativeMana()-automaticAllowance,capacity,used,recovered);
-            plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,intelligence,firingLoad,band);
+            plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,ceiling,firingLoad,band);
             if(plan.isEmpty()){
-                double low=0,high=intelligence;plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,0,firingLoad,band);
+                double low=0,high=ceiling;plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,0,firingLoad,band);
                 if(plan.isPresent())for(int n=0;n<56;n++){
                     double mid=low+(high-low)*.5;var candidate=RangedJudgmentBudget.quoteWorkload(automatic,weight,mid,firingLoad,band);
                     if(candidate.isPresent()){low=mid;plan=candidate;}else high=mid;
@@ -221,7 +228,7 @@ public final class RangedManaPlanner {
             }
         }
         if(plan.isEmpty())return workDenied(manual?Denial.MANUAL_UNAFFORDABLE:Denial.NO_PAYABLE_OUTPUT);
-        if(!resource.current(owner))return workDenied(Denial.BAD_CONTEXT);
+        if(!resource.current(owner)||mode!=JudgmentControl.mode(owner))return workDenied(Denial.BAD_CONTEXT);
         return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits),dodgeBenefit)));
     }
     /** Source-owned upkeep pricing only. A native original paid source must

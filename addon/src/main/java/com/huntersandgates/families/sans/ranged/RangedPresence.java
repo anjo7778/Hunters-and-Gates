@@ -21,6 +21,7 @@ public final class RangedPresence {
     private static boolean eligible(ServerPlayer owner){return owner!=null&&owner.server.isSameThread()&&owner.isAlive()&&!owner.isRemoved()
             &&!owner.isCreative()&&!owner.isSpectator()&&RangedJobTrial.adopted(owner)&&RangedJobTrial.completedNativeJob(owner);}
     public static Optional<Mode> read(ServerPlayer owner){
+        if(JudgmentAwakening.awakened(owner))return Optional.of(JudgmentControl.presence(JudgmentControl.mode(owner)));
         if(!eligible(owner))return Optional.empty();var root=owner.getPersistentData();
         if(root.contains("PlayerPersisted")&&!root.contains("PlayerPersisted",Tag.TAG_COMPOUND))return Optional.empty();
         var persisted=root.getCompound("PlayerPersisted");if(!persisted.contains(KEY))return Optional.of(Mode.NATURAL);
@@ -29,6 +30,10 @@ public final class RangedPresence {
         try{return Optional.of(Mode.valueOf(saved.getString("mode")));}catch(IllegalArgumentException invalid){return Optional.empty();}
     }
     public static Optional<Mode> cycle(ServerPlayer owner){
+        if(JudgmentAwakening.awakened(owner)){
+            var next=JudgmentControl.nextMode(JudgmentControl.mode(owner));
+            return JudgmentControl.select(owner,next)==1?Optional.of(JudgmentControl.presence(next)):Optional.empty();
+        }
         var old=read(owner).orElse(null);if(old==null)return Optional.empty();var next=Mode.values()[(old.ordinal()+1)%Mode.values().length];
         var data=new CompoundTag();data.putInt("schema",1);data.putString("mode",next.name());
         var persisted=owner.getPersistentData().getCompound("PlayerPersisted");persisted.put(KEY,data);owner.getPersistentData().put("PlayerPersisted",persisted);
@@ -45,9 +50,11 @@ public final class RangedPresence {
     /** Empty means this observer should use the existing non-ranged policy.
      * Malformed ranged settings preserve privacy without rewriting the save. */
     public static Optional<ManaPerceptionPolicy.Signal> forVisibleWitness(ServerPlayer owner){
-        if(!eligible(owner))return Optional.empty();return Optional.of(signal(read(owner).orElse(null),actualCombat(owner)));
+        var mode=read(owner);
+        if(mode.isEmpty()&&!eligible(owner))return Optional.empty();
+        return Optional.of(signal(mode.orElse(null),actualCombat(owner)));
     }
-    /** Cosmetic pose witnesses share the existing Alpha 2 Job and saved presence policy. */
+    /** Cosmetic pose witnesses share the same Association or legacy Job presence policy. */
     public static boolean visible(ServerPlayer owner,ServerPlayer viewer){
         if(owner==null||!owner.server.isSameThread())return false;
         if(owner==viewer)return true;

@@ -696,7 +696,21 @@ public final class NativeSansRangedJourneyServer {
             }else if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
                     s.report.get("native_job_last_paid_input_recovery_pause"));
             else if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);
-            if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
+            if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest)){
+                if(domainInputs.isEmpty()&&nearest instanceof net.minecraft.world.entity.monster.RangedAttackMob){
+                    if(openingGroupTick<0)openingGroupTick=ticks;
+                    boolean secondThreat=mobs.stream().anyMatch(other->other!=nearest&&other.isAlive()
+                            &&p.distanceToSqr(other)<25&&PowerCombat.hasLoadedLineOfSight(p,other));
+                    if(ChamberRetreat.waitForOpeningGroup(ticks-openingGroupTick,p.getHealth(),p.getMaxHealth(),
+                            true,p.distanceToSqr(nearest),secondThreat)){
+                        s.report.put("native_job_last_opening_group_wait",Map.of("elapsed",ticks-openingGroupTick,
+                                "native_tick",s.server.getTickCount(),"nearby",nearest.getUUID(),
+                                "distance_squared",p.distanceToSqr(nearest),"health",p.getHealth(),"maximum",p.getMaxHealth()));
+                        return;
+                    }
+                }
+                classDomain(p,nearest);
+            }
         }
         void equipNativeBasic(ServerPlayer p){
             var learned=List.copyOf(HunterSkills.learned(p));var originalSlots=new ArrayList<String>();
@@ -1034,6 +1048,7 @@ public final class NativeSansRangedJourneyServer {
             return new DomainBudget(id,learned,ready,quote,cooldown,p.level().dimension().location().toString(),now,until,ready?quote:0,
                     nearby.getUUID(),immune,nextDomain);
         }
+        int openingGroupTick=-1;
         void classDomain(ServerPlayer p,net.minecraft.world.entity.Mob nearby){
             var world=p.level().dimension();long now=p.level().getGameTime(),previousUntil=domainDeadlines.getOrDefault(world,0L);
             if(now<previousUntil)return;

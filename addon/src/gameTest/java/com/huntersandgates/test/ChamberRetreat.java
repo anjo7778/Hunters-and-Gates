@@ -5,6 +5,15 @@ import java.util.List;
 /** Test player only. Rank directions in the known 32x32 trial room.
  * The native movement and collision checks still own every submitted step. */
 final class ChamberRetreat {
+    /** The opening Ice field in 16678135545 hit once before its ranged
+     * opponent left. A healthy test player can wait at most one pulse for
+     * company. This never defers the basic shot or single-target cast. */
+    static boolean waitForOpeningGroup(int elapsed,double health,double maximum,boolean ranged,
+                                       double distanceSquared,boolean secondThreat){
+        return elapsed>=0 && elapsed<20 && ranged && !secondThreat
+                && Double.isFinite(maximum) && maximum>0 && health>maximum*.75 && health<=maximum
+                && distanceSquared>4 && distanceSquared<25;
+    }
     /** At critical health, waiting to fund a later area cast leaves an
      * active archer uncontested. Only prefer the existing basic input.
      * Never lowers a paid reserve or claims the input can hit. */

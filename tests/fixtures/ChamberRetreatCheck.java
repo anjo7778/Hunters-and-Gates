@@ -8,6 +8,16 @@ public final class ChamberRetreatCheck {
         if (!condition) throw new AssertionError("retreat invariant");
     }
     public static void main(String[] args) {
+        // Real first cast range, synthetic single-archer and pressure controls.
+        double firstCastSquared=6.292413576488704;
+        require(ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,firstCastSquared,false));
+        require(ChamberRetreat.waitForOpeningGroup(19,66.5,66.5,true,firstCastSquared,false));
+        require(!ChamberRetreat.waitForOpeningGroup(20,66.5,66.5,true,firstCastSquared,false));
+        require(!ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,false,firstCastSquared,false));
+        require(!ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,firstCastSquared,true));
+        require(!ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,4,false));
+        require(!ChamberRetreat.waitForOpeningGroup(0,9.266924,66.5,true,firstCastSquared,false));
+        require(!ChamberRetreat.waitForOpeningGroup(0,66.5,66.5,true,Double.NaN,false));
         // Replay the last Frost ray with a synthetic corner predicate.
         // These coordinates do not certify the native floor or visibility.
         require(ChamberRetreat.urgentBasic(1.3121232,66.5,true,true,18*18));

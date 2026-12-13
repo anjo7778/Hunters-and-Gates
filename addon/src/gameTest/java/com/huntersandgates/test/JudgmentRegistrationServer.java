@@ -61,7 +61,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye","practice","scaling","scaled-reopen").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye","practice","rotation","scaling","scaled-reopen").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -174,9 +174,65 @@ public final class JudgmentRegistrationServer {
         report.put("reopened_contacts",reopenedContacts);
         lastHit=age;
     }
+    private static final List<Map<String,Object>> rotation=new ArrayList<>();
+    private static boolean rotationStep(ServerPlayer p){
+        require(JudgmentAwakening.awakened(p)&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
+                &&p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL,"Same Survival awakening after practice");
+        if(!checkedOriginal){
+            if(age<45||RangedPlayerSessions.ready(p).filter(session->session.current(p)).isEmpty())return false;
+            var history=PowerPolicyServer.judgmentHistory(p);
+            var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+            require(family.completed().containsAll(Set.of("judgment_contact","judgment_practice"))
+                    &&!family.evidence().containsKey("judgment_rotation")&&history.size()==3
+                    &&history.getCompound("karma").size()==12&&history.getCompound("mastery_2").size()==1,
+                    "The original earned Advanced record survived the restart");
+            checkedOriginal=true;
+        }
+        if(rotation.size()%3==0){
+            if(!rotation.isEmpty()&&age-lastHit<=600)return false;
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return false;
+        }
+        return paidContact(p);
+    }
+    private static void rotationHit(ServerPlayer p,String root){
+        int i=rotation.size(), expected=2*(i/3)+i%3;
+        var history=PowerPolicyServer.judgmentHistory(p);
+        var family=PowerProgression.get(p).orElseThrow().families().get("sans");
+        var progress=family.evidence().get("judgment_rotation");
+        var credential=PowerPolicyServer.judgmentReceipt(p);
+        var id=target.getUUID();
+        var marks=history.getCompound("karma");
+        require(target.isAlive()&&marks.hasUUID(id.toString())&&credential.equals(marks.getUUID(id.toString()))
+                &&marks.size()==13+i,"Living contact needs a new native mark for "+root+" at "+i);
+        String event="";
+        if(expected<6){
+            require(!history.contains("mastery_3")&&(expected==0?progress==null:
+                    progress!=null&&progress.outcomes()==expected&&progress.targets().size()==expected
+                    &&progress.targets().contains(id)==(i%3!=0)&&progress.events().size()==expected
+                    &&progress.events().containsAll(practiceEvents)&&progress.encounters().size()==(expected+1)/2),
+                    "Only a new combination within this encounter may add evidence, index="+i+" progress="+progress);
+            if(i%3!=0)event=progress.events().stream().filter(v->!practiceEvents.contains(v)).findFirst().orElseThrow().toString();
+        }else{
+            var witness=history.getCompound("mastery_3");
+            require(progress==null&&family.completed().contains("judgment_rotation")&&witness.size()==1,"Earn Expert on combination six");
+            event=witness.getAllKeys().iterator().next();
+            require(witness.hasUUID(event)&&credential.equals(witness.getUUID(event)),"Expert bound to original evaluation");
+        }
+        var live=com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.natural(p).orElseThrow();
+        require((event.isEmpty()||practiceEvents.add(UUID.fromString(event)))&&live.current(p)
+                &&live.tier().blasterPoints==(i==8?4:3)&&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
+                &&!com.huntersandgates.families.sans.ranged.RangedManifestationEligibility.qualified(p),"Live earned tier, no Authority or God");
+        rotation.add(Map.of("age",age,"target",id,"event",event,"cast",casts.getFirst().eventId(),"root",root,
+                "paid",casts.getFirst().paidAmount(),"mana_before",report.get("mana_before"),"mana_after",report.get("mana_after"),
+                "loss",health-target.getHealth(),"tier",live.tier().name()));
+        report.put("rotation",rotation);lastHit=age;
+    }
+
     private static boolean paidContact(ServerPlayer p){
+        boolean combo=PHASE.equals("rotation");
+        String skill=combo&&rotation.size()%3!=1?"bone_barrage":"gaster_blaster";
         if(target==null){
-            if(checkedOriginal&&(age-lastHit<25||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0))
+            if(checkedOriginal&&(age-lastHit<25||AbilityCooldowns.remainingTicks(p,"huntersgates",skill)>0))
                 return false;
             if(body.controls==null||body.controls.status()!=com.huntersandgates.monarch.input.MonarchControlStatePacket.Status.READY)return false;
             var display=com.huntersandgates.monarch.input.MonarchInputHost.rangedDisplaySession(p).orElseThrow();
@@ -194,7 +250,7 @@ public final class JudgmentRegistrationServer {
             // Two Intermediate blasters can kill an ordinary zombie outright.
             // A dead target cannot retain a live Karma mark. Observe the same
             // paid attack against a naturally sturdier hostile during practice.
-            target=PHASE.equals("practice")
+            target=combo||PHASE.equals("practice")
                     ?new net.minecraft.world.entity.monster.Ravager(net.minecraft.world.entity.EntityType.RAVAGER,p.serverLevel())
                     :new Zombie(net.minecraft.world.entity.EntityType.ZOMBIE,p.serverLevel());
             target.setPos(p.getX(),p.getY(),p.getZ()+11);
@@ -206,10 +262,10 @@ public final class JudgmentRegistrationServer {
             report.put("copied_control_rejected",true);
             return false;
         }
-        require(age-contactStart<60,"Unarmed Gaster must commit and damage the original hostile");
+        require(age-contactStart<60,"Unarmed "+skill+" must commit and damage the original hostile");
         if(age-contactStart==3){
             require(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty()&&health==target.getHealth(),"Unarmed against intact target");
-            var ability=PowerCatalog.get().abilities().get("gaster_blaster");
+            var ability=PowerCatalog.get().abilities().get(skill);
             watch=NativeCastCommits.observe(p,60,casts::add).orElseThrow();
             double mana=HunterMana.current(p);
             report.put("mana_before",mana);
@@ -219,9 +275,9 @@ public final class JudgmentRegistrationServer {
                     &&!casts.getFirst().borrowed()&&casts.getFirst().paidAmount()>0
                     &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                     &&mana-HunterMana.current(p)==casts.getFirst().paidAmount()
-                    &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"One native payment and cooldown");
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",skill)>0,"One native payment and cooldown");
             if(PHASE.equals("practice")){
-                int cd=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");
+                int cd=AbilityCooldowns.remainingTicks(p,"huntersgates",skill);
                 require(cd==240,"Full native Gaster cooldown for every practice commitment");
                 report.put("practice_cd",cd);
             }
@@ -230,7 +286,8 @@ public final class JudgmentRegistrationServer {
         }
         if(casts.isEmpty()||target.getHealth()>=health)return false;
         require(casts.size()==1&&target.getLastHurtByMob()==p&&!target.isOnFire(),"Paid contact by this player");
-        if(PHASE.equals("practice"))practiceOutcome(p);
+        if(combo)rotationHit(p,skill);
+        else if(PHASE.equals("practice"))practiceOutcome(p);
         else if(checkedOriginal)reopenedOutcome(p);
         else verifyProgress(p,target.getUUID());
         inventory.forEach((slot,item)->require(net.minecraft.world.item.ItemStack.matches(item,p.getInventory().getItem(slot)),
@@ -239,6 +296,7 @@ public final class JudgmentRegistrationServer {
         watch.close();target.discard();
         if(checkedOriginal){
             casts.clear();target=null;
+            if(combo)return rotation.size()==9;
             if(PHASE.equals("practice"))return practice.size()==8;
             if(reopenedContacts.size()<3)return false;
         }
@@ -388,6 +446,7 @@ public final class JudgmentRegistrationServer {
         // Five independent 240-tick cooldowns plus two 600-tick encounter breaks
         // alone consume 2400 ticks, before initial login/aim and projectile travel.
         if(PHASE.equals("practice"))require(age<=5*240+2*600+300,"Three real encounters and eight paid attacks");
+        else if(PHASE.equals("rotation"))require(age<=2400,"Three paid three-contact combinations");
         else if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
         else require(age<=600,"Bounded native evaluation or starter readiness timed out");
         boolean first=PHASE.equals("first");
@@ -471,7 +530,10 @@ public final class JudgmentRegistrationServer {
                 &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
         if(PHASE.equals("practice"))finishingHit=practice.size()==7&&target!=null&&casts.size()==1
                 &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
-        var expectedMastery=PHASE.equals("practice")?(finishingHit?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE)
+        if(PHASE.equals("rotation"))finishingHit=rotation.size()==8&&target!=null&&casts.size()==1
+                &&target.getHealth()<health&&target.getLastHurtByMob()==p&&!target.isOnFire();
+        var expectedMastery=PHASE.equals("rotation")?(finishingHit?PowerMastery.EXPERT:PowerMastery.ADVANCED)
+                :PHASE.equals("practice")?(finishingHit?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE)
                 :finishingHit||PHASE.equals("eye")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
         require(PowerProgression.earned(p,"sans")==expectedMastery,
                 "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
@@ -481,6 +543,7 @@ public final class JudgmentRegistrationServer {
                 "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
+        if(PHASE.equals("rotation"))return rotationStep(p)&&finish(server);
         if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish(server);
         if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish(server);
         if(checkedOriginal){
@@ -752,7 +815,7 @@ public final class JudgmentRegistrationServer {
         // and stalled waiting for native chunk work. Allow the server's normal
         // halt(false) path to flush after this tick. The external verifier needs
         // the completed shutdown, actual player and policy files and next JVM.
-        if(PHASE.equals("scaling")||PHASE.equals("scaled-reopen"))return true;
+        if(PHASE.equals("rotation")||PHASE.equals("scaling")||PHASE.equals("scaled-reopen"))return true;
         server.saveEverything(true,true,true);
         net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
         return true;

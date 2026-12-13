@@ -295,6 +295,85 @@ def verify_practice(dest, expected, run):
         json.dump(result, out, indent=2)
 
 
+def rotation_contacts(row, used):
+    hits = row["rotation"]
+    require(len(hits)==9, "three separate combinations")
+    used=set(used)
+    last=0
+    for i,hit in enumerate(hits):
+        j=i%3
+        tick=hit["age"]
+        require(type(tick) is int and 45<=tick<=2400 and
+                (i==0 or (20<tick-last<=80 if j else tick-last>600)),"combo timing")
+        require(paid(hit) and hit["root"]==("gaster_blaster" if j==1 else "bone_barrage")
+                and hit["tier"]==("EXPERT" if i==8 else "ADVANCED")
+                and (j or hit["event"]==""),"actual paid alternating techniques")
+        for key in (("cast","target","event") if j else ("cast","target")):
+            value=hit[key]
+            require(value not in used and str(uuid.UUID(value))==value,"distinct cast, target and event")
+            used.add(value)
+        last=tick
+    require(last==row["age"],"exact Expert transition")
+    return [h["target"] for h in hits], hits[-1]["event"]
+
+
+def verify_rotation(dest,expected,run):
+    baseline=read(dest/"practice-evidence.json")
+    require(all(digest(dest / k)==v for k,v in baseline["sha256"].items()),"prior practice bytes")
+    first, reopen, practice, row = [read(dest/(phase+".json")) for phase in ("first","reopen","practice","rotation")]
+    owner, rec=first["owner"],first["receipt"]
+    require(row["source"]==expected and row["run"]==run and row["stage"]=="rotation"
+            and row["status"]=="passed" and type(row["pid"]) is int and row["pid"]>0
+            and row["pid"] not in baseline["processes"] and row["copied_control_rejected"] is True
+            and row["unearned_authority_credit"] is False
+            and all(row[k]==practice[k] for k in ("receipt","owner","job","level","rank","learned","release_sha256")),
+            "same original player on fifth process")
+    victims=[first["victim"]]+[h["target"] for h in reopen["reopened_contacts"]+practice["practice"]]
+    old_events=[first["outcome"],reopen["earned_milestone"]]+[h["event"] for h in practice["practice"]]
+    targets,event=rotation_contacts(row,victims+old_events+[owner,rec])
+    policy = tag(read_nbt(dest / "rotation-policy.dat"), "data", 10)
+    records = [x.value for x in tag(policy, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
+    require(ident(policy, "judgment_candidate") == owner and tag(policy, "shared_progression_version", 3) == 1
+            and len(records) == 1 and ident(records[0], "judgment_initial") == rec
+            and [x.value for x in tag(records[0], "families", 9)] == ["sans"], "rotation owner")
+    hist = tag(records[0], "judgment_history", 10)
+    groups = {"karma": victims + targets, "mastery_1": [reopen["earned_milestone"]], "mastery_2": [practice["practice"][-1]["event"]], "mastery_3": [event]}
+    require(set(hist) == set(groups), "unexpected rotation history")
+    for key, ids in groups.items():
+        entries = tag(hist, key, 10)
+        require(set(entries) == set(ids) and all(ident(entries, k) == rec for k in ids), "rotation binding")
+    player = read_nbt(dest / "rotation-player.dat", limit=8 * 1024 * 1024)
+    require(ident(player, "UUID") == owner and tag(player, "playerGameType", 3) == 0
+            and "huntersgates:monarch_stage_xp_v1" not in tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10),
+            "rotation survival without stage reward")
+    z = tag(player, "neoforge:attachments", 10)
+    stats = tag(z, "sololeveling:player_variables", 10)
+    a = tag(z, "huntersgates:judgment_initial", 10)
+    require(tag(stats, "Player", 1) == tag(stats, "Level", 6) == tag(stats, "Xp", 6) == 0
+            and tag(stats, "JOB", 6) == practice["job"] and tag(stats, "HunterRank", 6) == 1
+            and ident(a, "owner") == owner and ident(a, "receipt") == rec and tag(a, "mode", 8) == "AUTOMATIC"
+            and tag(a, "disclosed", 1) == 1 and tag(a, "disclosed_as", 8) == "Judgment"
+            and tag(a, "disclosed_stage", 8) == "SOUL_WARDEN", "rotation native state")
+    portfolio = tag(z, "huntersgates:class_advancements", 10)
+    payload = tag(portfolio, "payload", 7)
+    require(hashlib.sha256(payload).hexdigest() == tag(portfolio, "sha256", 8), "rotation class digest")
+    path = dest / "rotation-derived-portfolio.nbt.gz"
+    with path.open("xb") as out:
+        out.write(gzip.compress(payload, mtime=0))
+    family = read_nbt(path)
+    for key in ("jobs", "huntersgates:soul_warden", "families", "sans"):
+        family = tag(family, key, 10)
+    require(tag(family, "earned", 8) == "EXPERT"
+            and {x.value for x in tag(family, "completed", 9)} == {"judgment_contact","judgment_practice","judgment_rotation"},
+            "saved rotation milestones")
+    result = dict(source=expected, run=run, processes=baseline["processes"] + [row["pid"]],
+                  controlled_dedicated=True, mastery="EXPERT", paid_targets=21,
+                  natural_campaign_verified=False, authority_credit_verified=False,
+                  sha256={p.name: digest(p) for p in sorted(dest.iterdir())})
+    with (dest / "rotation-evidence.json").open("x", encoding="utf8") as out:
+        json.dump(result, out, indent=2)
+
+
 def check_scaling(row):
     require(row["controlled_stat_fixture"] is True and row["repeat_blocked"] is True
             and row["intelligence"] == 16_000_000 and row["selected_fraction"] == .25
@@ -430,10 +509,11 @@ def main():
     parser.add_argument("--retain-client-input", action="store_true",
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
     parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
+    parser.add_argument("--rotation", action="store_true", help="Earn Expert following the stopped practice world.")
     parser.add_argument("--scaling", action="store_true",
                         help="Controlled high-stat fixture after the original three dedicated checks, never a campaign.")
     args = parser.parse_args()
-    require(not args.scaling or not (args.practice or args.retain_client_input), "Keep controlled stats isolated")
+    require(not args.scaling or not (args.rotation or args.practice or args.retain_client_input), "Keep controlled stats isolated")
     expected = args.source
     check_tree(expected)
     run = str(uuid.uuid4())
@@ -442,7 +522,7 @@ def main():
     require(not world.exists(), "Dedicated world already exists")
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
-    phases = ("first", "reopen", "eye") + (("practice",) if args.practice else ())
+    phases = ("first", "reopen", "eye") + (("practice","rotation") if args.rotation else ("practice",) if args.practice else ())
     if args.scaling:
         phases += ("scaling", "scaled-reopen")
     for phase in phases:
@@ -463,7 +543,7 @@ def main():
                 stderr=sp.STDOUT,
             )
         require(result.returncode == 0, "Native process failed during " + phase)
-        if phase in ("scaling", "scaled-reopen"):
+        if phase in ("rotation", "scaling", "scaled-reopen"):
             verify_clean_shutdown((dest / (phase + ".log")).read_text(encoding="utf8", errors="replace"))
         record = phase + ".json"
         capture(world / record, dest / record)
@@ -498,6 +578,8 @@ def main():
             verify(dest, expected, run)
         elif phase == "practice":
             verify_practice(dest, expected, run)
+        elif phase == "rotation":
+            verify_rotation(dest,expected,run)
         elif phase == "scaled-reopen":
             verify_scaling(dest, expected, run)
 

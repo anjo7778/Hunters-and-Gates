@@ -85,6 +85,21 @@ class ClientReceipts(unittest.TestCase):
             with self.subTest(field=key,value=value),self.assertRaises(ValueError):
                 verify(dict(draw, **{key:value}))
 
+    def test_rotation_requires_three_distinct_earned_combinations(self):
+        hits=[dict(age=t,cast=fresh(),target=fresh(),event=fresh() if i%3 else "",
+                   root="gaster_blaster" if i%3==1 else "bone_barrage",
+                   tier="EXPERT" if i==8 else "ADVANCED",paid=40,mana_before=100,mana_after=60,loss=22)
+              for i,t in enumerate([100,147,190,800,843,885,1500,1544,1588])]
+        row=dict(rotation=hits,age=1588)
+        association.rotation_contacts(row,[])
+        for i,k,v in [(0,"event",fresh()),(2,"tier","EXPERT"),(4,"root","bone_barrage"),(1,"age",181),
+                      (3,"age",790),(2,"target",hits[0]["target"]),(5,"event",hits[2]["event"]),
+                      (7,"cast",hits[1]["cast"]),(8,"loss",0),(8,"paid",0)]:
+            old,hits[i][k]=hits[i][k],v
+            with self.subTest(index=i,key=k),self.assertRaises(ValueError):
+                association.rotation_contacts(row,[])
+            hits[i][k]=old
+
     def test_paid_practice(self):
         ticks = [139, 382, 625, 1237, 1480, 1723, 2335, 2578]
         prior, original = fresh(), fresh()

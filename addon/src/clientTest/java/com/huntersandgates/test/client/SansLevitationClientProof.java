@@ -43,6 +43,11 @@ public final class SansLevitationClientProof {
     private SansNativeClientInput input;private NativeCastCommits.Subscription subscription;
     private Step current;private long stepStarted;private final long started=System.nanoTime();
     private int ticks,frames,pressAt;private boolean finished,inTick,opening;
+    private record NativeInterval(int nativeTick,int playerTick,long elapsedNanos){}
+    private final Queue<NativeInterval> nativeIntervals=new ConcurrentLinkedQueue<>();
+    private ServerPlayer cadenceBody;
+    private long lastNativePost;
+    private int stableNativeTicks,intervalCount;
     private record TapFrame(int clientTick,int renderFrame,long preToPostNanos,long postToPostNanos){}
     private final Deque<TapFrame> tapFrames=new ArrayDeque<>();
     private long actualFrameStarted,lastFramePost;private boolean watchTapFrames;
@@ -350,7 +355,12 @@ public final class SansLevitationClientProof {
         waitFor("actual original client owner and ready nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&controls()!=null&&mc.screen==null);
         action("retain actual first controls nonce",()->{opening=false;firstNonce=controls().session();evidence.put("first_nonce",firstNonce);});
         server("original ground resources and learned utility",p->{
-            var b=sample(p);if(!p.onGround()||p.tickCount<80||b.mana()!=b.maximum()||b.sources()!=0)return false;physics(b);
+            // First join can hold the integrated server for several client ticks
+            // even during steady rendering. Observe a full ten seconds of native
+            // player ticks and eight consecutive paced intervals before input.
+            // Once pressed, every stall remains part of the original measurement.
+            if(!p.onGround()||p.tickCount<200||cadenceBody!=p||stableNativeTicks<8)return false;
+            var b=sample(p);if(b.mana()!=b.maximum()||b.sources()!=0)return false;physics(b);
             var ability=PowerCatalog.get().abilities().get("sans_soul_levitation");
             require(b.utility().equals("LEVITATION")&&HunterSkills.hasLearned(p,ability.name())&&com.huntersandgates.platform.PowerEvolution.canUse(p,ability),"Original saved learned available utility required; no fixture grant");
             initial=b;groundY=p.getY();observeSerialization=true;evidence.put("initial",b);evidence.put("ground_y",groundY);
@@ -419,7 +429,17 @@ public final class SansLevitationClientProof {
         action("verify new original controls epoch and finish",()->{require(!controls().session().equals(firstNonce),"Native reconnect must rotate original controls nonce");evidence.put("reopened_nonce",controls().session());opening=false;input.close();report("passed",null);finished=true;mc.stop();});
     }
     private void nativeTick(ServerTickEvent.Post event){
-        if(finished||!watching)return;var p=event.getServer().getPlayerList().getPlayer(owner);if(p==null)return;
+        if(finished)return;
+        var p=event.getServer().getPlayerList().getPlayer(owner);
+        long now=System.nanoTime();
+        if(p==null||p!=cadenceBody){
+            cadenceBody=p;lastNativePost=now;stableNativeTicks=0;
+        }else{
+            long elapsed=now-lastNativePost;lastNativePost=now;
+            stableNativeTicks=elapsed>=25_000_000L&&elapsed<=80_000_000L?stableNativeTicks+1:0;
+            if(intervalCount++<2048)nativeIntervals.add(new NativeInterval(event.getServer().getTickCount(),p.tickCount,elapsed));
+        }
+        if(p==null||!watching)return;
         try{require(nativeBodies.size()<512,"Bounded actual native utility observations required");nativeBodies.add(sample(p));
             for(var paid:p.serverLevel().getEntitiesOfClass(RangedFlightController.class,p.getBoundingBox().inflate(8),e->!e.isRemoved()))
                 for(var debit:paid.continuingDebits())if(debitEvents.add(debit.event())){
@@ -467,6 +487,7 @@ public final class SansLevitationClientProof {
             r.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
             r.put("reopened_native_serializations",List.copyOf(reopenedSerializations));r.put("reopened_native_class_serializations",List.copyOf(reopenedClassSerializations));
             r.put("original_native_save_load_boundaries",List.copyOf(originalSaveLoad));
+            r.put("integrated_server_intervals",List.copyOf(nativeIntervals));
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
             r.put("actual_original_utility_intents",List.copyOf(utilityIntents));r.put("actual_original_utility_feedback",List.copyOf(utilityFeedback));r.put("actual_original_utility_messages",List.copyOf(utilityMessages));r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null){r.put("failure",failure.toString());
                 r.put("failure_actual_client_context",Map.of("screen",mc.screen==null?"none":mc.screen.getClass().getName(),"screen_title",mc.screen==null?"none":mc.screen.getTitle().getString(),

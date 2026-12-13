@@ -57,7 +57,8 @@ public final class PowerPolicySavedData extends SavedData {
         if (row == null || !healthy() || !key.receipt().equals(judgmentReceipt(holder))) return;
         var history = row.getCompound("judgment_history");
         var entries = history.getCompound(key.kind());
-        if (entries.size() >= 64 || entries.contains(key.source().toString())) return;
+        int limit = com.huntersandgates.families.sans.ranged.JudgmentDevelopment.historyLimit(key.kind());
+        if (entries.size() >= limit || entries.contains(key.source().toString())) return;
         entries.putUUID(key.source().toString(),key.receipt());
         history.put(key.kind(),entries);
         row.put("judgment_history",history);

@@ -2480,15 +2480,107 @@ public final class NativeSansRangedJourneyServer {
             }
             learned=state(p).Plist;finish();
         }
+        private final List<String> additionalStarters=List.of("bone_barrage","sans_soul_grip","shortcut");
+        private int starterIndex=-1,starterAt,starterPaid;
+        private final Map<Integer,net.minecraft.world.item.ItemStack> originalInventory=new LinkedHashMap<>();
+        private void selectEmptySlot(ServerPlayer p) {
+            var inventory=p.getInventory();int empty=-1;
+            for(int slot=0;slot<inventory.getContainerSize();slot++){
+                var stack=inventory.getItem(slot);
+                if(!stack.isEmpty())originalInventory.put(slot,stack.copy());
+                else if(slot<9&&empty<0)empty=slot;
+            }
+            check(empty>=0,"Unarmed trial requires an actual free hotbar slot");
+            p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
+            check(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty(),"Select empty slot without deleting the starter rewards");
+            report.put("unarmed_slot",empty);
+            report.put("original_inventory",originalInventory.values().stream()
+                    .map(stack->net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()).toList());
+        }
+        private net.minecraft.world.phys.Vec3 starterOrigin;
+        private boolean starterEffective;
+        private boolean additionalCombat(ServerPlayer p) {
+            // Each cast waits for the preceding source to retire. Never refill the
+            // player, change attributes, edit a cooldown, or award a skill here.
+            if(starterIndex==additionalStarters.size()){
+                if(FamilyConstructs.count(p)!=0||RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()!=0)return false;
+                var first=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow()
+                        .families().get("sans").evidence().get("judgment_contact");
+                report.put("useful_starter_outcomes",first.outcomes());
+                check(first.outcomes()==4 && first.encounters().size()==1 && first.targets().size()==4,
+                        "Four distinct credited starter contacts in one encounter cannot complete mastery");
+                originalInventory.forEach((slot,stack)->check(net.minecraft.world.item.ItemStack.matches(stack,p.getInventory().getItem(slot)),
+                        "Original Association reward must remain in its slot"));
+                report.put("original_inventory_preserved",true);
+                report.put("starter_cleanup",true);
+                return true;
+            }
+            String id=additionalStarters.get(starterIndex);
+            if(starterAt==0){
+                if(ticks-requestedAt<25||FamilyConstructs.count(p)!=0||HunterMana.current(p)<HunterMana.maximum(p)*.5)return false;
+                check(p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty(),"Unarmed starter required");
+                p.setXRot(0);p.setYRot(0);player.acknowledge();
+                target=new Zombie(EntityType.ZOMBIE,server.overworld());
+                target.setPos(p.getX(),ARENA_FEET,p.getZ()+11);
+                check(server.overworld().addFreshEntity(target),"Fresh original hostile required");
+                target.setTarget(p);originalHealth=target.getHealth();starterAt=ticks;
+                starterPaid=0;starterEffective=false;starterOrigin=p.position();
+                report.put("starter_attempt",id);
+                return false;
+            }
+            int age=ticks-starterAt;
+            if(age==3){
+                beforeMana=HunterMana.current(p);
+                var ability=PowerCatalog.get().abilities().get(id);
+                castWatch=NativeCastCommits.observe(p,80,r->{
+                    check(r.ability()==ability&&r.actorId().equals(owner)&&r.paidAmount()>0&&!r.borrowed()
+                            &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&starterPaid==0,"One real starter debit "+id);
+                    starterPaid=r.paidAmount();
+                    check(beforeMana-HunterMana.current(p)==starterPaid&&AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0,
+                            "Exact native mana and cooldown required for "+id);
+                    report.put(id+"_paid",starterPaid);
+                }).orElseThrow();
+                HunterAbilityRegistry.cast(p,ability.name());
+                return false;
+            }
+            if(age<4)return false;
+            check(age<70,"Beginner effect missing for "+id);
+            if(starterPaid==0)return false;
+            if(id.equals("bone_barrage")&&target.getHealth()<originalHealth){
+                var marks=PowerPolicyServer.judgmentHistory(p).getCompound("karma");
+                starterEffective=marks.hasUUID(target.getUUID().toString());
+                report.put("starter_bone_damage",originalHealth-target.getHealth());
+            }
+            if(id.equals("sans_soul_grip")){
+                for(var controller:p.serverLevel().getEntitiesOfClass(RangedGravityController.class,p.getBoundingBox().inflate(6),c->c.ownedBy(p)))
+                    for(var effect:controller.observations())
+                        if(effect.id().equals(target.getUUID())&&effect.impulses()>0&&effect.actualDirectionalMotionObserved()){
+                            starterEffective=true;report.put("starter_blue_impulses",effect.impulses());
+                        }
+            }
+            if(id.equals("shortcut")&&p.position().distanceToSqr(starterOrigin)>=4){
+                starterEffective=true;report.put("starter_shortcut_distance",p.position().distanceTo(starterOrigin));
+            }
+            if(!starterEffective)return false;
+            castWatch.close();target.discard();starterIndex++;starterAt=0;requestedAt=ticks;
+            return false;
+        }
         boolean associationCombat(ServerPlayer p){
+            if(starterIndex>=0)return additionalCombat(p);
             if(player.controls==null||player.controls.status()!=MonarchControlStatePacket.Status.READY)return false;
             if(target==null){
+                selectEmptySlot(p);
                 check(JudgmentControl.select(p,JudgmentControl.Mode.AUTOMATIC)==1,"Restore automatic paid selection");
                 p.teleportTo(.5,ARENA_FEET,.5);p.setXRot(0);p.setYRot(0);player.acknowledge();
                 target=new Zombie(EntityType.ZOMBIE,server.overworld());
                 target.setPos(.5,ARENA_FEET,11.5);
                 check(server.overworld().addFreshEntity(target),"An original hostile must join");
                 target.setTarget(p);originalHealth=target.getHealth();requestedAt=ticks;
+                var untouched=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow();
+                com.huntersandgates.progression.PowerMasteryEvents.control(p,target,"sans_soul_grip",true);
+                check(untouched.equals(com.huntersandgates.progression.PowerProgression.get(p).orElseThrow()),
+                        "A copied control event without a real controller must give no mastery");
+                report.put("copied_control_rejected",true);
                 report.put("native_start_mana",HunterMana.current(p));
                 report.put("native_start_maximum",HunterMana.maximum(p));
                 report.put("native_start_level",state(p).Level);
@@ -2517,7 +2609,7 @@ public final class NativeSansRangedJourneyServer {
                     "Positive Karma must be confirmed against the same actual hostile");
             report.put("native_hit_loss",originalHealth-target.getHealth());
             report.put("starter_mastery_outcomes",progress.outcomes());
-            castWatch.close();target.discard();return true;
+            castWatch.close();target.discard();starterIndex=0;requestedAt=ticks;return false;
         }
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();

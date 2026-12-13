@@ -2064,3 +2064,6 @@ The first native Association process on 683494f gained its own provisional regis
 
 
 Retain 10624e4 Association failure 16656521905. The original owner passed death and reopen and deliberately selected Automatic, then the journey incorrectly demanded Concealed on later combat ticks. Assert both modes and continued privacy. Preserve separate original renderer gates and require an additional same-source receipt and paid client proof. Keep nearby observations distinct from voluntary disclosure. Shared pilot owners and full advancement remain independent requirements.
+
+
+Preserve 72b1748 failure 16657576099. Original native playerdata has the Ranger starter pack selected in slot zero and Hunter ID in slot one. Select a real empty slot through the native listener and require all original items to survive. Verify separate Bone, gravity and Shortcut payments and effects after Gaster. Reject copied control, reserve progress for distinct encounters and retain enough genuine receipts for the configured post-Divine ceiling. Paid finishing blows count independently of existing full Karma marks. Original optional proofs and shared pilot requirements remain.

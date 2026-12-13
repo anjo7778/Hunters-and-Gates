@@ -42,13 +42,37 @@ public final class JudgmentDevelopment {
                 && !target.getPersistentData().contains("huntersgates_summoner")
                 && !RangedJobTrial.isTrialEntity(target) && !net.solocraft.api.HunterMana.isFree(p);
     }
+    // Existing shared overloads accept a String source for older profiles.
+    // A caller replaying those observations cannot stand in for a paid producer.
+    private static boolean producer(MasteryEvidence.Kind kind) {
+        var caller=CALLER.walk(frames->frames.map(StackWalker.StackFrame::getDeclaringClass)
+                .dropWhile(c->c==JudgmentDevelopment.class||c==com.huntersandgates.progression.PowerMasteryEvents.class)
+                .findFirst().orElse(null));
+        return switch(kind){
+            case DODGE -> caller==RangedShortcutController.class;
+            case TELEPORT -> caller==com.huntersandgates.platform.PowerTargets.class;
+            case CONTROL -> caller==RangedGravityController.class || caller==FamilyExecution.class;
+            default -> caller==FamilyExecution.class;
+        };
+    }
+    // After the outcome threshold reserve evidence space for missing opponents
+    // and encounters. A single long Gate must not fill the 64-event record.
+    static boolean advances(MasteryChallenge goal,com.huntersandgates.progression.ChallengeProgress progress,MasteryEvidence event) {
+        return progress==null || progress.outcomes()<goal.outcomes()
+                || progress.targets().size()<goal.distinctTargets() && !progress.targets().contains(event.targetId())
+                || progress.encounters().size()<goal.distinctEncounters() && !progress.encounters().contains(event.encounterId());
+    }
     public static boolean observe(ServerPlayer p,LivingEntity target,MasteryEvidence event) {
         if (CALLER.getCallerClass()!=com.huntersandgates.progression.PowerMasteryEvents.class
                 || !JudgmentAwakening.awakened(p) || !real(p,target) || !event.hostile() || event.training()
                 || event.temporary() || !event.targetId().equals(target.getUUID())
                 || event.tick()!=p.server.overworld().getGameTime() || !USEFUL.contains(event.kind())
-                || RangedLegacyRoutes.route(event.abilityId()).isEmpty()) return false;
+                || RangedLegacyRoutes.route(event.abilityId()).isEmpty() || !producer(event.kind())) return false;
         var before=PowerProgression.earned(p,"sans");
+        if(before.ordinal()>=NATURAL.size())return true;
+        var goal=NATURAL.get(before.ordinal());
+        var progress=PowerProgression.get(p).orElseThrow().families().get("sans").evidence().get(goal.id());
+        if(!advances(goal,progress,event))return true;
         if(PowerProgression.observe(p,"sans",NATURAL,event)){
             var after=PowerProgression.earned(p,"sans");
             if(after.ordinal()==before.ordinal()+1){
@@ -71,11 +95,13 @@ public final class JudgmentDevelopment {
             owner=null;return true;
         }
     }
-    static void contact(ServerPlayer p,LivingEntity target,FamilyExecution.PaidDamage hit) {
+    static void contact(ServerPlayer p,LivingEntity target,FamilyExecution.PaidDamage hit,boolean gainedKarma) {
         if(!JudgmentAwakening.awakened(p)||!real(p,target)||!hit.current()||hit.originalTarget()!=target
                 ||hit.actor()!=p||!hit.karmaHostileBeforeDamage())return;
         UUID id=target.getUUID();
-        PowerPolicyServer.judgmentWitness(p,new Witness(p,"karma",id));
+        if(gainedKarma)PowerPolicyServer.judgmentWitness(p,new Witness(p,"karma",id));
+        // A paid lethal contact can finish a boss with an already full mark meter.
+        // Its victory is distinct from a new mark and deduplicated by the original body.
         if(target.isDeadOrDying() && target.getHealth()<=0 && target.getKillCredit()==p
                 && Float.isFinite(target.getMaxHealth()) && target.getMaxHealth()>=100)
             PowerPolicyServer.judgmentWitness(p,new Witness(p,target.getMaxHealth()>=500?"apex":"elite",id));
@@ -89,9 +115,19 @@ public final class JudgmentDevelopment {
                 || (rank<4 && !red) || rank<1 || rank>7 || net.solocraft.api.HunterMana.isFree(p))return;
         PowerPolicyServer.judgmentWitness(p,new Witness(p,"gates",gate));
     }
+    // At the largest permitted ceiling the square-root curve needs 192
+    // extra units, or 210 lifetime Gates and 70 apex victories in total.
+    // Store only the distinct receipts that can still influence an award.
+    public static int historyLimit(String kind) {
+        return switch(kind){
+            case "gates" -> 210;
+            case "apex" -> 70;
+            default -> 64;
+        };
+    }
     private static int count(CompoundTag history,String kind,UUID receipt) {
         var rows=history.getCompound(kind);
-        if(rows.size()>64)return 0;
+        if(rows.size()>historyLimit(kind))return 0;
         int total=0;
         for(String key:rows.getAllKeys())if(rows.hasUUID(key)&&receipt.equals(rows.getUUID(key)))total++;
         return total;

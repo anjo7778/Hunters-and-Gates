@@ -92,14 +92,14 @@ public final class RangedCombatRuntime {
         var source=runtime.hall();var pulse=source==null?null:source.paidHall(owner);
         if(pulse==null||!pulse.covers(target,target.getX(),target.getY(),target.getZ())){
             double gain=runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
-            if(gain>0)JudgmentDevelopment.contact(owner,target,fact);
+            JudgmentDevelopment.contact(owner,target,fact,gain>0);
             return;
         }
         // Never substitute effective damage for actual health lost. Original
         // hit evidence, event uniqueness, decay and shared ceilings stay intact.
-        if(runtime.karma.recordHallContact(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),
-                owner.server.getTickCount(),pulse,RangedSovereignResistance.active(target))>0)
-            JudgmentDevelopment.contact(owner,target,fact);
+        double gain=runtime.karma.recordHallContact(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),
+                owner.server.getTickCount(),pulse,RangedSovereignResistance.active(target));
+        JudgmentDevelopment.contact(owner,target,fact,gain>0);
     }
     public static boolean acceptsHostileKarmaTarget(ServerPlayer owner,net.minecraft.world.entity.LivingEntity attacker){
         return acceptsPaidKarmaTarget(owner,attacker)&&RangedHostility.allowed(owner,attacker,false);

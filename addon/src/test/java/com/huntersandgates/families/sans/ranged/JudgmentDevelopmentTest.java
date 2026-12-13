@@ -28,6 +28,13 @@ class JudgmentDevelopmentTest {
         assertEquals(48,JudgmentDevelopment.beyond(18,6,64));
         assertEquals(52,JudgmentDevelopment.beyond(64,64,52));
         assertTrue(JudgmentDevelopment.beyond(64,64,72)<72);
+        int gates=JudgmentDevelopment.historyLimit("gates"),apex=JudgmentDevelopment.historyLimit("apex");
+        assertEquals(71,JudgmentDevelopment.beyond(gates-1,apex,72));
+        assertEquals(71,JudgmentDevelopment.beyond(gates,apex-1,72));
+        for(int cap=48;cap<=72;cap++)
+            assertEquals(cap,JudgmentDevelopment.beyond(gates,apex,cap));
+        assertEquals(72,JudgmentDevelopment.beyond(gates,apex,1000));
+        assertEquals(48,JudgmentDevelopment.beyond(gates,apex,1));
     }
     @Test void distinctUsefulOutcomesOnly(){
         var p=FamilyProgress.BEGINNER;
@@ -42,6 +49,21 @@ class JudgmentDevelopmentTest {
                 "gaster_blaster",MasteryEvidence.Kind.BEAM,60,4,true,false,false)));
         for(int i=0;i<3;i++)assertSame(p,p.observe(challenges,new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),
                 UUID.randomUUID(),"gaster_blaster",MasteryEvidence.Kind.BEAM,80,4,i!=0,i==1,i==2)));
+        var crowded=FamilyProgress.BEGINNER;
+        var gate=UUID.randomUUID();
+        var goal=challenges.getFirst();
+        for(int i=0;i<80;i++){
+            var shot=new MasteryEvidence(UUID.randomUUID(),gate,UUID.randomUUID(),"gaster_blaster",
+                    MasteryEvidence.Kind.BEAM,20L*i,4,true,false,false);
+            if(JudgmentDevelopment.advances(goal,crowded.evidence().get(goal.id()),shot))
+                crowded=crowded.observe(challenges,shot);
+        }
+        assertEquals(PowerMastery.BEGINNER,crowded.earned());
+        assertEquals(4,crowded.evidence().get(goal.id()).outcomes());
+        var nextGate=new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),"gaster_blaster",
+                MasteryEvidence.Kind.BEAM,1600,4,true,false,false);
+        assertTrue(JudgmentDevelopment.advances(goal,crowded.evidence().get(goal.id()),nextGate));
+        assertEquals(PowerMastery.INTERMEDIATE,crowded.observe(challenges,nextGate).earned());
         long tick=100;
         for(int i=1;i<=5;i++){
             var next=challenges.get(i-1);

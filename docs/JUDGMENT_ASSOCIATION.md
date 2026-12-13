@@ -48,7 +48,9 @@ for the later stages. The following provisional thresholds are cumulative.
 Count distinct career-confirmed red or rank 4+ Gates. A paid lethal strike against an active hostile
 with at least 100 maximum health counts once. Apex requires 500. Capacity beyond Divine grows
 with diminishing returns within `huntersgates.judgment.maxCapacity` (default 56, supported 48–72).
-This setting does not cap player level. Balance and full earned progression require live verification.
+At the largest ceiling, reaching 72 points requires 210 distinct difficult Gate clears
+and 70 distinct apex victories in addition to earning Divine. These are the limits
+for retaining those two sets of evidence. This setting does not cap player level. Balance and full earned progression require live verification.
 
 The optional profile uses `-Dhuntersgates.judgment.legacyTrials=true`. Keep its original trials,
 bosses, journals, qualification records, CI journey and failure artifacts. The optional dispatch input

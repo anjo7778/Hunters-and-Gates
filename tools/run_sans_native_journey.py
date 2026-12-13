@@ -338,8 +338,14 @@ def verify_association(output,host):
         require(row['qualification_scenario']=='association' and not row['controlled_mastery_fixture'] and row['receipt']==rows[0]['receipt'] and str(uuid.UUID(row['receipt']))==row['receipt'],'Receipt changed or controlled character')
         require(row['npc_rejected'] and row['rank']==1 and row['quest_points']==0 and not row['quest_finished'] and row['starter_count']==5 and row['native_actual_player_ticks']>=2,'Wrong starter capabilities or fabricated qualification')
         require(row['concealment_confirmed'] is True,'Original concealed mode required before combat')
+    final=rows[-1]
+    require(0<=final['unarmed_slot']<9 and final['original_inventory_preserved'] is True,'Must preserve original inventory when selecting an empty hand')
+    require(final['useful_starter_outcomes']==4 and final['copied_control_rejected'] is True and final['starter_cleanup'] is True,'Untrusted control evidence or surviving starter source')
+    require(all(final[name+'_paid']>0 for name in ('bone_barrage','sans_soul_grip','shortcut'))
+            and final['starter_bone_damage']>0 and final['starter_blue_impulses']>0 and final['starter_shortcut_distance']>=2,
+            'All additional unarmed starter payments and actual effects required')
     require(rows[-1]['automatic_confirmed'] is True,'Paid attack must run under deliberately selected Automatic with private identity')
-    return dict(status='passed',source=host['source'],run=host['run'],scenario='association',distinct_native_processes=3,scope='Fresh native evaluator, real policy and identity, five learned roots, quest isolation, death and disk custody. Combat and higher achievements have separate checks.')
+    return dict(status='passed',source=host['source'],run=host['run'],scenario='association',distinct_native_processes=3,scope='Fresh native evaluator, real policy and identity, five learned roots, quest isolation, death and disk custody. Paid unarmed beginner attacks, gravity and Shortcut. Evasion and higher achievements have separate checks.')
 
 def verify_results(output,host):
     if host.get('scenario')=='association':return verify_association(output,host)

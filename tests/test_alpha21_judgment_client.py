@@ -35,6 +35,14 @@ class ClientReceipts(unittest.TestCase):
         case = dict(controller=fresh(), root=root, owner=fresh(), receipt=fresh(), dismissed=True,
                     original_amounts=[2624]*2, applied_amounts=[2000]*2, start_tick=100, paid=500,
                     deploy_mana=2500, debits=[debit,upkeep], contacts=[one,two])
+        case.update(stop_tick=126,projected=dict(tick=101,target=one["target"],damage=2624),
+                    deployment_hud=dict(owner=case["owner"],session=fresh(),tick=105,maximum=2500,
+                                        firing="VOLLEY",type="STANDARD",quantity=2,occupied=2,limit=2))
+        for k,field,value in [("projected","damage",2048),("projected","target",two["target"]),
+                              ("deployment_hud","owner",fresh()),("deployment_hud","tick",100),
+                              ("deployment_hud","quantity",1),("deployment_hud","maximum",2400)]:
+            with self.assertRaises(ValueError):
+                association.verify_paid_cycles({**case,k:{**case[k],field:value}})
         association.verify_paid_cycles(case)
         for change in [dict(debits=[debit]), dict(debits=[dict(debit,paid=0),upkeep]),
                        dict(original_amounts=[2624,2048]), dict(dismissed=False),

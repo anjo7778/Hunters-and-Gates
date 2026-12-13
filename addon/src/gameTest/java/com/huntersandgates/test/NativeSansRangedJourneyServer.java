@@ -129,6 +129,7 @@ public final class NativeSansRangedJourneyServer {
     static final class Player implements AutoCloseable {
         ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;int playerTicksAtJoin;
         MonarchControlStatePacket.State controls;
+        RangedHudSnapshot lastRangedHud;
         UUID settingsOpened;boolean legacyMenuObserved;
         final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
@@ -158,6 +159,7 @@ public final class NativeSansRangedJourneyServer {
             while((next=channel.readOutbound())!=null){
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket message){var text=message.content().getString();feedback.addLast(text.substring(0,Math.min(512,text.length())));while(feedback.size()>16)feedback.removeFirst();}
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchControlStatePacket.State s)controls=s;
+                if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof RangedHudPacket observed)lastRangedHud=observed.snapshot();
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchSettingsOpenPacket opened)settingsOpened=opened.session();
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof com.huntersandgates.families.sans.SansMenuNetwork.State)legacyMenuObserved=true;
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));

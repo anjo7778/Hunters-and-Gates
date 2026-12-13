@@ -693,6 +693,24 @@ public final class JudgmentRegistrationServer {
         }
         require(deployment.persistent()&&deployment.fundedActive()&&deployment.leaseValid()&&FamilyConstructs.count(p)==1,
                 "Live paid custody until dismissal");
+        if(contacts.isEmpty()){
+            var forecast=deployment.committedDamage();
+            if(!forecast.isEmpty()){
+                require(forecast.size()==1&&forecast.getOrDefault(target.getUUID(),0d)==2624d,
+                        "Only the two scheduled pulses for the current native victim count toward projected loss");
+                report.putIfAbsent("projected",Map.of("tick",tick,"target",target.getStringUUID(),"damage",forecast.get(target.getUUID())));
+            }
+        }
+        var hud=body.lastRangedHud;
+        if(hud!=null&&hud.nativeTick()>startTick&&hud.actualQuantity()>0){
+            require(hud.available()&&hud.owner().equals(p.getUUID())&&hud.session().equals(body.controls.session())
+                    &&hud.nativeMaximum()==HunterMana.maximum(p)&&hud.actualFiring().equals("VOLLEY")
+                    &&hud.actualType().equals("STANDARD")&&hud.actualQuantity()==2&&hud.blasters()==2
+                    &&hud.blasterLimit()==2,"Actual paid HUD packet must reflect this owner's current capacity and native maximum");
+            report.putIfAbsent("deployment_hud",Map.of("tick",hud.nativeTick(),"owner",hud.owner(),"session",hud.session(),
+                    "firing",hud.actualFiring(),"type",hud.actualType(),"quantity",hud.actualQuantity(),
+                    "occupied",hud.blasters(),"limit",hud.blasterLimit(),"maximum",hud.nativeMaximum()));
+        }
         var debits=deployment.continuingDebits();
         report.put("debits",debits.stream().map(d->Map.of("event",d.event(),"tick",d.nativeTick(),"paid",d.paidMana(),
                 "before",d.beforeMana(),"after",d.afterMana(),"volley",d.damaging())).toList());
@@ -721,7 +739,9 @@ public final class JudgmentRegistrationServer {
         report.put("contacts",contacts.stream().map(h->Map.of("event",h.event(),"tick",h.nativeServerTick(),
                 "target",h.originalTarget().getUUID(),"loss",h.actualHealthAndAbsorptionLost(),
                 "funding",h.continuingDebit().map(FamilyExecution.GasterDebit::event).orElse(h.nativeInvocation()))).toList());
+        require(report.containsKey("projected")&&report.containsKey("deployment_hud"),"Original plan and HUD visible before release");
         stopTick=tick;
+        report.put("stop_tick",tick);
         groupKey(p,21,5,MonarchInputArbiter.Kind.DISMISS_ALL);
         groupKey(p,21,5,MonarchInputArbiter.Kind.DISMISS_ALL);
         return false;

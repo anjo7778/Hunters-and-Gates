@@ -354,6 +354,15 @@ def verify_paid_cycles(row):
             require(previous-upkeep>=20,"maintenance cadence")
             upkeep = previous
     hits = row["contacts"]
+    projection,hud=row["projected"],row["deployment_hud"]
+    require(len(hits)==2 and projection["target"]==hits[0]["target"]
+            and row["start_tick"]<=projection["tick"]<hits[0]["tick"] and projection["damage"]==2624,
+            "original forecast matches the paid initial victim")
+    unique(hud["session"])
+    require(row["start_tick"]<hud["tick"]<=row["stop_tick"] and hud["owner"]==row["owner"]
+            and hud["firing"]=="VOLLEY" and hud["type"]=="STANDARD"
+            and hud["quantity"]==hud["occupied"]==hud["limit"]==2
+            and cash(hud["maximum"]) and hud["maximum"]>=row["deploy_mana"],"live owner HUD")
     require(upkeep>row["start_tick"] and len(hits)==2 and len(funding)>=2
             and [hit["funding"] for hit in hits]==list(funding)[:2],"distinct entry and first renewed exposure")
     previous = 0

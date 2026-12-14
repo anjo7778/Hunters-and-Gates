@@ -1,0 +1,39 @@
+name: Alpha 2.1 Native power comparison sampling and Alpha controls
+on:
+  push:
+    branches: [ci/alpha21-bracket-samples-20261214]
+permissions:
+  contents: read
+jobs:
+  regions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check stopped raid credits, player, region, backup, byte identity and symlink controls
+        env:
+          PYTHONPATH: tests
+        run: |
+          python -B -S - <<'PY'
+          import sys,unittest
+          modules = 'tests.test_alpha21_save_preflight tests.test_world_backup tests.test_native_parking_commission tests.test_native_parking_reopen tests.test_alpha21_judgment_client tests.test_alpha21_gate_returns tests.test_alpha2_shared_monarch'.split()
+          import pathlib
+          all_alpha = sorted('tests.'+p.stem for p in pathlib.Path('tests').glob('test_alpha2*.py'))
+          modules = sorted(set(modules+all_alpha))
+          tests = unittest.defaultTestLoader.loadTestsFromNames(modules)
+          counts = {m:unittest.defaultTestLoader.loadTestsFromName(m).countTestCases() for m in modules}
+          print(counts)
+          assert sum(counts[k] for k in all_alpha)>=160 and counts['tests.test_alpha21_stage_banks']>=5 and counts['tests.test_alpha2_god_walking']>=14
+          assert counts["tests.test_alpha21_save_preflight"]>=48 and counts["tests.test_alpha2_shared_monarch"]>=13 and counts["tests.test_alpha21_gate_returns"]>=3
+          r = unittest.TextTestRunner(verbosity=2).run(tests)
+          sys.exit(0 if r.testsRun == sum(counts.values()) and r.testsRun >= 197 and r.wasSuccessful() and not r.skipped else 1)
+          PY

@@ -184,6 +184,25 @@ public final class GodWalkingProbe {
         floor.liquids.add(new Box(-1,1,-1,1,3,-.301));
         need(spaceGroup(start,aim,threats,BODY,.6,floor,ALL)==null,"revalidate blocked swept retreat");
     }
+    static void withdrawal(){
+        need(attackCue("attack")&&attackCue("attack_2")&&attackCue("attack3")
+                &&!attackCue("idle")&&!attackCue(null)&&!attackCue("pre_attack"),"public attack cues only");
+        Point a=new Point(0,1,0),guard=new Point(5.108886,1,0);
+        var floor=new World().floor();
+        var moved=withdraw(a,guard,List.of(guard),BODY,.6,floor,ALL);
+        need(moved!=null&&moved.horizontalDistance(guard)>5.34&&moved.horizontalDistance(a)<=.240001,
+                "gain real clearance from observed fatal range, ordinary step only");
+        need(withdraw(a,guard,List.of(),BODY,.6,floor,ALL)==null,"no invisible guard");
+        need(withdraw(a,guard,List.of(guard),BODY,.6,new World(),ALL)==null,"no guessed floor");
+        need(withdraw(a,guard,List.of(guard),BODY,.6,floor,p->p.x()>=0&&p.z()==0)==null,"respect route limits");
+        Point left=new Point(-2,1,0),upper=new Point(0,1,2),lower=new Point(0,1,-2);
+        need(withdraw(a,guard,List.of(guard,left,upper,lower),BODY,.6,floor,ALL)==null,"no retreat through other guards");
+        var far=new Point(7.5,1,0);
+        need(withdraw(a,far,List.of(far),BODY,.6,floor,ALL)==null,"resume travel at margin");
+        floor.entities.add(new Box(-1,1,-1,-.301,3,1));
+        var next=withdraw(a,guard,List.of(guard),BODY,.6,floor,ALL);
+        need(next==null||next.x()>=-.001,"blocked retreat cannot enter a body");
+    }
     static void passage(){
         Point start=new Point(0,1,0),enemy=new Point(5,1,0),aim=new Point(16,1,0);
         var world=new World().floor();
@@ -268,7 +287,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "withdrawal"->withdrawal();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -334,6 +353,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_each_input_rechecks_current_entities_and_liquids(self): self.control("changed_terrain")
     def test_visible_distant_burst_respects_crowds_and_floor(self): self.control("burst")
     def test_spacing_in_overlapping_guard_reach(self): self.control("group")
+    def test_withdraw_on_visible_swing_only(self): self.control("withdrawal")
     def test_supported_guard_pass(self): self.control("passage")
     def test_supported_flank_retains_input_and_floor_limits(self): self.control("flank")
     def test_finite_original_limits_and_immutable_path(self): self.control("bounds")

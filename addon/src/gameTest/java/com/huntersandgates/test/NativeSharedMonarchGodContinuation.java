@@ -541,6 +541,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         net.minecraft.world.entity.Mob threat=null;
         double nearest=18*18;
         var close=new ArrayList<Walking.Point>();
+        DungeonMobEntity warning=null;
+        double warningRange=64;
         for(var mob:dungeon.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(18))){
             if(!mob.isAlive()||mob.isRemoved()||mob.isNoAi()||mob.noPhysics||mob.getTarget()!=p
                     ||BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).equals(BOSS)
@@ -548,7 +550,31 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                     ||!PowerCombat.hasLoadedLineOfSight(p,mob))continue;
             double distance=p.distanceToSqr(mob);
             if(distance<=64&&close.size()<=16)close.add(point(mob.position()));
+            // Public animation on a visible hostile only. No private strike
+            // clock, hidden attacker coordinates or native state changes.
+            if(distance<=warningRange&&mob instanceof DungeonMobEntity seen&&Walking.attackCue(seen.currentAction())){
+                warningRange=distance;warning=seen;
+            }
             if(distance<=nearest){threat=mob;nearest=distance;}
+        }
+        if(warning!=null&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
+            var here=point(p.position());
+            var destination=Walking.withdraw(here,point(warning.position()),close,
+                    box(p.getBoundingBox().move(p.position().scale(-1))),Math.min(.6,Math.max(0,p.maxUpStep())),
+                    walkingTerrain(dungeon,p),at->walkingRegions.stream().anyMatch(r->r.bounds().contains(at)));
+            if(destination!=null){
+                face(warning.getEyePosition());
+                route.clear();walkingStatus="visible_swing_withdrawal";
+                lastApproach=Map.of("tick",p.server.getTickCount(),"target",warning.getStringUUID(),
+                        "armor",p.getArmorValue(),"health",p.getHealth(),"max_health",p.getMaxHealth(),
+                        "action",warning.currentAction(),"active",List.copyOf(PowerRuntime.activeTechniques(p,
+                        PowerCatalog.Operator.TRANSFORMATION,PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF)));
+                moveSupported(destination,Math.min(.6,Math.max(0,p.maxUpStep())));
+                if(p.position().distanceToSqr(vector(here))>1e-10)lateralSteps++;
+                if(age%4==0)System.out.println("HG_FIELD_CUE age="+age+" action="+warning.currentAction()
+                        +" sequence="+warning.actionSequence()+" before="+Math.sqrt(warningRange)+" after="+p.distanceTo(warning));
+                return true;
+            }
         }
         if(observedBurst!=null&&observedBurst.active(age)&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
             var start=point(p.position());
@@ -902,6 +928,34 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         // In 49197195090 five contacts ten ticks apart landed at almost
         // the same coordinates. Sidestep relative to the last visible hit
         // from outside melee range, respecting every nearer visible body.
+        static boolean attackCue(String animation){
+            return animation!=null&&animation.length()<=16&&animation.matches("attack(?:_?[0-9]+)?");
+        }
+        // Even a single guard reached the old five-block tangent. During a
+        // visible attack, increase the gap before resuming the route. A step
+        // must not bring another visible attacker into the same danger area.
+        static Point withdraw(Point at,Point guard,List<Point> close,Box body,double step,
+                              Terrain terrain,Predicate<Point> allowed){
+            if(!at.finite()||!guard.finite()||close.size()>16||!close.contains(guard)||!allowed.test(at))return null;
+            double before=at.horizontalDistance(guard);
+            if(before<=EPS||before>=7.5)return null;
+            double direction=Math.atan2(at.z-guard.z,at.x-guard.x);
+            Point best=null;double distance=before+EPS;
+            for(int i=0;i<9;i++){
+                double angle=direction+(i%2==0?1:-1)*((i+1)/2)*Math.PI/8;
+                var goal=new Point(at.x+Math.cos(angle),at.y,at.z+Math.sin(angle));
+                var next=advance(at,goal,.24,body,step,terrain,allowed);
+                if(next==null||next.horizontalDistance(guard)<=distance)continue;
+                boolean safe=true;
+                for(var other:close){
+                    if(!other.finite()||next.horizontalDistance(other)+EPS<Math.min(7.5,at.horizontalDistance(other))){
+                        safe=false;break;
+                    }
+                }
+                if(safe){best=next;distance=next.horizontalDistance(guard);}
+            }
+            return best;
+        }
         record Burst(int start,Point origin,double dx,double dz){
             static Burst observe(int age,Point at,Point source){
                 double d=at.horizontalDistance(source);

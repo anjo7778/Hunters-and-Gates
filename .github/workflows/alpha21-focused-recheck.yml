@@ -1,0 +1,70 @@
+name: Alpha 2.1 Independent Monarch raid records
+on:
+  push:
+    branches: [ci/alpha21-earned-red-20261213]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run active Gate return checks on genuine native raids
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          timeout --signal=TERM --kill-after=40s 36m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -Palpha1Runtime=true -Palpha2MonarchAdmissionTests=true '-PgameTestFilter=^huntersgates:alpha21_(red|ordinary)_career$' :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGameTestServer 2>&1 | tee gate-run.log
+          python -B -S - <<'PY'
+          import xml.etree.ElementTree as et
+          from pathlib import Path
+          cases = list(et.parse('build/alpha2-monarch-admission-world/gametest-results.xml').iter('testcase'))
+          required = ['alpha21_red_career','alpha21_ordinary_career']
+          assert len(cases)==2 and all(sum(c.get('name','').lower().endswith(k.lower()) for c in cases)==1 for k in required)
+          assert all(not any(c.find(t) is not None for t in ('failure','error','skipped')) for c in cases)
+          rows=[r for r in Path('gate-run.log').read_text(errors='replace').splitlines() if 'HG_NATIVE_GATE_CAREER gate=' in r]
+          assert len(rows)==2 and all('exact=true calls=1' in r for r in rows),rows
+          import sys,uuid,struct
+          sys.path.insert(0,'../tools')
+          from verify_native_parking_commission import read_nbt,tag
+          data=tag(read_nbt(Path('build/alpha2-monarch-admission-world/world/data/huntersgates_world_powers.dat')),'data',10)
+          bank=tag(data,'independent_monarch_evidence_v1',10)
+          def ident(rec,key):return str(uuid.UUID(bytes=struct.pack('>iiii',*tag(rec,key,11))))
+          facts=[dict(x.split('=',1) for x in line.split('HG_INDEPENDENT_GATE ')[1].split()) for line in Path('gate-run.log').read_text(errors='replace').splitlines() if 'HG_INDEPENDENT_GATE owner=' in line]
+          assert len(facts)==2 and {f['red'] for f in facts}=={'true','false'}
+          assert len({r[k] for r in facts for k in ('owner','gate','registration')})==6
+          for r in facts:
+              rec=tag(bank,r['owner']+'/iron_body',10)
+              assert ident(rec,'owner')==r['owner'] and ident(rec,'registration')==r['registration'] and tag(rec,'monarch',8)=='iron_body'
+              assert not tag(rec,'apex',10) and not tag(rec,'elites',10)
+              gates=tag(rec,'gates',10)
+              if r['red']=='true':assert set(gates)=={'0'} and ident(gates,'0')==r['gate'] and r['retained']=='1'
+              else:assert not gates and r['retained']=='0'
+          print('Stopped native world retains the two distinct career outcomes')
+          PY
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: gate-return-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/gate-run.log
+            addon/build/alpha2-monarch-admission-world/gametest-results.xml
+            addon/build/alpha2-monarch-admission-world/logs/
+            addon/build/alpha2-monarch-admission-world/crash-reports/
+            addon/build/alpha2-monarch-admission-world/world/data/
+            addon/build/alpha2-monarch-admission-world/world/playerdata/

@@ -1297,6 +1297,22 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         // Controlled Beginner approach only. Prefer a conservative clear
         // shoulder and corridor to the visible eye. Does not call the planner,
         // inspect hidden targets, assign a hostile, reserve a head or pay.
+        // Committed Standard aim cannot follow an enemy pushed sideways
+        // while the volley charges. Never infer a hit from this short hold.
+        static final class SightHold {
+            private UUID target;
+            private int first,last;
+            private Point start;
+            boolean settled(UUID key,int age,Point position){
+                if(key==null||age<0||position==null||!position.finite()){target=null;return false;}
+                if(!key.equals(target)||last+1!=age||start.horizontalDistance(position)>.18
+                        ||Math.abs(start.y-position.y)>.12){
+                    target=key;start=position;first=age;
+                }
+                last=age;
+                return age-first>=2;
+            }
+        }
         static boolean standardLane(Point feet,Point eye,Terrain terrain){
             double horizontal=feet.horizontalDistance(eye);
             if(!feet.finite()||!eye.finite()||horizontal<.25||horizontal>10+EPS

@@ -596,6 +596,8 @@ public final class JudgmentRegistrationServer {
     private static final boolean RETURN_CHECK="1".equals(System.getenv("HG_ALPHA21_PARTY_RETURN"));
     private static int enteredAt,shotAt,steps,contactAt,exitAt,homeAt,nextAction;
     private static UUID portalId;
+    private static final Walking.SightHold aimHold=new Walking.SightHold();
+    private static final List<Map<String,Object>> chargeView=new ArrayList<>();
     private static final List<Map<String,Object>> followup=new ArrayList<>();
     private static void partyAim(ServerPlayer p,net.minecraft.world.phys.Vec3 aim){
         var direction=aim.subtract(p.getEyePosition());
@@ -671,6 +673,14 @@ public final class JudgmentRegistrationServer {
         report.put("location",p.position().toString());
         report.put("party_steps",steps);
         if(shotAt!=0&&contactAt==0){
+            if(age-shotAt<=12||age-shotAt==60){
+                var original=originals.get((UUID)report.get("aimed"));
+                chargeView.add(Map.of("delay",age-shotAt,"owner",p.position().toString(),
+                        "target",original.position().toString(),"alive",original.isAlive(),
+                        "visible",original.isAlive()&&p.hasLineOfSight(original),
+                        "hp",original.getHealth(),"hurt",original.invulnerableTime));
+                report.put("charge_observations",chargeView);
+            }
             require(age-shotAt<=60&&casts.size()==1,"One timely native commitment against a tracked encounter");
             if(contacts.isEmpty())return false;
             var hit=contacts.getFirst();
@@ -800,6 +810,7 @@ public final class JudgmentRegistrationServer {
         report.put("next_room",room);
         if(foe!=null){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||foe.invulnerableTime>0)return false;
+            if(!aimHold.settled(foe.getUUID(),age,point(foe.getBoundingBox().getCenter())))return false;
             var d=foe.getBoundingBox().getCenter().subtract(p.getEyePosition());
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot(
                     (float)Math.toDegrees(Math.atan2(-d.x,d.z)),(float)-Math.toDegrees(Math.atan2(d.y,d.horizontalDistance())),p.onGround()));

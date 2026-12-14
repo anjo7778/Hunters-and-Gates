@@ -200,6 +200,13 @@ public final class GodWalkingProbe {
         var at=new Point(0,1,0);
         var eye=new Point(9,2.35,0);
         var world=new World().floor();
+        var aim=new SightHold();var id=new UUID(3,4);
+        need(!aim.settled(id,1,eye)&&!aim.settled(id,2,eye)&&aim.settled(id,3,eye),"three separate live sightings");
+        need(!aim.settled(id,4,new Point(9.35,2.35,0))&&!aim.settled(id,5,eye),"knockback");
+        need(!aim.settled(id,6,new Point(9,2.8,0))&&!aim.settled(id,7,eye),"vertical displacement");
+        need(!aim.settled(id,8,eye)&&!aim.settled(id,10,eye),"visibility lost");
+        need(!aim.settled(id,11,eye)&&!aim.settled(new UUID(3,5),12,eye),"do not transfer aim");
+        need(!aim.settled(id,14,new Point(Double.NaN,0,0))&&!aim.settled(id,15,eye),"invalid sample");
         need(standardLane(at,eye,world),"open supported approach");
         world.blocks.add(new Box(-1,2,-2,1,4,-1));
         need(!standardLane(at,eye,world),"player ray clear but summoning shoulder obstructed");

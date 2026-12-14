@@ -136,6 +136,56 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     private net.solocraft.network.SololevelingModVariables.PlayerVariables bank(){
         return f.player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
     }
+    private TestHunters second;
+    private CompoundTag settledRewards;
+    private double settledLevel,settledPoints,settledXp;
+    private int joinedTick,bodyTick;
+    boolean checkRejoin(){
+        var old=f.player;var server=old.server;var list=server.getPlayerList();
+        h.assertTrue(done&&!closed&&PowerPolicyServer.authorityHealthy(server)
+                &&PowerPolicyServer.judgmentCompletion(server,old.getUUID()).orElse(null)==completion
+                &&PowerPolicyServer.lastJudgmentInheritance(server,old.getUUID()).orElse(null)==inherited,
+                "Only the original completed chain can reach the reconnect");
+        if(second==null){
+            var state=bank();
+            settledLevel=state.Level;settledPoints=state.SkillPoints;settledXp=state.Xp;
+            settledRewards=old.getPersistentData().getCompound("PlayerPersisted").getCompound(REWARDS).copy();
+            h.assertTrue(settledRewards.size()==3&&old.isAlive()&&list.getPlayer(old.getUUID())==old
+                    &&RangedAscensionQualification.earned(old).orElse(null)==RangedDevelopmentLimits.DIVINE,
+                    "Settled original owner immediately before logout");
+            f.disconnectNativeBody();
+            var connections=server.getConnection().getConnections();
+            boolean removed;
+            synchronized(connections){removed=connections.stream().noneMatch(c->c.getPacketListener()==old.connection);}
+            h.assertTrue(old.isRemoved()&&list.getPlayer(old.getUUID())==null&&removed,
+                    "Actual old player and listener removed");
+            second=TestHunters.reopenIdentity(h,old.getGameProfile());
+            second.observeNativePresences();second.enableNativeConnectionTicking();
+            joinedTick=server.getTickCount();bodyTick=second.player.tickCount;
+        }
+        second.acknowledgeNativeKeepAlives();second.acknowledgeNativeTeleports();
+        var p=second.player;
+        var state=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        int elapsed=server.getTickCount()-joinedTick;
+        h.assertTrue(elapsed>=0&&elapsed<=210&&second.ownsNativeConnectionTicking()
+                &&p!=old&&p.connection!=old.connection&&list.getPlayer(old.getUUID())==p
+                &&p.isAlive()&&!p.isRemoved()&&p.serverLevel()==server.overworld()
+                &&p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL
+                &&p.getGameProfile().equals(old.getGameProfile())&&state.HunterRank==3
+                &&state.Level==settledLevel&&state.SkillPoints==settledPoints&&state.Xp==settledXp
+                &&settledRewards.equals(p.getPersistentData().getCompound("PlayerPersisted").get(REWARDS)),
+                "Actual rejoined owner, three payments and native bank after "+elapsed+" ticks, level="+state.Level
+                        +" points="+state.SkillPoints+" xp="+state.Xp+" mode="+p.gameMode.getGameModeForPlayer());
+        if(elapsed<205)return false;
+        h.assertTrue(p.tickCount-bodyTick>=200&&RangedAscensionQualification.earned(p).orElse(null)==RangedDevelopmentLimits.DIVINE
+                &&RangedPlayerSessions.ready(p).filter(session->session.current(p)).isPresent()
+                &&NativeStageBankWitness.save(p),"Real rejoined Divine owner remains eligible after two reconciliation cycles");
+        System.out.println("HG_DIVINE_REJOIN "+new com.google.gson.Gson().toJson(Map.of(
+                "owner",p.getStringUUID(),"attempt",divineAttempt,"elapsed",elapsed,"ticks",p.tickCount-bodyTick,
+                "level",state.Level,"xp",state.Xp,"points",state.SkillPoints,"rewards",settledRewards.size(),
+                "full_process_restart",false)));
+        return true;
+    }
     private void captureBank(){
         var state=bank();
         priorLevel=state.Level;priorXp=state.Xp;priorPoints=state.SkillPoints;
@@ -612,6 +662,9 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     }
     @Override public void close(){
         if(closed)return;if(!done)observeJoinFailure();closed=true;
-        try{if(watch!=null)watch.close();}finally{NeoForge.EVENT_BUS.unregister(deaths);if(RangedAscensionTrials.active(f.player))RangedAscensionTrials.leave(f.player,true);}
+        try{if(second!=null)second.close();}
+        finally{
+            try{if(watch!=null)watch.close();}finally{NeoForge.EVENT_BUS.unregister(deaths);if(RangedAscensionTrials.active(f.player))RangedAscensionTrials.leave(f.player,true);}
+        }
     }
 }

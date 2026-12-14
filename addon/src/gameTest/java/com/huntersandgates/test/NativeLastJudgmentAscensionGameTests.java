@@ -47,7 +47,7 @@ public final class NativeLastJudgmentAscensionGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90_000,batch="alpha2_ascension_actual_ordered_campaign")
     public static void actualNativeCompleteBeyondAndDivineRequirePaidOriginalRoomsAndReturns(GameTestHelper h) {
         NativeLastJudgmentGameTests.startPaidVictoryThen(h,NativeLastJudgmentFixtures.Start.ENDGAME_C_LICENSE_COMPONENT,
-                (helper,f)->new NativeLastJudgmentGameTests.Continuation(){
+                (helper,f)->new NativeLastJudgmentGameTests.AfterVictory(){
             final NativeLastJudgmentCompletionProbe complete=new NativeLastJudgmentCompletionProbe(helper,f);
             NativeLastJudgmentVerdictProbe verdict;NativeLastJudgmentAscensionProbe ascension;
             public boolean tick(){
@@ -55,6 +55,7 @@ public final class NativeLastJudgmentAscensionGameTests {
                 if(ascension==null){if(!verdict.tick())return false;verdict.close();ascension=new NativeLastJudgmentAscensionProbe(helper,f,verdict);}
                 return ascension.tick();
             }
+            public boolean checkRejoin(){return ascension.checkRejoin();}
             public void close(){try{if(ascension!=null)ascension.close();}finally{try{if(verdict!=null)verdict.close();}finally{complete.close();}}}
         });
     }

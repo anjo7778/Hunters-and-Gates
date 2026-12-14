@@ -30,6 +30,9 @@ import net.solocraft.api.skill.HunterSkills;
 public final class NativeLastJudgmentGameTests {
     /** Test-only continuation of the same actually returned native actor. It
      * is reached after all original victory and paid Authority assertions. */
+    // Only after the existing combat continuation has returned true can
+    // this optional observer replace the connected player through PlayerList.
+    interface AfterVictory extends Continuation { boolean checkRejoin(); }
     public interface Continuation extends AutoCloseable { boolean tick(); @Override void close(); }
     public static void startPaidVictoryThen(GameTestHelper h,
             java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuation) {
@@ -171,6 +174,7 @@ public final class NativeLastJudgmentGameTests {
         Map<String,Object> victoryReport;
         final java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuationFactory;
         Continuation continuation;
+        AfterVictory postVictory;
         Encounter(GameTestHelper h, Mode mode) {
             this(h,mode,null);
         }
@@ -194,10 +198,21 @@ public final class NativeLastJudgmentGameTests {
             else if (!event.isCanceled()&&event.getSource().getEntity()==f.player) actualOriginalDeath=true;
         }
         void tick() {
+            if(postVictory!=null){
+                if(postVictory.checkRejoin()){
+                    victoryReport.put("post_partial_continuation",true);
+                    victoryReport.put("native_bank_rejoined",true);
+                    emit(victoryReport);close();h.succeed();
+                }
+                return;
+            }
             ticks++; f.tick();
             h.assertTrue(f.player.isAlive()&&!f.player.isRemoved(), "The real prepared Survival actor must survive this bounded component: "+diagnostic());
             if (continuation!=null) {
-                if (continuation.tick()) { victoryReport.put("post_partial_continuation",true);emit(victoryReport);close();h.succeed(); }
+                if (continuation.tick()) {
+                    if(continuation instanceof AfterVictory completed){postVictory=completed;return;}
+                    victoryReport.put("post_partial_continuation",true);emit(victoryReport);close();h.succeed();
+                }
                 return;
             }
             if (authorityProbe!=null) {

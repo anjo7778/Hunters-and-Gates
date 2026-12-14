@@ -284,6 +284,13 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
             JobChangeQuestManager.unlockIfEligible(p.serverLevel(),p,(int)state.Level);
             helper.assertTrue(JobChangeQuestManager.isUnlocked(p)&&!JobChangeQuestManager.isFinished(p)
                     &&!JobChangeQuestManager.isSelectionPending(p)&&state.jobadvpoint==0,"Native unlocked quest only");
+            // This controlled level fixture never lived through a regeneration tick.
+            // Establish a distinctive partial reserve before preview, selection and save.
+            // No refill, deadline reset or resource mutation on the returning player.
+            double maximum=HunterMana.maximum(p);
+            helper.assertTrue(Double.isFinite(maximum)&&maximum>613&&!HunterMana.isFree(p),"Paid Survival capacity");
+            state.Mana=maximum;state.MP=613;
+            helper.assertTrue(HunterMana.current(p)==613,"Controlled initial reserve");
             var prior=state.serializeNBT(p.registryAccess()).copy();
             var finished=state.finished_quests;
             double level=state.Level,xp=state.Xp,gold=state.golds,points=state.SkillPoints,mana=HunterMana.current(p);
@@ -331,6 +338,8 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&saved.jobadvpoint==0&&finished.equals(saved.finished_quests)
                             &&!JobChangeQuestManager.isFinished(live)&&choose(live,id,true)==0,
                             "Native disk login keeps independent lineage without a Job award");
+                    helper.assertTrue(HunterMana.current(live)==mana&&mana==613,
+                            "Exact pre-choice mana after native disk login "+id+" observed="+HunterMana.current(live));
                     paidStarter(helper,live,id);
                     helper.assertTrue(live.hurt(live.damageSources().genericKill(),1_000_000)&&live.isDeadOrDying(),"Native death");
                     var respawn=second.respawnForLogout();

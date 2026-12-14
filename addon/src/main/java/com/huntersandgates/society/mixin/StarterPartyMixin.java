@@ -29,7 +29,12 @@ public abstract class StarterPartyMixin {
             CallbackInfoReturnable<List<SocietyHunterProfile>> cir,
             @Local(index=7) List<SocietyHunterProfile> remaining, @Local(index=12) long target) {
         if (rank != 1 || !Boolean.getBoolean("huntersgates.alpha21.starterParty")
-                || !Alpha1Profile.newMonarchsWorld()) return;
+                || !Alpha1Profile.monarchsDevelopment()) return;
+        var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        if (server == null || !server.isSameThread()
+                || !com.huntersandgates.monarch.MonarchWorldSettings.active(server)
+                || com.huntersandgates.policy.PowerPolicyServer.sharedProgressionVersion(server) != 1
+                || data != HunterSocietySavedData.get(server.overworld())) return;
         var selected = cir.getReturnValue();
         long required = Math.round(target * playerTeamPowerRatio(rank));
         if (selected.size() != 4 || remaining.isEmpty() || player <= 0 || player >= required) return;

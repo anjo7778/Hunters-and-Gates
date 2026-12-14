@@ -588,7 +588,22 @@ public final class JudgmentRegistrationServer {
     // Separate negative and positive scenarios. The original D-only
     // reservation case stays intact and still requires an actual roster.
     private static final boolean PAIR=Boolean.getBoolean("huntersgates.associationGatePair");
-    private static boolean searchingD(){return PAIR&&!report.containsKey("declined_gate");}
+    private static final boolean LOGOUT_CHECK=Boolean.getBoolean("huntersgates.associationPartyLogout");
+    private static boolean searchingD(){return PAIR&&PHASE.equals("first")&&!report.containsKey("declined_gate");}
+    private static boolean logoutCheck(){return LOGOUT_CHECK&&PHASE.equals("reopen");}
+    private static void searchGoblinRuins(ServerPlayer p,net.minecraft.world.phys.Vec3 pos,UUID previous){
+        var level=p.serverLevel();
+        var gate=net.solocraft.init.SololevelingModEntities.DATAPACK_GATE.get().create(level);
+        require(gate!=null,"Native E dungeon factory");
+        gate.setPos(pos);
+        net.solocraft.dungeon.DatapackDungeonGateHandler.initializeSpawn(gate,net.minecraft.world.entity.MobSpawnType.COMMAND);
+        require(net.solocraft.dungeon.DatapackDungeonGateHandler.bind(gate,
+                net.minecraft.resources.ResourceLocation.parse("slrdungeons:goblin_ruins"),
+                net.solocraft.dungeon.ProceduralDungeonRank.E)&&level.addFreshEntity(gate)
+                &&!gate.getUUID().equals(previous)&&p.hasLineOfSight(gate),"Distinct original E-rank Goblin Ruins");
+        checkFinder(p,gate);
+    }
+
     private static void checkFinder(ServerPlayer p,net.minecraft.world.entity.Entity gate){
         var data=p.getPersistentData();
         var id=gate.getUUID();
@@ -652,18 +667,10 @@ public final class JudgmentRegistrationServer {
             report.put("declined_cancel",GateEntryManager.cancelRaidFinder(p));
             require(finderEmpty(p)&&PlayerGuildFunds.balance(p)==wallet,"Withdraw the search without a charge");
             report.put("declined_gate",id);
-            var level=p.serverLevel();
-            var next=net.solocraft.init.SololevelingModEntities.DATAPACK_GATE.get().create(level);
-            require(next!=null,"Native E dungeon factory");
-            next.setPos(gate.position());
+            var pos=gate.position();
             waiting=null;
             gate.discard();
-            net.solocraft.dungeon.DatapackDungeonGateHandler.initializeSpawn(next,net.minecraft.world.entity.MobSpawnType.COMMAND);
-            require(net.solocraft.dungeon.DatapackDungeonGateHandler.bind(next,
-                    net.minecraft.resources.ResourceLocation.parse("slrdungeons:goblin_ruins"),
-                    net.solocraft.dungeon.ProceduralDungeonRank.E)&&level.addFreshEntity(next)
-                    &&!next.getUUID().equals(id)&&p.hasLineOfSight(next),"Distinct original E-rank Goblin Ruins");
-            checkFinder(p,next);
+            searchGoblinRuins(p,pos,id);
             return waiting==null;
         }
         if(!data.hasUUID("hs_gate_pending_gate")){
@@ -690,6 +697,13 @@ public final class JudgmentRegistrationServer {
                 &&id.equals(data.getUUID("hs_gate_pending_gate"))&&data.getBoolean("hs_gate_pending_remote")
                 &&!data.hasUUID("hs_active_gate")&&!GateEntryManager.isOccupied(gate)
                 &&wallet==PlayerGuildFunds.balance(p),"Ready temporary party before entry: "+response);
+        if(logoutCheck()){
+            // Keep the real pending reservation alive until PlayerList.remove.
+            // The third JVM must find no owner, target or pending team.
+            report.put("reserved_at_exit",true);
+            waiting=null;
+            return true;
+        }
         report.put("finder_cancel",GateEntryManager.cancelRaidFinder(p));
         require(finderEmpty(p)&&!GateEntryManager.isOccupied(gate)&&wallet==PlayerGuildFunds.balance(p),
                 "Cancellation releases the team and compass without opening the Gate or charging the wallet");
@@ -1064,7 +1078,7 @@ public final class JudgmentRegistrationServer {
         var p=body.p;
         if(age<8)return false;
         if(waiting!=null){
-            require(GATE_CHECK&&first,"Only the original first process can search");
+            require(GATE_CHECK&&(first||logoutCheck()),"Only the declared original reservation scenarios can search");
             return observeTeam(p)&&finish();
         }
         if(age==8&&first){
@@ -1176,6 +1190,11 @@ public final class JudgmentRegistrationServer {
         if(checkedOriginal){
             require(!first&&learned.equals(STARTERS),"All original skills remain learned on reopen");
             if(!paidContact(p))return false;
+            if(logoutCheck()){
+                require(PAIR&&GATE_CHECK&&reopenedContacts.size()==3,"Reopened after original paid encounters");
+                searchGoblinRuins(p,p.position().add(8,0,0),null);
+                if(waiting!=null)return false;
+            }
             return finish();
         }
         if(age-awakened<45||RangedPlayerSessions.ready(p).isEmpty()||!learned.equals(STARTERS))return false;
@@ -1443,6 +1462,18 @@ public final class JudgmentRegistrationServer {
         return false;
     }
     private static boolean finish() {
+        if(logoutCheck()){
+            var p=body.p;
+            require(report.containsKey("reserved_at_exit")&&p.getPersistentData().hasUUID("hs_gate_pending_gate"),
+                    "The original pending team must be held at disconnect");
+            var owner=p.getUUID();
+            var server=p.server;
+            body.close();
+            require(HunterSocietySavedData.get(server.overworld()).allHunterProfiles().stream()
+                    .noneMatch(h->owner.equals(h.publicContractOwnerId)),"Native logout must release every reservation");
+            report.put("released_at_logout",true);
+            return true;
+        }
         body.close();
         // The controlled load test reached saveAllChunks inside ServerTick.Post
         // and stalled waiting for native chunk work. Allow the server's normal

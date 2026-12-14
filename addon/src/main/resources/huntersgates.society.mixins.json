@@ -28,6 +28,7 @@
     "LifeFamilyRegistrationMixin",
     "CivicGateEntryMixin",
     "GateAssessmentMixin",
+    "StarterPartyMixin",
     "GateNavigationMixin",
     "AegisNativePartyWitnessMixin",
     "HiddenDungeonSeedMixin",

@@ -866,6 +866,7 @@ neoForge {
             systemProperty 'huntersgates.associationCheck', associationRun
             systemProperty 'huntersgates.associationPhase', associationPhase
             systemProperty 'huntersgates.associationGateCheck', providers.gradleProperty('associationGateCheck').getOrElse('false')
+            systemProperty 'huntersgates.alpha21.starterParty', providers.gradleProperty('alpha21StarterParty').getOrElse('false')
             systemProperty 'huntersgates.associationGatePair', providers.gradleProperty('associationGatePair').getOrElse('false')
             systemProperty 'huntersgates.associationSource', providers.environmentVariable('GITHUB_SHA').getOrElse('')
             systemProperty 'huntersgates.judgment.player', associationOwner

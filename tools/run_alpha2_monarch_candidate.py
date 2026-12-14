@@ -68,6 +68,51 @@ def inventory(root: Path=ROOT) -> tuple[dict[str,list[str]],dict[str,str]]:
     return {PHASES[0]:original[closed.PHASES[0]],PHASES[1]:cases},hashes
 
 
+def first_job_controls(console: str, players: Path, reserved) -> list[dict]:
+    """Two controlled level crossings. Preserve original retry state and no Job ownership."""
+    prefix = 'HG_FIRST_JOB_CONTROLLED'
+    lines = [line for line in console.splitlines() if line.startswith(prefix)]
+    require(len(lines) == console.count(prefix) == 2, 'Require two original first Job controls')
+    seen = {*reserved, str(uuid.UUID(int=0))}
+    observed = []
+    for line, threshold in zip(lines, (40, 61)):
+        match = re.fullmatch(prefix + r' actor=([0-9a-f-]{36}) threshold=' + str(threshold)
+                             + r' attempt=([0-9a-f-]{36}) xp=0\.25 points=10\.0 retry=200', line)
+        require(match is not None, 'Wrong native threshold, XP, points or retry')
+        owner, attempt = match.groups()
+        for key in (owner, attempt):
+            require(str(uuid.UUID(key)) == key and key not in seen, 'Reused or invalid first Job identity')
+            seen.add(key)
+        path = players / (owner + '.dat')
+        require(path.is_file() and not path.is_symlink() and path.resolve() == path.absolute()
+                and 0 < path.stat().st_size <= 16*1024*1024, 'Missing original first Job save')
+        player = closed.read_nbt(path,limit=16*1024*1024)
+        tag = closed.tag
+        words = tag(player,'UUID',11)
+        hp = tag(player,'Health',5)
+        require(len(words)==4 and b''.join(w.to_bytes(4,'big',signed=True) for w in words)==uuid.UUID(owner).bytes
+                and math.isfinite(hp) and hp>0 and tag(player,'playerGameType',3)==0
+                and tag(player,'Dimension',8)=='minecraft:overworld','Expected original living Survival owner')
+        stats = tag(tag(player,'neoforge:attachments',10),'sololeveling:player_variables',10)
+        require(tag(stats,'Player',1)==1 and tag(stats,'Level',6)==threshold
+                and tag(stats,'Xp',6)==.25 and tag(stats,'SkillPoints',6)==10
+                and all(tag(stats,k,6)==0 for k in ('JOB','jobtimer','jobadvpoint','JobChange_timer'))
+                and all(tag(stats,k,8)=='' for k in ('vesselType','vesselIdentity'))
+                and tag(stats,'unlocked_quests',8).split(',').count('job_change')==1
+                and tag(stats,'finished_quests',8) in ('','""'), 'Unsettled XP or unexpected quest, Job or Vessel')
+        native = tag(player,'NeoForgeData',10)
+        persisted = tag(native,'PlayerPersisted',10)
+        retry = tag(persisted,'slr_job_change_retry_after',4)
+        require(retry>=200 and tag(persisted,'slr_job_change_failure_notice',1)==1
+                and tag(native,'slr_job_change_dungeon',1)==0
+                and 'huntersgates:monarch_stage_xp_v1' not in persisted
+                and 'huntersgates:independent_vessel_v1' not in persisted,
+                'Missing original retry or awarded progression after refusal')
+        observed.append(dict(owner=owner,threshold=threshold,attempt=attempt,sha256=digest(path),
+                             retry_after=retry,controlled_start=True,earned_campaign_qualified=False))
+    return observed
+
+
 def validate_native_observations(console: str) -> dict:
     require(console.count(PROFILE_PREFIX)==1 and PROFILE.findall(console)==[('true','true','1','1','LIVING_WORLD')],
             'Exactly one original configured fresh Alpha 2 policy observation is required')
@@ -330,6 +375,10 @@ def main() -> int:
                     item['independent_paths']=validate_independent(log_text,world/'world'/'playerdata',
                                                                    item['original_observations'],item['disk_rejoins'])
                     item['paid_starters']=paid_starters(log_text,item['independent_paths'])
+                    reserved={r['native_owner'] for r in item['original_observations']['original_native_selections']}
+                    reserved.update(r['owner'] for r in item['independent_paths'])
+                    reserved.update(r['owner'] for r in item['disk_rejoins'])
+                    item['first_job_controls']=first_job_controls(log_text,world/'world'/'playerdata',reserved)
                     policy=closed.read_nbt(world/'world/data/huntersgates_world_powers.dat',limit=64*1024*1024)
                     item['world_registrations'],item['elite_combat']=checked_encounters(log_text,closed.tag(policy,'data',10),item['independent_paths'])
                 require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')

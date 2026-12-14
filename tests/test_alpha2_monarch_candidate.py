@@ -96,6 +96,46 @@ class Alpha2MonarchCandidateChecks(unittest.TestCase):
                 obj[key]=original
         with self.assertRaises(ValueError):runner.validate_independent('',None,{},[])
 
+    def test_controlled_thresholds_need_distinct_survival_saves_and_no_progression_credit(self):
+        from unittest.mock import patch
+        from verify_native_parking_commission import NbtTag as T
+        with tempfile.TemporaryDirectory() as folder:
+            players=Path(folder).resolve()
+            lines=[]; records=[]; owners=[]
+            for threshold in (40,61):
+                actor=uuid.uuid4()
+                owners.append(str(actor))
+                lines.append(f'HG_FIRST_JOB_CONTROLLED actor={actor} threshold={threshold} attempt={uuid.uuid4()} xp=0.25 points=10.0 retry=200')
+                (players/f'{actor}.dat').write_bytes(b'controlled')
+                stats={k:T(6,0.) for k in ('JOB','jobtimer','jobadvpoint','JobChange_timer')}
+                stats.update(Player=T(1,1),Level=T(6,float(threshold)),Xp=T(6,.25),SkillPoints=T(6,10.),
+                             vesselType=T(8,''),vesselIdentity=T(8,''),unlocked_quests=T(8,'job_change,'),finished_quests=T(8,'""'))
+                kept={'slr_job_change_retry_after':T(4,65993),'slr_job_change_failure_notice':T(1,1)}
+                native={'PlayerPersisted':T(10,kept),'slr_job_change_dungeon':T(1,0)}
+                data={'UUID':T(11,struct.unpack('>iiii',actor.bytes)),'Health':T(5,20.),'playerGameType':T(3,0),
+                      'Dimension':T(8,'minecraft:overworld'),'NeoForgeData':T(10,native),
+                      'neoforge:attachments':T(10,{'sololeveling:player_variables':T(10,stats)})}
+                records.append(data)
+            def inspect(rows=lines,used=()):
+                with patch.object(runner.closed,'read_nbt',side_effect=records):
+                    return runner.first_job_controls('\n'.join(rows),players,used)
+            proof=inspect()
+            self.assertEqual([40,61],[p['threshold'] for p in proof])
+            self.assertFalse(any(p['earned_campaign_qualified'] for p in proof))
+            for invalid in (lines[:1],lines[::-1],lines+lines[:1],lines[:1]+[lines[1].replace('retry=200','retry=0')],
+                            lines[:1]+[lines[1].replace(owners[1],owners[0])]):
+                with self.assertRaises(ValueError):inspect(invalid)
+            with self.assertRaises(ValueError):inspect(used=owners[:1])
+            for record,key,bad in [(data,'UUID',records[0]['UUID']),(data,'playerGameType',T(3,1)),
+                                   (stats,'Xp',T(6,0.)),(stats,'SkillPoints',T(6,13.)),(stats,'Level',T(6,40.)),
+                                   (stats,'finished_quests',T(8,'job_change,')),(stats,'JOB',T(6,1000.)),
+                                   (stats,'vesselIdentity',T(8,'ashborn')),(native,'slr_job_change_dungeon',T(1,1)),
+                                   (kept,'slr_job_change_retry_after',T(4,0)),(kept,'slr_job_change_failure_notice',T(1,0)),
+                                   (kept,'huntersgates:monarch_stage_xp_v1',T(10,{}))]:
+                with self.subTest(key=key), patch.dict(record,{key:bad}), self.assertRaises(ValueError):inspect()
+            (players/(owners[1]+'.dat')).write_bytes(b'')
+            with self.assertRaises(ValueError):inspect()
+
     def observations(self):
         result=[runner.PROFILE_PREFIX+' alpha2=true fresh=true shared=1 ranged=1 mode=LIVING_WORLD']
         for index,(identity,(native,job,key)) in enumerate(runner.EXPECTED.items(),1):

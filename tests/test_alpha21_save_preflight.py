@@ -290,6 +290,44 @@ class Preservation(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "diverge"):
                     preflight.inspect_players(self.source, ref)
 
+    def test_full_owner_state_must_agree_without_whitelisting_mod_fields(self):
+        def position(x):
+            return field(9, "Pos", struct.pack(">Bi3d", 6, 3, x, 100, 22))
+
+        for left, right in (
+                (field(5, "Health", struct.pack(">f", 11)), field(5, "Health", struct.pack(">f", 10))),
+                (number("foodLevel", 1), number("foodLevel", 0)),
+                (field(8, "Dimension", text("minecraft:the_end")), field(8, "Dimension", text("minecraft:overworld"))),
+                (position(11), position(10)), (position(0.0), position(-0.0)),
+                (compound("abilities", field(1, "mayfly", b"\1")), compound("abilities", field(1, "mayfly", b"\0"))),
+                (number("playerGameType", 1), number("playerGameType", 0)),
+                (compound("third_party", number("visits", 1)), b""),
+                (b"", compound("third_party", number("visits", 1)))):
+            with self.subTest(left=left, right=right):
+                self.strict_fixture(player_fields() + left)
+                (self.source / PLAYER).write_bytes(nbt(player_fields() + right))
+                ref = backup.describe(self.source, source=True)
+                with self.assertRaisesRegex(ValueError, "diverge"):
+                    preflight.inspect_players(self.source, ref)
+                self.assertEqual(ref, backup.describe(self.source, source=True))
+
+    def test_embedded_owner_version_inheritance_and_matching_unknown_state(self):
+        extra = compound("third_party", number("visits", 1))
+        version = number("DataVersion", 3955)
+        original = player_fields()
+        self.assertEqual(1, original.count(version))
+        for embedded, valid in ((original.replace(version, b""), True), (original, True),
+                                (original.replace(version, number("DataVersion", 1)), False)):
+            with self.subTest(embedded=embedded):
+                self.strict_fixture(extra + embedded)
+                (self.source / PLAYER).write_bytes(nbt(original + extra))
+                ref = backup.describe(self.source, source=True)
+                if valid:
+                    self.assertTrue(preflight.inspect_players(self.source, ref)["integrated_pair_checked"])
+                else:
+                    with self.assertRaisesRegex(ValueError, "Unsupported player version"):
+                        preflight.inspect_players(self.source, ref)
+
     def test_previous_ender_inventory_can_differ_but_must_be_valid(self):
         current = player_fields() + self.chest(0, 26) + number("SelectedItemSlot", 8)
         self.strict_fixture(current)

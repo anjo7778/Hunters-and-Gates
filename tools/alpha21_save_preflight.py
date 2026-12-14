@@ -237,11 +237,11 @@ def player_record(saved, *, embedded=False):
             "Unexpected independent Vessel in a pre-adoption player")
     require("huntersgates:monarch_stage_xp_v1" not in persisted,
             "Unexpected stage rewards in a pre-adoption player")
-    # Compare exact tags, including float bits, list headers and missing fields.
-    # Older checkpoints can legitimately represent an earlier inventory.
-    vanilla = {k: saved[k] for k in ("Inventory", "EnderItems", "SelectedItemSlot",
-                                    "XpLevel", "XpTotal", "XpP") if k in saved}
-    return actor, (vanilla, attachments, persisted)
+    # The embedded copy can inherit DataVersion from the enclosing level.
+    # All explicit versions were checked above. Compare every other current
+    # field, including unknown mod data, raw float bits and list headers.
+    # Older checkpoints are validated separately, never paired with current.
+    return actor, {k: value for k, value in saved.items() if k != "DataVersion"}
 
 
 def level_snapshot(data):

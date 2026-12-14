@@ -105,12 +105,15 @@ public final class CountryServer {
         }
         var storage = server.overworld().getDataStorage();
         var factory = new SavedData.Factory<CountrySavedData>(
-                () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);
+                () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())),
+                (tag, registries) -> CountrySavedData.loadForWorld(tag, registries, server.overworld().getSeed(),
+                        () -> provider.flatMap(selected -> selected.countryOrigin(server.overworld()))), null);
         CountrySavedData data = storage.get(factory, CountrySavedData.NAME);
         if (data == null) {
-            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),CountrySavedData.NAME)) {
+            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),CountrySavedData.NAME)
+                    || SaveCheckpointGuard.hasCountryDependents(root.resolve("data"))) {
                 data = CountrySavedData.unreadableFile();
-                LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
+                LogUtils.getLogger().error("Hunters & Gates preserved unreadable or missing country data and its dependent checkpoints; regional changes are paused.");
             } else {
                 var requested=initial;long seed=server.overworld().getSeed();
                 var geography=fresh?com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())

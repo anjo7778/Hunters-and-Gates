@@ -26,7 +26,8 @@ public final class CountryCodec {
             var config=object(root,"config");
             ints(config, "countryCount", "countrySize", "regionalCities");
             // Old checkpoints have neither origin field. Partial/malformed origins never become zero silently.
-            if(!config.has("originX")&&!config.has("originZ")){
+            boolean implicitOrigin = !config.has("originX") && !config.has("originZ");
+            if(implicitOrigin){
                 config.addProperty("originX",0);config.addProperty("originZ",0);
             }
             ints(config,"originX","originZ");
@@ -39,6 +40,8 @@ public final class CountryCodec {
                 if(country.has("geography")&&!country.get("geography").isJsonNull()){
                     var geography=object(country,"geography");strings(geography,"code","catalogueSha256");
                     var projection=object(geography,"projection");strings(projection,"mode");
+                    if (implicitOrigin || geography.size()!=3 || projection.size()!=2)
+                        throw new IllegalArgumentException("Incomplete or unknown geographic metadata");
                     var scale=required(projection,"worldScale");
                     if(!scale.isJsonPrimitive()||!scale.getAsJsonPrimitive().isNumber()||!Double.isFinite(scale.getAsDouble()))throw new IllegalArgumentException("Invalid geographic scale");
                 }

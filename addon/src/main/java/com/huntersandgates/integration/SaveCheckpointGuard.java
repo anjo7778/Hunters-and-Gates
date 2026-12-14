@@ -27,6 +27,14 @@ public final class SaveCheckpointGuard {
         return !Files.notExists(Objects.requireNonNull(path), LinkOption.NOFOLLOW_LINKS);
     }
 
+    /** A missing country file cannot be recreated independently of its city and road owners. */
+    public static boolean hasCountryDependents(Path dataDirectory) {
+        return hasModernDependents(dataDirectory)
+                || mayHaveCheckpoint(dataDirectory, "huntersgates_physical_cities")
+                || mayHaveCheckpoint(dataDirectory, "huntersgates_modern_world")
+                || mayHaveCheckpoint(dataDirectory, "huntersgates_road_network");
+    }
+
     /** The named physical dependents are only created by the full modern-world owner. */
     public static boolean hasModernDependents(Path dataDirectory) {
         return List.of("huntersgates_infrastructure", "huntersgates_road_construction",

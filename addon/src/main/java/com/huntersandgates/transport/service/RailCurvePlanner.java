@@ -3,6 +3,8 @@ package com.huntersandgates.transport.service;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import java.util.*;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import org.mtr.core.data.Position;
 import org.mtr.core.data.Rail;
 import org.mtr.core.data.TransportMode;
@@ -71,16 +73,72 @@ final class RailCurvePlanner {
         }
         List<Rail> result=new ArrayList<>();for(int i=anchors.size()-1;i>0;i=previous[i])result.add(selected[i]);Collections.reverse(result);return List.copyOf(result);
     }
+    /**
+     * Native beams repeat every 16 blocks. Each table row contains only the
+     * offsets that can reach some point inside one unit sample cell. A column
+     * centre dx blocks away has minimum horizontal gap max(0, |dx| - 0.5).
+     * The exact distance to the real sample still decides every inclusion.
+     */
+    static final class RailFootprint {
+        static final double DECK = 3.5 * 3.5, BEAM = 8.5 * 8.5;
+        private static final byte[][] TABLE = new byte[256][];
+        static {
+            for (int z=0; z<16; z++) for (int x=0; x<16; x++) {
+                byte[] row = new byte[19*19*3];
+                int i=0;
+                for (int dz=-9; dz<=9; dz++) for (int dx=-9; dx<=9; dx++) {
+                    boolean beam = Math.floorMod(x+dx,16)<=1 || Math.floorMod(z+dz,16)<=1;
+                    double u = Math.max(0, Math.abs(dx)-.5), v = Math.max(0, Math.abs(dz)-.5);
+                    if (u*u+v*v > (beam ? BEAM : DECK)) continue;
+                    row[i++]=(byte)dx;
+                    row[i++]=(byte)dz;
+                    row[i++]=(byte)(beam ? 1 : 0);
+                }
+                TABLE[z*16+x]=Arrays.copyOf(row,i);
+            }
+        }
+
+        interface Sink { void visit(long key, double squared, int railY); }
+
+        static void visit(double px, double pz, int railY, Sink sink) {
+            if (!Double.isFinite(px) || !Double.isFinite(pz)) throw new IllegalArgumentException("Invalid rail sample");
+            int baseX=(int)Math.floor(px), baseZ=(int)Math.floor(pz);
+            var offsets=TABLE[Math.floorMod(baseZ,16)*16+Math.floorMod(baseX,16)];
+            for (int i=0; i<offsets.length; i+=3) {
+                int x=baseX+offsets[i], z=baseZ+offsets[i+1];
+                double squared=(px-x-.5)*(px-x-.5)+(pz-z-.5)*(pz-z-.5);
+                if (squared <= (offsets[i+2]==1 ? BEAM : DECK))
+                    sink.visit(((long)x<<32)|(z&0xffffffffL),squared,railY);
+            }
+        }
+    }
+
     /** A long native vertical curve can cut through a road crest even when
      * both endpoints are safely elevated. Validate its actual discrete deck
      * and beam footprint before admitting it to the published rail plan. */
-    private static final class RoadClearance {
+    private static final class RoadClearance implements RailFootprint.Sink {
         private static final int MAX_CACHED_COLUMNS=131072;
         private static final int MAX_CURVE_COLUMNS=16384;
         private static final class Nearest {double squared;int y;Nearest(double squared,int y){this.squared=squared;this.y=y;}}
         private final RoadConstructionPlan roads;
-        private final Map<Long,Integer> floors=new HashMap<>();
-        RoadClearance(RoadConstructionPlan roads){this.roads=roads;}
+        // One fitter owns both maps. Keep the floor cache across curves, but
+        // re-evaluate every sample of each new curve against an empty footprint.
+        private final Long2IntOpenHashMap floors=new Long2IntOpenHashMap();
+        private final Long2ObjectOpenHashMap<Nearest> columns=new Long2ObjectOpenHashMap<>();
+        RoadClearance(RoadConstructionPlan roads){
+            this.roads=roads;
+            floors.defaultReturnValue(Integer.MAX_VALUE);
+        }
+        @Override public void visit(long key,double squared,int railY) {
+            var closest=columns.get(key);
+            if (closest==null) {
+                if (columns.size()>=MAX_CURVE_COLUMNS) throw new IllegalArgumentException("native_curve_clearance_budget");
+                columns.put(key,new Nearest(squared,railY));
+            } else if (squared<closest.squared) {
+                closest.squared=squared;
+                closest.y=railY;
+            }
+        }
         boolean clear(Rail rail,Map<String,Integer> blockers){
             var math=rail.railMath;double length=math.getLength();
             int minimum=Integer.MAX_VALUE;
@@ -88,26 +146,20 @@ final class RailCurvePlanner {
             minimum=Math.min(minimum,(int)Math.floor(math.getPosition(length,false).y()));
             var upper=roads.maximumFloor((int)math.minX-10,(int)math.minZ-10,(int)math.maxX+10,(int)math.maxZ+10);
             if(upper.isEmpty()||minimum-2>upper.getAsInt()+RoadConstructionPlan.CLEARANCE+2)return true;
-            Map<Long,Nearest> columns=new HashMap<>();
+            columns.clear();
             for(double along=0;along<=Math.ceil(length);along++){
                 var p=math.getPosition(Math.min(along,length),false);int railY=(int)Math.floor(p.y());
-                for(int z=(int)Math.floor(p.z()-9);z<=(int)Math.floor(p.z()+9);z++)
-                    for(int x=(int)Math.floor(p.x()-9);x<=(int)Math.floor(p.x()+9);x++){
-                        double squared=(p.x()-x-.5)*(p.x()-x-.5)+(p.z()-z-.5)*(p.z()-z-.5);
-                        boolean beam=(Math.floorMod(x,16)<=1||Math.floorMod(z,16)<=1)&&squared>3.5*3.5&&squared<=8.5*8.5;
-                        if(squared>3.5*3.5&&!beam)continue;
-                        long key=((long)x<<32)|(z&0xffffffffL);var closest=columns.get(key);
-                        if(closest==null){if(columns.size()>=MAX_CURVE_COLUMNS)throw new IllegalArgumentException("native_curve_clearance_budget");
-                            columns.put(key,new Nearest(squared,railY));}
-                        else if(squared<closest.squared){closest.squared=squared;closest.y=railY;}
-                    }
+                RailFootprint.visit(p.x(),p.z(),railY,this);
             }
             // Construction uses the nearest native sample at each column.
             // Checking every sample within the beam radius would incorrectly
             // compare a lower point eight metres behind an uphill road crest.
-            for(var entry:columns.entrySet()){
-                long key=entry.getKey();Integer floor=floors.get(key);
-                if(floor==null){if(floors.size()>=MAX_CACHED_COLUMNS)floors.clear();
+            var iterator=columns.long2ObjectEntrySet().fastIterator();
+            while(iterator.hasNext()){
+                var entry=iterator.next();
+                long key=entry.getLongKey();
+                int floor=floors.get(key);
+                if(floor==Integer.MAX_VALUE){if(floors.size()>=MAX_CACHED_COLUMNS)floors.clear();
                     floor=roads.surface((int)(key>>32),(int)key).map(RoadConstructionPlan.Column::floorY).orElse(Integer.MIN_VALUE);floors.put(key,floor);}
                 if(floor!=Integer.MIN_VALUE&&entry.getValue().y-2<=floor+RoadConstructionPlan.CLEARANCE+2){
                     blockers.merge("road_clearance",1,Integer::sum);return false;

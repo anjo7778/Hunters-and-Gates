@@ -56,14 +56,16 @@
       "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns"
     ],
     "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedUtilityGameTests.java": [
+      "retiredgasterreportsnopaymentanddoesnotretry",
       "originalpaideyehasfivefinitevisibleobservationwindows",
       "freemanasenseandeyedismissalpreserveoriginalnativepayment",
       "copiedutilitynamesandunfundedbodycannotcreateaneffect",
       "paidbreakfreereleasesonlyitsoriginalresistedcontrol"
     ]
   },
-  "required_case_count": 32,
+  "required_case_count": 33,
   "supporting_sources": [
+    "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java",
     "addon/src/main/java/com/huntersandgates/mixin/NativeSenseDodgeSafetyMixin.java",
     "addon/src/main/resources/huntersgates.mixins.json",
     "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",

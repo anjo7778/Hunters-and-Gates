@@ -13,7 +13,7 @@ import run_alpha2_last_judgment as runner
 class LastJudgmentEvidenceChecks(unittest.TestCase):
     def test_every_new_native_component_is_retained_without_replacing_the_original_sans_inventory(self):
         cases,hashes=runner.inventory()
-        self.assertEqual(32,len(cases))
+        self.assertEqual(33,len(cases))
         original_cases={
             'actualpaidnativedefeatanddurablereturngrantonlypartialauthority',
             'actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority',
@@ -42,6 +42,18 @@ class LastJudgmentEvidenceChecks(unittest.TestCase):
             'unownedlastjudgebodycannotacquireprivateresourceorcastingrights',
         }
         self.assertTrue(original_cases.issubset(set(cases)))
+        remaining_originals = {
+            'actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns',
+            'actualreturnedpartialcannotskiptheoriginalcompleteachievements',
+            'copiedlatertrialreceiptscannotupgradehistoricalnativejobowner',
+            'copiedutilitynamesandunfundedbodycannotcreateaneffect',
+            'freemanasenseandeyedismissalpreserveoriginalnativepayment',
+            'originalpaideyehasfivefinitevisibleobservationwindows',
+            'paidbreakfreereleasesonlyitsoriginalresistedcontrol',
+        }
+        self.assertEqual(32, len(original_cases | remaining_originals))
+        self.assertEqual(original_cases | remaining_originals | {'retiredgasterreportsnopaymentanddoesnotretry'}, set(cases))
+        self.assertIn('addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java', hashes)
         self.assertIn('actualpaidnativedefeatanddurablereturngrantonlypartialauthority',cases)
         self.assertIn('earlierpaidchipcannotauthorizeanunpaidplayerfatalhit',cases)
         self.assertIn('realrenewalprecedesolderpersistentworkusingbonuscapacity',cases)

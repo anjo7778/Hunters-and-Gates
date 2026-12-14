@@ -118,10 +118,21 @@ public final class NativeRangedUtilityGameTests {
         // Explicit disposable component site, entirely before either utility
         // or enemy cast. Keep the Eye's real 16-block query inside native world
         // bounds instead of asking the original near-minY template to bypass them.
-        var anchor=owner.blockPosition().above(24);var level=owner.serverLevel();
+        var level=owner.serverLevel();
+        var origin=owner.blockPosition();
+        // Digging a buried pad released 32 gravity blocks into the Eye query.
+        // Build in clear air above every native column without clearing terrain.
+        int feet=origin.getY()+24;
+        for(int x=-17;x<=17;x++)for(int z=-17;z<=18;z++){
+            int surface=level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+                    origin.getX()+x,origin.getZ()+z);
+            feet=Math.max(feet,surface+19);
+        }
+        h.assertTrue(feet+18<level.getMaxBuildHeight(),"Original vertical clearance");
+        var anchor=new BlockPos(origin.getX(),feet,origin.getZ());
         for(int x=-17;x<=17;x++)for(int z=-17;z<=18;z++){
             level.setBlock(anchor.offset(x,-1,z),Blocks.STONE.defaultBlockState(),3);
-            for(int y=0;y<=5;y++)level.setBlock(anchor.offset(x,y,z),Blocks.AIR.defaultBlockState(),3);
+            for(int y=0;y<=5;y++)h.assertTrue(level.isEmptyBlock(anchor.offset(x,y,z)),"Clear original observation pad");
         }
         var site=new Vec3(anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5);
         h.assertTrue(site.y-16>=level.getMinBuildHeight()&&site.y+18<level.getMaxBuildHeight(),"Declared Eye site respects original native bounds");
@@ -142,7 +153,8 @@ public final class NativeRangedUtilityGameTests {
             public void testPassed(GameTestInfo info,GameTestRunner runner){close();}
             public void testFailed(GameTestInfo info,GameTestRunner runner){close();}
             public void testAddedForRerun(GameTestInfo before,GameTestInfo after,GameTestRunner runner){close();}
-        });h.onEachTick(()->{if(!closed){f.tick();tick();}});}
+        });h.onEachTick(()->{if(!closed){beforeAcknowledgement();f.tick();tick();}});}
+        void beforeAcknowledgement(){}
         abstract void tick();
         @Override public abstract void close();
         void success(){close();h.succeed();}
@@ -156,7 +168,15 @@ public final class NativeRangedUtilityGameTests {
 
     private static final class CancelledGaster extends Run {
         Ravager target;
-        int deniedTick,joins;
+        int deniedTick,joins,notices;
+        static final String NOTICE="Gaster canceled before payment. Check your aim and try again.";
+        @Override void beforeAcknowledgement(){
+            // Count once per queue drain, including the next normal server flush.
+            if(phase==3||phase==4){
+                notices+=f.pendingOverlayCount(NOTICE);
+                h.assertTrue(notices<=1,"Canceled input sent duplicate private overlays");
+            }
+        }
         double priorMana;
         float priorHealth;
         CancelledGaster(GameTestHelper h){super(h,NativeLastJudgmentFixtures.Start.PILOT40);}
@@ -178,6 +198,7 @@ public final class NativeRangedUtilityGameTests {
             }
             if(!f.ready()||target.tickCount==0)return;
             if(phase==2){
+                h.assertTrue(f.pendingOverlayCount(NOTICE)==0,"No prior refusal on the original connection");
                 priorHealth=target.getHealth();priorMana=HunterMana.current(p);
                 var receipts=new ArrayList<NativeCastCommits.Receipt>();
                 Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> cancel=event->{
@@ -192,8 +213,9 @@ public final class NativeRangedUtilityGameTests {
                     response=f.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(p,original("gaster_blaster").name()));
                 }finally{bus.unregister(cancel);}
                 h.assertTrue(joins==1&&receipts.isEmpty()&&!response.truncated()
-                        &&response.messages().stream().filter(x->x.equals("overlay: Gaster canceled before payment. Check your aim and try again.")).count()==1,
-                        "Exactly one private refusal and no replan, joins="+joins+" receipts="+receipts.size()+" response="+response);
+                        &&response.messages().stream().filter(x->x.equals("overlay: "+NOTICE)).count()==f.pendingOverlayCount(NOTICE),
+                        "Exact original synchronous snapshot and no replan, joins="+joins+" receipts="+receipts.size()+" response="+response);
+                System.out.println("HG_CANCEL_INPUT "+response+" mana="+priorMana+" after="+HunterMana.current(p));
                 deniedTick=p.server.getTickCount();phase=3;
             }
             if(phase==3){
@@ -202,13 +224,14 @@ public final class NativeRangedUtilityGameTests {
                         &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")==0
                         &&PowerCombat.activeConstructs(p)==0,"No charge, stray cast, damage, cooldown or capacity leak");
                 if(p.server.getTickCount()-deniedTick<3)return;
+                h.assertTrue(notices==1,"Exactly one private notice on the initial connection after native flush, got "+notices);
                 var receipt=paid(h,p,"gaster_blaster",()->HunterAbilityRegistry.cast(p,original("gaster_blaster").name()),null);
                 h.assertTrue(receipt.paidAmount()>0,"A separate later input pays normally");
                 phase=4;return;
             }
             if(target.getHealth()<priorHealth){
                 h.assertTrue(target.getLastHurtByMob()==p,"Only the later paid input hit the original body");
-                finished(h,f,"gaster_cancel_feedback",Map.of("canceled_joins",joins,"loss",priorHealth-target.getHealth()));
+                finished(h,f,"gaster_cancel_feedback",Map.of("canceled_joins",joins,"notices",notices,"loss",priorHealth-target.getHealth()));
                 success();
             }
         }

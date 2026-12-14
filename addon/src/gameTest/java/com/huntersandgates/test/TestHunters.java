@@ -291,6 +291,15 @@ public final class TestHunters implements AutoCloseable {
         }
         return new NativeCastFeedback(returned,List.copyOf(messages),truncated,earlier.packets().size(),later.packets().size());
     }
+    /** Observe already flushed messages before the regular acknowledgement drains
+     * them. No forced flush, task execution, mutation or packet substitution. */
+    int pendingOverlayCount(String text){
+        var pending=outboundSnapshot(channel);
+        if(pending.truncated())throw new AssertionError("Incomplete original packet observation");
+        return (int)pending.packets().stream().filter(packet->
+                packet instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket chat
+                &&chat.overlay()&&text.equals(chat.content().getString())).count();
+    }
     private record OutboundSnapshot(List<Object> packets,boolean truncated){}
     private static OutboundSnapshot outboundSnapshot(EmbeddedChannel channel){
         var packets=new ArrayList<Object>();var pending=channel.outboundMessages().iterator();

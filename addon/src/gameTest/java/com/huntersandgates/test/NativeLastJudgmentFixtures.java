@@ -192,6 +192,7 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
     }
     public boolean ready(){return !closed&&healthPrepared&&original.ownsNativeConnectionTicking()&&RangedJobTrial.completedNativeJob(player)
             &&RangedPlayerSessions.ready(player).filter(r->r.current(player)).isPresent();}
+    int pendingOverlayCount(String text){return original.pendingOverlayCount(text);}
     TestHunters.NativeCastFeedback observeOriginalCastFeedback(java.util.function.BooleanSupplier input){
         return original.observeNativeCastFeedback(input);
     }

@@ -121,6 +121,16 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         com.huntersandgates.integration.NativeHunterAccess.mana(p),
                         com.huntersandgates.integration.NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel())){
                     int food=p.getFoodData().getFoodLevel();
+                    if("1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))&&(age==1||age%100==0)){
+                        var items=new java.util.TreeMap<String,Integer>();
+                        for(int slot=0;slot<p.getInventory().getContainerSize();slot++){
+                            var stack=p.getInventory().getItem(slot);
+                            if(!stack.isEmpty())items.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+                                    stack.getCount(),Integer::sum);
+                        }
+                        System.out.println("HG_FIELD_RESOURCES age="+age+" food="+food+" hp="+p.getHealth()
+                                +" native_gold="+p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().golds+" owned="+items);
+                    }
                     if(provisions.fieldDue(age,age-lastProvision)){
                         lastProvision=age;
                         provisions.tryInput(food);

@@ -600,6 +600,31 @@ public final class NativeSharedMonarchJourneyGameTests {
             }
             result.sort(Comparator.comparingDouble(p::distanceToSqr));return result;
         }
+        // Only the independent contextual driver. Once all lessons are paid,
+        // use the existing Citadel reserve decision during a real Rebuke gap.
+        // Reach, native availability, learned roots and the exact debit still
+        // control every attempt. Never delay a ready form or main guard.
+        void fieldCover(LivingEntity nearest,boolean active){
+            if(!CONTEXTUAL.equals(caseName)||kind!=Kind.DIVINE||!"1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))
+                    ||age-lastCast<8||!p.hasLineOfSight(nearest)||p.distanceToSqr(nearest)>64)return;
+            int remaining=AbilityCooldowns.remainingTicks(p,"huntersgates",MonarchTechniques.IRON_REBUKE);
+            if(remaining<24)return;
+            var running=PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
+                    PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF);
+            boolean guarded=running.contains(MonarchTechniques.IRON_REBUKE)
+                    ||running.contains("reinforcement_1")||running.contains("reinforcement_2");
+            var input=ChamberRetreat.citadelCover(p.distanceToSqr(nearest),active,guarded,remaining,id->{
+                var ability=PowerCatalog.get().abilities().get(id);
+                return ability!=null&&HunterSkills.hasLearned(p,ability.name())
+                        &&AbilityCooldowns.remainingTicks(p,"huntersgates",id)<=0;
+            });
+            if(input==null)return;
+            double before=HunterMana.current(p);
+            boolean accepted=cast(input);
+            System.out.println("HG_FIELD_RESERVE tick="+p.server.getTickCount()+" age="+age+" root="+input
+                    +" rebuke="+remaining+" accepted="+accepted+" debit="+(before-HunterMana.current(p))
+                    +" hp="+p.getHealth()+" food="+p.getFoodData().getFoodLevel());
+        }
         void combat(MonarchAuthorityTrials.Observation observation){
             var targets=targets(observation);if(targets.isEmpty())return;
             var goals=MonarchAuthorityRules.goals(identity,kind);var prior=MonarchAuthorityTrials.lessonProgress(p);
@@ -635,6 +660,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                         ||(identity.equals("void")||identity.equals("evolution"))&&MonarchAuthorityRules.combat(kind)){
                     if(!selected.isAlive()||selected.isRemoved())return;
                     if(iron&&p.distanceToSqr(selected)<=25)cast(MonarchTechniques.IRON_REBUKE);
+                    if(iron)fieldCover(selected,active);
                     if(!active)retreat(selected,5,targets);
                     else if(ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected)))
                         retreat(selected,4.5,targets);

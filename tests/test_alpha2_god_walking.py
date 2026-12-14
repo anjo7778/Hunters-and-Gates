@@ -286,6 +286,19 @@ public final class GodWalkingProbe {
         need(withdraw(a,guard,List.of(guard),BODY,.6,floor,p->p.x()>=0&&p.z()==0)==null,"respect route limits");
         Point left=new Point(-2,1,0),upper=new Point(0,1,2),lower=new Point(0,1,-2);
         need(withdraw(a,guard,List.of(guard,left,upper,lower),BODY,.6,floor,ALL)==null,"no retreat through other guards");
+        Point close=new Point(3.273,1,0),back=new Point(-4.5,1,0);
+        var pinch=List.of(close,back);
+        java.util.function.Predicate<Point> narrow=q->Math.abs(q.z())<.01;
+        need(withdraw(a,close,pinch,BODY,.6,floor,narrow)==null,"strict retreat pinned");
+        var escape=breakPin(a,close,pinch,BODY,.6,floor,narrow);
+        need(escape!=null&&escape.horizontalDistance(a)<=.240001&&escape.horizontalDistance(close)>3.5
+                &&escape.horizontalDistance(back)>=4,"supported withdrawal into a safe gap");
+        need(breakPin(a,close,List.of(close,new Point(-4.12,1,0)),BODY,.6,floor,narrow)==null,"protect secondary margin");
+        need(breakPin(a,close,List.of(close,left),BODY,.6,floor,ALL)==null,"closer threat wins");
+        need(breakPin(a,close,List.of(left,upper),BODY,.6,floor,ALL)==null,"unseen warning");
+        need(breakPin(a,close,pinch,BODY,.6,new World(),ALL)==null,"no blind movement");
+        need(breakPin(a,close,pinch,BODY,.6,floor,q->false)==null,"no route");
+        need(breakPin(a,close,Collections.nCopies(17,close),BODY,.6,floor,ALL)==null,"bounded threats");
         var far=new Point(7.5,1,0);
         need(withdraw(a,far,List.of(far),BODY,.6,floor,ALL)==null,"resume travel at margin");
         floor.entities.add(new Box(-1,1,-1,-.301,3,1));

@@ -603,6 +603,12 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             var destination=Walking.withdraw(here,point(warning.position()),close,
                     box(p.getBoundingBox().move(p.position().scale(-1))),Math.min(.6,Math.max(0,p.maxUpStep())),
                     walkingTerrain(dungeon,p),at->walkingRegions.stream().anyMatch(r->r.bounds().contains(at)));
+            boolean pinched=destination==null;
+            if(pinched)destination=Walking.breakPin(here,point(warning.position()),close,
+                    box(p.getBoundingBox().move(p.position().scale(-1))),Math.min(.6,Math.max(0,p.maxUpStep())),
+                    walkingTerrain(dungeon,p),at->walkingRegions.stream().anyMatch(r->r.bounds().contains(at)));
+            if(pinched&&contextual()&&age%3==0)System.out.println("HG_FIELD_PIN age="+age+" at="+here
+                    +" warning="+point(warning.position())+" visible="+close+" choice="+destination);
             if(destination!=null){
                 face(warning.getEyePosition());
                 route.clear();walkingStatus="visible_swing_withdrawal";
@@ -1112,6 +1118,32 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                     }
                 }
                 if(safe){best=next;distance=next.horizontalDistance(guard);}
+            }
+            return best;
+        }
+        // With a wall and guards on opposite sides a full retreat can
+        // be impossible. Only on a fresh visible warning, trade clearance
+        // beyond four blocks for an increase in the nearest threat distance.
+        static Point breakPin(Point at,Point warning,List<Point> close,Box body,double step,
+                              Terrain terrain,Predicate<Point> allowed){
+            if(close.size()<2||close.size()>16||!at.finite()||!warning.finite()
+                    ||!close.contains(warning)||!allowed.test(at))return null;
+            double old=at.horizontalDistance(warning);
+            if(old<=EPS||old>=4)return null;
+            for(var p:close)if(!p.finite()||at.horizontalDistance(p)+EPS<old)return null;
+            Point best=null;double clearance=old+EPS;
+            double angle=Math.atan2(at.z-warning.z,at.x-warning.x);
+            for(int i=-8;i<=8;i++){
+                double a=angle+i*Math.PI/16;
+                var next=advance(at,new Point(at.x+Math.cos(a),at.y,at.z+Math.sin(a)),.24,body,step,terrain,allowed);
+                if(next==null)continue;
+                double gap=next.horizontalDistance(warning);
+                for(var p:close){
+                    double after=next.horizontalDistance(p);
+                    if(after+EPS<Math.min(4,at.horizontalDistance(p))){gap=-1;break;}
+                    gap=Math.min(gap,after);
+                }
+                if(gap>clearance){best=next;clearance=gap;}
             }
             return best;
         }

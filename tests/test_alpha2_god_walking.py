@@ -164,6 +164,26 @@ public final class GodWalkingProbe {
         floor.entities.add(new Box(-2,1,.31,2,2,2));
         need(cue.escape(12,origin,List.of(),BODY,.6,floor,ALL)==null,"recheck liquids and bodies");
     }
+    static void group(){
+        Point start=new Point(0,1,0),aim=new Point(16,1,0),a=new Point(5.575,1,0),b=new Point(0,1,6.275);
+        var threats=List.of(a,b);var floor=new World().floor();
+        var next=spaceGroup(start,aim,threats,BODY,.6,floor,ALL);
+        need(next!=null&&next.horizontalDistance(start)<=.240001&&next.horizontalDistance(a)>5.75
+                &&next.horizontalDistance(b)>=6.275,"retreat out of overlap without closing on second guard");
+        var other=spaceGroup(start,aim,List.of(b,a),BODY,.6,floor,ALL);
+        need(next.equals(other),"list order does not decide which guard is ignored");
+        need(spaceGroup(start,aim,threats,BODY,.6,floor,q->q.x()>=0)==null,"no retreat across region boundary");
+        need(spaceGroup(start,aim,threats,BODY,.6,new World(),ALL)==null,"no unsupported retreat");
+        need(spaceGroup(start,aim,List.of(a),BODY,.6,floor,ALL)==null,"retain single guard approach");
+        need(spaceGroup(start,aim,Collections.nCopies(17,a),BODY,.6,floor,ALL)==null,"bounded group");
+        need(spaceGroup(start,aim,List.of(a,new Point(Double.NaN,1,1)),BODY,.6,floor,ALL)==null,"nonfinite");
+        var clear=List.of(new Point(0,1,-7.6),new Point(0,1,7.6));
+        var onward=spaceGroup(start,aim,clear,BODY,.6,floor,ALL);
+        need(onward!=null&&onward.horizontalDistance(aim)<15.77,"resume travel when clear");
+        floor.entities.add(new Box(-1,1,-1,-.301,3,1));
+        floor.liquids.add(new Box(-1,1,-1,1,3,-.301));
+        need(spaceGroup(start,aim,threats,BODY,.6,floor,ALL)==null,"revalidate blocked swept retreat");
+    }
     static void passage(){
         Point start=new Point(0,1,0),enemy=new Point(5,1,0),aim=new Point(16,1,0);
         var world=new World().floor();
@@ -248,7 +268,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -313,6 +333,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_clear_endpoints_do_not_authorize_corner_or_ceiling_collision(self): self.control("swept_obstructions")
     def test_each_input_rechecks_current_entities_and_liquids(self): self.control("changed_terrain")
     def test_visible_distant_burst_respects_crowds_and_floor(self): self.control("burst")
+    def test_spacing_in_overlapping_guard_reach(self): self.control("group")
     def test_supported_guard_pass(self): self.control("passage")
     def test_supported_flank_retains_input_and_floor_limits(self): self.control("flank")
     def test_finite_original_limits_and_immutable_path(self): self.control("bounds")

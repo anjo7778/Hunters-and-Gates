@@ -603,12 +603,18 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             double step=Math.min(.6,Math.max(0,p.maxUpStep()));
             var rooms=Walking.regions(walkingRegions,start,Set.of(lairRegion));
             Walking.Point next=null;
+            boolean spacing=false;
             if(!rooms.isEmpty()){
                 var current=walkingRegions.get(rooms.getFirst()).bounds();
                 var goal=rooms.size()>1?walkingRegions.get(rooms.get(1)).bounds():current;
                 var aim=rooms.size()>1?new Walking.Point((goal.minX()+goal.maxX())*.5,start.y(),(goal.minZ()+goal.maxZ())*.5)
                         :point(Vec3.atBottomCenterOf(encounter.markers().getFirst().position()));
-                next=Walking.passGuard(start,aim,close,body,step,walkingTerrain(dungeon,p),
+                // A single tangent toward the exit ran between two visible guards.
+                // Try to leave the overlap before spending another step on the exit.
+                next=Walking.spaceGroup(start,aim,close,body,step,walkingTerrain(dungeon,p),
+                        at->current.contains(at)||goal.contains(at));
+                spacing=next!=null;
+                if(!spacing)next=Walking.passGuard(start,aim,close,body,step,walkingTerrain(dungeon,p),
                         at->current.contains(at)||goal.contains(at));
             }
             boolean advancing=next!=null;
@@ -616,11 +622,12 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                     at->walkingRegions.stream().anyMatch(region->region.bounds().contains(at)));
             if(next!=null){
                 route.clear();
-                walkingStatus=advancing?"supported_guard_pass":"visible_guard_flank";
+                walkingStatus=spacing?"visible_group_spacing":advancing?"supported_guard_pass":"visible_guard_flank";
                 moveSupported(next,step);
                 if(p.position().distanceToSqr(vector(start))>1e-10)lateralSteps++;
                 if(age%20==0)System.out.println("HG_FIELD_PROGRESS age="+age+" route="+walkingStatus
-                        +" position="+p.position()+" target="+threat.getUUID()+" rooms="+rooms.size());
+                        +" position="+p.position()+" target="+threat.getUUID()+" rooms="+rooms.size()
+                        +" guards="+close.size()+" before="+Math.sqrt(nearest)+" after="+p.distanceTo(threat));
                 return true;
             }
         }
@@ -911,6 +918,42 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 return best;
             }
         }
+        // Only current visible, attacking bodies enter this list. Prefer room progress
+        // outside the overlap. Inside, a short retreat is legal if it improves minimum
+        // clearance without closing on another nearby guard.
+        static Point spaceGroup(Point at,Point aim,List<Point> close,Box body,double step,
+                                Terrain terrain,Predicate<Point> allowed){
+            if(close.size()<2||close.size()>16||!at.finite()||!aim.finite()||!allowed.test(at))return null;
+            double margin=7.5,minimum=margin;
+            for(var guard:close){
+                if(!guard.finite())return null;
+                minimum=Math.min(minimum,at.horizontalDistance(guard));
+            }
+            double distance=at.horizontalDistance(aim);
+            if(distance<.25&&minimum>=margin)return null;
+            double heading=Math.atan2(aim.z-at.z,aim.x-at.x);
+            Point best=null;
+            double bestScore=Double.NEGATIVE_INFINITY;
+            for(int i=0;i<16;i++){
+                double angle=heading+i*Math.PI/8;
+                Point goal=new Point(at.x+Math.cos(angle),at.y,at.z+Math.sin(angle));
+                Point next=advance(at,goal,.24,body,step,terrain,allowed);
+                if(next==null)continue;
+                double clearance=margin;
+                for(var guard:close){
+                    double after=next.horizontalDistance(guard);
+                    if(after+EPS<Math.min(margin,at.horizontalDistance(guard))){clearance=-1;break;}
+                    clearance=Math.min(clearance,after);
+                }
+                if(clearance<0)continue;
+                double gain=distance-next.horizontalDistance(aim);
+                if(minimum<margin?clearance<=minimum+EPS:gain<-.03)continue;
+                double score=clearance-minimum+.35*gain;
+                if(score>bestScore+EPS){best=next;bestScore=score;}
+            }
+            return best;
+        }
+
         // Move around visible guards toward the next connected region. A
         // tangent chosen solely from a moving hostile can trace a closed orbit.
         static Point passGuard(Point at,Point aim,List<Point> close,Box body,double step,

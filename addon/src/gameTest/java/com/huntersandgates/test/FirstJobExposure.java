@@ -3,6 +3,10 @@ package com.huntersandgates.test;
 import com.huntersandgates.classes.HunterClassAccess;
 import com.huntersandgates.progression.UncappedProgressionRules;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 import net.solocraft.api.HunterMana;
@@ -25,9 +29,69 @@ final class FirstJobExposure {
     private double walked;
     private net.minecraft.world.phys.Vec3 entrance;
 
-    // Walk the original flat entry corridor under normal packet validation.
-    // Never target an unseen enemy, break a block or issue an attack. Stop
-    // once in contact, during knockback, or when floor/body checks fail.
+    private BlockPos entryBars;
+    private int sequence,startedMining=-1;
+    private boolean released;
+    private int opened;
+
+    // The original corridor has a grille. Use only ordinary empty-hand
+    // inputs on two visible bars in a single column. The game owns break
+    // speed, permissions, drops, block updates and any damage to the player.
+    private boolean openPassage(ServerPlayer p,int elapsed,java.util.Map<String,Object> report){
+        var level=p.serverLevel();
+        if(entryBars==null){
+            var feet=p.blockPosition();
+            for(int i=1;i<=3;i++){
+                var cell=feet.south(i);
+                if(!level.hasChunkAt(cell))return false;
+                if(level.getBlockState(cell).is(Blocks.IRON_BARS)
+                        &&level.getBlockState(cell.above()).is(Blocks.IRON_BARS)){
+                    entryBars=cell;
+                    report.put("grille",cell.toShortString());
+                    break;
+                }
+            }
+        }
+        if(entryBars==null||opened==2)return false;
+        var cell=opened==0?entryBars.above():entryBars;
+        if(!level.hasChunkAt(cell))return true;
+        if(!level.getBlockState(cell).is(Blocks.IRON_BARS)){
+            require(startedMining>=0&&released&&level.getBlockState(cell).isAir(),
+                    "Only the native break following a complete held input can open this cell");
+            report.put("opened_"+opened,elapsed);
+            opened++;
+            startedMining=-1;
+            released=false;
+            return true;
+        }
+        var eye=p.getEyePosition();
+        var delta=cell.getCenter().subtract(eye);
+        var hit=level.clip(new ClipContext(eye,cell.getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
+        require(delta.lengthSqr()<=16&&hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK
+                &&hit.getBlockPos().equals(cell)&&p.getMainHandItem().isEmpty()
+                &&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Visible empty-hand Survival reach");
+        if(startedMining<0){
+            float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
+            float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                    p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
+            p.connection.handlePlayerAction(new ServerboundPlayerActionPacket(
+                    ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK,cell,hit.getDirection(),++sequence));
+            startedMining=elapsed;
+            report.put("start_"+opened,elapsed);
+        }
+        require(elapsed-startedMining<700,"A held bare-hand interaction must finish or refuse");
+        if(!released&&(elapsed-startedMining+1)*level.getBlockState(cell).getDestroyProgress(p,level,cell)>=1){
+            p.connection.handlePlayerAction(new ServerboundPlayerActionPacket(
+                    ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK,cell,hit.getDirection(),++sequence));
+            released=true;
+            report.put("stop_"+opened,elapsed);
+        }
+        return true;
+    }
+
+    // Walk under normal packet validation. Never issue an attack or
+    // target an unseen enemy. Recheck floor and body clearance each step.
     private void approach(ServerPlayer p,int elapsed,java.util.Map<String,Object> report){
         var level=p.serverLevel();
         if(elapsed<60 || p.isChangingDimension() || p.isNoGravity() || p.isPassenger()
@@ -38,8 +102,13 @@ final class FirstJobExposure {
             entrance=p.position();
             report.put("entrance",entrance.toString());
         }
+        if(openPassage(p,elapsed,report))return;
         var nearest=observed.stream().filter(m->m.tickCount>0 && m.level()==level && m.isAlive() && !m.isRemoved()
-                && level.getEntity(m.getUUID())==m && m instanceof net.minecraft.world.entity.monster.Enemy
+                && level.getEntity(m.getUUID())==m && !(m instanceof net.solocraft.entity.Portal12Entity)
+                && !(m instanceof net.solocraft.entity.PortalJobChangeEntity)
+                && !(m instanceof net.solocraft.entity.SpawnerPortalEntity)
+                && !(m instanceof net.solocraft.entity.IgrisDeadBodyEntity)
+                && JobChangeQuestManager.matchesActiveAttempt(p,m)
                 && p.distanceToSqr(m)<24*24 && p.hasLineOfSight(m))
                 .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
         if(nearest!=null&&p.distanceToSqr(nearest)<2.25)return;
@@ -118,7 +187,7 @@ final class FirstJobExposure {
                     && JobChangeQuestManager.isUnlocked(p) && JobChangeQuestManager.isVisible(p),
                     "Automatic threshold=" + threshold + " ticks=" + ticks + " level=" + state.Level + " xp=" + state.Xp
                             + " points=" + state.SkillPoints + " quest=" + state.unlocked_quests);
-            // Ordinary walking only. No target assignment, artificial damage,
+            // Walk and mine entrance bars. No target assignment, artificial damage,
             // inventory, destination, AI or player-stat changes after entry.
             require(net.solocraft.procedures.JobChangeQuestEntryProcedure.execute(level,p),
                     "Enter with the same original procedure as the quest UI");

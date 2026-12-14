@@ -414,13 +414,20 @@ public final class JudgmentRegistrationServer {
                 &&!p.isInvulnerable()&&!HunterMana.isFree(p),"Live Intermediate without Gate or higher credit");
         if(target==null){
             require(history.size()==2&&history.getCompound("karma").size()==4,"Original four paid contacts");
+            // Use the same readiness boundary as the earlier practice run. A
+            // carried native cooldown must elapse before placing the opponent.
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||HunterMana.current(p)<40)return false;
+            require(JudgmentControl.currentDisclosure(p)&&JudgmentControl.mode(p)==JudgmentControl.Mode.AUTOMATIC
+                    &&RangedUtilityController.eye(p).isEmpty(),"Original settings and no retained Eye");
             int slot=p.getInventory().getFreeSlot();
             require(slot>=0&&slot<9&&p.getOffhandItem().isEmpty(),"Unarmed slot");
             p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(slot));
             var level=p.serverLevel();
             var pos=p.blockPosition();
             for(int x=-3;x<=3;x++)for(int z=6;z<=14;z++){
-                if(Math.abs(x)!=3&&z!=6&&z!=14)continue;
+                // Eye sight is a ray. The Standard beam needs a full block
+                // of width, so leave the middle open between the posts.
+                if((x==0&&z==6)||(Math.abs(x)!=3&&z!=6&&z!=14))continue;
                 var rail=pos.offset(x,0,z);
                 require(level.isEmptyBlock(rail)&&level.getBlockState(rail.below()).is(net.minecraft.world.level.block.Blocks.STONE),
                         "Rails only on the existing test platform");
@@ -476,6 +483,14 @@ public final class JudgmentRegistrationServer {
         HunterAbilityRegistry.cast(p,ability.name());
         eliteCast=age;
         int eliteCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",ability.id());
+        report.put("last_volley",Map.of("age",age,"caster",p.position(),"opponent",target.position(),
+                "target_eye",target.getEyePosition(),"visible",p.hasLineOfSight(target),"cooldown",eliteCooldown,
+                "mana_before",mana,"mana_after",HunterMana.current(p),"receipts",casts.size(),"hp",health));
+        if(casts.isEmpty()){
+            // Failure-only diagnostic. Do not retry or submit this proposal.
+            var diagnosis=com.huntersandgates.families.sans.ranged.RangedNativeAdmission.prepare(p,ability);
+            report.put("after_refusal",diagnosis.denial().name()+" "+diagnosis.reason());
+        }
         require(casts.size()==1&&casts.getFirst().actorId().equals(p.getUUID())&&!casts.getFirst().borrowed()
                 &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                 &&casts.getFirst().ability()==ability&&casts.getFirst().paidAmount()>0

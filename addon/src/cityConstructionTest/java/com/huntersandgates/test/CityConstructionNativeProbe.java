@@ -53,7 +53,9 @@ public final class CityConstructionNativeProbe {
     public static void profileStartup(net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) {
         if (!Boolean.getBoolean("huntersgates.cityConstructionNative")
                 || !GEOGRAPHIC) return;
+        NationalStartupIo.start(FMLPaths.GAMEDIR.get().resolve("tellus/cache"));
         HybridStartupProfile.start(row -> {
+            NationalStartupIo.boundary((String)row.get("phase"));
             var report = new LinkedHashMap<>(row);
             report.put("source", System.getProperty("huntersgates.cityProviderNativeSource", "local"));
             report.put("mode", REOPEN ? "reopen" : "fresh");
@@ -76,6 +78,8 @@ public final class CityConstructionNativeProbe {
     @SubscribeEvent
     public static void stopProfile(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
         HybridStartupProfile.finish("stopped_before_start");
+        var partial = NationalStartupIo.stop();
+        if (!partial.isEmpty()) com.mojang.logging.LogUtils.getLogger().info("HG_ABORTED_IO {}", PROFILE_JSON.toJson(partial));
     }
 
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void begin(LevelEvent.Load event){
@@ -157,6 +161,16 @@ public final class CityConstructionNativeProbe {
             var progress=new LinkedHashMap<String,Object>();progress.put("schema",GEOGRAPHIC?4:NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
             progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
         }catch(Throwable failure){finish(event.getServer(),failure);}
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void beginTick(ServerTickEvent.Pre event) {
+        if (started && !finished && GEOGRAPHIC && event.getServer()==level.getServer())
+            NationalStartupIo.tickStart();
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void endTick(ServerTickEvent.Post event) {
+        if (started && !finished && GEOGRAPHIC && event.getServer()==level.getServer())
+            NationalStartupIo.tickEnd();
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         if(!started||finished||event.getServer()!=level.getServer())return;
@@ -259,11 +273,14 @@ public final class CityConstructionNativeProbe {
     private static void finish(MinecraftServer server,Throwable failure){
         if(gradeProof!=null)gradeProof.close();
         if(finished)return;finished=true;
+        NationalStartupIo.tickEnd();
+        var io = NationalStartupIo.stop();
         if(terrainPair!=null){terrainPair.close();terrainPair=null;}
         var trafficFailure=failure!=null&&trafficTrial!=null?trafficTrial.diagnostics():Map.<String,Object>of();
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
         var data=new LinkedHashMap<String,Object>();data.put("schema",GEOGRAPHIC?4:NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("startup_observation",startupObservation);
+        if (GEOGRAPHIC) data.put("geographic_io",io);
         data.put("geographic_candidate",GEOGRAPHIC);
         data.put("provider_configuration_hash",CityProviderServer.bindingFor(level).map(com.huntersandgates.worldgen.provider.CityProviderBinding::configurationHash).orElse(""));
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);

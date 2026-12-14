@@ -192,6 +192,38 @@ def startup_phases(path, source, mode, *, require_complete=True):
     return rows
 
 
+def io_observation(result, phases):
+    """Use only complete native recordings. I/O calls can overlap on multiple threads."""
+    io = result.get("geographic_io")
+    if (not isinstance(io, dict) or io.get("complete") is not True
+            or type(io.get("unrecorded_ticks")) is not int or io["unrecorded_ticks"] != 0):
+        raise ValueError("Missing or incomplete geographic I/O trace")
+    expected = [phase["phase"] for phase in phases]+["physical_construction"]
+    rows = io.get("phases")
+    if not isinstance(rows, list) or len(rows) != len(expected):
+        raise ValueError("I/O boundaries differ from the recorded startup")
+    keys = {"dataset_reads","dataset_writes","dataset_read_bytes","dataset_write_bytes",
+            "dataset_read_sum_ns","dataset_write_sum_ns","tellus_requests_started",
+            "tellus_requests_finished","tellus_reported_bytes"}
+    for i, (row, name) in enumerate(zip(rows, expected), 1):
+        if (not isinstance(row, dict) or type(row.get("sequence")) is not int or row["sequence"] != i
+                or row.get("phase") != name or not isinstance(row.get("io"), dict)
+                or set(row["io"]) != keys or any(type(n) is not int or n < 0 for n in row["io"].values())):
+            raise ValueError("Invalid dataset counters or phase order")
+        for op in ("read", "write"):
+            if not row["io"][f"dataset_{op}s"] and (row["io"][f"dataset_{op}_bytes"] or row["io"][f"dataset_{op}_sum_ns"]):
+                raise ValueError("Dataset work without observed operations")
+    ticks = io.get("server_tick_pre_to_probe_post_ns")
+    if (not isinstance(ticks, list) or not 1 <= len(ticks) <= 32768
+            or any(type(t) is not int or t <= 0 for t in ticks)):
+        raise ValueError("Missing actual construction tick observations")
+    timing = sorted(ticks)
+    return {"io_scope": "JFR dataset file events including EOF, Tellus reporter callbacks only",
+            "phases": rows, "tick_scope": "construction server tick pre to probe post, excluding sleep",
+            "count": len(ticks), "p50_ns": timing[(len(ticks)-1)//2],
+            "p95_ns": timing[(95*len(ticks)-1)//100], "peak_ns": timing[-1]}
+
+
 def measured_geography(result, plan):
     """Count plans separately from admitted terrain and physical construction."""
     countries, sites = PLANS[plan]
@@ -272,6 +304,7 @@ def run(source, jar, expected_sha, run_name, output, plan="national"):
                 observation["geography"]=measured_geography(result, plan)
                 observation["startup"]=startup_observation(result)
                 observation["phases"]=startup_phases(base/"logs/latest.log",source,mode)
+                observation["io"]=io_observation(result, observation["phases"])
                 observation["cache_after"]=cache_snapshot(base/"tellus/cache")
                 if mode=="warm":matched_results(results["cold"],result)
                 observation["status"]="passed"
@@ -280,6 +313,17 @@ def run(source, jar, expected_sha, run_name, output, plan="national"):
                 # Collect bounded diagnostics even if construction fails. Never
                 # let missing diagnostics mask the original verifier failure.
                 if observation["status"]=="failed":
+                    # Preserve separate observed values when an independent gate
+                    # rejects a result. This path cannot mark a stage passed.
+                    raw = base/("city-construction-reopen-result.json" if mode=="reopen" else "city-construction-native-result.json")
+                    if raw.is_file() and raw.stat().st_size <= 8*1024**2:
+                        try:
+                            data = json.loads(raw.read_text(encoding="utf-8"))
+                            if data.get("source")==source and data.get("mode")==("reopen" if mode=="reopen" else "fresh"):
+                                observation["unqualified_observation"]=dict(startup=data.get("startup_observation"),
+                                    geography=measured_geography(data,plan),io_complete=data.get("geographic_io",{}).get("complete"))
+                        except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                            observation["diagnostic_error"]=str(error)[:256]
                     try:
                         observation["partial_phases"]=startup_phases(base/"logs/latest.log",source,mode,require_complete=False)
                     except (OSError, ValueError, TypeError, AttributeError) as error:
@@ -291,6 +335,9 @@ def run(source, jar, expected_sha, run_name, output, plan="national"):
                 for item in base.glob("*result.json"):shutil.copy2(item,stage/item.name)
                 for item in base.glob("native-geographic-shaping-*-diagnostic.json"):
                     if item.stat().st_size <= 512*1024:shutil.copy2(item,stage/item.name)
+                coast = base/"native-geographic-coastal-planning-diagnostic.json"
+                if mode != "reopen" and coast.is_file() and coast.stat().st_size <= 2*1024**2:
+                    shutil.copy2(coast,stage/coast.name)
                 for relative in ("world/level.dat","world/data","logs","crash-reports"):
                     item=base/relative;target=stage/relative
                     if item.is_dir():shutil.copytree(item,target)

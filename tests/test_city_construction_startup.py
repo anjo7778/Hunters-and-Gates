@@ -18,6 +18,33 @@ class StartupObservationTests(unittest.TestCase):
             "jvm_uptime_at_server_started_ms": 5000, "level_load_to_server_started_ms": 1000,
             "loaded_chunks_at_server_started": 7}}
 
+    def test_io_boundaries_and_observed_tick_distribution(self):
+        import copy
+        phases=[{"phase":"before_level_load"},{"phase":"city_admission"}]
+        counts=dict(dataset_reads=1,dataset_writes=0,dataset_read_bytes=321,dataset_write_bytes=0,
+                    dataset_read_sum_ns=907,dataset_write_sum_ns=0,tellus_requests_started=2,
+                    tellus_requests_finished=1,tellus_reported_bytes=16)
+        rows=[dict(sequence=i,phase=phase,io=dict(counts))
+              for i,phase in enumerate(["before_level_load","city_admission","physical_construction"],1)]
+        base=dict(complete=True,unrecorded_ticks=0,phases=rows,
+                  server_tick_pre_to_probe_post_ns=list(range(20,0,-1)))
+        def measure(io):
+            return M.io_observation({"geographic_io":io},phases)
+        result=measure(base)
+        self.assertEqual((20,10,19,20),tuple(result[k] for k in ("count","p50_ns","p95_ns","peak_ns")))
+        self.assertEqual(list(range(20,0,-1)),base["server_tick_pre_to_probe_post_ns"])
+        for values in (dict(complete=False),dict(unrecorded_ticks=1),dict(phases=rows[:2]),
+                       dict(phases=rows[::-1]),dict(server_tick_pre_to_probe_post_ns=[]),
+                       dict(server_tick_pre_to_probe_post_ns=[False]),dict(unrecorded_ticks=False)):
+            with self.assertRaises(ValueError):
+                measure(dict(base,**values))
+        for bad in (dict(dataset_reads=0),dict(tellus_reported_bytes=-1),dict(dataset_read_sum_ns=True),
+                    dict(unexpected_filename="private")):
+            data=copy.deepcopy(base)
+            data["phases"][1]["io"].update(bad)
+            with self.assertRaises(ValueError):
+                measure(data)
+
     def test_accepts_only_measured_completed_native_startup(self):
         data = self.valid()
         self.assertEqual(M.startup_observation(data), data["startup_observation"])

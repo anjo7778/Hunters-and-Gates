@@ -257,6 +257,9 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         if(attacker!=null){
             row.put("attacker_distance",p.distanceTo(attacker));
             row.put("attacker_visible",p.hasLineOfSight(attacker));
+            if(attacker instanceof DungeonMobEntity seen&&PowerCombat.hasLoadedLineOfSight(p,seen)){
+                row.put("visible_action",seen.currentAction());row.put("visible_sequence",seen.actionSequence());
+            }
         }
         if(!measuringCitadel&&contextual()){
             row.put("phase",phase);row.put("world",p.serverLevel().dimension().location().toString());
@@ -532,6 +535,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private final List<Map<String,Object>> approachInputs=new ArrayList<>();
     private int approachSwings,approachHits,lateralSteps;
     private Walking.Burst observedBurst;
+    private final Map<UUID,Integer> publicSequences=new HashMap<>();
+    private int publicSignals;
     private int burstSteps,burstStarts;
     private Map<String,Object> lastApproach;
     // The first field comparison walked into a visible First Draft at age 155.
@@ -543,6 +548,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         var close=new ArrayList<Walking.Point>();
         DungeonMobEntity warning=null;
         double warningRange=64;
+        DungeonMobEntity distant=null;
+        double distantRange=18*18;
         for(var mob:dungeon.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(18))){
             if(!mob.isAlive()||mob.isRemoved()||mob.isNoAi()||mob.noPhysics||mob.getTarget()!=p
                     ||BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).equals(BOSS)
@@ -552,8 +559,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             if(distance<=64&&close.size()<=16)close.add(point(mob.position()));
             // Public animation on a visible hostile only. No private strike
             // clock, hidden attacker coordinates or native state changes.
-            if(distance<=warningRange&&mob instanceof DungeonMobEntity seen&&Walking.attackCue(seen.currentAction())){
-                warningRange=distance;warning=seen;
+            if(mob instanceof DungeonMobEntity seen){
+                String action=seen.currentAction();
+                boolean special=Walking.fieldSpecial(action);
+                if(publicSignals<128&&!Objects.equals(publicSequences.put(mob.getUUID(),seen.actionSequence()),seen.actionSequence())){
+                    publicSignals++;
+                    System.out.println("HG_FIELD_SIGNAL age="+age+" target="+mob.getUUID()+" action="+action
+                            +" sequence="+seen.actionSequence()+" distance="+Math.sqrt(distance));
+                }
+                if(distance<=warningRange&&(special||Walking.attackCue(action))){
+                    warningRange=distance;warning=seen;
+                }else if(special&&distance>64&&distance<=distantRange){
+                    distant=seen;distantRange=distance;
+                }
             }
             if(distance<=nearest){threat=mob;nearest=distance;}
         }
@@ -573,6 +591,23 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 if(p.position().distanceToSqr(vector(here))>1e-10)lateralSteps++;
                 if(age%4==0)System.out.println("HG_FIELD_CUE age="+age+" action="+warning.currentAction()
                         +" sequence="+warning.actionSequence()+" before="+Math.sqrt(warningRange)+" after="+p.distanceTo(warning));
+                return true;
+            }
+        }
+        // At range only move on a live, visible special. Do not turn it
+        // into a hit receipt or refresh the independent post-impact memory.
+        if(distant!=null&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
+            var at=point(p.position());
+            double step=Math.min(.6,Math.max(0,p.maxUpStep()));
+            var next=Walking.evadeSpecial(distant.currentAction(),at,point(distant.position()),close,
+                    box(p.getBoundingBox().move(p.position().scale(-1))),step,walkingTerrain(dungeon,p),
+                    pos->walkingRegions.stream().anyMatch(region->region.bounds().contains(pos)));
+            if(next!=null){
+                route.clear();walkingStatus="visible_special_sidestep";face(distant.getEyePosition());
+                moveSupported(next,step);
+                if(p.position().distanceToSqr(vector(at))>1e-10)lateralSteps++;
+                if(age%10==0)System.out.println("HG_FIELD_SPECIAL age="+age+" action="+distant.currentAction()
+                        +" target="+distant.getUUID()+" distance="+p.distanceTo(distant));
                 return true;
             }
         }
@@ -937,6 +972,29 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         // In 49197195090 five contacts ten ticks apart landed at almost
         // the same coordinates. Sidestep relative to the last visible hit
         // from outside melee range, respecting every nearer visible body.
+        // Exact public clip names from the three observed guard families.
+        // Neither a hidden action nor an arbitrary animation grants a cue.
+        private static final Set<String> SPECIALS=Set.of(
+                "special_signature_first_draft","special_signature_first_draft_surge","special_signature_first_draft_echo",
+                "special_signature_unnamed_thing","special_signature_unnamed_thing_surge","special_signature_unnamed_thing_echo",
+                "special_signature_the_last_experiment","special_signature_the_last_experiment_surge",
+                "special_signature_the_last_experiment_echo","special_devour","special_spawn_split",
+                "special_chaos_maul","special_warp_charge","special_void_rend","special_collapse");
+        static boolean fieldSpecial(String name){return name!=null&&SPECIALS.contains(name);}
+        static Point evadeSpecial(String action,Point at,Point source,List<Point> close,Box body,double step,
+                                  Terrain terrain,Predicate<Point> allowed){
+            double gap=at.horizontalDistance(source);
+            if(!fieldSpecial(action)||!at.finite()||!source.finite()||gap<=8||gap>18
+                    ||!allowed.test(at)||close.size()>16)return null;
+            double dx=(at.x-source.x)/gap,dz=(at.z-source.z)/gap;
+            for(int side:new int[]{1,-1}){
+                var aim=new Point(at.x-side*dz,at.y,at.z+side*dx);
+                var next=advance(at,aim,.24,body,step,terrain,allowed);
+                if(next!=null&&next.horizontalDistance(source)>=gap&&close.stream().allMatch(other->
+                        other.finite()&&next.horizontalDistance(other)+EPS>=Math.min(7.5,at.horizontalDistance(other))))return next;
+            }
+            return null;
+        }
         static boolean attackCue(String animation){
             return animation!=null&&animation.length()<=16&&animation.matches("attack(?:_?[0-9]+)?");
         }

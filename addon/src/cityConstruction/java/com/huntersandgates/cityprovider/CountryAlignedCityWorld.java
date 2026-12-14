@@ -59,6 +59,10 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         var projection=new com.huntersandgates.country.CountryGeography.Projection(com.yucareux.tellus.worldgen.EarthProjection.projectionModeId(),earth.settings().worldScale());
         HybridStartupProfile.phase("country_generation");
         var countries=com.huntersandgates.country.CountryGeography.generate(seed,config,projection);
+        // Called only when the country owner creates a brand new geographic file.
+        // Keep the original eight-country comparison at its original coordinates.
+        if ("national".equals(System.getProperty("huntersgates.cityGeographicPlan","national")))
+            countries=com.huntersandgates.country.StartingRegionPlacement.propose(config,countries);
         if(HybridStartupProfile.installed())HybridStartupProfile.phase("country_registration",java.util.Map.of("countries",countries.size()));
         return java.util.Optional.of(countries);
     }

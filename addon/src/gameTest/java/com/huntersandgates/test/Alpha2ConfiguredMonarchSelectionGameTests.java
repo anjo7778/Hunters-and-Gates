@@ -476,8 +476,63 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }
     }
 
+    /** Two isolated controlled XP banks exercise the real level owner and
+     * quest check. No selection state, advancement points or trial win here. */
+    private static void firstJobBoundary(GameTestHelper h,int threshold){
+        var level=h.getLevel();
+        var rule=level.getGameRules().getRule(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);
+        int previous=rule.get();
+        try(var fixture=TestHunters.unawakened(h)){
+            rule.set(threshold,level.getServer());
+            fixture.observeNativePresences();
+            var p=fixture.player;
+            var survival=net.minecraft.world.level.GameType.SURVIVAL;
+            p.setGameMode(survival);survival.updatePlayerAbilities(p.getAbilities());p.onUpdateAbilities();
+            h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(p,net.solocraft.api.hunter.HunterClassRegistry.FIGHTER),
+                    "Use the original ordinary class before any Job selection");
+            var role=HunterClassAccess.role(p);
+            var state=fixture.state();
+            state.Player=true;
+            state.Level=state.prevLevel=threshold-1;
+            state.Strength=10;state.Speed=20;state.perception=30;
+            state.Vitality=40;state.Intelligence=50;state.Durability=60;state.SkillPoints=7;
+            state.Xp=com.huntersandgates.progression.UncappedProgressionRules.requiredBetween(threshold-1,threshold).doubleValue()+.25;
+            int configured=p.level().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);
+            JobChangeQuestManager.unlockIfEligible(p.serverLevel(),p,configured);
+            h.assertTrue(configured==threshold&&role.isPresent()&&!HunterMana.isFree(p)&&!JobChangeQuestManager.isUnlocked(p)
+                    &&!JobChangeQuestManager.isVisible(p)&&!JobChangeQuestManager.isFinished(p)
+                    &&JobChangeQuestManager.activeAttemptId(p)==null&&VesselRegistry.of(p).isEmpty(),
+                    "One level short of the configured threshold cannot offer a first Job");
+            net.solocraft.procedures.LevelUpProcedure.execute(p.level(),p.getX(),p.getY(),p.getZ(),p);
+            JobChangeQuestManager.unlockIfEligible(p.serverLevel(),p,configured);
+            h.assertTrue(state.Level==threshold&&state.Xp==.25&&state.SkillPoints==10
+                    &&JobChangeQuestManager.isUnlocked(p)&&JobChangeQuestManager.isVisible(p)
+                    &&!JobChangeQuestManager.isFinished(p)&&!JobChangeQuestManager.isSelectionPending(p)
+                    &&state.JOB==0&&state.jobadvpoint==0&&JobChangeQuestManager.activeAttemptId(p)==null,
+                    "Native level, XP remainder, three points and quest availability without a completed Job");
+            h.assertTrue(JobChangeQuestManager.startDungeonRun(p),"Ordinary eligible first attempt must still start");
+            var attempt=JobChangeQuestManager.activeAttemptId(p);
+            h.assertTrue(attempt!=null&&JobChangeQuestManager.isDungeonActive(p)
+                    &&JobChangeQuestManager.isAttemptActive(p.server,attempt),"Original attempt owns the active state");
+            h.assertTrue(JobChangeQuestManager.failActiveAttempt(p)&&!JobChangeQuestManager.isDungeonActive(p)
+                    &&JobChangeQuestManager.retryDelayTicks(p)>0&&!JobChangeQuestManager.startDungeonRun(p)
+                    &&JobChangeQuestManager.activeAttemptId(p)==null&&!JobChangeQuestManager.isAttemptActive(p.server,attempt)
+                    &&state.JOB==0&&state.jobadvpoint==0&&!JobChangeQuestManager.isFinished(p)
+                    &&HunterClassAccess.role(p).equals(role)&&VesselRegistry.of(p).isEmpty(),
+                    "A failed ordinary attempt retains the native retry lock without awarding a Vessel");
+            System.out.println("HG_FIRST_JOB_CONTROLLED actor="+p.getUUID()+" threshold="+configured+" attempt="+attempt
+                    +" xp="+state.Xp+" points="+state.SkillPoints+" retry="+JobChangeQuestManager.retryDelayTicks(p));
+        }finally{rule.set(previous,level.getServer());}
+    }
     private static void selection(GameTestHelper helper,String id){
         profile(helper,id);var server=helper.getLevel().getServer();
+        if(id.equals("destruction")){
+            var prior=Alpha2NativeMonarchClaimsGameTests.claims(helper);
+            firstJobBoundary(helper,40);
+            firstJobBoundary(helper,61);
+            helper.assertTrue(prior.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper)),
+                    "First Job controls must leave the original claims untouched");
+        }
         var entry=MonarchRoster.byId(id).orElseThrow();var vessel=MonarchNativeAccess.vessel(entry).orElseThrow();
         var key=MonarchNativeAccess.claimKey(entry).orElseThrow();var ledger=VesselClaimSavedData.get(server.overworld());
         var before=Alpha2NativeMonarchClaimsGameTests.claims(helper);var priorPolicy=PowerPolicyServer.policy(server);

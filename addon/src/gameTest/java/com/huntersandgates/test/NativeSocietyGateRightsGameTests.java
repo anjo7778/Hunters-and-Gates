@@ -660,6 +660,64 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void portableScannersMustObserveTheGateBeforeDisclosingItsThreat(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var player = f.player(true).player;
+            var level = player.serverLevel();
+            Entity near = f.gate();
+            var site = f.fixtureOrigin.atY(level.getMaxBuildHeight() - 20);
+            player.setPos(site.getX() + .5, site.getY(), site.getZ() + .5);
+            near.setPos(player.getX() + 6, player.getY(), player.getZ());
+            var original = near.getPersistentData().copy();
+            var pocket = player.getPersistentData().copy();
+            long money = PlayerGuildFunds.balance(player);
+            int rank = DungeonExpansionCompatibility.gateRank(near);
+            helper.assertTrue(rank >= 1 && rank <= 9 && player.hasLineOfSight(near)
+                    && com.huntersandgates.society.gate.GateAccessService.nearestGate(player) == near, "Open view of the real nearest Gate");
+            var wall = new java.util.LinkedHashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
+            try {
+                for (int y = 0; y < 8; ++y) {
+                    var cell = site.offset(3, y, 0);
+                    var prior = level.getBlockState(cell);
+                    helper.assertTrue(prior.isAir(), "Only build the temporary wall in open space");
+                    wall.put(cell, prior);
+                    level.setBlock(cell, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+                }
+                helper.assertTrue(!player.hasLineOfSight(near) && com.huntersandgates.society.gate.GateAccessService.nearestGate(player) == near,
+                        "Native sight is blocked while the original Gate remains nearby");
+                for (boolean advanced : new boolean[]{false, true}) {
+                    var directed = com.huntersandgates.immersion.GateScannerService.readTarget(player, near, advanced);
+                    var portable = com.huntersandgates.immersion.GateScannerService.read(player, advanced);
+                    helper.assertTrue(directed.contains("no available Gate") && directed.equals(portable),
+                            "An opaque wall must hide both the direct and portable reading, advanced=" + advanced
+                                    + ", directed=" + directed + ", portable=" + portable);
+                }
+                Entity farther = f.gate();
+                farther.setPos(player.getX(), player.getY(), player.getZ() + 10);
+                int other = DungeonExpansionCompatibility.gateRank(farther);
+                helper.assertTrue(other >= 1 && other <= 9 && player.hasLineOfSight(farther)
+                        && com.huntersandgates.society.gate.GateAccessService.nearestGate(player) == near, "Second Gate is farther away but visible");
+                for (boolean advanced : new boolean[]{false, true}) {
+                    helper.assertTrue(com.huntersandgates.immersion.GateScannerService.read(player, advanced).equals(
+                            com.huntersandgates.immersion.GateScannerReading.format(other, advanced)),
+                            "Portable scanner selects the visible Gate behind a closer blocked candidate");
+                }
+                farther.discard();
+            } finally {
+                wall.forEach((cell, state) -> level.setBlock(cell, state, 2));
+            }
+            helper.assertTrue(player.hasLineOfSight(near) && original.equals(near.getPersistentData())
+                    && pocket.equals(player.getPersistentData()) && PlayerGuildFunds.balance(player) == money
+                    && !GateOperationsManager.isOwnedGate(near) && !GateEntryManager.isOccupied(near),
+                    "Restoring visibility preserves the original Gate, player, reservations and money");
+            for (boolean advanced : new boolean[]{false, true})
+                helper.assertTrue(com.huntersandgates.immersion.GateScannerService.read(player, advanced).equals(
+                        com.huntersandgates.immersion.GateScannerReading.format(rank, advanced)),
+                        "Both scanners must observe the nearby Gate again after reopening the sightline");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void scannerReadsActualNearbyGateWithoutOpeningOrReservingIt(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var visitor = f.player(true);

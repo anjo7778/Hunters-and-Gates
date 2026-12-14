@@ -1156,6 +1156,25 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             }
             return null;
         }
+        // Controlled Beginner approach only. Prefer a conservative clear
+        // shoulder and corridor to the visible eye. Does not call the planner,
+        // inspect hidden targets, assign a hostile, reserve a head or pay.
+        static boolean standardLane(Point feet,Point eye,Terrain terrain){
+            double horizontal=feet.horizontalDistance(eye);
+            if(!feet.finite()||!eye.finite()||horizontal<.25||horizontal>10+EPS
+                    ||Math.abs(eye.y-feet.y)>10)return false;
+            double dx=(eye.x-feet.x)/horizontal,dz=(eye.z-feet.z)/horizontal;
+            Point start=new Point(feet.x+1.6*dz,feet.y+1.8,feet.z-1.6*dx);
+            Point last=start;
+            for(int i=1;i<=16;i++){
+                double f=i/16.0;
+                Point to=new Point(start.x+(eye.x-start.x)*f,start.y+(eye.y-start.y)*f,start.z+(eye.z-start.z)*f);
+                if(!terrain.clear(new Box(Math.min(last.x,to.x)-.5,Math.min(last.y,to.y)-.5,Math.min(last.z,to.z)-.5,
+                        Math.max(last.x,to.x)+.5,Math.max(last.y,to.y)+.5,Math.max(last.z,to.z)+.5)))return false;
+                last=to;
+            }
+            return true;
+        }
         static Plan sightPath(Point start,Point target,Box body,double step,Terrain terrain,
                               Predicate<Point> allowed,Predicate<Point> visible){
             if(!start.finite()||!target.finite()||!allowed.test(start))return new Plan(List.of(),0,false);

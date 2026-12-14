@@ -670,7 +670,9 @@ public final class JudgmentRegistrationServer {
         // Approach through supported floor first. Never retry a refused shot
         // or treat a clear player sight line as a verified muzzle path.
         final double engagement=10;
-        var foe=originals.values().stream().filter(m->p.distanceToSqr(m)<=engagement*engagement&&p.hasLineOfSight(m))
+        var laneTerrain=walkingTerrain(world,p);
+        var foe=originals.values().stream().filter(m->!m.isInvisible()&&p.distanceToSqr(m)<=engagement*engagement&&p.hasLineOfSight(m))
+                .filter(m->Walking.standardLane(here,point(m.getEyePosition()),laneTerrain))
                 .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
         net.minecraft.world.entity.Mob pursuit=null;
         if(foe==null&&room<0){
@@ -727,13 +729,16 @@ public final class JudgmentRegistrationServer {
             var destination=route.size()>1?next:goal;
             var target=pursuit;
             boolean approach=route.size()==1&&target!=null;
+            int[] inspected={0};
             var plan=Walking.search(here,4096,48,at->Walking.neighbors(at,shape,step,terrain,
                     pos->current.contains(pos)||next.contains(pos)),
                     approach?at->vector(at).distanceToSqr(target.position())<=engagement*engagement
                             &&PowerCombat.blockedEnd(world,p,vector(at).add(0,p.getEyeHeight(),0),target.getEyePosition())
-                                    .distanceToSqr(target.getEyePosition())<1e-8:destination::contains,
+                                    .distanceToSqr(target.getEyePosition())<1e-8
+                            &&++inspected[0]<=96&&Walking.standardLane(at,point(target.getEyePosition()),laneTerrain):destination::contains,
                     approach?at->at.horizontalDistance(point(target.position())):destination::horizontalDistance);
             advance.addAll(plan.points());report.put("searched",plan.visited());
+            report.put("lanes_inspected",Math.min(96,inspected[0]));report.put("complete_path",plan.complete());
         }
         while(!advance.isEmpty()&&vector(advance.peekFirst()).distanceToSqr(p.position())<1e-8)advance.removeFirst();
         if(advance.isEmpty())return false;

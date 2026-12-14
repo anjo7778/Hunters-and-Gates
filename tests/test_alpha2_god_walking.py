@@ -196,6 +196,22 @@ public final class GodWalkingProbe {
         floor.liquids.add(new Box(-1,1,-1,1,3,-.301));
         need(spaceGroup(start,aim,threats,BODY,.6,floor,ALL)==null,"revalidate blocked swept retreat");
     }
+    static void shoulder(){
+        var at=new Point(0,1,0);
+        var eye=new Point(9,2.35,0);
+        var world=new World().floor();
+        need(standardLane(at,eye,world),"open supported approach");
+        world.blocks.add(new Box(-1,2,-2,1,4,-1));
+        need(!standardLane(at,eye,world),"player ray clear but summoning shoulder obstructed");
+        need(standardLane(new Point(0,1,3),eye,world),"different supported lane clears obstacle");
+        world.blocks.add(new Box(4,1,-4,5,4,4));
+        need(!standardLane(new Point(0,1,3),eye,world),"partial wall along projected path");
+        need(!standardLane(at,new Point(11,2,0),world)&&!standardLane(at,new Point(0,2,0),world)
+                &&!standardLane(at,new Point(Double.NaN,2,0),world),"bounded position and heading");
+        var limited=new World().floor();
+        limited.loaded=new Box(-1,0,-1,15,5,3);
+        need(!standardLane(at,eye,limited),"unavailable shoulder");
+    }
     static void staleSignals(){
         var w=new WarningWindow();
         UUID split=new UUID(0,1),other=new UUID(0,2);
@@ -335,7 +351,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "signals"->staleSignals();case "special"->special();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "shoulder"->shoulder();case "signals"->staleSignals();case "special"->special();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -403,6 +419,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_spacing_in_overlapping_guard_reach(self): self.control("group")
     def test_withdraw_on_visible_swing_only(self): self.control("withdrawal")
     def test_active_encounter_uses_native_regions(self): self.control("pursuit")
+    def test_shoulder_and_corridor(self): self.control("shoulder")
     def test_one_public_sequence_cannot_displace_every_defense(self): self.control("signals")
     def test_public_special_reaction_respects_other_guards(self): self.control("special")
     def test_supported_guard_pass(self): self.control("passage")

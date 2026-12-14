@@ -16,6 +16,9 @@ public final class RangedHudEditorScreen extends Screen {
     public RangedHudEditorScreen(Screen parent){super(Component.translatable("gui.huntersgates.sans.presentation.move"));this.parent=parent;draft=RangedPresentationConfig.get().hud();}
     @Override public boolean isPauseScreen(){return false;}
     @Override protected void init(){done=addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(width/2-45,height-27,90,20).build());}
+    // Screen.render calls this after our preview is drawn. Blurring that
+    // preview makes the placement tool unreadable even with no movement.
+    @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){}
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         g.fill(0,0,width,30,0xb0101820);g.drawCenteredString(font,Component.translatable("gui.huntersgates.sans.presentation.drag_hint"),width/2,10,0xffe1f4ff);
         RangedHudClient.renderPanel(g,draft,true);super.render(g,mx,my,partial);

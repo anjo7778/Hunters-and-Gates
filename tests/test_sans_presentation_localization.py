@@ -39,15 +39,17 @@ class SansPresentationLocalizationTests(unittest.TestCase):
 
     def test_original_combined_table_has_102_disjoint_presentation_keys(self):
         self.assertEqual(assets.verify_osteoforge_language(self.root), self.original)
-        # Preserve all 102 original display labels from 94a179fba. The only
-        # additional presentation key is the explicit idle preference.
+        # Preserve the original 102 labels and the idle preference.
+        extra={"hud.huntersgates.sans.value.partial_required":"Partial Authority needed",
+               "hud.huntersgates.sans.hall_status":"Hall %s","hud.huntersgates.sans.gate_status":"Gate %s"}
+        self.assertEqual({key:self.values[key] for key in extra},extra)
         idle = "gui.huntersgates.sans.presentation.auto_hide"
-        original = self.keys - {idle}
+        original = self.keys - {idle} - set(extra)
         self.assertEqual(len(original), 102)
         self.assertEqual(hashlib.sha256("\n".join(sorted(original)).encode()).hexdigest(),
                          "2258aaf26b76bc945a7d624dbaeb08e9f2e98e15ca9ae63a8a1573f00a3381c4")
-        self.assertEqual(self.keys, original | {idle})
-        self.assertEqual(len(json.loads(self.catalog.read_bytes())["keys"]), 103)
+        self.assertEqual(self.keys, original | {idle} | set(extra))
+        self.assertEqual(len(json.loads(self.catalog.read_bytes())["keys"]), 106)
         self.assertEqual(self.values[idle], "Hide when idle")
         old = set(assets.OSTEOFORGE_KEYS)
         for name in (assets.PHASE6_LANGUAGE_KEYS, assets.FOOD_LANGUAGE_KEYS,

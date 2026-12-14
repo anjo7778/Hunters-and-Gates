@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
  * original HUD owners; unknown and expired observations never become zeros. */
 @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT)
 public final class RangedHudClient {
-    public static final int WIDTH=238,HEIGHT=162;
+    public static final int WIDTH=238,HEIGHT=172;
     private static RangedHudSnapshot latest;
     private static long received;
     private static Object body,world,connection;
@@ -87,7 +87,13 @@ public final class RangedHudClient {
         rows.add(text("dodge",word(s.dodge()),s.dodgeTicks()>0?" "+number(s.dodgeTicks()/20.0)+"s":"",s.automaticDodge()?word("ON"):word("OFF")));
         rows.add(s.focusVisible()?text("focus",number(s.karma())):text("focus_unknown"));
         rows.add(text("manifestation",word(s.manifestation())));
-        rows.add(text("authority",hall(s.domain()),word(s.gate())));
+        String hallState=hall(s.domain()),gateState=word(s.gate());
+        var combined=text("authority",hallState,gateState);
+        if(Minecraft.getInstance().font.width(combined)<=WIDTH-14)rows.add(combined);
+        else{
+            rows.add(text("hall_status",hallState));
+            rows.add(text("gate_status",gateState));
+        }
         rows.add(text("verdict",word(s.verdict())));
         rows.add(text("checks_remain"));
         return rows;

@@ -316,12 +316,15 @@ class AssetTests(unittest.TestCase):
         idle = "gui.huntersgates.sans.presentation.auto_hide"
         self.assertEqual(values[idle], "Hide when idle")
         self.assertIn(idle, presentation_keys)
-        self.assertEqual(len(presentation_keys - {idle}), 102)
-        self.assertEqual(len(presentation_keys), 103)
+        split_status = {"hud.huntersgates.sans.value.partial_required",
+                        "hud.huntersgates.sans.hall_status", "hud.huntersgates.sans.gate_status"}
+        self.assertTrue(split_status <= presentation_keys)
+        self.assertEqual(len(presentation_keys - {idle} - split_status), 102)
+        self.assertEqual(len(presentation_keys), 106)
         self.assertTrue(presentation_keys.isdisjoint(original_keys))
         self.assertEqual(set(values), original_keys | presentation_keys)
-        self.assertEqual(len(set(values) - {idle}), 798)
-        self.assertEqual(len(values), 799)
+        self.assertEqual(len(set(values) - {idle} - split_status), 798)
+        self.assertEqual(len(values), 802)
         self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

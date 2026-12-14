@@ -1093,7 +1093,7 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "fd510cb795ae8fa375f14c47c2478e2a31ee1370091b1bf23ad30c335834940c",
+      "sha256": "1d2087c1b6d90be50b9c45cd5b1edda8d5368a5111adcdae1780ce8d5af4f230",
       "modifications": [
         "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
         "Combined project-original Phase 2 appearance and immersion localization; both license notices retained.",

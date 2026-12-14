@@ -1,0 +1,90 @@
+name: Alpha 2.1 Job Change field timing
+on:
+  push:
+    branches: [ci/alpha21-job-pulses-20261213]
+permissions:
+  contents: read
+jobs:
+  components:
+    if: ${{ github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/ci/alpha21-job-pulses-20261213' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.mode == 'journey-association' && 65 || 40 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [journey-native-job]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise Sans player components and require original reports
+        run: |
+          if [ '${{ matrix.mode }}' = 'journey-association' ]; then
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_alpha21_judgment_association.py --retain-client-input --source '${{ github.sha }}'
+          elif [[ '${{ matrix.mode }}' == journey* ]]; then
+            development=beginner
+            scenario=combat
+            if [ '${{ matrix.mode }}' = 'journey-advanced' ]; then development=advanced; fi
+            if [ '${{ matrix.mode }}' = 'journey-lifecycle' ]; then development=advanced; scenario=lifecycle; fi
+            if [ '${{ matrix.mode }}' = 'journey-gravity' ]; then development=advanced; scenario=gravity; fi
+            if [ '${{ matrix.mode }}' = 'journey-post-job-learning' ]; then scenario=post-job-learning; fi
+            if [ '${{ matrix.mode }}' = 'journey-melee' ]; then scenario=melee; fi
+            if [ '${{ matrix.mode }}' = 'journey-native-job' ]; then scenario=native-job; fi
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development "$development" --scenario "$scenario"
+          else
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_component_checks.py '${{ matrix.mode }}'
+            if [ '${{ matrix.mode }}' = 'unit' ]; then
+              python -m unittest discover -s tests -p test_sans_native_journey.py -v > addon/build/sans-ranged-evidence/journey-evidence-controls.log 2>&1
+              python -m unittest discover -s tests -p test_sans_control_localization.py -v > addon/build/sans-ranged-evidence/localization-controls.log 2>&1
+              python -m unittest discover -s tests -p 'test_asset*.py' -v > addon/build/sans-ranged-evidence/asset-provenance-regressions.log 2>&1
+            fi
+          fi
+      - name: Retain exact source component evidence and failures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: sans-ranged-${{ matrix.mode }}-${{ github.sha }}
+          path: |
+            addon/build/sans-ranged-evidence/
+            addon/build/alpha2-association-evidence/
+            addon/build/alpha2-association/*/*.json
+            addon/build/alpha2-association/*/logs/
+            addon/build/alpha2-association/*/crash-reports/
+            addon/build/sans-ranged-journey*/
+            addon/build/sans-ranged-prepared/
+            addon/build/resources/main/
+            addon/build/resources/gameTest*/
+            addon/build/classes/java/main/
+            addon/build/classes/java/gameTest*/
+            addon/build/test-results/test/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Install isolated X11 for Association controls
+        if: matrix.mode == 'journey-association'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool x11-xserver-utils libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Observe real GLFW inputs and earned progression on the closed Beginner copy
+        if: matrix.mode == 'journey-association'
+        run: timeout --signal=TERM --kill-after=30s 25m python tools/run_alpha21_judgment_client.py --source '${{ github.sha }}' --variant association
+      - name: Preserve graphical results separately including prelaunch failures
+        if: always() && matrix.mode == 'journey-association'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: judgment-association-client-${{ github.sha }}
+          path: |
+            addon/build/sans-ranged-client-association-preflight.json
+            addon/build/sans-ranged-client-association-ci/
+            addon/build/classes/java/clientTest/
+            addon/build/resources/clientTest/
+          if-no-files-found: warn
+          retention-days: 14

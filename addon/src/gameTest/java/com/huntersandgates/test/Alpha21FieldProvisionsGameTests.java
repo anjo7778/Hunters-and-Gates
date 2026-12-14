@@ -141,6 +141,10 @@ public final class Alpha21FieldProvisionsGameTests {
     private static String inspect(GameTestHelper h,TestHunters f){
         var p=f.player;
         var chest=p.getItemBySlot(EquipmentSlot.CHEST).copy();
+        var combat=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(p);
+        h.assertTrue(combat!=null&&combat.getMaxStamina()>0,"Native Epic Fight owner for preparation");
+        float stamina=combat.getStamina(),maximum=combat.getMaxStamina();
+        double mana=net.solocraft.api.HunterMana.current(p);
         int xp=p.experienceLevel;
         var feedback=f.observeNativeCastFeedback(()->{
             try{
@@ -150,8 +154,12 @@ public final class Alpha21FieldProvisionsGameTests {
         });
         h.assertTrue(feedback.nativeReturned()&&!feedback.truncated()&&feedback.messages().size()==1
                 &&feedback.messages().getFirst().startsWith("chat: Preparation: HP ")
+                &&feedback.messages().getFirst().contains(String.format(java.util.Locale.ROOT,"Stamina %.1f/%.1f.",stamina,maximum))
+                &&combat.getStamina()==stamina&&combat.getMaxStamina()==maximum
+                &&net.solocraft.api.HunterMana.current(p)==mana
                 &&xp==p.experienceLevel&&ItemStack.matches(chest,p.getItemBySlot(EquipmentSlot.CHEST)),
                 "Private read-only preparation message at player permission: "+feedback);
+        System.out.println("HG_PREPARE_NATIVE owner="+p.getUUID()+" stamina="+stamina+" maximum="+maximum+" mana="+mana);
         return feedback.messages().getFirst();
     }
 

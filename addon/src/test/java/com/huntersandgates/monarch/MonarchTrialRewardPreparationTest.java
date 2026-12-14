@@ -228,6 +228,16 @@ final class MonarchTrialRewardPreparationTest {
         assertEquals(54,earned.skillPointsGained());
         assertEquals(bank-8*(168*168-150*150),earned.remainingXp().doubleValue(),1e-9);
     }
+    @Test void staminaIsAnObservationAndNeverAnAdmissionClaim() {
+        assertEquals(" Stamina 0.0/15.0. Let stamina recover before dodging.",MonarchTrialPreparationRules.stamina(0,15));
+        assertEquals(" Stamina 2.5/15.0.",MonarchTrialPreparationRules.stamina(2.5f,15));
+        assertEquals(" Stamina 16.0/15.0.",MonarchTrialPreparationRules.stamina(16,15));
+        for(float invalid:new float[]{-1,Float.NaN,Float.POSITIVE_INFINITY}){
+            assertEquals(" Stamina unavailable.", MonarchTrialPreparationRules.stamina(invalid,15));
+            assertEquals(" Stamina unavailable.", MonarchTrialPreparationRules.stamina(10,invalid));
+        }
+        assertEquals(" Stamina unavailable.", MonarchTrialPreparationRules.stamina(0,0));
+    }
     @Test void recoveryRecommendationsUseActualCondition() {
         assertTrue(MonarchTrialPreparationRules.injured(1.6,100));
         assertTrue(MonarchTrialPreparationRules.injured(79.99,100));

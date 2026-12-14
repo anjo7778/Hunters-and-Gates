@@ -14,6 +14,14 @@ import net.minecraft.world.level.GameRules;
  * do not lock entry, restore resources, create supplies or spend currency. */
 final class MonarchTrialPreparation {
     private MonarchTrialPreparation() {}
+    // Keep the optional native combat type out of the common class signature.
+    private static final class Epic {
+        static String stamina(ServerPlayer owner) {
+            var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(owner);
+            return patch==null ? " Stamina unavailable."
+                    : MonarchTrialPreparationRules.stamina(patch.getStamina(),patch.getMaxStamina());
+        }
+    }
     static String describe(ServerPlayer owner) {
         double health=owner.getHealth(), maximum=owner.getMaxHealth();
         double mana=NativeHunterAccess.mana(owner), maxMana=NativeHunterAccess.maxMana(owner);
@@ -50,6 +58,7 @@ final class MonarchTrialPreparation {
         if(food<18 && meals==0 && com.huntersandgates.food.FoodRuntime.enabled(owner.server))
             advice.add("at a staffed food counter use /hgfood menu to check stock and price");
         String summary=String.format(Locale.ROOT,"Preparation: HP %.1f/%.1f, mana %.1f/%.1f, food %d/20.",health,maximum,mana,maxMana,food);
+        if(net.neoforged.fml.ModList.get().isLoaded("epicfight"))summary+=Epic.stamina(owner);
         return summary + " Plain staples "+meals+", plain healing drinks "+drinks+"." + (advice.isEmpty() ? " Restock and check your actual cooldowns before committing."
                 : " Recommended: " + String.join(". ",advice) + ".")
                 + " This check leaves your supplies and cooldowns unchanged.";

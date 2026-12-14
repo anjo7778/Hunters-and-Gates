@@ -31,6 +31,12 @@ public final class MonarchTrialPreparationRules {
         return Double.isFinite(mana) && Double.isFinite(maximum) && maximum > 0
                 && mana >= 0 && mana < maximum * .5;
     }
+    static String stamina(float current,float maximum) {
+        if(!Float.isFinite(current)||!Float.isFinite(maximum)||current<0||maximum<=0)
+            return " Stamina unavailable.";
+        return String.format(java.util.Locale.ROOT," Stamina %.1f/%.1f.",current,maximum)
+                +(current==0?" Let stamina recover before dodging.":"");
+    }
     public static boolean needsRepair(int damage, int maximum) {
         return maximum > 0 && damage >= 0 && damage >= maximum * .8;
     }

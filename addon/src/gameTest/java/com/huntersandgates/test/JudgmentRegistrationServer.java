@@ -68,7 +68,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("job-death","first","reopen","eye","practice","rotation","pressure","synergy","elite","elite-reopen","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("job-death","first","reopen","eye","practice","rotation","pressure","synergy","elite","elite-reopen","scaling","scaled-reopen","titan","party").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -585,6 +585,82 @@ public final class JudgmentRegistrationServer {
     private record Search(net.minecraft.world.entity.Entity gate,long funds,int started,
                           net.minecraft.nbt.CompoundTag history,String feedback) {}
     private static Search waiting;
+    // A separate fourth process, after the paid Eye check. Matchmaking still
+    // owns the roster. Only the ordinary confirmed action can start travel.
+    private static Search walk;
+    private static java.util.Set<UUID> walkers;
+    private static int approachSteps,confirmedAt;
+    private static boolean enterPublicTeam(ServerPlayer p){
+        var gate=walk.gate();
+        var data=p.getPersistentData();
+        var id=gate.getUUID();
+        require(p.isAlive()&&!p.isRemoved()&&!p.isCreative()&&!p.isSpectator(),"Original live Survival registrant");
+        if(confirmedAt==0){
+            var view=GateNavigationService.snapshot(p);
+            require(view.status()==GateNavigation.Status.REGISTERED&&view.target()!=null&&view.target().gate().equals(id)
+                    &&GateNavigation.canGuide(view,p.level().dimension().location().toString())
+                    &&data.hasUUID("hs_gate_pending_gate")&&data.getUUID("hs_gate_pending_gate").equals(id)
+                    &&!data.contains("hs_active_gate")&&p.serverLevel().getEntity(id)==gate&&p.hasLineOfSight(gate)
+                    &&PlayerGuildFunds.balance(p)==walk.funds()&&walk.history().equals(PowerPolicyServer.judgmentHistory(p)),
+                    "Walk to the exact reserved entrance before confirming");
+            if(p.distanceToSqr(gate)>16){
+                var before=p.position();
+                var delta=gate.position().subtract(before).multiply(1,0,1).normalize().scale(.2);
+                var next=before.add(delta);
+                require(approachSteps<32&&p.serverLevel().noCollision(p,p.getBoundingBox().move(delta))
+                        &&p.serverLevel().getBlockState(net.minecraft.core.BlockPos.containing(next).below()).is(net.minecraft.world.level.block.Blocks.STONE),
+                        "Clear supported walk on the observed test platform");
+                float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
+                p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                        next.x,next.y,next.z,yaw,0,p.onGround()));
+                require(p.position().distanceToSqr(next)<1e-6&&p.distanceToSqr(gate)<gate.distanceToSqr(before),
+                        "A real accepted movement packet must advance toward the registered entrance");
+                report.put("approach_steps",++approachSteps);
+                return false;
+            }
+            require(approachSteps>=18&&gate instanceof net.solocraft.entity.DatapackGateEntity,"Original physical approach");
+            report.put("gate_distance",p.distanceTo(gate));
+            ((net.solocraft.entity.DatapackGateEntity)gate).mobInteract(p,net.minecraft.world.InteractionHand.MAIN_HAND);
+            confirmedAt=age;
+            GateEntryManager.handleAction(p,gate.getStringUUID(),"confirm_public_team");
+            require(data.hasUUID("hs_active_gate")&&data.getUUID("hs_active_gate").equals(id),
+                    "Native confirmation must accept this Gate and team: "+GateEntryManager.buildSnapshot(p,gate,""));
+            report.put("confirmed",true);
+            return false;
+        }
+        require(data.hasUUID("hs_active_gate")&&data.getUUID("hs_active_gate").equals(id)&&age-confirmedAt<=480,
+                "Original active Gate until native travel and helper deployment");
+        if(p.serverLevel()==p.server.overworld()||data.getString("slr_dungeon_instance").isBlank())return false;
+        var instanceId=UUID.fromString(data.getString("slr_dungeon_instance"));
+        var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(p.serverLevel()).getInstance(instanceId).orElseThrow();
+        var vars=p.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        require(vars.dungeoning&&instance.participants().contains(p.getUUID())&&!instance.completed()&&!instance.rooms().isEmpty()
+                &&instanceId.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
+                &&instance.dungeonId().toString().equals("slrdungeons:goblin_ruins"),"Native player inside the reserved dungeon");
+        report.put("entered_instance",instanceId);report.put("physical_rooms",instance.rooms().size());
+        var deployed=data.getList("hs_active_gate_npcs",net.minecraft.nbt.Tag.TAG_COMPOUND);
+        report.put("deployment_rows",deployed.size());
+        var bodies=new java.util.LinkedHashMap<UUID,UUID>();
+        for(int i=0;i<deployed.size();i++){
+            var tag=deployed.getCompound(i);
+            require(tag.hasUUID("id")&&tag.hasUUID("profile")&&!tag.getBoolean("dead"),"Live independent deployment row");
+            var profile=tag.getUUID("profile");var key=tag.getUUID("id");
+            require(walkers.contains(profile)&&!bodies.containsValue(key)&&bodies.putIfAbsent(profile,key)==null,
+                    "Unique selected helper, one actual entity per profile");
+            if(p.serverLevel().getEntity(key)==null)return false;
+            require(p.serverLevel().getEntity(key) instanceof net.solocraft.entity.HunterEntity h&&h.isAlive()
+                    &&!h.isRemoved()&&!h.isNoAi(),"Living native Hunter on this side of the Gate");
+        }
+        if(!walkers.equals(bodies.keySet()))return false;
+        require(GateEntryManager.isOccupied(gate)&&data.getBoolean("hs_active_gate_entered")
+                &&PowerPolicyServer.judgmentHistory(p).equals(walk.history())
+                &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
+                "Entry alone grants no clear or Judgment milestone");
+        report.put("deployed",bodies);report.put("deployment_ticks",age-confirmedAt);
+        report.put("raid_clear_qualified",false);
+        return true;
+    }
+
     // Separate negative and positive scenarios. The original D-only
     // reservation case stays intact and still requires an actual roster.
     private static final boolean PAIR=Boolean.getBoolean("huntersgates.associationGatePair");
@@ -622,7 +698,7 @@ public final class JudgmentRegistrationServer {
         var guide=GateNavigation.guidance(target,p.getX(),p.getY(),p.getZ(),p.getYRot());
         report.put("finder_direction",guide.cardinal());
         report.put("finder_distance",guide.blocks());
-        require(guide.cardinal().equals("E")&&guide.blocks()>=7&&guide.blocks()<=9,"Near east entrance");
+        require(guide.cardinal().equals(PHASE.equals("party")?"S":"E")&&guide.blocks()>=7&&guide.blocks()<=9,"Correct bearing to the nearby entrance");
         waiting=new Search(gate,wallet,age,PowerPolicyServer.judgmentHistory(p).copy(),response);
         observeTeam(p);
     }
@@ -697,6 +773,12 @@ public final class JudgmentRegistrationServer {
                 &&id.equals(data.getUUID("hs_gate_pending_gate"))&&data.getBoolean("hs_gate_pending_remote")
                 &&!data.hasUUID("hs_active_gate")&&!GateEntryManager.isOccupied(gate)
                 &&wallet==PlayerGuildFunds.balance(p),"Ready temporary party before entry: "+response);
+        if(PHASE.equals("party")){
+            walk=waiting;
+            walkers=java.util.Set.copyOf(selected);
+            waiting=null;
+            return false;
+        }
         if(logoutCheck()){
             // Keep the real pending reservation alive until PlayerList.remove.
             // The third JVM must find no owner, target or pending team.
@@ -1077,8 +1159,9 @@ public final class JudgmentRegistrationServer {
         body.acknowledge();
         var p=body.p;
         if(age<8)return false;
+        if(walk!=null)return enterPublicTeam(p)&&finish();
         if(waiting!=null){
-            require(GATE_CHECK&&(first||logoutCheck()),"Only the declared original reservation scenarios can search");
+            require(GATE_CHECK&&(first||logoutCheck()||PHASE.equals("party")),"Only the declared original reservation scenarios can search");
             return observeTeam(p)&&finish();
         }
         if(age==8&&first){
@@ -1162,7 +1245,7 @@ public final class JudgmentRegistrationServer {
                 :PHASE.equals("pressure")?(finishingHit?PowerMastery.MASTER:PowerMastery.EXPERT)
                 :PHASE.equals("rotation")?(finishingHit?PowerMastery.EXPERT:PowerMastery.ADVANCED)
                 :PHASE.equals("practice")?(finishingHit?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE)
-                :finishingHit||PHASE.equals("eye")||eliteStudy()?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
+                :finishingHit||PHASE.equals("eye")||PHASE.equals("party")||eliteStudy()?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
         require(PowerProgression.earned(p,"sans")==expectedMastery,
                 "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
         // The historical sans_authority ID is the ordinary Manifestation
@@ -1186,6 +1269,12 @@ public final class JudgmentRegistrationServer {
         if(advancedStudy())return studyStep(p)&&finish();
         if(PHASE.equals("rotation"))return rotationStep(p)&&finish();
         if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish();
+        if(PHASE.equals("party")){
+            require(GATE_CHECK&&LOGOUT_CHECK&&PAIR,"Dedicated team entry follows the complete logout check");
+            if(age<70||!learned.equals(STARTERS)||RangedPlayerSessions.ready(p).isEmpty())return false;
+            searchGoblinRuins(p,p.position().add(0,0,8),null);
+            return false;
+        }
         if(PHASE.equals("eye"))return paidEye(p,learned.equals(STARTERS))&&finish();
         if(checkedOriginal){
             require(!first&&learned.equals(STARTERS),"All original skills remain learned on reopen");

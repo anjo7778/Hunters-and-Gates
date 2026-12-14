@@ -760,7 +760,10 @@ def main():
     parser.add_argument("--titan", action="store_true", help="Controlled Titan output only after earning Advanced.")
     parser.add_argument("--scaling", action="store_true",
                         help="Controlled high-stat fixture after the original three dedicated checks, never a campaign.")
+    parser.add_argument("--party", action="store_true", help="Observe a fourth-process native public team entry after the logout proof.")
     args = parser.parse_args()
+    require(not args.party or not (args.elite or args.mastery or args.scaling or args.rotation or args.practice
+            or args.titan or args.retain_client_input), "Run the public team separately")
     require(not args.elite or not (args.mastery or args.scaling or args.rotation or args.practice or args.titan or args.retain_client_input),
             "Run elite credit independently")
     require(not args.mastery or not (args.scaling or args.rotation or args.practice or args.titan or args.retain_client_input),
@@ -777,6 +780,8 @@ def main():
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     phases = ("first", "reopen", "eye") + (("practice","rotation") if args.rotation else ("practice",) if args.practice else ())
+    if args.party:
+        phases += ("party",)
     if args.elite:
         phases += ("elite","elite-reopen")
     if args.mastery:
@@ -839,6 +844,24 @@ def main():
             )
             capture(world / "alpha1-runtime-inputs.json", dest / "alpha1-runtime-inputs.json")
             verify(dest, expected, run)
+        elif phase == "party":
+            prior = [read(dest / (stage + ".json")) for stage in ("first","reopen","eye")]
+            require(all(row["owner"] == owner and row["receipt"] == data["receipt"]
+                    and row["release_sha256"] == data["release_sha256"] and row["license_cycle"] == data["license_cycle"]
+                    and row["license_country"] == data["license_country"] and row["license_rank"] == data["license_rank"] == "E"
+                    for row in prior) and len({row["pid"] for row in prior+[data]}) == 4,
+                    "One licensed owner in four separate native processes")
+            selected = set(data["finder_selected"])
+            actors = data["deployed"]
+            require(prior[1]["released_at_logout"] is True and data["finder_empty_on_login"] is True
+                    and len(selected) == len(data["finder_reserved"]) >= 2
+                    and selected == set(data["finder_reserved"]) == set(actors)
+                    and owner not in selected and len({uuid.UUID(k) for k in actors.values()}) == len(selected)
+                    and data["finder_direction"] == "S" and 18 <= data["approach_steps"] <= 32
+                    and 0 < data["gate_distance"] <= 4 and data["confirmed"] is True
+                    and 0 < data["deployment_ticks"] <= 480 and data["physical_rooms"] > 0
+                    and uuid.UUID(data["entered_instance"]) != uuid.UUID(data["reservation_gate"])
+                    and data["raid_clear_qualified"] is False, "Physical party arrival after independent travel")
         elif phase in ("elite","elite-reopen"):
             verify_elite(dest,expected,run,phase)
         elif phase == "practice":

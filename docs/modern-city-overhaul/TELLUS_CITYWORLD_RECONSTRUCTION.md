@@ -953,3 +953,36 @@ and native chunk statuses, and enriches the existing envelope error. It changes
 no native call, selected target, predicate, query budget, terrain, admission,
 clock, timeout or final assertion. No production correction is inferred yet;
 the schema-four final reader remains closed.
+
+
+## 2026-12-14: source-matched hosted grade failure and evidence retention
+
+The published construction artifact from source `333183a05aac57376dc02aeb18f50bcd95f50e30`
+(run 48585501435, artifact 16434915615) has SHA-256
+`4a39cf9a0dc801ddbd10b9eaffba4502529e08b7ccf30f83442d3d795120bcec`.
+The downloaded archive matches that digest. Its schema-four native result is
+FAILED after eight checks: 32 planned sites, nine admitted cities, 220 facility
+records, actual asphalt and a furnished original hospital with 24 beds. The
+first grade error is core chunk (29804,-9159), column 0: native heightmap
+before -65, after 71, reserved grade 71, in a world with minimum build Y -64.
+The native component and rendered previews, country-site new-process reopen
+and paired-input jobs passed; full construction and matched startup failed.
+No full-world acceptance follows from those narrower passes.
+
+The failed archive retained the coastal trace but omitted the separately
+written native geographic shaping capture JSON files. Thus it cannot establish
+whether the original Tellus-filled physical column was empty or the native
+NOISE heightmap was stale before CityWorld used it. The original CityWorld
+shaper consumes OCEAN_FLOOR_WG directly; replacing the test's height with a
+physical scan would not establish that the shaper consumed correct data.
+
+The isolated follow-up retains the per-chunk and combined diagnostic JSON in
+construction, traffic and startup artifacts, requires actual independent
+physical tops to agree with the native heightmap before and after the original
+call on all fresh captured columns, and prints both values and chunk statuses
+on the first failing column. All existing bounds, target counts, original
+calls, terrain policy, deadlines and the closed schema-four final reader
+remain intact. This is a diagnostic correction, not a production terrain fix
+or qualification pass. The next native run must establish the actual cause
+before a narrowly scoped production correction; preserve full fresh and
+new-process reopen requirements.

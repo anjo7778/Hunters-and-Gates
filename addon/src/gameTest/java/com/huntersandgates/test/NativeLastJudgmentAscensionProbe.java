@@ -332,6 +332,9 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
             h.assertTrue(body.isAlive()&&!body.isRemoved()&&!body.isNoAi()&&!body.noPhysics&&!body.isInvulnerable()
                             &&body.getMaxHealth()==health&&(pressure?body instanceof Husk:body instanceof RangedLastJudgeBossEntity),
                     "Every supplied trial opponent retains its fixed authored health and genuine vulnerable physical native AI");
+            h.assertTrue(f.player.serverLevel().areEntitiesLoaded(body.chunkPosition().toLong())
+                            &&f.player.serverLevel().isPositionEntityTicking(body.blockPosition()),
+                    "Every original opponent enters combat with native tracking and ticking");
             originals.put(id,body);
             if(!pressure){
                 var permit=RangedAscensionTrials.enemyPermit(body).orElseThrow();var fixed=RangedLastJudgeRules.opponent(permit.baseline()).orElseThrow();

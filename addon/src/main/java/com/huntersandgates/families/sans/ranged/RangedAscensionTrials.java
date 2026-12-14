@@ -13,6 +13,8 @@ import java.util.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
@@ -42,6 +44,12 @@ public final class RangedAscensionTrials {
     private static final int CUSTODY_TICKS = 1200, ENCOUNTER_TICKS = 36_000;
     private static final IdentityHashMap<MinecraftServer, Session> ACTIVE = new IdentityHashMap<>();
     private static final System.Logger LOG = System.getLogger(RangedAscensionTrials.class.getName());
+    // All authored spawn points are within 12 blocks of (.5,.5). Block data
+    // alone does not guarantee tracking for a newly inserted persistent body.
+    private static final List<ChunkPos> SPAWNS = List.of(new ChunkPos(-1,-1), new ChunkPos(-1,0),
+            new ChunkPos(0,-1), new ChunkPos(0,0));
+    private static final TicketType<UUID> ROSTER = TicketType.create("huntersgates_ascension_roster",
+            UUID::compareTo, CUSTODY_TICKS + ENCOUNTER_TICKS + 1);
     private RangedAscensionTrials() {}
     private enum Step { RESERVE, BUILD, CUSTODY, JOIN, COMBAT, RETURN }
     public enum Change { RESERVE, ARM, ROOM, FAIL, RETURN }
@@ -377,9 +385,26 @@ public final class RangedAscensionTrials {
             if (owner.serverLevel() != level) { returning("Original ascension travel did not complete."); return; }
             enteredArena = true; owner.setDeltaMovement(Vec3.ZERO); owner.fallDistance = 0; step = Step.CUSTODY; started = tick;
         }
+        final Set<ChunkPos> held = new LinkedHashSet<>();
+        boolean spawnReady() {
+            for (var chunk : SPAWNS) {
+                if (held.add(chunk)) level.getChunkSource().addRegionTicket(ROSTER, chunk, 2, attempt);
+            }
+            for (var chunk : SPAWNS) {
+                if (!level.areEntitiesLoaded(chunk.toLong())
+                        || !level.isPositionEntityTicking(chunk.getMiddleBlockPosition(RangedJobTrial.FEET))) return false;
+            }
+            return true;
+        }
+        void releaseSpawns() {
+            for (var chunk : held) level.getChunkSource().removeRegionTicket(ROSTER, chunk, 2, attempt);
+            held.clear();
+        }
         void armRoom(int tick) {
             if (!solo() || !RangedJobTrial.inside(owner.position())) { returning("Original solo arena custody changed."); return; }
-            if (!ready() || tick - started < 40) return;
+            if (!ready()) return;
+            if (!spawnReady()) { reason = "Waiting for native opponent spawn chunks to tick."; return; }
+            if (tick - started < 40) return;
             if (room() == 0) actorSession = PowerCombat.castSession(owner);
             else if (!PowerCombat.isCurrentSession(owner, actorSession)) { returning("Original room session changed."); return; }
             if (!prepareRoom()) { returning("The original authored roster has no clear native spawn positions."); return; }
@@ -409,7 +434,7 @@ public final class RangedAscensionTrials {
                 }
                 var tracked = level.getEntity(original.getUUID());
                 if (tracked != null && tracked != original) { returning("An original opponent was replaced during native join."); return; }
-                if (tracked == null) waiting = true;
+                if (tracked == null || !level.isPositionEntityTicking(original.blockPosition())) waiting = true;
             }
             if (waiting) { reason = "Waiting for the original roster's native entity tracking."; return; }
             if (!ready()) { reason = "Waiting for original actor custody after the native roster join."; return; }
@@ -480,7 +505,9 @@ public final class RangedAscensionTrials {
             bodies.clear(); useful.clear(); control = null; evasion = null;
         }
         void retire() {
-            if (retired) return; retired = true; retireRoom();
+            if (retired) return;
+            retired = true;
+            try { retireRoom(); } finally { releaseSpawns(); }
             if (enteredArena && PowerCombat.isCurrentSession(owner, actorSession)) {
                 RangedCombatRuntime.current(owner).ifPresent(RangedCombatRuntime::finishTrialSources); PowerCombat.clear(owner);
             }

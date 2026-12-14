@@ -77,6 +77,11 @@ public final class NativeRangedManifestationBenefitGameTests {
                     "The original ordinary Survival body stays alive without artificial health, resource or immunity changes");
             if(phase==0){
                 if(!fixture.ready()||!learned(RangedManifestationRules.ROOT)||!learned("gaster_blaster")||!learned("sans_emergency_shortcut"))return;
+                if(mode==Mode.CHARGE||mode==Mode.CHARGE_LOST){
+                    var spawn=BlockPos.containing(fixture.home.add(0,0,16));
+                    if(!p.serverLevel().areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(spawn).toLong())
+                            ||!p.serverLevel().isPositionEntityTicking(spawn))return;
+                }
                 fixture.automaticDodge(false);prepareChoices();prepareFloor();
                 helper.assertTrue(RangedManifestationController.actionBenefit(p).isEmpty()
                                 &&RangedLastJudgmentQualification.earnedStage(p).isEmpty(),
@@ -118,6 +123,7 @@ public final class NativeRangedManifestationBenefitGameTests {
         NativeCastCommits.Receipt paid(String id,boolean removeDuringCommit){
             var p=fixture.player;var original=PowerCatalog.get().abilities().get(id);var receipts=new ArrayList<NativeCastCommits.Receipt>();
             double before=HunterMana.current(p);
+            TestHunters.NativeCastFeedback feedback;
             try(var watch=NativeCastCommits.observe(p,1,receipt->{
                 receipts.add(receipt);
                 if(removeDuringCommit)observe(()->{
@@ -126,7 +132,7 @@ public final class NativeRangedManifestationBenefitGameTests {
                     require(!benefit.current(p)&&!benefit.active(p),"The actual original source is gone before deferred displacement");
                 });
             }).orElseThrow()){
-                HunterAbilityRegistry.cast(p,original.name());
+                feedback=fixture.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(p,original.name()));
             }
             if(callbackFailure!=null)helper.fail("Original native commit callback failed: "+callbackFailure);
             helper.assertTrue(receipts.size()==1&&receipts.getFirst().ability()==original
@@ -134,7 +140,9 @@ public final class NativeRangedManifestationBenefitGameTests {
                             &&!receipts.getFirst().borrowed()&&receipts.getFirst().paidAmount()>0
                             &&before-HunterMana.current(p)==receipts.getFirst().paidAmount()
                             &&AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0,
-                    "Exactly one original native positive receipt, exact bank debit and native cooldown are mandatory");
+                    "Exactly one original native positive receipt, exact bank debit and native cooldown are mandatory"
+                            +" ability="+id+" receipts="+receipts.size()+" debit="+(before-HunterMana.current(p))
+                            +" cooldown="+AbilityCooldowns.remainingTicks(p,"huntersgates",id)+" feedback="+feedback);
             return receipts.getFirst();
         }
         void beginCharge(){
@@ -142,6 +150,9 @@ public final class NativeRangedManifestationBenefitGameTests {
             target.setPos(fixture.home.add(0,0,16));target.setYRot(180);target.setYHeadRot(180);target.setPersistenceRequired();
             helper.assertTrue(p.serverLevel().addFreshEntity(target)&&!target.isNoAi()&&!target.isNoGravity()&&!target.noPhysics&&!target.isInvulnerable(),
                     "The declared native hostile keeps its original AI, health, movement and collision");
+            helper.assertTrue(p.serverLevel().getEntity(target.getUUID())==target
+                            &&p.serverLevel().isPositionEntityTicking(target.blockPosition()),
+                    "The first charge input requires an actual tracked and ticking native target");
             targetHealth=target.getHealth();
             damage=FamilyDamageObservations.open(p,()->!closed&&RangedJobTrial.completedNativeJob(p),body->body==target,outcome->observe(()->{
                 require(outcome.current()&&outcome.originalTarget()==target&&outcome.abilityId().equals("gaster_blaster")

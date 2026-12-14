@@ -18,6 +18,27 @@ def fresh():
 
 
 class ClientReceipts(unittest.TestCase):
+    def test_elite_replay_uses_three_process_baseline_and_separate_scaling_reader(self):
+        # Dispatch the same call as --elite. A four-argument scaling verifier
+        # used to shadow this function and only failed after four launches.
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            with self.assertRaisesRegex(ValueError, r"evidence\.json"):
+                association.verify_elite(dest, "source", "run")
+            baseline = dict(source="source", run="run", mastery="INTERMEDIATE", processes=[1,2,3],
+                            sha256={stage + ".json": "0"*64 for stage in ("first","reopen","eye")})
+            (dest / "first.json").write_text("{}", encoding="utf8")
+            for override in (dict(source="other"), dict(run="other"), dict(processes=[1,2,2]),
+                             dict(mastery="ADVANCED"), dict(sha256={}), dict(processes=[True,2,3])):
+                (dest / "evidence.json").write_text(json.dumps(baseline | override), encoding="utf8")
+                with self.subTest(override=override), self.assertRaisesRegex(ValueError, "prior Intermediate"):
+                    association.verify_elite(dest, "source", "run")
+            (dest / "evidence.json").write_text(json.dumps(baseline), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "prior evidence changed"):
+                association.verify_elite(dest, "source", "run")
+            with self.assertRaisesRegex(ValueError, r"practice-policy\.dat"):
+                association.verify_scaled_victory(dest, "practice", "titan", {})
+
     def test_elite_requires_uninterrupted_original_health_and_separate_paid_casts(self):
         victim, event = fresh(), fresh()
         a = dict(target=victim, cast=event, age=22, impact=39, cooldown=240, before=100., after=55., loss=45.,

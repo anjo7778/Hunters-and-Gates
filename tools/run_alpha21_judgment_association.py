@@ -266,9 +266,18 @@ def elite_strikes(row, excluded):
 
 def verify_elite(dest, expected, run):
     baseline = read(dest / "evidence.json")
+    previous = ("first", "reopen", "eye")
+    pids = baseline["processes"]
+    require(baseline["source"] == expected and baseline["run"] == run and baseline["mastery"] == "INTERMEDIATE"
+            and type(pids) is list and len(pids) == 3 and all(type(pid) is int and pid > 0 for pid in pids)
+            and len(set(pids)) == 3 and type(baseline["sha256"]) is dict
+            and all(stage + ".json" in baseline["sha256"] for stage in previous)
+            and all(name and name not in (".", "..") and Path(name).name == name for name in baseline["sha256"]),
+            "prior Intermediate receipt mismatch")
     require(all(digest(dest / k) == v for k, v in baseline["sha256"].items()), "prior evidence changed")
     first, reopen, eye, row = [read(dest / (s + ".json")) for s in ("first", "reopen", "eye", "elite")]
     owner, rec = first["owner"], first["receipt"]
+    require(pids == [first["pid"], reopen["pid"], eye["pid"]], "unexpected earlier process")
     require(row["source"] == expected and row["run"] == run and row["stage"] == "elite"
             and row["status"] == "passed" and type(row["pid"]) is int and row["pid"] > 0
             and row["pid"] not in baseline["processes"] and row["unearned_authority_credit"] is False
@@ -624,7 +633,7 @@ def check_reopened_victories(previous,current,hit,contacts):
                 "Expected only the two new paid victories and all prior receipt-bound evidence")
 
 
-def verify_elite(dest,prior,phase,hit):
+def verify_scaled_victory(dest,prior,phase,hit):
     def saved(name):
         world=tag(read_nbt(dest/(name+'-policy.dat')),'data',10)
         return victory_history(world,hit['owner'],hit['receipt'])
@@ -642,7 +651,7 @@ def verify_titan(dest, expected, run):
             and row["run"] == run and type(row["pid"]) is int and row["pid"] > 0 and row["pid"] not in baseline["processes"]
             and all(row[k] == original[k] for k in ("receipt","owner","release_sha256")), "fifth Titan process")
     check_scaling(row, titan=True)
-    verify_elite(dest,'practice','titan',row)
+    verify_scaled_victory(dest,'practice','titan',row)
     player = read_nbt(dest / "titan-player.dat", limit=8 * 1024 * 1024)
     z = tag(player, "neoforge:attachments", 10)
     require(ident(player, "UUID") == row["owner"] and tag(player, "playerGameType", 3) == 0
@@ -673,7 +682,7 @@ def verify_scaling(dest, expected, run):
         processes.append(row["pid"])
         if phase == "scaling":
             check_scaling(row)
-            verify_elite(dest,'eye',phase,row)
+            verify_scaled_victory(dest,'eye',phase,row)
         else:
             verify_paid_cycles(row)
             prior=read(dest/'scaling.json')

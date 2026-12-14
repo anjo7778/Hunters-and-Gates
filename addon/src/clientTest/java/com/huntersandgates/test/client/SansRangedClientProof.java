@@ -414,6 +414,20 @@ public final class SansRangedClientProof {
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
     }
     private static void require(boolean value,String reason){if(!value)throw new IllegalStateException(reason);}
+    private boolean visibleInputTarget(){
+        var target=mc.level.getEntity(visualEntityId);
+        return target instanceof net.minecraft.world.entity.monster.Husk husk && husk.isAlive()
+                &&husk.getUUID().toString().equals(evidence.get("controlled_visual_target"))&&mc.player.hasLineOfSight(husk);
+    }
+    private boolean readyForPrimary(){
+        if(precastFrames.size()!=8||frames-precastFrames.getLast().renderFrame()>1
+                ||ticks-precastFrames.getLast().clientTick()>2
+                ||precastFrames.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
+        var inputState=physicalInputObservation();
+        if(!Boolean.TRUE.equals(inputState.get("window_active"))||!Boolean.TRUE.equals(inputState.get("production_current"))
+                ||Boolean.TRUE.equals(inputState.get("primary_suppressed")))return false;
+        return true;
+    }
     private void waitFor(String name,BooleanSupplier condition){steps.add(new Step(name,condition));}
     private void action(String name,Runnable action){waitFor(name,()->{action.run();return true;});}
     private void delay(String name,int count){int[] start={-1};waitFor(name,()->{if(start[0]<0)start[0]=ticks;return ticks-start[0]>=count;});}
@@ -736,6 +750,25 @@ public final class SansRangedClientProof {
             evidence.put("visual_spawn",at);evidence.put("visual_spawn_tick",p.server.getTickCount());
             require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
             require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());
+            visualEntityId=target.getId();
+            return true;
+        });
+        // Spawning the target can trigger model and chunk work after the
+        // camera settles. Require a fresh full window with that same body
+        // visible before opening the single, unextended payment observer.
+        waitFor("track the original visible target before arming",()->{
+            if(!visibleInputTarget())return false;
+            precastFrames.clear();
+            evidence.put("target_ready_frame",frames);
+            return true;
+        });
+        waitFor("settle original target and camera before receipt",()->{
+            if(!visibleInputTarget()){
+                precastFrames.clear();
+                return false;
+            }
+            if(!readyForPrimary())return false;
+            evidence.put("target_frames_before_arm",List.copyOf(precastFrames));
             return true;
         });
         server("arm original receipt after actual scene readiness",p->{
@@ -747,7 +780,7 @@ public final class SansRangedClientProof {
             require(visual!=null&&visual.isAlive()&&p.hasLineOfSight(visual)
                     &&visual.position().distanceToSqr((Vec3)evidence.get("visual_spawn"))<.0001,
                     "Actual original visual target must still be present and visible at input");
-            visualEntityId=visual.getId();
+            require(visualEntityId==visual.getId(),"Original tracked body retained until arming");
             evidence.put("visual_at_input",visual.position());
             before=sample(p);evidence.put("before_input",before);receiptArmedAt=p.server.getTickCount();
             subscription=NativeCastCommits.observe(p,200,r->{
@@ -762,12 +795,7 @@ public final class SansRangedClientProof {
             // window of rendered frames. Check the current window at keydown.
             int elapsed=mc.getSingleplayerServer().getTickCount()-receiptArmedAt;
             require(receiptArmedAt>=0&&elapsed>=0&&elapsed<200,"Original Gaster receipt observer expired before keydown");
-            if(precastFrames.size()!=8||frames-precastFrames.getLast().renderFrame()>1
-                    ||ticks-precastFrames.getLast().clientTick()>2
-                    ||precastFrames.stream().mapToLong(PrecastFrame::postToPostNanos).average().orElseThrow()>80_000_000)return false;
-            var inputState=physicalInputObservation();
-            if(!Boolean.TRUE.equals(inputState.get("window_active"))||!Boolean.TRUE.equals(inputState.get("production_current"))
-                    ||Boolean.TRUE.equals(inputState.get("primary_suppressed")))return false;
+            if(!readyForPrimary())return false;
             // A native target can disappear while waiting for camera readiness.
             // Require the actual tracked client body at this single gesture.
             var visual=mc.level.getEntity(visualEntityId);

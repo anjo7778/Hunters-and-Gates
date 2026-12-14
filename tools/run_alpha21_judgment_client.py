@@ -308,6 +308,7 @@ def verify(directory,source,marker):
     require(charge['actual_source_uuid']==fire['actual_source_uuid'] and charge['actual_visual_owner']==fire['actual_visual_owner']==marker['owner']
             and charge['actual_phase']=='CHARGING' and fire['actual_phase']=='FIRING' and charge['render_frame']<fire['render_frame']
             and charge['camera']==fire['camera']=='THIRD_PERSON_BACK','Same paid original source must actually render both phases')
+    verify_target_window(result)
     verify_gaster_frames(result,marker)
     aerial=verify_aerial(result,marker['owner'])
     return {'status':'passed','source':source,'owner':marker['owner'],'actual_client_body_epochs':2,'captures':len(captures),'native_receipts':2,'aerial':aerial,
@@ -327,6 +328,27 @@ def verify_earned_hits(result,marker):
     require(hits[-1]['event']==result['second_encounter_receipt']
             and all(hits[-1][k]==result['second_encounter'][k] for k in ('loss','paid','tier')),
             'Final receipt mismatch')
+
+def verify_target_window(result):
+    first=result.get('target_ready_frame')
+    require(type(first) is int and first>=0,'Original tracked target frame required')
+    windows=[]
+    for label in ('target_frames_before_arm','precast_frames_at_keydown'):
+        rows=result.get(label)
+        require(type(rows) is list and len(rows)==8,'Eight actual frames with the original target')
+        for i,row in enumerate(rows):
+            require(type(row) is dict and all(type(row.get(k)) is int for k in
+                    ('clientTick','renderFrame','preToPostNanos','postToPostNanos'))
+                    and 0<row['preToPostNanos']<=100_000_000 and 0<row['postToPostNanos']<=120_000_000
+                    and row['renderFrame']>first and row['clientTick']>=0 and
+                    (i==0 or row['renderFrame']==rows[i-1]['renderFrame']+1
+                     and row['clientTick']>=rows[i-1]['clientTick']),'Original target frame continuity and duration')
+        require(sum(row['postToPostNanos'] for row in rows)<=8*80_000_000,'Original frame interval')
+        windows.append(rows[-1]['renderFrame'])
+    elapsed=result.get('visual_at_keydown',{}).get('server_ticks_since_armed')
+    require(windows[0]<=windows[1] and type(elapsed) is int and 0<=elapsed<200,
+            'Single unextended receipt observer through keydown')
+
 
 def verify_gaster_frames(result,marker):
     """Actual frame/payment schema only; every original image still needs inspection."""

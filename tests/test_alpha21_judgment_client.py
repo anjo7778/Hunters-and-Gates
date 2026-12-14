@@ -18,6 +18,20 @@ def fresh():
 
 
 class ClientReceipts(unittest.TestCase):
+    def test_original_target_window_before_arm_and_keydown(self):
+        def rows(start):
+            return [dict(renderFrame=start+i,clientTick=2*i+start,preToPostNanos=20_000_000,
+                         postToPostNanos=80_000_000) for i in range(8)]
+        result=dict(target_ready_frame=8,target_frames_before_arm=rows(9),
+                    precast_frames_at_keydown=rows(16),visual_at_keydown=dict(server_ticks_since_armed=199))
+        client.verify_target_window(result)
+        for label,bad in [('target_ready_frame',9),('target_frames_before_arm',rows(10)[:7]),
+                ('target_frames_before_arm',rows(17)),('precast_frames_at_keydown',rows(11)[:4]+rows(18)[4:]),
+                ('precast_frames_at_keydown',rows(16)[:7]+[dict(rows(16)[7],postToPostNanos=80_000_001)]),
+                ('visual_at_keydown',dict(server_ticks_since_armed=200))]:
+            with self.assertRaises(ValueError):
+                client.verify_target_window({**result,label:bad})
+
     def test_controlled_kill_is_unique_and_persists_earlier_history(self):
         from verify_native_parking_commission import NbtTag as T
         import struct

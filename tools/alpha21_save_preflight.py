@@ -219,7 +219,7 @@ def player_record(saved, *, embedded=False):
             "Unexpected Judgment registration in a pre-adoption player")
     native = tag(attachments, "sololeveling:player_variables", 10)
     for key in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength", "Intelligence",
-                "Vitality", "Durability", "perception", "Speed", "Mana", "MP"):
+                "Vitality", "Durability", "perception", "Speed", "Mana", "MP", "golds", "JOB", "jobadvpoint"):
         value = tag(native, key, 6)
         # Exact decoding retains IEEE bytes for the cross-file comparison.
         # Unpack the validated DOUBLE locally for the numeric checks only.
@@ -284,6 +284,72 @@ def inspect_players(root, reference):
     return {"schema": 1, "primary": sum(n.endswith(".dat") for n in paths),
             "previous": sum(n.endswith(".dat_old") for n in paths), "integrated_pair_checked": paired,
             "launch_verified": False}
+
+
+GUILDS = "data/solocraft_guilds.dat"
+SOCIETY = "data/hunter_society.dat"
+
+
+def inspect_guilds(root, reference):
+    """Read only settled NPC rosters. No inferred owner, deployment or approval."""
+    names = reference["files"]
+    for name in (GUILDS, SOCIETY):
+        require(name in names, "Missing guild checkpoint")
+        require(all(not path.casefold().startswith(name[:-4]) or path == name for path in names),
+                "Additional guild generation or sidecar requires separate review")
+
+    def key(row, name):
+        words = tag(row, name, 11)
+        require(len(words) == 4 and any(words), "Missing guild identity")
+        return str(uuid.UUID(bytes=struct.pack(">4i", *words)))
+
+    def records(parent, name, limit):
+        rows = tag(parent, name, 9)
+        require(len(rows) <= limit and all(item.kind == 10 for item in rows), "Unsupported guild rows")
+        return [item.value for item in rows]
+
+    slr = checkpoint(root, GUILDS, 32 * MIB)
+    society = checkpoint(root, SOCIETY, 64 * MIB)
+    require(set(slr) == {"guilds"}, "Unknown guild root field")
+    guilds, owners, teams, seated = set(), set(), set(), set()
+    contracts = {}
+    for guild in records(slr, "guilds", 4096):
+        gid, owner = key(guild, "id"), key(guild, "ownerUUID")
+        require(gid not in guilds and owner not in owners, "Repeated guild or owner")
+        guilds.add(gid)
+        owners.add(owner)
+        require(not tag(guild, "members", 9) and not tag(guild, "deployments", 9)
+                and not tag(tag(guild, "storage", 10), "Items", 9),
+                "Player memberships, deployments or goods need their own audit")
+        require(all(tag(guild, k, t) >= 0 for k, t in [("level", 3), ("xp", 4), ("totalClears", 3)]),
+                "Invalid guild progression")
+        for hunter in records(guild, "hunters", 4096):
+            hid = key(hunter, "id")
+            require(hid not in contracts and tag(hunter, "status", 8) == "idle",
+                    "Duplicate or unsettled guild hunter")
+            contracts[hid] = gid
+        for team in records(guild, "teams", 4096):
+            tid = key(team, "id")
+            require(tid not in teams, "Duplicate guild team")
+            teams.add(tid)
+            for member in tag(team, "members", 9):
+                require(member.kind == 8 and contracts.get(member.value) == gid and member.value not in seated,
+                        "Missing, cross-guild or repeated team member")
+                seated.add(member.value)
+    peers = [key(row, "slrGuildId") for row in records(society, "guilds", 4096)]
+    require(guilds and len(peers) == len(guilds) and set(peers) == guilds, "Native guild identities differ")
+    profiles, affiliated = set(), {}
+    for profile in records(society, "hunters", 100_000):
+        hid = key(profile, "hunterId")
+        require(hid not in profiles, "Repeated Society hunter")
+        profiles.add(hid)
+        if "slrGuildId" in profile:
+            affiliated[hid] = key(profile, "slrGuildId")
+    require(contracts and contracts == affiliated, "Hunter affiliations differ across native saves")
+    return {"scope": "settled NPC rosters only", "guilds": len(guilds), "owner_ids": len(owners),
+            "teams": len(teams), "affiliations": len(contracts), "seated": len(seated),
+            "unassigned": len(contracts) - len(seated), "profiles": len(profiles),
+            "owner_rights_verified": False, "native_reopen_verified": False}
 
 
 CLAIMS = "data/sololeveling_vessel_claims.dat"
@@ -421,7 +487,7 @@ def inspect_regions(root, reference):
 
 
 def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False,
-          vessel_claims=False, region_checkpoints=False, level_recovery=False):
+          vessel_claims=False, region_checkpoints=False, level_recovery=False, guild_rosters=False):
     roots = [directory(path) for path in (source, archive, rollback)]
     source, archive, rollback = roots
     for i, root in enumerate(roots):
@@ -446,6 +512,8 @@ def check(source, archive, rollback, source_profile, manifest_sha256, *, player_
             observed["level_recovery"] = inspect_level_recovery(archive / "world", reference)
         if player_checkpoints or vessel_claims or level_recovery:
             observed["player_checkpoints"] = inspect_players(archive / "world", reference)
+        if guild_rosters:
+            observed["guild_rosters"] = inspect_guilds(archive / "world", reference)
         if vessel_claims:
             observed["vessel_claims"] = inspect_claims(archive / "world", reference)
         require(pinned(archive, manifest_sha256) == reference
@@ -476,6 +544,8 @@ def main():
                         help="Check bounded original region allocations, compression and native chunk headers")
     parser.add_argument("--player-checkpoints", action="store_true",
                         help="Also inspect bounded native pre-adoption profiles, previous saves and paired owner data")
+    parser.add_argument("--guild-rosters", action="store_true",
+                        help="Compare settled NPC guild, team and affiliation identities across both native stores.")
     parser.add_argument("--vessel-claims", action="store_true",
                         help="Also compare current player-only single-holder identities with native claims. Includes player checks.")
     args = parser.parse_args()

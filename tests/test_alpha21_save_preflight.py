@@ -90,6 +90,7 @@ def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=(""
     native = b"".join(field(6, name, struct.pack(">d", xp if name == "Xp" else 40.0))
                       for name in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength",
                                    "Intelligence", "Vitality", "Durability", "perception", "Mana", "MP"))
+    native += field(6, "golds", struct.pack(">d", 0.)) + field(6, "jobadvpoint", struct.pack(">d", 0.))
     native += field(6, "Speed", struct.pack(">d", 40.0)) + field(1, "Player", bytes([1]))
     native += field(8, "vesselType", text(vessel[0])) + field(8, "vesselIdentity", text(vessel[1]))
     native += field(6, "JOB", struct.pack(">d", vessel[2]))
@@ -450,6 +451,61 @@ class Preservation(unittest.TestCase):
         key = field(6, "Speed", struct.pack(">d", 40.0))
         self.reject_native_fields(key, [b"", number("Speed", 40)] + [
             field(6, "Speed", struct.pack(">d", value)) for value in (-1., float("nan"), float("inf"))])
+
+    def guild_fixture(self, *, cross=False, seat_twice=False, orphan=False, duplicate=False,
+                      deployed=False, repeat_profile=False, extra=False):
+        def uid(name, n):
+            return field(11, name, struct.pack(">i", 4) + uuid.UUID(int=n).bytes)
+
+        def rows(name, *values):
+            return field(9, name, struct.pack(">Bi", 10, len(values)) + b"".join(v + b"\0" for v in values))
+
+        def guild(g, h):
+            roster = uid("id", h) + field(8, "status", text("idle"))
+            seat = text(str(uuid.UUID(int=5 if cross and g == 2 else h)))
+            count = 2 if seat_twice else 1
+            members = field(9, "members", struct.pack(">Bi", 8, count) + seat * count)
+            return (uid("id", g) + uid("ownerUUID", g + 10) + number("level", 1)
+                    + field(4, "xp", struct.pack(">q", 410)) + number("totalClears", 2)
+                    + rows("members") + rows("deployments", *([b""] if deployed else []))
+                    + compound("storage", rows("Items")) + rows("hunters", roster)
+                    + rows("teams", uid("id", g + 20) + members))
+        native = saved(rows("guilds", guild(1, 5), guild(2, 5 if duplicate else 6)))
+        first = uid("hunterId", 5) + uid("slrGuildId", 1)
+        second = uid("hunterId", 6) + uid("slrGuildId", 1 if orphan else 2)
+        society = saved(rows("guilds", uid("slrGuildId", 1), uid("slrGuildId", 2))
+                        + rows("hunters", first, second, first if repeat_profile else uid("hunterId", 7)))
+        (self.source / preflight.GUILDS).write_bytes(native)
+        (self.source / preflight.SOCIETY).write_bytes(society)
+        if extra:
+            (self.source / (preflight.SOCIETY + "_old")).write_bytes(society)
+
+    def test_two_native_guild_owners_match_without_authorizing_migration(self):
+        self.guild_fixture()
+        self.rehearse()
+        r = self.cli("--guild-rosters")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        data = json.loads(r.stdout)
+        self.assertFalse(data["migration_authorized"])
+        found = data["guild_rosters"]
+        self.assertEqual([found[k] for k in ("guilds", "owner_ids", "profiles", "affiliations", "teams", "seated")],
+                         [2, 2, 3, 2, 2, 2])
+        self.assertFalse(found["owner_rights_verified"] or found["native_reopen_verified"])
+
+    def test_mismatched_or_unsupported_guilds_stay_untouched(self):
+        for flag in ("cross", "seat_twice", "orphan", "duplicate", "deployed", "repeat_profile", "extra"):
+            with self.subTest(flag=flag):
+                self.guild_fixture(**{flag: True})
+                files = {p: p.read_bytes() for p in (self.source / "data").iterdir() if p.is_file()}
+                reference = {"files": {p.relative_to(self.source).as_posix(): {} for p in files}}
+                with self.assertRaises(ValueError):
+                    preflight.inspect_guilds(self.source, reference)
+                self.assertTrue(all(p.read_bytes() == raw for p, raw in files.items()))
+
+    def test_gold_and_job_values_must_be_original_finite_fields(self):
+        for key in ("golds", "jobadvpoint", "JOB"):
+            self.reject_native_fields(field(6, key, struct.pack(">d", 0.)), [b"", number(key, 0)] + [
+                field(6, key, struct.pack(">d", v)) for v in (-1., float("inf"), float("nan"))])
 
     def test_system_player_requires_an_actual_boolean(self):
         key = field(1, "Player", bytes([1]))

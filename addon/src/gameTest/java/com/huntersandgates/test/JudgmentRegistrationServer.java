@@ -590,6 +590,17 @@ public final class JudgmentRegistrationServer {
                     &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                     &&mana-HunterMana.current(p)==casts.getFirst().paidAmount()
                     &&AbilityCooldowns.remainingTicks(p,"huntersgates",skill)>0,"One native payment and cooldown");
+            if(PHASE.equals("first")){
+                int ticks=AbilityCooldowns.remainingTicks(p,"huntersgates",skill);
+                var bank=HunterMana.current(p);
+                var original=p.getPersistentData().copy();
+                var timers=com.huntersandgates.families.sans.ranged.RangedHudTelemetry.gateCooldowns(p);
+                report.put("opening_cooldowns",timers);
+                require(skill.equals("gaster_blaster")&&ticks==240&&timers.equals("Skills cooling down · Gaster 12s")
+                        &&original.equals(p.getPersistentData())&&bank==HunterMana.current(p)&&casts.size()==1
+                        &&ticks==AbilityCooldowns.remainingTicks(p,"huntersgates",skill),
+                        "Private Gate timer reports the paid opening without changing native state");
+            }
             if(PHASE.equals("practice")){
                 int cd=AbilityCooldowns.remainingTicks(p,"huntersgates",skill);
                 require(cd==240,"Full native Gaster cooldown for every practice commitment");

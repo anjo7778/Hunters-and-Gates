@@ -26,6 +26,32 @@ public final class RangedHudTelemetry {
     private static final IdentityHashMap<ServerPlayer,RangedHudSnapshot> SENT=new IdentityHashMap<>();
     private static final java.util.WeakHashMap<ServerPlayer,Integer> WARNED=new java.util.WeakHashMap<>();
     private RangedHudTelemetry(){}
+
+    /** Private, on demand. Do not start a session, refresh a timer or infer
+     * that a skill can be used merely because a cooldown has ended. */
+    public static String gateCooldowns(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread()||owner.getAbilities().instabuild
+                ||!RangedPlayerSessions.alreadyReady(owner)||!JudgmentAwakening.awakened(owner))return "";
+        try {
+            return com.huntersandgates.assessment.GateCombatReadiness.judgmentTimers(
+                    learnedTicks(owner,RangedLegacyRoutes.Destination.GASTER_DOMINION),
+                    learnedTicks(owner,RangedLegacyRoutes.Destination.BONE_DOMINION),
+                    learnedTicks(owner,RangedLegacyRoutes.Destination.SOUL_GRAVITY),
+                    learnedTicks(owner,RangedLegacyRoutes.Destination.SHORTCUT),
+                    learnedTicks(owner,RangedLegacyRoutes.Destination.AUTOMATIC_EVASION));
+        }catch(IllegalStateException|IllegalArgumentException unavailable){
+            return "Judgment cooldowns could not be verified.";
+        }
+    }
+    private static int learnedTicks(ServerPlayer owner,RangedLegacyRoutes.Destination group){
+        for(String id:RangedLegacyRoutes.legacyIds()){
+            if(RangedLegacyRoutes.route(id).orElseThrow().destination()!=group)continue;
+            var ability=PowerCatalog.get().abilities().get(id);
+            if(ability!=null&&HunterSkills.hasLearned(owner,ability.name()))
+                return RangedNativeCooldownMigration.currentGroupRemaining(owner,group.canonicalRoot);
+        }
+        return 0;
+    }
     static Optional<RangedHudSnapshot> observe(ServerPlayer owner){
         var session=com.huntersandgates.monarch.input.MonarchInputHost.rangedDisplaySession(owner);
         if(session.isEmpty())return Optional.empty();

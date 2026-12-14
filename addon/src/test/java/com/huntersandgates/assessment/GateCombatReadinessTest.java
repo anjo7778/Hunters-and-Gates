@@ -81,6 +81,14 @@ class GateCombatReadinessTest {
         assertTrue(GateCombatReadiness.withIronRecovery(yes,Integer.MAX_VALUE,0).contains("107374183s"));
     }
 
+    @Test void privateSkillTimersNeverPromiseAnEntryOrACast(){
+        assertEquals("",GateCombatReadiness.judgmentTimers(0,0,0,0,0));
+        assertEquals("Skills cooling down · Gaster 12s · Gravity 1s · Shortcut 2s",
+                GateCombatReadiness.judgmentTimers(240,0,1,21,0));
+        assertEquals("Skills cooling down · Bones 1s · Evasion 107374183s",
+                GateCombatReadiness.judgmentTimers(0,20,0,0,Integer.MAX_VALUE));
+    }
+
     @Test void readinessUsesRealRecoveryBands(){
         assertTrue(GateCombatReadiness.prepared(80,100,50,100,18));
         for(double bad:new double[]{-1,0,Double.NaN,Double.POSITIVE_INFINITY,101}){

@@ -55,6 +55,20 @@ public final class GateCombatReadiness {
         return assessment + " Consider waiting for " + String.join(" and ", timers) + " before entering.";
     }
 
+    /** Private estimate at normal tick speed. No effect on entry or combat rights. */
+    public static String judgmentTimers(int gaster,int bones,int gravity,int shortcut,int evasion){
+        var timers=new java.util.ArrayList<String>();
+        timer(timers,"Gaster",gaster);
+        timer(timers,"Bones",bones);
+        timer(timers,"Gravity",gravity);
+        timer(timers,"Shortcut",shortcut);
+        timer(timers,"Evasion",evasion);
+        return timers.isEmpty()?"":"Skills cooling down · "+String.join(" · ",timers);
+    }
+    private static void timer(java.util.List<String> timers,String name,int ticks){
+        if(ticks>0)timers.add(name+" "+((ticks+19L)/20)+"s");
+    }
+
     public static boolean prepared(double hp,double maxHp,double mana,double maxMana,int food){
         // Share the existing between-trial recovery thresholds. Missing, free
         // or inconsistent banks cannot be interpreted as preparedness.

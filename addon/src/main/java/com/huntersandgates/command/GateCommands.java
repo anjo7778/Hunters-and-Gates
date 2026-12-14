@@ -109,6 +109,10 @@ public final class GateCommands {
                 com.huntersandgates.integration.NativeHunterAccess.maxMana(player),
                 com.huntersandgates.monarch.god.NativeGodQualification.earned(player),party.allowed());
         for(var line:lines)player.sendSystemMessage(Component.literal(line));
+        if(snapshot!=null&&snapshot.getByte("valid")==1&&gate.getStringUUID().equals(snapshot.getString("gateKey"))){
+            var timers=com.huntersandgates.families.sans.ranged.RangedHudTelemetry.gateCooldowns(player);
+            if(!timers.isEmpty())player.sendSystemMessage(Component.literal(timers));
+        }
         var advice=com.huntersandgates.society.gate.ContextualSolo.advice(player,gate,snapshot);
         if(!advice.isEmpty()) player.sendSystemMessage(Component.literal(advice));
         return 1;

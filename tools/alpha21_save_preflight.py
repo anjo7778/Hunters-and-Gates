@@ -466,6 +466,14 @@ def check_region_entities(entries, seen):
             continue
         require(entry.kind == 10, "Malformed saved entity or passenger")
         entity = entry.value
+        # Native saves write namespaced registry keys and homogeneous vectors.
+        # Resolving the key on the target runtime still requires a native reopen.
+        require(re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", tag(entity, "id", 8)),
+                "Invalid saved entity type")
+        for name, scalar, size in (("Pos", 6, 3), ("Motion", 6, 3), ("Rotation", 5, 2)):
+            values = tag(entity, name, 9)
+            require(len(values) == size and all(v.kind == scalar and math.isfinite(v.value) for v in values),
+                    "Invalid saved entity " + name)
         words = tag(entity, "UUID", 11)
         require(len(words) == 4 and any(words), "Missing saved entity identity")
         key = struct.pack(">4i", *words)

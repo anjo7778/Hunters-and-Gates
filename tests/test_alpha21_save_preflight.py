@@ -203,8 +203,15 @@ class Preservation(unittest.TestCase):
         parent,child=uuid.UUID(ACTOR),uuid.UUID(int=2)
         def group(name,*bodies):
             return field(9,name,struct.pack(">bi",10,len(bodies))+b"".join(b+bytes(1) for b in bodies))
-        def mob(key,extra=b""):
-            return field(8,"id",text("minecraft:pig"))+field(11,"UUID",number_bytes(key))+extra
+        def vector(name,kind,values):
+            fmt="d" if kind==6 else "f"
+            return field(9,name,struct.pack(">bi"+fmt*len(values),kind,len(values),*values))
+        position=vector("Pos",6,(-0.25,70.,1.))
+        motion=vector("Motion",6,(1.,-0.125,0.))
+        rotation=vector("Rotation",5,(-90.,1.25))
+        def mob(key,extra=b"",*,type_id="minecraft:pig",pos=position,vel=motion,angles=rotation):
+            identifier=b"" if type_id is None else field(8,"id",text(type_id))
+            return identifier+field(11,"UUID",number_bytes(key))+pos+vel+angles+extra
         def number_bytes(key):
             return struct.pack(">i",4)+key.bytes
         def scan(first,second):
@@ -224,13 +231,32 @@ class Preservation(unittest.TestCase):
         self.assertEqual(sample["entity_records"],2)
         self.assertEqual(scan(group("Entities",mob(parent,compound("Owner",mob(child)))),
                               group("Entities",mob(child)))["chunks"]["entities"],2)
+        self.assertEqual(scan(group("Entities",mob(parent,type_id="example_2:water/river-fish")),
+                              empty)["entity_records"],1)
+        for label,fields in [
+                ("missing type",dict(type_id=None)),
+                ("missing namespace",dict(type_id="pig")),
+                ("malformed type",dict(type_id="minecraft:Bad mob")),
+                ("missing position",dict(pos=b"")),
+                ("short position",dict(pos=vector("Pos",6,(0.,1.)))),
+                ("float position",dict(pos=vector("Pos",5,(0.,0.,0.)))),
+                ("infinite coordinate",dict(pos=vector("Pos",6,(0.,float("inf"),0.)))),
+                ("missing motion",dict(vel=b"")),
+                ("nonfinite velocity",dict(vel=vector("Motion",6,(float("nan"),0.,0.)))),
+                ("wrong angle type",dict(angles=vector("Rotation",6,(0.,0.)))),
+                ("extra angle",dict(angles=vector("Rotation",5,(0.,1.,2.)))),
+                ("infinite yaw",dict(angles=vector("Rotation",5,(-float("inf"),0.))))]:
+            invalid=mob(child,**fields)
+            for nested in (True,False):
+                with self.subTest(label=label,nested=nested),self.assertRaises(ValueError):
+                    scan(group("Entities",mob(parent,group("Passengers",invalid)) if nested else invalid),empty)
         for label,one,two in [
                 ("two regions",valid,group("Entities",mob(parent))),
                 ("nested identity",valid,group("Entities",mob(child))),
                 ("same chunk",group("Entities",mob(parent),mob(parent)),empty),
                 ("recursive identity",group("Entities",mob(parent,group("Passengers",mob(parent)))),empty),
                 ("zero",group("Entities",mob(uuid.UUID(int=0))),empty),
-                ("missing",group("Entities",field(8,"id",text("minecraft:pig"))),empty),
+                ("missing",group("Entities",field(8,"id",text("minecraft:pig"))+position+motion+rotation),empty),
                 ("wrong element",field(9,"Entities",struct.pack(">bii",3,1,42)),empty),
                 ("wrong child type",group("Entities",mob(parent,number("Passengers",1))),empty)]:
             with self.subTest(label=label),self.assertRaises(ValueError):

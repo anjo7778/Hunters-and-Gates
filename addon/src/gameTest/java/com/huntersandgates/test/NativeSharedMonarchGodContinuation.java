@@ -1068,6 +1068,14 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             }
             return result;
         }
+        // The path graph subdivides the whole edge equally. A packet has
+        // a different sample boundary (.24 or .12). Reject departures the
+        // current player cannot actually start, then search other headings.
+        static List<Point> departures(Point start,Point at,Box body,double step,Terrain terrain,Predicate<Point> allowed){
+            var edges=neighbors(at,body,step,terrain,allowed);
+            if(!at.equals(start))return edges;
+            return edges.stream().filter(goal->advance(at,goal,.24,body,step,terrain,allowed)!=null).toList();
+        }
         static Point advance(Point from,Point goal,double limit,Box body,double step,Terrain terrain,Predicate<Point> allowed){
             double distance=from.horizontalDistance(goal);
             if(!Double.isFinite(distance)||distance<=EPS||limit<=0||limit>.24+EPS)return null;

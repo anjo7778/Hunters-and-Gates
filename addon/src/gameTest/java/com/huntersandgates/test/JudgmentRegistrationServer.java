@@ -702,6 +702,17 @@ public final class JudgmentRegistrationServer {
             require(!RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),
                     "Same manual choice at first hit");
             report.put("contact_age",contactAt=age);
+            // Restore the actual original preference after the single-shot
+            // observation closes. Further defensive casts pay normally.
+            if(Boolean.TRUE.equals(report.get("opening_automatic_before"))){
+                var pref=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var restored=new RangedPreferences(pref.revision(),pref.gaster(),pref.bones(),pref.gravity(),
+                        pref.utility(),pref.authority(),pref.spending(),pref.reserveMana(),true);
+                require(RangedPreferencesStore.update(p,pref.revision(),restored).status()==RangedPreferencesStore.Status.SAVED
+                                &&RangedPreferencesStore.read(p).preferences().orElseThrow().equals(restored.nextRevision()),
+                        "Restore personal automatic evasion after contact");
+            }
+            report.put("field_automatic",RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge());
             report.put("followup",followup);
             advance.clear();
             return false;
@@ -884,7 +895,7 @@ public final class JudgmentRegistrationServer {
             var target=pursuit;
             boolean approach=route.size()==1&&target!=null;
             int[] inspected={0};
-            var plan=Walking.search(here,4096,48,at->Walking.neighbors(at,shape,step,terrain,
+            var plan=Walking.search(here,4096,48,at->Walking.departures(here,at,shape,step,terrain,
                     pos->current.contains(pos)||next.contains(pos)),
                     approach&&exiting?at->Walking.inReach(at,p.getEyeHeight(),box(target.getBoundingBox()),p.entityInteractionRange())
                             &&PowerCombat.blockedEnd(world,p,vector(at).add(0,p.getEyeHeight(),0),target.getEyePosition())

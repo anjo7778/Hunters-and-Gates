@@ -391,6 +391,22 @@ public final class GodWalkingProbe {
         need(traverse(below,above.x(),above.z(),BODY,.6,ceiling,ALL)==null,"Rise sweep must reject overhead collision");
     }
     static void changedTerrain(){
+        // Reproduce the observed 1.32-block first edge with a synthetic
+        // support seam at the first .12 sample. This is not an assertion
+        // about the block palette of the recorded Goblin Ruins.
+        var seam=new World();
+        seam.loaded=new Box(6147,95,4067,6153,101,4075);
+        seam.blocks.add(new Box(6148,96,4072,6152,97,4074));
+        seam.blocks.add(new Box(6148,96,4068,6152,97,4071.4));
+        seam.blocks.add(new Box(6150,96,4071.4,6152,97,4072));
+        Point from=new Point(6149.5,97,4071.8200000000015),toward=new Point(6149.5,97,4070.5);
+        need(neighbors(from,BODY,.6,seam,ALL).contains(toward)
+                &&advance(from,toward,.24,BODY,.6,seam,ALL)==null,"Graph edge can have a blocked packet");
+        var options=departures(from,from,BODY,.6,seam,ALL);
+        need(!options.isEmpty()&&!options.contains(toward),"Plan around a blocked first packet");
+        for(var option:options)need(advance(from,option,.24,BODY,.6,seam,ALL)!=null,"Current supported departure");
+        var detour=search(from,4096,48,at->departures(from,at,BODY,.6,seam,ALL),toward::equals,at->at.horizontalDistance(toward));
+        need(detour.complete()&&options.contains(detour.points().getFirst()),"Reachable detour must remain available");
         var world=new World().floor();Point start=new Point(.5,1,.5),end=new Point(2.5,1,.5);
         var result=plan(start,world,ALL,end::equals,at->at.horizontalDistance(end));need(result.complete(),"Original clear path required");
         var next=result.points().getFirst();world.entities.add(new Box(.8,1,0,2,4,1));

@@ -38,6 +38,16 @@ public final class ChamberRetreatCheck {
 
         // The prior 12 ticks and available mana are from the failed Fire input.
         // Distances are synthetic eligibility boundaries, not inferred contacts.
+        for(int phase=0;phase<20;phase++){
+            require(ChamberRetreat.waitForAreaPulse(200+phase,19,52,66,9,0)==(phase<16));
+            require(!ChamberRetreat.waitForAreaPulse(200+phase,20,52,66,9,0));
+        }
+        require(ChamberRetreat.waitForAreaPulse(219,0,52,66,9,12));
+        require(!ChamberRetreat.waitForAreaPulse(219,0,52,66,9,11));
+        for(double hp:new double[]{0,33,67,Double.NaN})
+            require(!ChamberRetreat.waitForAreaPulse(200,1,hp,66,9,0));
+        for(double range:new double[]{0,4,25,Double.NaN})
+            require(!ChamberRetreat.waitForAreaPulse(200,1,52,66,range,0));
         require(ChamberRetreat.preferMixedIce(12,true,12,440,7160));
         require(ChamberRetreat.preferMixedIce(24.99,true,20,440,440));
         require(ChamberRetreat.preferMixedIce(0,true,0,440,440));

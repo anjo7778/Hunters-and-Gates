@@ -1140,7 +1140,7 @@ public final class NativeSansRangedJourneyServer {
             return new DomainBudget(id,learned,ready,quote,cooldown,p.level().dimension().location().toString(),now,until,ready?quote:0,
                     nearby.getUUID(),immune,nextDomain);
         }
-        int openingGroupTick=-1;
+        int openingGroupTick=-1,areaWaitStarted=-1,areaWaitTicks;
         net.minecraft.world.entity.Mob areaFocus(ServerPlayer p,net.minecraft.world.entity.Mob nearest,
                 List<net.minecraft.world.entity.Mob> mobs){
             // Keep movement and projectile reserves bound to the nearest threat.
@@ -1177,6 +1177,15 @@ public final class NativeSansRangedJourneyServer {
             var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();int quote=HunterMana.cost(p,nativeAbility.cost());
             check(quote>0,"Original native domain input must retain its positive registered price");
             if(!HunterMana.canAfford(p,quote))return;
+            if(!domainInputs.isEmpty()){
+                if(areaWaitStarted<0)areaWaitStarted=ticks;
+                if(ChamberRetreat.waitForAreaPulse(now,ticks-areaWaitStarted,p.getHealth(),p.getMaxHealth(),
+                        p.distanceToSqr(nearby),nearby.invulnerableTime)){
+                    s.report.put("native_job_area_pause",Map.of("wait_ticks",++areaWaitTicks,"elapsed",ticks-areaWaitStarted,
+                            "world_tick",now,"observed",nearby.getUUID(),"ability",id,"quote",quote,"mana",HunterMana.current(p)));
+                    return;
+                }
+            }
             double before=HunterMana.current(p);var receipts=new ArrayList<NativeCastCommits.Receipt>();
             try(var watch=NativeCastCommits.observe(p,1,receipts::add).orElseThrow()){
                 HunterAbilityRegistry.cast(p,ability.name());
@@ -1199,6 +1208,7 @@ public final class NativeSansRangedJourneyServer {
             input.put("native_cooldown_before",choice.nativeCooldown());
             input.put("native_quote",quote);input.put("native_cooldown_after",cooldown);input.put("native_receipt",receipts.getFirst().eventId());
             input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
+            areaWaitStarted=-1;
             domainInputs.add(input);domainDeadlines.put(world,now+duration);nextDomain=id.equals("ice_2")?1:0;
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){

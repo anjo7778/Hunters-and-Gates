@@ -27,6 +27,16 @@ final class ChamberRetreat {
         return ready.test("reinforcement_1")?"reinforcement_1":null;
     }
 
+    // Original domains pulse at the next multiple of 20 in game time.
+    // Only postpone the area input. Recheck everything on the next tick.
+    // Never defer the first field twice or hold through an emergency.
+    static boolean waitForAreaPulse(long now,int elapsed,double hp,double maxHp,double distanceSquared,int immunity){
+        if(now<0||elapsed<0||elapsed>=20||!Double.isFinite(maxHp)||maxHp<=0||!(hp>maxHp*.5&&hp<=maxHp)
+                ||!(distanceSquared>4&&distanceSquared<25)||immunity<0)return false;
+        int delay=20-(int)(now%20);
+        return delay>4||immunity>10+delay;
+    }
+
     /** A mixed group can benefit from Ice control even when a susceptible
      * archer momentarily stands closest. Consider only the next pulse window. */
     static boolean preferMixedIce(double immuneDistanceSquared,boolean learned,int cooldown,int quote,double mana){

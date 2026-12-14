@@ -153,6 +153,12 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
     public static boolean requestAllowsTarget(ServerPlayer owner,LivingEntity body){
         var source=WAVE.get();return source==null||source.plan.owner()==owner&&source.allows(body);
     }
+    // Timing hint only, scoped to this thread's synchronous paid-root
+    // request. It grants neither permission nor a new native cast.
+    static boolean gateRequest(ServerPlayer owner){
+        var source=WAVE.get();
+        return source!=null && source.plan.owner()==owner;
+    }
     private void gateWave(){
         if(!active()||WAVE.get()!=null||paidWaves>=10||paidTargets.stream().noneMatch(this::allows))return;
         var owner=plan.owner();

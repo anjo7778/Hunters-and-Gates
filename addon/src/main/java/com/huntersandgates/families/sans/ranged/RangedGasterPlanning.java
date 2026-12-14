@@ -236,8 +236,9 @@ public final class RangedGasterPlanning {
         var placed=RangedBlasterGeometryPlan.prepare(owner,observation,g,kinds,nativeReach,assignment,placement);
         if(placed.plan().isEmpty())return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,placed.denial());
         var benefit=RangedManifestationController.actionBenefit(owner).orElse(null);
-        var originalCharges=chargeSchedule(firing,kinds,null);
-        var charges=benefit==null?originalCharges:chargeSchedule(firing,kinds,benefit.intensity());
+        boolean gate=RangedAuthorityController.gateRequest(owner);
+        var originalCharges=gateTiming(gate,g.firing(),chargeSchedule(firing,kinds,null));
+        var charges=benefit==null?originalCharges:gateTiming(gate,g.firing(),chargeSchedule(firing,kinds,benefit.intensity()));
         var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges,originalCharges,benefit);
         return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
     }
@@ -262,6 +263,21 @@ public final class RangedGasterPlanning {
         return finish>=0?finish:wounded>=0?wounded:0;
     }
     /** Pure bounded scheduling, never source, payment or activation rights. */
+    // JudgmentGateLayout uses three warning beats at 24, 32 and 40 ticks.
+    // The integrated Gate buys the existing Gaster root separately from
+    // Bones. Spread only its already priced Auto batch, with no extra shot,
+    // target or capacity. A slower native charge always wins. Apply the
+    // same warning floor to both sides of Manifestation timing rollback.
+    static List<Charge> gateTiming(boolean gate,RangedPreferences.Firing requested,List<Charge> nativeCharges){
+        if(!gate || requested!=RangedPreferences.Firing.AUTO)return nativeCharges;
+        var timed=new ArrayList<Charge>(nativeCharges.size());
+        for(var charge:nativeCharges){
+            int warning=24+8*(charge.node()%3);
+            timed.add(new Charge(charge.node(),Math.max(warning,charge.firstFireInTicks())));
+        }
+        return List.copyOf(timed);
+    }
+
     static List<Charge> chargeSchedule(RangedPreferences.Firing firing,List<RangedBlasterGeometryPlan.Kind> kinds,RangedManifestationRules.Intensity intensity){
         if(firing==null||firing==RangedPreferences.Firing.AUTO||kinds==null||kinds.isEmpty()||kinds.size()>72||kinds.stream().anyMatch(java.util.Objects::isNull)
                 ||firing==RangedPreferences.Firing.SINGLE&&kinds.size()!=1)throw new IllegalArgumentException("Resolved bounded original firing mode required");

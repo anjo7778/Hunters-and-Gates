@@ -14,6 +14,48 @@ import static com.huntersandgates.families.sans.ranged.RangedPreferences.Firing.
 
 /** Numerical schedule controls only, never a paid source or native hit. */
 class RangedGasterChargeScheduleTest {
+    @Test void onlyGateAutoUsesTheThreeOriginalWarningBeats(){
+        var kinds=List.of(STANDARD,TITAN,STANDARD);
+        var nativeCharges=RangedGasterPlanning.chargeSchedule(VOLLEY,kinds,null);
+        for(var firing:RangedPreferences.Firing.values()){
+            assertSame(nativeCharges,RangedGasterPlanning.gateTiming(false,firing,nativeCharges));
+            if(firing!=AUTO)assertSame(nativeCharges,RangedGasterPlanning.gateTiming(true,firing,nativeCharges));
+        }
+        var sequence=RangedGasterPlanning.gateTiming(true,AUTO,nativeCharges);
+        assertEquals(List.of(24,32,40),sequence.stream().map(RangedGasterPlanning.Charge::firstFireInTicks).toList());
+        var shots=RangedGasterEmissionProgram.schedule(VOLLEY,kinds,sequence);
+        assertEquals(3,shots.size());
+        for(int index=0;index<shots.size();index++){
+            var shot=shots.get(index);
+            assertEquals(index,shot.node());
+            assertEquals(24+8*index,shot.fireTick());
+            assertEquals(0,shot.pulse());
+            assertEquals(1.0,shot.damageShare());
+        }
+    }
+    @Test void gateNeverAcceleratesSlowNodesOrDuplicatesAnEmissionOnManifestationLoss(){
+        var kinds=java.util.Collections.nCopies(72,TITAN);
+        var original=RangedGasterPlanning.chargeSchedule(SEQUENTIAL,kinds,null);
+        var warned=RangedGasterPlanning.gateTiming(true,AUTO,original);
+        assertEquals(72,warned.size());
+        for(int i=0;i<72;i++){
+            assertEquals(i,warned.get(i).node());
+            assertEquals(Math.max(24+8*(i%3),original.get(i).firstFireInTicks()),warned.get(i).firstFireInTicks());
+        }
+        for(var intensity:RangedManifestationRules.Intensity.values()){
+            var quick=RangedGasterPlanning.gateTiming(true,AUTO,RangedGasterPlanning.chargeSchedule(SEQUENTIAL,kinds,intensity));
+            var live=RangedGasterEmissionProgram.schedule(SEQUENTIAL,kinds,quick,intensity);
+            var plain=RangedGasterEmissionProgram.schedule(SEQUENTIAL,kinds,warned);
+            var aligned=RangedGasterEmissionProgram.alignOriginalTiming(live,plain);
+            var restored=RangedGasterEmissionProgram.restoreOriginalTiming(live,aligned,Set.of(0,1,2));
+            assertEquals(72,restored.stream().map(RangedGasterEmissionProgram.Shot::node).distinct().count());
+            for(int i=0;i<72;i++){
+                assertEquals(i<3?live.get(i):aligned.get(i),restored.get(i));
+                assertTrue(aligned.get(i).fireTick()>=live.get(i).fireTick());
+            }
+        }
+    }
+
     @Test void ordinaryHitsMatchLegacyButOnlyGasterCrossesTheOldCeiling(){
         for(double raw:new double[]{0,.5,1,25,500,1_000,50_000,1_000_000,2_400_000}){
             float old=UncappedStatChannels.legacyMagic(12,raw);

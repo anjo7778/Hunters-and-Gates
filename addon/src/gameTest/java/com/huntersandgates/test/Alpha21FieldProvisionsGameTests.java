@@ -32,7 +32,56 @@ public final class Alpha21FieldProvisionsGameTests {
                 "huntersgates:alpha21_field_repair","huntersgates:formation_arena",150,4,true,
                 Alpha21FieldProvisionsGameTests::repair),new TestFunction("alpha21_field_restock",
                 "huntersgates:alpha21_field_restock","huntersgates:food_site",150,4,true,
-                Alpha21FieldProvisionsGameTests::restock));
+                Alpha21FieldProvisionsGameTests::restock),new TestFunction("alpha21_field_stamina",
+                "huntersgates:alpha21_field_stamina","huntersgates:formation_arena",640,4,true,
+                Alpha21FieldProvisionsGameTests::stamina));
+    }
+
+    // A controlled Roll slot on the original logged-in Survival body.
+    // No stamina writes, animation calls, clock advances or manual regeneration.
+    private static void stamina(GameTestHelper h){
+        var f=connected(h);
+        var p=f.player;
+        var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(p);
+        h.assertTrue(patch!=null&&patch.getMaxStamina()>0&&patch.getStamina()==0,"Original exhausted login");
+        patch.toMode(yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.PlayerMode.EPICFIGHT,false);
+        var slot=patch.getSkill(yesman.epicfight.skill.SkillSlots.DODGE);
+        var roll=yesman.epicfight.registry.entries.EpicFightSkills.ROLL.get();
+        h.assertTrue(slot.setSkill(roll,true),"Controlled native Roll slot");
+        var args=new net.minecraft.nbt.CompoundTag();
+        args.putInt("direction",0);args.putFloat("yRot",0);
+        float max=patch.getMaxStamina(),price=roll.getDefaultConsumptionAmount(patch);
+        var prior=patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName();
+        h.assertTrue(max>=price&&price>0&&patch.getStamina()==0&&!slot.requestCasting(patch,args)
+                &&patch.getStamina()==0&&java.util.Objects.equals(prior,patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName()),
+                "No free dodge or pose at exhaustion");
+        inspect(h,f);
+        int start=p.server.getTickCount();
+        int[] first={-1},gains={0,0};
+        float[] last={0},after={0};
+        h.onEachTick(()->{
+            int age=p.server.getTickCount()-start;
+            float value=patch.getStamina();
+            h.assertTrue(age<600&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()
+                    &&patch.getMaxStamina()==max&&value>=last[0]&&value<=max,
+                    "Observe native rest on same living player age="+age+" last="+last[0]+" current="+value+" first="+first[0]);
+            if(value>last[0])gains[first[0]<0?0:1]++;
+            last[0]=value;
+            if(age%50==0)System.out.println("HG_STAMINA_SAMPLE age="+age+" stamina="+value+" first="+first[0]+" ground="+p.onGround());
+            if(value<max||age<65)return;
+            inspect(h,f);
+            h.assertTrue(slot.requestCasting(patch,args)&&patch.getStamina()>=0&&patch.getStamina()<value
+                    &&yesman.epicfight.gameasset.Animations.BIPED_ROLL_FORWARD.registryName()
+                    .equals(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName()),
+                    "Recovered paid Roll must start the native animation at age="+age+" current="+value+" onGround="+p.onGround());
+            last[0]=patch.getStamina();
+            inspect(h,f);
+            if(first[0]<0){first[0]=age;after[0]=last[0];return;}
+            h.assertTrue(age>first[0]&&gains[0]>0&&gains[1]>0,"Two separate native recovery periods");
+            System.out.println("HG_STAMINA_REST owner="+p.getUUID()+" max="+max+" price="+price+" first="+first[0]
+                    +" after="+after[0]+" second="+age+" end="+last[0]+" gains="+gains[0]+","+gains[1]);
+            f.close();h.succeed();
+        });
     }
 
     private static TestFunction test(int food) {

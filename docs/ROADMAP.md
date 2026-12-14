@@ -1,6 +1,6 @@
 # Hunters & Gates development scope
 
-## Revised master release roadmap — 2026-12-13
+## Revised master release roadmap — 2026-12-14
 
 **Current owner-approved Judgment-first, living-world-first release scope.** Read the
 [consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first,
@@ -11,13 +11,16 @@ permanent UI/visual/audio track, and the newly approved Guild Empire, Hunter
 Ascension, Sovereign Covenants/Apostles, Human Conflict and Underworld, era-aware
 World Progression Director and divine monster expansion.
 
+**Alpha 3 sequencing and testing update (2026-12-14):** Read [the national-first world generation and dual-runner handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md). Both pre-spawn delays are the first optimization priority. Codex owns implementation/test selection; ChatGPT primarily maintains design and roadmap. Use public Linux and private Windows testing concurrently when safe and source-matched. Automatic dispatch remains to be implemented; no new qualification is implied.
+
 **Mandatory Codex expansion lock:** [POST_1_0_EXPANSION_ROADMAP.md](POST_1_0_EXPANSION_ROADMAP.md) is inactive/reference-only. Do not use it for implementation, planning, workers, branches, assets, tests, merges or prerequisites until the complete main roadmap through 1.0 is integrated, verified and explicitly accepted, and the owner separately authorizes expansion development. No post-1.0 parallel workers. Continue only approved main-roadmap work, preserve deferred code, and do not treat this backlog as an instruction set.
 
 | Release | Current required direction |
 | --- | --- |
 | Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |
 | Alpha 2 — Age of Monarchs | Full Judgment, reused native Shadow, seven functional simplified Monarchs, shared progression and representative endgame qualification; no seven separate bespoke God campaigns. |
-| Alpha 3 — Hunter Civilization | Tellus/CityWorld and free licensed building templates, functional cities, Society/Gates/intelligence, autonomous Guild Empire/deputy management, Hunter Ascension, Covenant/Apostle foundations, human conflicts, selected-era initialization and World Progression Director. |
+| Alpha 3.1 — National Civilization | Optimize and correct Tellus/CityWorld first with one country and five planned city sites; then licensed architecture, functional cities, Society/Gates/intelligence, Guild Empire/deputy management, Ascension, Covenants/Apostles, human conflict and World Progression Director. |
+| Alpha 3.2 — International Civilization | Measure and qualify multiple countries after the national baseline; retain existing multi-country code and saved geography. |
 | Alpha 4 — War of Sovereigns | Dynamic eras, rival Monarchs and patron factions, shared advanced Ascension/Covenants, international guild branches, human and supernatural conflicts, small divine roster and functional disaster recovery. |
 | Beta — Complete Experience | Integrated ordinary gameplay, balancing, performance, persistence, visuals/UI/audio, compatibility and acceptance. |
 | 1.0 | Stable, polished and documented RPG. |

@@ -55,13 +55,14 @@ def marker(profile=PROFILE, schema=number("schema", 1), extra=b""):
     return saved(schema + field(8, "profile", text(profile)) + extra)
 
 
-def policy(schema=1, additional=b"", ledger=5, settings=1):
+def policy(schema=1, additional=b"", ledger=5, settings=1, holders=()):
     options = {"schema": settings, "families": {}, "player_pools": {},
                "npc_pools": {}, "npc_mastery": {}, "player_start": {}}
     return saved(number("schema", schema) + field(4, "revision", struct.pack(">q", 2))
                  + field(1, "legacy_unique_blocked", b"\0")
                  + field(8, "policy_json", text(json.dumps(options)))
-                 + field(9, "holdings", b"\x0a\0\0\0\0")
+                 + field(9, "holdings", struct.pack(">Bi", 10, len(holders))
+                         + b"".join(row+b"\0" for row in holders))
                  + compound("authority_v1", number("schema", ledger) + field(4, "revision", struct.pack(">q", 1)))
                  + additional)
 
@@ -85,7 +86,7 @@ def fixture(path):
     (path / "empty").mkdir()
 
 
-def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=("", "", 0), independent=False):
+def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=("", "", 0), independent=False, extra_attachments=b""):
     native = b"".join(field(6, name, struct.pack(">d", xp if name == "Xp" else 40.0))
                       for name in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength",
                                    "Intelligence", "Vitality", "Durability", "perception", "Mana", "MP"))
@@ -95,7 +96,7 @@ def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=(""
     count = 2 if duplicates else 1
     return (number("DataVersion", 3955) + field(11, "UUID", struct.pack(">i", 4) + uuid.UUID(actor).bytes)
             + field(9, "Inventory", struct.pack(">Bi", 10, count) + item*count)
-            + compound("neoforge:attachments", compound("sololeveling:player_variables", native))
+            + compound("neoforge:attachments", compound("sololeveling:player_variables", native) + extra_attachments)
             + compound("NeoForgeData", compound("PlayerPersisted",
                        (compound("huntersgates:monarch_stage_xp_v1", b"") if paid else b"")
                        + (compound("huntersgates:independent_vessel_v1", b"") if independent else b""))))
@@ -271,6 +272,43 @@ class Preservation(unittest.TestCase):
         (self.source / (PLAYER + "_old")).write_bytes(nbt(player_fields(actor=str(uuid.uuid4()))))
         self.rehearse()
         self.assertIn("path and record disagree", self.cli("--player-checkpoints").stderr)
+
+    def test_unrelated_owner_names_are_preserved(self):
+        path = self.source / POLICY
+        path.write_bytes(policy(holders=(field(8, "unknown", text("judgment_initial")),)))
+        report = preflight.policy_header(preflight.checkpoint(self.source, POLICY, 16 * preflight.MIB))
+        self.assertEqual(1, report["holding_count"])
+        player = self.source / PLAYER
+        player.write_bytes(nbt(player_fields(extra_attachments=compound("foreign:judgment_initial", b""))))
+        owner, _ = preflight.player_record(preflight.read_nbt(player))
+        self.assertEqual(ACTOR, owner)
+
+    def test_unadopted_power_header_rejects_judgment_candidate(self):
+        path = self.source / (POLICY + "_old")
+        path.write_bytes(policy(additional=field(11, "judgment_candidate", struct.pack(">i", 4) + uuid.UUID(ACTOR).bytes)))
+        self.rehearse()
+        with self.assertRaisesRegex(ValueError, "Judgment"):
+            self.check()
+
+    def test_unadopted_holder_rejects_partial_judgment_rows(self):
+        path = self.source / POLICY
+        for row in (compound("judgment_history", b""), number("judgment_initial", 0)):
+            with self.subTest(row=row):
+                data = policy(holders=(number("sentinel", 1), row))
+                path.write_bytes(data)
+                with self.assertRaisesRegex(ValueError, "Judgment"):
+                    preflight.policy_header(preflight.checkpoint(self.source, POLICY, 16 * preflight.MIB))
+                self.assertEqual(data, path.read_bytes())
+
+    def test_unadopted_player_rejects_orphan_judgment_attachment(self):
+        path = self.source / PLAYER
+        for extra in (compound("huntersgates:judgment_initial", b""), number("huntersgates:judgment_initial", 1)):
+            with self.subTest(extra=extra):
+                data = nbt(player_fields(extra_attachments=extra))
+                path.write_bytes(data)
+                with self.assertRaisesRegex(ValueError, "Judgment"):
+                    preflight.player_record(preflight.read_nbt(path))
+                self.assertEqual(data, path.read_bytes())
 
     def test_invalid_players_never_repaired(self):
         for fields in (player_fields(duplicates=True), player_fields(xp=float("nan")),

@@ -97,3 +97,7 @@ Add `--region-checkpoints` to check the pinned archive after three-way byte comp
 The supported batch contains at most 1,024 Anvil files, 512 MiB stored, 65,536 records and 1 GiB expanded, with at most 8 MiB per payload. The reader accepts inline gzip, zlib and uncompressed chunks. External chunks, LZ4, older region formats and unknown versions stop this optional check for separate review. Keep original files intact. Existing-world activation stays blocked.
 
 The stopped original Job fixture in CI run 49185527992 has four zero-byte entity sidecars even before adoption. The first inspection rejected their missing headers. A zero-byte entity or POI file now appears by exact path under empty_sidecars and requires separate review. It supplies no record or evidence of intact occupants. Terrain files still require complete headers, and any partially populated sector remains a failure. This audit cannot distinguish a never-populated sidecar from a file truncated before the original manifest was created.
+
+### Judgment ownership before adoption
+
+The pre-adoption check rejects a Judgment candidate at the world root and registration or history fields on any holder, including the previous policy snapshot when present. With player checkpoints enabled it also rejects the exact registration attachment on each inspected player. Empty and mistyped records require review. No record is removed, reconstructed or imported. A clean result still requires a separate native upgrade rehearsal and owner review before upgrade support can be enabled.

@@ -91,6 +91,11 @@ def policy_header(saved):
             "Unsupported settings envelope")
     holdings = tag(saved, "holdings", 9)
     require(len(holdings) <= 100000 and all(t.kind == 10 for t in holdings), "Invalid holdings envelope")
+    # Match the original registration owners. Even a malformed or empty
+    # partial record means the checkpoint is outside the pre-adoption profile.
+    require("judgment_candidate" not in saved and all(
+        "judgment_initial" not in row.value and "judgment_history" not in row.value for row in holdings
+    ), "Unexpected Judgment registration in a pre-adoption world")
     authority = None
     if "authority_v1" in saved:
         ledger = tag(saved, "authority_v1", 10)
@@ -160,6 +165,8 @@ def player_record(saved, *, embedded=False):
         require(bool(tag(item.value, "id", 8)) and tag(item.value, "count", 3) > 0,
                 "Invalid native item identity or quantity")
     attachments = tag(saved, "neoforge:attachments", 10)
+    require("huntersgates:judgment_initial" not in attachments,
+            "Unexpected Judgment registration in a pre-adoption player")
     native = tag(attachments, "sololeveling:player_variables", 10)
     for key in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength", "Intelligence",
                 "Vitality", "Durability", "perception", "Mana", "MP"):

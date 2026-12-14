@@ -1,6 +1,9 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.society.gate.GateAccessService;
+import com.huntersandgates.power.PowerCombat;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import com.huntersandgates.country.CountryState;
 import java.util.Comparator;
 import java.util.function.Predicate;
@@ -60,7 +63,17 @@ public final class GateScannerService {
 
     public static String read(ServerPlayer player, boolean advanced) {
         if (!canScan(player)) return NO_GATE;
-        return readTarget(player, GateAccessService.nearestGate(player), advanced);
+        Entity nearest = GateAccessService.nearestGate(player, gate -> visible(player, gate));
+        return readTarget(player, nearest, advanced);
+    }
+
+    // Clip against loaded terrain only. Reading the instrument must not
+    // generate or load intervening chunks, even on a diagonal at a border.
+    private static boolean visible(ServerPlayer player, Entity gate) {
+        return !gate.isInvisibleTo(player)
+                && PowerCombat.loadedTerrainView(player.serverLevel()).clip(new ClipContext(
+                        player.getEyePosition(), gate.getEyePosition(), ClipContext.Block.COLLIDER,
+                        ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS;
     }
 
     public static String readTarget(ServerPlayer player, Entity gate) {
@@ -71,7 +84,7 @@ public final class GateScannerService {
         if (!canScan(player) || gate == null || gate.isRemoved() || gate.level() != player.level()
                 || player.distanceToSqr(gate) > RANGE * RANGE
                 || player.serverLevel().getEntity(gate.getUUID()) != gate
-                || !GuildGateHelper.isDeployableGate(gate)) return NO_GATE;
+                || !GuildGateHelper.isDeployableGate(gate) || !visible(player, gate)) return NO_GATE;
         // This is the same native threat estimate used by the existing raid code.
         // Unknown/overrange values are not converted into a stronger hidden rating.
         return GateScannerReading.format(DungeonExpansionCompatibility.gateRank(gate), advanced);

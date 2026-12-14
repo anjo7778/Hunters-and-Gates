@@ -256,11 +256,17 @@ public final class GateAccessService {
     }
 
     public static Entity nearestGate(ServerPlayer player) {
+        return nearestGate(player, candidate -> true);
+    }
+
+    /** Instruments may narrow selection without changing the native interaction target. */
+    public static Entity nearestGate(ServerPlayer player, java.util.function.Predicate<Entity> eligible) {
         if (player == null || !player.level().dimension().equals(Level.OVERWORLD)) return null;
         CountryServer.requireThread(player.getServer());
         return player.serverLevel().getEntitiesOfClass(Entity.class, player.getBoundingBox().inflate(16),
                 gate -> !gate.isRemoved() && GuildGateHelper.isDeployableGate(gate)
-                        && player.distanceToSqr(gate) <= CONTROL_DISTANCE_SQUARED)
+                        && player.distanceToSqr(gate) <= CONTROL_DISTANCE_SQUARED
+                        && eligible.test(gate))
                 .stream().min(Comparator.comparingDouble((Entity gate) -> player.distanceToSqr(gate))
                         .thenComparing(Entity::getUUID)).orElse(null);
     }

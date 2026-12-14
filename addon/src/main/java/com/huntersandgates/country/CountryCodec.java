@@ -52,6 +52,22 @@ public final class CountryCodec {
             }
             boolean geographic=array(root,"countries",32).asList().stream().anyMatch(raw->raw.getAsJsonObject().has("geography")&&!raw.getAsJsonObject().get("geography").isJsonNull());
             if(geographic){
+                // Do not silently drop a later writer's geographic fields when
+                // the first player enrollment makes this checkpoint dirty.
+                if (!java.util.Set.of("seed","config","revision","countries","citizens","relations",
+                        "completedCycle","workCycle","cursor","pending","responses","responseFloor",
+                        "totals","guildCountries","diplomaticHistory","diplomaticHistoryOverflow",
+                        "geographyPolicy").containsAll(root.keySet()))
+                    throw new IllegalArgumentException("Unknown geographic state fields");
+                exact(config,"countryCount","countrySize","regionalCities","originX","originZ","settlementLayout");
+                for (var raw : root.getAsJsonArray("countries")) {
+                    var region = raw.getAsJsonObject();
+                    exact(region,"id","name","government","association","bounds","cities","policy","geography");
+                    exact(object(region,"bounds"),"minX","minZ","maxX","maxZ");
+                    exact(object(region,"policy"),"border","migrationAllowed","internationalAid");
+                    for (var city : region.getAsJsonArray("cities"))
+                        exact(city.getAsJsonObject(),"id","name","x","z","radius","capital");
+                }
                 strings(root,"geographyPolicy");
                 if(!CountryGeography.CATALOGUE_SHA256.equals(root.get("geographyPolicy").getAsString()))throw new IllegalArgumentException("Changed geographic ownership policy");
             }else if(root.has("geographyPolicy"))throw new IllegalArgumentException("Geographic checkpoint lost its actual polygon references");
@@ -95,6 +111,10 @@ public final class CountryCodec {
     private static JsonElement required(JsonObject object, String key) {
         if (!object.has(key)) throw new IllegalArgumentException("Missing country field: " + key);
         return object.get(key);
+    }
+    private static void exact(JsonObject object, String... fields) {
+        if (!object.keySet().equals(java.util.Set.of(fields)))
+            throw new IllegalArgumentException("Unsupported geographic checkpoint fields");
     }
     private static JsonObject object(JsonObject root, String key) { return required(root, key).getAsJsonObject(); }
     private static JsonArray array(JsonObject root, String key, int max) {

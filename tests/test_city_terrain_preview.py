@@ -136,6 +136,25 @@ class TerrainPreviewContractTest(unittest.TestCase):
             verifier.verify_native_city_frame(old_view)
         verifier.verify_native_city_frame(dict(name="creation-settings"))
 
+    def test_combined_terrain_rejects_partial_downtown_even_with_every_old_chunk(self):
+        archived = dict(name="downtown", native_view_distance=8, rendered_sections=144,
+                        loaded_view_chunk_count=57, required_view_chunk_count=57,
+                        readiness_sample="after_level_before_framebuffer_readback",
+                        native_render_complete=False)
+        with self.assertRaises(ValueError):
+            verifier.verify_combined_terrain_frame(archived)
+        with self.assertRaises(ValueError):
+            verifier.verify_combined_terrain_frame(dict(archived, native_render_complete=True))
+        ready = dict(archived, native_render_complete=True, loaded_view_chunk_count=205,
+                     required_view_chunk_count=205)
+        verifier.verify_combined_terrain_frame(ready)
+        for change in (dict(native_render_complete=False), dict(loaded_view_chunk_count=204),
+                       dict(readiness_sample="after_readback"), dict(rendered_sections=0)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verifier.verify_combined_terrain_frame(dict(ready, **change))
+        with self.assertRaises(ValueError):
+            verifier.verify_native_city_frame(ready)
+
     def test_component_reopen_can_never_count_as_fresh_full_acceptance(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

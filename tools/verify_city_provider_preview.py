@@ -114,13 +114,23 @@ def verify_creation(result):
 def verify_native_city_frame(frame):
     if frame["name"] == "creation-settings":
         return
+    _verify_complete_view(frame, 10)
+
+
+def verify_combined_terrain_frame(frame):
+    # The separate terrain preview runs at eight chunks. Full civilization
+    # continues to require at least ten, with a separate creation screenshot.
+    _verify_complete_view(frame, 8)
+
+
+def _verify_complete_view(frame, minimum_distance):
     distance = frame.get("native_view_distance")
     required = frame.get("required_view_chunk_count")
     loaded = frame.get("loaded_view_chunk_count")
     if (frame.get("readiness_sample") != "after_level_before_framebuffer_readback"
             or frame.get("native_render_complete") is not True
             or type(frame.get("rendered_sections")) is not int or frame["rendered_sections"] < 1
-            or type(distance) is not int or not 10 <= distance <= 32
+            or type(distance) is not int or not minimum_distance <= distance <= 32
             or type(required) is not int or not (2 * (distance // 2) + 1) ** 2 <= required <= (2 * distance + 3) ** 2 + 9
             or type(loaded) is not int or loaded != required):
         raise ValueError("Native city frame lacks its completed full visible chunk view")
@@ -161,6 +171,8 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         data=path.read_bytes()
         if result.get("civilization_mode") == "native_construction_2":
             verify_native_city_frame(frame)
+        elif result.get("terrain_mode") == "tellus":
+            verify_combined_terrain_frame(frame)
         if not data.startswith(b"\x89PNG\r\n\x1a\n") or hashlib.sha256(data).hexdigest()!=frame["sha256"]:
             raise ValueError("Preview frame changed or is not a PNG")
         width,height,actual_colors=png_measurements(data)

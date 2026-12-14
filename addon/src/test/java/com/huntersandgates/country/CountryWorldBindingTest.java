@@ -55,11 +55,17 @@ class CountryWorldBindingTest {
         var unknown = fixture();
         unknown.putString("later_data","preserve");
         denied(unknown,9,Optional.of(ORIGIN));
-        for (String field : new String[]{"geography","projection","origin"}) {
+        for (String field : new String[]{"geography","projection","origin","country","state","config","bounds","policy","city"}) {
             var tag = fixture();
             var data = JsonParser.parseString(new String(tag.getByteArray("state_json"),StandardCharsets.UTF_8)).getAsJsonObject();
             var geo = data.getAsJsonArray("countries").get(0).getAsJsonObject().getAsJsonObject("geography");
+            var region = data.getAsJsonArray("countries").get(0).getAsJsonObject();
             switch(field) {
+                case "state" -> data.addProperty("later_data",1);
+                case "config" -> data.getAsJsonObject("config").addProperty("later_data",2);
+                case "country" -> region.addProperty("later_data",3);
+                case "bounds", "policy" -> region.getAsJsonObject(field).addProperty("later_data",4);
+                case "city" -> region.getAsJsonArray("cities").get(0).getAsJsonObject().addProperty("later_data",5);
                 case "geography" -> geo.addProperty("later_data",7);
                 case "projection" -> geo.getAsJsonObject("projection").addProperty("later_data",8);
                 case "origin" -> {

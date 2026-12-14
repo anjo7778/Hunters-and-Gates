@@ -855,7 +855,7 @@ public final class CityProviderPreview {
         var required=new java.util.LinkedHashSet<net.minecraft.world.level.ChunkPos>();
         if(mc.level==null||viewTarget==null||viewLookTarget==null)return required;
         int x=net.minecraft.util.Mth.floor(viewTarget.x)>>4,z=net.minecraft.util.Mth.floor(viewTarget.z)>>4;
-        if(civilization){
+        if(tellus){
             // Match the actual native visible view, rather than accepting the old
             // seven-by-seven metadata audition while its surrounding city is absent.
             int distance=mc.options.getEffectiveRenderDistance();
@@ -931,7 +931,7 @@ public final class CityProviderPreview {
         if(!atViewTarget()||!viewChunksReady()){captureAfter=worldFrames+60;return;}
         if(worldFrames<captureAfter)return;
         final boolean renderCompleteAtCapture=mc.levelRenderer.hasRenderedAllSections();
-        if(civilization&&!renderCompleteAtCapture)return;
+        if(tellus&&!renderCompleteAtCapture)return;
         final int sectionsAtCapture=mc.levelRenderer.countRenderedSections();
         final Map<String,Object> coverageAtCapture=viewCoverage();
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){

@@ -263,6 +263,50 @@ class Preservation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 preflight.inspect_claims(self.source, proxy)
 
+    @staticmethod
+    def chest(*slots, count=1):
+        items = b"".join(field(1, "Slot", struct.pack(">b", slot)) + field(8, "id", text("minecraft:diamond"))
+                         + number("count", count) + b"\0" for slot in slots)
+        return field(9, "EnderItems", struct.pack(">Bi", 10, len(slots)) + items)
+
+    def test_matching_hashes_do_not_resolve_an_ender_chest_disagreement(self):
+        self.strict_fixture(player_fields() + self.chest(26, count=2))
+        (self.source / PLAYER).write_bytes(nbt(player_fields() + self.chest(26)))
+        self.rehearse()
+        result = self.cli("--player-checkpoints")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("diverge", result.stderr)
+
+    def test_current_end_storage_hotbar_and_vanilla_experience_must_match(self):
+        for left, right in ((self.chest(), b""), (self.chest(0), self.chest(1)),
+                            (number("SelectedItemSlot", 8), number("SelectedItemSlot", 0)),
+                            (number("XpLevel", 1), number("XpLevel", 0)),
+                            (number("XpTotal", 1), number("XpTotal", 0)),
+                            (field(5, "XpP", struct.pack(">f", .25)), field(5, "XpP", struct.pack(">f", 0)))):
+            with self.subTest(left=left):
+                self.strict_fixture(player_fields() + left)
+                (self.source / PLAYER).write_bytes(nbt(player_fields() + right))
+                ref = backup.describe(self.source, source=True)
+                with self.assertRaisesRegex(ValueError, "diverge"):
+                    preflight.inspect_players(self.source, ref)
+
+    def test_previous_ender_inventory_can_differ_but_must_be_valid(self):
+        current = player_fields() + self.chest(0, 26) + number("SelectedItemSlot", 8)
+        self.strict_fixture(current)
+        (self.source / PLAYER).write_bytes(nbt(current))
+        old = self.source / (PLAYER + "_old")
+        old.write_bytes(nbt(player_fields(xp=0) + self.chest(5)))
+        ref = backup.describe(self.source, source=True)
+        self.assertTrue(preflight.inspect_players(self.source, ref)["integrated_pair_checked"])
+        for bad in (self.chest(-1), self.chest(27), self.chest(0, 0), self.chest(1, count=0),
+                    field(9, "EnderItems", struct.pack(">Bi", 3, 0)), number("SelectedItemSlot", 9),
+                    number("XpTotal", -1), number("XpLevel", -1), field(5, "XpP", struct.pack(">f", float("nan"))),
+                    field(5, "XpP", struct.pack(">f", 1.125))):
+            with self.subTest(data=bad):
+                old.write_bytes(nbt(player_fields() + bad))
+                with self.assertRaises(ValueError):
+                    preflight.inspect_players(self.source, backup.describe(self.source, source=True))
+
     def test_matching_file_hashes_cannot_hide_divergent_integrated_xp(self):
         self.strict_fixture(player_fields(xp=1))
         self.rehearse()

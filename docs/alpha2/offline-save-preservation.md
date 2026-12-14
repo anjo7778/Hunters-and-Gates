@@ -115,3 +115,7 @@ This comparison cannot establish provenance from a seed or qualify a native reop
 The offline check inspects each typed owner and family list in the current power checkpoint and independently in its previous generation when available. It blocks unknown owner kinds, noncanonical and zero UUIDs, duplicate typed owners, malformed or repeated family IDs and counts outside the native storage limits. A zero UUID needs independent review even if a parser can read it.
 
 The family_claims count covers the current file only. Distinct historical owners may have the same family. The checker preserves those conflicts, unknown fields and syntactically valid old family names without assigning a winner. This step does not validate catalogue availability, reconcile Authority or authorize migration.
+
+## Ender Chest and vanilla experience
+
+The optional player audit compares both current records for Ender Chest contents, selected hotbar slot and vanilla experience (level, total and progress). An absent field must be absent from both copies. Item records retain components and list types. Ender Chest slots must be unique and in the range 0–26. The previous generation is validated independently and may differ. These checks leave Hunter progression and all files untouched. A mismatch blocks the rehearsal and never selects a winning copy.

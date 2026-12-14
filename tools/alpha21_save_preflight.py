@@ -174,14 +174,8 @@ def headers(root, record, source_profile):
             "power_header": policy, "player_file_count": len(players), "integrated_player": embedded}
 
 
-def player_record(saved, *, embedded=False):
-    """Conservative audit of the pinned pre-adoption player layout. Never repair it."""
-    if not embedded or "DataVersion" in saved:
-        require(tag(saved, "DataVersion", 3) == VERSION, "Unsupported player version")
-    words = tag(saved, "UUID", 11)
-    require(len(words) == 4 and any(words), "Missing native player identity")
-    actor = str(uuid.UUID(bytes=struct.pack(">4i", *words)))
-    inventory = tag(saved, "Inventory", 9)
+def check_items(saved, name):
+    inventory = tag(saved, name, 9)
     # Preserve the list header even at count zero. Minecraft emits END
     # for an empty list and COMPOUND for an item list.
     if isinstance(inventory, tuple):
@@ -191,11 +185,35 @@ def player_record(saved, *, embedded=False):
     for item in inventory:
         require(item.kind == 10, "Invalid native item record")
         slot = tag(item.value, "Slot", 1)
-        require((0 <= slot < 36 or 100 <= slot <= 103 or slot == -106) and slot not in slots,
+        allowed = (0 <= slot < 27 if name == "EnderItems" else
+                   0 <= slot < 36 or 100 <= slot <= 103 or slot == -106)
+        require(allowed and slot not in slots,
                 "Unsupported or duplicate inventory slot")
         slots.add(slot)
         require(bool(tag(item.value, "id", 8)) and tag(item.value, "count", 3) > 0,
                 "Invalid native item identity or quantity")
+
+
+def player_record(saved, *, embedded=False):
+    """Conservative audit of the pinned pre-adoption player layout. Never repair it."""
+    if not embedded or "DataVersion" in saved:
+        require(tag(saved, "DataVersion", 3) == VERSION, "Unsupported player version")
+    words = tag(saved, "UUID", 11)
+    require(len(words) == 4 and any(words), "Missing native player identity")
+    actor = str(uuid.UUID(bytes=struct.pack(">4i", *words)))
+    check_items(saved, "Inventory")
+    if "EnderItems" in saved:
+        check_items(saved, "EnderItems")
+    if "SelectedItemSlot" in saved:
+        require(0 <= tag(saved, "SelectedItemSlot", 3) < 9, "Invalid selected hotbar slot")
+    for key in ("XpLevel", "XpTotal"):
+        if key in saved:
+            require(tag(saved, key, 3) >= 0, "Invalid vanilla experience counter")
+    if "XpP" in saved:
+        progress = tag(saved, "XpP", 5)
+        if isinstance(progress, bytes):
+            progress = struct.unpack(">f", progress)[0]
+        require(math.isfinite(progress) and 0 <= progress <= 1, "Invalid vanilla experience progress")
     attachments = tag(saved, "neoforge:attachments", 10)
     require("huntersgates:judgment_initial" not in attachments,
             "Unexpected Judgment registration in a pre-adoption player")
@@ -219,7 +237,11 @@ def player_record(saved, *, embedded=False):
             "Unexpected independent Vessel in a pre-adoption player")
     require("huntersgates:monarch_stage_xp_v1" not in persisted,
             "Unexpected stage rewards in a pre-adoption player")
-    return actor, (inventory, attachments, persisted)
+    # Compare exact tags, including float bits, list headers and missing fields.
+    # Older checkpoints can legitimately represent an earlier inventory.
+    vanilla = {k: saved[k] for k in ("Inventory", "EnderItems", "SelectedItemSlot",
+                                    "XpLevel", "XpTotal", "XpP") if k in saved}
+    return actor, (vanilla, attachments, persisted)
 
 
 def level_snapshot(data):

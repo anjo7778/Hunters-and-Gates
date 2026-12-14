@@ -346,6 +346,31 @@ class Preservation(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Unsupported player version"):
                         preflight.inspect_players(self.source, ref)
 
+    def test_item_codec_cannot_silently_drop_or_resize_a_stack(self):
+        item = field(8, "id", text("minecraft:bread")) + number("count", 1)
+        future = compound("components", field(8, "other:marker", text("preserve")))
+        valid = field(8, "id", text("another:containers/blue.2")) + number("count", 99) + future
+        current = player_fields().replace(item, valid) + self.chest(26, count=99)
+        self.strict_fixture(current)
+        (self.source / PLAYER).write_bytes(nbt(current))
+        previous = self.source / (PLAYER + "_old")
+        previous.write_bytes(nbt(current))
+        self.assertTrue(preflight.inspect_players(self.source, backup.describe(self.source, source=True))["integrated_pair_checked"])
+        for invalid in ("minecraft:air", "air", "Minecraft:bread", "minecraft:a:b", "minecraft:",
+                        "bad namespace:item", "mod:bad path", "bad", "mod:spot\n"):
+            with self.subTest(item=invalid):
+                previous.write_bytes(nbt(player_fields().replace(item, field(8,"id",text(invalid))+number("count",1))))
+                with self.assertRaises(ValueError):
+                    preflight.inspect_players(self.source, backup.describe(self.source, source=True))
+        for bad in (player_fields().replace(item, item+number("components", 1)),
+                    player_fields().replace(item, item.replace(number("count",1), number("count",100))),
+                    player_fields()+self.chest(0,count=100),
+                    player_fields()+self.chest(0,count=2147483647)):
+            with self.subTest(bad=bad[-55:]):
+                previous.write_bytes(nbt(bad))
+                with self.assertRaises(ValueError):
+                    preflight.inspect_players(self.source, backup.describe(self.source, source=True))
+
     def test_previous_ender_inventory_can_differ_but_must_be_valid(self):
         current = player_fields() + self.chest(0, 26) + number("SelectedItemSlot", 8)
         self.strict_fixture(current)

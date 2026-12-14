@@ -215,8 +215,16 @@ def check_items(saved, name):
         require(allowed and slot not in slots,
                 "Unsupported or duplicate inventory slot")
         slots.add(slot)
-        require(bool(tag(item.value, "id", 8)) and tag(item.value, "count", 3) > 0,
+        # Pinned 1.21.1 ItemStack.CODEC writes canonical registry names and
+        # encodes counts with intRange(1, 99). A fallback to one or dropping
+        # the item on load would silently change the preserved inventory.
+        # Registry membership and per-item component semantics need the game.
+        identifier = tag(item.value, "id", 8)
+        require(re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", identifier)
+                and identifier != "minecraft:air" and 1 <= tag(item.value, "count", 3) <= 99,
                 "Invalid native item identity or quantity")
+        if "components" in item.value:
+            tag(item.value, "components", 10)
 
 
 def player_record(saved, *, embedded=False):

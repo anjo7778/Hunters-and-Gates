@@ -173,12 +173,27 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
     }
 
     private static void independentSkills(GameTestHelper helper,ServerPlayer player,String id){
+        independentSkills(helper,player,id,null);
+    }
+    private static void independentSkills(GameTestHelper helper,ServerPlayer player,String id,UUID earnedTarget){
         var path=MonarchRoster.byId(id).orElseThrow();
         var portfolio=HunterAdvancements.portfolio(player).orElseThrow();
         var catalog=com.huntersandgates.platform.PowerCatalog.get().abilities();
         helper.assertTrue(portfolio.families().keySet().equals(path.supportedFamilies())
                 &&portfolio.families().values().stream().allMatch(f->f.earned()==com.huntersandgates.policy.PowerMastery.BEGINNER
-                        &&f.completed().isEmpty()&&f.evidence().isEmpty()),"No automatic mastery for "+id);
+                        &&f.completed().isEmpty()),"No automatic mastery for "+id);
+        for(var entry:portfolio.families().entrySet()){
+            var family=entry.getValue();
+            var evidence=family.evidence();
+            if(earnedTarget!=null&&id.equals("iron_body")&&entry.getKey().equals("super_strength")){
+                var hit=evidence.get("super_strength_intermediate");
+                helper.assertTrue(evidence.size()==1&&hit!=null&&hit.outcomes()==1&&hit.events().size()==1
+                        &&hit.lastTick()>=0&&hit.lastTick()==family.lastOutcomeTick()
+                        &&hit.targets().equals(java.util.Set.of(earnedTarget))&&hit.encounters().size()==1
+                        &&hit.pairs().equals(java.util.Set.of(hit.encounters().iterator().next()+":"+earnedTarget)),
+                        "Only the original paid strike may advance the first challenge "+evidence);
+            }else helper.assertTrue(evidence.isEmpty(),"No unearned evidence "+entry.getKey()+" for "+id);
+        }
         for(String family:path.supportedFamilies()){
             for(int i=1;i<=2;i++){
                 String expected=family.equals("spirit_arsenal")?(i==1?"spirit_arsenal":"arsenal_guard"):family+"_"+i;
@@ -211,7 +226,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
     // trial winner or pending Job state. This is not an earned campaign.
     /** Controlled post-login cast. The preceding checks and both stopped player
      * records must still preserve all original skills, XP and native Job state. */
-    private static void paidStarter(GameTestHelper h,ServerPlayer p,String id){
+    private static UUID paidStarter(GameTestHelper h,ServerPlayer p,String id){
         String root=switch(id){
             case "destruction"->"destruction_1";
             case "frost"->"ice_2";
@@ -276,6 +291,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             +AbilityCooldowns.remainingTicks(p,"huntersgates",root)+" hp="+settled+" now="+mob.getHealth());
             com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA21_STARTER id={} owner={} root={} paid={} cd={} effect={} repeat=false",
                     id,p.getUUID(),root,cost,remaining,type);
+            return mob.getUUID();
         }finally{mob.discard();}
     }
 
@@ -355,7 +371,10 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             "Native disk login keeps independent lineage without a Job award");
                     helper.assertTrue(HunterMana.current(live)==mana&&mana==613,
                             "Exact pre-choice mana after native disk login "+id+" observed="+HunterMana.current(live));
-                    paidStarter(helper,live,id);
+                    var victim=paidStarter(helper,live,id);
+                    independentSkills(helper,live,id,victim);
+                    var earned=HunterAdvancements.portfolio(live).orElseThrow().families();
+                    helper.assertTrue(!id.equals("iron_body")||earned.containsKey("super_strength"),"Iron Body strike family");
                     helper.assertTrue(live.hurt(live.damageSources().genericKill(),1_000_000)&&live.isDeadOrDying(),"Native death");
                     var respawn=second.respawnForLogout();
                     helper.assertTrue(respawn!=live&&respawn.isAlive()&&respawn.getUUID().equals(uuid)
@@ -364,7 +383,9 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&!JobChangeQuestManager.isFinished(respawn)&&JobChangeQuestManager.advancementPoints(respawn)==0
                             &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&choose(respawn,id,true)==0,
                             "No synthetic Job, loss or duplicate after native death");
-                    independentSkills(helper,respawn,id);
+                    independentSkills(helper,respawn,id,victim);
+                    helper.assertTrue(earned.equals(HunterAdvancements.portfolio(respawn).orElseThrow().families()),
+                            "All earned challenge records survive native death exactly "+id);
                     helper.assertTrue(learnedOnChoice.equals(respawn.getCapability(net.solocraft.network.SololevelingModVariables
                             .PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().Plist),"Identical native skills across respawn");
                     com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA21_INDEPENDENT id={} owner={} claim={} points=0 rejoin=true respawn=true",id,uuid,key);

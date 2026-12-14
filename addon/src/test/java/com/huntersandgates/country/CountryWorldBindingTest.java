@@ -80,6 +80,39 @@ class CountryWorldBindingTest {
         }
     }
 
+    @Test void ambiguousIdentityNeverBecomesAValidCheckpointInEitherOrder() {
+        String original = new String(fixture().getByteArray("state_json"), StandardCharsets.UTF_8);
+        for (String key : new String[]{"seed", "originX", "worldScale"}) {
+            String prefix = "\"" + key + "\":";
+            int start = original.indexOf(prefix);
+            assertTrue(start >= 0);
+            int number = start + prefix.length();
+            int end = number;
+            while (end < original.length() && "0123456789.".indexOf(original.charAt(end)) >= 0) end++;
+            assertTrue(end > number);
+            String valid = original.substring(start, end);
+            String escaped = "\"\\u00" + Integer.toHexString(key.charAt(0)) + key.substring(1) + "\":17";
+            for (String replacement : new String[]{prefix+"17,"+valid, valid+","+prefix+"17",
+                    escaped+","+valid, valid+","+valid}) {
+                var tag = fixture();
+                String text = original.substring(0,start) + replacement + original.substring(end);
+                tag.putByteArray("state_json", text.getBytes(StandardCharsets.UTF_8));
+                denied(tag,9,Optional.of(ORIGIN));
+            }
+        }
+    }
+
+    @Test void rejectTrailingOrUnboundedDocumentsWithoutLosingTheOriginal() {
+        String original = new String(fixture().getByteArray("state_json"),StandardCharsets.UTF_8);
+        for (String text : new String[]{original+"{}", original.replace("\"seed\":9","\"seed\":9e999999999"),
+                "{\"ignored\":"+"[".repeat(50)+"0"+"]".repeat(50)+","+original.substring(1)}) {
+            assertNotEquals(original,text);
+            var tag = fixture();
+            tag.putByteArray("state_json",text.getBytes(StandardCharsets.UTF_8));
+            denied(tag,9,Optional.of(ORIGIN));
+        }
+    }
+
     @Test void oldNonGeographicSavesDoNotConsultTheNativeProvider() {
         var old = new CountrySavedData(new CountryState(9,CountryConfig.defaults())).save(new CompoundTag(),null);
         var loaded = CountrySavedData.loadForWorld(old,null,9,() -> fail("No geographic provider expected"));

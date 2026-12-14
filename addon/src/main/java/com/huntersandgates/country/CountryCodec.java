@@ -5,7 +5,12 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import java.io.IOException;
+import java.io.StringReader;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 /** Strict typed checkpoint codec: fractional/coerced numbers and absent flags never become defaults. */
@@ -20,8 +25,9 @@ public final class CountryCodec {
     }
     public static CountryState read(String json) {
         if (json == null || json.length() > MAX_BYTES) throw new IllegalArgumentException("Oversized country state");
-        try {
-            var root = JsonParser.parseString(json).getAsJsonObject();
+        try (var input = new JsonReader(new StringReader(json))) {
+            var root = readValue(input, 0).getAsJsonObject();
+            if (input.peek() != JsonToken.END_DOCUMENT) throw new IllegalArgumentException("Trailing country data");
             longs(root, "seed", "revision", "completedCycle", "workCycle", "responseFloor"); ints(root, "cursor");
             var config=object(root,"config");
             ints(config, "countryCount", "countrySize", "regionalCities");
@@ -104,10 +110,54 @@ public final class CountryCodec {
                 strings(transition, "relation");
             }
             return CountryState.restore(GSON.fromJson(root, CountryState.Saved.class));
-        } catch (RuntimeException invalid) {
+        } catch (IOException | RuntimeException invalid) {
             throw new IllegalArgumentException("Invalid country checkpoint: " + invalid.getMessage(), invalid);
         }
     }
+    // Validate keys as they are decoded. A tree parser would silently replace an
+    // earlier seed, origin or scale before the existing world binding can see it.
+    private static JsonElement readValue(JsonReader input, int depth) throws IOException {
+        if (depth > 24) throw new IllegalArgumentException("Country checkpoint nested too deeply");
+        return switch (input.peek()) {
+            case BEGIN_OBJECT -> {
+                var object = new JsonObject();
+                input.beginObject();
+                while (input.hasNext()) {
+                    String key = input.nextName();
+                    if (object.has(key)) throw new IllegalArgumentException("Duplicate country checkpoint field");
+                    object.add(key, readValue(input, depth + 1));
+                }
+                input.endObject();
+                yield object;
+            }
+            case BEGIN_ARRAY -> {
+                var array = new JsonArray();
+                input.beginArray();
+                while (input.hasNext()) {
+                    if (array.size() >= CountryState.MAX_CITIZENS)
+                        throw new IllegalArgumentException("Excessive country list");
+                    array.add(readValue(input, depth + 1));
+                }
+                input.endArray();
+                yield array;
+            }
+            case NUMBER -> {
+                String raw = input.nextString();
+                if (raw.length() > 64) throw new IllegalArgumentException("Oversized country number");
+                var number = new BigDecimal(raw);
+                if (Math.abs((long) number.scale()) > 64) throw new IllegalArgumentException("Invalid country exponent");
+                yield new JsonPrimitive(number);
+            }
+            case STRING -> new JsonPrimitive(input.nextString());
+            case BOOLEAN -> new JsonPrimitive(input.nextBoolean());
+            case NULL -> {
+                input.nextNull();
+                yield com.google.gson.JsonNull.INSTANCE;
+            }
+            default -> throw new IllegalArgumentException("Expected country value");
+        };
+    }
+
     private static JsonElement required(JsonObject object, String key) {
         if (!object.has(key)) throw new IllegalArgumentException("Missing country field: " + key);
         return object.get(key);

@@ -532,3 +532,15 @@ The remote roadmap remained at `23506ce70` and the ranged donor remained at `e8d
 | --- | --- | --- | --- | --- |
 | `aa08d21d9` | `325ce6c89` | [49240258404 / 16729952064](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49240258404/artifacts/16729952064) | Four-start public party with original paid Judgment contact. No return attempted. | `7d0498a983da40f159b8e052b7ae9c05450e513487cc277d5bd0bb31b0c2d86a` |
 | `4c93d760e` | `3f27389f3` | [49241482519 / 16730077093](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49241482519/artifacts/16730077093) | Both native checks passed, including two paid Rolls separated by natural recovery. | `05d4761882060088af975dab2758fd1f47be7edf5447a05f375a1c444395bac8` |
+
+## Ordered reward reconciliation and field failures, December 14
+
+All 33 Last Judgment components completed on the dedicated clock. The original failed 40-minute attempt remains separate. The longer process allowance did not change the tick budgets, case list or pass conditions. The archived XML contains all 33, without failures or skips. The independent bank reader and its four controls passed. For owner `2cb2c32c-4115-47d6-95fd-5204bb87fe14` the two failed returns and Beyond gave no payment. Partial, Complete and Divine retained 4,928, 13,312 and 29,952 XP respectively. Divine took level 157 to 168 and points 411 to 444, with 2446.7689629401975 XP left. This is a prepared historical Job component. Ordinary cleanup releases its temporary historical claim. A stopped archive alone cannot certify a later live claim or a naturally earned campaign.
+
+The new party and field controller changes at `0f102955c` and `2a499a77b` are diagnostic. The latter passed 184 Java checks, the catalogue check and 179 Python tests. No production gameplay change is attributed to either. Native confirmation remains separate.
+
+| Pilot | CI | Run and original artifact | Result | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `51d35cc42` | `2717816a6` | [49239201148 / 16730224081](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49239201148/artifacts/16730224081) | 33/33, 13 original defeats and matching stopped reward records. Historical prior Job only. | `40c8198365775a7381e3577d8fff8fd646d0a68d74f2662d863811be54e259cd` |
+| `f01c0f769` | `e678b9e5f` | [49241898412 / 16730598956](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49241898412/artifacts/16730598956) | Failed before protected God. Visible attack at 588, melee at 590, fatal hit at 594. No successful withdrawal in the interval. | `8f76ac7b0c7bf561413699b185f2583683f99ca5e6fda6eb151f8d356319b777` |
+| `5b77a19a5` | `5e83bec22` | [49242903270 / 16731221052](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49242903270/artifacts/16731221052) | Party failed at 601 before first shot. Twenty steps, eight live enemies, dormant room 4 selected. No clear or return. | `1060f54266a468fcf8ac89eead5e3e1c378bd21e7c709c0589f03e434a1c4fa8` |

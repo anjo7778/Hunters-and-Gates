@@ -1,0 +1,54 @@
+name: Alpha 2.1 Preparation, restocking and actual native gear repair
+on:
+  push:
+    branches: [ci/alpha21-stamina-prepare-20261214]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Observe consumption, native anvil transaction and restored armor
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          timeout --signal=TERM --kill-after=40s 36m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -Palpha1Runtime=true -Palpha2MonarchAdmissionTests=true '-PgameTestFilter=^huntersgates:alpha21_field_(provisions_(17|18)|restock|repair)$|allNativeWeaponsAndArmorRepairWithTheirOwnIngot$' :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGameTestServer 2>&1 | tee field-food.log
+          python -B -S - <<'PY'
+          import zipfile
+          from pathlib import Path
+          native=[s.split('HG_PREPARE_NATIVE ')[1] for s in Path('field-food.log').read_text(errors='replace').splitlines() if 'HG_PREPARE_NATIVE ' in s]
+          assert len(native)==2 and native[0]==native[1],native
+          root = Path("build/alpha2-monarch-admission-world")
+          with zipfile.ZipFile("stopped.zip","x") as z:
+              for f in [Path("field-food.log"), root/"gametest-results.xml", *(root/"world/playerdata").glob("*.dat")]:
+                  z.write(f)
+          PY
+          python -B -S ../tools/verify_alpha21_field_gear.py stopped.zip "$(sha256sum stopped.zip | cut -d' ' -f1)"
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: field-food-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/field-food.log
+            addon/build/alpha2-monarch-admission-world/gametest-results.xml
+            addon/build/alpha2-monarch-admission-world/logs/
+            addon/build/alpha2-monarch-admission-world/crash-reports/
+            addon/build/alpha2-monarch-admission-world/world/data/
+            addon/build/alpha2-monarch-admission-world/world/playerdata/

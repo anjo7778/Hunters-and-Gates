@@ -1383,7 +1383,19 @@ public final class NativeSansRangedJourneyServer {
                     "last_clear_pose",lastOpenShot,"requested",p.position().add(move),"tick",ticks));
             return move;
         }
-        Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
+        // A visible archer through a bar gap can still be hidden from a
+        // centre-aimed cast. Check only the currently visible body. No future
+        // poses, aim, contact or input are taken from this hypothetical ray.
+        boolean firingLane(ServerPlayer p,Vec3 offset,net.minecraft.world.entity.Mob seen){
+            var eye=p.getEyePosition().add(offset);
+            var terrain=PowerCombat.loadedTerrainView(p.serverLevel());
+            for(var end:List.of(seen.getEyePosition(),seen.getBoundingBox().getCenter())){
+                if(terrain.clip(new ClipContext(eye,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p))
+                        .getType()!=net.minecraft.world.phys.HitResult.Type.MISS)return false;
+            }
+            return true;
+        }
+        Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby,boolean originalDungeon){
             if(walkCandidates!=null)walkPlanner="retained_retreat";
             var hostiles=crowdPoints(nearby);
             long now=p.level().getGameTime(),until=domainDeadlines.getOrDefault(p.level().dimension(),0L);
@@ -1404,6 +1416,13 @@ public final class NativeSansRangedJourneyServer {
             }
             retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;var previous=retreatHeading;boolean continued=false;
             var basis=previous==null?lateral:previous;
+            // In the first dungeon a prolonged loss of shots used to
+            // select an open-looking dead end for hundreds of ticks. Use
+            // just the existing 16 supported endpoints and one opponent.
+            var seen=originalDungeon&&ticks-lastClassShot>=CLASS_SHOT_SPACING
+                    ?nearby.stream().filter(m->p.distanceToSqr(m)<=144)
+                            .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null):null;
+            double laneBonus=0;
             double[] measured=new double[16];Vec3[] headings=new Vec3[16];int chosen=-1;
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
@@ -1432,7 +1451,14 @@ public final class NativeSansRangedJourneyServer {
                         -NativeJobWalkPlanner.flankCost(measured,i,step,nearby.size())
                         -footwork.revisit(crowdPoint(goal),ticks)-NativeJobWalkPlanner.enclosure(crowdPoint(goal),hostiles);
                 if(pulsePlan)score+=NativeJobWalkPlanner.frozenCoverage(crowdPoint(goal),hostiles,now,until);
+                double bonus=0;
+                if(seen!=null&&Double.isFinite(score)&&observedClearance(nearby,goal)>=16){
+                    bonus=NativeJobWalkPlanner.firingOpportunity(observedClearance(nearby,goal),
+                            firingLane(p,heading.scale(step),seen),firingLane(p,heading.scale(travel),seen));
+                    score+=bonus;
+                }
                 if(score>best){
+                    laneBonus=bonus;
                     best=score;selected=heading.scale(step);retreatGoal=goal;chosen=i;
                     continued=previous!=null&&i==0&&travel>=8*step-1e-7;
                     if(walkCandidates!=null)walkSelectedTravel=travel;
@@ -1446,6 +1472,7 @@ public final class NativeSansRangedJourneyServer {
                 row.put("heading",retreatHeading);row.put("previous_heading",previous==null?Vec3.ZERO:previous);row.put("continued_tangent",continued);
                 row.put("native_step",step);row.put("maximum_directions",16);row.put("maximum_supported_steps",8);row.put("observed_original_bodies",nearby.size());
                 row.put("supported_travel_by_heading",measured);row.put("chosen_index",chosen);
+                if(seen!=null){row.put("visible_lane_target",seen.getUUID());row.put("firing_opportunity",laneBonus);}
                 row.put("narrow_lane_cost",nearby.size()>=2?NativeJobWalkPlanner.narrowLaneCost(measured,chosen):0);
                 row.put("flank_cost",NativeJobWalkPlanner.flankCost(measured,chosen,step,nearby.size()));
                 if(retreatInputs.size()<128)retreatInputs.add(row);s.report.put("native_job_last_retained_retreat",row);
@@ -1776,7 +1803,7 @@ public final class NativeSansRangedJourneyServer {
                     }else{
                         if(crowdPassageState!=null)crowdPassageState.closed=true;
                         selected=reacquireShot(p,step,nearby,observedBodies);
-                        if(selected==null)selected=retainedRetreat(p,direction,step,nearby);
+                        if(selected==null)selected=retainedRetreat(p,direction,step,nearby,!observedBodies.isEmpty());
                     }
                     // Tick 1609 in the fd73694f7 run rejected every heading,
                     // then the default strafe closed a 2.09 gap to 1.87.

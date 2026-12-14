@@ -95,6 +95,13 @@ final class NativeJobWalkPlanner {
         return covered==0?0:2.25+.25*Math.min(8,covered);
     }
 
+    // A terrain ray is only a preference among previously admissible
+    // retreats. Keep the unmodified evasive ranking in close quarters.
+    static double firingOpportunity(double clearanceSquared,boolean first,boolean endpoint) {
+        if(!Double.isFinite(clearanceSquared)||clearanceSquared<16)return 0;
+        return (first?2:0)+(endpoint?4:0);
+    }
+
     /** Rank only endpoints of already checked, supported walking prefixes.
      * Only currently visible opponents participate. A compact group threatens
      * multiple directions even if the nearest enemy stays the same distance. */

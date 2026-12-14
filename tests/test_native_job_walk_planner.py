@@ -206,6 +206,14 @@ public final class NativeJobWalkPlannerProbe {
         var bodies=new ArrayList<NativeJobWalkPlanner.Point>();
         bodies.add(new NativeJobWalkPlanner.Point(3,98,0));
         double open=NativeJobWalkPlanner.retreatScore(north,bodies,2.24,0,-1);
+        for(double tooNear:new double[]{0,3.99,15.999,Double.NaN,Double.POSITIVE_INFINITY})
+            need(NativeJobWalkPlanner.firingOpportunity(tooNear,true,true)==0,"No preference without real separation");
+        double peek=NativeJobWalkPlanner.firingOpportunity(16,true,false);
+        double clear=NativeJobWalkPlanner.firingOpportunity(16,false,true);
+        need(NativeJobWalkPlanner.firingOpportunity(16,false,false)==0&&peek>0&&clear>peek
+                &&NativeJobWalkPlanner.firingOpportunity(16,true,true)==peek+clear,"Prefer sustained open lanes");
+        need(NativeJobWalkPlanner.retreatScore(origin,List.of(origin),1.44,0,0)+peek+clear==Double.NEGATIVE_INFINITY,
+                "Even two clear rays cannot admit a dangerous retreat");
         need(NativeJobWalkPlanner.retreatScore(south,bodies,2.24,0,1)>open,"Equal space retains prior heading");
         for(int i=-2;i<=2;i++)bodies.add(new NativeJobWalkPlanner.Point(i,98,5));
         need(NativeJobWalkPlanner.retreatScore(south,bodies,2.24,0,1)<NativeJobWalkPlanner.retreatScore(north,bodies,2.24,0,-1),

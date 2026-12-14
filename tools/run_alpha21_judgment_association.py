@@ -862,6 +862,14 @@ def main():
                     and 0 < data["deployment_ticks"] <= 480 and data["physical_rooms"] > 0
                     and uuid.UUID(data["entered_instance"]) != uuid.UUID(data["reservation_gate"])
                     and data["raid_clear_qualified"] is False, "Physical party arrival after independent travel")
+            if os.environ.get("HG_ALPHA21_PARTY_CONTACT") == "1":
+                require(0 < data["entry_tick"] < data["shot_tick"] <= data["age"] <= 600
+                        and 0 <= data["age"] - data["shot_tick"] == data["hit_delay"] <= 60
+                        and data["loss"] > 0 and data["paid"] > 0
+                        and data["target"] in data["originals"] and data["aimed"] in data["originals"]
+                        and not set(data["originals"]).intersection([owner,*actors,*actors.values()])
+                        and uuid.UUID(data["commit"]) != uuid.UUID(data["damage_event"]),
+                        "Independent native encounter contact by the paid original actor")
         elif phase in ("elite","elite-reopen"):
             verify_elite(dest,expected,run,phase)
         elif phase == "practice":

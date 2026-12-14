@@ -218,7 +218,8 @@ public final class NativeSocietyGodAcquisitionGameTests {
         UUID runId;
         int stage, nativeHits, attacks, realDeaths, realDrops, attackEvents, canceledAttacks, incomingEvents, canceledIncoming;
         double damage, initialBossHealth, initialBossMaxHealth, lastAttackAttribute;
-        long startedTick, stageTick, soloPower, soloRequirement, lastAttack = Long.MIN_VALUE;
+        long startedTick, stageTick, soloPower, soloRequirement, targetPower, lastAttack = Long.MIN_VALUE;
+        boolean nationalLevel;
         boolean closed, nativeDropJoined, ordinaryMeleeRefused, entryAcknowledged;
 
         Fixture(GameTestHelper helper) {
@@ -416,7 +417,25 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 helper.assertTrue(RankAccess.check(hunter.player, DungeonRank.GOD, gate) == null,
                         "The real Expansion rank policy accepts the actual S-licensed entrant");
                 var snapshot = GateEntryManager.buildSnapshot(hunter.player, gate, "");
-                soloPower = snapshot.getLong("hunterPower"); soloRequirement = snapshot.getLong("soloPowerRequirement");
+                // In SLHS 1.0.11 soloPowerRequirement is a boolean switch.
+                // Reconstruct only the pinned GOD branch for the independent
+                // evidence check. Native assessSolo still decides entry.
+                helper.assertTrue(snapshot.contains("soloPowerRequirement",net.minecraft.nbt.Tag.TAG_BYTE)
+                                && snapshot.getByte("soloPowerRequirement")==1
+                                && snapshot.contains("nationalLevel",net.minecraft.nbt.Tag.TAG_BYTE)
+                                && (snapshot.getByte("nationalLevel")==0 || snapshot.getByte("nationalLevel")==1)
+                                && snapshot.contains("targetPower",net.minecraft.nbt.Tag.TAG_LONG)
+                                && snapshot.contains("hunterPower",net.minecraft.nbt.Tag.TAG_LONG)
+                                && snapshot.contains("soloAllowed",net.minecraft.nbt.Tag.TAG_BYTE)
+                                && snapshot.getByte("soloAllowed")==1
+                                && "BEYOND_S_SOLO".equals(snapshot.getString("soloState")),
+                        "Original restricted God decision and typed rating inputs: " + snapshot);
+                nationalLevel = snapshot.getBoolean("nationalLevel");
+                targetPower = snapshot.getLong("targetPower");
+                helper.assertTrue(targetPower==com.nexshey.huntersociety.hunter.HunterProgressionRules.gateTeamPower(9)
+                                && targetPower==90_000L, "Pinned rank-nine team rating");
+                soloPower = snapshot.getLong("hunterPower");
+                soloRequirement = Math.max(1L, Math.round(targetPower * (nationalLevel ? 1.55D : 2.10D)));
                 helper.assertTrue(snapshot.getInt("gateRank") == 9 && snapshot.getInt("hunterRankScore") == 6
                                 && snapshot.getString("gateKey").equals(gate.getStringUUID()) && snapshot.getBoolean("soloAllowed")
                                 && soloRequirement > 0 && soloPower >= soloRequirement,
@@ -726,6 +745,8 @@ public final class NativeSocietyGodAcquisitionGameTests {
             row.put("live_discovery", true); row.put("controlled_entrant", true); row.put("entrant_invulnerable", true);
             row.put("fixture_level", 350); row.put("fixture_stats", 3000); row.put("native_licence", 6); row.put("native_threat", 9);
             row.put("native_solo_power", soloPower); row.put("native_solo_requirement", soloRequirement);
+            row.put("native_team_target", targetPower); row.put("native_national_level", nationalLevel);
+            row.put("native_power_rule_enabled", true); row.put("native_solo_state", "BEYOND_S_SOLO");
             row.put("fixture_weapon", BuiltInRegistries.ITEM.getKey(ModItems.DIVINE_BLADE.get()).toString());
             row.put("fixture_weapon_preprovisioned", true); row.put("ordinary_melee_refused", ordinaryMeleeRefused);
             row.put("native_god_protection_unchanged", dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE));

@@ -35,7 +35,9 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
                         boss_initial_max_health=2000.0, native_player_attacks=7, native_damage_hits=6,
                         native_attack_events=8, native_attack_cancellations=0, native_incoming_events=6,
                         native_incoming_cancellations=0, fixture_weapon="slrdungeons:divine_blade",
-                        native_solo_power=1_000_000, native_solo_requirement=500_000,
+                        native_solo_power=1_000_000, native_solo_requirement=189_000,
+                        native_team_target=90_000, native_national_level=False,
+                        native_power_rule_enabled=True, native_solo_state="BEYOND_S_SOLO",
                         native_damage=2000.0, native_attack_attribute=450.0, native_elapsed_ticks=260,
                         fixture_loaded_chunks=9, crystal_outcome="NONE", treasure_outcome="NONE",
                         inventory_sha256=hashlib.sha256(inventory).hexdigest(), saved_data_sha256={})
@@ -150,6 +152,23 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
                 row.update(change)
                 with self.assertRaises(ValueError):
                     verify_evidence(row)
+
+    def test_native_gate_rule_is_not_a_one_point_requirement(self):
+        for national, minimum in ((True,139_500),(False,189_000)):
+            row = dict(self.row, native_national_level=national, native_solo_requirement=minimum,
+                       native_solo_power=minimum)
+            verify_evidence(row)
+            for change in ({"native_solo_requirement": 1}, {"native_solo_requirement": True},
+                           {"native_solo_requirement": minimum-1}, {"native_solo_power": minimum-1},
+                           {"native_team_target": 89_999}, {"native_national_level": not national},
+                           {"native_national_level": int(national)}, {"native_power_rule_enabled": 1},
+                           {"native_power_rule_enabled": False}, {"native_solo_state": "FREE_SOLO"}):
+                with self.subTest(national=national, change=change), self.assertRaises(ValueError):
+                    verify_evidence(dict(row, **change))
+            for key in ("native_team_target", "native_solo_requirement", "native_national_level",
+                        "native_power_rule_enabled", "native_solo_state"):
+                with self.subTest(missing=key), self.assertRaises(ValueError):
+                    verify_evidence({k:v for k,v in row.items() if k != key})
 
     def test_disclosed_native_prerequisite_and_real_gate_qualification_are_required(self):
         for change in ({"fixture_weapon": "minecraft:netherite_sword"}, {"native_solo_power": 1},

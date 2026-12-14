@@ -110,6 +110,14 @@ def verify_evidence(row: dict) -> dict:
             "The acquisition must disclose its exact native Divine Blade prerequisite")
     power = integer(row, "native_solo_power", 1, 2**63 - 1)
     requirement = integer(row, "native_solo_requirement", 1, 2**63 - 1)
+    # SLHS 1.0.11 uses the team rating times the national/ordinary ratio
+    # for the GOD branch. The snapshot switch is a byte, never a rating.
+    target = integer(row, "native_team_target", 90_000, 90_000)
+    national = row.get("native_national_level")
+    require(type(national) is bool and row.get("native_power_rule_enabled") is True
+            and row.get("native_solo_state") == "BEYOND_S_SOLO", "Missing original restricted solo decision")
+    expected = (target * (155 if national else 210) + 50) // 100
+    require(requirement == expected, "Incorrect pinned God solo assessment threshold")
     require(power >= requirement, "Native solo qualification did not meet its real power requirement")
     identity_keys = ("fresh_world_run", "gate", "instance", "finder", "boss", "core_identity")
     identities = [exact_uuid(row.get(name), name) for name in identity_keys]

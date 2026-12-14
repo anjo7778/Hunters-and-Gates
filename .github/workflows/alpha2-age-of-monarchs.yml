@@ -168,7 +168,10 @@ jobs:
   native-last-judgment:
     name: Actual Last Judge and returned Authority components
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    # At the native 20 TPS schedule the ordered chain alone took 23m22s.
+    # Use the launcher's bounded hour for build + 33 cases and leave ten
+    # minutes for setup and preserving evidence. No test tick budget changes.
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -186,7 +189,7 @@ jobs:
       - name: Prepare pinned native runtime dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Observe original Last Judge and earned returned Authority components
-        run: python tools/run_alpha2_last_judgment.py --source '${{ github.sha }}'
+        run: python tools/run_alpha2_last_judgment.py --timeout 3600 --source '${{ github.sha }}'
       - name: Preserve original encounter worlds, XML and native observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

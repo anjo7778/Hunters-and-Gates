@@ -39,6 +39,25 @@ class ClientReceipts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r"practice-policy\.dat"):
                 association.verify_scaled_victory(dest, "practice", "titan", {})
 
+    def test_reopened_elite_needs_the_same_victory_in_a_new_process(self):
+        owner, receipt, victim, run = fresh(), fresh(), fresh(), fresh()
+        old = dict(stage="elite", status="passed", pid=4, source="ci", run=run, owner=owner,
+                   receipt=receipt, elite_target=victim)
+        row = dict(pid=5, owner=owner, receipt=receipt, carried_elite=victim)
+        prior = dict(source="ci", run=run, receipt=receipt, target=victim)
+        def check(current=row, previous=old, proof=prior):
+            return association.carried_victory(current, previous, proof, [1,2,3], "ci", run)
+        self.assertEqual(victim, check())
+        for bad in (dict(pid=4), dict(owner=fresh()), dict(receipt=fresh()), dict(carried_elite=fresh())):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check(current=row | bad)
+        for bad in (dict(pid=2), dict(status="failed"), dict(stage="scaling"), dict(elite_target=fresh())):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check(previous=old | bad)
+        for bad in (dict(source="other"), dict(run=fresh()), dict(receipt=fresh()), dict(target=fresh())):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check(proof=prior | bad)
+
     def test_elite_requires_uninterrupted_original_health_and_separate_paid_casts(self):
         victim, event = fresh(), fresh()
         a = dict(target=victim, cast=event, age=22, impact=39, cooldown=240, before=100., after=55., loss=45.,

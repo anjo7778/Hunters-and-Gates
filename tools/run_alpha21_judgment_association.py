@@ -264,7 +264,20 @@ def elite_strikes(row, excluded):
     return target
 
 
-def verify_elite(dest, expected, run):
+def carried_victory(row, previous, prior, earlier, expected, run):
+    victim = previous["elite_target"]
+    require(prior["source"] == expected and prior["run"] == run and prior["target"] == victim
+            and prior["receipt"] == row["receipt"] == previous["receipt"]
+            and previous["stage"] == "elite" and previous["status"] == "passed"
+            and previous["source"] == expected and previous["run"] == run
+            and previous["owner"] == row["owner"] and row["carried_elite"] == victim
+            and type(previous["pid"]) is int and previous["pid"] > 0 and previous["pid"] not in earlier
+            and previous["pid"] != row["pid"], "distinct fifth process with the previous victory")
+    return victim
+
+
+def verify_elite(dest, expected, run, phase="elite"):
+    require(phase in ("elite", "elite-reopen"), "elite phase")
     baseline = read(dest / "evidence.json")
     previous = ("first", "reopen", "eye")
     pids = baseline["processes"]
@@ -275,28 +288,38 @@ def verify_elite(dest, expected, run):
             and all(name and name not in (".", "..") and Path(name).name == name for name in baseline["sha256"]),
             "prior Intermediate receipt mismatch")
     require(all(digest(dest / k) == v for k, v in baseline["sha256"].items()), "prior evidence changed")
-    first, reopen, eye, row = [read(dest / (s + ".json")) for s in ("first", "reopen", "eye", "elite")]
+    first, reopen, eye, row = [read(dest / (s + ".json")) for s in ("first", "reopen", "eye", phase)]
     owner, rec = first["owner"], first["receipt"]
     require(pids == [first["pid"], reopen["pid"], eye["pid"]], "unexpected earlier process")
-    require(row["source"] == expected and row["run"] == run and row["stage"] == "elite"
+    require(row["source"] == expected and row["run"] == run and row["stage"] == phase
             and row["status"] == "passed" and type(row["pid"]) is int and row["pid"] > 0
             and row["pid"] not in baseline["processes"] and row["unearned_authority_credit"] is False
             and all(row[k] == eye[k] for k in ("receipt", "owner", "job", "level", "rank", "learned", "release_sha256")),
             "fresh process with the original earned character")
     victims = [first["victim"]] + [h["target"] for h in reopen["reopened_contacts"]]
-    target = elite_strikes(row, victims + [rec, owner, eye["eye_victim"], eye["eye_source"], reopen["earned_milestone"]])
-    policy = tag(read_nbt(dest / "elite-policy.dat"), "data", 10)
+    excluded = victims + [rec, owner, first["outcome"], eye["eye_victim"], eye["eye_source"], reopen["earned_milestone"]]
+    carried = []
+    if phase == "elite-reopen":
+        prior, old = read(dest / "elite-evidence.json"), read(dest / "elite.json")
+        require({"elite.json","elite-policy.dat","elite-player.dat"} <= set(prior["sha256"])
+                and all(k and Path(k).name == k and digest(dest / k) == v for k,v in prior["sha256"].items()),
+                "fourth process artifacts changed")
+        carried.append(carried_victory(row, old, prior, pids, expected, run))
+        require(elite_strikes(old, excluded) == carried[0], "original strikes")
+        excluded = excluded + carried + [shot["cast"] for shot in old["strikes"]]
+    target = elite_strikes(row, excluded)
+    policy = tag(read_nbt(dest / (phase + "-policy.dat")), "data", 10)
     records = [x.value for x in tag(policy, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
     require(ident(policy, "judgment_candidate") == owner and tag(policy, "shared_progression_version", 3) == 1
             and len(records) == 1 and ident(records[0], "judgment_initial") == rec
             and [x.value for x in tag(records[0], "families", 9)] == ["sans"], "elite owner")
     hist = tag(records[0], "judgment_history", 10)
-    groups = {"karma": victims + [target], "mastery_1": [reopen["earned_milestone"]], "elite": [target]}
+    groups = {"karma": victims + carried + [target], "mastery_1": [reopen["earned_milestone"]], "elite": carried + [target]}
     require(set(hist) == set(groups), "no premature Gate or apex credit")
     for key, ids in groups.items():
         entries = tag(hist, key, 10)
         require(set(entries) == set(ids) and all(ident(entries, k) == rec for k in ids), "elite binding")
-    player = read_nbt(dest / "elite-player.dat", limit=8 * 1024 * 1024)
+    player = read_nbt(dest / (phase + "-player.dat"), limit=8 * 1024 * 1024)
     require(ident(player, "UUID") == owner and tag(player, "playerGameType", 3) == 0 and tag(player, "Health", 5) > 0
             and "huntersgates:monarch_stage_xp_v1" not in tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10),
             "living Survival owner without stage credit")
@@ -308,7 +331,9 @@ def verify_elite(dest, expected, run):
     result = dict(source=expected, run=run, receipt=rec, target=target, strikes=len(row["strikes"]),
                   controlled_dedicated=True, natural_campaign_verified=False, authority_credit_verified=False,
                   sha256={p.name: digest(p) for p in sorted(dest.iterdir()) if p.is_file()})
-    with (dest / "elite-evidence.json").open("x", encoding="utf8") as output:
+    result["victories"] = carried + [target]
+    result["processes"] = pids + ([old["pid"]] if carried else []) + [row["pid"]]
+    with (dest / (phase + "-evidence.json")).open("x", encoding="utf8") as output:
         json.dump(result, output, indent=2)
 
 
@@ -728,7 +753,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--retain-client-input", action="store_true",
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
-    parser.add_argument("--elite", action="store_true", help="Fourth launch against one intact hostile without statistical grants.")
+    parser.add_argument("--elite", action="store_true", help="Two intact hostiles across fourth and fifth launches without statistical grants.")
     parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
     parser.add_argument("--mastery", action="store_true", help="Seven native processes through Transcendent mastery, without Authority.")
     parser.add_argument("--rotation", action="store_true", help="Earn Expert following the stopped practice world.")
@@ -753,7 +778,7 @@ def main():
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     phases = ("first", "reopen", "eye") + (("practice","rotation") if args.rotation else ("practice",) if args.practice else ())
     if args.elite:
-        phases += ("elite",)
+        phases += ("elite","elite-reopen")
     if args.mastery:
         phases += ("practice","rotation","pressure","synergy")
     if args.titan:
@@ -814,8 +839,8 @@ def main():
             )
             capture(world / "alpha1-runtime-inputs.json", dest / "alpha1-runtime-inputs.json")
             verify(dest, expected, run)
-        elif phase == "elite":
-            verify_elite(dest,expected,run)
+        elif phase in ("elite","elite-reopen"):
+            verify_elite(dest,expected,run,phase)
         elif phase == "practice":
             verify_practice(dest, expected, run)
         elif phase in ("rotation","pressure","synergy"):

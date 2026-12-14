@@ -63,7 +63,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye","practice","rotation","pressure","synergy","elite","elite-reopen","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("job-death","first","reopen","eye","practice","rotation","pressure","synergy","elite","elite-reopen","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -75,7 +75,7 @@ public final class JudgmentRegistrationServer {
                     .equals(List.of("profile = \"alpha2-age-of-monarchs-v1\"")),"Exact release configuration");
             String digest=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(profile)));
             report.put("release_sha256",digest);
-            if(!PHASE.equals("first")){
+            if(!PHASE.equals("first")&&!PHASE.equals("job-death")){
                 var prior=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve("first.json"))).getAsJsonObject();
                 require(digest.equals(prior.get("release_sha256").getAsString()),"Same native release file after restart");
             }
@@ -787,7 +787,30 @@ public final class JudgmentRegistrationServer {
         report.put("gate_floor",Map.of("loaded_valid",true,"blocked_rejected",true,"unloaded_rejected",true,
                 "chunk_loaded_after",false,"sentinel_y",missing.getY()));
     }
+    private static FirstJobExposure exposure;
+
     private static boolean step(MinecraftServer server,Path world)throws Exception{
+        if(PHASE.equals("job-death")){
+            require(++age<=1500,"Native dungeon exposure must finish within the original limit");
+            if(age==1){
+                var id=UUID.fromString(System.getProperty("huntersgates.judgment.player"));
+                require(server.isDedicatedServer()&&server.overworld().getSeed()==9&&PowerPolicyServer.healthy(server)
+                        &&com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
+                        &&com.huntersandgates.release.Alpha1Profile.newMonarchsWorld()
+                        &&!Files.exists(world.resolve("playerdata").resolve(id+".dat")),"Fresh seed-9 Job control only");
+                body=new NativeSansRangedJourneyServer.Player(server,id);
+                body.join();
+                exposure=new FirstJobExposure(body);
+                report.put("owner",id);
+                report.put("controlled_start",true);
+                report.put("earned_campaign_qualified",false);
+                return false;
+            }
+            body.acknowledge();
+            if(!exposure.tick(body,report))return false;
+            body.close();
+            return true;
+        }
         ++age;
         // Five independent 240-tick cooldowns plus two 600-tick encounter breaks
         // alone consume 2400 ticks, before initial login/aim and projectile travel.

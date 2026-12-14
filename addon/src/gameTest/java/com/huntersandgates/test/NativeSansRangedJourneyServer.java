@@ -173,12 +173,16 @@ public final class NativeSansRangedJourneyServer {
         }
         void survival(){p.setGameMode(GameType.SURVIVAL);p.getAbilities().instabuild=false;p.getAbilities().invulnerable=false;}
         void respawn(){
+            respawnRetainingMode();
+            survival();
+        }
+        void respawnRetainingMode(){
             var old=p;check(!old.isAlive()&&old.connection.player==old,"Original dead body must own the real native listener before respawn");
             old.connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
             p=old.server.getPlayerList().getPlayer(old.getUUID());
             check(p!=null&&p!=old&&p.connection.player==p&&transport.getPacketListener()==p.connection,
                     "Normal native respawn packet must replace the body and original listener owner together");
-            survival();acknowledge();
+            acknowledge();
         }
         void join(){
             p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;

@@ -415,7 +415,7 @@ def alpha1RunId = UUID.randomUUID().toString()
 def associationRun = providers.gradleProperty('associationRun').getOrElse(alpha1RunId)
 def associationPhase = providers.gradleProperty('associationPhase').getOrElse('first')
 if (!(associationRun ==~ /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)
-        || !(associationPhase in ['first','reopen','eye','practice','rotation','pressure','synergy','elite','elite-reopen','scaling','scaled-reopen','titan']))
+        || !(associationPhase in ['job-death','first','reopen','eye','practice','rotation','pressure','synergy','elite','elite-reopen','scaling','scaled-reopen','titan']))
     throw new GradleException('Expected a disposable Association UUID and first, reopen or eye.')
 def associationDirectory = "alpha2-association/${associationRun}"
 def associationOwner = UUID.nameUUIDFromBytes(("HG-Association-" + associationRun).getBytes('UTF-8')).toString()
@@ -1280,7 +1280,7 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
                             ['profile = "alpha2-age-of-monarchs-v1"']
         }
         if (!exactProfile(release)) throw new GradleException('Unexpected Association release profile.')
-        if (associationPhase == 'first') {
+        if (associationPhase in ['first','job-death']) {
             prepareAlpha1Run(directory,'association',associationRun)
             java.nio.file.Files.copy(release.toPath(),original.toPath())
             target.bytes = original.bytes

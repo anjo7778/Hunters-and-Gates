@@ -635,15 +635,17 @@ public final class PowerRuntime {
             boolean iron=MonarchTechniques.IRON_REBUKE.equals(state.lease.abilityId());
             float blocked=iron?MonarchCombatRules.block(event.getAmount(),state.ironReserve)
                     :(float)Math.min(event.getAmount(),state.spec.number("capacity",8));
-            if(iron){
-                if(blocked<=0)continue;
-                state.ironReserve=Math.max(0,state.ironReserve-blocked);
-            }
+            if(iron&&blocked<=0)continue;
             if(state.spec.text("mode","").equals("adaptation")){
                 String type=event.getSource().getMsgId();state.repeatedHits=type.equals(state.damageType)?Math.min(5,state.repeatedHits+1):0;state.damageType=type;
                 blocked=(float)Math.min(event.getAmount(),blocked+event.getAmount()*Math.min(.6,state.repeatedHits*.1));
             }
-            event.setAmount(Math.max(0,event.getAmount()-blocked));
+            float absorbed=iron&&state.nativePaid&&state.ironDefense!=null
+                    ?state.ironDefense.guard(event.getSource(),event.getAmount(),blocked):blocked;
+            // Read ownership while the final charge is live, then spend it
+            // before invoking the damage event, counters or reflection.
+            if(iron)state.ironReserve=Math.max(0,state.ironReserve-blocked);
+            event.setAmount(Math.max(0,event.getAmount()-absorbed));
             if(event.getSource().getEntity() instanceof LivingEntity attacker){
                 com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease,com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,blocked);
                 if(state.ironDefense!=null)state.ironDefense.defended(attacker,blocked,false);

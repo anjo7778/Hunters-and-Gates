@@ -79,7 +79,7 @@
       "family": "super_strength",
       "name": "Hunter Iron Monarch Rebuke",
       "summary": "Iron Body Monarch: absorb pressure and punish nearby attackers.",
-      "detail": "Requires Iron Body Monarch identity and earned Master Super Strength. Block up to 65% from a nonrenewing 36-point reserve; half retaliates within five visible blocks. Earned Tempered Counter banks impact for a native melee hit on that aggressor within three seconds. Living Rampart spends the same reserve when you stand between a direct attacker and a nearby ally; flanks, indirect shots, fire and explosions bypass it. Breach Counter splits up to six impact across two other visible hostiles. Expiry, escape or exhaustion loses stored impact. Native weapon movesets remain unchanged.",
+      "detail": "Iron Body, Master Super Strength. Block up to 65% from 36 nonrenewing points. Reflect half the points spent within five visible blocks. At Complete Authority, a tracked dungeon mob's direct heavy blow can burn the rest to absorb up to 8x its value, still capped at 65%. Tempered Counter stores impact for melee against that attacker for 3s. Living Rampart shares the reserve with allies behind you against direct hits. Flanks, indirect shots, fire and blasts bypass ally cover. Breach Counter splits up to six impact across two more visible foes. Unused impact expires.",
       "color": "GRAY",
       "cost": "HIGH",
       "cooldown_ticks": 300,

@@ -17,6 +17,26 @@ final class MonarchCombatRulesTest {
         assertEquals(0, MonarchCombatRules.afterFrostHit(exposure, false, true));
     }
 
+    @Test void directDungeonHitSpendsTheOrdinaryReserveAndNeverGrantsImmunity(){
+        for(float raw:new float[]{460.665f,465.33f,10000f}){
+            float spent=MonarchCombatRules.block(raw,36);
+            assertEquals(36f,spent);
+            assertEquals(288f,MonarchCombatRules.dungeonBlock(raw,spent));
+            assertEquals(0f,MonarchCombatRules.dungeonBlock(raw,36-spent));
+        }
+        for(float invalid:new float[]{0,-1,Float.NaN,Float.POSITIVE_INFINITY}){
+            assertEquals(0f,MonarchCombatRules.dungeonBlock(465,invalid));
+            assertEquals(0f,MonarchCombatRules.dungeonBlock(invalid,36));
+        }
+    }
+    @Test void earlierPressureLeavesOnlyItsRemainderForABurst(){
+        float spent=MonarchCombatRules.block(40,36);
+        assertEquals(26f,spent);
+        assertEquals(26f,MonarchCombatRules.dungeonBlock(40,spent));
+        assertEquals(80f,MonarchCombatRules.dungeonBlock(465,36-spent));
+        assertEquals(65f,MonarchCombatRules.dungeonBlock(100,36));
+    }
+
     @Test void ironReserveCannotGrantFullImmunityOrRefillDuringRepeatedHits() {
         double remaining = 36, total = 0;
         for (int hit = 0; hit < 1_000; hit++) {

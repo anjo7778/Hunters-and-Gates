@@ -17,6 +17,13 @@ public final class MonarchCombatRules {
         return shatters(exposure, false) ? 0 : Math.clamp(exposure + 1, 0, FROST_PULSES_TO_SHATTER - 1);
     }
 
+    // One direct heavy blow can exhaust the whole remaining guard. Its
+    // extra absorption cannot amplify reflection, impact or mastery credit.
+    static float dungeonBlock(float incoming, float spent) {
+        if (!Float.isFinite(spent) || spent<=0) return 0;
+        return block(incoming, 8d*spent);
+    }
+
     public static float block(float incoming, double reserve) {
         if (!Float.isFinite(incoming) || incoming <= 0 || !Double.isFinite(reserve) || reserve <= 0) return 0;
         return (float) Math.min(reserve, incoming * IRON_MITIGATION);

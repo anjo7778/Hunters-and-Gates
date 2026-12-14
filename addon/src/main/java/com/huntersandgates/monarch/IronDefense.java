@@ -36,6 +36,28 @@ public final class IronDefense {
                 || lease.step().type() != PowerCatalog.Operator.BARRIER || !lease.step().text("mode", "").equals("monarch_iron")) return null;
         return new IronDefense(actor, level, lease);
     }
+    /** Original dungeon bodies only. A copied instance tag, a stat threshold,
+     * a projectile or a stale claim is insufficient for reinforced absorption. */
+    public float guard(DamageSource source, float incoming, float spent) {
+        if (!(actor instanceof net.minecraft.server.level.ServerPlayer owner)
+                || incoming*MonarchCombatRules.IRON_MITIGATION<=spent || spent<=0 || !live()
+                || !(source.getEntity() instanceof net.minecraft.world.entity.Mob mob)
+                || source.getDirectEntity()!=mob || !mob.isAlive() || mob.isRemoved()
+                || mob.level()!=level || level.getEntity(mob.getUUID())!=mob
+                || !NativeHunterAccess.isValidTarget(actor,mob)) return spent;
+        String raw=owner.getPersistentData().getString("slr_dungeon_instance");
+        if(raw.length()!=36)return spent;
+        java.util.UUID id;
+        try { id=java.util.UUID.fromString(raw); } catch (IllegalArgumentException malformed) { return spent; }
+        if(!id.toString().equals(raw))return spent;
+        var run=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(owner.server).getInstance(id).orElse(null);
+        if(run==null || run.completed() || !level.dimension().equals(run.dimension())
+                || !run.participants().contains(owner.getUUID())
+                || run.encounters().stream().noneMatch(e->e.activated()&&!e.completed()&&e.trackedMobs().contains(mob.getUUID()))
+                || MonarchEndgameQualification.earnedAuthority(owner).orElse(null)
+                    !=com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE) return spent;
+        return MonarchCombatRules.dungeonBlock(incoming,spent);
+    }
     public static boolean countering() { return COUNTERING.get(); }
     private boolean live() {
         return !closed && actor.level() == level && PowerRuntime.ownsIronDefense(actor, lease, this);

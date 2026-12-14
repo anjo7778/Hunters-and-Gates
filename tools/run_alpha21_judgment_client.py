@@ -387,6 +387,13 @@ def verify_gaster_frames(result,marker):
         require(0<=nodes[0]['age']<chargeTicks if phase=='CHARGING' else nodes[0]['age']>=chargeTicks,'Actual charge cannot fire early')
     return True
 
+def software_render_workers(cpus):
+    # CI uses Mesa software rendering. On a four-core runner two workers
+    # missed the short firing phase between charge and dissipation. Allow
+    # a third raster thread while keeping a core free for other work.
+    return max(1, min(3, cpus - 1))
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--variant',choices=('association',),required=True);args=parser.parse_args()
     require(os.environ.get('CI')=='true' and os.name=='posix','Dedicated Linux CI only; never launch on the user desktop')
@@ -410,11 +417,9 @@ def main():
     command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--variant',args.variant,'--','./gradlew','--no-daemon','--max-workers=2',
              '-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-Palpha1Runtime=true',
              '-PsansRangedClientOwner='+marker['owner'],'-PsansRangedClientVariant='+args.variant,':runSansRangedClient']
-    # Keep the software rasterizer from taking the entire runner while
-    # the integrated server, JIT and client need CPU for their first volley.
     # Preserve the original display, FPS limit, shaders and physical inputs.
     cpus=len(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else (os.cpu_count() or 1)
-    workers=max(1,min(2,cpus-2))
+    workers=software_render_workers(cpus)
     env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null',LP_NUM_THREADS=str(workers))
     receipt.update(available_cpus=cpus,software_render_threads=workers)
     started=time.monotonic()

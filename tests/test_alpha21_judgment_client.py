@@ -18,6 +18,23 @@ def fresh():
 
 
 class ClientReceipts(unittest.TestCase):
+    def test_software_render_affinity_cap(self):
+        for cpus, expected in ((1, 1), (2, 1), (3, 2), (4, 3), (16, 3)):
+            self.assertEqual(client.software_render_workers(cpus), expected)
+
+    def test_charging_then_dissipation_cannot_prove_firing(self):
+        def capture(phase, age):
+            node = dict(kind="STANDARD", charge=8, phase=phase, age=age)
+            return dict(native_screen="none", original_render_admitted=True,
+                        actual_frame=dict(nodes=[node]), actual_beam_width=1)
+        rows = {"gaster-charging": capture("CHARGING", 6), "gaster-firing": capture("FIRING", 8)}
+        result = dict(visual_variant="standard", captures=rows)
+        self.assertTrue(client.verify_gaster_frames(result, {}))
+        for phase, age in (("DISSIPATING", 14), ("CHARGING", 7), ("FIRING", 7)):
+            with self.subTest(phase=phase, age=age), self.assertRaises(ValueError):
+                rows["gaster-firing"] = capture(phase, age)
+                client.verify_gaster_frames(result, {})
+
     def test_elite_replay_uses_three_process_baseline_and_separate_scaling_reader(self):
         # Dispatch the same call as --elite. A four-argument scaling verifier
         # used to shadow this function and only failed after four launches.

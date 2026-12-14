@@ -149,6 +149,76 @@ public final class NativeRangedUtilityGameTests {
         void live(){var p=f.player;h.assertTrue(p.isAlive()&&!p.isRemoved()&&!p.isCreative()&&!p.isSpectator()&&!p.isInvulnerable()&&!p.noPhysics,
                 "The same original vulnerable Survival body stays live, without combat health or resource replacement");}
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=1200,batch="alpha21_gaster_cancellation")
+    public static void retiredGasterReportsNoPaymentAndDoesNotRetry(GameTestHelper helper){
+        new CancelledGaster(helper).start();
+    }
+
+    private static final class CancelledGaster extends Run {
+        Ravager target;
+        int deniedTick,joins;
+        double priorMana;
+        float priorHealth;
+        CancelledGaster(GameTestHelper h){super(h,NativeLastJudgmentFixtures.Start.PILOT40);}
+        @Override void tick(){
+            live();
+            var p=f.player;
+            if(phase==0){
+                if(!f.ready()||!learned(p,"gaster_blaster"))return;
+                f.automaticDodge(false);
+                site=preparePad(h,p);phase=1;return;
+            }
+            if(phase==1){
+                if(!f.ready()||p.isChangingDimension())return;
+                target=EntityType.RAVAGER.create(p.serverLevel());
+                h.assertTrue(target!=null,"Ordinary original hostile");
+                target.setPos(site.add(0,0,8));
+                h.assertTrue(p.serverLevel().addFreshEntity(target)&&!target.isNoAi(),"Live opponent");
+                aim(p,target.getEyePosition());phase=2;return;
+            }
+            if(!f.ready()||target.tickCount==0)return;
+            if(phase==2){
+                priorHealth=target.getHealth();priorMana=HunterMana.current(p);
+                var receipts=new ArrayList<NativeCastCommits.Receipt>();
+                Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> cancel=event->{
+                    if(event.getEntity() instanceof RangedGasterController source&&source.ownedBy(p)){
+                        joins++;event.setCanceled(true);
+                    }
+                };
+                var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+                TestHunters.NativeCastFeedback response;
+                bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,cancel);
+                try(var watch=NativeCastCommits.observe(p,1,receipts::add).orElseThrow()){
+                    response=f.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(p,original("gaster_blaster").name()));
+                }finally{bus.unregister(cancel);}
+                h.assertTrue(joins==1&&receipts.isEmpty()&&!response.truncated()
+                        &&response.messages().stream().filter(x->x.equals("overlay: Gaster canceled before payment. Check your aim and try again.")).count()==1,
+                        "Exactly one private refusal and no replan, joins="+joins+" receipts="+receipts.size()+" response="+response);
+                deniedTick=p.server.getTickCount();phase=3;
+            }
+            if(phase==3){
+                h.assertTrue(target.getHealth()==priorHealth&&HunterMana.current(p)>=priorMana
+                        &&(deniedTick!=p.server.getTickCount()||HunterMana.current(p)==priorMana)
+                        &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")==0
+                        &&PowerCombat.activeConstructs(p)==0,"No charge, stray cast, damage, cooldown or capacity leak");
+                if(p.server.getTickCount()-deniedTick<3)return;
+                var receipt=paid(h,p,"gaster_blaster",()->HunterAbilityRegistry.cast(p,original("gaster_blaster").name()),null);
+                h.assertTrue(receipt.paidAmount()>0,"A separate later input pays normally");
+                phase=4;return;
+            }
+            if(target.getHealth()<priorHealth){
+                h.assertTrue(target.getLastHurtByMob()==p,"Only the later paid input hit the original body");
+                finished(h,f,"gaster_cancel_feedback",Map.of("canceled_joins",joins,"loss",priorHealth-target.getHealth()));
+                success();
+            }
+        }
+        @Override public void close(){
+            if(closed)return;
+            closed=true;
+            try{if(target!=null)target.discard();}finally{f.close();}
+        }
+    }
+
     private static final class EyeRun extends Run {
         final boolean dismiss;final List<Ravager> targets=new ArrayList<>();
         RangedUtilityController eye;RangedGasterController attack;FamilyDamageObservations.Subscription damage;

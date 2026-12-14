@@ -540,6 +540,16 @@ public final class NativeCastCommits {
                     LOG.log(System.Logger.Level.WARNING,"Paid ranged cast could not show its optional pose",failure);
                 }
             }
+        }else if(frame.ranged!=null&&frame.context!=null&&!frame.spent&&!frame.cooldown
+                &&frame.ability.id().equals("gaster_blaster")&&frame.actor instanceof ServerPlayer player
+                &&player.isAlive()&&!player.isRemoved()&&player.serverLevel()==frame.level
+                &&player.server.getPlayerList().getPlayer(player.getUUID())==player
+                &&PowerCombat.isCurrentSession(player,frame.session)){
+            // The native registry may report handled even when the source
+            // retires before payment. Notify only after cleanup, outside the
+            // cast stack. Never re-plan, retry or infer a reason from the bank.
+            com.huntersandgates.families.sans.ranged.RangedPlayerControls.feedback(player,
+                    "Gaster canceled before payment. Check your aim and try again.");
         }
         return result;
     }

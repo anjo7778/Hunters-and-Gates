@@ -208,7 +208,7 @@ public final class PowerPolicySavedData extends SavedData {
                 && ownership.uniqueAvailable(holder, "sans");
     }
     boolean recordJudgment(PowerHolder holder, java.util.UUID receipt) {
-        if (receipt == null || !canRegisterJudgment(holder)) return false;
+        if (!validAssociation(holder.id(),receipt) || !canRegisterJudgment(holder)) return false;
         writable();
         var row = new CompoundTag();
         row.putUUID("judgment_initial", receipt);
@@ -236,7 +236,8 @@ public final class PowerPolicySavedData extends SavedData {
         var history = row.getCompound("judgment_history");
         var entries = history.getCompound(kind);
         String key = source.toString();
-        if (entries.size() >= judgmentLimit(kind) || entries.contains(key) || duplicateVictory(history, kind, key)) return false;
+        if (entries.size() >= judgmentLimit(kind) || entries.contains(key)
+                || !distinctSource(history,holder.id(),receipt,kind,source)) return false;
         writable();
         entries.putUUID(key, receipt);
         history.put(kind, entries);
@@ -245,28 +246,50 @@ public final class PowerPolicySavedData extends SavedData {
         setDirty();
         return true;
     }
-    private static boolean duplicateVictory(CompoundTag history, String kind, String key) {
-        return kind.equals("elite") && history.getCompound("apex").contains(key)
-                || kind.equals("apex") && history.getCompound("elite").contains(key);
+    private static boolean validAssociation(java.util.UUID owner,java.util.UUID receipt) {
+        return owner!=null && receipt!=null && !owner.equals(receipt)
+                && !owner.equals(new java.util.UUID(0,0)) && !receipt.equals(new java.util.UUID(0,0));
+    }
+    // Mastery uses event IDs and Gates use their own encounter IDs. Only a
+    // karma mark and one lethal outcome may describe the same original mob.
+    private static boolean distinctSource(CompoundTag history,java.util.UUID owner,java.util.UUID receipt,
+                                          String kind,java.util.UUID source) {
+        if(source.equals(owner)||source.equals(receipt)||source.equals(new java.util.UUID(0,0)))return false;
+        String key=source.toString();
+        for(String other:history.getAllKeys()){
+            if(kind.equals(other)||!history.getCompound(other).contains(key))continue;
+            if(kind.equals("karma")&&(other.equals("elite")||other.equals("apex")))continue;
+            if(other.equals("karma")&&(kind.equals("elite")||kind.equals("apex")))continue;
+            return false;
+        }
+        return true;
+    }
+    static boolean validJudgmentHistory(java.util.UUID owner,java.util.UUID receipt,CompoundTag history) {
+        if(!validAssociation(owner,receipt)||history==null||history.size()>9)return false;
+        for(String kind:history.getAllKeys()){
+            if(!history.contains(kind,Tag.TAG_COMPOUND)||judgmentLimit(kind)==0)return false;
+            var entries=history.getCompound(kind);
+            if(entries.size()>judgmentLimit(kind))return false;
+            for(String key:entries.getAllKeys()){
+                if(key.length()!=36||!entries.hasUUID(key)||!receipt.equals(entries.getUUID(key)))return false;
+                try {
+                    var source=java.util.UUID.fromString(key);
+                    if(!key.equals(source.toString())||!distinctSource(history,owner,receipt,kind,source))return false;
+                } catch(IllegalArgumentException invalid){return false;}
+            }
+        }
+        return true;
     }
     private void validateJudgment(PowerHolder holder, CompoundTag row) {
         if (!row.contains("judgment_initial") && !row.contains("judgment_history")) return;
         var receipt = judgmentReceipt(holder);
-        if (receipt == null || judgmentCandidate != null && !judgmentSelected(holder))
+        if (!validAssociation(holder.id(),receipt) || judgmentCandidate != null && !judgmentSelected(holder))
             throw new IllegalArgumentException("Unbound Judgment receipt");
         if (!row.contains("judgment_history")) return;
         require(row,"judgment_history",Tag.TAG_COMPOUND);
         var history = row.getCompound("judgment_history");
-        for (String kind : history.getAllKeys()) {
-            require(history,kind,Tag.TAG_COMPOUND);
-            var entries = history.getCompound(kind);
-            if (judgmentLimit(kind) == 0 || entries.size() > judgmentLimit(kind))
-                throw new IllegalArgumentException("Unsupported Judgment history");
-            for (String key : entries.getAllKeys())
-                if (!java.util.UUID.fromString(key).toString().equals(key) || !entries.hasUUID(key)
-                        || !receipt.equals(entries.getUUID(key)) || duplicateVictory(history, kind, key))
-                    throw new IllegalArgumentException("Invalid Judgment evidence");
-        }
+        if(!validJudgmentHistory(holder.id(),receipt,history))
+            throw new IllegalArgumentException("Invalid or conflicting Judgment evidence");
     }
 
     boolean replace(PowerHolder holder, String family) {

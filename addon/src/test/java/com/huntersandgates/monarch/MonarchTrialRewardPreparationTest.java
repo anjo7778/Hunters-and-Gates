@@ -34,6 +34,21 @@ final class MonarchTrialRewardPreparationTest {
         for(double invalid:new double[]{-1,Double.NaN,Double.POSITIVE_INFINITY,Double.MAX_VALUE,Math.scalb(1.0,54)})
             assertTrue(MonarchTrialRewardRules.credit(invalid,"DIVINE").isEmpty());
     }
+    @Test void oneMasteryWitnessCannotStandInForTwoRequiredMilestones(){
+        var owner=UUID.randomUUID();var receipt=UUID.randomUUID();
+        var history=encounters(receipt);
+        history.put("mastery_2",history.getCompound("mastery_1").copy());
+        assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,history,Kind.PARTIAL,null));
+    }
+
+    @Test void playerIdentityCannotStandInForARecordedVictoryOrAchievement(){
+        var owner=UUID.randomUUID();var receipt=UUID.randomUUID();
+        var history=encounters(receipt);
+        var entry=new CompoundTag();entry.putUUID(owner.toString(),receipt);
+        history.put("mastery_1",entry);
+        assertNull(MonarchAuthorityRewards.naturalMarker(owner,receipt,history,Kind.DIVINE,null));
+    }
+
     private static CompoundTag encounters(UUID receipt) {
         var history=new CompoundTag();
         for (String kind:new String[]{"mastery_1","mastery_2","mastery_3","mastery_4","mastery_5","gates","karma","elite","apex"}) {

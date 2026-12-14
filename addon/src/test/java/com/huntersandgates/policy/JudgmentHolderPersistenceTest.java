@@ -122,6 +122,33 @@ class JudgmentHolderPersistenceTest {
         assertEquals(saved, loaded.save(new CompoundTag(), null));
     }
 
+    @Test void oneOutcomeCannotReplaceAnotherOrIdentifyTheOwner(){
+        assertTrue(data.recordJudgment(holder,receipt));
+        var event=UUID.randomUUID();
+        assertTrue(data.witnessJudgment(holder,receipt,"mastery_1",event));
+        var clean=save();
+        for(var kind:java.util.List.of("mastery_2","karma","elite","apex","gates")){
+            for(var invalid:java.util.List.of(event,holder.id(),receipt,new UUID(0,0))){
+                var tampered=clean.copy();
+                var history=tampered.getList("holdings",Tag.TAG_COMPOUND).getCompound(0).getCompound("judgment_history");
+                var forged=new CompoundTag();forged.putUUID(invalid.toString(),receipt);history.put(kind,forged);
+                var reopened=PowerPolicySavedData.load(tampered,null);
+                assertFalse(reopened.healthy(),kind);
+                assertEquals(tampered,reopened.save(new CompoundTag(),null));
+                assertFalse(data.witnessJudgment(holder,receipt,kind,invalid));
+            }
+        }
+        assertEquals(clean,save());
+    }
+
+    @Test void associationReceiptCannotBeAnOwnerOrSentinel(){
+        for(var invalid:java.util.List.of(holder.id(),new UUID(0,0))){
+            var fresh=dedicated(holder.id());
+            assertFalse(fresh.recordJudgment(holder,invalid));
+            assertNull(fresh.judgmentReceipt(holder));
+        }
+    }
+
     @Test void evidenceHasDistinctExactBoundsAndNoImpactOnAuthority() {
         assertTrue(data.recordJudgment(holder, receipt));
         var ledger = data.authority();

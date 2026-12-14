@@ -351,6 +351,10 @@ public final class PowerPolicyServer {
         return player==null || !healthy(player.server) ? null
                 : data(player.server).judgmentReceipt(PowerHolder.player(player.getUUID()));
     }
+    /** Read-only structural validation. A consistent history alone cannot award anything. */
+    public static boolean validJudgmentHistory(UUID owner,UUID receipt,net.minecraft.nbt.CompoundTag history) {
+        return PowerPolicySavedData.validJudgmentHistory(owner,receipt,history);
+    }
     public static int judgmentHistoryLimit(String kind) {
         return PowerPolicySavedData.judgmentLimit(kind);
     }

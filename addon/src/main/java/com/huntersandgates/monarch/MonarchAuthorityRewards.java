@@ -196,7 +196,7 @@ final class MonarchAuthorityRewards {
         // Rebuilding from today's first N keys would invalidate legitimate saves.
         var events=JudgmentDevelopment.rewardEvidence(threshold(stage),association,
                 retained==null ? history : retained.getCompound("events"));
-        if (events==null) return null;
+        if (events==null || !PowerPolicyServer.validJudgmentHistory(owner,association,events)) return null;
         for (String kind:events.getAllKeys()) {
             var current=history.getCompound(kind);
             for (String id:events.getCompound(kind).getAllKeys())

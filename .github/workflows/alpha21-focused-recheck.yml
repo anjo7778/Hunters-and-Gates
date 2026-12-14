@@ -1,0 +1,84 @@
+name: Alpha 2.1 First Job native death, respawn and retry clock
+on:
+  push:
+    branches: [ci/alpha21-first-job-death-20261213]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Observe real ticks, automatic quest, native dungeon death and failed attempt retry
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          timeout --signal=TERM --kill-after=40s 36m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -Palpha1Runtime=true -Palpha2MonarchAdmissionTests=true '-PgameTestFilter=^huntersgates:alpha21_first_job_(tick_(40|61)|death)$' :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGameTestServer 2>&1 | tee job-ticks.log
+          python -B -S - <<'PY'
+          import xml.etree.ElementTree as et
+          from pathlib import Path
+          cases = list(et.parse('build/alpha2-monarch-admission-world/gametest-results.xml').iter('testcase'))
+          required = ['alpha21_first_job_tick_40','alpha21_first_job_tick_61','alpha21_first_job_death']
+          assert len(cases)==3 and all(sum(c.get('name','').lower().endswith(k.lower()) for c in cases)==1 for k in required)
+          assert all(not any(c.find(t) is not None for t in ('failure','error','skipped')) for c in cases)
+          import sys,uuid,struct
+          sys.path.insert(0,'../tools')
+          from verify_native_parking_commission import read_nbt,tag
+          rows=[dict(x.split('=',1) for x in r.split('HG_JOB_TICKS ')[1].split()) for r in Path('job-ticks.log').read_text(errors='replace').splitlines() if 'HG_JOB_TICKS ' in r]
+          assert len(rows)==2 and {r['threshold'] for r in rows}=={'40','61'}
+          assert len({str(uuid.UUID(r[k])) for r in rows for k in ('owner','first','second')})==6
+          for r in rows:
+              assert r['samples']=='200' and r['xp']=='0.25' and r['points']=='10.0'
+              player=read_nbt(Path('build/alpha2-monarch-admission-world/world/playerdata')/(r['owner']+'.dat'))
+              assert str(uuid.UUID(bytes=struct.pack('>4i',*tag(player,'UUID',11))))==r['owner']
+              assert tag(player,'playerGameType',3)==0 and tag(player,'Health',5)>0
+              stats=tag(tag(player,'neoforge:attachments',10),'sololeveling:player_variables',10)
+              assert tag(stats,'Level',6)==int(r['threshold']) and tag(stats,'SkillPoints',6)==10 and tag(stats,'Xp',6)==.25
+              assert tag(stats,'JOB',6)==tag(stats,'jobadvpoint',6)==0 and tag(stats,'vesselIdentity',8)==''
+              assert tag(stats,'unlocked_quests',8).split(',').count('job_change')==1 and 'job_change' not in tag(stats,'finished_quests',8)
+              persisted=tag(tag(player,'NeoForgeData',10),'PlayerPersisted',10)
+              assert tag(persisted,'slr_job_change_retry_after',4)>=200 and 'huntersgates:monarch_stage_xp_v1' not in persisted
+          deaths=[dict(x.split('=',1) for x in r.split('HG_JOB_DEATH ')[1].split()) for r in Path('job-ticks.log').read_text(errors='replace').splitlines() if 'HG_JOB_DEATH ' in r]
+          assert len(deaths)==1
+          death=deaths[0]
+          assert len({uuid.UUID(death[k]) for k in ('owner','attempt','attacker')})==3
+          assert 0<int(death['retry'])<=200 and 0<int(death['elapsed'])<1500 and 0<int(death['bodies'])<=128
+          assert death['owner'] not in {r['owner'] for r in rows}
+          player=read_nbt(Path('build/alpha2-monarch-admission-world/world/playerdata')/(death['owner']+'.dat'))
+          assert str(uuid.UUID(bytes=struct.pack('>4i',*tag(player,'UUID',11))))==death['owner']
+          assert tag(player,'playerGameType',3)==0 and tag(player,'Health',5)>0
+          stats=tag(tag(player,'neoforge:attachments',10),'sololeveling:player_variables',10)
+          assert tag(stats,'Level',6)==40 and tag(stats,'SkillPoints',6)==10 and tag(stats,'Xp',6)==.25
+          assert tag(stats,'JOB',6)==tag(stats,'jobadvpoint',6)==0 and tag(stats,'vesselIdentity',8)==''
+          assert tag(stats,'unlocked_quests',8).split(',').count('job_change')==1 and 'job_change' not in tag(stats,'finished_quests',8)
+          persisted=tag(tag(player,'NeoForgeData',10),'PlayerPersisted',10)
+          assert tag(persisted,'slr_job_change_retry_after',4)>=200 and 'huntersgates:monarch_stage_xp_v1' not in persisted
+          print('Death and both controlled starts retained the original bank and no completion after retry')
+          PY
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: job-ticks-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/job-ticks.log
+            addon/build/alpha2-monarch-admission-world/gametest-results.xml
+            addon/build/alpha2-monarch-admission-world/logs/
+            addon/build/alpha2-monarch-admission-world/crash-reports/
+            addon/build/alpha2-monarch-admission-world/world/data/
+            addon/build/alpha2-monarch-admission-world/world/playerdata/

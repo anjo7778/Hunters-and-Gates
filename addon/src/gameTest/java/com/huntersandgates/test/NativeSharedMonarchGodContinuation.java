@@ -386,6 +386,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             return false;
         }
         net.minecraft.world.entity.Mob nearest=null,exposed=null;
+        DungeonMobEntity reacting=null;
+        var nearby=new ArrayList<Walking.Point>();
         for(var candidate:instance.encounters())for(var id:candidate.trackedMobs()){
             if(!(dungeon.getEntity(id) instanceof net.minecraft.world.entity.Mob body)||!body.isAlive()||body.isRemoved())continue;
             h.assertTrue(instance.id().toString().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.INSTANCE_TAG))
@@ -394,10 +396,44 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             witnessed.add(id);h.assertTrue(witnessed.size()<=256,"Bounded combat inventory");
             double distance=p.distanceToSqr(body);
             if(nearest==null||distance<p.distanceToSqr(nearest))nearest=body;
+            // 16731986119 lost 104.49723 HP at 11.32 m to a visible
+            // Sanctified Beam while walking straight into the next room.
+            // Only the public animation can start a response. No target
+            // prediction from hidden server timers or impact callbacks.
+            if(distance<=18*18&&!body.isInvisible()&&p.canAttack(body)&&!p.isAlliedTo(body)
+                    &&PowerCombat.hasLoadedLineOfSight(p,body)){
+                if(distance<=64&&nearby.size()<=16)nearby.add(point(body.position()));
+                if(body instanceof DungeonMobEntity seen){
+                    int elapsed=warnings.observe(body.getUUID(),seen.actionSequence(),age);
+                    if(Walking.citadelCue(seen.currentAction(),elapsed,distance)
+                            &&(reacting==null||distance<p.distanceToSqr(reacting)))reacting=seen;
+                }
+            }
             // A closer body behind a partition cannot hide an exposed attacker.
             if(distance<=32*32&&(exposed==null||distance<p.distanceToSqr(exposed))&&p.hasLineOfSight(body))exposed=body;
         }
         if(nearest!=null){
+            if(reacting!=null&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
+                var at=point(p.position());var enemy=point(reacting.position());
+                var shape=box(p.getBoundingBox().move(p.position().scale(-1)));
+                double lift=Math.min(.6,Math.max(0,p.maxUpStep()));
+                var terrain=walkingTerrain(dungeon,p);
+                Predicate<Walking.Point> allowed=pos->walkingRegions.stream().anyMatch(r->r.bounds().contains(pos));
+                var away=Walking.attackCue(reacting.currentAction())
+                        ?Walking.withdraw(at,enemy,nearby,shape,lift,terrain,allowed)
+                        :Walking.evadeSpecial(reacting.currentAction(),at,enemy,nearby,shape,lift,terrain,allowed);
+                if(publicSignals<128){
+                    publicSignals++;
+                    System.out.println("HG_CITADEL_CUE age="+age+" id="+reacting.getUUID()
+                            +" action="+reacting.currentAction()+" seq="+reacting.actionSequence()
+                            +" range="+p.distanceTo(reacting)+" at="+at+" choice="+away);
+                }
+                if(away!=null){
+                    face(reacting.getEyePosition());route.clear();walkingStatus="visible_citadel_response";
+                    moveSupported(away,lift);
+                    return false;
+                }
+            }
             if(exposed!=null)nearest=exposed;
             face(nearest.getEyePosition());
             boolean visible=exposed!=null||p.hasLineOfSight(nearest);
@@ -1078,11 +1114,15 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 return best;
             }
         }
+        static boolean citadelCue(String name,int elapsed,double squared){
+            if(!Double.isFinite(squared)||squared<=0||!WarningWindow.reacting(elapsed))return false;
+            return attackCue(name)?squared<=64:"special_sanctified_beam".equals(name)&&squared>64&&squared<=324;
+        }
         static boolean fieldSpecial(String name){return name!=null&&SPECIALS.contains(name);}
         static Point evadeSpecial(String action,Point at,Point source,List<Point> close,Box body,double step,
                                   Terrain terrain,Predicate<Point> allowed){
             double gap=at.horizontalDistance(source);
-            if(!fieldSpecial(action)||!at.finite()||!source.finite()||gap<=8||gap>18
+            if(!(fieldSpecial(action)||"special_sanctified_beam".equals(action))||!at.finite()||!source.finite()||gap<=8||gap>18
                     ||!allowed.test(at)||close.size()>16)return null;
             double dx=(at.x-source.x)/gap,dz=(at.z-source.z)/gap;
             for(int side:new int[]{1,-1}){

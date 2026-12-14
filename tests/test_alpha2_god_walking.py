@@ -263,6 +263,14 @@ public final class GodWalkingProbe {
         for(String ignored:new String[]{null,"walk","special_","special_devour_extra","attack","phase_transition"})
             need(evadeSpecial(ignored,at,far,List.of(),BODY,.6,floor,ALL)==null,"deny unobserved or unrelated action");
         Point step=evadeSpecial(name,at,far,List.of(),BODY,.6,floor,ALL);
+        String beam="special_sanctified_beam";
+        need(citadelCue(beam,0,11.322916*11.322916)&&citadelCue(beam,11,324)
+                &&citadelCue("attack2",0,9),"public Citadel warnings");
+        need(!citadelCue(beam,12,121)&&!citadelCue(beam,-1,121)&&!citadelCue(beam,0,64)
+                &&!citadelCue(beam,0,325)&&!citadelCue("attack2",0,81)&&!citadelCue(null,0,4)
+                &&!citadelCue(beam,0,Double.NaN)&&!citadelCue(beam+"_extra",0,81),"no stale or unrelated warning");
+        need(!fieldSpecial(beam)&&evadeSpecial(beam,at,far,List.of(),BODY,.6,floor,ALL).equals(step)
+                &&evadeSpecial(beam,at,far,List.of(),BODY,.6,new World(),ALL)==null,"Citadel only, ordinary support");
         need(step!=null&&Math.abs(step.z())>.23&&step.horizontalDistance(at)<=.240001,"one ordinary lateral step");
         Point blocked=new Point(0,1,Math.copySign(3,step.z()));
         var other=evadeSpecial(name,at,far,List.of(blocked),BODY,.6,floor,ALL);

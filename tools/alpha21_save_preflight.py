@@ -456,6 +456,25 @@ def region_payload(encoded, kind, limit):
     return raw
 
 
+def check_region_entities(entries, seen):
+    """Follow native root and passenger lists only. Never traverse arbitrary mod payloads."""
+    stack = [iter(entries)]
+    while stack:
+        entry = next(stack[-1], None)
+        if entry is None:
+            stack.pop()
+            continue
+        require(entry.kind == 10, "Malformed saved entity or passenger")
+        entity = entry.value
+        words = tag(entity, "UUID", 11)
+        require(len(words) == 4 and any(words), "Missing saved entity identity")
+        key = struct.pack(">4i", *words)
+        require(key not in seen, "Duplicate entity or passenger identity in dimension")
+        seen.add(key)
+        if "Passengers" in entity:
+            stack.append(iter(tag(entity, "Passengers", 9)))
+
+
 def inspect_regions(root, reference):
     files = reference["files"]
     names = sorted(n for n in files if n.lower().endswith((".mca", ".mcc", ".mcr")))
@@ -463,6 +482,9 @@ def inspect_regions(root, reference):
             "Missing or oversized region cohort")
     counts = dict(region=0, entities=0, poi=0)
     empty_sidecars = []
+    # The native entity manager and its UUID index belong to a level.
+    # Keep a single index across that dimension's region files and slots.
+    identities = {}
     expanded = 0
     for name in names:
         path = root / name
@@ -510,12 +532,13 @@ def inspect_regions(root, reference):
                             "Terrain chunk stored in wrong slot")
                 elif role == "entities":
                     require(list(tag(data, "Position", 11)) == coords, "Entity chunk stored in wrong slot")
-                    tag(data, "Entities", 9)
+                    check_region_entities(tag(data, "Entities", 9), identities.setdefault(path.parent, set()))
                 else:
                     tag(data, "Sections", 10)
                 counts[role] += 1
     require(counts["region"] > 0, "No terrain chunks in region inspection")
     return dict(files=len(names), chunks=counts, expanded_bytes=expanded,
+                entity_records=sum(map(len, identities.values())),
                 empty_sidecars=empty_sidecars, needs_sidecar_review=bool(empty_sidecars))
 
 

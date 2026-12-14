@@ -197,6 +197,45 @@ class Preservation(unittest.TestCase):
         self.rehearse()
         self.assertEqual(1,self.cli("--region-checkpoints").returncode)
 
+    def test_entity_region_identities_and_nested_passengers(self):
+        # Native entities persist UUID int arrays. A passenger is an entity,
+        # whereas a mod-specific nested Owner tag is not an entity record.
+        parent,child=uuid.UUID(ACTOR),uuid.UUID(int=2)
+        def group(name,*bodies):
+            return field(9,name,struct.pack(">bi",10,len(bodies))+b"".join(b+bytes(1) for b in bodies))
+        def mob(key,extra=b""):
+            return field(8,"id",text("minecraft:pig"))+field(11,"UUID",number_bytes(key))+extra
+        def number_bytes(key):
+            return struct.pack(">i",4)+key.bytes
+        def scan(first,second):
+            images={"region/r.0.0.mca":self.region(number("xPos",0)+number("zPos",0))}
+            for rx,rows in enumerate((first,second)):
+                images[f"entities/r.{rx}.0.mca"]=self.region(
+                    field(11,"Position",struct.pack(">iii",2,rx*32,0))+rows)
+            for key,raw in images.items():
+                target=self.source/key
+                target.parent.mkdir(exist_ok=True)
+                target.write_bytes(raw)
+            return preflight.inspect_regions(self.source,dict(files={k:dict(size=len(v)) for k,v in images.items()}))
+        valid=group("Entities",mob(parent,group("Passengers",mob(child))))
+        empty=group("Entities")
+        sample=scan(valid,empty)
+        self.assertEqual(sample["chunks"]["entities"],2)
+        self.assertEqual(sample["entity_records"],2)
+        self.assertEqual(scan(group("Entities",mob(parent,compound("Owner",mob(child)))),
+                              group("Entities",mob(child)))["chunks"]["entities"],2)
+        for label,one,two in [
+                ("two regions",valid,group("Entities",mob(parent))),
+                ("nested identity",valid,group("Entities",mob(child))),
+                ("same chunk",group("Entities",mob(parent),mob(parent)),empty),
+                ("recursive identity",group("Entities",mob(parent,group("Passengers",mob(parent)))),empty),
+                ("zero",group("Entities",mob(uuid.UUID(int=0))),empty),
+                ("missing",group("Entities",field(8,"id",text("minecraft:pig"))),empty),
+                ("wrong element",field(9,"Entities",struct.pack(">bii",3,1,42)),empty),
+                ("wrong child type",group("Entities",mob(parent,number("Passengers",1))),empty)]:
+            with self.subTest(label=label),self.assertRaises(ValueError):
+                scan(one,two)
+
     def test_invalid_region_records(self):
         fields=number("xPos",0)+number("zPos",0)
         good=self.region(fields)

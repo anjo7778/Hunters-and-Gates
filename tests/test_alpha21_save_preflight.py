@@ -90,6 +90,7 @@ def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=(""
     native = b"".join(field(6, name, struct.pack(">d", xp if name == "Xp" else 40.0))
                       for name in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength",
                                    "Intelligence", "Vitality", "Durability", "perception", "Mana", "MP"))
+    native += field(6, "Speed", struct.pack(">d", 40.0)) + field(1, "Player", bytes([1]))
     native += field(8, "vesselType", text(vessel[0])) + field(8, "vesselIdentity", text(vessel[1]))
     native += field(6, "JOB", struct.pack(">d", vessel[2]))
     item = field(1, "Slot", b"\0") + field(8, "id", text("minecraft:bread")) + number("count", 1) + b"\0"
@@ -309,6 +310,33 @@ class Preservation(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Judgment"):
                     preflight.player_record(preflight.read_nbt(path))
                 self.assertEqual(data, path.read_bytes())
+
+    def test_speed_requires_the_native_finite_stat(self):
+        key = field(6, "Speed", struct.pack(">d", 40.0))
+        self.reject_native_fields(key, [b"", number("Speed", 40)] + [
+            field(6, "Speed", struct.pack(">d", value)) for value in (-1., float("nan"), float("inf"))])
+
+    def test_system_player_requires_an_actual_boolean(self):
+        key = field(1, "Player", bytes([1]))
+        self.reject_native_fields(key, [b"", number("Player", 1), field(1, "Player", bytes([2])),
+                                        field(1, "Player", bytes([255]))])
+        path = self.source / PLAYER
+        raw = nbt(player_fields().replace(key, field(1, "Player", bytes([0]))))
+        path.write_bytes(raw)
+        self.assertEqual(ACTOR, preflight.player_record(preflight.read_nbt(path))[0])
+        self.assertEqual(raw, path.read_bytes())
+
+    def reject_native_fields(self, original, variants):
+        fields = player_fields()
+        self.assertEqual(1, fields.count(original))
+        path = self.source / PLAYER
+        for variant in variants:
+            with self.subTest(raw=variant):
+                raw = nbt(fields.replace(original, variant))
+                path.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    preflight.player_record(preflight.read_nbt(path))
+                self.assertEqual(raw, path.read_bytes())
 
     def test_invalid_players_never_repaired(self):
         for fields in (player_fields(duplicates=True), player_fields(xp=float("nan")),

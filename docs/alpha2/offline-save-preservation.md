@@ -84,6 +84,8 @@ native codec checks, independent interruption proof and user authorization.
 
 ## Optional native player audit
 
+For this pinned profile the native player variables must include Agility (stored as a finite nonnegative double named `Speed`) and a byte `Player` of 0 or 1. The audit accepts both System and non-System characters. It refuses missing or malformed values and leaves the original files intact. This checks the record format only. It cannot establish eligibility, grant System access, or authorize loading a save.
+
 Append `--player-checkpoints` to the same offline command for a pinned, pre-adoption SLR fixture. This extra check runs inside the same source lock, after independent byte comparison, with a final comparison after inspection. It reads at most 1,024 player files totalling at most 256 MiB compressed and 32 MiB expanded per player. A larger or unfamiliar batch remains unverified.
 
 The reader checks the exact native UUID against each primary and previous filename, the player data version, inventory slot uniqueness, item quantities, finite nonnegative native fields and the presence of the Vessel identity field. A previous checkpoint can contain earlier progression. The integrated owner's current inventory, attachments and persisted player data must agree with the corresponding current player file. A discrepancy, including evidence of a later stage payment in a supposedly earlier profile, stops this rehearsal for investigation. Never copy one side over the other to resolve a mismatch.

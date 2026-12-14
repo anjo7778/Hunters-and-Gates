@@ -169,11 +169,12 @@ def player_record(saved, *, embedded=False):
             "Unexpected Judgment registration in a pre-adoption player")
     native = tag(attachments, "sololeveling:player_variables", 10)
     for key in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength", "Intelligence",
-                "Vitality", "Durability", "perception", "Mana", "MP"):
+                "Vitality", "Durability", "perception", "Speed", "Mana", "MP"):
         value = tag(native, key, 6)
         require(math.isfinite(value) and value >= 0, "Unsupported numeric player field " + key)
         if key in ("Level", "SkillPoints"):
             require(value.is_integer(), "Fractional player level or points")
+    require(tag(native, "Player", 1) in (0, 1), "Invalid native System ownership flag")
     tag(native, "vesselIdentity", 8)
     extra = tag(saved, "NeoForgeData", 10) if "NeoForgeData" in saved else {}
     persisted = tag(extra, "PlayerPersisted", 10) if "PlayerPersisted" in extra else {}

@@ -44,6 +44,8 @@ public final class MonarchDevelopment {
                     : "Earn distinct retainers by defeating eligible hostile creatures. Owned retainers persist; each deployment has a finite duration and native fatigue cost.");
             return List.copyOf(lines);
         }
+        if(actor instanceof ServerPlayer p&&NaturalMonarchChoice.independent(p))
+            lines.addAll(NaturalMonarchProgress.status(p));
         var challenges = new ArrayList<MasteryChallenge>();
         for (var certificate : MonarchLineages.certificates())
             if (certificate.monarch().equals(identity)) challenges.add(certificate.challenge());

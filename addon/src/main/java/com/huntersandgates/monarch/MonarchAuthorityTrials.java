@@ -115,6 +115,10 @@ public final class MonarchAuthorityTrials {
             &&p.server.getPlayerList().getPlayer(p.getUUID())==p&&p.serverLevel().getEntity(p.getUUID())==p;}
 
     public static String begin(ServerPlayer p,Kind kind){
+        if(p!=null&&NaturalMonarchChoice.independent(p))
+            return "Your path advances through combat and Gate clears. Use /huntermonarch authority for current goals.";
+        if(p!=null&&com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(p))
+            return "Use /hunterjudgment for your own advancement goals.";
         if(kind==null||!MonarchEndgameQualification.mayBegin(p))return "Earn your original Monarch Job, level 100 and Transcendent family mastery first. Survival and native paid resources are required.";
         var ledger=PowerPolicyServer.authorityLedger(p.server);
         if(ownsReturn(p)){recover(p);return "Settle the original Monarch journey before beginning another. Use /huntermonarch authority status.";}
@@ -181,6 +185,12 @@ public final class MonarchAuthorityTrials {
                 var next=goals.get(s.useful.size());lines.add("Next lesson "+(s.useful.size()+1)+"/"+goals.size()+": "+next.id()+" ("+next.ability()+", "+next.mechanic().name().toLowerCase(Locale.ROOT)+").");}
             lines.add("Confirmed original paid defeats: "+s.defeats.size()+"/"+s.roster.size()+".");
         }else{
+            if(!ownsReturn(p)){
+                var common=NaturalMonarchProgress.status(p);
+                if(!common.isEmpty())return common;
+                if(com.huntersandgates.families.sans.ranged.JudgmentAwakening.awakened(p))
+                    return com.huntersandgates.families.sans.ranged.JudgmentDevelopment.status(p);
+            }
             var identity=MonarchEndgameQualification.identity(p).orElse(null);
             if(identity==null)return List.of("No current shared Monarch endgame identity. Shadow and Judgment retain their original progression owners.");
             lines.add(identity.name()+": "+MonarchEndgameQualification.earnedAuthority(p).map(Enum::name).orElse("unattuned")

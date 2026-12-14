@@ -53,6 +53,16 @@ class MonarchEncountersTest {
             assertFalse(MonarchAuthorityRewards.valid(markers,id(1)));
         }
     }
+    @Test void directionsReflectRealEligibilityAndIncludeApexInTotal(){
+        var row=start("void");
+        for(int i=3;i<=7;i++)row=row.record(MonarchEncounters.Event.GATE,id(i));
+        for(int i=8;i<=15;i++)row=row.record(MonarchEncounters.Event.ELITE,id(i));
+        assertTrue(row.objective(false).contains("Finish your core challenges"));
+        assertTrue(row.objective(true).contains("Apex victories 0/1"));
+        row=row.record(MonarchEncounters.Event.APEX,id(16));
+        assertEquals("Complete Authority earned.",row.objective(true));
+        assertFalse(row.objective(false).contains("earned"));
+    }
     @Test void rejectCorruptCopiedOrUnsupportedData(){
         for(var name:List.of("shadow","judgment","ghost"))assertThrows(IllegalArgumentException.class,()->start(name));
         var path=start("void").record(MonarchEncounters.Event.GATE,id(3));

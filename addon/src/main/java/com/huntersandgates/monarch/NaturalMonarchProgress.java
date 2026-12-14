@@ -42,6 +42,24 @@ public final class NaturalMonarchProgress {
         PowerPolicyServer.recordEncounter(p,path.id(),mob.getMaxHealth()>=500
                 ?MonarchEncounters.Event.APEX:MonarchEncounters.Event.ELITE,mob.getUUID());
     }
+    static List<String> status(ServerPlayer p){
+        if(!NaturalMonarchChoice.independent(p))return List.of();
+        var path=holder(p);
+        if(path==null)return List.of("Your independent progression record is unavailable. Check your active Survival claim.");
+        String family=path.familyId();
+        var progress=PowerProgression.get(p).map(book->book.families().get(family)).orElse(null);
+        if(progress==null)return List.of("Your core mastery record is unavailable.");
+        var row=PowerPolicyServer.encounters(p,path.id());
+        var lines=new ArrayList<String>();
+        var chain=PowerMasteryCatalog.challenges(family);
+        lines.add(path.name()+" · "+progress.earned()+" mastery · "+family.replace('_',' '));
+        PowerMasteryCatalog.entries(family).stream().filter(entry->!progress.completed().contains(entry.challenge().id()))
+                .findFirst().ifPresent(entry->lines.add(entry.name()+" · "+entry.objective()));
+        lines.add(row.objective(completedCore(progress,chain)&&PowerProgression.effective(p,family)==PowerMastery.TRANSCENDENT));
+        lines.add("Clear B-rank or higher Gates or any Red Gate. Defeat hostile enemies with paid abilities. Elite foes have at least 100 maximum HP and apex foes have at least 500.");
+        return List.copyOf(lines);
+    }
+
     static boolean completedCore(FamilyProgress progress,List<MasteryChallenge> chain){
         if(progress==null||progress.earned()!=PowerMastery.TRANSCENDENT||chain.isEmpty())return false;
         var stages=EnumSet.of(PowerMastery.BEGINNER);

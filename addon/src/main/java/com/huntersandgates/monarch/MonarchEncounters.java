@@ -41,6 +41,16 @@ public record MonarchEncounters(UUID owner,String monarch,UUID registration,
         return Optional.of(gates.size()>=GATES&&victories>=VICTORIES&&!apex.isEmpty()
                 ?AuthorityLedger.Stage.COMPLETE:AuthorityLedger.Stage.PARTIAL);
     }
+    String objective(boolean core){
+        var earned=stage(core).orElse(null);
+        if(earned==AuthorityLedger.Stage.COMPLETE)return "Complete Authority earned.";
+        boolean partial=earned==AuthorityLedger.Stage.PARTIAL;
+        return (partial?"Partial Authority earned. Next · Complete Authority":"Next · Partial Authority")
+                +(core?"":" · Finish your core challenges through Transcendent mastery")
+                +" · Gates "+gates.size()+"/"+(partial?GATES:2)
+                +" · Elite or stronger victories "+(elites.size()+apex.size())+"/"+(partial?VICTORIES:3)
+                +(partial?" · Apex victories "+apex.size()+"/1":"");
+    }
     public CompoundTag save(){
         var tag=new CompoundTag();
         tag.putUUID("owner",owner);tag.putString("monarch",monarch);tag.putUUID("registration",registration);

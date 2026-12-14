@@ -593,22 +593,84 @@ public final class JudgmentRegistrationServer {
     // Optional extension only, after the ordinary entry proof. Encounter data
     // guides this test driver, never the player's map, skills or NPC decisions.
     private static final boolean FIELD_CONTACT="1".equals(System.getenv("HG_ALPHA21_PARTY_CONTACT"));
-    private static int enteredAt,shotAt,steps;
+    private static final boolean RETURN_CHECK="1".equals(System.getenv("HG_ALPHA21_PARTY_RETURN"));
+    private static int enteredAt,shotAt,steps,contactAt,exitAt,homeAt,nextAction;
+    private static UUID portalId;
+    private static final List<Map<String,Object>> followup=new ArrayList<>();
+    private static void partyAim(ServerPlayer p,net.minecraft.world.phys.Vec3 aim){
+        var direction=aim.subtract(p.getEyePosition());
+        p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot(
+                (float)Math.toDegrees(Math.atan2(-direction.x,direction.z)),
+                (float)-Math.toDegrees(Math.atan2(direction.y,direction.horizontalDistance())),p.onGround()));
+        require(p.getLookAngle().dot(direction.normalize())>.999,"Original server aim at visible target");
+    }
+    // Continue only after the unchanged first-contact gate. The extra phase
+    // has its own budget and cannot rescue late, refused or missed openings.
+    private static boolean partyHome(ServerPlayer p){
+        require(portalId!=null&&exitAt>contactAt&&age>exitAt&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()
+                &&p.getUUID().equals(report.get("owner"))&&JudgmentAwakening.awakened(p),
+                "Original living owner returns only via the observed completed dungeon portal");
+        if(homeAt==0)report.put("home_tick",homeAt=age);
+        if(p.isChangingDimension()||age-homeAt<40)return false;
+        var profile=com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID());
+        var history=PowerPolicyServer.judgmentHistory(p);
+        report.put("career_raids",profile.raids());
+        report.put("released",finderEmpty(p));
+        require(profile.raids()==1&&finderEmpty(p)
+                &&!p.getPersistentData().contains("slr_dungeon_instance")
+                &&history.getCompound("gates").equals(walk.history().getCompound("gates")),
+                "Native clear counted once with no retained reservations or difficult Gate credit for regular E");
+        report.put("returned_owner",p.getUUID());
+        report.put("returned_mana",HunterMana.current(p));
+        return true;
+    }
+    private static void defendParty(ServerPlayer p,net.minecraft.world.entity.Mob mob,boolean clear){
+        if(age<nextAction||age-contactAt<24||mob.invulnerableTime>0)return;
+        for(String name:List.of("bone_barrage","gaster_blaster")){
+            if((!clear&&name.equals("gaster_blaster"))||AbilityCooldowns.remainingTicks(p,"huntersgates",name)>0)continue;
+            var skill=PowerCatalog.get().abilities().get(name);
+            require(skill!=null&&HunterSkills.hasLearned(p,skill.name())&&p.getMainHandItem().isEmpty()
+                    &&p.getOffhandItem().isEmpty()&&followup.size()<256,"Bounded learned unarmed combat");
+            partyAim(p,mob.getBoundingBox().getCenter());
+            List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
+            double before=HunterMana.current(p);
+            var sub=NativeCastCommits.observe(p,60,receipts::add).orElseThrow();
+            try{HunterAbilityRegistry.cast(p,skill.name());}finally{sub.close();}
+            double after=HunterMana.current(p);
+            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",name);
+            Map<String,Object> row=new LinkedHashMap<>();
+            row.put("age",age);row.put("before",before);row.put("after",after);row.put("cooldown",cooldown);
+            row.put("root",name);row.put("target",mob.getUUID());
+            followup.add(row);
+            if(receipts.isEmpty()){
+                require(before==after&&cooldown==0,"Refused follow-up has no cost or cooldown");
+            }else{
+                var event=receipts.getFirst();
+                require(receipts.size()==1&&event.ability()==skill&&event.actorId().equals(p.getUUID())
+                        &&event.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!event.borrowed()
+                        &&event.paidAmount()>0&&before-after==event.paidAmount()&&cooldown>0,"Original paid follow-up");
+                row.put("event",event.eventId());row.put("paid",event.paidAmount());
+            }
+            nextAction=age+24;
+            return;
+        }
+    }
     private static final ArrayDeque<Walking.Point> advance=new ArrayDeque<>();
     private static final Map<UUID,net.minecraft.world.entity.Mob> originals=new LinkedHashMap<>();
 
     private static boolean deployedContact(ServerPlayer p){
         var world=p.serverLevel();
+        if(contactAt!=0&&world==p.server.overworld())return partyHome(p);
         var id=(UUID)report.get("entered_instance");
         var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(world).getInstance(id).orElseThrow();
         require(p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&world.dimension().equals(instance.dimension())
-                &&instance.participants().contains(p.getUUID())&&!instance.completed()
+                &&instance.participants().contains(p.getUUID())&&(!instance.completed()||contactAt!=0)
                 &&id.toString().equals(p.getPersistentData().getString("slr_dungeon_instance"))
                 &&walk.gate().getUUID().equals(p.getPersistentData().getUUID("hs_active_gate")),
                 "Original live party inside its registered encounter");
         report.put("location",p.position().toString());
         report.put("party_steps",steps);
-        if(shotAt!=0){
+        if(shotAt!=0&&contactAt==0){
             require(age-shotAt<=60&&casts.size()==1,"One timely native commitment against a tracked encounter");
             if(contacts.isEmpty())return false;
             var hit=contacts.getFirst();
@@ -622,7 +684,12 @@ public final class JudgmentRegistrationServer {
             report.put("loss",hit.actualHealthAndAbsorptionLost());
             report.put("hit_delay",age-shotAt);
             watch.close();damageWatch.close();
-            return true;
+            if(!RETURN_CHECK)return true;
+            require(age<=600&&age>=shotAt,"Timely first paid contact");
+            report.put("contact_age",contactAt=age);
+            report.put("followup",followup);
+            advance.clear();
+            return false;
         }
         // Dimension travel retires the original family session. Do not attach
         // damage observations or spend the first attack against a pending owner.
@@ -634,7 +701,8 @@ public final class JudgmentRegistrationServer {
             report.put("pending_eligible",eligible);
             report.put("pending_session_ready",ready);
             report.put("pending_travel",p.isChangingDimension());
-            require(casts.isEmpty()&&watch==null&&damageWatch==null,"No contact while reacquiring native custody");
+            if(contactAt==0)require(casts.isEmpty()&&watch==null&&damageWatch==null,"No contact while reacquiring native custody");
+            else require(exitAt>0,"Do not continue fighting after losing the active owner");
             return false;
         }
         report.putIfAbsent("dungeon_ready_tick",age);
@@ -657,7 +725,7 @@ public final class JudgmentRegistrationServer {
                         "Original Gate instance, encounter and marker");
                 if(p.canAttack(mob)&&!p.isAlliedTo(mob))originals.put(key,mob);
             }
-            if(e.activated()||e.boss())continue;
+            if(e.activated()||(contactAt==0?e.boss():e.completed()))continue;
             for(var m:e.markers())for(int i=0;i<instance.rooms().size();i++){
                 if(!instance.rooms().get(i).bounds().contains(m.position()))continue;
                 var area=e.triggerBounds().map(NativeSharedMonarchGodContinuation::bounds).orElse(regions.get(i).bounds());
@@ -674,8 +742,52 @@ public final class JudgmentRegistrationServer {
         var foe=originals.values().stream().filter(m->!m.isInvisible()&&p.distanceToSqr(m)<=engagement*engagement&&p.hasLineOfSight(m))
                 .filter(m->Walking.standardLane(here,point(m.getEyePosition()),laneTerrain))
                 .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
-        net.minecraft.world.entity.Mob pursuit=null;
-        if(foe==null&&room<0){
+        net.minecraft.world.entity.Entity pursuit=null;
+        boolean exiting=instance.completed();
+        if(contactAt!=0){
+            report.put("field_hp",p.getHealth());
+            if(age%100==0)System.out.println("HG_PARTY_FIELD age="+age+" hp="+p.getHealth()+" pos="+p.position()
+                    +" live="+originals.size()+" done="+instance.encounters().stream().filter(e->e.completed()).count()
+                    +" steps="+steps+" attempts="+followup.size()+" complete="+exiting+" room="+room);
+            if(exiting){
+                report.putIfAbsent("completed_tick",age);
+                if(exitAt!=0)return false;
+                var exits=world.getEntitiesOfClass(net.solocraft.entity.Portal12Entity.class,
+                        p.getBoundingBox().inflate(64),e->e.isAlive()&&!e.isRemoved());
+                require(exits.size()<=1,"Only the original exit may be used");
+                if(exits.isEmpty())return false;
+                var portal=exits.getFirst();
+                if(portalId==null){portalId=portal.getUUID();advance.clear();}
+                require(portalId.equals(portal.getUUID()),"Track the same exit");
+                if(p.canInteractWithEntity(portal,0)&&p.hasLineOfSight(portal)){
+                    partyAim(p,portal.getEyePosition());
+                    report.put("exit_tick",exitAt=age);report.put("portal",portalId);
+                    portal.mobInteract(p,net.minecraft.world.InteractionHand.MAIN_HAND);
+                    return false;
+                }
+                pursuit=portal;room=Walking.pursuitRegion(regions,here,point(portal.position()));
+            }else{
+                var near=originals.values().stream().filter(m->!m.isInvisible()&&p.distanceToSqr(m)<=100&&p.hasLineOfSight(m))
+                        .sorted(Comparator.comparingDouble(m->p.distanceToSqr(m))).limit(17).toList();
+                if(!near.isEmpty()){
+                    var target=near.getFirst();
+                    defendParty(p,target,Walking.standardLane(here,point(target.getEyePosition()),laneTerrain));
+                    if(p.distanceToSqr(target)<36&&PowerCombat.hasLoadedBlockSupport(world,p)){
+                        double lift=Math.min(.6,Math.max(0,p.maxUpStep()));
+                        var dest=near.size()==1?Walking.withdraw(here,point(target.position()),List.of(point(target.position())),
+                                box(p.getBoundingBox().move(p.position().scale(-1))),lift,laneTerrain,
+                                at->regions.stream().anyMatch(r->r.bounds().contains(at))):Walking.spaceGroup(here,point(target.position()),near.stream().map(m->point(m.position())).toList(),
+                                box(p.getBoundingBox().move(p.position().scale(-1))),lift,laneTerrain,
+                                at->regions.stream().anyMatch(r->r.bounds().contains(at)));
+                        if(dest!=null){advance.clear();partyStep(p,dest,lift);}
+                    }
+                    return false;
+                }
+                if(!originals.isEmpty())room=-1;
+            }
+            foe=null;
+        }
+        if(!exiting&&foe==null&&room<0){
             for(var mob:originals.values().stream().sorted(Comparator.comparingDouble(m->p.distanceToSqr(m))).limit(32).toList()){
                 int index=Walking.pursuitRegion(regions,here,point(mob.position()));
                 if(index>=0){pursuit=mob;room=index;break;}
@@ -732,7 +844,10 @@ public final class JudgmentRegistrationServer {
             int[] inspected={0};
             var plan=Walking.search(here,4096,48,at->Walking.neighbors(at,shape,step,terrain,
                     pos->current.contains(pos)||next.contains(pos)),
-                    approach?at->vector(at).distanceToSqr(target.position())<=engagement*engagement
+                    approach&&exiting?at->Walking.inReach(at,p.getEyeHeight(),box(target.getBoundingBox()),p.entityInteractionRange())
+                            &&PowerCombat.blockedEnd(world,p,vector(at).add(0,p.getEyeHeight(),0),target.getEyePosition())
+                                    .distanceToSqr(target.getEyePosition())<1e-8
+                    :approach?at->vector(at).distanceToSqr(target.position())<=engagement*engagement
                             &&PowerCombat.blockedEnd(world,p,vector(at).add(0,p.getEyeHeight(),0),target.getEyePosition())
                                     .distanceToSqr(target.getEyePosition())<1e-8
                             &&++inspected[0]<=96&&Walking.standardLane(at,point(target.getEyePosition()),laneTerrain):destination::contains,
@@ -745,13 +860,17 @@ public final class JudgmentRegistrationServer {
         var next=Walking.advance(here,advance.peekFirst(),.24,shape,step,terrain,
                 at->regions.stream().anyMatch(r->r.bounds().contains(at)));
         if(next==null){advance.clear();return false;}
+        partyStep(p,next,step);
+        return false;
+    }
+    private static void partyStep(ServerPlayer p,Walking.Point next,double step){
+        var world=p.serverLevel();
         var before=p.position();
         p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
                 next.x(),next.y(),next.z(),p.getYRot(),p.getXRot(),p.onGround()));
         require(Math.hypot(p.getX()-before.x,p.getZ()-before.z)<=.240001&&Math.abs(p.getY()-before.y)<=step+1e-6
                 &&PowerCombat.hasLoadedBlockSupport(world,p),"Supported native dungeon movement");
         if(before.distanceToSqr(p.position())<1e-10)advance.clear();else steps++;
-        return false;
     }
 
     private static Search walk;
@@ -1316,6 +1435,8 @@ public final class JudgmentRegistrationServer {
         else if(eliteStudy())require(age<=3400,"Bounded repeated paid strikes");
         else if(advancedStudy())require(age<=4800,"Six separate encounters with real recovery");
         else if(PHASE.equals("rotation"))require(age<=2400,"Three paid three-contact combinations");
+        else if(contactAt!=0)require(RETURN_CHECK&&PHASE.equals("party")&&contactAt<=600&&age-contactAt<=6000,
+                "Separate five minute dungeon continuation after timely paid contact");
         else if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
         else require(age<=600,"Bounded native evaluation or starter readiness timed out");
         boolean first=PHASE.equals("first");

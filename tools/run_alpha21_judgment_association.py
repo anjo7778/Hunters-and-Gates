@@ -216,6 +216,32 @@ def verify(dest, expected, run):
     print(dest, digest(dest / "evidence.json"))
 
 
+def verify_party_return(row):
+    """Additional phase only. A controlled Gate cannot certify natural progression."""
+    start = row["contact_age"]
+    require(0 < row["entry_tick"] < row["shot_tick"] <= start <= 600
+            and start < row["completed_tick"] <= row["exit_tick"] < row["home_tick"] <= row["age"]-40
+            and row["age"] <= start+6000 and row["returned_owner"] == row["owner"]
+            and row["released"] is True and row["career_raids"] == 1
+            and row["raid_clear_qualified"] is False, "Registered E clear and native return")
+    unique = {uuid.UUID(row[k]) for k in ("owner","entered_instance","reservation_gate","portal","commit","damage_event")}
+    require(len(unique)==6 and len(row["followup"])<=256, "Distinct portal, owner and original events")
+    tick = start
+    for action in row["followup"]:
+        require(tick+24 <= action["age"] < row["completed_tick"]
+                and action["root"] in ("bone_barrage","gaster_blaster")
+                and uuid.UUID(action["target"]) not in unique, "Original follow-up cadence")
+        tick = action["age"]
+        if "event" in action:
+            event = uuid.UUID(action["event"])
+            require(event not in unique and action["cooldown"]>0
+                    and action["before"]-action["after"]==action["paid"]>0, "Independent original payment")
+            unique.add(event)
+        else:
+            require("paid" not in action and action["cooldown"]==0
+                    and action["before"]==action["after"], "No free or partial follow-up")
+
+
 def practice_contacts(row, victims, prior_events):
     hits = row["practice"]
     require(type(hits) is list and len(hits) == 8, "eight practice hits")
@@ -863,13 +889,17 @@ def main():
                     and uuid.UUID(data["entered_instance"]) != uuid.UUID(data["reservation_gate"])
                     and data["raid_clear_qualified"] is False, "Physical party arrival after independent travel")
             if os.environ.get("HG_ALPHA21_PARTY_CONTACT") == "1":
-                require(0 < data["entry_tick"] < data["shot_tick"] <= data["age"] <= 600
-                        and 0 <= data["age"] - data["shot_tick"] == data["hit_delay"] <= 60
+                extended = os.environ.get("HG_ALPHA21_PARTY_RETURN") == "1"
+                contact_age = data["contact_age"] if extended else data["age"]
+                require(0 < data["entry_tick"] < data["shot_tick"] <= contact_age <= 600
+                        and 0 <= contact_age - data["shot_tick"] == data["hit_delay"] <= 60
                         and data["loss"] > 0 and data["paid"] > 0
                         and data["target"] in data["originals"] and data["aimed"] in data["originals"]
                         and not set(data["originals"]).intersection([owner,*actors,*actors.values()])
                         and uuid.UUID(data["commit"]) != uuid.UUID(data["damage_event"]),
                         "Independent native encounter contact by the paid original actor")
+                if extended:
+                    verify_party_return(data)
         elif phase in ("elite","elite-reopen"):
             verify_elite(dest,expected,run,phase)
         elif phase == "practice":

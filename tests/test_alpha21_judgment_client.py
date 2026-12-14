@@ -18,6 +18,23 @@ def fresh():
 
 
 class ClientReceipts(unittest.TestCase):
+    def test_party_return_keeps_contact_deadline_and_distinct_payments(self):
+        row = {k:fresh() for k in ("owner","entered_instance","reservation_gate","portal","commit","damage_event")}
+        action = dict(age=252, root="bone_barrage", target=fresh(), event=fresh(), paid=57, before=100, after=43, cooldown=100)
+        refusal = dict(age=280, root="gaster_blaster", target=fresh(), before=50, after=50, cooldown=0)
+        row.update(entry_tick=120, shot_tick=220, contact_age=228, completed_tick=700, exit_tick=771, home_tick=772,
+                   age=812, returned_owner=row["owner"], released=True, career_raids=1, raid_clear_qualified=False,
+                   followup=[action,refusal])
+        association.verify_party_return(row)
+        for change in [dict(contact_age=601,followup=[]),dict(age=6229),dict(shot_tick=120),dict(exit_tick=699),
+                       dict(home_tick=771),dict(age=811),dict(released=False),dict(career_raids=2),
+                       dict(raid_clear_qualified=True),dict(returned_owner=fresh()),dict(portal=row["entered_instance"]),
+                       dict(followup=[action,dict(action,age=290)]),dict(followup=[dict(action,age=251)]),
+                       dict(followup=[dict(action,after=42)]),dict(followup=[dict(refusal,cooldown=1)]),
+                       dict(followup=[dict(action,event=row["commit"])]),dict(followup=[dict(refusal,after=40)])]:
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                association.verify_party_return(row|change)
+
     def test_software_render_affinity_cap(self):
         for cpus, expected in ((1, 1), (2, 1), (3, 2), (4, 3), (16, 3)):
             self.assertEqual(client.software_render_workers(cpus), expected)

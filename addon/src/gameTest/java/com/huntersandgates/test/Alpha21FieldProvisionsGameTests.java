@@ -60,6 +60,12 @@ public final class Alpha21FieldProvisionsGameTests {
         int[] first={-1},gains={0,0};
         float[] last={0},after={0};
         h.onEachTick(()->{
+            // Service the actual connected transport between observations.
+            // The prior run filled all 128 snapshot slots with older packets.
+            // Never drain inside inspect or replay a command or Roll request.
+            h.assertTrue(f.ownsNativeConnectionTicking(),"Live native connection during recovery");
+            f.acknowledgeNativeKeepAlives();
+            f.acknowledgeNativeTeleports();
             int age=p.server.getTickCount()-start;
             float value=patch.getStamina();
             h.assertTrue(age<600&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()

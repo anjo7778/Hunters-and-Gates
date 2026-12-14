@@ -277,7 +277,8 @@ final class MonarchAuthorityRewards {
                 if(stage==Kind.PARTIAL){
                     if(!seen.add(row.registration()))return false;
                 }else{
-                    var earlier=independentRecord(owner,parts[0],Kind.PARTIAL,markers.getCompound(key(parts[0],Kind.PARTIAL)));
+                    var previousStage=stage==Kind.DIVINE?Kind.COMPLETE:Kind.PARTIAL;
+                    var earlier=independentRecord(owner,parts[0],previousStage,markers.getCompound(key(parts[0],previousStage)));
                     if(earlier==null||!row.contains(earlier))return false;
                 }
                 continue;

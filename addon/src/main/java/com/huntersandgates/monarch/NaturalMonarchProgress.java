@@ -55,7 +55,9 @@ public final class NaturalMonarchProgress {
         lines.add(path.name()+" · "+progress.earned()+" mastery · "+family.replace('_',' '));
         PowerMasteryCatalog.entries(family).stream().filter(entry->!progress.completed().contains(entry.challenge().id()))
                 .findFirst().ifPresent(entry->lines.add(entry.name()+" · "+entry.objective()));
-        lines.add(row.objective(completedCore(progress,chain)&&PowerProgression.effective(p,family)==PowerMastery.TRANSCENDENT));
+        boolean core=completedCore(progress,chain)&&PowerProgression.effective(p,family)==PowerMastery.TRANSCENDENT;
+        lines.add(row.objective(core));
+        if(core&&row.covers(MonarchAuthorityJourney.Kind.COMPLETE))lines.add(row.divineObjective());
         lines.add("Clear B-rank or higher Gates or any Red Gate. Defeat hostile enemies with paid abilities. Elite foes have at least 100 maximum HP and apex foes have at least 500.");
         return List.copyOf(lines);
     }
@@ -68,6 +70,11 @@ public final class NaturalMonarchProgress {
             stages.add(challenge.unlocks());
         }
         return stages.size()==PowerMastery.values().length;
+    }
+    /** A fresh read, not a claim or a grant. Recheck the live actor and the
+     * same registration on every use, including callbacks during native hits. */
+    public static Optional<UUID> divineRegistration(ServerPlayer p){
+        return qualified(p).filter(MonarchEncounters::divine).map(MonarchEncounters::registration);
     }
     static Optional<MonarchEncounters> qualified(ServerPlayer p){
         var path=holder(p);if(path==null)return Optional.empty();

@@ -53,6 +53,80 @@ class MonarchEncountersTest {
             assertFalse(MonarchAuthorityRewards.valid(markers,id(1)));
         }
     }
+    private static MonarchEncounters encounters(String name,int gates,int elites,int apex){
+        var path=start(name);
+        for(int i=0;i<gates;i++)path=path.record(MonarchEncounters.Event.GATE,id(10+i));
+        for(int i=0;i<elites;i++)path=path.record(MonarchEncounters.Event.ELITE,id(100+i));
+        for(int i=0;i<apex;i++)path=path.record(MonarchEncounters.Event.APEX,id(200+i));
+        return path;
+    }
+    @Test void commonDivineNeedsAllThreeLaterThresholds(){
+        for(String name:MonarchAuthorityRules.IDENTITIES){
+            assertFalse(encounters(name,17,18,6).covers(Kind.DIVINE));
+            assertFalse(encounters(name,18,19,5).covers(Kind.DIVINE));
+            assertFalse(encounters(name,18,17,6).covers(Kind.DIVINE));
+            var exact=encounters(name,18,18,6);
+            assertTrue(exact.covers(Kind.DIVINE),name);
+            assertTrue(exact.stage(false).isEmpty());
+            assertTrue(encounters(name,18,0,24).covers(Kind.DIVINE));
+            assertEquals(exact,MonarchEncounters.load(exact.save()));
+            assertSame(exact,exact.record(MonarchEncounters.Event.GATE,id(50)));
+            assertSame(exact,exact.record(MonarchEncounters.Event.APEX,id(117)));
+            assertTrue(exact.contains(encounters(name,5,8,1)));
+        }
+    }
+    @Test void suffixCannotRedefineExistingRecordsOrSmuggleEvidence(){
+        var old=encounters("iron_body",5,8,8);
+        var original=old.save();
+        assertFalse(original.contains("continuation_v1"));
+        assertEquals(original,MonarchEncounters.load(original).save());
+        var extra=original.copy();extra.getCompound("gates").putUUID("5",id(90));
+        assertThrows(IllegalArgumentException.class,()->MonarchEncounters.load(extra));
+        var extended=encounters("iron_body",18,24,24);
+        assertEquals(extended,MonarchEncounters.load(extended.save()));
+        assertSame(extended,extended.record(MonarchEncounters.Event.APEX,id(301)));
+        assertSame(extended,extended.record(MonarchEncounters.Event.ELITE,id(302)));
+        for(String field:List.of("gates","elites","apex")){
+            var copy=extended.save();
+            var tail=copy.getCompound("continuation_v1").getCompound(field);
+            tail.putUUID("0",id(10));
+            assertThrows(IllegalArgumentException.class,()->MonarchEncounters.load(copy));
+            var shortHead=extended.save();
+            shortHead.getCompound(field).remove(field.equals("gates")?"4":"7");
+            assertThrows(IllegalArgumentException.class,()->MonarchEncounters.load(shortHead));
+            var over=extended.save();
+            var list=over.getCompound("continuation_v1").getCompound(field);
+            list.putUUID(""+list.size(),id(700));
+            assertThrows(IllegalArgumentException.class,()->MonarchEncounters.load(over));
+        }
+        var empty=original.copy();empty.put("continuation_v1",new CompoundTag());
+        assertThrows(IllegalArgumentException.class,()->MonarchEncounters.load(empty));
+    }
+    @Test void independentDivineFreezesAllPriorCredits(){
+        for(String name:MonarchAuthorityRules.IDENTITIES){
+            var markers=new CompoundTag();
+            markers.put(name+"/PARTIAL",MonarchAuthorityRewards.independentMarker(encounters(name,2,3,0),Kind.PARTIAL));
+            markers.put(name+"/COMPLETE",MonarchAuthorityRewards.independentMarker(encounters(name,5,8,1),Kind.COMPLETE));
+            assertTrue(MonarchAuthorityRewards.valid(markers,id(1)));
+            var divine=MonarchAuthorityRewards.independentMarker(encounters(name,18,18,6),Kind.DIVINE);
+            assertNotNull(divine);
+            assertEquals(29952,divine.getInt("xp"));
+            markers.put(name+"/DIVINE",divine);
+            assertTrue(MonarchAuthorityRewards.valid(markers,id(1)));
+            assertFalse(MonarchAuthorityRewards.valid(markers,id(2)));
+            var bad=markers.copy();bad.remove(name+"/COMPLETE");
+            assertFalse(MonarchAuthorityRewards.valid(bad,id(1)));
+            var reordered=markers.copy();
+            var prefix=reordered.getCompound(name+"/DIVINE").getCompound("events").getCompound("elites");
+            prefix.putUUID("3",id(104));prefix.putUUID("4",id(103));
+            assertFalse(MonarchAuthorityRewards.valid(reordered,id(1)));
+            var altered=markers.copy();altered.getCompound(name+"/DIVINE").putInt("xp",29953);
+            assertFalse(MonarchAuthorityRewards.valid(altered,id(1)));
+            var forged=divine.getCompound("events").getCompound("gates");
+            forged.putUUID("4",id(600));
+            assertFalse(MonarchAuthorityRewards.valid(markers,id(1)));
+        }
+    }
     @Test void directionsReflectRealEligibilityAndIncludeApexInTotal(){
         var row=start("void");
         for(int i=3;i<=7;i++)row=row.record(MonarchEncounters.Event.GATE,id(i));

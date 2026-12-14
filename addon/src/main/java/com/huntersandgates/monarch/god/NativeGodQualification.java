@@ -5,6 +5,7 @@ import com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification;
 import com.huntersandgates.families.sans.ranged.JudgmentDevelopment;
 import com.huntersandgates.families.sans.ranged.RangedDevelopmentLimits;
 import com.huntersandgates.monarch.MonarchEndgameQualification;
+import com.huntersandgates.monarch.NaturalMonarchProgress;
 import com.huntersandgates.policy.JudgmentAscension;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.release.Alpha1Profile;
@@ -13,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** Read-only donor compatibility, never native Shadow identity or an award.
  * A world history, copied player tag, legacy Complete stage or level alone
- * cannot stand in for the original returned Divine chain. */
+ * cannot stand in for live natural evidence or an original returned Divine chain. */
 public final class NativeGodQualification {
     private NativeGodQualification() {}
 
@@ -22,12 +23,18 @@ public final class NativeGodQualification {
         private final JudgmentAscension original;
         private final JudgmentDevelopment.Qualification natural;
         private final MonarchEndgameQualification.EarnedGod shared;
-        private Earned(ServerPlayer owner,JudgmentAscension original) { this.owner=owner;this.original=original;shared=null;natural=null; }
-        private Earned(ServerPlayer owner,MonarchEndgameQualification.EarnedGod shared) { this.owner=owner;this.shared=shared;original=null;natural=null; }
+        private final java.util.UUID registration;
+        private Earned(ServerPlayer owner,JudgmentAscension original) { this.owner=owner;this.original=original;shared=null;natural=null;registration=null; }
+        private Earned(ServerPlayer owner,MonarchEndgameQualification.EarnedGod shared) { this.owner=owner;this.shared=shared;original=null;natural=null;registration=null; }
         private Earned(ServerPlayer owner,JudgmentDevelopment.Qualification natural) {
-            this.owner=owner;this.natural=natural;original=null;shared=null;
+            this.owner=owner;this.natural=natural;original=null;shared=null;registration=null;
+        }
+        private Earned(ServerPlayer owner,java.util.UUID registration) {
+            this.owner=owner;this.registration=registration;original=null;shared=null;natural=null;
         }
         boolean current() {
+            if(registration!=null)return physical(owner)
+                    &&NaturalMonarchProgress.divineRegistration(owner).filter(registration::equals).isPresent();
             if(natural!=null)return physical(owner)&&naturalDivine(owner).isPresent()&&natural.current(owner);
             return physical(owner)&&(shared!=null?shared.current(owner)
                     :RangedAscensionQualification.earned(owner).orElse(null)==RangedDevelopmentLimits.DIVINE
@@ -59,6 +66,8 @@ public final class NativeGodQualification {
         if(RangedAscensionQualification.earned(owner).orElse(null)==RangedDevelopmentLimits.DIVINE)
             return PowerPolicyServer.judgmentAscension(owner.server,owner.getUUID(),JudgmentAscension.Kind.DIVINE)
                     .filter(JudgmentAscension::returnedVictory).map(record->new Earned(owner,record)).filter(Earned::current);
+        var independent=NaturalMonarchProgress.divineRegistration(owner);
+        if(independent.isPresent())return Optional.of(new Earned(owner,independent.get()));
         // The shared facade exposes only its private, original returned
         // Divine chain. Incomplete/unimplemented routes simply stay absent.
         return MonarchEndgameQualification.earnedGod(owner).map(record->new Earned(owner,record)).filter(Earned::current);

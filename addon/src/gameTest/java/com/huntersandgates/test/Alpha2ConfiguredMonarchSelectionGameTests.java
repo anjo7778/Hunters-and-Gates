@@ -295,6 +295,12 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }finally{mob.discard();}
     }
 
+    private static void noDivineCredit(GameTestHelper helper,net.minecraft.server.level.ServerPlayer p,String id){
+        helper.assertTrue(com.huntersandgates.monarch.NaturalMonarchProgress.divineRegistration(p).isEmpty()
+                        &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p)
+                        &&com.huntersandgates.monarch.MonarchEndgameQualification.earnedAuthority(p).isEmpty(),
+                "Independent "+id+" must not gain Dominion counterplay or Authority from a claim, one elite, death or login");
+    }
     private static void independent(GameTestHelper helper,String id,Vessel vessel,String key){
         var server=helper.getLevel().getServer();
         var ledger=VesselClaimSavedData.get(server.overworld());
@@ -350,6 +356,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                         &&state.Player&&state.Level==level&&state.Xp==xp&&state.golds==gold&&state.SkillPoints==points
                         &&HunterMana.current(p)==mana&&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
                         "No Job completion, second attempt, progression replacement or payment for "+id);
+                noDivineCredit(helper,p,id);
                 independentSkills(helper,p,id);
                 helper.assertTrue(state.Plist.startsWith("."),"Canonical native list before first logout");
                 var learnedOnChoice=state.Plist;
@@ -360,6 +367,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                 try(var second=TestHunters.reopenIdentity(helper,p.getGameProfile())){
                     second.observeNativePresences();
                     var live=second.player;var saved=second.state();
+                    noDivineCredit(helper,live,id);
                     independentSkills(helper,live,id);
                     helper.assertTrue(learnedOnChoice.equals(saved.Plist),"Identical native skills across disk login");
                     helper.assertTrue(live!=p&&uuid.equals(live.getUUID())&&VesselRegistry.of(live).orElse(null)==vessel
@@ -383,6 +391,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&!JobChangeQuestManager.isFinished(respawn)&&JobChangeQuestManager.advancementPoints(respawn)==0
                             &&claims.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&choose(respawn,id,true)==0,
                             "No synthetic Job, loss or duplicate after native death");
+                    noDivineCredit(helper,respawn,id);
                     independentSkills(helper,respawn,id,victim);
                     helper.assertTrue(earned.equals(HunterAdvancements.portfolio(respawn).orElseThrow().families()),
                             "All earned challenge records survive native death exactly "+id);
@@ -458,6 +467,7 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&com.huntersandgates.monarch.NaturalMonarchProgress.observing(live)
                             &&choose(live,id,true)==0&&proof.equals(PowerPolicyServer.encounters(live,id)),
                             "Encounter binding on native login and claim replay");
+                    noDivineCredit(h,live,id);
                     com.mojang.logging.LogUtils.getLogger().info(
                             "HG_ALPHA21_ELITE owner={} registration={} target={} cost={} hp=100 rejoin=true",
                             owner,proof.registration(),target,cost);

@@ -324,6 +324,14 @@ public final class TestHunters implements AutoCloseable {
     // A terminal test action. Never redirect a stale body's logout over a
     // subsequent same-profile login. Only the original listener can hand off.
     private ServerPlayer respawnedOwner;
+    /** Terminal handoff after real connected ticks. Leave the original listener
+     * in charge of the respawn request and clean up only its replacement. */
+    ServerPlayer respawnTickedForLogout(){
+        if(!ownsNativeConnectionTicking()||!player.isDeadOrDying()||player.isAlive())
+            throw new IllegalStateException("Expected an original ticking connection and a dead body");
+        releaseNativeConnectionTicking();
+        return respawnForLogout();
+    }
     ServerPlayer respawnForLogout(){
         var list=player.server.getPlayerList();
         var listener=player.connection;

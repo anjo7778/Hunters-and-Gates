@@ -28,16 +28,18 @@ public final class Alpha21FirstJobTickGameTests {
     @GameTestGenerator
     public static Collection<TestFunction> thresholds() {
         if (!Boolean.getBoolean(Alpha2ConfiguredMonarchAdmissionGameTests.PROPERTY)) return List.of();
-        return List.of(test(40), test(61));
+        String id = "alpha21_first_job_death";
+        return List.of(test(40), test(61), new TestFunction(id, "huntersgates:" + id,
+                "huntersgates:formation_arena", 1500, 4, true, h -> run(h, 40, true)));
     }
 
     private static TestFunction test(int threshold) {
         String batch = "alpha21_first_job_tick_" + threshold;
         return new TestFunction(batch, "huntersgates:" + batch, "huntersgates:formation_arena", 350, 4,
-                true, h -> run(h, threshold));
+                true, h -> run(h, threshold, false));
     }
 
-    private static void run(GameTestHelper h, int threshold) {
+    private static void run(GameTestHelper h, int threshold, boolean encounter) {
         var level = h.getLevel();
         var server = level.getServer();
         h.assertTrue(Alpha1Profile.monarchsDevelopment() && Alpha1Profile.newMonarchsWorld()
@@ -47,6 +49,10 @@ public final class Alpha21FirstJobTickGameTests {
         var fixture = TestHunters.unawakened(h);
         class Owner implements GameTestListener {
             boolean closed;
+            UUID attempt;
+            int entered;
+            final java.util.Set<net.minecraft.world.entity.Mob> observed =
+                    java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
             UUID failed;
             long failedAt;
             int samples;
@@ -86,6 +92,55 @@ public final class Alpha21FirstJobTickGameTests {
             fixture.acknowledgeNativeTeleports();
             fixture.acknowledgeNativeKeepAlives();
             int ticks = p.tickCount - start;
+            if (encounter && owner.attempt != null) {
+                h.assertTrue(fixture.ownsNativeConnectionTicking() && server.getPlayerList().getPlayer(p.getUUID()) == p,
+                        "Original connected Hunter during the native dungeon attempt");
+                if (p.isAlive()) {
+                    h.assertTrue(owner.attempt.equals(JobChangeQuestManager.activeAttemptId(p))
+                            && !JobChangeQuestManager.isSelectionPending(p) && !JobChangeQuestManager.isFinished(p),
+                            "Surviving failed-attempt control cannot earn a Job");
+                    if ((ticks-owner.entered)%5 == 1) {
+                        var nearby = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                                p.getBoundingBox().inflate(48), m -> m.isAlive() && !m.isNoAi()
+                                        && JobChangeQuestManager.matchesActiveAttempt(p, m));
+                        owner.observed.addAll(nearby);
+                        h.assertTrue(owner.observed.size() <= 128, "Bounded original attempt bodies");
+                    }
+                    if ((ticks-owner.entered)%200 == 0)
+                        System.out.println("HG_JOB_EXPOSURE ticks=" + (ticks-owner.entered) + " bodies="
+                                + owner.observed.size() + " hp=" + p.getHealth() + " world=" + p.level().dimension().location());
+                    return;
+                }
+                var lethal = p.getLastDamageSource();
+                var attacker = lethal == null ? null : lethal.getEntity();
+                var remaining = JobChangeQuestManager.retryDelayTicks(p);
+                h.assertTrue(attacker != null && owner.observed.contains(attacker) && p.isDeadOrDying()
+                        && remaining > 0 && remaining <= 200 && JobChangeQuestManager.activeAttemptId(p) == null
+                        && !JobChangeQuestManager.isAttemptActive(server, owner.attempt),
+                        "Death must come from a previously seen original attempt mob and revoke the attempt. Source="
+                                + lethal + " bodies=" + owner.observed.size() + " retry=" + remaining);
+                var replacement = fixture.respawnTickedForLogout();
+                var restored = replacement.getCapability(
+                        net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+                h.assertTrue(replacement != p && replacement.isAlive() && replacement.getUUID().equals(p.getUUID())
+                        && replacement.serverLevel() == server.overworld() && replacement.gameMode.getGameModeForPlayer()==GameType.SURVIVAL
+                        && restored.Player && restored.Level == threshold && restored.Xp == .25 && restored.SkillPoints == 10
+                        && role.equals(HunterClassAccess.role(replacement)) && restored.JOB == 0 && restored.jobadvpoint == 0
+                        && VesselRegistry.of(replacement).isEmpty() && !JobChangeQuestManager.isFinished(replacement)
+                        && !JobChangeQuestManager.isSelectionPending(replacement) && JobChangeQuestManager.isUnlocked(replacement)
+                        && JobChangeQuestManager.activeAttemptId(replacement) == null
+                        && JobChangeQuestManager.retryDelayTicks(replacement) == remaining
+                        && !JobChangeQuestManager.startDungeonRun(replacement)
+                        && JobChangeQuestManager.activeAttemptId(replacement) == null,
+                        "Same native bank and retry after ordinary respawn. Level=" + restored.Level + " XP=" + restored.Xp
+                                + " points=" + restored.SkillPoints + " retry=" + JobChangeQuestManager.retryDelayTicks(replacement));
+                System.out.println("HG_JOB_DEATH owner=" + replacement.getUUID() + " attempt=" + owner.attempt
+                        + " attacker=" + attacker.getUUID() + " bodies=" + owner.observed.size()
+                        + " elapsed=" + (ticks-owner.entered) + " retry=" + remaining);
+                owner.close();
+                h.succeed();
+                return;
+            }
             h.assertTrue(fixture.ownsNativeConnectionTicking() && p.isAlive() && server.getPlayerList().getPlayer(p.getUUID()) == p
                     && fixture.state() == state && state.Player && !HunterMana.isFree(p) && rule.get() == threshold
                     && role.equals(HunterClassAccess.role(p)) && VesselRegistry.of(p).isEmpty()
@@ -97,6 +152,17 @@ public final class Alpha21FirstJobTickGameTests {
                         && JobChangeQuestManager.isUnlocked(p) && JobChangeQuestManager.isVisible(p),
                         "Automatic threshold=" + threshold + " ticks=" + ticks + " level=" + state.Level + " xp=" + state.Xp
                                 + " points=" + state.SkillPoints + " quest=" + state.unlocked_quests);
+                if (encounter) {
+                    // Passive exposure only. No target assignment, artificial damage,
+                    // inventory, destination, AI or player-stat changes after entry.
+                    h.assertTrue(net.solocraft.procedures.JobChangeQuestEntryProcedure.execute(level,p),
+                            "Enter with the same original procedure as the quest UI");
+                    owner.attempt = JobChangeQuestManager.activeAttemptId(p);
+                    owner.entered = ticks;
+                    h.assertTrue(owner.attempt != null && JobChangeQuestManager.isAttemptActive(server,owner.attempt)
+                            && JobChangeQuestManager.isDungeonActive(p), "Native attempt and active dungeon");
+                    return;
+                }
                 h.assertTrue(JobChangeQuestManager.startDungeonRun(p), "Eligible original first attempt");
                 owner.failed = JobChangeQuestManager.activeAttemptId(p);
                 owner.failedAt = level.getGameTime();

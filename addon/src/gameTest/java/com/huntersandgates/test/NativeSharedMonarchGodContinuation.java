@@ -261,6 +261,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             row.put("approach_swings",approachSwings);
             row.put("approach_hits",approachHits);
             row.put("lateral_steps",lateralSteps);
+            // First incoming contact is real. Do not look up invisible actors,
+            // read an attack plan, extend the window on pulses or dodge in the callback.
+            if(phase==2&&"1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))
+                    &&event.getNewDamage()>0&&p.isAlive()&&p.serverLevel()==dungeon
+                    &&attacker instanceof net.minecraft.world.entity.Mob sourceMob
+                    &&sourceMob.level()==dungeon&&sourceMob.isAlive()&&sourceMob==source.getDirectEntity()
+                    &&dungeon.getEntity(sourceMob.getUUID())==sourceMob&&p.canAttack(sourceMob)
+                    &&!p.isAlliedTo(sourceMob)&&PowerCombat.hasLoadedLineOfSight(p,sourceMob)
+                    &&(observedBurst==null||age-observedBurst.start()>=40)){
+                var cue=Walking.Burst.observe(age,point(p.position()),point(sourceMob.position()));
+                if(cue!=null){observedBurst=cue;burstStarts++;}
+            }
+            row.put("burst_starts",burstStarts);row.put("burst_steps",burstSteps);
             row.put("original_damage",event.getOriginalDamage());
             row.put("pre_hit_snapshot",lastApproach);
         }
@@ -509,6 +522,8 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     }
     private final List<Map<String,Object>> approachInputs=new ArrayList<>();
     private int approachSwings,approachHits,lateralSteps;
+    private Walking.Burst observedBurst;
+    private int burstSteps,burstStarts;
     private Map<String,Object> lastApproach;
     // The first field comparison walked into a visible First Draft at age 155.
     // Hold the current cell against approaching guards rather than walking
@@ -516,12 +531,34 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private boolean defendApproach(){
         net.minecraft.world.entity.Mob threat=null;
         double nearest=18*18;
+        var close=new ArrayList<Walking.Point>();
         for(var mob:dungeon.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(18))){
             if(!mob.isAlive()||mob.isRemoved()||mob.isNoAi()||mob.noPhysics||mob.getTarget()!=p
                     ||BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).equals(BOSS)
-                    ||!p.canAttack(mob)||p.isAlliedTo(mob)||p.distanceToSqr(mob)>nearest
+                    ||!p.canAttack(mob)||p.isAlliedTo(mob)||p.distanceToSqr(mob)>18*18
                     ||!PowerCombat.hasLoadedLineOfSight(p,mob))continue;
-            threat=mob;nearest=p.distanceToSqr(mob);
+            double distance=p.distanceToSqr(mob);
+            if(distance<=64&&close.size()<=16)close.add(point(mob.position()));
+            if(distance<=nearest){threat=mob;nearest=distance;}
+        }
+        if(observedBurst!=null&&observedBurst.active(age)&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
+            var start=point(p.position());
+            double step=Math.min(.6,Math.max(0,p.maxUpStep()));
+            var next=observedBurst.escape(age,start,close,box(p.getBoundingBox().move(p.position().scale(-1))),
+                    step,walkingTerrain(dungeon,p),at->walkingRegions.stream().anyMatch(r->r.bounds().contains(at)));
+            if(next!=null){
+                lastApproach=Map.of("tick",p.server.getTickCount(),"target","evading","armor",p.getArmorValue(),
+                        "health",p.getHealth(),"max_health",p.getMaxHealth(),
+                        "active",List.copyOf(PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
+                                PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF)));
+                route.clear();walkingStatus="observed_burst_evasion";
+                moveSupported(next,step);
+                if(p.position().distanceToSqr(vector(start))>1e-10)burstSteps++;
+                if(age-observedBurst.start()==1||age%10==0)
+                    System.out.println("HG_FIELD_EVADE age="+age+" starts="+burstStarts+" steps="+burstSteps
+                            +" displacement="+observedBurst.origin().horizontalDistance(point(p.position())));
+                return true;
+            }
         }
         if(threat==null)return false;
         if(witnessed.add(threat.getUUID())){
@@ -830,6 +867,35 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             if(next!=null&&Math.abs(next.y-from.y)<=step+EPS)return next;
             if(amount<=SAMPLE)return null;
             return advance(from,goal,SAMPLE,body,step,terrain,allowed);
+        }
+        // In 49197195090 five contacts ten ticks apart landed at almost
+        // the same coordinates. Sidestep relative to the last visible hit
+        // from outside melee range, respecting every nearer visible body.
+        record Burst(int start,Point origin,double dx,double dz){
+            static Burst observe(int age,Point at,Point source){
+                double d=at.horizontalDistance(source);
+                if(age<0||!at.finite()||!source.finite()||!(d>8&&d<=24))return null;
+                return new Burst(age,at,(at.x-source.x)/d,(at.z-source.z)/d);
+            }
+            boolean active(int age){return age>start&&age-start<=30;}
+            Point escape(int age,Point at,List<Point> close,Box body,double step,Terrain terrain,Predicate<Point> allowed){
+                if(!active(age)||!at.finite()||close.size()>16||!allowed.test(at)||at.horizontalDistance(origin)>=6)return null;
+                Point best=null;double bestScore=0;
+                for(int side:new int[]{1,-1})for(double back:new double[]{0,.7}){
+                    var goal=new Point(at.x+back*dx-side*dz,at.y,at.z+back*dz+side*dx);
+                    var next=advance(at,goal,.24,body,step,terrain,allowed);
+                    if(next==null||next.horizontalDistance(origin)<=at.horizontalDistance(origin)+EPS)continue;
+                    double score=next.horizontalDistance(origin);
+                    for(var guard:close){
+                        if(!guard.finite())return null;
+                        double gap=next.horizontalDistance(guard),old=at.horizontalDistance(guard);
+                        if(gap+EPS<Math.min(4,old)){score=-1;break;}
+                        score+=Math.min(5,gap)-Math.min(5,old);
+                    }
+                    if(score>bestScore){best=next;bestScore=score;}
+                }
+                return best;
+            }
         }
         static Point flank(Point at,Point threat,Box body,double step,Terrain terrain,Predicate<Point> allowed){
             double distance=at.horizontalDistance(threat);

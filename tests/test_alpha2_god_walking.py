@@ -140,6 +140,30 @@ public final class GodWalkingProbe {
         need(traverse(start,end.x(),end.z(),BODY,1,world,ALL)==null,"Caller cannot introduce a larger step grant");
         need(advance(start,end,.25,BODY,.6,world,ALL)==null,"Caller cannot increase native horizontal input speed");
     }
+    static void burst(){
+        var origin=new Point(0,1,0);var enemy=new Point(16.4,1,0);var floor=new World().floor();
+        var cue=Burst.observe(10,origin,enemy);
+        need(cue!=null&&flank(origin,enemy,BODY,.6,floor,ALL)==null,"old tangent cannot address distant visible pulses");
+        need(Burst.observe(10,origin,new Point(8,1,0))==null&&Burst.observe(10,origin,new Point(25,1,0))==null,"bounded band");
+        var guard=new Point(0,1,-3);
+        var next=cue.escape(11,origin,List.of(guard),BODY,.6,floor,ALL);
+        need(next!=null&&next.z()>0&&next.horizontalDistance(guard)>3,"avoid nearby melee body");
+        need(cue.escape(11,origin,List.of(guard),BODY,.6,floor,q->q.z()<=0)==null,"do not strafe into nearer hostile");
+        need(cue.escape(11,origin,List.of(),BODY,.6,new World(),ALL)==null,"no support");
+        need(cue.escape(11,origin,List.of(),BODY,.6,floor,q->false)==null,"region denied");
+        need(cue.escape(10,origin,List.of(),BODY,.6,floor,ALL)==null&&cue.escape(41,origin,List.of(),BODY,.6,floor,ALL)==null,"no instant or stale action");
+        var at=origin;
+        for(int t=11;t<=40;t++){
+            var moved=cue.escape(t,at,List.of(),BODY,.6,floor,ALL);
+            if(moved==null)break;
+            need(moved.horizontalDistance(at)<=.240001&&moved.horizontalDistance(origin)>at.horizontalDistance(origin),"bounded outward movement");
+            at=moved;
+        }
+        need(at.horizontalDistance(origin)>=5.5&&at.horizontalDistance(origin)<=6.241,"escape a pulse footprint");
+        floor.liquids.add(new Box(-2,1,-2,2,2,-.31));
+        floor.entities.add(new Box(-2,1,.31,2,2,2));
+        need(cue.escape(12,origin,List.of(),BODY,.6,floor,ALL)==null,"recheck liquids and bodies");
+    }
     static void visibleFlank(){
         var a=new Point(0,1,0);var threat=new Point(3,1,0);var floor=new World().floor();
         var first=flank(a,threat,BODY,.6,floor,ALL);
@@ -200,7 +224,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -245,7 +269,7 @@ class GodWalkingJdkControls(unittest.TestCase):
             "source_sha256": hashlib.sha256(raw.encode()).hexdigest(),
             "planner_sha256": hashlib.sha256(planner.encode()).hexdigest(),
             "column_helper_sha256": hashlib.sha256(COLUMNS.read_bytes()).hexdigest(),
-            "declared_controls": 12,
+            "declared_controls": len(unittest.defaultTestLoader.getTestCaseNames(cls)),
         }, sort_keys=True))
 
     def control(self, name):
@@ -264,6 +288,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_full_block_wall_or_larger_movement_grant_is_rejected(self): self.control("too_high")
     def test_clear_endpoints_do_not_authorize_corner_or_ceiling_collision(self): self.control("swept_obstructions")
     def test_each_input_rechecks_current_entities_and_liquids(self): self.control("changed_terrain")
+    def test_visible_distant_burst_respects_crowds_and_floor(self): self.control("burst")
     def test_supported_flank_retains_input_and_floor_limits(self): self.control("flank")
     def test_finite_original_limits_and_immutable_path(self): self.control("bounds")
 

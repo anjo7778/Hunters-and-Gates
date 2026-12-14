@@ -1,0 +1,68 @@
+name: Alpha 2.1 Shadow presentation and disk rejoin
+on:
+  push:
+    branches: [ci/alpha21-shadow-capacity-20261214]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 69
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Check original Shadow selection, disk login and replay refusal
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          timeout --signal=TERM --kill-after=40s 36m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -Palpha1Runtime=true -Palpha2MonarchAdmissionTests=true '-PgameTestFilter=^huntersgates:(alpha2_shadow_original_first_job_preserved|alpha21_shadow_rejoin)$' :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGameTestServer 2>&1 | tee job-ticks.log
+          python -B -S - <<'PY'
+          from pathlib import Path
+          import uuid,xml.etree.ElementTree as ET, hashlib
+          d=Path('build/alpha2-monarch-admission-world')
+          rows=list(ET.parse(d/'gametest-results.xml').iter('testcase'))
+          assert len(rows)==2 and {r.get('name','').lower().split(':')[-1] for r in rows}=={'alpha2_shadow_original_first_job_preserved','alpha21_shadow_rejoin'},str([r.attrib for r in rows])
+          assert not any(t.tag in ('failure','error','skipped') for r in rows for t in r)
+          marker='HG_SHADOW_PRESENTATION_REJOIN '
+          receipt,=[dict(k.split('=',1) for k in s.split(marker)[1].split()) for s in Path('job-ticks.log').read_text(errors='replace').splitlines() if marker in s]
+          uid=uuid.UUID(receipt['owner'])
+          assert receipt['claims']=='1' and float(receipt['capacity'])==20 and float(receipt['usage'])==0
+          root=d/'world/playerdata'
+          assert hashlib.sha256((root/(str(uid)+'.dat_old')).read_bytes()).hexdigest()==receipt['sha256']
+          assert (root/(str(uid)+'.dat')).stat().st_size>0
+          print(receipt)
+          PY
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: job-ticks-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/job-*-save-*.txt
+            addon/job-ticks.log
+            addon/dedicated.log
+            addon/retry.log
+            addon/job-stopped/
+            addon/build/alpha2-association/*/*.json
+            addon/build/alpha2-association/*/logs/
+            addon/build/alpha2-association/*/crash-reports/
+            addon/build/alpha2-association/*/native-world/data/
+            addon/build/alpha2-association/*/native-world/playerdata/
+            addon/build/alpha2-monarch-admission-world/gametest-results.xml
+            addon/build/alpha2-monarch-admission-world/logs/
+            addon/build/alpha2-monarch-admission-world/crash-reports/
+            addon/build/alpha2-monarch-admission-world/world/data/
+            addon/build/alpha2-monarch-admission-world/world/playerdata/

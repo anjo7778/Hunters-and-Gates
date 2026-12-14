@@ -12,6 +12,40 @@ import net.solocraft.init.SololevelingModEntities;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class ManaPerceptionGameTests {
+    @GameTest(template="empty",batch="huntersgates_alpha21_mana_field",timeoutTicks=40)
+    public static void nearerInvisibleBodiesCannotMaskVisibleMana(GameTestHelper helper) {
+        try(var awakened=TestHunters.awakened(helper)){
+            var p=awakened.player;
+            var level=helper.getLevel();
+            var present=new java.util.ArrayList<net.minecraft.world.entity.LivingEntity>();
+            try {
+                var goblin=SololevelingModEntities.GOBLIN_CLUB.get().create(level);
+                goblin.setPos(p.getX()+3,p.getY(),p.getZ());
+                helper.assertTrue(level.addFreshEntity(goblin),"Native visible beast enters the level");
+                present.add(goblin);
+                for(int i=0;i<32;i++){
+                    var hidden=SololevelingModEntities.GOBLIN_CLUB.get().create(level);
+                    hidden.setPos(p.getX()-1-.3*(i%4),p.getY(),p.getZ()+.4*(i/4-3));
+                    hidden.setInvisible(true);
+                    helper.assertTrue(level.addFreshEntity(hidden),"Invisible control enters the level");
+                    present.add(hidden);
+                    helper.assertTrue(p.distanceToSqr(hidden)<p.distanceToSqr(goblin)
+                            &&ManaPerceptionService.inspect(p,hidden)==ManaPerceptionPolicy.Signal.NONE,
+                            "Each nearer living control is unreadable");
+                }
+                helper.assertTrue(ManaPerceptionService.inspect(p,goblin)==ManaPerceptionPolicy.Signal.MAGICAL_BEAST,
+                        "Actual visible Goblin remains readable alone");
+                var sensed=ManaPerceptionService.sense(p);
+                System.out.println("HG_FIELD_SENSE hidden=32 readable=1 message="+sensed.message());
+                helper.assertTrue(sensed.ok()&&sensed.message().contains("1 magical beast")
+                                &&!sensed.message().contains(goblin.getStringUUID()),
+                        "Only the original visible beast should register, observed "+sensed.message());
+                helper.assertTrue(!ManaPerceptionService.sense(p).ok(),"Native recovery still applies");
+            } finally {present.forEach(net.minecraft.world.entity.Entity::discard);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=40)
     public static void nativeAwakeningAndRealVisibleBeastGateLocalSensing(GameTestHelper helper) {
         try(var normal=TestHunters.unawakened(helper);var awakened=TestHunters.awakened(helper)) {

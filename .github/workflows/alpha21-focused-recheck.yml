@@ -1,0 +1,81 @@
+name: Alpha 2.1 Field sale and paid restocking
+on:
+  push:
+    branches: [ci/alpha21-field-counter-20261213]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Observe real food use and untouched medicine
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          timeout --signal=TERM --kill-after=40s 36m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -Palpha1Runtime=true -Palpha2MonarchAdmissionTests=true '-PgameTestFilter=^huntersgates:alpha21_field_(provisions_(17|18)|restock)$|nativefoodpurchaseusescreditswithoutsocietyandpreservesprivategold$' :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGameTestServer 2>&1 | tee field-food.log
+          python -B -S - <<'PY'
+          import xml.etree.ElementTree as et
+          from pathlib import Path
+          cases = list(et.parse('build/alpha2-monarch-admission-world/gametest-results.xml').iter('testcase'))
+          required = ['alpha21_field_provisions_17','alpha21_field_provisions_18','alpha21_field_restock','nativefoodpurchaseusescreditswithoutsocietyandpreservesprivategold']
+          assert len(cases)==4 and all(sum(c.get('name','').lower().endswith(k.lower()) for c in cases)==1 for k in required)
+          assert all(not any(c.find(t) is not None for t in ('failure','error','skipped')) for c in cases)
+          import sys,uuid,struct
+          sys.path.insert(0,'../tools')
+          from verify_native_parking_commission import read_nbt,tag
+          rows=[dict(x.split('=',1) for x in r.split('HG_FIELD_FOOD ')[1].split()) for r in Path('field-food.log').read_text(errors='replace').splitlines() if 'HG_FIELD_FOOD ' in r]
+          assert len(rows)==2 and {r['initial'] for r in rows}=={'17','18'} and len({uuid.UUID(r['owner']) for r in rows})==2
+          for r in rows:
+              hungry=r['initial']=='17'
+              assert r['medicine']=='1' and r['restored']=='true' and (30<=int(r['ticks'])<=40 if hungry else r['ticks']=='0')
+              assert r['final']==('20' if hungry else '18') and r['bread']==('1' if hungry else '2')
+              player=read_nbt(Path('build/alpha2-monarch-admission-world/world/playerdata')/(r['owner']+'.dat'))
+              assert str(uuid.UUID(bytes=struct.pack('>4i',*tag(player,'UUID',11))))==r['owner']
+              assert tag(player,'playerGameType',3)==0 and tag(player,'Health',5)>0 and tag(player,'foodLevel',3)==int(r['final'])
+              bag=tag(player,'Inventory',9)
+              for item,qty in [('minecraft:bread',int(r['bread'])),('minecraft:potion',1)]:
+                  assert sum(tag(i.value,'count',3) for i in bag if tag(i.value,'id',8)==item)==qty
+          restock=[r.split("HG_RESTOCK ")[-1] for r in Path('field-food.log').read_text(errors='replace').splitlines() if 'HG_RESTOCK ' in r]
+          assert len(restock)==1
+          uid,sales,earned,payment,wallet,ticks,food,restored=restock[0].split()
+          assert uid.startswith('owner=') and str(uuid.UUID(uid[6:]))==uid[6:] and uid[6:] not in {r['owner'] for r in rows}
+          assert sales=='sales=4' and earned=='earned=20' and payment.startswith('paid:minecraft:bread:')
+          cost=int(payment.split(':')[-1])
+          assert 0<cost<=16 and wallet=='wallet='+str(20-cost) and 30<=int(ticks.removeprefix('ticks='))<=40
+          assert food=='food=20' and restored=='restored=true'
+          buyer=read_nbt(Path('build/alpha2-monarch-admission-world/world/playerdata')/(uid[6:]+'.dat'))
+          assert str(uuid.UUID(bytes=struct.pack('>4i',*tag(buyer,'UUID',11))))==uid[6:]
+          assert tag(buyer,'foodLevel',3)==20 and tag(buyer,'playerGameType',3)==0 and tag(buyer,'Health',5)>0
+          bag=tag(buyer,'Inventory',9)
+          assert all(tag(i.value,'id',8)!='minecraft:bread' for i in bag)
+          assert [(tag(i.value,'Slot',1),tag(i.value,'count',3)) for i in bag if tag(i.value,'id',8)=='minecraft:beef']==[(tag(buyer,'SelectedItemSlot',3),1)]
+          print('Paid food consumed with verified stopped inventories')
+          PY
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: field-food-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/field-food.log
+            addon/build/alpha2-monarch-admission-world/gametest-results.xml
+            addon/build/alpha2-monarch-admission-world/logs/
+            addon/build/alpha2-monarch-admission-world/crash-reports/
+            addon/build/alpha2-monarch-admission-world/world/data/
+            addon/build/alpha2-monarch-admission-world/world/playerdata/

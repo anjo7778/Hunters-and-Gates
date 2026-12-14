@@ -90,15 +90,16 @@ public final class CountryServer {
         var provider=CityProviderServer.admittedProvider(server.overworld());
         var root = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         CountryConfig initial = CountryConfig.defaults();
+        CountryConfig explicitDraft = null;
         var owner = server.getSingleplayerProfile();
         if (!server.isDedicatedServer() && owner != null && owner.getId() != null) {
             var draft = NewWorldCountryHandoff.consume(root, owner.getId());
-            if (fresh && draft.isPresent()) initial = draft.get();
+            if (fresh && draft.isPresent()) explicitDraft = draft.get();
         }
         if(fresh){
             boolean nativeConstruction=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(server.overworld().getChunkSource().getGenerator())
                     .map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
-            initial=initial.forNativeConstruction(nativeConstruction);
+            initial=CountryConfig.forCreation(explicitDraft,nativeConstruction);
             var origin=provider.flatMap(selected->selected.countryOrigin(server.overworld()));
             if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());
         }

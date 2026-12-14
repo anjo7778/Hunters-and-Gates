@@ -146,4 +146,92 @@ class GeographicComponentTests(unittest.TestCase):
         record=copy.deepcopy(original);record['chunks'][2]['final_block_sha256']='4'*64
         with self.assertRaises(ValueError):M._geographic_unchanged(original,record)
 
+    def combined_report(self):
+        # Reuse the legacy construction fixture, including original saved owner
+        # byte comparisons, then require all five geographic observations.
+        spec=importlib.util.spec_from_file_location("construction_cases",Path(__file__).with_name("test_city_construction_evidence.py"))
+        cases=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cases)
+        case=cases.ConstructionEvidenceTests()
+        case.setUp()
+        self.addCleanup(case.doCleanups)
+        data=case.data
+        data.update(schema=4,geographic_candidate=True,traffic_mode=False,traffic_corners=False,
+                    provider_configuration_hash=self.policy["provider_configuration_hash"])
+        (case.world/"region").mkdir()
+        (case.world/"region/r.0.0.mca").write_bytes(b"parser fixture only")
+        water=self.water_fixture()
+        data["checks"][0].update(self.active,city_sites=5)
+        grade=self.grade_fixture()
+        for name,item in zip(M._GEOGRAPHIC_NAMES,[self.policy,water,grade,self.building,self.crossing]):
+            data["checks"].append(dict(item,name=name))
+        captures=[]
+        for chunk in grade["chunks"]:
+            x,z=chunk["chunk"]
+            target=dict(x=x,z=z,**{k:chunk[k] for k in ["country","city","zone","grade"]})
+            phases={}
+            for when,field in [("before","before"),("after","shaped")]:
+                phases[when]=dict(status="minecraft:biomes",heightmap=list(chunk[field]),physicalTop=list(chunk[field]))
+            captures.append(dict(target=target,capture=phases))
+        path=case.world.parent/"native-geographic-shaping-fresh-diagnostic.json"
+        capture=dict(scope="PASSIVE_FOUR_CHUNK_DIAGNOSTIC_ONLY_NO_ADMISSION",source=data["source"],
+                     reopen=False,captures=captures)
+        path.write_text(json.dumps(capture))
+        return case,path,capture
+
+    def test_schema_four_requires_all_independent_geographic_checks(self):
+        case,_,_=self.combined_report()
+        case.verify()
+        for i in range(6,11):
+            record=case.data["checks"].pop(i)
+            with self.subTest(missing=record["name"]),self.assertRaises(ValueError):
+                case.verify()
+            case.data["checks"].insert(i,record)
+        for i,field,value in [(6,"world_scale",False),(7,"harbors",0),(8,"changed_columns",0),
+                              (9,"full_chunks",True),(10,"rail_clearance",0)]:
+            record=case.data["checks"][i]
+            saved=record[field]
+            record[field]=value
+            with self.subTest(invalid=field),self.assertRaises(ValueError):
+                case.verify()
+            record[field]=saved
+        case.data["geographic_candidate"]=False
+        with self.assertRaises(ValueError):
+            case.verify()
+
+    def test_physical_column_or_source_disagreement_is_fatal(self):
+        case,path,original=self.combined_report()
+        for i in range(4):
+            for when in ("before","after"):
+                for layer in ("physicalTop","heightmap"):
+                    changed=copy.deepcopy(original)
+                    changed["captures"][i]["capture"][when][layer][255]=-65
+                    path.write_text(json.dumps(changed))
+                    with self.subTest(chunk=i,phase=when,layer=layer),self.assertRaisesRegex(ValueError,"differs"):
+                        case.verify()
+        for bad in (dict(original,source="1"*40),dict(original,reopen=True),
+                    dict(original,captures=original["captures"][:-1])):
+            path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):
+                case.verify()
+        path.unlink()
+        with self.assertRaises(ValueError):
+            case.verify()
+
+    def test_reopen_must_match_fresh_geographic_owners_and_original_blocks(self):
+        case,_,_=self.combined_report()
+        original=case.reopen_fixture()
+        case.verify(True,original)
+        for i,field in [(6,"geometry_sha256"),(9,"block_sha256"),(10,"block_sha256")]:
+            record=case.data["checks"][i]
+            saved=record[field]
+            record[field]="7"*64
+            with self.subTest(changed=field),self.assertRaises(ValueError):
+                case.verify(True,original)
+            record[field]=saved
+        case.data["checks"][8]["chunks"][0]["final_block_sha256"]="8"*64
+        with self.assertRaises(ValueError):
+            case.verify(True,original)
+
+
 if __name__=='__main__':unittest.main()

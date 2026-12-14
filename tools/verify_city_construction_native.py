@@ -5,7 +5,10 @@ from uuid import UUID
 OWNERS={'huntersgates_countries','huntersgates_physical_cities','huntersgates_city_provider','huntersgates_modern_world','huntersgates_infrastructure','huntersgates_road_network','huntersgates_road_construction','huntersgates_rail_infrastructure','huntersgates_waterway_survey'}
 def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=None,traffic=False,corners=False):
     data=json.loads(result.read_text(encoding='utf-8'))
-    if data.get('schema') not in (2,3) or data.get('status')!='passed' or data.get('source')!=source:raise ValueError('Missing, failed or stale native construction evidence')
+    geographic = data.get('schema') == 4
+    if (type(data.get('schema')) is not int or data['schema'] not in (2,3,4)
+            or data.get('geographic_candidate', False) is not geographic
+            or data.get('status')!='passed' or data.get('source')!=source):raise ValueError('Missing, failed or stale native construction evidence')
     if data.get('mode','fresh')!=('reopen' if reopen else 'fresh'):raise ValueError('Wrong native persistence mode')
     if data.get('native_version')!='7.3.1+hg.civilization.2' or data.get('native_stop_completed') is not True:raise ValueError('Wrong native source or no successful native shutdown')
     if type(data.get('elapsed_ms')) is not int or not 0<data['elapsed_ms']<=1_200_000:raise ValueError('Missing bounded real elapsed time')
@@ -17,6 +20,10 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if hashlib.sha256((world/'data'/name).read_bytes()).hexdigest()!=sha:raise ValueError('Actual owner bytes differ from final native save')
     expected={'existing_owners_and_final_native_grades_active','facility_is_not_ready_from_metadata','actual_original_hospital_constructed_and_ready','original_native_water_columns_retained','native_fleet_assignments_reject_disconnected_country_hubs','actual_native_roads_surface_constructed'}
     if data['schema']==3:expected.add('original_native_deferred_terrain_completed_and_owned_blocks_preserved')
+    if geographic:
+        expected.update(_GEOGRAPHIC_NAMES)
+        if data.get("traffic_mode") is not traffic or data.get("mode") != ("reopen" if reopen else "fresh"):
+            raise ValueError("Geographic construction mode mismatch")
     if corners and not traffic:raise ValueError('Corner proof requires explicit traffic mode')
     if type(data.get('traffic_corners',False)) is not bool or data.get('traffic_corners',False)!=corners:raise ValueError('Wrong explicit native handling profile')
     if traffic:
@@ -40,6 +47,8 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if not re.fullmatch('[0-9a-f]{64}',active.get(key,'')):raise ValueError('Missing original physical plan identity')
     if not before.get('facility') or before['facility']!=built.get('facility') or type(before.get('required_chunks')) is not int or not 1<=before['required_chunks']<=100 or built.get('full_chunks')!=before['required_chunks']:raise ValueError('Actual completion does not match the originally unbuilt facility')
     if any(type(built.get(k)) is not int or built[k]<2 for k in ['beds','doors','rooms']) or not re.fullmatch('[0-9a-f]{64}',built.get('block_sha256','')):raise ValueError('Missing furnished physical hospital observation')
+    if geographic:
+        _geographic_checks(data, values, active, world)
     if traffic:_traffic(values['actual_native_bus_and_same_npc_traverse_generated_road'],active,corners)
     if data['schema']==3:
         _terrain(values['original_native_deferred_terrain_completed_and_owned_blocks_preserved'],world,reopen,road,before)
@@ -49,6 +58,16 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if data.get('previous_result_sha256')!=hashlib.sha256(original_bytes).hexdigest():raise ValueError('Reopen is not bound to the original result bytes')
         if earlier.get('source')!=source or earlier.get('status')!='passed' or earlier.get('native_stop_completed') is not True or earlier.get('mode')!='fresh':raise ValueError('Missing source-matched original fresh proof')
         old={x['name']:x for x in earlier.get('checks',[])}
+        if geographic:
+            fresh_names = expected - {before_name, "real_reopen_restores_frozen_city_construction"}
+            fresh_names.add("facility_is_not_ready_from_metadata")
+            if (earlier.get("geographic_candidate") is not True or earlier.get("traffic_mode") is not traffic
+                    or earlier.get("provider_configuration_hash") != data["provider_configuration_hash"]
+                    or set(old) != fresh_names or len(old) != len(earlier["checks"])
+                    or type(earlier.get("elapsed_ms")) is not int or not 0 < earlier["elapsed_ms"] <= 1_200_000):
+                raise ValueError("Incomplete or mismatched original geographic construction")
+            for name in (*_GEOGRAPHIC_NAMES, "original_native_water_columns_retained"):
+                _geographic_unchanged(old[name], values[name])
         if traffic:
             if earlier.get('traffic_mode') is not True or bool(earlier.get('traffic_corners',False))!=corners:raise ValueError('Original fresh world lacks the same explicit generated-road traffic profile')
             first=old.get('actual_native_bus_and_same_npc_traverse_generated_road',{});current=values['actual_native_bus_and_same_npc_traverse_generated_road']
@@ -67,8 +86,59 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
     return data
 
 
-# Geographic component validators are deliberately separate from final acceptance.
-# Schema four remains closed above until terrain/coastal mandatory evidence exists.
+_GEOGRAPHIC_NAMES = (
+    "validated_offline_geographic_country_and_city_footprints",
+    "validated_complete_original_native_coastal_water_admission",
+    "actual_original_native_core_and_apron_shaping",
+    "actual_complete_original_cityworld_building_constructed",
+    "actual_original_rail_road_crossing_constructed",
+)
+
+
+def _geographic_captures(world, grade, source):
+    # Reopen keeps the original fresh NOISE captures. Normal FULL chunk reads
+    # must not manufacture a second generation call for an already built city.
+    path = world.parent / "native-geographic-shaping-fresh-diagnostic.json"
+    if not path.is_file() or path.stat().st_size > 512 * 1024:
+        raise ValueError("Missing bounded original physical shaping capture")
+    raw = json.loads(path.read_bytes())
+    if (not isinstance(raw, dict) or raw.get("source") != source or raw.get("reopen") is not False
+            or raw.get("scope") != "PASSIVE_FOUR_CHUNK_DIAGNOSTIC_ONLY_NO_ADMISSION"
+            or not isinstance(raw.get("captures"), list) or len(raw["captures"]) != 4):
+        raise ValueError("Wrong source or phase for physical shaping captures")
+    for sample, saved in zip(raw["captures"], grade["chunks"]):
+        expected = {key: saved[key] for key in ("country", "city", "zone", "grade")}
+        expected.update(zip(("x", "z"), saved["chunk"]))
+        if not isinstance(sample, dict) or sample.get("target") != expected:
+            raise ValueError("Physical shaping capture belongs to another chunk")
+        capture = sample.get("capture")
+        for key, field in (("before", "before"), ("after", "shaped")):
+            state = capture.get(key) if isinstance(capture, dict) else None
+            if not isinstance(state, dict) or not state.get("status"):
+                raise ValueError("Missing physical native shaping phase")
+            for layer in ("heightmap", "physicalTop"):
+                columns = state.get(layer)
+                if columns != saved[field] or any(type(y) is not int for y in columns):
+                    raise ValueError(f"Native {key} {layer} differs from original shaping columns")
+
+
+def _geographic_checks(data, values, active, world):
+    policy, water, grade, building, crossing = (values[name] for name in _GEOGRAPHIC_NAMES)
+    _geographic_policy(policy, active, data.get("provider_configuration_hash"))
+    _geographic_water(water, active, policy)
+    _geographic_grade(grade, world, policy)
+    _geographic_captures(world, grade, data["source"])
+    _geographic_building(building, world)
+    _geographic_building_site(building, policy)
+    _geographic_crossing(crossing, world, active)
+    countries = policy["countries"]
+    per_country, residue = divmod(active["city_sites"], len(countries))
+    if (residue or not 1 <= per_country <= 9
+            or [row["country"] for row in countries] != list(range(len(countries)))
+            or any(row["city"] >= per_country for row in policy["admitted_city_footprints"])):
+        raise ValueError("Admitted locations disagree with the original planned sites")
+
+
 _GEOGRAPHIC_BUILDING_CLASSES={"me.daddychurchill.CityWorld.Plats.Urban."+name for name in ("OfficeBuildingLot","StoreBuildingLot","LibraryBuildingLot")}
 def _geographic_integer(value,low,high):
     return type(value) is int and low<=value<=high

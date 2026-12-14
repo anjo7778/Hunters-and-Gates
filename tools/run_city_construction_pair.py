@@ -151,7 +151,65 @@ def available_memory():
     return int(next(line.split()[1] for line in fields if line.startswith("MemAvailable:")))*1024
 
 
-def run(source, jar, expected_sha, run_name, output):
+PLANS = {"national": (1, 5), "control": (8, 32)}
+
+
+def startup_phases(path, source, mode, *, require_complete=True):
+    """Read only the bounded phase markers. Overlapping worker CPU/query times are not wall time."""
+    rows = []
+    expected = "before_level_load"
+    marker = "HG_GEO_PROFILE "
+    with path.open(encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            if marker not in line:
+                continue
+            if len(line) > 16384 or len(rows) >= 48:
+                raise ValueError("Excessive startup profiling output")
+            row = json.loads(line.partition(marker)[2])
+            if (row.get("source") != source or row.get("mode") != ("reopen" if mode == "reopen" else "fresh")
+                    or row.get("sequence") != len(rows)+1 or row.get("phase") != expected
+                    or not re.fullmatch(r"[a-z_]{1,48}", row.get("next", ""))
+                    or expected in ("server_started", "stopped_before_start")):
+                raise ValueError("Wrong source, mode or sequence in native timing log")
+            fields = ("wall_ns", "heap_used_bytes", "queries", "query_failures", "query_sum_ns",
+                      "query_peak_ns", "repeat_xz", "unclassified_xz", "known_xz_cumulative",
+                      "city_cache_hits", "city_cache_misses", "road_cache_hits", "road_cache_misses",
+                      "PAIRED_COLUMN", "BRIDGE_HEIGHT", "WATER_COLUMN")
+            if (any(type(row.get(k)) is not int or row[k] < 0 for k in fields)
+                    or type(row.get("process_cpu_ns")) is not int or row["process_cpu_ns"] < -1
+                    or row["query_failures"] > row["queries"]
+                    or row["query_peak_ns"] > row["query_sum_ns"]
+                    or row["queries"] != row["PAIRED_COLUMN"] + row["BRIDGE_HEIGHT"] + row["WATER_COLUMN"]):
+                raise ValueError("Invalid native timing or terrain query counters")
+            rows.append(row)
+            expected = row["next"]
+    names = [r["phase"] for r in rows]
+    # Reopening published owners must not be counted as a second fresh survey.
+    required = ("restore_sites",) if mode == "reopen" else ("country_generation", "city_admission", "road_network", "infrastructure_setup")
+    if require_complete and (expected != "server_started" or not set(required).issubset(names)
+                             or (mode == "reopen" and "city_admission" in names)):
+        raise ValueError("Missing complete mode-specific native startup phases")
+    return rows
+
+
+def measured_geography(result, plan):
+    """Count plans separately from admitted terrain and physical construction."""
+    countries, sites = PLANS[plan]
+    if result.get("schema") != 4 or result.get("geographic_candidate") is not True:
+        raise ValueError("Expected the actual hybrid construction profile")
+    checks = {record["name"]: record for record in result["checks"]}
+    active = checks["existing_owners_and_final_native_grades_active"]
+    geography = checks["validated_offline_geographic_country_and_city_footprints"]
+    if (len(geography["countries"]) != countries or active["city_sites"] != sites
+            or geography["world_scale"] != 30 or geography["projection"] != "mercator"):
+        raise ValueError("Country plan, scale or projection differs from the requested benchmark")
+    return {"countries": countries, "planned_sites": sites, "terrain_admitted": active["admitted"],
+            "world_scale": geography["world_scale"], "projection": geography["projection"]}
+
+
+def run(source, jar, expected_sha, run_name, output, plan="national"):
+    if plan not in PLANS:
+        raise ValueError("Unknown geographic benchmark plan")
     if not re.fullmatch(r"[0-9a-f]{40}", source) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,54}", run_name):
         raise ValueError("Require full source SHA and bounded unique run name")
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -170,13 +228,14 @@ def run(source, jar, expected_sha, run_name, output):
         raise ValueError("Require fresh native directories; never replace a previous world/cache")
     output.mkdir(parents=True)
     receipt = {"schema": 2, "status": "running", "source": source,
-               "native_jar_sha256": expected_sha, "run": run_name, "modes": [],
+               "country_plan": plan, "native_jar_sha256": expected_sha, "run": run_name, "modes": [],
                "scope": "Matched fresh physical construction worlds: empty dataset cache versus independent verified copy; then actual cold-world new-process save/reopen",
                "os_cache_flushed": False, "fixture_limits_changed": False}
     env = dict(os.environ, GITHUB_SHA=source, PYTHONUTF8="1")
     common = [str(ROOT / "addon" / ("gradlew.bat" if os.name == "nt" else "gradlew")),
               "--no-daemon", "--no-parallel", "--max-workers=2", "-PcityProviderPreview=true",
               "-PcityConstruction=true", "-PcityConstructionProof=true", "-PcityGeographicCandidate=true",
+              "-PcityGeographicPlan=" + plan, "-PcityGeographicProjection=mercator",
               "-PcityTerrainJar=" + str(jar), "-PcityTerrainSha256=" + expected_sha,
               "-PfullPackRuntime=true", "-PtransportRuntime=true"]
     results={}
@@ -210,13 +269,28 @@ def run(source, jar, expected_sha, run_name, output):
                 with (stage/"independent-verifier.log").open("w",encoding="utf-8") as log:
                     subprocess.run(verify,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
                 result=json.loads(result_path.read_text(encoding="utf-8"));results[mode]=result
+                observation["geography"]=measured_geography(result, plan)
                 observation["startup"]=startup_observation(result)
+                observation["phases"]=startup_phases(base/"logs/latest.log",source,mode)
                 observation["cache_after"]=cache_snapshot(base/"tellus/cache")
                 if mode=="warm":matched_results(results["cold"],result)
                 observation["status"]="passed"
             finally:
                 observation["stage_wall_seconds"]=time.monotonic()-started
+                # Collect bounded diagnostics even if construction fails. Never
+                # let missing diagnostics mask the original verifier failure.
+                if observation["status"]=="failed":
+                    try:
+                        observation["partial_phases"]=startup_phases(base/"logs/latest.log",source,mode,require_complete=False)
+                    except (OSError, ValueError, TypeError, AttributeError) as error:
+                        observation["phase_error"]=str(error)[:256]
+                    try:
+                        observation["cache_after_failure"]=cache_snapshot(base/"tellus/cache")
+                    except (OSError, ValueError) as error:
+                        observation["cache_error"]=str(error)[:256]
                 for item in base.glob("*result.json"):shutil.copy2(item,stage/item.name)
+                for item in base.glob("native-geographic-shaping-*-diagnostic.json"):
+                    if item.stat().st_size <= 512*1024:shutil.copy2(item,stage/item.name)
                 for relative in ("world/level.dat","world/data","logs","crash-reports"):
                     item=base/relative;target=stage/relative
                     if item.is_dir():shutil.copytree(item,target)
@@ -240,8 +314,9 @@ def main():
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--run", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--plan", choices=tuple(PLANS), default="national")
     args = parser.parse_args()
-    run(args.source, args.jar, args.sha256, args.run, args.output)
+    run(args.source, args.jar, args.sha256, args.run, args.output, args.plan)
 
 
 if __name__ == "__main__":

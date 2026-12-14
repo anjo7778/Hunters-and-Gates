@@ -1,5 +1,6 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.worldgen.HybridStartupProfile;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.transport.RoadNetworkServer;
@@ -46,8 +47,42 @@ public final class CityConstructionNativeProbe {
     private static long began;private static Map<String,Object> startupObservation=Map.of();private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    private static final com.google.gson.Gson PROFILE_JSON = new com.google.gson.Gson();
+
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void profileStartup(net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) {
+        if (!Boolean.getBoolean("huntersgates.cityConstructionNative")
+                || !GEOGRAPHIC) return;
+        HybridStartupProfile.start(row -> {
+            var report = new LinkedHashMap<>(row);
+            report.put("source", System.getProperty("huntersgates.cityProviderNativeSource", "local"));
+            report.put("mode", REOPEN ? "reopen" : "fresh");
+            com.mojang.logging.LogUtils.getLogger().info("HG_GEO_PROFILE {}", PROFILE_JSON.toJson(report));
+        });
+    }
+
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void beforeSpawn(LevelEvent.CreateSpawnPosition event) {
+        if (event.getLevel() instanceof ServerLevel world && world.dimension().equals(Level.OVERWORLD))
+            HybridStartupProfile.phase("spawn_event");
+    }
+
+    @SubscribeEvent(priority=EventPriority.LOWEST,receiveCanceled=true)
+    public static void afterSpawn(LevelEvent.CreateSpawnPosition event) {
+        if (event.getLevel() instanceof ServerLevel world && world.dimension().equals(Level.OVERWORLD))
+            HybridStartupProfile.phase("spawn_preparation", Map.of("event_canceled", event.isCanceled()));
+    }
+
+    @SubscribeEvent
+    public static void stopProfile(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        HybridStartupProfile.finish("stopped_before_start");
+    }
+
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void begin(LevelEvent.Load event){
-        if(Boolean.getBoolean("huntersgates.cityConstructionNative")&&event.getLevel() instanceof ServerLevel candidate&&candidate.dimension().equals(Level.OVERWORLD))began=System.nanoTime();
+        if(Boolean.getBoolean("huntersgates.cityConstructionNative")&&event.getLevel() instanceof ServerLevel candidate&&candidate.dimension().equals(Level.OVERWORLD)){
+            began=System.nanoTime();
+            HybridStartupProfile.phase("level_load");
+        }
     }
     @SubscribeEvent public static void start(ServerStartedEvent event){
         if(!Boolean.getBoolean("huntersgates.cityConstructionNative"))return;
@@ -56,6 +91,7 @@ public final class CityConstructionNativeProbe {
                 "jvm_uptime_at_server_started_ms",java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime(),
                 "level_load_to_server_started_ms",(System.nanoTime()-began)/1_000_000,
                 "loaded_chunks_at_server_started",level.getChunkSource().getLoadedChunksCount());
+        HybridStartupProfile.finish("server_started");
         try{
             require(Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"Only the marked isolated native fixture is admitted");
             require(ModernWorldServer.enabled(level)&&WorldCityServer.usesNativeProvider(level),"The original HG activation transaction did not enable the selected native construction profile");

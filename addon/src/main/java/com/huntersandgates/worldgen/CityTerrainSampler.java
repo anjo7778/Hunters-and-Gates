@@ -104,6 +104,7 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
         if (!supported()) throw new IllegalStateException("Cannot sample " + status() + ": " + generatorClassName);
         long key = ((long) x << 32) | (z & 0xffffffffL);
         CityTerrainSurvey.Heights cached = samples.get(key);
+        HybridStartupProfile.lookup(false, cached != null);
         if (cached != null) return cached;
         if (samples.size() >= MAX_SAMPLE_COORDINATES || baseHeightCalls + 2 > MAX_BASE_HEIGHT_CALLS)
             throw new IllegalStateException("City terrain survey exceeded its fixed coordinate budget");

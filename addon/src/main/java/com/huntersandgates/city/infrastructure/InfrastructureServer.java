@@ -1,5 +1,6 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.worldgen.HybridStartupProfile;
 import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
@@ -71,13 +72,20 @@ public final class InfrastructureServer {
         if(saved==null){
             if(!freshAuthorized)throw new IllegalStateException("Existing world has no authorized infrastructure checkpoint");
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
+            HybridStartupProfile.phase("coastal_survey");
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler,fullWater);
+            HybridStartupProfile.phase("harbor_access");
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
+            HybridStartupProfile.phase("facility_placement");
             var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted())
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
+            HybridStartupProfile.phase("road_grade_fit");
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
+            HybridStartupProfile.phase("road_access");
             var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);
+            HybridStartupProfile.phase("island_survey");
             var islands=IslandSurvey.survey(level.getSeed(),countries.state().countries(),cities,terrain,roads,planned,access,sampler,fullWater);
+            HybridStartupProfile.phase("infrastructure_publish");
             planned=planned.withIslands(islands.sites(),islands.rejected());
             saved=InfrastructureSavedData.create(planned,geographic);
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);

@@ -131,5 +131,63 @@ class StartupObservationTests(unittest.TestCase):
             launch.assert_not_called()
 
 
+    def test_country_plan_distinguishes_intent_from_admission(self):
+        active=dict(name="existing_owners_and_final_native_grades_active",city_sites=5,admitted=2)
+        policy=dict(name="validated_offline_geographic_country_and_city_footprints",countries=[{}],
+                    world_scale=30.0,projection="mercator")
+        result=dict(schema=4,geographic_candidate=True,checks=[active,policy])
+        measured=M.measured_geography(result,"national")
+        self.assertEqual((1,5,2),(measured["countries"],measured["planned_sites"],measured["terrain_admitted"]))
+        with self.assertRaises(ValueError):
+            M.measured_geography(result,"control")
+        for key,wrong in (("projection","legacy"),("world_scale",1),("countries",[{}]*8)):
+            with patch.dict(policy,{key:wrong}),self.assertRaises(ValueError):
+                M.measured_geography(result,"national")
+        active.update(city_sites=32,admitted=9)
+        policy["countries"]=[{}]*8
+        self.assertEqual(M.measured_geography(result,"control")["terrain_admitted"],9)
+        with self.assertRaises(ValueError):
+            M.measured_geography(result,"national")
+
+    def test_unknown_country_plan_cannot_start_the_benchmark(self):
+        with patch.object(M,"checked_process") as launch,self.assertRaises(ValueError):
+            M.run("a"*40,Path("absent.jar"),"d"*64,"plan",Path("absent"),plan="typo")
+        launch.assert_not_called()
+
+
+    def test_log_keeps_partial_measurements_separate_from_qualified_phases(self):
+        phases=["before_level_load","country_generation","city_admission","road_network",
+                "infrastructure_setup","server_started"]
+        with tempfile.TemporaryDirectory() as folder:
+            log=Path(folder)/"latest.log"
+            def write(phases,mode="fresh",queries=3):
+                rows=[]
+                for i,(first,following) in enumerate(zip(phases,phases[1:])):
+                    row=dict(sequence=i+1,phase=first,next=following,source="a"*40,mode=mode,
+                        wall_ns=10,process_cpu_ns=-1,heap_used_bytes=1000,queries=queries,
+                        query_sum_ns=18,query_peak_ns=8,repeat_xz=0,known_xz_cumulative=3,unclassified_xz=0,
+                        query_failures=0,city_cache_hits=0,city_cache_misses=2,road_cache_hits=1,
+                        road_cache_misses=0,PAIRED_COLUMN=1,BRIDGE_HEIGHT=2,WATER_COLUMN=0)
+                    rows.append("[server] HG_GEO_PROFILE "+json.dumps(row))
+                log.write_text("\n".join(rows))
+            write(phases)
+            self.assertEqual(5,len(M.startup_phases(log,"a"*40,"warm")))
+            for source,mode in (("b"*40,"warm"),("a"*40,"reopen")):
+                with self.assertRaises(ValueError):
+                    M.startup_phases(log,source,mode)
+            write(phases[:-1])
+            self.assertEqual(4,len(M.startup_phases(log,"a"*40,"cold",require_complete=False)))
+            with self.assertRaises(ValueError):
+                M.startup_phases(log,"a"*40,"cold")
+            write(phases,queries=4)
+            with self.assertRaises(ValueError):
+                M.startup_phases(log,"a"*40,"cold")
+            write(["before_level_load","restore_sites","server_started"],"reopen")
+            self.assertEqual(2,len(M.startup_phases(log,"a"*40,"reopen")))
+            write(["before_level_load","city_admission","restore_sites","server_started"],"reopen")
+            with self.assertRaises(ValueError):
+                M.startup_phases(log,"a"*40,"reopen")
+
+
 if __name__ == "__main__":
     unittest.main()

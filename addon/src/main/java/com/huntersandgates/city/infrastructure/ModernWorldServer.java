@@ -1,5 +1,6 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.worldgen.HybridStartupProfile;
 import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
@@ -83,9 +84,13 @@ public final class ModernWorldServer {
             ACTIVE.put(level,true);
             CANONICAL_FEATURES.put(level,saved==null||saved.usesCanonicalFeatures());
             CANONICAL_FEATURE_LIGHT.put(level,saved==null||saved.usesCanonicalFeatureLight());
+            HybridStartupProfile.phase("infrastructure_setup");
             InfrastructureServer.initialize(level,fresh);
+            HybridStartupProfile.phase("physical_road_planning");
             RoadConstructionServer.initialize(level,fresh);
+            HybridStartupProfile.phase("rail_planning");
             com.huntersandgates.transport.service.RailInfrastructureServer.initialize(level,fresh);
+            HybridStartupProfile.phase("infrastructure_binding");
             if(nativeConstruction)nativePlanning.orElseThrow().bindInfrastructure(level);
             String cities=WorldCityServer.planFor(level).orElseThrow().fingerprint(),roads=RoadNetworkServer.planFor(level).orElseThrow().fingerprint();
             String facilities=InfrastructureServer.planFor(level).orElseThrow().fingerprint(),construction=RoadConstructionServer.planFor(level).orElseThrow().fingerprint();
@@ -99,12 +104,14 @@ public final class ModernWorldServer {
                 // the previous city-only policy merely because autosave had not run.
                 try{
                     Files.createDirectories(root.resolve("data"));
+                    HybridStartupProfile.phase("durable_checkpoint");
                     level.getDataStorage().save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
                     var tag=net.minecraft.nbt.NbtIo.readCompressed(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat"),net.minecraft.nbt.NbtAccounter.create(1_048_576));
                     var durable=ModernWorldSavedData.load(tag.getCompound("data"),level.registryAccess());
                     if(!durable.healthy()||!durable.enabled()||!durable.matches(cities,roads,facilities,construction,rail))throw new IllegalStateException("Durable modern activation does not match the frozen plans");
                 }catch(java.io.IOException cannotPreserve){throw new IllegalStateException("Modern activation could not be durably saved before construction",cannotPreserve);}
             }
+            HybridStartupProfile.phase("after_infrastructure");
             LogUtils.getLogger().info("Modern-world policy active: infrastructure {}, construction {}",facilities,construction);
         }catch(RuntimeException|Error failure){ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);CANONICAL_FEATURE_LIGHT.remove(level);InfrastructureServer.clear(level);RoadConstructionServer.clear(level);com.huntersandgates.transport.service.RailInfrastructureServer.clear(level);NOTICES.put(level,"Modern-world data is preserved and generation is stopped.");throw failure;}
     }

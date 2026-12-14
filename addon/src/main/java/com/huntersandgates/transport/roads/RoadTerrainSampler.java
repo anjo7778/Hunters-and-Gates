@@ -1,5 +1,6 @@
 package com.huntersandgates.transport.roads;
 
+import com.huntersandgates.worldgen.HybridStartupProfile;
 import com.huntersandgates.worldgen.CityTerrainSurvey;
 import java.util.HashMap;
 import java.util.Map;
@@ -54,7 +55,9 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
     }
     @Override public CityTerrainSurvey.Heights sample(int x, int z) {
         if (Thread.currentThread() != owner) throw new IllegalStateException("Road terrain sampler changed thread");
-        long key = ((long) x << 32) | (z & 0xffffffffL); var existing = samples.get(key); if (existing != null) return existing;
+        long key = ((long) x << 32) | (z & 0xffffffffL); var existing = samples.get(key);
+        HybridStartupProfile.lookup(true, existing != null);
+        if (existing != null) return existing;
         if (samples.size() >= RoadConstructionPlan.MAX_TERRAIN_SAMPLES) throw new IllegalStateException("Road terrain budget exceeded");
         long started = System.nanoTime();
         try {

@@ -41,10 +41,11 @@ public final class CountryClient {
     }
 
     public static void openCreation(Screen parent, CreateWorldScreen world) {
-        var config = CREATION.computeIfAbsent(world, ignored -> CountryConfig.defaults());
         var nativeSelection=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(world.getUiState().getSettings().selectedDimensions().overworld());
-        config=config.forNativeConstruction(nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false));
-        CREATION.put(world,config);
+        // Looking at Countries is not an Apply. A later generator selection
+        // must still get its own defaults until the player commits a draft.
+        boolean fullNative=nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
+        var config=CountryConfig.forCreation(CREATION.get(world),fullNative);
         if(nativeSelection.isPresent()){
             Minecraft.getInstance().setScreen(CountryScreen.forSelectedGenerator(parent,config,value->CREATION.put(world,value),nativeSelection.orElseThrow().description()));
             return;
@@ -60,7 +61,7 @@ public final class CountryClient {
         boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world));
         var nativeSelection=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(world.getUiState().getSettings().selectedDimensions().overworld());
         boolean fullNative=nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
-        if(config!=null||fullNative)config=(config==null?CountryConfig.defaults():config).forNativeConstruction(fullNative);
+        if(config!=null||fullNative)config=CountryConfig.forCreation(config,fullNative);
         boolean cities = nativeSelection.isPresent()||requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
         if (!cities) {
             LostCitiesIntegration.clearNewWorldSelection();

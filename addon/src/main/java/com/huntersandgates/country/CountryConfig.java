@@ -35,5 +35,25 @@ public record CountryConfig(int countryCount, int countrySize, int regionalCitie
         int neighbors=regionalCities==0?border:capital?gap*3/5-1:gap*2/5-1;
         return Math.min(wanted,Math.min(border,neighbors));
     }
+    /**
+     * New worlds only. The eight-country control retains the previous geometry.
+     * A committed creation draft takes precedence, even when its numbers happen
+     * to match an older default. Saved configurations never use this method.
+     */
+    public static CountryConfig forCreation(CountryConfig draft, boolean fullNative) {
+        if (draft != null) return draft.forNativeConstruction(fullNative);
+        if (!fullNative || !Boolean.getBoolean("huntersgates.cityGeographicCandidate"))
+            return defaults().forNativeConstruction(fullNative);
+        return geographicDefaults(System.getProperty("huntersgates.cityGeographicPlan", "national"));
+    }
+
+    static CountryConfig geographicDefaults(String plan) {
+        return switch (plan) {
+            case "national" -> new CountryConfig(1, 4096, 4).forNativeConstruction(true);
+            case "control" -> defaults().forNativeConstruction(true);
+            default -> throw new IllegalArgumentException("Unknown geographic country plan: " + plan);
+        };
+    }
+
     public static CountryConfig defaults() { return new CountryConfig(8, 4096, 3); }
 }

@@ -193,6 +193,7 @@ public final class WorldCityServer {
     private static void loadNativeProvider(ServerLevel level,com.huntersandgates.worldgen.provider.CityPlanningIntegration adapter,
                                           WorldCitySavedData saved,boolean newGeography,boolean exists,Optional<Boolean> request){
         var country=CountryServer.data(level.getServer());
+        HybridStartupProfile.phase("site_geometry");
         if(!country.healthy())throw new IllegalStateException("Native city generation requires readable saved country geography");
         var geometry=CitySitePlan.of(level.getSeed(),country.state().countries());
         CityTerrainSurvey.Result terrain;CityTerrainSampler.Diagnostics diagnostics=null;
@@ -203,7 +204,9 @@ public final class WorldCityServer {
                 throw new IllegalStateException("The civilization generator conflicts with the selected cities-off setting; choose a terrain-only world instead");
             var sampler=CityTerrainSampler.create(level);
             if(!sampler.supported())throw new IllegalStateException("Selected native provider has no reviewed detached terrain sampler");
+            HybridStartupProfile.phase("city_admission");
             terrain=CityTerrainSurvey.survey(level.getSeed(),country.state().countries(),sampler);
+            HybridStartupProfile.phase("bind_new_sites");
             var proposed=country.state().validateInitialCitySites(terrain.countries());
             geometry=CitySitePlan.of(level.getSeed(),proposed);
             saved=WorldCitySavedData.createProviderSurvey(geometry,terrain,adapter.policy());
@@ -214,10 +217,13 @@ public final class WorldCityServer {
         }else{
             if(!saved.healthy()||!saved.usesNativeProvider()||!saved.matches(geometry)||!saved.providerPolicy().equals(adapter.policy()))
                 throw new IllegalStateException("Saved native physical-city policy or geometry changed; original data is preserved");
+            HybridStartupProfile.phase("restore_sites");
             terrain=saved.restoreSurvey(level.getSeed(),country.state().countries());
             adapter.bind(level,geometry,terrain);
         }
         PLANS.put(level,new ActivePlan(geometry,terrain,diagnostics,null,adapter.policy()));
+        if(HybridStartupProfile.installed())HybridStartupProfile.phase("road_network", java.util.Map.of(
+                "planned",terrain.decisions().size(),"admitted",terrain.admittedSiteCount(),"restored",diagnostics==null));
         LogUtils.getLogger().info("Native provider city policy {}: {} of {} HG sites admitted, geometry {}, survey {}, sampled this session {}",
                 adapter.policy(),terrain.admittedSiteCount(),terrain.decisions().size(),geometry.fingerprint(),terrain.fingerprint(),diagnostics!=null);
     }

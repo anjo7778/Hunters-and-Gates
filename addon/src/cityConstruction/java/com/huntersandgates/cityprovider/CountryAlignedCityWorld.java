@@ -1,5 +1,6 @@
 package com.huntersandgates.cityprovider;
 
+import com.huntersandgates.worldgen.HybridStartupProfile;
 import com.huntersandgates.worldgen.CitySitePlan;
 import com.huntersandgates.worldgen.CityTerrainSurvey;
 import com.huntersandgates.worldgen.WorldCityServer;
@@ -56,7 +57,10 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
         if(!(generator.terrainDelegate().orElseThrow() instanceof com.yucareux.tellus.worldgen.EarthChunkGenerator earth))throw new IllegalStateException("Geographic country selection requires original Tellus settings");
         var projection=new com.huntersandgates.country.CountryGeography.Projection(com.yucareux.tellus.worldgen.EarthProjection.projectionModeId(),earth.settings().worldScale());
-        return java.util.Optional.of(com.huntersandgates.country.CountryGeography.generate(seed,config,projection));
+        HybridStartupProfile.phase("country_generation");
+        var countries=com.huntersandgates.country.CountryGeography.generate(seed,config,projection);
+        if(HybridStartupProfile.installed())HybridStartupProfile.phase("country_registration",java.util.Map.of("countries",countries.size()));
+        return java.util.Optional.of(countries);
     }
     @Override public com.huntersandgates.transport.roads.RoadSurfacePalette roadSurfacePalette(ServerLevel level){
         if(!construction)throw new IllegalStateException("Native geometry-only profiles do not admit road construction");
@@ -80,7 +84,10 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         // the actual decoded Tellus delegate, including its native fluid/air blocks.
         var terrain=generator.terrainDelegate().orElseThrow(()->new IllegalStateException("Native water corridors require their reviewed Tellus terrain delegate"));
         var random=level.getChunkSource().randomState();var height=LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
-        return Optional.of((x,z)->terrain.getBaseColumn(x,z,height,random));
+        return Optional.of((x,z)->HybridStartupProfile.installed()
+                ? HybridStartupProfile.measure(HybridStartupProfile.Query.WATER_COLUMN,
+                        x,z,()->terrain.getBaseColumn(x,z,height,random))
+                : terrain.getBaseColumn(x,z,height,random));
     }
     @Override public int streetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk,int logicalNativeHeight){
         var site=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level).citySites.siteAt(chunk.getMiddleBlockX(),chunk.getMiddleBlockZ());

@@ -136,6 +136,9 @@ if ((cityTerrainPath == null) != (cityTerrainHash == null))
 def cityConstructionEnabled = providers.gradleProperty('cityConstruction').map { it.toBoolean() }.getOrElse(false)
 def cityGeographicCandidate = providers.gradleProperty('cityGeographicCandidate').map { it.toBoolean() }.getOrElse(false)
 if (cityGeographicCandidate && !cityConstructionEnabled) throw new GradleException('Geographic countries require the explicit full native construction candidate.')
+def cityGeographicPlan = providers.gradleProperty('cityGeographicPlan').getOrElse('national')
+if (!(cityGeographicPlan in ['national', 'control']) || (!cityGeographicCandidate && cityGeographicPlan == 'control'))
+    throw new GradleException('The eight-country control requires geographic construction. Select national or control.')
 def cityGeographicProjection=providers.gradleProperty('cityGeographicProjection').getOrElse('mercator')
 if (cityGeographicCandidate && !(cityGeographicProjection in ['mercator','legacy'])) throw new GradleException('Select an actual supported native Tellus projection: mercator or legacy.')
 
@@ -465,6 +468,8 @@ neoForge {
             systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewCivilization', cityConstructionEnabled.toString()
             systemProperty 'huntersgates.cityGeographicCandidate', cityGeographicCandidate.toString()
+            if (cityGeographicCandidate) systemProperty 'huntersgates.cityGeographicPlan', cityGeographicPlan
+            if (cityGeographicCandidate) systemProperty 'tellus.projection.mode', cityGeographicProjection
             systemProperty 'huntersgates.cityPreviewFurnishings', cityFurnishingsEnabled.toString()
             systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
@@ -503,6 +508,8 @@ neoForge {
             systemProperty 'huntersgates.cityCivilizationNative', (cityCivilizationEnabled && !cityConstructionEnabled).toString()
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
             systemProperty 'huntersgates.cityGeographicCandidate', cityGeographicCandidate.toString()
+            if (cityGeographicCandidate) systemProperty 'huntersgates.cityGeographicPlan', cityGeographicPlan
+            if (cityGeographicCandidate) systemProperty 'tellus.projection.mode', cityGeographicProjection
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
@@ -709,6 +716,7 @@ neoForge {
         }
         configureEach {
             systemProperty 'huntersgates.cityGeographicCandidate', cityGeographicCandidate.toString()
+            if (cityGeographicCandidate) systemProperty 'huntersgates.cityGeographicPlan', cityGeographicPlan
             if (cityGeographicCandidate) systemProperty 'tellus.projection.mode', cityGeographicProjection
             if (cityProviderPreviewEnabled && !name.startsWith('cityParkingPackaged')) loadedMods.add(mods.huntersgates_city_provider)
             if (cityArchitectureEnabled) loadedMods.add(mods.huntersgates_city_architecture)

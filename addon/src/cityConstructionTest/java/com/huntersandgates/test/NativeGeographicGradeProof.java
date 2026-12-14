@@ -152,8 +152,12 @@ public final class NativeGeographicGradeProof {
         synchronized(proof){
             var target=proof.targets.stream().filter(t->t.chunk().equals(chunk.getPos())).findFirst().orElse(null);
             if(target==null)return null;
-            try{require(target.grade()==site.level(),"Native shaping changed the reserved original grade");int[] before=heights(chunk);return new Ticket(proof,target,before,
-                    new ReadState(chunk.getPersistedStatus().toString(),before,physicalHeights(chunk)));}
+            try{require(target.grade()==site.level(),"Native shaping changed the reserved original grade");
+                boolean present=chunk.hasPrimedHeightmap(Heightmap.Types.OCEAN_FLOOR_WG);
+                int[] before=heights(chunk);
+                var raw=new ReadState(chunk.getPersistedStatus().toString(),before,physicalHeights(chunk));
+                proof.describe(chunk,"before",present,raw);
+                return new Ticket(proof,target,before,raw);}
             catch(RuntimeException failure){proof.observationFailure=failure.toString();return null;}
         }
     }
@@ -162,13 +166,24 @@ public final class NativeGeographicGradeProof {
         if(!(token instanceof Ticket ticket))return;
         synchronized(ticket.proof()){
             try{
+                boolean present=chunk.hasPrimedHeightmap(Heightmap.Types.OCEAN_FLOOR_WG);
                 var phase=new Phase(ticket.target(),ticket.before(),heights(chunk));
                 require(ticket.proof().phases.putIfAbsent(chunk.getPos().toLong(),phase)==null,"Repeated original shaping cannot certify first generation");
                 var capture=new Capture(ticket.read(),new ReadState(chunk.getPersistedStatus().toString(),phase.shaped(),physicalHeights(chunk)));
                 ticket.proof().captures.put(chunk.getPos().toLong(),capture);
                 ticket.proof().preserveOneDiagnostic(ticket.target(),capture);
+                ticket.proof().describe(chunk,"after",present,capture.after());
             }catch(RuntimeException failure){ticket.proof().observationFailure=failure.toString();}
         }
+    }
+    private int emitted;
+    private void describe(ChunkAccess chunk,String phase,boolean present,ReadState read){
+        if(emitted>=8)return;
+        emitted++;
+        var summary=GradeColumnSummary.describe(phase,chunk.getPos().x,chunk.getPos().z,chunk.getMinBuildHeight(),
+                present,read.status(),read.heightmap(),read.physicalTop());
+        summary.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));
+        com.mojang.logging.LogUtils.getLogger().info("HG_GEO_COLUMNS {}",new com.google.gson.Gson().toJson(summary));
     }
     private static int[] heights(ChunkAccess chunk){
         int[] result=new int[256];for(int z=0;z<16;z++)for(int x=0;x<16;x++)result[z*16+x]=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,x,z);return result;

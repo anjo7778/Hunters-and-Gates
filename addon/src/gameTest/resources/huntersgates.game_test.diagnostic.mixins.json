@@ -10,6 +10,7 @@
     "RetreatLanePreparationMixin",
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",
+    "NativeGateCareerObservationMixin",
     "NativeWeaponRollObservationMixin",
     "ArsenalNativeCastObservationMixin",
     "ArsenalNativeMessageObservationMixin",

@@ -260,6 +260,8 @@ public final class NativeSocietyGateLifecycleGameTests {
         String actorTagBeforeReturn, portalTagBeforeReturn, clearsBeforeReturn;
         int nativeMarkCalls, nativePublications, nativeConsumptions;
         long nativeProfileClearsBefore;
+        int careerCallbacks;
+        boolean exactCareer;
         boolean forceNativeConsumption, attemptedEarlyNativeCleanup;
         long stableReturnAfter = -1;
         Portal1Entity activeGate;
@@ -934,6 +936,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 && hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100
                                 && nativeMarkCalls == 1 && nativePublications == 1
                                 && nativeProfileClears() == nativeProfileClearsBefore + 1
+                                && careerCallbacks == 1 && exactCareer
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
                         "The actual scoped native return restores the original world and clears the same native session once; "
@@ -981,6 +984,19 @@ public final class NativeSocietyGateLifecycleGameTests {
             var profile = civic.data.getPlayerProfile(hunter.player.getUUID());
             return profile == null ? -1 : (long)Math.max(0, profile.soloGateClears) + Math.max(0, profile.partyGateClears);
         }
+        @Override public void career(net.minecraft.server.level.ServerPlayer player, UUID observed, int rank, boolean red) {
+            if (hunter == null || player != hunter.player || gate == null) return;
+            var session = player.getPersistentData();
+            careerCallbacks++;
+            exactCareer = gate.getUUID().equals(observed) && red == !hidden
+                    && rank >= 1 && rank <= 9 && rank == session.getInt("hs_active_gate_rank")
+                    && session.hasUUID("hs_active_gate") && gate.getUUID().equals(session.getUUID("hs_active_gate"))
+                    && session.getBoolean("hs_active_gate_entered");
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_NATIVE_GATE_CAREER gate={} observed={} rank={} expectedRed={} red={} exact={} calls={}",
+                    gate.getUUID(), observed, rank, !hidden, red, exactCareer, careerCallbacks);
+        }
+
         @Override public void published(net.minecraft.world.level.LevelAccessor world, String tag, String queued) {
             if (!(world instanceof net.minecraft.world.level.ServerLevelAccessor access) || access.getLevel().getServer() != server
                     || gate == null || !gate.getStringUUID().equals(tag)) return;

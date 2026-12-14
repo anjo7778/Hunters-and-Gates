@@ -7,8 +7,13 @@ import net.solocraft.network.SololevelingModVariables;
 /** Read-only, exact-test witness; never publishes or consumes native completion. */
 public final class NativeGateClearObservation {
     public interface Listener {
+        void career(net.minecraft.server.level.ServerPlayer hunter, java.util.UUID gate, int rank, boolean red);
         void published(LevelAccessor world, String gate, String queued);
         void consumed(LevelAccessor world, Entity gate, String before, String after);
+    }
+    public static void career(net.minecraft.server.level.ServerPlayer hunter, java.util.UUID gate, int rank, boolean red) {
+        var listener = current;
+        if (listener != null) listener.career(hunter, gate, rank, red);
     }
     private static Listener current;
     private NativeGateClearObservation() {}

@@ -724,6 +724,29 @@ public final class JudgmentRegistrationServer {
         require(!p.getPersistentData().getCompound("PlayerPersisted").contains("huntersgates:monarch_stage_xp_v1"),
                 "Association registration and a paid starter cannot earn Authority XP");
         report.put("unearned_authority_credit",false);
+        // Probe the actual server entry point once per process. The configured
+        // native owner must deny this even when no menu or retry lock intervenes.
+        if(!report.containsKey("second_job_denied")){
+            require(JobChangeQuestManager.isOverworld(p)&&JobChangeQuestManager.retryDelayTicks(p)==0
+                    &&JobChangeQuestManager.activeAttemptId(p)==null&&JudgmentAwakening.registered(p)
+                    &&!JobChangeQuestManager.isSelectionPending(p)&&!JobChangeQuestManager.isFinished(p),
+                    "Fresh registered Judgment owner with no original Job attempt or retry lock");
+            var receipt=PowerPolicyServer.judgmentReceipt(p);
+            var unlocked=vars.unlocked_quests;
+            var finishedQuests=vars.finished_quests;
+            double job=vars.JOB,timer=vars.jobtimer,nativeTimer=vars.JobChange_timer,points=vars.jobadvpoint;
+            boolean accepted=JobChangeQuestManager.startDungeonRun(p);
+            report.put("second_job_admitted",accepted);
+            report.put("second_job_attempt",String.valueOf(JobChangeQuestManager.activeAttemptId(p)));
+            require(!accepted&&JobChangeQuestManager.activeAttemptId(p)==null&&!JobChangeQuestManager.isDungeonActive(p)
+                    &&!JobChangeQuestManager.isVisible(p)&&!JobChangeQuestManager.isFinished(p)
+                    &&!JobChangeQuestManager.isSelectionPending(p)&&JobChangeQuestManager.retryDelayTicks(p)==0
+                    &&vars.JOB==job&&vars.jobtimer==timer&&vars.JobChange_timer==nativeTimer&&vars.jobadvpoint==points
+                    &&java.util.Objects.equals(unlocked,vars.unlocked_quests)&&java.util.Objects.equals(finishedQuests,vars.finished_quests)
+                    &&JudgmentAwakening.awakened(p)&&receipt.equals(PowerPolicyServer.judgmentReceipt(p)),
+                    "Association Judgment cannot start a second native Job or alter the existing receipt");
+            report.put("second_job_denied",true);
+        }
         // This observer runs at ServerTick.Post, after damage and mastery are
         // already committed. Require the exact transition on the finishing hit.
         boolean finishingHit=checkedOriginal&&reopenedContacts.size()==2&&casts.size()==1&&target!=null

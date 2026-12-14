@@ -710,6 +710,9 @@ def main():
             data["status"] == "passed" and data["run"] == run and data["source"] == expected,
             "Original native assertions failed during " + phase,
         )
+        if phase not in ("scaling", "scaled-reopen", "titan"):
+            require(data.get("second_job_denied") is True and data.get("second_job_admitted") is False
+                    and data.get("second_job_attempt") == "null", "Missing native second Job refusal during " + phase)
         owner = str(uuid.UUID(data["owner"]))
         capture(world / "native-world/playerdata" / (owner + ".dat"), dest / (phase + "-player.dat"))
         capture(world / "logs/latest.log", dest / (phase + "-latest.log"))

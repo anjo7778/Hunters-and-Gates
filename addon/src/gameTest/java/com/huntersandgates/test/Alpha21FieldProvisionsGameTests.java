@@ -74,7 +74,7 @@ public final class Alpha21FieldProvisionsGameTests {
         int[] using = {0};
         long[] remaining = {-1};
         try {
-            FoodCommerceGameTests.withCounter(h, p, (counter, saved, shop) -> {
+            FoodCounterFixture.withVisitor(h, p, (counter, saved, shop) -> {
                 p.teleportTo(counter.getX()+.5, counter.getY(), counter.getZ()-.5);
                 f.acknowledgeNativeTeleports();
                 var economy = saved.economy();

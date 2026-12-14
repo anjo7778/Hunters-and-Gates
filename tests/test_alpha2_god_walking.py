@@ -270,6 +270,12 @@ public final class GodWalkingProbe {
         for(String ignored:new String[]{null,"walk","special_","special_devour_extra","attack","phase_transition"})
             need(evadeSpecial(ignored,at,far,List.of(),BODY,.6,floor,ALL)==null,"deny unobserved or unrelated action");
         Point step=evadeSpecial(name,at,far,List.of(),BODY,.6,floor,ALL);
+        for(String warning:List.of("special_seraphic_guard","special_fallen_light",
+                "special_broken_wings","special_radiant_slam")){
+            need(citadelClose(warning)&&citadelCue(warning,0,5.2*5.2)&&citadelCue(warning,11,64)
+                    &&!citadelCue(warning,12,16)&&!citadelCue(warning,0,65)
+                    &&!citadelCue(warning+"_fake",0,16)&&!attackCue(warning),"local visible close cue");
+        }
         String beam="special_sanctified_beam";
         need(citadelCue(beam,0,11.322916*11.322916)&&citadelCue(beam,11,324)
                 &&citadelCue("attack2",0,9),"public Citadel warnings");

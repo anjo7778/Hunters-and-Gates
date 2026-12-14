@@ -333,6 +333,33 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         measuringCitadel=true;
         sample(age==1?"before":null);
         if(phase==0){
+            // Preparation uses time from this same raid. Keep the original
+            // bank at age one and never refill a returned actor in the pilot.
+            if(provisions==null)provisions=new TrialSupplyInputs(h,p,()->phase==0&&!closed&&parent.current(p)
+                    &&gate==null&&!com.huntersandgates.monarch.MonarchAuthorityTrials.ownsReturn(p));
+            if(!provisions.settled(age))return false;
+            int food=p.getFoodData().getFoodLevel();
+            if(provisions.fieldDue(age,age-lastProvision)){
+                lastProvision=age;
+                provisions.tryInput(food);
+                if(!provisions.settled(age))return false;
+            }
+            boolean healing=com.huntersandgates.monarch.MonarchTrialPreparationRules.foodSupportsRecovery(
+                    p.getFoodData().getFoodLevel(),home.getGameRules().getBoolean(
+                            net.minecraft.world.level.GameRules.RULE_NATURAL_REGENERATION));
+            boolean resting=age<600&&healing&&p.getHealth()<p.getMaxHealth();
+            if(age==1||age%100==0||!resting){
+                var items=new java.util.TreeMap<String,Integer>();
+                for(int slot=0;slot<p.getInventory().getContainerSize();slot++){
+                    var stack=p.getInventory().getItem(slot);
+                    if(!stack.isEmpty())items.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+                            stack.getCount(),Integer::sum);
+                }
+                System.out.println("HG_CITADEL_REST actor="+p.getUUID()+" age="+age+" resting="+resting
+                        +" hp="+p.getHealth()+" max="+p.getMaxHealth()+" food="+p.getFoodData().getFoodLevel()
+                        +" armor="+p.getArmorValue()+" shop="+provisions.shop()+" owned="+items);
+            }
+            if(resting)return false;
             var site=p.blockPosition().offset(1,0,1);var area=new AABB(site).inflate(4);
             h.assertTrue(home.getEntitiesOfClass(DatapackGateEntity.class,area).isEmpty()
                     &&GateOpener.openAt(home,site,0,CITADEL,DungeonRank.S),"Open shipped S Citadel");
@@ -419,7 +446,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 double lift=Math.min(.6,Math.max(0,p.maxUpStep()));
                 var terrain=walkingTerrain(dungeon,p);
                 Predicate<Walking.Point> allowed=pos->walkingRegions.stream().anyMatch(r->r.bounds().contains(pos));
-                var away=Walking.attackCue(reacting.currentAction())
+                var away=Walking.citadelClose(reacting.currentAction())
                         ?Walking.withdraw(at,enemy,nearby,shape,lift,terrain,allowed)
                         :Walking.evadeSpecial(reacting.currentAction(),at,enemy,nearby,shape,lift,terrain,allowed);
                 if(publicSignals<128){
@@ -1126,9 +1153,15 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 return best;
             }
         }
+        // Short-range tells actually seen at 3.2 to 5.2 blocks in the
+        // Citadel. This does not classify them as GOD approach attacks.
+        static boolean citadelClose(String name){
+            return attackCue(name)||"special_seraphic_guard".equals(name)||"special_radiant_slam".equals(name)
+                    ||"special_broken_wings".equals(name)||"special_fallen_light".equals(name);
+        }
         static boolean citadelCue(String name,int elapsed,double squared){
             if(!Double.isFinite(squared)||squared<=0||!WarningWindow.reacting(elapsed))return false;
-            return attackCue(name)?squared<=64:"special_sanctified_beam".equals(name)&&squared>64&&squared<=324;
+            return citadelClose(name)?squared<=64:"special_sanctified_beam".equals(name)&&squared>64&&squared<=324;
         }
         static boolean fieldSpecial(String name){return name!=null&&SPECIALS.contains(name);}
         static Point evadeSpecial(String action,Point at,Point source,List<Point> close,Box body,double step,

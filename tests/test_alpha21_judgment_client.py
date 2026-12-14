@@ -25,7 +25,16 @@ class ClientReceipts(unittest.TestCase):
         row.update(entry_tick=120, shot_tick=220, contact_age=228, completed_tick=700, exit_tick=771, home_tick=772,
                    age=812, returned_owner=row["owner"], released=True, career_raids=1, raid_clear_qualified=False,
                    followup=[action,refusal])
+        row.update(opening_automatic=False, paid=40, opening_casts=[dict(
+            id=row["commit"], actor=row["owner"], ability="gaster_blaster", paid=40)])
         association.verify_party_return(row)
+        original = row["opening_casts"][0]
+        for altered in [dict(opening_automatic=True), dict(opening_casts=[]),
+                        dict(opening_casts=[original, original]), dict(paid=20),
+                        *(dict(opening_casts=[original | change]) for change in
+                          [dict(actor=fresh()), dict(id=fresh()), dict(ability="sans_emergency_shortcut")])]:
+            with self.assertRaises(ValueError):
+                association.verify_party_return(row | altered)
         for change in [dict(contact_age=601,followup=[]),dict(age=6229),dict(shot_tick=120),dict(exit_tick=699),
                        dict(home_tick=771),dict(age=811),dict(released=False),dict(career_raids=2),
                        dict(raid_clear_qualified=True),dict(returned_owner=fresh()),dict(portal=row["entered_instance"]),

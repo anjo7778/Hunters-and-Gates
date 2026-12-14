@@ -219,6 +219,12 @@ def verify(dest, expected, run):
 def verify_party_return(row):
     """Additional phase only. A controlled Gate cannot certify natural progression."""
     start = row["contact_age"]
+    require(row.get("opening_automatic") is False and len(row.get("opening_casts", [])) == 1,
+            "One original charge with manual evasion")
+    cast = row["opening_casts"][0]
+    require(cast["id"] == row["commit"] and cast["actor"] == row["owner"]
+            and cast["ability"] == "gaster_blaster" and cast["paid"] == row["paid"] > 0,
+            "Exact original owner, action, payment and event through contact")
     require(0 < row["entry_tick"] < row["shot_tick"] <= start <= 600
             and start < row["completed_tick"] <= row["exit_tick"] < row["home_tick"] <= row["age"]-40
             and row["age"] <= start+6000 and row["returned_owner"] == row["owner"]

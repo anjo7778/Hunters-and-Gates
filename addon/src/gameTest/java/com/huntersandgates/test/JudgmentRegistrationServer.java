@@ -682,6 +682,8 @@ public final class JudgmentRegistrationServer {
                         "hp",original.getHealth(),"hurt",original.invulnerableTime));
                 report.put("charge_observations",chargeView);
             }
+            report.put("opening_casts",casts.stream().limit(8).map(c->Map.of("id",c.eventId(),
+                    "ability",c.abilityId(),"actor",c.actorId(),"paid",c.paidAmount(),"tick",c.tick())).toList());
             require(age-shotAt<=60&&casts.size()==1,"One timely native commitment against a tracked encounter");
             if(contacts.isEmpty())return false;
             var hit=contacts.getFirst();
@@ -697,6 +699,8 @@ public final class JudgmentRegistrationServer {
             watch.close();damageWatch.close();
             if(!RETURN_CHECK)return true;
             require(age<=600&&age>=shotAt,"Timely first paid contact");
+            require(!RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),
+                    "Same manual choice at first hit");
             report.put("contact_age",contactAt=age);
             report.put("followup",followup);
             advance.clear();
@@ -1656,6 +1660,20 @@ public final class JudgmentRegistrationServer {
         if(PHASE.equals("party")){
             require(GATE_CHECK&&LOGOUT_CHECK&&PAIR,"Dedicated team entry follows the complete logout check");
             if(age<70||!learned.equals(STARTERS)||RangedPlayerSessions.ready(p).isEmpty())return false;
+            if(RETURN_CHECK){
+                // This pilot deliberately plays manual evasion. The original
+                // shot remains the only allowed cast until actual contact.
+                var pref=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var manual=new RangedPreferences(pref.revision(),pref.gaster(),pref.bones(),pref.gravity(),
+                        pref.utility(),pref.authority(),pref.spending(),pref.reserveMana(),false);
+                if(pref.automaticDodge())require(RangedPreferencesStore.update(p,pref.revision(),manual).status()
+                        ==RangedPreferencesStore.Status.SAVED,"Ordinary manual dodge selection before matchmaking");
+                var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                require(saved.equals(pref.automaticDodge()?manual.nextRevision():manual),
+                        "Only the original personal dodge option changes");
+                report.put("opening_automatic_before",pref.automaticDodge());
+                report.put("opening_automatic",saved.automaticDodge());
+            }
             searchGoblinRuins(p,p.position().add(0,0,8),null);
             return false;
         }

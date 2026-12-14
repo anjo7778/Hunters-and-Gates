@@ -66,6 +66,8 @@ public final class Alpha21FieldProvisionsGameTests {
         var inputs = new TrialSupplyInputs(h,p,()->true);
         int selected = inv.selected;
         double gold = f.state().golds;
+        boolean credits = WorldCredits.usesCredits(p);
+        h.assertTrue(gold==0,"No prior Gold in this controlled buyer");
         h.assertTrue(p.getMainHandItem().isEmpty() && p.getOffhandItem().isEmpty()
                 && inv.countItem(Items.BREAD)==0 && inv.countItem(Items.BEEF)==0
                 && WorldCredits.available(p) && WorldCredits.balance(p)==0, "Empty hands and no public funds");
@@ -83,6 +85,7 @@ public final class Alpha21FieldProvisionsGameTests {
                 for(int i=1;i<=4;i++){
                     String notice=FoodRuntime.sellHeld(p);
                     h.assertTrue(WorldCredits.balance(p)==5L*i && economy.business(shop).balance()==initial-5L*i
+                            && WorldCredits.usesCredits(p)==credits && f.state().golds==(credits?gold:5L*i)
                             && inv.countItem(Items.BEEF)==5-i && economy.business(shop).stock().getOrDefault("minecraft:beef",0)==i,
                             "Actual sale "+i+" failed: "+notice);
                 }
@@ -110,7 +113,10 @@ public final class Alpha21FieldProvisionsGameTests {
             f.acknowledgeNativeKeepAlives();
             int elapsed=p.tickCount-start;
             h.assertTrue(f.ownsNativeConnectionTicking() && p.isAlive() && !p.isCreative()
-                    && WorldCredits.balance(p)==remaining[0] && f.state().golds==gold, "Original payment and private gold");
+                    && WorldCredits.available(p) && WorldCredits.usesCredits(p)==credits
+                    && WorldCredits.balance(p)==remaining[0] && f.state().golds==(credits?gold:remaining[0]),
+                    "Same native wallet throughout use. Credits="+credits+" expected="+remaining[0]
+                            +" wallet="+WorldCredits.balance(p)+" gold="+f.state().golds+" elapsed="+elapsed);
             if(!inputs.settled(elapsed)){
                 h.assertTrue(p.getUseItem().is(Items.BREAD), "Only the purchased loaf");
                 using[0]++;
@@ -122,7 +128,8 @@ public final class Alpha21FieldProvisionsGameTests {
                     && inv.countItem(Items.BEEF)==1 && p.inventoryMenu.getCarried().isEmpty()
                     && !inputs.fieldDue(elapsed,100), "Paid loaf consumed and original hand restored");
             System.out.println("HG_RESTOCK owner="+p.getUUID()+" sales=4 earned=20 "+inputs.shop()
-                    +" wallet="+remaining[0]+" ticks="+using[0]+" food=20 restored=true");
+                    +" wallet="+remaining[0]+" ticks="+using[0]+" food=20 restored=true"
+                    +" credits="+credits+" gold="+f.state().golds);
             f.close();
             h.succeed();
         });

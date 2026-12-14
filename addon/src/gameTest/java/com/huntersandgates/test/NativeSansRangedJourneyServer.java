@@ -441,7 +441,17 @@ public final class NativeSansRangedJourneyServer {
         BlockPos breaking,doorway;int breakingAt;boolean breakStopped;float miningHealth;
         final ArrayDeque<BlockPos> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingRouteAt;
         Vec3 lastOpenShot;
-        int lastOpenTick,repositionSteps;
+        int lastOpenTick,repositionSteps,aimHeld,aimTicks,aimReady,aimFired;
+        boolean holdOpenShot(ServerPlayer p,net.minecraft.world.entity.Mob nearest,List<net.minecraft.world.entity.Mob> bodies) {
+            if(breaking!=null||doorway!=null||!p.onGround()||p.isUsingItem()||!nearest.isAlive()
+                    ||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return false;
+            int remaining=Math.max(0,CLASS_SHOT_SPACING-(ticks-lastClassShot));
+            if(!NativeJobWalkPlanner.settleAim(p.distanceToSqr(nearest),nearest instanceof net.minecraft.world.entity.monster.RangedAttackMob,p.hurtTime>0,
+                    remaining,aimHeld,nearest.invulnerableTime)||!clearObservedClassShot(p,nearest,bodies))return false;
+            for(var body:bodies)if(body instanceof net.minecraft.world.entity.monster.RangedAttackMob
+                    &&body.getTarget()==p&&PowerCombat.hasLoadedLineOfSight(p,body))return false;
+            return true;
+        }
         net.minecraft.resources.ResourceKey<Level> walkingWorld;
         final List<Map<String,Object>> doorwayInputs=new ArrayList<>();
         final List<Map<String,Object>> walkStartPlans=new ArrayList<>();
@@ -706,7 +716,20 @@ public final class NativeSansRangedJourneyServer {
             }
             var nearest=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
                     .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());
-            movementThreat=nearest.getUUID();move(p,nearest,false,mobs);
+            movementThreat=nearest.getUUID();
+            // In the original chamber only, keep a clear muzzle briefly
+            // instead of strafing behind cover before deciding whether to
+            // fire. All targeting, paid casts and cooldowns run below.
+            boolean settled=holdOpenShot(p,nearest,mobs);
+            if(settled){
+                aimHeld++;aimTicks++;
+                if(ticks-lastClassShot>=CLASS_SHOT_SPACING)aimReady++;
+                s.report.put("native_job_open_shot",Map.of("held_ticks",aimTicks,"ready_ticks",aimReady,
+                        "target",nearest.getUUID(),"tick",ticks,"consecutive",aimHeld));
+            }else{
+                aimHeld=0;
+                move(p,nearest,false,mobs);
+            }
             var target=offensiveTarget(p,mobs);
             if(breaking!=null||target==null||!clearObservedClassShot(p,target,mobs))return;
             lastOpenShot=p.position();lastOpenTick=ticks;
@@ -751,6 +774,7 @@ public final class NativeSansRangedJourneyServer {
             }else if(recoveryPause)s.report.put("native_job_last_basic_withheld_for_recovery",
                     s.report.get("native_job_last_paid_input_recovery_pause"));
             else if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);
+            if(settled&&lastClassShot==ticks)s.report.put("native_job_open_shot_inputs",++aimFired);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest)){
                 if(domainInputs.isEmpty()&&nearest instanceof net.minecraft.world.entity.monster.RangedAttackMob){
                     if(openingGroupTick<0)openingGroupTick=ticks;

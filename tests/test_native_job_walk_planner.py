@@ -205,6 +205,17 @@ public final class NativeJobWalkPlannerProbe {
         var south=new NativeJobWalkPlanner.Point(0,98,2.24);
         var bodies=new ArrayList<NativeJobWalkPlanner.Point>();
         bodies.add(new NativeJobWalkPlanner.Point(3,98,0));
+        for(int remaining=0;remaining<=3;remaining++){
+            need(NativeJobWalkPlanner.settleAim(25,false,false,remaining,3-remaining,10+remaining),"Last ticks of safe shot");
+            need(!NativeJobWalkPlanner.settleAim(25,false,false,remaining,0,11+remaining),"Never wait on a protected body");
+        }
+        for(double unsafe:new double[]{-1,24.999,144.01,Double.NaN,Double.POSITIVE_INFINITY})
+            need(!NativeJobWalkPlanner.settleAim(unsafe,false,false,0,0,0),"Aim only inside the supported interval");
+        need(!NativeJobWalkPlanner.settleAim(144,true,false,0,0,0)
+                &&!NativeJobWalkPlanner.settleAim(144,false,true,0,0,0)
+                &&!NativeJobWalkPlanner.settleAim(144,false,false,0,4,0)
+                &&!NativeJobWalkPlanner.settleAim(144,false,false,4,0,0)
+                &&NativeJobWalkPlanner.settleAim(144,false,false,0,0,0),"Archer, recent hit and spacing force ordinary decisions");
         double open=NativeJobWalkPlanner.retreatScore(north,bodies,2.24,0,-1);
         for(double tooNear:new double[]{0,3.99,15.999,Double.NaN,Double.POSITIVE_INFINITY})
             need(NativeJobWalkPlanner.firingOpportunity(tooNear,true,true)==0,"No preference without real separation");

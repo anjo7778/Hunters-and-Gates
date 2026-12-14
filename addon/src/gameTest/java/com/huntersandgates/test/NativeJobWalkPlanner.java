@@ -95,6 +95,16 @@ final class NativeJobWalkPlanner {
         return covered==0?0:2.25+.25*Math.min(8,covered);
     }
 
+    // Only keep a safe, already open shot across the last few ticks
+    // before the next input. Never hold against a visible archer or
+    // an incoming melee group, and always reconsider after a missed shot.
+    static boolean settleAim(double distanceSquared,boolean archer,boolean hurt,int remaining,
+                             int consecutive,int hurtWindow) {
+        return Double.isFinite(distanceSquared)&&distanceSquared>=25&&distanceSquared<=144
+                &&!archer&&!hurt&&remaining>=0&&remaining<=3&&consecutive>=0&&consecutive<4
+                &&hurtWindow>=0&&hurtWindow<=10+remaining;
+    }
+
     // A terrain ray is only a preference among previously admissible
     // retreats. Keep the unmodified evasive ranking in close quarters.
     static double firingOpportunity(double clearanceSquared,boolean first,boolean endpoint) {

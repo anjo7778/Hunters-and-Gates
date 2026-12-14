@@ -20,8 +20,43 @@ Order of work:
 
 Qualify actual starting services, original terrain and construction, safe destination admission, save/reopen, absence/presence profiles, native and rendered regressions and performance before expanding. Keep full original evidence and test inventory; no fixture-only or partial acceptance claims.
 
-### 3.1.2 — Architecture
-Independently research/prepare free licensed Planet Minecraft and other approved structures now. Pilot 10–15 representative templates; 75 and larger libraries are optional ambitions. Verify individual modification/redistribution rights, author/source/hash, format conversion, footprints, rotations, foundations, entrances, chunk palettes and service markers. Integrate physical placement after the generator contract is stable. Preserve required functional building categories and regional architectural diversity.
+### 3.1.2 — Architecture, realistic street decoration and reusable asset qualification
+
+Owner-approved asset priorities: City Decorations Pack first, the previously selected individual buildings next, and automated Mattupolis screening/extraction for the broader architecture library. Prepare assets in parallel with 3.1.1 where independent; actual placement and integration follow a stable generator contract. World-generation correctness and optimization remain the first overall Alpha 3 implementation priority. Do not block them on asset discovery.
+
+**Zero-cost and rights gate:** all named assets below are candidates, not licensed/qualified imports or completed work. Reopen each creator's original project page; verify free acquisition, modification and redistribution of extracted/converted assets for the intended distribution. Credit alone and a free download are not blanket permission. Preserve creator, source URL, exact license/permission evidence, version, downloaded and derivative hashes, attribution and conversion provenance. Exclude unclear, incompatible or third-party material; use original or permissively licensed alternatives for missing categories. Do not bypass paywalls or bundle full maps unnecessarily.
+
+**Priority A — realistic streets and public spaces.** Inspect the [City Decorations Pack (advertised 126 schematics)](https://www.planetminecraft.com/project/1-16-5-city-decorations-pack-100-schematics/) first. Confirm creator, exact contents, rights and format; qualify all useful compatible props through the shared pipeline. Prefer streetlights, traffic lights, road signs, bins/dumpsters, benches, bus stops, planters, utility boxes, barriers/fences, parking props, fountains, plazas, containers and kiosks where actually supplied and suitable. Do not assume every listed type exists in the pack.
+
+- Reuse CityWorld/road/sidewalk/district and service authorities; place props deterministically from contextual street geometry, district, road class, intersections, traffic direction and building entrances. Align to curb, sidewalk and grade, with realistic rotation, spacing, density and regional style. Do not randomly spam decorations.
+- Downtown/commercial: appropriate signage, lighting, pedestrian furniture and transit stops. Residential: quieter spacing, bins, greenery and occasional benches. Industrial: utility fixtures, containers and service-yard props. Civic/government: clear approaches, plazas and restrained decoration. Hospitals, malls and stations: purposeful signage, drop-off and pedestrian routes. Adapt rules to local geometry rather than impose identical clutter everywhere.
+- Preserve pedestrian/vehicle clearance, crosswalks, accessible doors, parking, service access, road visibility, reserved lots, terrain ownership and existing player builds. Test collisions, pathfinding, lighting, rotations, chunk borders, slopes, repeatable placement, persistence and native rendering. Decorative traffic signals are not functional traffic-control claims; integrate existing authority if available. Avoid unnecessary block entities, entities, ticking logic and repeated per-chunk asset parsing. Profile density and cost.
+
+**Priority B — individual building candidates.** Screen the entire following list. Pilot 10–15 representative compatible and legally reusable templates, selecting alternatives when necessary; no arbitrary minimum asset count overrides qualification. Candidate names and authors are discovery identifiers, not verified license statements or guarantees of availability.
+
+| Candidate | Creator / search identifier | Intended use |
+| --- | --- | --- |
+| NLC Kommunalwerke — Luxury Apartments | ArcturusPhoenix | Capital apartments |
+| Modern Apartments | Kingslav_Games | Ordinary residential |
+| Modern Apartments 1.20.1 | TCzeze | Residential variety |
+| Cubus House #3 | ArcturusPhoenix | Suburban housing |
+| Cubus House #14 | ArcturusPhoenix / Tranukii | Suburban housing |
+| SITARIA Imperial Towers | ArcturusPhoenix | National Association HQ candidate |
+| Sapphire Tower / Sapphire Hotel | ArcturusPhoenix | Major guild HQ adaptation |
+| Modern Office Building | Kingslav_Games | Offices, agencies, guild branches |
+| OMEGA Observatory | ArcturusPhoenix | Research / Gate analysis |
+| Roentgen General Hospital | TranukiiYT | Hospital; hold out of distributable assets unless noncommercial restriction and intended use are explicitly cleared |
+| New Haven Police Department | LastGhost | Police services |
+| Modern Shopping Mall | elaineandsparky | Retail, restaurants and services |
+| Modern High School | TheXotix | Hunter academy adaptation |
+| Industrial Warehouse | Rovinion | Storage and logistics |
+| QUARTZ Hotel & Wellness | ArcturusPhoenix | Lodging |
+
+**Priority C — general architecture import and qualification pipeline.** Build or reuse a single versioned pipeline from the start, shared by decorations, individual schematics and city-map extractions. Audit existing CityWorld schematic support and prior asset tools first. Ingest supported formats with bounded, validated conversion; reject incompatible/untrusted data. Detect/classify footprints, height, entrances, district/size suitability, orientation, foundations, materials, chunk palettes, interior/service markers and provenance; flag ambiguous segmentation or entrances for review. Automatically screen all suitable candidates, validate all admitted templates structurally and in placement tests, run representative full native/rendered fixtures plus targeted tests for complex or exceptional assets. Test 1.21.1 NeoForge block compatibility, slopes, chunk boundaries, protected reservations, save/reopen, accessible interiors, actual service registration and transactions where applicable, and generation/memory/tick impact. Use an immutable qualified registry; do not promote failures or equate structural validity with functional services. Record reject reasons, screenshots and metrics. Keep runtime lightweight with preprocessed templates, deterministic weighted variety, bounded selection and no whole-map parsing at startup.
+
+**Priority D — Mattupolis expansion.** [Mattupolis — Large Modern City Project](https://www.planetminecraft.com/project/mattupolis-large-modern-city-project/) by mattuFIN is a preferred realistic architecture source for automated screening after the shared import/decoration and pilot workflow is established. Verify original map and extraction/redistribution permissions, including any separate assets. Scan all suitable buildings, segment individual structures rather than import the entire fixed city, classify and qualify them through the same pipeline, retain approved examples for residential/commercial/industrial/civic/landmark variety. Automatically screen all candidates and run appropriate qualification for each admitted template; avoid hundreds of redundant full-world native runs. Human review for ambiguous geometry, aesthetics and rights. Expand towards 50–100 or more qualified buildings only if useful, legal and performant; library breadth is not a mandatory release gate. Combine coherent Mattupolis-style architecture with CityWorld procedural ordinary buildings and selected other sources for regional diversity.
+
+**Acceptance:** actual generated streets look coherent and useful, not random clutter; preserve all required building categories, accessible services, ownership and performance. Test the pilot with Linux/Windows appropriate suites, same-world reopen and real renders, without weakening 3.1.1 performance gates. Report which source assets were discovered, cleared, converted, rejected, integrated and verified separately.
 
 ### 3.1.3 — Living civilization
 Integrate all existing mandatory Alpha 3 systems nationally: Society, Gates, intelligent Hunters/monsters, Guild Empire and autonomous deputy/raids, finite economy and services, Ascension, Covenants/Apostles, human conflict, era-aware World Progression Director, equipment and public UI. Reuse existing authorities and implemented work.

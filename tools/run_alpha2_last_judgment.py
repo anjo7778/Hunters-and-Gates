@@ -19,6 +19,7 @@ import time
 import uuid
 
 import run_alpha2_monarch_acquisition as original
+from run_alpha2_shared_monarch import native_clock
 from run_alpha2_native_components import gradle_launcher, validate_report
 
 ROOT=original.ROOT
@@ -61,6 +62,16 @@ def inventory(root: Path=ROOT) -> tuple[list[str],dict[str,str]]:
     hashes[INVENTORY.as_posix()]=digest(root/INVENTORY)
     hashes[original.PROFILE_FILE]=digest(root/original.PROFILE_FILE)
     return sorted(cases),hashes
+
+
+# GameTestServer skips MinecraftServer's managed wait. With the accelerated
+# loop the 1,200 arena ticks can elapse before native entity tracking starts.
+# Reuse the shared harness for the entire process, never just a failing phase.
+CLOCK_FLAG = "-Palpha2SharedMonarchNativeClock=true"
+
+
+def observe_runtime(console: str) -> dict:
+    return {"original_profile": validate_profile(console), "original_native_clock": native_clock(console)}
 
 
 def validate_profile(console: str) -> dict:
@@ -135,7 +146,7 @@ def main() -> int:
     expression='^(?:'+'|'.join(re.escape(name) for name in cases)+')$'
     require(len(expression)<=4096,'Fixed native selection exceeds the original filter budget')
     command=[*gradle_launcher(args.gradle),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
-             '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',
+             '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',CLOCK_FLAG,
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
     record={'schema':1,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'status':'failed',
             'source_files':hashes,'required_cases':cases,'command':command,'native_process_exit':None,'initial_free_bytes':initial_free,
@@ -168,7 +179,7 @@ def main() -> int:
         record['native']=validate_report(report.read_bytes(),cases,process.returncode)
         record['saved_policy']=original.observe_saved(world,original.PHASES[1])
         console=output/'console.original.log';require(console.stat().st_size<=64*1024*1024,'Native console exceeds its read budget')
-        record['original_profile']=validate_profile(console.read_text(encoding='utf-8',errors='replace'))
+        record.update(observe_runtime(console.read_text(encoding='utf-8',errors='replace')))
         require(original.git('rev-parse','HEAD')==source and not original.git('status','--porcelain','--untracked-files=all')
                 and inventory()[1]==hashes,'Original native source changed during qualification')
         record['status']='passed'

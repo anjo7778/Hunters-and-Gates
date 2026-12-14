@@ -11,6 +11,21 @@ import run_alpha2_last_judgment as runner
 
 
 class LastJudgmentEvidenceChecks(unittest.TestCase):
+    def test_last_judgment_requires_the_original_server_schedule(self):
+        profile = runner.PROFILE_PREFIX + ' alpha2=true fresh=true shared=1 ranged=1 mode=LIVING_WORLD seed=9\n'
+        clock = 'HG_ALPHA2_SHARED_NATIVE_CLOCK ' + json.dumps({
+            'schema': 1, 'scope': 'shared_monarch_entire_native_process',
+            'wait_owner': 'net.minecraft.server.MinecraftServer#waitUntilNextTick',
+            'tick_rate': 20.0, 'nanoseconds_per_tick': 50000000})
+        self.assertEqual('-Palpha2SharedMonarchNativeClock=true', runner.CLOCK_FLAG)
+        observed = runner.observe_runtime(profile + clock)
+        self.assertEqual(20, observed['original_native_clock']['tick_rate'])
+        self.assertFalse(observed['original_profile']['first_job_qualified'])
+        for invalid in ('', clock + '\n' + clock, clock.replace('50000000', '1000000'),
+                        clock.replace('MinecraftServer', 'GameTestServer'), clock.replace('20.0', '100.0')):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                runner.observe_runtime(profile + invalid)
+
     def test_every_new_native_component_is_retained_without_replacing_the_original_sans_inventory(self):
         cases,hashes=runner.inventory()
         self.assertEqual(33,len(cases))

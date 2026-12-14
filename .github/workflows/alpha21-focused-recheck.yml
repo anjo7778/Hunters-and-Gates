@@ -1,0 +1,48 @@
+name: Alpha 2.1 Original God acquisition rating verification
+on:
+  push:
+    branches: [ci/alpha21-native-god-rating-20261214]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 69
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify typed evidence and reject false thresholds
+        run: python -B -m unittest discover -s tests -p test_god_acquisition.py -v
+      - name: Run original full-pack God acquisition with controlled entrant
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=35s 52m bash gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGodAcquisitionGameTest 2>&1 | tee god-rating.log
+      - name: Read original ledgers, inventory and admission evidence
+        if: always()
+        run: python -B tools/verify_god_acquisition.py --source '${{ github.sha }}' --output test-results/powers/god-acquisition
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: god-rating-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/god-rating.log
+            addon/build/gametest-god-acquisition/gametest-results.xml
+            addon/build/gametest-god-acquisition/logs/
+            addon/build/gametest-god-acquisition/crash-reports/
+            addon/build/gametest-god-acquisition/*.json
+            test-results/powers/god-acquisition/
+            addon/build/gametest-god-acquisition/world/playerdata/

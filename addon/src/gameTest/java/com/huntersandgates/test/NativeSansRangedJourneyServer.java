@@ -73,6 +73,35 @@ public final class NativeSansRangedJourneyServer {
         if(active==null||active.finished||active.server!=e.getServer())return;
         try{if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.jobJourney!=null)active.jobJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
+    /** Only the native first Job encounter. Post-damage facts are diagnostics,
+     * never quest credit or attribution to a particular input. */
+    @SubscribeEvent public static void originalJobDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event){
+        var s=active;
+        if(s==null||s.finished||s.jobJourney==null||!s.stage.equals("adopted")
+                ||!s.server.isSameThread()||!(event.getEntity() instanceof net.minecraft.world.entity.Mob mob))return;
+        var j=s.jobJourney;var p=s.player.p;var victim=mob.getUUID();
+        var original=j.originalJobBodies.get(victim);
+        if(original==null||original.body()!=mob||original.actor()!=p||original.level()!=p.serverLevel()
+                ||mob.level()!=original.level()||p.serverLevel().getEntity(victim)!=mob
+                ||!net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,mob))return;
+        var source=event.getSource();float damage=event.getNewDamage();
+        if(!Float.isFinite(damage)||damage<=0)return;
+        var row=new LinkedHashMap<String,Object>();
+        row.put("native_tick",s.server.getTickCount());row.put("body",victim);row.put("type",mob.getType().toString());
+        row.put("damage_type",source.getMsgId());row.put("player_attributed",source.getEntity()==p);
+        row.put("direct",source.getDirectEntity()==null?"none":source.getDirectEntity().getType().toString());
+        row.put("post_damage",damage);row.put("remaining",mob.getHealth());
+        row.put("advancement",net.solocraft.util.JobChangeQuestManager.isAdvancementActive(p));
+        // Keep synchronous basic execution separate from delayed hits.
+        // Timestamp proximity alone cannot make a shot the source of damage.
+        if(j.basicIntent!=null)row.put("during_basic_aimed_at",j.basicIntent);
+        if(j.contacts.size()==1024){
+            j.contacts.remove(512);
+            s.report.put("native_job_post_events_omitted",++j.omittedContacts);
+        }
+        j.contacts.add(row);
+    }
+
     /** Read-only bounded actual native damage-call trace in this explicitly
      * marked disposable scenario. Never cancels/modifies any native event. */
     @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
@@ -405,6 +434,8 @@ public final class NativeSansRangedJourneyServer {
         NativeJobDamageProbe damage;
         net.minecraft.server.level.ServerLevel watchedWorld;UUID watchedSession;
         final List<Map<String,Object>> classOutcomes=new ArrayList<>();
+        final List<Map<String,Object>> contacts=new ArrayList<>();
+        UUID basicIntent;int omittedContacts;
         NativeRangedManifestationProbe manifestation;
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,doorway;int breakingAt;boolean breakStopped;float miningHealth;
@@ -434,6 +465,7 @@ public final class NativeSansRangedJourneyServer {
         JobJourney(Scenario s){
             this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);
             s.report.put("native_job_original_doorway_inputs",doorwayInputs);
+            if(s.stage.equals("adopted"))s.report.put("native_job_original_post_damage",contacts);
             s.report.put("native_job_mining_preemption","current_original_visible_hostile_before_continuation");
             s.report.put("native_job_original_mining_interruptions",miningInterruptions);
             s.report.put("native_job_input_controller","loaded_local_walk_retained_native_doorway_visible_cast");
@@ -808,7 +840,9 @@ public final class NativeSansRangedJourneyServer {
                 if((state(p).PskillPage>=2?2:1)!=page)net.solocraft.network.UseSkillMessage.pressAction(p,0,0);
                 check(state(p).combatmode&&(state(p).PskillPage>=2?2:1)==page&&clearObservedClassShot(p,target,mobs),
                         "Native combat mode/page and original current shot ray must remain valid before basic input");
-                net.solocraft.network.UseSkillMessage.pressAction(p,10+(nativeBasicSlot-1)%8,0);
+                basicIntent=target.getUUID();
+                try{net.solocraft.network.UseSkillMessage.pressAction(p,10+(nativeBasicSlot-1)%8,0);}
+                finally{basicIntent=null;}
             }finally{
                 if((state(p).PskillPage>=2?2:1)!=pageBefore)net.solocraft.network.UseSkillMessage.pressAction(p,0,0);
                 if(state(p).combatmode!=modeBefore)net.solocraft.network.SkillCycleButtonMessage.pressAction(p,0,0);

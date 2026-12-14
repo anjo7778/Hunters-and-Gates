@@ -288,3 +288,35 @@ The working branch is the isolated Judgment pilot. Each CI child adds a targeted
 | `f019c8a7b` | `87e634249` | [49193839616 / 16710300190](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49193839616/artifacts/16710300190) | Failed · original Mage test timed out before Igris | `557f0a6bf6741aaa512a600814e0f600be8d53b80c41094182c7f4aa827d3a73` |
 | `9d3246858` | `c9a81a961` | [49194393721 / 16710147491](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49194393721/artifacts/16710147491) | Failed · paid Rebuke and Fortification active at lethal direct hit before the boss | `8d6e07d6a4f7c11767dc64a17f49a63d982dd4ce20b983d83650a8de7536b4b6` |
 | `520fc8fa1` | `8e32ab170` | [49195081260 / 16709974432](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49195081260/artifacts/16709974432) | Failed · bounded Mage pulse timing, timeout before Igris | `8c660d34ac85d333391ba37580a645839a191c03934a1fb6871cacd8ca219e66` |
+
+## December 13 · defense, shared Divine progression and recovery
+
+The Iron Body field attempt and the independent acquisition checks below use separate pilot revisions. Neither run qualifies the player campaign. The targeted CI branches differ from their parent by the focused test workflow only.
+
+### Iron Body
+
+- The earlier 49191967620 and 49194393721 runs both retained the three native awards of 4,928, 13,312 and 29,952 XP. The observed balances went from level 150 with 157.305433 XP and 310 points, through 152 and 157, to level 168 with 2,557.305433 XP and 364 points. The 48,192 XP total matches the native curve and the ending fractional bank. The controlled job fixture restores its original character and releases the claim during cleanup. Treat the pre-cleanup records as returned checkpoints only. Neither death retention nor replay safety after restart follows from these runs.
+- Pilot ca614cb9f tests a balance choice after two lethal approaches. A paid Rebuke with earned Complete Authority can use its remaining 36-point pool against a direct hit by a tracked live mob in the player's active dungeon encounter. The maximum absorption is eight times the points spent, capped at 65% of the incoming hit. With a full pool this absorbs up to 288 from either observed hit. Spending the pool first would invalidate the live-source check, so the calculation verifies the original source before spending and spends before recording guard or applying reflection. The additional protection does not increase credited guard, ally cover, counter impact or reflection. No extra health, special boss exemption or new payment path is introduced.
+- The first generated description exceeded the 600-character field limit. The corrected description and regenerated catalogue passed the consistency check. At ca614cb9f the targeted Windows run passed 159 JVM and 118 Python checks. The scale is provisional pending more than one encounter.
+
+- In run 49197195090, the paid defense expired at tick 8599. The first ranged impact landed at tick 8608 and four more followed at ten-tick intervals. The character moved about 0.12 blocks across the series and died before demonstrating the proposed heavy guard. The approach failure is preserved. The 742-second suite and its 518.824-second case do not establish a difficulty verdict.
+- Pilot 4bbfcc2c1 changes only test input and diagnostics. A visible distant impact can prompt a later lateral move on supported, unobstructed ground. The controller checks current crowd and collision conditions. The Windows JVM selection passed 162 cases. [Field replay](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49199723461) is tracked separately.
+
+### Independent paths
+
+- On ca614cb9f two new regression tests failed. The shared encounter record could hold only five Gates and eight bodies per class and could never prove Divine. The old payload is unchanged up to those counts. Pilot 4ba6b3096 keeps additions in a bounded continuation_v1 section, rejects duplicate IDs across sections and refuses malformed or extra keys. The world-upgrade lock remains in place.
+- The proposed shared thresholds match Judgment's Divine encounter counts. They require 18 difficult Gates, 24 exceptional victories including six apex victories and the actual earned Transcendent core challenge chain. The native counter rechecks the same live registration and claim. It cannot grant God status, a Job Change, Shadow identity or an optional trial victory. The existing native XP adapter retains one slot per identity and stage. Independent Divine proof must preserve the frozen Complete prefix and Complete must preserve Partial.
+- The targeted Windows run on 4ba6b3096 passed 162 JVM and 118 Python tests. Coverage includes all seven identities, gate, total and apex shortfalls, foreign owners, reordered records, XP tampering and bounded continuation round trips. An ordinary earned Divine playthrough, protected hits, victory, return and reward persistence still require native evidence.
+
+- Run 49197893880 passed 9 and 13 native cases across two reports. Seven independent acquisitions preserved fresh identity without requiring Job Change, paid activation and lifecycle checks including death and respawn. These low-stage results include rejection of premature Divine. They do not verify the final positive Divine award.
+
+### Pre-adoption save safety
+
+- Four invalid empty inventory list types were accepted on 4ba6b3096. The initial exact decoder returned IEEE bytes for numeric checks and failed 15 Windows cases. At b6dfea739 the reader unpacks the doubles locally for the numeric checks and keeps their original representation for paired records. Windows passed 89 with one symlink skip. [Linux ran all 90](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49198533311) and passed without skips. Raw job 151350262920 SHA-256 `2b85c41fc0d9223c1a487c82bd3d5d69d7f3987931782a441e5060622b85a710`.
+- The separate recovery option checks world metadata and earlier integrated player identity without promoting any data. In original archive 16707200896 the decoder matched six standalone files to their owner filenames. The three current/previous world header pairs had seed 606 and observed times 5063/62, 62/62 and 62/62. These dedicated-world decoder samples do not qualify an integrated owner or a full migration.
+
+
+| Pilot | CI | Run and original artifact | Result | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `ca614cb9f` | `1bccdc69e` | [49197195090 / 16710749027](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49197195090/artifacts/16710749027) | Failed · five ranged hits before boss contact, no direct heavy guard observation | `3361b3d76b711be793e6d6f0559da8761ed53ca4cb225e389e12a30b367ff651` |
+| `4ba6b3096` | `ae10d93c6` | [49197893880 / 16711344619](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/49197893880/artifacts/16711344619) | Pass · 22 native acquisition cases including seven independent paths | `5dcc4a6f5b8ea8979a18851e3d7b5ceaea2d98901b75987c40e9b0fd057e0fb0` |

@@ -500,6 +500,32 @@ def evidence(runtime: Path,identity: str,starting: dict,*,challenge_console: str
     return {'journey_sha256':digest(path),'god_sha256':digest(god),'journey':row,'god':donor}
 
 
+def native_stage_payments(console: str, expected: list[str]) -> dict:
+    """Pair each original award with its subsequent post-level save, in order."""
+    def unique(pairs):
+        row = dict(pairs)
+        require(len(row) == len(pairs), 'Repeated native award field')
+        return row
+
+    reward, settled = 'HG_AUTHORITY_NATIVE_REWARD', 'HG_AUTHORITY_SETTLED_BANK'
+    events = [line for line in console.splitlines() if line.startswith((reward, settled))]
+    require(len(events) == len(expected)*2, 'Missing or repeated native award or bank')
+    payments = {}
+    for idx, stage in enumerate(expected):
+        payment, saved = events[2*idx:2*idx+2]
+        require(payment.startswith(reward+' ') and len(payment) <= 2048
+                and re.fullmatch(settled+' '+stage+' [0-9a-f]{64}', saved) is not None,
+                'Unexpected native payment/checkpoint order')
+        item = json.loads(payment[len(reward)+1:], object_pairs_hook=unique)
+        keys = ('prior_level','prior_xp','prior_points','level','xp','points')
+        require(type(item) is dict and set(item) == {'actor','attempt','stage','amount',*keys}
+                and item['stage'] == stage and type(item['amount']) is int
+                and all(type(item[k]) in (int,float) and 0 <= item[k] <= 2**53 for k in keys),
+                'Malformed native award event')
+        payments[stage] = item
+    return payments
+
+
 def stage_banks(runtime: Path, row: dict, console: str) -> list[dict]:
     """Independently reconcile saved player checkpoints, including failure prefixes.
 
@@ -523,6 +549,7 @@ def stage_banks(runtime: Path, row: dict, console: str) -> list[dict]:
     hashes=re.findall(r'^HG_AUTHORITY_SETTLED_BANK (PARTIAL|COMPLETE|DIVINE) ([0-9a-f]{64})\r?$',console,re.M)
     require([kind for kind,_ in hashes]==[s['kind'] for s in stages if s['kind'] in rewards],
             'Missing or repeated post-level native checkpoint')
+    payments=native_stage_payments(console,[stage['kind'] for stage in stages if stage['kind'] in rewards])
     expected={}
     used={actor}
     previous=None
@@ -570,6 +597,11 @@ def stage_banks(runtime: Path, row: dict, console: str) -> list[dict]:
             retained=tag(tag(tag(saved,'NeoForgeData',10),'PlayerPersisted',10),'huntersgates:monarch_stage_xp_v1',10)
             require(identifier(saved,'UUID')==actor and retained==records,'Settled player or receipt mismatch')
             level,xp,points=bank_values(saved)
+            event=payments[kind]
+            require(event['actor']==actor and event['attempt']==attempt and event['amount']==amount
+                    and (event['prior_level'],event['prior_xp'],event['prior_points'])==previous
+                    and (event['level'],event['xp'],event['points'])==(level,xp,points),
+                    'Original native payment differs from the actor, attempt or adjacent saved banks')
         require(xp<8*(2*level+1),'Native leveling has not settled')
         previous=(level,xp,points)
         result.append(dict(kind=kind,level=level,xp=xp,points=points,award=amount))

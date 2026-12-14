@@ -27,7 +27,7 @@ def uid(name, i):
 
 
 class StageBankTests(unittest.TestCase):
-    def read(self, *, receipt=7, xp=253.0, level=152, points=6, owner=1, amount=4928, early=False, duplicate=False, deposit=5085.0, failure=None):
+    def read(self, *, receipt=7, xp=253.0, level=152, points=6, owner=1, amount=4928, early=False, duplicate=False, deposit=5085.0, failure=None, log_change=None):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp).resolve()
             folder=root/'shared-monarch-evidence'/'iron_body'
@@ -45,7 +45,19 @@ class StageBankTests(unittest.TestCase):
                     compound('NeoForgeData',compound('PlayerPersisted',record))))
                 if index==2:
                     (folder/'partial-bank.original.nbt').write_bytes(data)
-                    console='HG_AUTHORITY_SETTLED_BANK PARTIAL '+hashlib.sha256(data).hexdigest()+'\n'
+                    payment=dict(actor=str(uuid.UUID(int=1)),attempt=str(uuid.UUID(int=6)),amount=4928,
+                                 stage="PARTIAL",prior_level=150.,prior_points=0.,prior_xp=157.,
+                                 level=152.,points=6.,xp=253.)
+                    if isinstance(log_change,dict):
+                        payment.update(log_change)
+                    reward="HG_AUTHORITY_NATIVE_REWARD "+json.dumps(payment)+"\n"
+                    bank="HG_AUTHORITY_SETTLED_BANK PARTIAL "+hashlib.sha256(data).hexdigest()+"\n"
+                    console=reward+bank
+                    if log_change=="missing":console=bank
+                    if log_change=="repeated":console=reward+console
+                    if log_change=="reversed":console=bank+reward
+                    if log_change=="keys":console=console.replace('{"actor":','{"amount":4928,"actor":')
+                    if log_change=="trailing":console+="HG_AUTHORITY_SETTLED_BANK PARTIAL bad\n"
                     if duplicate:
                         console+=console
                     pending=compound('sololeveling:player_variables',
@@ -86,6 +98,15 @@ class StageBankTests(unittest.TestCase):
 
     def test_exact_partial(self):
         self.assertEqual([0,0,4928],[record['award'] for record in self.read()])
+
+    def test_native_payment_log_and_original_banks_must_agree(self):
+        for change in ("missing","repeated","reversed","keys","trailing",
+                       dict(actor=str(uuid.UUID(int=2))),dict(attempt=str(uuid.UUID(int=4))),
+                       dict(stage="COMPLETE"),dict(amount=4929),dict(prior_level=151),
+                       dict(prior_xp=157.25),dict(prior_points=False),dict(level=153),
+                       dict(xp=253.01),dict(points=9),dict(other=0)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.read(log_change=change)
 
     def test_wrong_stage_or_receipt(self):
         for case in (dict(receipt=5),dict(early=True),dict(duplicate=True),dict(deposit=5086.0),dict(owner=10),dict(amount=4000)):

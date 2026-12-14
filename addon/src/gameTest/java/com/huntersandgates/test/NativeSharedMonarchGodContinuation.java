@@ -535,7 +535,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private final List<Map<String,Object>> approachInputs=new ArrayList<>();
     private int approachSwings,approachHits,lateralSteps;
     private Walking.Burst observedBurst;
-    private final Map<UUID,Integer> publicSequences=new HashMap<>();
+    private final Walking.WarningWindow warnings=new Walking.WarningWindow();
     private int publicSignals;
     private int burstSteps,burstStarts;
     private Map<String,Object> lastApproach;
@@ -561,15 +561,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             // clock, hidden attacker coordinates or native state changes.
             if(mob instanceof DungeonMobEntity seen){
                 String action=seen.currentAction();
+                int elapsed=warnings.observe(mob.getUUID(),seen.actionSequence(),age);
                 boolean special=Walking.fieldSpecial(action);
-                if(publicSignals<128&&!Objects.equals(publicSequences.put(mob.getUUID(),seen.actionSequence()),seen.actionSequence())){
+                if(publicSignals<128&&elapsed==0){
                     publicSignals++;
                     System.out.println("HG_FIELD_SIGNAL age="+age+" target="+mob.getUUID()+" action="+action
                             +" sequence="+seen.actionSequence()+" distance="+Math.sqrt(distance));
                 }
-                if(distance<=warningRange&&(special||Walking.attackCue(action))){
+                // In the 1406-tick attempt one spawn_split was still
+                // displayed 49 ticks later. Its continued display is not a
+                // fresh warning. Keep the actor in normal threat selection.
+                if(Walking.WarningWindow.reacting(elapsed)&&distance<=warningRange&&(special||Walking.attackCue(action))){
                     warningRange=distance;warning=seen;
-                }else if(special&&distance>64&&distance<=distantRange){
+                }else if(Walking.WarningWindow.reacting(elapsed)&&special&&distance>64&&distance<=distantRange){
                     distant=seen;distantRange=distance;
                 }
             }
@@ -833,6 +837,9 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         var before=p.position();double mana=HunterMana.current(p);float health=p.getHealth();
         p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x(),next.y(),next.z(),p.getYRot(),p.getXRot(),p.onGround()));
         walkingInputs++;
+        if(walkingStatus.startsWith("visible_")&&walkingInputs%4==0&&contextual())
+            System.out.println("HG_FIELD_STEP age="+age+" action="+walkingStatus+" requested="+vector(next).subtract(before)
+                    +" actual="+p.position().subtract(before)+" from="+before+" to="+p.position());
         h.assertTrue(Math.hypot(p.getX()-before.x,p.getZ()-before.z)<=.240001
                         &&Math.abs(p.getY()-before.y)<=step+1.0e-6&&PowerCombat.hasLoadedBlockSupport(dungeon,p)
                         &&HunterMana.current(p)==mana&&p.getHealth()==health,
@@ -980,6 +987,25 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 "special_signature_the_last_experiment","special_signature_the_last_experiment_surge",
                 "special_signature_the_last_experiment_echo","special_devour","special_spawn_split",
                 "special_chaos_maul","special_warp_charge","special_void_rend","special_collapse");
+        // The synchronized sequence is per attacker. Do not refresh an
+        // earlier warning on a duplicate frame or after losing sight.
+        static final class WarningWindow {
+            private record Seen(int sequence,int first){}
+            private final Map<UUID,Seen> attackers=new HashMap<>();
+            static boolean reacting(int elapsed){return elapsed>=0&&elapsed<12;}
+            int observe(UUID id,int sequence,int age){
+                if(id==null||age<0)return -1;
+                var prior=attackers.get(id);
+                if(prior==null){
+                    if(attackers.size()>=256)return -1;
+                }else{
+                    if(age<prior.first()||sequence<prior.sequence())return -1;
+                    if(sequence==prior.sequence())return age-prior.first();
+                }
+                attackers.put(id,new Seen(sequence,age));
+                return 0;
+            }
+        }
         static boolean fieldSpecial(String name){return name!=null&&SPECIALS.contains(name);}
         static Point evadeSpecial(String action,Point at,Point source,List<Point> close,Box body,double step,
                                   Terrain terrain,Predicate<Point> allowed){

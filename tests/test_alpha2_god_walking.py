@@ -196,6 +196,24 @@ public final class GodWalkingProbe {
         floor.liquids.add(new Box(-1,1,-1,1,3,-.301));
         need(spaceGroup(start,aim,threats,BODY,.6,floor,ALL)==null,"revalidate blocked swept retreat");
     }
+    static void staleSignals(){
+        var w=new WarningWindow();
+        UUID split=new UUID(0,1),other=new UUID(0,2);
+        need(w.observe(split,1,1269)==0,"new warning");
+        need(w.observe(other,1,1301)==0,"another source with the same sequence");
+        int reactions=0;
+        for(int age=1301;age<=1350;age++){
+            int delta=w.observe(other,1,age);
+            need(delta==age-1301,"repeated display cannot refresh the clock");
+            if(WarningWindow.reacting(delta))reactions++;
+        }
+        need(reactions==12&&!WarningWindow.reacting(w.observe(split,1,1351)),"no endless orbit or rearm on reacquiring sight");
+        need(w.observe(other,2,1400)==0&&w.observe(other,1,1401)<0,"true new swing and stale signal");
+        need(w.observe(other,2,1406)==6&&w.observe(other,2,1399)<0,"real impact within the window and no clock reversal");
+        need(!WarningWindow.reacting(w.observe(other,2,1412))&&!WarningWindow.reacting(-1),"bounded response");
+        for(int i=3;i<=256;i++)need(w.observe(new UUID(0,i),4,1413)==0,"bounded new attacker");
+        need(w.observe(new UUID(0,257),1,1414)<0&&w.observe(split,2,1415)==0,"retain existing actors at capacity");
+    }
     static void special(){
         String name="special_signature_first_draft_surge";
         Point at=new Point(0,1,0),far=new Point(12,1,0);
@@ -317,7 +335,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "special"->special();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "signals"->staleSignals();case "special"->special();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -385,6 +403,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_spacing_in_overlapping_guard_reach(self): self.control("group")
     def test_withdraw_on_visible_swing_only(self): self.control("withdrawal")
     def test_active_encounter_uses_native_regions(self): self.control("pursuit")
+    def test_one_public_sequence_cannot_displace_every_defense(self): self.control("signals")
     def test_public_special_reaction_respects_other_guards(self): self.control("special")
     def test_supported_guard_pass(self): self.control("passage")
     def test_supported_flank_retains_input_and_floor_limits(self): self.control("flank")

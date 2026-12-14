@@ -25,6 +25,7 @@ public final class MonarchCommands {
         event.getDispatcher().register(Commands.literal("huntermonarch")
                 .executes(c -> status(c.getSource()))
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
+                .then(Commands.literal("prepare").executes(c -> preparation(c.getSource())))
                 .then(Commands.literal("roster").executes(c -> roster(c.getSource())))
                 .then(Commands.literal("inspect").executes(c -> inspect(c.getSource())))
                 .then(Commands.literal("development").executes(c -> development(c.getSource())))
@@ -76,6 +77,17 @@ public final class MonarchCommands {
                                         .executes(c -> change(c.getSource(), r -> r.withCandidateChance(IntegerArgumentType.getInteger(c, "per_million"))))))));
     }
 
+    private static int preparation(CommandSourceStack source) throws CommandSyntaxException {
+        var player=source.getPlayerOrException();
+        if(!player.isAlive() || player.isSpectator() || !MonarchWorldSettings.active(player.server)
+                || player.serverLevel()!=player.server.overworld() || MonarchAuthorityTrials.ownsReturn(player)) {
+            source.sendFailure(Component.literal("Check your supplies in the Overworld after completing your return."));
+            return 0;
+        }
+        player.sendSystemMessage(Component.literal(MonarchTrialPreparation.describe(player)));
+        return 1;
+    }
+
     private static int authority(CommandSourceStack source) throws CommandSyntaxException {
         for(var line:MonarchAuthorityTrials.status(source.getPlayerOrException()))source.sendSuccess(()->Component.literal(line),false);
         return 1;
@@ -123,7 +135,7 @@ public final class MonarchCommands {
         var player = source.getPlayerOrException();
         var monarch = MonarchNativeAccess.definition(player);
         source.sendSuccess(() -> Component.literal(monarch.map(d -> d.name() + " lineage. Native level: " + NativeHunterAccess.level(player)
-                + ". Authority, trial stages and abilities retain their earned requirements.")
+                + ". Use /huntermonarch prepare to check your supplies and worn gear. Authority, trial stages and abilities retain their earned requirements.")
                 .orElse(NaturalMonarchChoice.enabled(player)
                         ?"Use /huntermonarch path for independent lineages. Shadow requires the original Job Change. Judgment is an initial awakening."
                         :"No registered Monarch lineage. Complete the native Job Change requirements and your power's trial before selection.")), false);

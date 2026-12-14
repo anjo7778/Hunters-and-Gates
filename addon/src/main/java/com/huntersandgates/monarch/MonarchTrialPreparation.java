@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.GameRules;
 
 /** Read the real native body and equipment after returning. Recommendations
@@ -19,10 +19,10 @@ final class MonarchTrialPreparation {
         double mana=NativeHunterAccess.mana(owner), maxMana=NativeHunterAccess.maxMana(owner);
         int food=owner.getFoodData().getFoodLevel();
         var advice=new ArrayList<String>();
-        if (MonarchTrialPreparationRules.injured(health,maximum)) advice.add("recover health before the next trial");
+        if (MonarchTrialPreparationRules.injured(health,maximum)) advice.add("recover health before your next fight");
         if (!MonarchTrialPreparationRules.foodSupportsRecovery(food,
                 owner.serverLevel().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)))
-            advice.add("restock food or obtain legitimate healing; ordinary food regeneration is not currently assured");
+            advice.add("restock food or seek healing. Food regeneration may be unavailable");
         if (MonarchTrialPreparationRules.lowMana(mana,maxMana)) advice.add("allow native mana to recover");
         if(MonarchNativeAccess.identity(owner).filter("creation"::equals).isPresent()) {
             int iron=owner.getInventory().countItem(Items.IRON_INGOT);
@@ -31,12 +31,16 @@ final class MonarchTrialPreparation {
                     +" for Complete and "+MonarchTrialPreparationRules.creationIron(Kind.DIVINE)
                     +" for Divine, plus spares for retries");
         }
-        var equipment=new ArrayList<ItemStack>();
-        owner.getArmorSlots().forEach(equipment::add);
-        equipment.add(owner.getMainHandItem());equipment.add(owner.getOffhandItem());
-        if (equipment.stream().anyMatch(stack->stack.isDamageableItem()
-                && MonarchTrialPreparationRules.needsRepair(stack.getDamageValue(),stack.getMaxDamage())))
-            advice.add("inspect worn gear at an anvil with matching material and XP, or replace it");
+        for(var slot:List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
+                EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND)){
+            var item=owner.getItemBySlot(slot);
+            if(!item.isDamageableItem()||!MonarchTrialPreparationRules.needsRepair(item.getDamageValue(),item.getMaxDamage()))continue;
+            int left=item.getMaxDamage()-item.getDamageValue();
+            var material=com.huntersandgates.equipment.GearProfiles.find(item)
+                    .map(profile->profile.repair()).filter(id->!id.isBlank()).orElse("matching material");
+            advice.add(slot.getName()+" durability "+left+"/"+item.getMaxDamage()
+                    +". Check anvil cost with "+material+" and experience levels, or replace the item");
+        }
         int meals=0,drinks=0;
         for(int index=0;index<=36;index++){
             var item=index==36?owner.getOffhandItem():owner.getInventory().getItem(index);
@@ -47,7 +51,7 @@ final class MonarchTrialPreparation {
             advice.add("at a staffed food counter use /hgfood menu to check stock and price");
         String summary=String.format(Locale.ROOT,"Preparation: HP %.1f/%.1f, mana %.1f/%.1f, food %d/20.",health,maximum,mana,maxMana,food);
         return summary + " Plain staples "+meals+", plain healing drinks "+drinks+"." + (advice.isEmpty() ? " Restock and check your actual cooldowns before committing."
-                : " Recommended: " + String.join("; ",List.copyOf(advice)) + ".")
-                + " You may leave, heal, shop or repair normally after the return; no resources are reset.";
+                : " Recommended: " + String.join(". ",advice) + ".")
+                + " This check leaves your supplies and cooldowns unchanged.";
     }
 }

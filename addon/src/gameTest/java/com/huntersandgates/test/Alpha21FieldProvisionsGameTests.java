@@ -15,6 +15,7 @@ import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.GameType;
@@ -27,7 +28,9 @@ public final class Alpha21FieldProvisionsGameTests {
     @GameTestGenerator
     public static Collection<TestFunction> food() {
         if (!Boolean.getBoolean(Alpha2ConfiguredMonarchAdmissionGameTests.PROPERTY)) return List.of();
-        return List.of(test(17),test(18),new TestFunction("alpha21_field_restock",
+        return List.of(test(17),test(18),new TestFunction("alpha21_field_repair",
+                "huntersgates:alpha21_field_repair","huntersgates:formation_arena",150,4,true,
+                Alpha21FieldProvisionsGameTests::repair),new TestFunction("alpha21_field_restock",
                 "huntersgates:alpha21_field_restock","huntersgates:food_site",150,4,true,
                 Alpha21FieldProvisionsGameTests::restock));
     }
@@ -133,6 +136,79 @@ public final class Alpha21FieldProvisionsGameTests {
             f.close();
             h.succeed();
         });
+    }
+
+    private static String inspect(GameTestHelper h,TestHunters f){
+        var p=f.player;
+        var chest=p.getItemBySlot(EquipmentSlot.CHEST).copy();
+        int xp=p.experienceLevel;
+        var feedback=f.observeNativeCastFeedback(()->{
+            try{
+                return p.server.getCommands().getDispatcher().execute("huntermonarch prepare",
+                        p.createCommandSourceStack().withPermission(0))==1;
+            }catch(com.mojang.brigadier.exceptions.CommandSyntaxException e){throw new AssertionError(e);}
+        });
+        h.assertTrue(feedback.nativeReturned()&&!feedback.truncated()&&feedback.messages().size()==1
+                &&feedback.messages().getFirst().startsWith("chat: Preparation: HP ")
+                &&xp==p.experienceLevel&&ItemStack.matches(chest,p.getItemBySlot(EquipmentSlot.CHEST)),
+                "Private read-only preparation message at player permission: "+feedback);
+        return feedback.messages().getFirst();
+    }
+
+    // Controlled armor, ingot and vanilla experience. The menu consumes
+    // the live items. Never manufacture the output or write Hunter XP.
+    private static void repair(GameTestHelper h){
+        var f=connected(h);
+        var p=f.player;
+        var inv=p.getInventory();
+        var local=new net.minecraft.core.BlockPos(3,2,3);
+        h.setBlock(local.below(),net.minecraft.world.level.block.Blocks.STONE);
+        h.setBlock(local,net.minecraft.world.level.block.Blocks.ANVIL);
+        var pos=h.absolutePos(local);
+        p.setPos(pos.getX()+.5,pos.getY(),pos.getZ()-1.5);
+        int selected=inv.selected;
+        int ingot=(selected+1)%9;
+        var slot=EquipmentSlot.CHEST;
+        h.assertTrue(p.experienceLevel==0&&p.getItemBySlot(slot).isEmpty()
+                &&inv.getItem(selected).isEmpty()&&inv.getItem(ingot).isEmpty(),"Fresh empty test slots");
+        var chest=new ItemStack(Items.IRON_CHESTPLATE);
+        int max=chest.getMaxDamage();
+        chest.setDamageValue(max-1);
+        chest.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Field coat"));
+        p.setItemSlot(slot,chest);
+        inv.setItem(ingot,new ItemStack(Items.IRON_INGOT));
+        h.assertTrue(inspect(h,f).contains("chest durability 1/"+max),"Warn on worn armor");
+        var menu=new net.minecraft.world.inventory.AnvilMenu(1,inv,
+                net.minecraft.world.inventory.ContainerLevelAccess.create(h.getLevel(),pos));
+        var swap=net.minecraft.world.inventory.ClickType.SWAP;
+        p.inventoryMenu.clicked(6,selected,swap,p);
+        menu.clicked(0,selected,swap,p);
+        menu.setItemName("Field coat");
+        menu.clicked(1,ingot,swap,p);
+        var preview=menu.getSlot(2).getItem().copy();
+        var pick=net.minecraft.world.inventory.ClickType.PICKUP;
+        int cost=menu.getCost();
+        h.assertTrue(menu.stillValid(p)&&!preview.isEmpty()&&cost>0&&preview.getDamageValue()==max-1-max/4
+                &&preview.getHoverName().getString().equals("Field coat"),"Exact one-ingot repair preview");
+        menu.clicked(2,0,pick,p);
+        h.assertTrue(menu.getCarried().isEmpty()&&menu.getSlot(0).getItem().getDamageValue()==max-1
+                &&menu.getSlot(1).getItem().is(Items.IRON_INGOT)&&inv.getItem(ingot).isEmpty()
+                &&p.experienceLevel==0,"No pickup or material loss without vanilla XP");
+        p.giveExperienceLevels(cost);
+        menu.clicked(2,0,pick,p);
+        h.assertTrue(ItemStack.matches(menu.getCarried(),preview)&&p.experienceLevel==0
+                &&menu.getSlot(0).getItem().isEmpty()&&menu.getSlot(1).getItem().isEmpty()
+                &&menu.getSlot(2).getItem().isEmpty(),"Pay exactly one ingot and the native level quote");
+        menu.clicked(30+selected,0,pick,p);
+        p.inventoryMenu.clicked(6,selected,swap,p);
+        h.assertTrue(menu.getCarried().isEmpty()&&p.inventoryMenu.getCarried().isEmpty()&&inv.selected==selected
+                &&inv.getItem(selected).isEmpty()&&inv.countItem(Items.IRON_INGOT)==0
+                &&inv.countItem(Items.IRON_CHESTPLATE)==1&&ItemStack.matches(p.getItemBySlot(slot),preview)
+                &&!inspect(h,f).contains("chest durability"),"Re-equip unique repair and clear worn warning");
+        System.out.println("HG_FIELD_REPAIR owner="+p.getUUID()+" before=1 after="+(max-preview.getDamageValue())
+                +" max="+max+" cost="+cost+" denied=true reequipped=true");
+        f.close();
+        h.succeed();
     }
 
     private static void run(GameTestHelper h, int food) {

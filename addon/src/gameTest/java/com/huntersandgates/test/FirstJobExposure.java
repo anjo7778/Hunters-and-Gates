@@ -41,18 +41,35 @@ final class FirstJobExposure {
         var level=p.serverLevel();
         if(entryBars==null){
             var feet=p.blockPosition();
-            for(int i=1;i<=3;i++){
-                var cell=feet.south(i);
-                if(!level.hasChunkAt(cell))return false;
-                if(level.getBlockState(cell).is(Blocks.IRON_BARS)
-                        &&level.getBlockState(cell.above()).is(Blocks.IRON_BARS)){
-                    entryBars=cell;
-                    report.put("grille",cell.toShortString());
-                    break;
-                }
+            // The entry offset can face the pillar at the edge of a
+            // grille. Inspect a small forward fan and align with a visible
+            // interior column before starting either mining input.
+            int best=Integer.MAX_VALUE;
+            for(int dz=1;dz<=4;dz++)for(int dx=-4;dx<=4;dx++){
+                var candidate=feet.offset(dx,0,dz);
+                if(!level.hasChunkAt(candidate)||!level.hasChunkAt(candidate.west())
+                        ||!level.hasChunkAt(candidate.east()))continue;
+                if(!level.getBlockState(candidate).is(Blocks.IRON_BARS)
+                        ||!level.getBlockState(candidate.above()).is(Blocks.IRON_BARS))continue;
+                var ray=level.clip(new ClipContext(p.getEyePosition(),candidate.above().getCenter(),
+                        ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
+                if(ray.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK
+                        ||!ray.getBlockPos().equals(candidate.above()))continue;
+                int cost=Math.abs(dx)+dz;
+                if(!level.getBlockState(candidate.west()).is(Blocks.IRON_BARS)
+                        ||!level.getBlockState(candidate.east()).is(Blocks.IRON_BARS))cost+=12;
+                if(cost<best){best=cost;entryBars=candidate;}
+            }
+            if(entryBars!=null){
+                report.put("grille",entryBars.toShortString());
+                report.put("grille_seen_from",p.position().toString());
+                report.put("straight_ahead",level.getBlockState(new BlockPos(
+                        feet.getX(),feet.getY(),entryBars.getZ())).toString());
             }
         }
         if(entryBars==null||opened==2)return false;
+        if(startedMining<0&&(Math.abs(entryBars.getX()+.5-p.getX())>.10
+                ||entryBars.getZ()+.5-p.getZ()>2.3))return false;
         var cell=opened==0?entryBars.above():entryBars;
         if(!level.hasChunkAt(cell))return true;
         if(!level.getBlockState(cell).is(Blocks.IRON_BARS)){
@@ -111,9 +128,15 @@ final class FirstJobExposure {
                 && JobChangeQuestManager.matchesActiveAttempt(p,m)
                 && p.distanceToSqr(m)<24*24 && p.hasLineOfSight(m))
                 .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
-        if(nearest!=null&&p.distanceToSqr(nearest)<2.25)return;
+        if(nearest!=null&&p.distanceToSqr(nearest)<2.25&&opened==2)return;
         var from=p.position();
         var goal=nearest!=null?nearest.position():entrance.add(0,0,12);
+        if(entryBars!=null&&from.z<entryBars.getZ()+1.4){
+            double x=entryBars.getX()+.5;
+            double z=opened<2?entryBars.getZ()-1.5:entryBars.getZ()+1.5;
+            if(opened<2&&Math.abs(x-from.x)>.10)z=from.z;
+            goal=new net.minecraft.world.phys.Vec3(x,from.y,z);
+        }
         var toward=goal.subtract(from).multiply(1,0,1);
         if(toward.lengthSqr()<.01 || walked>=36)return;
         for(int angle:new int[]{0,30,-30,60,-60}){
@@ -216,6 +239,14 @@ final class FirstJobExposure {
             if (elapsed%100 == 0){
                 report.put("position",p.position().toString());
                 report.put("last_living_tick",elapsed);
+                var center=p.blockPosition();
+                var nearbyCells=new java.util.ArrayList<String>();
+                for(int dx=-4;dx<=4;dx++){
+                    var sample=center.offset(dx,0,1);
+                    if(p.serverLevel().hasChunkAt(sample))
+                        nearbyCells.add(sample.toShortString()+" "+p.serverLevel().getBlockState(sample).getBlock());
+                }
+                report.put("front_row",nearbyCells);
                 report.put("last_hp",p.getHealth());
                 report.put("nearby_attempt_bodies",observed.size());
                 System.out.println("HG_JOB_EXPOSURE ticks=" + elapsed + " bodies="

@@ -338,6 +338,58 @@ class Preservation(unittest.TestCase):
                     preflight.player_record(preflight.read_nbt(path))
                 self.assertEqual(raw, path.read_bytes())
 
+    def recovery_level(self,tick,*,seed=9,owner=ACTOR,xp=.125,paid=False,version=3955):
+        player=compound("Player",player_fields(actor=owner,xp=xp,paid=paid)) if owner else b""
+        return nbt(compound("Data",number("DataVersion",version)+field(1,"initialized",bytes([1]))+
+                   field(4,"Time",struct.pack(">q",tick))+
+                   compound("WorldGenSettings",field(4,"seed",struct.pack(">q",seed)))+player))
+
+    def test_previous_world_has_its_own_earlier_balance(self):
+        self.strict_fixture(player_fields())
+        (self.source/"level.dat").write_bytes(self.recovery_level(91))
+        (self.source/"level.dat_old").write_bytes(self.recovery_level(43,xp=0))
+        self.rehearse()
+        result=self.cli("--level-recovery")
+        self.assertEqual(0,result.returncode,result.stderr)
+        proof=json.loads(result.stdout)
+        self.assertEqual(43,proof["level_recovery"]["previous_ticks"])
+        self.assertTrue(proof["player_checkpoints"]["integrated_pair_checked"])
+        self.assertFalse(proof["level_recovery"]["native_reopen_verified"])
+
+    def test_previous_level_rejects_drift_and_later_rewards(self):
+        (self.source/"level.dat").write_bytes(self.recovery_level(90))
+        older=self.source/"level.dat_old"
+        ref=backup.describe(self.source,source=True)
+        for change in (dict(tick=91),dict(tick=-1),dict(seed=11),dict(version=12),
+                       dict(owner=str(uuid.UUID(int=1))),dict(paid=True)):
+            with self.subTest(change=change):
+                raw=self.recovery_level(**({"tick":30}|change))
+                older.write_bytes(raw)
+                with self.assertRaises(ValueError):preflight.inspect_level_recovery(self.source,ref)
+                self.assertEqual(raw,older.read_bytes())
+        older.write_bytes(self.recovery_level(90,owner=None))
+        self.assertFalse(preflight.inspect_level_recovery(self.source,ref)["previous_integrated"])
+        older.unlink()
+        with self.assertRaisesRegex(ValueError,"Missing previous"):
+            preflight.inspect_level_recovery(self.source,backup.describe(self.source,source=True))
+
+    def test_empty_inventory_requires_a_known_list_type(self):
+        fields=player_fields()
+        start=fields.index(bytes([9])+text("Inventory"))
+        stop=fields.index(bytes([10])+text("neoforge:attachments"))
+        for kind in (0,10,1,3,8,255):
+            with self.subTest(element=kind):
+                data=fields[:start]+field(9,"Inventory",struct.pack(">Bi",kind,0))+fields[stop:]
+                self.strict_fixture(data)
+                (self.source/PLAYER).write_bytes(nbt(data))
+                ref=backup.describe(self.source,source=True)
+                if kind in (0,10):
+                    self.assertTrue(preflight.inspect_players(self.source,ref)["integrated_pair_checked"])
+                else:
+                    with self.assertRaises(ValueError):
+                        preflight.inspect_players(self.source,ref)
+                self.assertEqual(ref,backup.describe(self.source,source=True))
+
     def test_invalid_players_never_repaired(self):
         for fields in (player_fields(duplicates=True), player_fields(xp=float("nan")),
                        player_fields(xp=-1), player_fields(paid=True), player_fields(independent=True)):

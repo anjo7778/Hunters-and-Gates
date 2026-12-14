@@ -155,6 +155,11 @@ def player_record(saved, *, embedded=False):
     require(len(words) == 4 and any(words), "Missing native player identity")
     actor = str(uuid.UUID(bytes=struct.pack(">4i", *words)))
     inventory = tag(saved, "Inventory", 9)
+    # Preserve the list header even at count zero. Minecraft emits END
+    # for an empty list and COMPOUND for an item list.
+    if isinstance(inventory, tuple):
+        element, inventory = inventory
+        require(element == 10 or element == 0 and not inventory, "Invalid inventory list type")
     slots = set()
     for item in inventory:
         require(item.kind == 10, "Invalid native item record")
@@ -171,6 +176,11 @@ def player_record(saved, *, embedded=False):
     for key in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength", "Intelligence",
                 "Vitality", "Durability", "perception", "Speed", "Mana", "MP"):
         value = tag(native, key, 6)
+        # Exact decoding retains IEEE bytes for the cross-file comparison.
+        # Unpack the validated DOUBLE locally for the numeric checks only.
+        if isinstance(value, bytes):
+            require(len(value) == 8, "Malformed double in player field " + key)
+            value = struct.unpack(">d", value)[0]
         require(math.isfinite(value) and value >= 0, "Unsupported numeric player field " + key)
         if key in ("Level", "SkillPoints"):
             require(value.is_integer(), "Fractional player level or points")
@@ -185,16 +195,38 @@ def player_record(saved, *, embedded=False):
     return actor, (inventory, attachments, persisted)
 
 
+def level_snapshot(data):
+    require(tag(data, "DataVersion", 3) == VERSION and tag(data, "initialized", 1) == 1,
+            "Unsupported recovery level")
+    seed = tag(tag(data, "WorldGenSettings", 10), "seed", 4)
+    tick = tag(data, "Time", 4)
+    require(tick >= 0, "Negative world time")
+    owner = player_record(tag(data, "Player", 10), embedded=True)[0] if "Player" in data else None
+    return seed, tick, owner
+
+
+def inspect_level_recovery(root, reference):
+    names = ("level.dat", "level.dat_old")
+    require(all(name in reference["files"] for name in names), "Missing previous level checkpoint")
+    current, previous = (level_snapshot(tag(read_nbt(root / name, limit=64*MIB, exact_types=True)[1], "Data", 10))
+                         for name in names)
+    require(current[0] == previous[0], "Recovery seed differs")
+    require(previous[1] <= current[1], "Recovery checkpoint is newer than the primary")
+    require(previous[2] is None or previous[2] == current[2], "Recovery integrated owner differs")
+    return {"schema": 1, "previous_ticks": previous[1], "current_ticks": current[1],
+            "previous_integrated": previous[2] is not None, "native_reopen_verified": False}
+
+
 def inspect_players(root, reference):
     paths = [name for name in reference["files"] if name.startswith("playerdata/")
              and name.endswith((".dat", ".dat_old"))]
     require(len(paths) <= 1024 and sum(reference["files"][n]["size"] for n in paths) <= 256*MIB,
             "Player audit batch exceeds the offline inspection bound")
-    level = tag(read_nbt(root / "level.dat", limit=64*MIB), "Data", 10)
+    level = tag(read_nbt(root / "level.dat", limit=64*MIB, exact_types=True)[1], "Data", 10)
     integrated = player_record(tag(level, "Player", 10), embedded=True) if "Player" in level else None
     paired = False
     for name in sorted(paths):
-        actor, state = player_record(read_nbt(root / name, limit=32*MIB))
+        actor, state = player_record(read_nbt(root / name, limit=32*MIB, exact_types=True)[1])
         require(name.removesuffix("_old") == "playerdata/" + actor + ".dat", "Player path and record disagree")
         if integrated and name.endswith(".dat") and actor == integrated[0]:
             require(integrated[1] == state, "Integrated and standalone player checkpoints diverge")
@@ -340,7 +372,7 @@ def inspect_regions(root, reference):
 
 
 def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False,
-          vessel_claims=False, region_checkpoints=False):
+          vessel_claims=False, region_checkpoints=False, level_recovery=False):
     roots = [directory(path) for path in (source, archive, rollback)]
     source, archive, rollback = roots
     for i, root in enumerate(roots):
@@ -361,7 +393,9 @@ def check(source, archive, rollback, source_profile, manifest_sha256, *, player_
         observed = headers(archive / "world", reference, source_profile)
         if region_checkpoints:
             observed["region_checkpoints"] = inspect_regions(archive / "world", reference)
-        if player_checkpoints or vessel_claims:
+        if level_recovery:
+            observed["level_recovery"] = inspect_level_recovery(archive / "world", reference)
+        if player_checkpoints or vessel_claims or level_recovery:
             observed["player_checkpoints"] = inspect_players(archive / "world", reference)
         if vessel_claims:
             observed["vessel_claims"] = inspect_claims(archive / "world", reference)
@@ -387,6 +421,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ("source", "archive", "rollback", "source_profile", "manifest_sha256"):
         parser.add_argument(name)
+    parser.add_argument("--level-recovery", action="store_true",
+                        help="Require level.dat_old, check seed, time and embedded owner. Includes player checks.")
     parser.add_argument("--region-checkpoints", action="store_true",
                         help="Check bounded original region allocations, compression and native chunk headers")
     parser.add_argument("--player-checkpoints", action="store_true",

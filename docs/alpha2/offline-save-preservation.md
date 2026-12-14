@@ -103,3 +103,9 @@ The stopped original Job fixture in CI run 49185527992 has four zero-byte entity
 ### Judgment ownership before adoption
 
 The pre-adoption check rejects a Judgment candidate at the world root and registration or history fields on any holder, including the previous policy snapshot when present. With player checkpoints enabled it also rejects the exact registration attachment on each inspected player. Empty and mistyped records require review. No record is removed, reconstructed or imported. A clean result still requires a separate native upgrade rehearsal and owner review before upgrade support can be enabled.
+
+## Previous world checkpoint
+
+Use --level-recovery for a stopped, pre-adoption copy that includes level.dat_old. This includes the player audit. The reader checks both world headers for initialized 1.21.1 data, matching world seeds and nondecreasing game time. If the recovery level has an embedded player, it checks that native record and requires the same current owner. Earlier inventory and progression may differ. A previous level without a player can predate the first login. An empty inventory accepts only the empty or compound item list type.
+
+This comparison cannot establish provenance from a seed or qualify a native reopen. Keep the independent backup and rollback tree. A missing, incompatible or later checkpoint stops this optional check. Never copy recovery data over the primary to obtain a pass.

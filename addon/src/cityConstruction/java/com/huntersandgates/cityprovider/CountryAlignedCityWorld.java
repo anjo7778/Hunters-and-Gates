@@ -119,6 +119,10 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
             var roads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
             var facilities=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElseThrow();
             var rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow();
+            if(facilities.orderedFeatures()){
+                var city=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+                NationalFeatureOrder.bind(city,city.terrainDelegate().orElseThrow());
+            }
             owner.bindSites(level,geometry,terrain,roads);
             String text=owner.policy()+"\n"+geometry.fingerprint()+"\n"+roads.fingerprint()+"\n"+facilities.fingerprint()+"\n"+rail.fingerprint();
             try{

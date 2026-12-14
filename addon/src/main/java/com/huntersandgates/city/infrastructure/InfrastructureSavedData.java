@@ -28,7 +28,7 @@ public final class InfrastructureSavedData extends SavedData {
     public static InfrastructureSavedData create(InfrastructurePlan plan){return create(plan,false);}
     public static InfrastructureSavedData create(InfrastructurePlan plan,boolean fullWaterFootprints){
         Objects.requireNonNull(plan);
-        if(plan.layout()==InfrastructurePlan.Layout.NATIONAL_PERIMETER&&!fullWaterFootprints)
+        if(plan.nationalPerimeter()&&!fullWaterFootprints)
             throw new IllegalArgumentException("A national annex requires the geographic water policy");
         if(plan.nativePlan())throw new IllegalArgumentException("Native plans require explicit commissioning");
         if(fullWaterFootprints&&(plan.coasts().stream().anyMatch(s->s.fullWater()==null)||plan.islands().stream().anyMatch(s->s.fullWater()==null)))
@@ -68,7 +68,7 @@ public final class InfrastructureSavedData extends SavedData {
             else if(fullWater){
                 if(schema==5){
                     exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed","water_policy","layout_policy");
-                    if(!InfrastructurePlan.NATIONAL_LAYOUT.equals(string(tag,"layout_policy",64)))throw new IllegalArgumentException("Unknown national layout");
+                    InfrastructurePlan.Layout.national(string(tag,"layout_policy",64));
                 }else exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed","water_policy");
                 if(!FullWaterFootprint.POLICY.equals(string(tag,"water_policy",64)))throw new IllegalArgumentException("Unknown complete native water policy");
             }else throw new IllegalArgumentException("Unknown infrastructure schema");
@@ -105,7 +105,7 @@ public final class InfrastructureSavedData extends SavedData {
                 islands.add(new IslandSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples,fullWater?readWater(c):null));
             }
             InfrastructurePlan plan=InfrastructurePlan.restore(seed,geometry,road,facilities,omissions,coasts,islands,hash,
-                    schema==5?InfrastructurePlan.Layout.NATIONAL_PERIMETER:InfrastructurePlan.Layout.ORIGINAL);
+                    schema==5?InfrastructurePlan.Layout.national(string(tag,"layout_policy",64)):InfrastructurePlan.Layout.ORIGINAL);
             if(!tag.contains("completed",Tag.TAG_LONG_ARRAY))throw new IllegalArgumentException("Invalid completion array");
             long[] receipts=tag.getLongArray("completed");long maximum=facilities.stream().mapToLong(f->f.footprint().chunks()).sum();
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
@@ -117,8 +117,8 @@ public final class InfrastructureSavedData extends SavedData {
         if(unreadable)throw new IllegalStateException("Unreadable infrastructure file cannot be overwritten");
         if(preserved!=null)return preserved.copy();
         if(plan.nativePlan())return saveNative(tag);
-        boolean national=plan.layout()==InfrastructurePlan.Layout.NATIONAL_PERIMETER;
-        if(national)tag.putString("layout_policy",InfrastructurePlan.NATIONAL_LAYOUT);
+        boolean national=plan.nationalPerimeter();
+        if(national)tag.putString("layout_policy",plan.layout().policy);
         tag.putInt("schema",national?5:fullWaterFootprints?4:2);
         if(fullWaterFootprints)tag.putString("water_policy",FullWaterFootprint.POLICY);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
         ListTag facilities=new ListTag();for(var f:plan.facilities()){

@@ -113,6 +113,21 @@ public final class CityConstructionNativeProbe {
                 var nativeSite=nativeGenerator.getContext(level).citySites.siteAt(site.centerX(),site.centerZ());
                 require(nativeSite!=null&&nativeSite.level()==roads.cityGrade(site.countryId(),site.cityId()).orElseThrow(),"Final native city ground must use the original road owner's reconciled tier");
             }
+        if(GEOGRAPHIC){
+            var biomes=nativeGenerator.terrainDelegate().orElseThrow().getBiomeSource();
+            require(biomes instanceof com.huntersandgates.cityprovider.NationalFeatureOrder.Source state
+                    && state.hg$orderedFeatures()==facilities.orderedFeatures(),"Terrain feature policy mismatch");
+            if(facilities.orderedFeatures()){
+                var members=biomes.possibleBiomes();
+                var reversed=new java.util.LinkedHashSet<>(List.copyOf(members).reversed());
+                var ordered=com.huntersandgates.cityprovider.NationalFeatureOrder.ordered(reversed);
+                require(ordered.equals(members)&&List.copyOf(ordered).equals(
+                        List.copyOf(com.huntersandgates.cityprovider.NationalFeatureOrder.ordered(members))),
+                        "Feature input membership or order drifted");
+                var ids=ordered.stream().map(b->b.unwrapKey().orElseThrow().location().toString()).toList();
+                require(ids.stream().sorted().toList().equals(ids),"Non-canonical native feature input");
+            }
+        }
         var activeOwners=new LinkedHashMap<String,Object>();
             activeOwners.putAll(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
         if(NativeConstructionTrafficTrial.CORNERS)activeOwners.put("road_furniture",com.huntersandgates.transport.roads.RoadFurnitureServer.planFor(level).orElseThrow().fingerprint());

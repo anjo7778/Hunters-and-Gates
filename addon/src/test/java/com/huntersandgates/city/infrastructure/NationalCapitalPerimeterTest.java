@@ -79,7 +79,7 @@ final class NationalCapitalPerimeterTest {
                     List.of(),InfrastructurePlan.Layout.ORIGINAL);
             assertTrue(original.facilities().stream().noneMatch(f->f.cityId()==0));
             var fitted = RoadGradeAdmission.fit(test.fresh(),test.roads,test.cities,test.terrain,List.of(),test.countries);
-            assertEquals(InfrastructurePlan.Layout.NATIONAL_PERIMETER,fitted.layout());
+            assertEquals(InfrastructurePlan.Layout.ORDERED_PERIMETER,fitted.layout());
             for(var kind:List.of(FacilityKind.HOSPITAL,FacilityKind.RAIL_STATION,FacilityKind.ASSOCIATION,FacilityKind.GOVERNMENT))
                 assertTrue(fitted.facilities().stream().anyMatch(f->f.cityId()==0 && f.kind()==kind),kind.toString());
             var access = RoadAccessPlanner.create(test.roads,List.of(),fitted,test.countries,test.terrain);
@@ -119,11 +119,21 @@ final class NationalCapitalPerimeterTest {
         assertEquals(InfrastructurePlan.Layout.ORIGINAL,input("mercator",3).fresh().layout());
         assertThrows(IllegalArgumentException.class,()->input("mercator",3).replay(fresh));
         assertThrows(IllegalArgumentException.class,()->InfrastructureSavedData.create(fresh,false));
-        for(var plan:List.of(old,fresh)) {
+        var prior=InfrastructurePlan.create(SEED,t.countries,t.cities,t.terrain,t.roads,List.of(),InfrastructurePlan.Layout.NATIONAL_PERIMETER);
+        assertNotEquals(prior.fingerprint(),fresh.fingerprint());
+        assertEquals(prior.facilities(),fresh.facilities());
+        for(var plan:List.of(old,prior,fresh)) {
             var tag = InfrastructureSavedData.create(plan,true).save(new CompoundTag(),null);
             assertEquals(plan==old?4:5,tag.getInt("schema"));
             var loaded = InfrastructureSavedData.load(tag,null);
             assertEquals(0,loaded.completedChunks());
+            assertEquals(plan==fresh,loaded.plan().orderedFeatures());
+            assertEquals(plan!=old,loaded.plan().nationalPerimeter());
+            if(plan!=old){
+                var relabeled=tag.copy();
+                relabeled.putString("layout_policy",(plan==fresh?prior:fresh).layout().policy);
+                reject(relabeled);
+            }
             assertEquals(plan.fingerprint(),t.replay(loaded.plan()).fingerprint());
             var swap = tag.copy();
             if(plan==old){

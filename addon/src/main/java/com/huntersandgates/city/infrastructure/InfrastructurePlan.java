@@ -109,10 +109,19 @@ public final class InfrastructurePlan {
     private final long seed;
     private final CityProviderBinding nativeBinding;
     static final String NATIONAL_LAYOUT="national_capital_perimeter_v1";
-    enum Layout { ORIGINAL, NATIONAL_PERIMETER }
+    enum Layout {
+        ORIGINAL(""), NATIONAL_PERIMETER(NATIONAL_LAYOUT), ORDERED_PERIMETER("national_capital_ordered_features_v2");
+        final String policy;
+        Layout(String policy){this.policy=policy;}
+        static Layout national(String name){
+            for(var kind:values())if(kind!=ORIGINAL&&kind.policy.equals(name))return kind;
+            throw new IllegalArgumentException("Unknown national layout");
+        }
+    }
     private final Layout layout;
     Layout layout(){return layout;}
-    public boolean nationalPerimeter(){return layout==Layout.NATIONAL_PERIMETER;}
+    public boolean nationalPerimeter(){return layout!=Layout.ORIGINAL;}
+    public boolean orderedFeatures(){return layout==Layout.ORDERED_PERIMETER;}
 
     private final String geometryFingerprint,roadFingerprint,fingerprint;
     private final List<Facility> facilities;
@@ -250,7 +259,7 @@ public final class InfrastructurePlan {
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts) {
         return create(seed,countries,cities,terrain,roads,coasts,
-                nationalSites(countries)?Layout.NATIONAL_PERIMETER:Layout.ORIGINAL);
+                nationalSites(countries)?Layout.ORDERED_PERIMETER:Layout.ORIGINAL);
     }
     private static boolean nationalSites(List<Country> countries){
         if(countries.size()!=1)return false;
@@ -262,7 +271,7 @@ public final class InfrastructurePlan {
     // Reopen passes the frozen policy, even when the same site counts would choose a different fresh layout.
     static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                      CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,Layout layout){
-        if(layout==Layout.NATIONAL_PERIMETER&&!nationalSites(countries))
+        if(layout!=Layout.ORIGINAL&&!nationalSites(countries))
             throw new IllegalArgumentException("National annex does not match saved country geometry");
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
@@ -373,7 +382,7 @@ public final class InfrastructurePlan {
         // At most 2,048 deterministic options; large facilities start outside the city core.
         int radius=kind==FacilityKind.AIRPORT?32:24;
         List<Candidate> candidates=candidateCache.computeIfAbsent(width+":"+depth+":"+radius,ignored->
-                layout==Layout.NATIONAL_PERIMETER&&site.capital()
+                layout!=Layout.ORIGINAL&&site.capital()
                         ? perimeter(seed,site,width,depth)
                         : candidates(seed,site,width,depth,radius));
         int tried=0;
@@ -387,7 +396,7 @@ public final class InfrastructurePlan {
             if(cities.stream().anyMatch(c->box.minX<=c.maxChunkX()*16+23&&box.maxX>=c.minChunkX()*16-8
                     &&box.minZ<=c.maxChunkZ()*16+23&&box.maxZ>=c.minChunkZ()*16-8))continue;
             if(roads.stream().anyMatch(r->r.intersects(box.minX,box.minZ,box.maxX,box.maxZ,16)))continue;
-            if(layout==Layout.NATIONAL_PERIMETER&&!sameLand(country,site,box))continue;
+            if(layout!=Layout.ORIGINAL&&!sameLand(country,site,box))continue;
             Direction facing=Math.abs(box.minX+width/2-site.centerX())>Math.abs(box.minZ+depth/2-site.centerZ())
                     ?(box.minX+width/2>site.centerX()?Direction.WEST:Direction.EAST)
                     :(box.minZ+depth/2>site.centerZ()?Direction.NORTH:Direction.SOUTH);
@@ -491,7 +500,7 @@ public final class InfrastructurePlan {
             for(var f:facilities)s.append(f.nativeEndpoint().canonical());return s.toString();
         }
         StringBuilder s=new StringBuilder("huntersgates:infrastructure:").append(POLICY).append('\n').append(seed).append('\n').append(geometryFingerprint).append('\n').append(roadFingerprint).append('\n');
-        if(layout==Layout.NATIONAL_PERIMETER)s.append(NATIONAL_LAYOUT).append('\n');
+        if(nationalPerimeter())s.append(layout.policy).append('\n');
         for(Facility f:facilities){s.append(f.id).append('|').append(f.site.countryId()).append('|').append(f.site.cityId()).append('|').append(f.kind).append('|').append(f.footprint).append('|').append(f.groundY).append('|').append(f.facing).append('|').append(f.templateId).append('\n');for(Room r:f.rooms)s.append(r).append('\n');}
         for(Omission o:omissions)s.append(o).append('\n');for(CoastalSurvey.Site coast:coasts)s.append(coast).append('\n');for(IslandSurvey.Site island:islands)s.append(island).append('\n');return s.toString();
     }

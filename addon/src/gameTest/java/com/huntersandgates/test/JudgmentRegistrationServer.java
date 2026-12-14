@@ -787,7 +787,10 @@ public final class JudgmentRegistrationServer {
             }
             foe=null;
         }
-        if(!exiting&&foe==null&&room<0){
+        // A dormant trigger across several rooms is not a reason to
+        // walk past combatants already released by the original encounter.
+        // Preserve the dormant destination if no connected body exists.
+        if(!exiting&&foe==null&&!originals.isEmpty()){
             for(var mob:originals.values().stream().sorted(Comparator.comparingDouble(m->p.distanceToSqr(m))).limit(32).toList()){
                 int index=Walking.pursuitRegion(regions,here,point(mob.position()));
                 if(index>=0){pursuit=mob;room=index;break;}
@@ -827,7 +830,9 @@ public final class JudgmentRegistrationServer {
             report.put("paid",casts.getFirst().paidAmount());report.put("commit",casts.getFirst().eventId());
             return false;
         }
-        if(room<0||!PowerCombat.hasLoadedBlockSupport(world,p))return false;
+        boolean grounded=PowerCombat.hasLoadedBlockSupport(world,p);
+        report.put("supported",grounded);
+        if(room<0||!grounded)return false;
         var terrain=walkingTerrain(world,p);
         var shape=box(p.getBoundingBox().move(p.position().scale(-1)));
         double step=Math.min(.6,Math.max(0,p.maxUpStep()));
@@ -853,13 +858,19 @@ public final class JudgmentRegistrationServer {
                             &&++inspected[0]<=96&&Walking.standardLane(at,point(target.getEyePosition()),laneTerrain):destination::contains,
                     approach?at->at.horizontalDistance(point(target.position())):destination::horizontalDistance);
             advance.addAll(plan.points());report.put("searched",plan.visited());
+            report.put("waypoints",plan.points().size());
+            report.put("plan_age",age);
+            report.put("plan_origin",here.toString());
             report.put("lanes_inspected",Math.min(96,inspected[0]));report.put("complete_path",plan.complete());
         }
         while(!advance.isEmpty()&&vector(advance.peekFirst()).distanceToSqr(p.position())<1e-8)advance.removeFirst();
         if(advance.isEmpty())return false;
         var next=Walking.advance(here,advance.peekFirst(),.24,shape,step,terrain,
                 at->regions.stream().anyMatch(r->r.bounds().contains(at)));
-        if(next==null){advance.clear();return false;}
+        if(next==null){
+            report.put("blocked_step",Map.of("age",age,"from",here.toString(),"toward",advance.peekFirst().toString(),"lift",step));
+            advance.clear();return false;
+        }
         partyStep(p,next,step);
         return false;
     }
@@ -870,7 +881,11 @@ public final class JudgmentRegistrationServer {
                 next.x(),next.y(),next.z(),p.getYRot(),p.getXRot(),p.onGround()));
         require(Math.hypot(p.getX()-before.x,p.getZ()-before.z)<=.240001&&Math.abs(p.getY()-before.y)<=step+1e-6
                 &&PowerCombat.hasLoadedBlockSupport(world,p),"Supported native dungeon movement");
-        if(before.distanceToSqr(p.position())<1e-10)advance.clear();else steps++;
+        if(before.distanceToSqr(p.position())<1e-10){
+            report.put("unmoved",Map.of("age",age,"from",before.toString(),"request",next.toString(),
+                    "vehicle",p.isPassenger(),"sleeping",p.isSleeping(),"changing",p.isChangingDimension()));
+            advance.clear();
+        }else{steps++;report.put("last_step",age);}
     }
 
     private static Search walk;

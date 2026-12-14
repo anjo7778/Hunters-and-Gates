@@ -848,6 +848,8 @@ def main():
                     and data.get("second_job_attempt") == "null", "Missing native second Job refusal during " + phase)
         owner = str(uuid.UUID(data["owner"]))
         capture(world / "native-world/playerdata" / (owner + ".dat"), dest / (phase + "-player.dat"))
+        if phase == "party" and os.environ.get("HG_ALPHA21_PARTY_RETURN") == "1":
+            capture(world / "native-world/data/hunter_society.dat", dest / "party-society.dat")
         capture(world / "logs/latest.log", dest / (phase + "-latest.log"))
         capture(world / "native-world/data/huntersgates_world_powers.dat", dest / (phase + "-policy.dat"))
         check_tree(expected)

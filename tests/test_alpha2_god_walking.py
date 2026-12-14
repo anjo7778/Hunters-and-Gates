@@ -306,6 +306,21 @@ public final class GodWalkingProbe {
         java.util.function.Predicate<Point> narrow=q->Math.abs(q.z())<.01;
         need(withdraw(a,close,pinch,BODY,.6,floor,narrow)==null,"strict retreat pinned");
         var escape=breakPin(a,close,pinch,BODY,.6,floor,narrow);
+        var corner=new World().floor();
+        corner.blocks.add(new Box(-2,1,-4,-.301,4,1));
+        corner.blocks.add(new Box(-1,1,.301,4,4,2));
+        var pinned=new Point(1.938,2,-1.438);
+        need(flank(a,pinned,BODY,.6,corner,ALL)==null,"both ordinary flanks hit the wall");
+        var side=cornerStep(a,pinned,BODY,.6,corner,ALL);
+        need(side!=null&&side.z()<-.23&&side.horizontalDistance(a)<=.240001,"one supported step along wall");
+        // The perpendicular is between the first two integer checks.
+        // Both endpoint samples clear 1.7, but the actual pass does not.
+        need(cornerStep(a,new Point(1.69,1,-1.32),BODY,.6,corner,ALL)==null,"continuous gap");
+        need(cornerStep(a,pinned,BODY,.6,corner,q->q.z()>-2)==null,"incomplete corridor");
+        need(cornerStep(a,new Point(.7,1,0),BODY,.6,corner,ALL)==null,"enemy overlap");
+        need(cornerStep(a,new Point(Double.NaN,1,0),BODY,.6,corner,ALL)==null,"invalid target");
+        corner.liquids.add(new Box(-1,1,-3,1,3,-2));
+        need(cornerStep(a,pinned,BODY,.6,corner,ALL)==null,"water ahead");
         need(escape!=null&&escape.horizontalDistance(a)<=.240001&&escape.horizontalDistance(close)>3.5
                 &&escape.horizontalDistance(back)>=4,"supported withdrawal into a safe gap");
         need(breakPin(a,close,List.of(close,new Point(-4.12,1,0)),BODY,.6,floor,narrow)==null,"protect secondary margin");

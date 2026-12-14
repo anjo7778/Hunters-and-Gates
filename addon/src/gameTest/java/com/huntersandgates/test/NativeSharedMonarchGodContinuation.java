@@ -756,6 +756,18 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             boolean advancing=next!=null;
             if(next==null&&close.size()==1)next=Walking.flank(start,point(threat.position()),body,step,walkingTerrain(dungeon,p),
                     at->walkingRegions.stream().anyMatch(region->region.bounds().contains(at)));
+            // With one visible guard and both tangents blocked the old
+            // driver waited in the corner until the next attack. Look for
+            // a supported side exit between cues, then re-check every tick.
+            if(next==null&&warning==null&&close.size()==1){
+                var slide=Walking.cornerStep(start,point(threat.position()),body,step,walkingTerrain(dungeon,p),
+                        at->walkingRegions.stream().anyMatch(region->region.bounds().contains(at)));
+                if(slide!=null){
+                    route.clear();walkingStatus="visible_corner_exit";moveSupported(slide,step);
+                    if(p.position().distanceToSqr(vector(start))>1e-10)lateralSteps++;
+                    return true;
+                }
+            }
             if(next!=null){
                 route.clear();
                 walkingStatus=spacing?"visible_group_spacing":advancing?"supported_guard_pass":"visible_guard_flank";
@@ -1279,6 +1291,38 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 if(score>bestScore+EPS){bestScore=score;best=next;}
             }
             return best;
+        }
+        // A short fan along the obstruction. Require an uninterrupted
+        // three-block exit with eventual gain, no close pass through the
+        // hostile, and a real adjacent supported first step. Only that
+        // first step can be sent. Later ticks reacquire threats and terrain.
+        static Point cornerStep(Point at,Point guard,Box body,double step,Terrain terrain,Predicate<Point> allowed){
+            double gap=at.horizontalDistance(guard);
+            if(!at.finite()||!guard.finite()||gap<1.75||gap>6||!allowed.test(at))return null;
+            Point choice=null;
+            double best=0;
+            for(int i=0;i<16;i++){
+                double angle=i*Math.PI/8,dx=Math.cos(angle),dz=Math.sin(angle);
+                double toward=((guard.x-at.x)*dx+(guard.z-at.z)*dz)/gap;
+                if(toward>.65)continue;
+                // Project onto the complete segment, including points
+                // between the three terrain probes.
+                double t=Math.min(3,Math.max(0,toward*gap));
+                double closest=Math.hypot(at.x+t*dx-guard.x,at.z+t*dz-guard.z);
+                if(closest<Math.max(1.7,gap-.55))continue;
+                Point last=at;
+                for(int j=1;j<=3;j++){
+                    var goal=traverse(last,at.x+j*dx,at.z+j*dz,body,step,terrain,allowed);
+                    if(goal==null)break;
+                    last=goal;
+                    if(j!=3||goal.horizontalDistance(guard)<=gap+.03)continue;
+                    double score=goal.horizontalDistance(guard)+2*closest;
+                    if(score<=best)continue;
+                    var start=advance(at,new Point(at.x+dx,at.y,at.z+dz),.24,body,step,terrain,allowed);
+                    if(start!=null){choice=start;best=score;}
+                }
+            }
+            return choice;
         }
         static Point flank(Point at,Point threat,Box body,double step,Terrain terrain,Predicate<Point> allowed){
             double distance=at.horizontalDistance(threat);

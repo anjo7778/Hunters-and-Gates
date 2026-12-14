@@ -1,0 +1,115 @@
+name: Alpha 2.1 Judgment original encounter contact after four native processes
+on:
+  push:
+    branches: [ci/alpha21-party-manual-20261214]
+permissions:
+  contents: read
+jobs:
+  testreadiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Check receipt refusal controls
+        run: python -m unittest discover -s tests -p test_alpha21_judgment_client.py -v
+      - name: Verify original contact followed by native clear, portal and career
+        env:
+          HG_ALPHA21_PARTY_CONTACT: '1'
+          HG_ALPHA21_PARTY_RETURN: '1'
+          ORG_GRADLE_PROJECT_associationGateCheck: 'true'
+          ORG_GRADLE_PROJECT_associationGatePair: 'true'
+          ORG_GRADLE_PROJECT_alpha21StarterParty: 'true'
+          ORG_GRADLE_PROJECT_associationPartyLogout: 'true'
+        run: |
+          timeout --signal=TERM --kill-after=30s 55m python tools/run_alpha21_judgment_association.py --party --source '${{ github.sha }}'
+          python -B -S - <<'PY'
+          import pathlib,json,os,uuid
+          root=pathlib.Path('addon/build/alpha2-association')
+          first,=list(root.glob('*/first.json'))
+          rows=[json.loads((first.parent/(stage+'.json')).read_text()) for stage in ('first','reopen','eye')]
+          assert all(r['source']==os.environ['GITHUB_SHA'] and r['status']=='passed' and r['license_rank']=='E' for r in rows)
+          assert len({r['pid'] for r in rows})==3
+          for key in ('owner','receipt','license_country','license_cycle','run'):
+              assert len({r[key] for r in rows})==1,key
+          f=rows[0]
+          assert uuid.UUID(f['readiness_gate'])!=uuid.UUID(f['owner'])
+          assert f['declined_gate']==f['first_gate']==f['readiness_gate']
+          assert uuid.UUID(f['reservation_gate'])!=uuid.UUID(f['declined_gate'])
+          assert f['declined_elapsed']==200 and f['declined_cancel']
+          for t in (0,100,200):
+              poll=f['declined_poll_'+str(t)]
+              assert poll['target_power']==2100 and 0<poll['team_power']<1596 and poll['search'] is True
+              assert poll['ready'] is False and poll['selected'] is False and poll['available']>=poll['minimum']>=2
+              assert poll['world_tick']==f['declined_poll_0']['world_tick']+t
+          assert any('No suitable team' in x for x in f['readiness'])
+          assert f["finder_poll_"+str(f["finder_elapsed"])]["target_power"]==1100
+          ticks=f['readiness_ticks']
+          assert 0<ticks<=240 and f['readiness'].count(f'Skills cooling down · Gaster {(ticks+19)//20}s')==1
+          assert any(x.startswith('Your native power is ') for x in f['readiness'])
+          assert all(r['finder_empty_on_login'] is True for r in rows)
+          assert len(set(f['finder_selected']))==len(f['finder_selected'])>=2
+          assert 0<=f['finder_elapsed']<=210 and f['age']<=600
+          assert f["finder_poll_"+str(f["finder_elapsed"])]["selected"] is True
+          assert sorted(f['finder_reserved'])==sorted(f['finder_selected'])
+          assert f['finder_released'] is True and f['finder_direction']=='E' and 7<=f['finder_distance']<=9
+          assert all(uuid.UUID(h)!=uuid.UUID(f['owner']) for h in f['finder_reserved'])
+          g=rows[1]
+          assert g['reserved_at_exit'] is True and g['released_at_logout'] is True
+          assert 0<=g['finder_elapsed']<=210 and g['age']<=1200 and 'finder_cancel' not in g
+          assert len({uuid.UUID(r) for r in (f['first_gate'],f['reservation_gate'],g['reservation_gate'])})==3
+          assert len(set(g['finder_selected']))==len(g['finder_selected'])>=2
+          assert sorted(g['finder_reserved'])==sorted(g['finder_selected'])
+          assert all(uuid.UUID(h)!=uuid.UUID(g['owner']) for h in g['finder_reserved'])
+          assert g['finder_direction']=='E' and 7<=g['finder_distance']<=9
+          for r in (f,g):
+              v=r['finder_poll_'+str(r['finder_elapsed'])]
+              assert v['selected'] is True and v['target_power']==1100 and v['team_power']>=836
+          party=json.loads((first.parent/'party.json').read_text())
+          assert party['status']=='passed' and party['source']==os.environ['GITHUB_SHA']
+          assert party['owner']==f['owner'] and party['receipt']==f['receipt'] and party['contact_age']<=600
+          assert party['contact_age']==party['shot_tick']+party['hit_delay'] and party['contact_age']<party['completed_tick']
+          assert party['completed_tick']<=party['exit_tick']<party['home_tick']<=party['age']-40
+          assert party['released'] and party['career_raids']==1 and party['returned_owner']==party['owner']
+          assert party['confirmed'] and set(party['deployed'])==set(party['finder_reserved'])
+          assert party['entry_tick'] < party['dungeon_ready_tick'] <= party['shot_tick']
+          assert party['loss']>0 and party['paid']>0 and party['target'] in party['originals']
+          assert 0 < party["shot_pose"]["distance"] <= 10
+          response=party['shot_feedback']
+          assert response['receipts']==1 and response['cooldown']>0 and response['before']-response['after']==party['paid']
+          assert party['shot_pose']['learned'] is True and party['shot_pose']['visible'] is True
+          print(party['entered_instance'],party['approach_steps'],party['deployed'])
+          print(f['readiness'],f['finder_reserved'],f['finder_response'],f['finder_cancel'])
+          PY
+      - name: Retain exact source component evidence and failures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: alpha21-readiness-license-${{ github.sha }}
+          path: |
+            addon/build/sans-ranged-evidence/
+            addon/build/alpha2-association-evidence/
+            addon/build/alpha2-association/*/*.json
+            addon/build/alpha2-association/*/logs/
+            addon/build/alpha2-association/*/crash-reports/
+            addon/build/sans-ranged-journey*/
+            addon/build/sans-ranged-prepared/
+            addon/build/resources/main/
+            addon/build/resources/gameTest*/
+            addon/build/classes/java/main/
+            addon/build/classes/java/gameTest*/
+            addon/build/test-results/test/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 14

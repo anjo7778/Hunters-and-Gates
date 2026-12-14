@@ -842,6 +842,15 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             /** The whole swept body must be loaded, collision-free and outside liquids. */
             boolean clear(Box query);
         }
+        // Encounter triggers can all be active before the first step. Only
+        // pursue a tracked body through the recorded room/connection graph.
+        static int pursuitRegion(List<Region> graph,Point start,Point target){
+            if(!target.finite()||graph.size()>256)return -1;
+            Set<Integer> goals=new LinkedHashSet<>();
+            for(int i=0;i<graph.size();i++)if(graph.get(i).bounds.contains(target))goals.add(i);
+            var path=regions(graph,start,goals);
+            return path.isEmpty()?-1:path.getLast();
+        }
         static List<Integer> regions(List<Region> regions,Point start,Set<Integer> goals){
             if(!start.finite()||regions.size()>256||goals.isEmpty())return List.of();
             var queue=new ArrayDeque<Integer>();var from=new LinkedHashMap<Integer,Integer>();

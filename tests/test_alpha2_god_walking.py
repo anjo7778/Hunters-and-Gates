@@ -62,6 +62,18 @@ public final class GodWalkingProbe {
         need(!inReach(boundary,1.62,target,3),"Native strict less-than interaction boundary must remain strict");
         need(!inReach(start,1.62,target,Double.POSITIVE_INFINITY),"Invalid reach cannot authorize travel");
     }
+    static void pursuit(){
+        var here=new Point(.5,1,.5);var there=new Point(14.5,1,.5);
+        var a=new Region(new Box(0,0,0,7,5,3),false);
+        var b=new Region(new Box(7,0,0,15,5,3),false);
+        var c=new Region(new Box(6,0,0,8,5,2),true);
+        var graph=List.of(a,b,c);
+        need(pursuitRegion(List.of(a,b),here,there)==-1,"No invented doorway");
+        need(pursuitRegion(graph,here,there)==1,"Active body in connected room");
+        need(pursuitRegion(graph,here,new Point(6.5,1,.5))==0,"Prefer current room in overlap");
+        need(pursuitRegion(graph,here,new Point(14,9,.5))==-1,"Unrecorded floor");
+        need(pursuitRegion(graph,here,new Point(Double.NaN,1,.5))==-1,"Invalid body");
+    }
     static void distantRooms(){
         var world=new World().floor();
         var entrance=new Region(new Box(0,0,0,17,8,17),false);
@@ -287,7 +299,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "withdrawal"->withdrawal();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -354,6 +366,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_visible_distant_burst_respects_crowds_and_floor(self): self.control("burst")
     def test_spacing_in_overlapping_guard_reach(self): self.control("group")
     def test_withdraw_on_visible_swing_only(self): self.control("withdrawal")
+    def test_active_encounter_uses_native_regions(self): self.control("pursuit")
     def test_supported_guard_pass(self): self.control("passage")
     def test_supported_flank_retains_input_and_floor_limits(self): self.control("flank")
     def test_finite_original_limits_and_immutable_path(self): self.control("bounds")

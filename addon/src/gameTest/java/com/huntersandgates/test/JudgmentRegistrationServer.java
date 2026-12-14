@@ -668,6 +668,14 @@ public final class JudgmentRegistrationServer {
         report.put("encounters",instance.encounters().size());report.put("live",originals.size());
         var foe=originals.values().stream().filter(m->p.distanceToSqr(m)<=18*18&&p.hasLineOfSight(m))
                 .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
+        net.minecraft.world.entity.Mob pursuit=null;
+        if(foe==null&&room<0){
+            for(var mob:originals.values().stream().sorted(Comparator.comparingDouble(m->p.distanceToSqr(m))).limit(32).toList()){
+                int index=Walking.pursuitRegion(regions,here,point(mob.position()));
+                if(index>=0){pursuit=mob;room=index;break;}
+            }
+            report.put("pursuit",pursuit==null?"none":pursuit.getUUID().toString());
+        }
         report.put("next_room",room);
         if(foe!=null){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||foe.invulnerableTime>0)return false;
@@ -702,8 +710,14 @@ public final class JudgmentRegistrationServer {
             var current=regions.get(route.getFirst()).bounds();
             var next=route.size()>1?regions.get(route.get(1)).bounds():current;
             var destination=route.size()>1?next:goal;
+            var target=pursuit;
+            boolean approach=route.size()==1&&target!=null;
             var plan=Walking.search(here,4096,48,at->Walking.neighbors(at,shape,step,terrain,
-                    pos->current.contains(pos)||next.contains(pos)),destination::contains,destination::horizontalDistance);
+                    pos->current.contains(pos)||next.contains(pos)),
+                    approach?at->vector(at).distanceToSqr(target.position())<=16*16
+                            &&PowerCombat.blockedEnd(world,p,vector(at).add(0,p.getEyeHeight(),0),target.getEyePosition())
+                                    .distanceToSqr(target.getEyePosition())<1e-8:destination::contains,
+                    approach?at->at.horizontalDistance(point(target.position())):destination::horizontalDistance);
             advance.addAll(plan.points());report.put("searched",plan.visited());
         }
         while(!advance.isEmpty()&&vector(advance.peekFirst()).distanceToSqr(p.position())<1e-8)advance.removeFirst();

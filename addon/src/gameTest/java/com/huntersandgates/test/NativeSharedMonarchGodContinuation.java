@@ -567,15 +567,16 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                     +BuiltInRegistries.ENTITY_TYPE.getKey(threat.getType())+" health="+threat.getHealth()
                     +" distance="+p.distanceTo(threat)+" actor="+p.getUUID()+" instance="+instance.id());
         }
+        var active=List.copyOf(PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
+                PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF));
         lastApproach=Map.of("tick",p.server.getTickCount(),"target",threat.getStringUUID(),
-                "health",p.getHealth(),"max_health",p.getMaxHealth(),"armor",p.getArmorValue(),
-                "active",List.copyOf(PowerRuntime.activeTechniques(p,PowerCatalog.Operator.TRANSFORMATION,
-                        PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF)));
+                "health",p.getHealth(),"max_health",p.getMaxHealth(),"armor",p.getArmorValue(),"active",active);
         face(threat.getEyePosition());
         if(age-lastCast>=24){
             for(String root:List.of("monarch_iron_rebuke","reinforcement_2","super_strength_2")){
                 int range=switch(root){case "monarch_iron_rebuke"->12;case "reinforcement_2"->7;default->18;};
-                if(nearest>range*range||AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0)continue;
+                if(nearest>range*range||AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0
+                        ||active.contains(root))continue;
                 var ability=PowerCatalog.get().abilities().get(root);
                 if(ability==null||!HunterSkills.hasLearned(p,ability.name()))continue;
                 int before=approachInputs.size();
@@ -601,13 +602,26 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             var start=point(p.position());
             var body=box(p.getBoundingBox().move(p.position().scale(-1)));
             double step=Math.min(.6,Math.max(0,p.maxUpStep()));
-            var next=Walking.flank(start,point(threat.position()),body,step,walkingTerrain(dungeon,p),
+            var rooms=Walking.regions(walkingRegions,start,Set.of(lairRegion));
+            Walking.Point next=null;
+            if(!rooms.isEmpty()){
+                var current=walkingRegions.get(rooms.getFirst()).bounds();
+                var goal=rooms.size()>1?walkingRegions.get(rooms.get(1)).bounds():current;
+                var aim=rooms.size()>1?new Walking.Point((goal.minX()+goal.maxX())*.5,start.y(),(goal.minZ()+goal.maxZ())*.5)
+                        :point(Vec3.atBottomCenterOf(encounter.markers().getFirst().position()));
+                next=Walking.passGuard(start,aim,close,body,step,walkingTerrain(dungeon,p),
+                        at->current.contains(at)||goal.contains(at));
+            }
+            boolean advancing=next!=null;
+            if(next==null&&close.size()==1)next=Walking.flank(start,point(threat.position()),body,step,walkingTerrain(dungeon,p),
                     at->walkingRegions.stream().anyMatch(region->region.bounds().contains(at)));
             if(next!=null){
                 route.clear();
-                walkingStatus="visible_guard_flank";
+                walkingStatus=advancing?"supported_guard_pass":"visible_guard_flank";
                 moveSupported(next,step);
                 if(p.position().distanceToSqr(vector(start))>1e-10)lateralSteps++;
+                if(age%20==0)System.out.println("HG_FIELD_PROGRESS age="+age+" route="+walkingStatus
+                        +" position="+p.position()+" target="+threat.getUUID()+" rooms="+rooms.size());
                 return true;
             }
         }
@@ -621,6 +635,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             }
             return true;
         }
+        if(!swing&&nearest<=64&&close.size()>1)return true;
         return nearest<=25&&threat.getDeltaMovement().dot(p.position().subtract(threat.position()))>0;
     }
 
@@ -896,6 +911,37 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 }
                 return best;
             }
+        }
+        // Move around visible guards toward the next connected region. A
+        // tangent chosen solely from a moving hostile can trace a closed orbit.
+        static Point passGuard(Point at,Point aim,List<Point> close,Box body,double step,
+                               Terrain terrain,Predicate<Point> allowed){
+            if(!at.finite()||!aim.finite()||!allowed.test(at)||close.isEmpty()||close.size()>16)return null;
+            double distance=at.horizontalDistance(aim);
+            if(distance<.25)return null;
+            double heading=Math.atan2(aim.z-at.z,aim.x-at.x);
+            Point best=null;
+            double bestScore=-.04;
+            for(int i=0;i<16;i++){
+                double angle=heading+i*Math.PI/8;
+                Point goal=new Point(at.x+Math.cos(angle),at.y,at.z+Math.sin(angle));
+                Point next=advance(at,goal,.24,body,step,terrain,allowed);
+                if(next==null)continue;
+                double gain=distance-next.horizontalDistance(aim);
+                if(gain<-.03)continue;
+                double clearance=0;
+                boolean safe=true;
+                for(var guard:close){
+                    if(!guard.finite())return null;
+                    double before=at.horizontalDistance(guard),after=next.horizontalDistance(guard);
+                    if(after+EPS<Math.min(5,before)){safe=false;break;}
+                    clearance+=Math.min(5,after)-Math.min(5,before);
+                }
+                if(!safe)continue;
+                double score=gain+.25*clearance/close.size();
+                if(score>bestScore+EPS){bestScore=score;best=next;}
+            }
+            return best;
         }
         static Point flank(Point at,Point threat,Box body,double step,Terrain terrain,Predicate<Point> allowed){
             double distance=at.horizontalDistance(threat);

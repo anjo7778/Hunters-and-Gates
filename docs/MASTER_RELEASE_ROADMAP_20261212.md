@@ -1,4 +1,4 @@
-# Hunters & Gates — Master release roadmap (revised 2026-12-13)
+# Hunters & Gates — Master release roadmap (revised 2026-12-14)
 
 **Design direction approved in the owner discussion; implementation and release acceptance are separate.** This document consolidates the revised four-alpha roadmap, parallel worker policy, and subsequent Guild Empire, Hunter Ascension, Sovereign Covenant, human conflict, era progression and divine-monster additions. It supersedes older future-release prioritization where explicitly stated. Preserve older source/evidence records, existing IDs and compatible saved data. Read [ROADMAP.md](ROADMAP.md) for the historical implementation record and the linked source-specific handoffs. Do not treat a design requirement as a completed feature.
 
@@ -14,7 +14,8 @@ Minecraft 1.21.1 / NeoForge, singleplayer first. An original living Solo Levelin
 | --- | --- | --- |
 | Alpha 1 — Awakening | Become a Hunter | Six native Hunter classes, awakening, native System/ranks, combat, movement, Gates, guilds/Association, equipment/economy, simplified settlements, Waystones; finish outstanding natural Survival, physical controls, full-client-restart and Windows acceptance. |
 | Alpha 2 — Age of Monarchs | Surpass human limitations | Full Judgment awakening, ranged kit, natural mastery and Authority/God progression; reuse native Shadow; seven simplified custom Monarchs with distinct core combat, shared advancement and persistence; representative shared endgame qualification rather than seven bespoke God campaigns; shared wheel, HUD/audio and real gameplay qualification. No future-alpha scope expansion in this active branch. |
-| Alpha 3 — Hunter Civilization | Live in a modern Hunter society | Hybrid cities, functional facilities, intelligent raids and monsters, Guild Empire foundations and full routine delegation, Hunter Ascension, early Covenants and Apostle specializations, human conflict foundations, era initialization/World Progression Director, equipment and public UI. |
+| Alpha 3.1 — National Civilization | Establish one functional, performant country | First qualify and optimize the five-city hybrid baseline, then architecture, functional facilities, intelligent raids and monsters, Guild Empire and routine delegation, Hunter Ascension, early Covenants/Apostles, human conflict, era initialization/World Progression Director, equipment and public UI; expand national settlements after qualification. |
+| Alpha 3.2 — International Civilization | Scale the verified national foundation | Multi-country scalability, independently varied city counts, cross-border consistency and performance; reuse existing multi-country code. Both stages remain internal milestones of Alpha 3. |
 | Alpha 4 — War of Sovereigns | Experience a changing world and supernatural conflicts | Dynamic eras, meaningful national crises and supernatural conflicts, autonomous rival Monarchs and patrons, shared advanced Ascension/Covenants including Saints and Divine Champions, international guild branches and alliances, a small distinct divine-boss roster and functional disaster recovery. |
 | Beta — Complete Experience | Integrate and qualify | Long-run simulation, balance across paths, performance, compatibility, natural play, persistent saves, visual/audio consistency, accessibility and reproducible delivery. No new major mandatory feature expansion. |
 | 1.0 — Full release | Stable RPG | Resolve remaining acceptance defects, polish, documentation, onboarding and stable distribution. |
@@ -31,6 +32,10 @@ Planning, not delivery promises: the earlier provisional windows were Alpha 2 la
 - Reuse existing City Overhaul, Tellus/CityWorld, Functional Buildings, Society, Countries/Provinces, Regional Economy, Food Economy, Monster Intelligence, Monster Society, equipment/Phase 6, destruction/reconstruction, story, Routing Bridges, System Integration, and visual V1–V13 work. Inspect exact latest candidates; prior passing component tests do not establish current integrated readiness.
 - Prefer the native SLR/SLHS (Hunter Society) platform, Epic Fight / Weapons of Miracles, ParCool / Epic ParCool, Waystones, JourneyMap, existing economy, existing dungeon providers and compatible furniture/monster content. Evaluate Tellus, CityWorld, WorldEdit, KubeJS, LootJS, GeckoLib, SmartBrainLib, FancyMenu and other optional dependencies only where their exact 1.21.1 NeoForge versions, APIs, licenses, performance and maintenance cost justify adoption. No blind dependency expansion.
 - Data-driven definitions for buildings, services, professions, guild policies, covenant specializations, NPC traits, Gates, monster capabilities, equipment, events, dialogue and quests. Reuse stable IDs and migration paths. Keep original data and compatibility guards even when deprecated features are hidden.
+
+### Dual-runner execution and development roles (2026-12-14)
+
+Follow the [national-first handoff and testing policy](ALPHA3_NATIONAL_WORLDGEN_20261214.md#development-and-testing). ChatGPT primarily maintains design/roadmap; Codex owns implementation and selects/tests changes. Public Linux CI and private Windows native testing may run concurrently on immutable reviewed source, with one heavy job at a time on the owner PC. Preserve the private runner boundary, B: storage, no elevation and release approvals. General automatic scheduling and rendered qualification are pending, not completed. The owner need not specify routine test names.
 
 ### Zero-cost asset rule
 
@@ -228,6 +233,8 @@ The minimum scope remains substantive. Do not replace functional societies with 
 No implementation, worker launch, CI result, release or merge is implied by this scope-only revision.
 
 ## 4. Alpha 3 — Hunter Civilization
+
+**December 14 national-first sequencing:** [Alpha 3 national world-generation and testing handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md) is binding for sequencing. Optimize and correct the hybrid generator FIRST in Alpha 3.1.1 (one country, capital plus four regional sites), then architecture integration, living civilization and measured national expansion. Alpha 3.2 qualifies multi-country scaling only after the national baseline. All required civilization gameplay below remains in scope. Preserve multi-country implementation and previous saves. Independently prepare licensed architecture assets while the generator is being fixed.
 
 ### 4.1 Hybrid city generation and setting
 

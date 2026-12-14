@@ -1,6 +1,11 @@
 package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.navigation.GateNavigation;
+import com.huntersandgates.navigation.GateNavigationService;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import com.huntersandgates.families.sans.ranged.RangedGasterController;
 import com.huntersandgates.families.sans.ranged.RangedManifestationController;
 import com.huntersandgates.families.sans.ranged.RangedManifestationRules;
@@ -562,6 +567,61 @@ public final class JudgmentRegistrationServer {
         report.put("license_cycle",row.registeredCycle());
         report.put("license_country",row.country());
         report.put("license_rank",row.rank());
+        require(finderEmpty(p),"No matchmaking state before first use or after a restart");
+        report.put("finder_empty_on_login",true);
+    }
+
+    private static boolean finderEmpty(ServerPlayer p){
+        var data=p.getPersistentData();
+        return !data.contains("hs_raid_finder_gate")&&!data.contains("hs_gate_pending_gate")
+                &&!data.contains("hs_gate_pending_helpers")&&!data.contains("hs_gate_matchmaking_gate")
+                &&!data.contains("hs_active_gate")&&GateNavigationService.snapshot(p).status()==GateNavigation.Status.NONE
+                &&HunterSocietySavedData.get(p.server.overworld()).allHunterProfiles().stream()
+                    .noneMatch(h->p.getUUID().equals(h.publicContractOwnerId));
+    }
+
+    // Readiness and real matchmaking are separate actions. Native Society
+    // must pick the actual helpers and own every reservation and release.
+    private static void checkFinder(ServerPlayer p,net.minecraft.world.entity.Entity gate){
+        var data=p.getPersistentData();
+        var id=gate.getUUID();
+        long wallet=PlayerGuildFunds.balance(p);
+        require(finderEmpty(p)&&!GateEntryManager.isOccupied(gate),"Reading did not reserve a team");
+        String response=GateEntryManager.startRemoteMatchmaking(p,id.toString());
+        report.put("finder_response",response);
+        var view=GateNavigationService.snapshot(p);
+        var target=view.target();
+        require(data.hasUUID("hs_raid_finder_gate")&&id.equals(data.getUUID("hs_raid_finder_gate"))
+                &&view.status()==GateNavigation.Status.REGISTERED&&target!=null&&id.equals(target.gate())
+                &&GateNavigation.canGuide(view,p.level().dimension().location().toString())
+                &&new net.minecraft.core.BlockPos(target.x(),target.y(),target.z()).equals(gate.blockPosition()),
+                "Real Finder action points at this exact entrance: "+response+" "+view);
+        var guide=GateNavigation.guidance(target,p.getX(),p.getY(),p.getZ(),p.getYRot());
+        report.put("finder_direction",guide.cardinal());
+        report.put("finder_distance",guide.blocks());
+        require(guide.cardinal().equals("E")&&guide.blocks()>=7&&guide.blocks()<=9,"Near east entrance");
+        var pending=data.getList("hs_gate_pending_helpers",net.minecraft.nbt.Tag.TAG_COMPOUND);
+        var selected=new HashSet<UUID>();
+        for(int i=0;i<pending.size();i++){
+            var row=pending.getCompound(i);
+            require(row.hasUUID("id")&&selected.add(row.getUUID("id")),"Unique native helper");
+        }
+        var held=new HashSet<UUID>();
+        for(var h:HunterSocietySavedData.get(p.server.overworld()).allHunterProfiles()){
+            if(!p.getUUID().equals(h.publicContractOwnerId))continue;
+            require(id.equals(h.publicContractGateId)&&h.isIndependent()&&held.add(h.hunterId)
+                    &&h.hasActivePublicContractReservation(p.level().getGameTime()),"Live independent reservation");
+        }
+        report.put("finder_selected",selected);
+        report.put("finder_reserved",held);
+        require(selected.size()>=2&&held.equals(selected)&&data.hasUUID("hs_gate_pending_gate")
+                &&id.equals(data.getUUID("hs_gate_pending_gate"))&&data.getBoolean("hs_gate_pending_remote")
+                &&!data.hasUUID("hs_active_gate")&&!GateEntryManager.isOccupied(gate)
+                &&wallet==PlayerGuildFunds.balance(p),"Ready temporary party before entry: "+response);
+        report.put("finder_cancel",GateEntryManager.cancelRaidFinder(p));
+        require(finderEmpty(p)&&!GateEntryManager.isOccupied(gate)&&wallet==PlayerGuildFunds.balance(p),
+                "Cancellation releases the team and compass without opening the Gate or charging the wallet");
+        report.put("finder_released",true);
     }
 
     // One temporary controlled Gate after the actual paid attack. The request
@@ -600,6 +660,12 @@ public final class JudgmentRegistrationServer {
                     &&!p.getPersistentData().hasUUID("hs_active_gate")
                     &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
                     "Reading readiness leaves payment, clock, raid and mastery alone");
+            checkFinder(p,gate);
+            require(mana==HunterMana.current(p)&&casts.size()==1
+                    &&remain==AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")
+                    &&history.equals(PowerPolicyServer.judgmentHistory(p))
+                    &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
+                    "Reserving and withdrawing confer no raid or progression credit");
         }finally{gate.discard();}
     }
 

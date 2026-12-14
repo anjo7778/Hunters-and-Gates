@@ -257,6 +257,12 @@ public final class NativeLastJudgmentGameTests {
                     return;
                 }
                 move();
+                // Do not spend the entire encounter repeating an evaded single shot.
+                // Keep the quarter-output chip and original time limit. After six
+                // cycles, use ordinary multi-pulse pressure at beginner capacity.
+                if (terminalProbe() && !paidSeen && combatTicks == 145) choices();
+                if (terminalProbe() && combatTicks % 120 == 0)
+                    System.out.println("HG_TERMINAL_APPROACH "+mode+" "+diagnostic());
                 // Bone pressure first can consume a real opponent's evasion;
                 // a later original Gaster input still honors its own cooldown.
                 if (combatTicks%24==0) cast("bone_barrage");
@@ -302,6 +308,9 @@ public final class NativeLastJudgmentGameTests {
             if(continuationFactory!=null)continuation=Objects.requireNonNull(continuationFactory.apply(h,f));
             else {emit(victoryReport);close();h.succeed();}
         }
+        boolean terminalProbe() {
+            return mode==Mode.CANCELED_FATAL || mode==Mode.UNPAID_FATAL;
+        }
         void choices() {
             var old=RangedPreferencesStore.read(f.player).preferences().orElseThrow();
             double output=mode==Mode.VICTORY?1:.25;
@@ -310,8 +319,9 @@ public final class NativeLastJudgmentGameTests {
             // Use actual beginner capacity: one Standard node's three paid
             // pulses and four Standard bones. No level-derived mastery,
             // additional point grant or shortened native cooldown is assumed.
-            var firing=mode==Mode.VICTORY?RangedPreferences.Firing.CONTINUOUS:RangedPreferences.Firing.SINGLE;
-            int bones=mode==Mode.VICTORY?4:1;
+            boolean pressure=mode==Mode.VICTORY || (terminalProbe() && combatTicks>=145);
+            var firing=pressure?RangedPreferences.Firing.CONTINUOUS:RangedPreferences.Firing.SINGLE;
+            int bones=pressure?4:1;
             var requested=new RangedPreferences(old.revision(),
                     new RangedPreferences.Gaster(RangedPreferences.Formation.AUTO,firing,
                             RangedPreferences.BlasterType.STANDARD,1,output,RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW),

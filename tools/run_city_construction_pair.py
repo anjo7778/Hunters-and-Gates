@@ -30,6 +30,59 @@ def digest(path):
     return value.hexdigest()
 
 
+# Limit Python snapshot metadata and per-profile independent copies. Never evict
+# a user's files or trim a scientific control to fit a smaller run.
+MAX_CACHE_ENTRIES = 262144
+MAX_CACHE_BYTES = 8 * 1024**3
+
+
+def manifest_hash(value):
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode("ascii")).hexdigest()
+
+
+def cache_binding(source, native_sha, plan, files):
+    """Only a cache from this exact experiment can populate its paired fresh world."""
+    preset = ROOT / "addon/src/cityConstructionTest/resources/data/huntersgates/worldgen/world_preset/city_full_native_trial.json"
+    lock = ROOT / "addon/modern-city-dependencies.lock.json"
+    dependency, = (entry for entry in json.loads(lock.read_bytes())["mods"] if entry["modId"] == "tellus")
+    installed = ROOT / "addon/.runtime-libs" / dependency["filename"]
+    if not re.fullmatch(r"Tellus-neoforge-[0-9.\-]+\.jar", dependency["filename"]) or digest(installed) != dependency["sha256"]:
+        raise ValueError("Tellus does not match the approved dependency")
+    delegate = json.loads(preset.read_bytes())["dimensions"]["minecraft:overworld"]["generator"]["terrain_delegate"]
+    settings = delegate["settings"]
+    if delegate["type"] != "tellus:earth" or settings["world_scale"] != 30 or delegate["biome_source"]["settings"] != settings:
+        raise ValueError("Inconsistent native terrain and biome settings")
+    # The seed is also checked in the effective server properties on every launch.
+    inputs = dict(source=source, cityworld=native_sha, plan=plan, projection="mercator",
+                  scale=settings["world_scale"], seed=9, preset_sha256=digest(preset), lock_sha256=digest(lock),
+                  tellus=dependency["sha256"], tellus_version=dependency["version"],
+                  catalogue_sha256=digest(ROOT/"addon/src/main/resources/data/huntersgates/geography/natural-earth-50m.json"),
+                  dataset_sha256=manifest_hash(files))
+    return dict(inputs=inputs, identity=manifest_hash(inputs), files=len(files),
+                bytes=sum(item["bytes"] for item in files.values()))
+
+
+def verify_cache_inputs(cache, binding, source, native_sha, plan):
+    snapshot = cache_snapshot(cache)
+    if not snapshot or cache_binding(source, native_sha, plan, snapshot) != binding:
+        raise ValueError("Cached dataset or generation settings changed after the cold run")
+    return snapshot
+
+
+def effective_benchmark_world(properties):
+    keys = {"level-seed": "9", "level-type": "huntersgates:city_full_native_trial"}
+    seen = {}
+    for line in properties.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key.strip() in keys:
+            if key.strip() in seen:
+                raise ValueError("Ambiguous server generation input")
+            seen[key.strip()] = value.strip().replace("\\:", ":")
+    if seen != keys:
+        raise ValueError("Unexpected native benchmark world type or seed")
+
+
 def cache_snapshot(cache):
     """Hash each original file, using cached directory-entry attributes instead of repeated path stats."""
     cache=Path(cache)
@@ -38,6 +91,7 @@ def cache_snapshot(cache):
     files={}
     if not cache.exists():return files
     pending_directories=[cache];pending_hashes=deque()
+    total_entries=total_bytes=0
     def hashed(item,size):
         return item.relative_to(cache).as_posix(),{"bytes":size,"sha256":digest(item)}
     def finish_one():
@@ -45,7 +99,13 @@ def cache_snapshot(cache):
     with ThreadPoolExecutor(max_workers=4,thread_name_prefix="city-cache-verify") as workers:
         while pending_directories:
             directory=pending_directories.pop()
-            with os.scandir(directory) as entries:children=sorted(entries,key=lambda entry:entry.name)
+            children=[]
+            with os.scandir(directory) as entries:
+                for item in entries:
+                    total_entries+=1
+                    if total_entries>MAX_CACHE_ENTRIES or len(Path(item.path).relative_to(cache).parts)>32:
+                        raise ValueError("Dataset cache exceeds the benchmark inventory limit")
+                    children.append(item)
             for entry in children:
                 observed=entry.stat(follow_symlinks=False)
                 if stat.S_ISLNK(observed.st_mode) or getattr(observed,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0):
@@ -53,6 +113,9 @@ def cache_snapshot(cache):
                 item=Path(entry.path)
                 if stat.S_ISDIR(observed.st_mode):pending_directories.append(item)
                 elif stat.S_ISREG(observed.st_mode):
+                    total_bytes+=observed.st_size
+                    if total_bytes>MAX_CACHE_BYTES:
+                        raise ValueError("Dataset cache exceeds the independent copy budget")
                     pending_hashes.append(workers.submit(hashed,item,observed.st_size))
                     if len(pending_hashes)>=16:finish_one()
                 else:raise ValueError("Dataset cache contains a nonregular entry")
@@ -157,6 +220,8 @@ PLANS = {"national": (1, 5), "control": (8, 32)}
 def startup_phases(path, source, mode, *, require_complete=True):
     """Read only the bounded phase markers. Overlapping worker CPU/query times are not wall time."""
     rows = []
+    if mode not in ("cold", "warm", "reopen"):
+        raise ValueError("Unknown startup mode")
     expected = "before_level_load"
     marker = "HG_GEO_PROFILE "
     with path.open(encoding="utf-8", errors="replace") as stream:
@@ -167,7 +232,8 @@ def startup_phases(path, source, mode, *, require_complete=True):
                 raise ValueError("Excessive startup profiling output")
             row = json.loads(line.partition(marker)[2])
             if (row.get("source") != source or row.get("mode") != ("reopen" if mode == "reopen" else "fresh")
-                    or row.get("sequence") != len(rows)+1 or row.get("phase") != expected
+                    or type(row.get("sequence")) is not int or row["sequence"] != len(rows)+1
+                    or row.get("phase") != expected or row.get("phase_limit_reached", False) is not False
                     or not re.fullmatch(r"[a-z_]{1,48}", row.get("next", ""))
                     or expected in ("server_started", "stopped_before_start")):
                 raise ValueError("Wrong source, mode or sequence in native timing log")
@@ -186,8 +252,10 @@ def startup_phases(path, source, mode, *, require_complete=True):
     names = [r["phase"] for r in rows]
     # Reopening published owners must not be counted as a second fresh survey.
     required = ("restore_sites",) if mode == "reopen" else ("country_generation", "city_admission", "road_network", "infrastructure_setup")
-    if require_complete and (expected != "server_started" or not set(required).issubset(names)
-                             or (mode == "reopen" and "city_admission" in names)):
+    observed = tuple(name for name in names if name in required)
+    if require_complete and (expected != "server_started" or observed != required
+                             or (mode == "reopen" and ("country_generation" in names or "city_admission" in names))
+                             or (mode != "reopen" and "restore_sites" in names)):
         raise ValueError("Missing complete mode-specific native startup phases")
     return rows
 
@@ -277,8 +345,10 @@ def run(source, jar, expected_sha, run_name, output, plan="national"):
             stage=output/mode;stage.mkdir()
             observation={"mode":mode,"status":"failed"};receipt["modes"].append(observation)
             if mode=="warm":
+                verify_cache_inputs(bases["cold"]/"tellus/cache", receipt["frozen_cache"], source, expected_sha, plan)
                 observation["independent_cache_copy"]=copy_verified_cache(bases["cold"]/"tellus/cache",base/"tellus/cache")
-            before=cache_snapshot(base/"tellus/cache")
+            before=(cache_snapshot(base/"tellus/cache") if mode=="cold" else
+                    verify_cache_inputs(base/"tellus/cache",receipt["frozen_cache"],source,expected_sha,plan))
             if mode=="cold" and before:
                 raise ValueError("Dataset-cold launch already has cache files")
             if mode!="cold" and not before:
@@ -305,7 +375,10 @@ def run(source, jar, expected_sha, run_name, output, plan="national"):
                 observation["startup"]=startup_observation(result)
                 observation["phases"]=startup_phases(base/"logs/latest.log",source,mode)
                 observation["io"]=io_observation(result, observation["phases"])
+                effective_benchmark_world(base/"server.properties")
                 observation["cache_after"]=cache_snapshot(base/"tellus/cache")
+                if mode=="cold":
+                    receipt["frozen_cache"]=cache_binding(source,expected_sha,plan,observation["cache_after"])
                 if mode=="warm":matched_results(results["cold"],result)
                 observation["status"]="passed"
             finally:

@@ -122,6 +122,32 @@ def _geographic_captures(world, grade, source):
                     raise ValueError(f"Native {key} {layer} differs from original shaping columns")
 
 
+def _national_reservations(active, policy):
+    if len(policy["countries"]) != 1 or active["city_sites"] != 5:
+        if "capital_reservations" in active or "shared_spawn" in active:
+            raise ValueError("Unexpected national observations in another profile")
+        return
+    if not any(item["country"] == 0 and item["city"] == 0 for item in policy["admitted_city_footprints"]):
+        raise ValueError("No admitted capital")
+    kinds = {"HOSPITAL","GOVERNMENT","RAIL_STATION","ASSOCIATION"}
+    rows = active.get("capital_reservations")
+    spawn = active.get("shared_spawn")
+    if not isinstance(rows, dict) or set(rows) != kinds or not isinstance(spawn, list) or len(spawn) != 3:
+        raise ValueError("Missing capital reservations or spawn observation")
+    if any(not _geographic_integer(n,-2000000,2000000) for n in spawn) or not -64 <= spawn[1] < 320:
+        raise ValueError("Spawn observation is outside the world")
+    entrances = set()
+    for kind, row in rows.items():
+        if (not isinstance(row,dict) or row.get("id") != f"f/0/0/{kind.lower()}/0"
+                or any(not _geographic_integer(row.get(k),-2000000,2000000) for k in ("x","z"))
+                or not _geographic_integer(row.get("ground_y"),-64,319)
+                or type(row.get("road_y")) is not int or row["ground_y"] != row["road_y"]):
+            raise ValueError("Wrong capital service identity or road threshold")
+        entrances.add((row["x"],row["z"]))
+    if len(entrances) != len(rows):
+        raise ValueError("Duplicate capital service entrance")
+
+
 def _geographic_checks(data, values, active, world):
     policy, water, grade, building, crossing = (values[name] for name in _GEOGRAPHIC_NAMES)
     _geographic_policy(policy, active, data.get("provider_configuration_hash"))
@@ -130,6 +156,7 @@ def _geographic_checks(data, values, active, world):
     _geographic_captures(world, grade, data["source"])
     _geographic_building(building, world)
     _geographic_building_site(building, policy)
+    _national_reservations(active,policy)
     _geographic_crossing(crossing, world, active)
     countries = policy["countries"]
     per_country, residue = divmod(active["city_sites"], len(countries))

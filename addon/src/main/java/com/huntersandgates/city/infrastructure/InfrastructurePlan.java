@@ -108,6 +108,12 @@ public final class InfrastructurePlan {
     }
     private final long seed;
     private final CityProviderBinding nativeBinding;
+    static final String NATIONAL_LAYOUT="national_capital_perimeter_v1";
+    enum Layout { ORIGINAL, NATIONAL_PERIMETER }
+    private final Layout layout;
+    Layout layout(){return layout;}
+    public boolean nationalPerimeter(){return layout==Layout.NATIONAL_PERIMETER;}
+
     private final String geometryFingerprint,roadFingerprint,fingerprint;
     private final List<Facility> facilities;
     private final List<Facility> powerFacilities;
@@ -124,6 +130,12 @@ public final class InfrastructurePlan {
         this(seed,geometry,road,facilities,omissions,coasts,islands,null);
     }
     private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,CityProviderBinding nativeBinding) {
+        this(seed,geometry,road,facilities,omissions,coasts,islands,nativeBinding,Layout.ORIGINAL);
+    }
+    private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,
+                               List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,
+                               CityProviderBinding nativeBinding,Layout layout) {
+        this.layout=Objects.requireNonNull(layout);
         if(!digest(geometry)||(nativeBinding==null?!digest(road):!road.isEmpty())||facilities.size()>MAX_FACILITIES||omissions.size()>MAX_FACILITIES)throw new IllegalArgumentException("Invalid infrastructure plan");
         this.seed=seed;this.geometryFingerprint=geometry;this.roadFingerprint=road;this.nativeBinding=nativeBinding;
         if(nativeBinding==null&&facilities.stream().anyMatch(Facility::nativeParking))throw new IllegalArgumentException("Native evidence cannot enter a legacy template plan");
@@ -196,7 +208,7 @@ public final class InfrastructurePlan {
             if(sites.stream().anyMatch(s->s.city().countryId()==site.countryId())||exclusions.stream().anyMatch(o->o.site().equals(site)&&o.kind()==FacilityKind.ISLAND_ESTATE))throw new IllegalArgumentException("Conflicting island admission");
             exclusions.add(new Omission(site,FacilityKind.ISLAND_ESTATE,"no_coastal_water"));
         }
-        all.sort(Comparator.comparing(Facility::id));return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,all,exclusions,coasts,sites);
+        all.sort(Comparator.comparing(Facility::id));return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,all,exclusions,coasts,sites,null,layout);
     }
     /** Apply the complete, proven driveway grade assignment before this plan is
      * frozen. Positions and identities stay fixed; room floors follow their
@@ -210,7 +222,7 @@ public final class InfrastructurePlan {
             if(grade==f.groundY()){adjusted.add(f);continue;}
             changed=true;adjusted.add(new Facility(f.id(),f.site(),f.kind(),f.footprint(),grade,f.facing(),f.templateId(),rooms(f.kind(),f.footprint(),grade)));
         }
-        return changed?new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,adjusted,omissions,coasts,islands):this;
+        return changed?new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,adjusted,omissions,coasts,islands,null,layout):this;
     }
     /** Admission exclusions are frozen with the accepted layout, without resampling on reload. */
     public InfrastructurePlan withCoastalRejections(List<SiteKey> rejected){
@@ -222,7 +234,7 @@ public final class InfrastructurePlan {
             if(coasts.stream().anyMatch(c->c.city().equals(site))||all.stream().anyMatch(o->o.site().equals(site)&&o.kind()==FacilityKind.PORT&&o.reason().equals("no_safe_access")))throw new IllegalArgumentException("A harbor cannot be both accepted and rejected");
             all.add(new Omission(site,FacilityKind.PORT,"no_safe_access"));
         }
-        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,facilities,all,coasts,islands);
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,facilities,all,coasts,islands,null,layout);
     }
     public Optional<Facility> facility(String id){return Optional.ofNullable(byId.get(id));}
     public List<Facility> bySite(SiteKey site){return facilities.stream().filter(f->f.site.equals(site)).toList();}
@@ -237,6 +249,21 @@ public final class InfrastructurePlan {
     }
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts) {
+        return create(seed,countries,cities,terrain,roads,coasts,
+                nationalSites(countries)?Layout.NATIONAL_PERIMETER:Layout.ORIGINAL);
+    }
+    private static boolean nationalSites(List<Country> countries){
+        if(countries.size()!=1)return false;
+        var country=countries.getFirst();
+        return country.geography()!=null&&country.cities().size()==5
+                &&country.cities().stream().allMatch(c->c.radius()==(c.capital()?512:320));
+    }
+
+    // Reopen passes the frozen policy, even when the same site counts would choose a different fresh layout.
+    static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                     CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,Layout layout){
+        if(layout==Layout.NATIONAL_PERIMETER&&!nationalSites(countries))
+            throw new IllegalArgumentException("National annex does not match saved country geometry");
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
         List<Facility> placed=new ArrayList<>();List<Omission> omitted=new ArrayList<>();
@@ -272,7 +299,7 @@ public final class InfrastructurePlan {
             var decision=terrain.decisions().stream().filter(d->d.countryId()==site.countryId()&&d.cityId()==site.cityId()).findFirst().orElseThrow();
             if(!decision.admitted())continue;
             SiteKey key=new SiteKey(site.countryId(),site.cityId());int grade=initialCityGrade(decision);
-            // Each candidate is at most 704 blocks from this city center. Filter once
+            // Each candidate is within 784 blocks of its center on both axes. Filter once
             // per city rather than rescanning every country's buildings/roads per lot.
             int left=site.centerX()-912,right=site.centerX()+912,top=site.centerZ()-912,bottom=site.centerZ()+912;
             List<Facility> nearby=new ArrayList<>(placed.stream().filter(f->f.footprint.minX<=right&&f.footprint.maxX>=left&&f.footprint.minZ<=bottom&&f.footprint.maxZ>=top).toList());
@@ -285,12 +312,12 @@ public final class InfrastructurePlan {
             for(FacilityKind kind:desired){
                 int ordinal=count.merge(kind,1,Integer::sum)-1;
                 if(pass<2&&essential.contains(kind)!=(pass==0))continue;
-                Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache);
+                Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache,layout);
                 if(found==null)omitted.add(new Omission(key,kind,"no_reserved_site"));else{placed.add(found);nearby.add(found);}
             }
         }
         placed.sort(Comparator.comparing(Facility::id));
-        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed),omitted,coasts);
+        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed),omitted,coasts,List.of(),null,layout);
     }
     /** Enroll only an existing, completely reserved civic/retail group. No
      * additional footprints, road claims or retrofit of restored plans. */
@@ -310,7 +337,12 @@ public final class InfrastructurePlan {
         return restore(seed,geometry,road,facilities,omissions,coasts,List.of(),expectedFingerprint);
     }
     public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,String expectedFingerprint) {
-        var plan=new InfrastructurePlan(seed,geometry,road,facilities,omissions,coasts,islands);
+        return restore(seed,geometry,road,facilities,omissions,coasts,islands,expectedFingerprint,Layout.ORIGINAL);
+    }
+    static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,
+                                      List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,
+                                      String expectedFingerprint,Layout layout){
+        var plan=new InfrastructurePlan(seed,geometry,road,facilities,omissions,coasts,islands,null,layout);
         if(!plan.fingerprint.equals(expectedFingerprint))throw new IllegalArgumentException("Infrastructure identity changed");return plan;
     }
     public static int initialCityGrade(CityTerrainSurvey.Decision decision){
@@ -336,11 +368,14 @@ public final class InfrastructurePlan {
         boolean intersects(int minX,int minZ,int maxX,int maxZ,int clearance){return minX-clearance<=Math.max(a.x(),b.x())&&maxX+clearance>=Math.min(a.x(),b.x())&&minZ-clearance<=Math.max(a.z(),b.z())&&maxZ+clearance>=Math.min(a.z(),b.z());}
     }
     private static Facility place(long seed,CitySitePlan.Site site,Country country,SiteKey key,int grade,FacilityKind kind,int ordinal,
-                                  List<Facility> placed,List<CitySitePlan.Site> cities,List<RoadSegment> roads,Map<String,List<Candidate>> candidateCache){
+                                  List<Facility> placed,List<CitySitePlan.Site> cities,List<RoadSegment> roads,Map<String,List<Candidate>> candidateCache,Layout layout){
         int width=kind.width(),depth=kind.depth();
         // At most 2,048 deterministic options; large facilities start outside the city core.
         int radius=kind==FacilityKind.AIRPORT?32:24;
-        List<Candidate> candidates=candidateCache.computeIfAbsent(width+":"+depth+":"+radius,ignored->candidates(seed,site,width,depth,radius));
+        List<Candidate> candidates=candidateCache.computeIfAbsent(width+":"+depth+":"+radius,ignored->
+                layout==Layout.NATIONAL_PERIMETER&&site.capital()
+                        ? perimeter(seed,site,width,depth)
+                        : candidates(seed,site,width,depth,radius));
         int tried=0;
         for(Candidate candidate:candidates){
             if(tried++>=MAX_CANDIDATES)break;
@@ -352,6 +387,7 @@ public final class InfrastructurePlan {
             if(cities.stream().anyMatch(c->box.minX<=c.maxChunkX()*16+23&&box.maxX>=c.minChunkX()*16-8
                     &&box.minZ<=c.maxChunkZ()*16+23&&box.maxZ>=c.minChunkZ()*16-8))continue;
             if(roads.stream().anyMatch(r->r.intersects(box.minX,box.minZ,box.maxX,box.maxZ,16)))continue;
+            if(layout==Layout.NATIONAL_PERIMETER&&!sameLand(country,site,box))continue;
             Direction facing=Math.abs(box.minX+width/2-site.centerX())>Math.abs(box.minZ+depth/2-site.centerZ())
                     ?(box.minX+width/2>site.centerX()?Direction.WEST:Direction.EAST)
                     :(box.minZ+depth/2>site.centerZ()?Direction.NORTH:Direction.SOUTH);
@@ -360,14 +396,46 @@ public final class InfrastructurePlan {
         }
         return null;
     }
+    // A 512-block capital swallows the old centre-first search. Try four strips of
+    // chunk-aligned boxes beyond its protected chunks, retaining the normal placement checks.
+    private static List<Candidate> perimeter(long seed,CitySitePlan.Site site,int width,int depth){
+        List<Candidate> options=new ArrayList<>();
+        for(int gap=16;gap<=64;gap+=16){
+            for(int x=site.minChunkX()*16;x+width<=(site.maxChunkX()+1)*16;x+=16){
+                options.add(candidate(seed,site,x,site.minChunkZ()*16-gap-depth,width,depth));
+                options.add(candidate(seed,site,x,(site.maxChunkZ()+1)*16+gap,width,depth));
+            }
+            for(int z=site.minChunkZ()*16;z+depth<=(site.maxChunkZ()+1)*16;z+=16){
+                options.add(candidate(seed,site,site.minChunkX()*16-gap-width,z,width,depth));
+                options.add(candidate(seed,site,(site.maxChunkX()+1)*16+gap,z,width,depth));
+            }
+        }
+        if(options.size()>MAX_CANDIDATES)throw new IllegalStateException("Capital candidates exceeded the original budget");
+        return ranked(options);
+    }
+
+    static boolean sameLand(Country country,CitySitePlan.Site site,Footprint box){
+        var geo=country.geography();
+        if(geo==null||country.id()!=site.countryId()||!geo.containsRectangle(box.minX,box.minZ,box.maxX,box.maxZ))return false;
+        var projection=geo.projection();
+        int land=geo.region().componentContaining(projection.longitude(site.centerX()),projection.latitude(site.centerZ()));
+        return land>=0&&land==geo.region().componentContaining(projection.longitude(box.minX),projection.latitude(box.minZ));
+    }
+
+    private static Candidate candidate(long seed,CitySitePlan.Site site,int x,int z,int width,int depth){
+        long dx=(long)x+width/2-site.centerX(),dz=(long)z+depth/2-site.centerZ();
+        long tie=Math.floorMod(CountryModel.mixed(seed,((long)x<<32)^z),256);
+        return new Candidate(x,z,(dx*dx+dz*dz)*256+tie);
+    }
     private static List<Candidate> candidates(long seed,CitySitePlan.Site site,int width,int depth,int radius){
         List<Candidate> candidates=new ArrayList<>();int cx=Math.floorDiv(site.centerX(),16),cz=Math.floorDiv(site.centerZ(),16);
         for(int dz=-radius;dz<=radius;dz++)for(int dx=-radius;dx<=radius;dx++){
             int x=(cx+dx)*16,z=(cz+dz)*16;
-            long distance=(long)(x+width/2-site.centerX())*(x+width/2-site.centerX())+(long)(z+depth/2-site.centerZ())*(z+depth/2-site.centerZ());
-            long tie=Math.floorMod(CountryModel.mixed(seed,((long)x<<32)^z),256);
-            candidates.add(new Candidate(x,z,distance*256+tie));
+            candidates.add(candidate(seed,site,x,z,width,depth));
         }
+        return ranked(candidates);
+    }
+    private static List<Candidate> ranked(List<Candidate> candidates){
         candidates.sort(Comparator.comparingLong(Candidate::score).thenComparingInt(Candidate::z).thenComparingInt(Candidate::x));return List.copyOf(candidates.subList(0,Math.min(MAX_CANDIDATES,candidates.size())));
     }
     public static boolean intersectsRoad(Footprint b,RoadNetworkPlan roads,int clearance){
@@ -423,6 +491,7 @@ public final class InfrastructurePlan {
             for(var f:facilities)s.append(f.nativeEndpoint().canonical());return s.toString();
         }
         StringBuilder s=new StringBuilder("huntersgates:infrastructure:").append(POLICY).append('\n').append(seed).append('\n').append(geometryFingerprint).append('\n').append(roadFingerprint).append('\n');
+        if(layout==Layout.NATIONAL_PERIMETER)s.append(NATIONAL_LAYOUT).append('\n');
         for(Facility f:facilities){s.append(f.id).append('|').append(f.site.countryId()).append('|').append(f.site.cityId()).append('|').append(f.kind).append('|').append(f.footprint).append('|').append(f.groundY).append('|').append(f.facing).append('|').append(f.templateId).append('\n');for(Room r:f.rooms)s.append(r).append('\n');}
         for(Omission o:omissions)s.append(o).append('\n');for(CoastalSurvey.Site coast:coasts)s.append(coast).append('\n');for(IslandSurvey.Site island:islands)s.append(island).append('\n');return s.toString();
     }

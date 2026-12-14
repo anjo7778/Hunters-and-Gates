@@ -106,7 +106,7 @@ public final class RoadAccessPlanner {
                 if (!goals.isEmpty()) break;
             }
             if (goals.isEmpty()) throw new IllegalArgumentException("No clear major-road endpoint for " + facility.id());
-            var path = search(start, goals, obstacles, bounds);
+            var path = search(start, goals, obstacles, bounds, coastal && infrastructure.nationalPerimeter());
             if (path == null) throw new IllegalArgumentException("No bounded safe access route for " + facility.id());
             List<Point> all = new ArrayList<>(path);
             // Search returns road -> grid start. Close the few-block alignment
@@ -261,8 +261,13 @@ public final class RoadAccessPlanner {
         }
         return nearest.values().stream().sorted(Comparator.comparingLong(Goal::distance).thenComparing(Goal::road, ORDER)).limit(MAX_GOALS).toList();
     }
-    private static List<Point> search(Point start, List<Goal> goals, Set<Long> blocked, Bounds bounds) {
-        PriorityQueue<Visit> pending = new PriorityQueue<>(Comparator.comparingInt(Visit::estimate).thenComparingInt(Visit::cost).thenComparing(Visit::point, ORDER));
+    private static List<Point> search(Point start, List<Goal> goals, Set<Long> blocked, Bounds bounds, boolean nationalHarbor) {
+        // Diagonal coast-to-street trips can have more equally short grid cells than the
+        // entire visit budget. For new national harbors break equal A* scores toward
+        // the goal. Preserve the original tie order on saved layouts and other spurs.
+        Comparator<Visit> costOrder = Comparator.comparingInt(Visit::cost);
+        PriorityQueue<Visit> pending = new PriorityQueue<>(Comparator.comparingInt(Visit::estimate)
+                .thenComparing(nationalHarbor ? costOrder.reversed() : costOrder).thenComparing(Visit::point, ORDER));
         Map<Point, Step> visited = new HashMap<>(); visited.put(start, new Step(null, 0)); pending.add(new Visit(start, 0, heuristic(start, goals)));
         int expanded = 0;
         while (!pending.isEmpty()) {

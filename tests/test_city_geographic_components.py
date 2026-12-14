@@ -10,6 +10,25 @@ SPEC=importlib.util.spec_from_file_location('geographic_construction_reader',Pat
 M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
 
 class GeographicComponentTests(unittest.TestCase):
+    def capital_fixture(self):
+        return {k:dict(id=f"f/0/0/{k.lower()}/0", x=128+i*64, z=8, ground_y=71, road_y=71)
+                for i,k in enumerate(["ASSOCIATION","HOSPITAL","GOVERNMENT","RAIL_STATION"])}
+
+    def test_capital_reservation_thresholds(self):
+        active=dict(city_sites=5,capital_reservations=self.capital_fixture(),shared_spawn=[1,71,0])
+        M._national_reservations(active,self.policy)
+        for row in (dict(id="f/0/2/hospital/0"),dict(road_y=72),dict(x=True),dict(z=8,x=128)):
+            copy_active=copy.deepcopy(active)
+            copy_active["capital_reservations"]["HOSPITAL"].update(row)
+            with self.assertRaises(ValueError):
+                M._national_reservations(copy_active,self.policy)
+        for altered in [dict(shared_spawn=[0,400,0]),dict(city_sites=4),dict(capital_reservations={})]:
+            with self.assertRaises(ValueError):
+                M._national_reservations(dict(active,**altered),self.policy)
+        with self.assertRaises(ValueError):
+            M._national_reservations(active,dict(self.policy,admitted_city_footprints=[dict(country=0,city=1)]))
+        M._national_reservations(dict(city_sites=32),dict(countries=list(range(8))))
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.world=Path(self.temp.name);(self.world/'region').mkdir()
@@ -161,7 +180,7 @@ class GeographicComponentTests(unittest.TestCase):
         (case.world/"region").mkdir()
         (case.world/"region/r.0.0.mca").write_bytes(b"parser fixture only")
         water=self.water_fixture()
-        data["checks"][0].update(self.active,city_sites=5)
+        data["checks"][0].update(self.active,city_sites=5,capital_reservations=self.capital_fixture(),shared_spawn=[1,71,0])
         grade=self.grade_fixture()
         for name,item in zip(M._GEOGRAPHIC_NAMES,[self.policy,water,grade,self.building,self.crossing]):
             data["checks"].append(dict(item,name=name))

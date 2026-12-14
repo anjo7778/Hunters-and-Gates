@@ -116,6 +116,27 @@ public final class CityConstructionNativeProbe {
         var activeOwners=new LinkedHashMap<String,Object>();
             activeOwners.putAll(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
         if(NativeConstructionTrafficTrial.CORNERS)activeOwners.put("road_furniture",com.huntersandgates.transport.roads.RoadFurnitureServer.planFor(level).orElseThrow().fingerprint());
+            if (GEOGRAPHIC && "national".equals(System.getProperty("huntersgates.cityGeographicPlan","national"))) {
+                require(geometry.siteCount()==5 && terrain.admitted(0,0),
+                        "The national benchmark must admit its capital and retain five planned sites");
+                var reserved = new LinkedHashMap<String,Object>();
+                for (var kind : List.of(FacilityKind.ASSOCIATION, FacilityKind.HOSPITAL,
+                        FacilityKind.GOVERNMENT, FacilityKind.RAIL_STATION)) {
+                    var facility = facilities.facilities().stream().filter(f -> f.countryId()==0
+                            && f.cityId()==0 && f.kind()==kind).findFirst().orElseThrow(
+                                    () -> new IllegalStateException("No capital reservation for "+kind));
+                    var door = facility.entrance();
+                    var street = roads.surface(door.getX(),door.getZ()).orElseThrow(
+                            () -> new IllegalStateException("No road at "+facility.id()));
+                    require(facility.groundY()==street.floorY(),"Unreachable capital threshold "+facility.id());
+                    reserved.put(kind.name(),Map.of("id",facility.id(),"x",door.getX(),"z",door.getZ(),
+                            "ground_y",facility.groundY(),"road_y",street.floorY()));
+                }
+                // Road plan and footprint evidence only. Ready service and staffing are distinct.
+                activeOwners.put("capital_reservations",reserved);
+                var spawn=level.getSharedSpawnPos();
+                activeOwners.put("shared_spawn",List.of(spawn.getX(),spawn.getY(),spawn.getZ()));
+            }
         CHECKS.add(activeOwners);
             verifyActualRoadsSurface();
             if(REOPEN){

@@ -76,7 +76,18 @@ public final class InfrastructureServer {
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler,fullWater);
             HybridStartupProfile.phase("harbor_access");
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
-            HybridStartupProfile.phase("facility_placement");
+            // Keep raw water admission separate from the grade and access decision.
+            // Only the opted-in native benchmark collects the bounded diagnostic.
+            if(HybridStartupProfile.installed()){
+                HybridStartupProfile.phase("facility_placement",Map.of(
+                        "surveyed",coasts.size(),"accepted",admission.accepted().size(),
+                        "passes",admission.passes(),"rejected",admission.rejected().size(),
+                        "examples",admission.rejected().stream().limit(8).map(rejection->{
+                            String reason=rejection.detail();
+                            return Map.of("country",rejection.city().countryId(),"city",rejection.city().cityId(),
+                                    "reason",rejection.reason(),"detail",reason.substring(0,Math.min(192,reason.length())));
+                        }).toList()));
+            }
             var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted())
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             HybridStartupProfile.phase("road_grade_fit");
@@ -106,7 +117,7 @@ public final class InfrastructureServer {
                     fullWater.requireReplay(island.footprint(),island.waterY(),5,island.fullWater());
                 }
             }
-            var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts())
+            var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts(),saved.plan().layout())
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());

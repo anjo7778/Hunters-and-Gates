@@ -18,6 +18,53 @@ class StartupObservationTests(unittest.TestCase):
             "jvm_uptime_at_server_started_ms": 5000, "level_load_to_server_started_ms": 1000,
             "loaded_chunks_at_server_started": 7}}
 
+    def test_frozen_cache_identity_and_world_inputs(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as folder, patch.object(M, "ROOT", Path(folder)):
+            root=Path(folder)/"addon"
+            def put(relative, data):
+                p=root/relative
+                p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_bytes(data)
+                return p
+            delegate={"type":"tellus:earth","settings":{"world_scale":30},"biome_source":{"settings":{"world_scale":30}}}
+            doc={"dimensions":{"minecraft:overworld":{"generator":{"terrain_delegate":delegate}}}}
+            preset=put("src/cityConstructionTest/resources/data/huntersgates/worldgen/world_preset/city_full_native_trial.json",
+                       json.dumps(doc).encode())
+            catalogue=put("src/main/resources/data/huntersgates/geography/natural-earth-50m.json",b"original")
+            name="Tellus-neoforge-1.21.1-0.8.4.jar"
+            jar=put(".runtime-libs/"+name,b"fixture")
+            dependency=dict(modId="tellus",filename=name,version="0.8.4",sha256=hashlib.sha256(b"fixture").hexdigest())
+            put("modern-city-dependencies.lock.json",json.dumps(dict(mods=[dependency])).encode())
+            cache=put("cache/version-1/tile",b"correct")
+            files=M.cache_snapshot(root/"cache")
+            args=("a"*40,"b"*64,"national")
+            binding=M.cache_binding(*args,files)
+            def check(inputs=args):
+                return M.verify_cache_inputs(root/"cache",binding,*inputs)
+            self.assertEqual(check(),files)
+            for inputs in (("c"*40,args[1],args[2]),(args[0],"c"*64,args[2]),(*args[:2],"control")):
+                with self.assertRaises(ValueError):
+                    check(inputs)
+            for target in (cache,catalogue,jar,preset):
+                saved=target.read_bytes()
+                target.write_bytes(saved+b" ")
+                with self.assertRaises(ValueError):
+                    check()
+                target.write_bytes(saved)
+            properties=put("server.properties",b"level-seed=9\nlevel-type=huntersgates\\:city_full_native_trial\n")
+            M.effective_benchmark_world(properties)
+            for invalid in (b"level-seed=8\nlevel-type=huntersgates:city_full_native_trial",b"level-seed=9\nlevel-type=minecraft:flat",
+                            properties.read_bytes()+b"level-seed=9\n"):
+                properties.write_bytes(invalid)
+                with self.assertRaises(ValueError):
+                    M.effective_benchmark_world(properties)
+            with patch.object(M, "MAX_CACHE_ENTRIES", 1), self.assertRaises(ValueError):
+                check()
+            with patch.object(M, "MAX_CACHE_BYTES", 6), self.assertRaises(ValueError):
+                check()
+            self.assertEqual(check(),files)
+
     def test_io_boundaries_and_observed_tick_distribution(self):
         import copy
         phases=[{"phase":"before_level_load"},{"phase":"city_admission"}]
@@ -202,6 +249,21 @@ class StartupObservationTests(unittest.TestCase):
             for source,mode in (("b"*40,"warm"),("a"*40,"reopen")):
                 with self.assertRaises(ValueError):
                     M.startup_phases(log,source,mode)
+            for order in ([phases[0],*reversed(phases[1:-1]),phases[-1]],
+                          [*phases[:3],"city_admission",*phases[3:]],
+                          [*phases[:2],"restore_sites",*phases[2:]]):
+                write(order)
+                with self.assertRaises(ValueError):
+                    M.startup_phases(log,"a"*40,"cold")
+            for field in ("sequence","phase_limit_reached"):
+                write(phases)
+                records=log.read_text().splitlines()
+                first=json.loads(records[0].partition("HG_GEO_PROFILE ")[2])
+                first[field]=True
+                records[0]="HG_GEO_PROFILE "+json.dumps(first)
+                log.write_text("\n".join(records))
+                with self.assertRaises(ValueError):
+                    M.startup_phases(log,"a"*40,"cold")
             write(phases[:-1])
             self.assertEqual(4,len(M.startup_phases(log,"a"*40,"cold",require_complete=False)))
             with self.assertRaises(ValueError):

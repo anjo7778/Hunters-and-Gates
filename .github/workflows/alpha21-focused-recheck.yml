@@ -1,0 +1,55 @@
+name: Alpha 2.1 Original physical counter in the economy profile
+on:
+  push:
+    branches: [ci/alpha21-counter-full-20261213]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare full pack for separate food profile
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise original commerce and quote replay
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          timeout --signal=TERM --kill-after=40s 36m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true -PfoodTestsOnly=true -PcurrencyBackend=builtin :verifyPinnedDependencies :verifyGameTestRuntimeIsolation :runGameTestServer 2>&1 | tee field-food.log
+          python -B -S - <<'PY'
+          import xml.etree.ElementTree as et
+          from pathlib import Path
+          cases = list(et.parse('build/gametest-food-world/gametest-results.xml').iter('testcase'))
+          required = ['nativefoodpurchaseusescreditswithoutsocietyandpreservesprivategold']
+          assert len(cases)==42 and all(sum(c.get('name','').lower().endswith(k.lower()) for c in cases)==1 for k in required)
+          assert all(not any(c.find(t) is not None for t in ('failure','error','skipped')) for c in cases)
+          PY
+      - name: Verify exact current food inventory and original source attestation
+        run: python tools/verify_food_results.py native --root . --xml addon/build/gametest-food-world/gametest-results.xml --source-sha "$GITHUB_SHA" --output test-results/food/alpha21.json --without-food
+      - name: Preserve original evidence on both success and failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: field-food-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            addon/field-food.log
+            addon/build/gametest-food-world/food-runtime.json
+            test-results/food/alpha21.json
+            addon/build/gametest-food-world/gametest-results.xml
+            addon/build/gametest-food-world/logs/
+            addon/build/gametest-food-world/crash-reports/
+            addon/build/gametest-food-world/world/data/
+            addon/build/gametest-food-world/world/playerdata/

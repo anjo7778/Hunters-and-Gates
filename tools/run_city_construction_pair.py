@@ -268,6 +268,10 @@ def io_observation(result, phases):
         raise ValueError("Missing or incomplete geographic I/O trace")
     expected = [phase["phase"] for phase in phases]+["physical_construction"]
     rows = io.get("phases")
+    if "faults" in io or "recorded_boundaries" in io:
+        if (io.get("faults") != [] or type(io.get("recorded_boundaries")) is not int
+                or io["recorded_boundaries"] != len(expected)):
+            raise ValueError("Recorder faults or lost startup boundaries")
     if not isinstance(rows, list) or len(rows) != len(expected):
         raise ValueError("I/O boundaries differ from the recorded startup")
     keys = {"dataset_reads","dataset_writes","dataset_read_bytes","dataset_write_bytes",

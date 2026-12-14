@@ -80,7 +80,10 @@ class StartupObservationTests(unittest.TestCase):
         result=measure(base)
         self.assertEqual((20,10,19,20),tuple(result[k] for k in ("count","p50_ns","p95_ns","peak_ns")))
         self.assertEqual(list(range(20,0,-1)),base["server_tick_pre_to_probe_post_ns"])
+        self.assertEqual(result,measure(dict(base,faults=[],recorded_boundaries=3)))
         for values in (dict(complete=False),dict(unrecorded_ticks=1),dict(phases=rows[:2]),
+                       dict(faults=["jfr_data_loss"],recorded_boundaries=3),
+                       dict(faults=[],recorded_boundaries=2),dict(faults=[]),dict(recorded_boundaries=3),
                        dict(phases=rows[::-1]),dict(server_tick_pre_to_probe_post_ns=[]),
                        dict(server_tick_pre_to_probe_post_ns=[False]),dict(unrecorded_ticks=False)):
             with self.assertRaises(ValueError):

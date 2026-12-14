@@ -27,7 +27,16 @@ public final class NationalStartupIo {
     private final List<Bucket> counts = new ArrayList<>();
     private final long[] ticks = new long[TICK_LIMIT];
     private int samples, dropped;
-    private volatile boolean incomplete;
+    private final Set<String> failures = ConcurrentHashMap.newKeySet();
+    // Only JFR's single consumer thread touches this bounded lookup. Avoid resolving a Path
+    // on every byte when the same tile decoder issues a long stream of adjacent reads.
+    private final Map<String,Boolean> datasetPaths = new LinkedHashMap<>(128,0.75f,true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<String,Boolean> e) { return size()>128; }
+    };
+    private boolean inDataset(String name) {
+        return name != null && datasetPaths.computeIfAbsent(name,
+                n -> Path.of(n).toAbsolutePath().normalize().startsWith(dataset));
+    }
     private long preTick;
 
     private static final class Bucket {
@@ -48,19 +57,19 @@ public final class NationalStartupIo {
         events.enable(Boundary.class).withoutThreshold().withoutStackTrace();
         events.onEvent("huntersgates.NationalBoundary", e -> {
             synchronized (this) {
-                if (e.getInt("index") != ++ioPhase) incomplete = true;
+                if (e.getInt("index") != ++ioPhase) failures.add("phase_sequence");
             }
         });
         events.setReuse(true);
-        events.onError(error -> incomplete = true);
+        events.onError(error -> failures.add("stream_error"));
         events.enable("jdk.DataLoss").withoutStackTrace();
-        events.onEvent("jdk.DataLoss", e -> incomplete = true);
+        events.onEvent("jdk.DataLoss", e -> failures.add("jfr_data_loss"));
         for (String event : List.of("jdk.FileRead", "jdk.FileWrite")) {
             boolean read = event.equals("jdk.FileRead");
             events.enable(event).withoutThreshold().withoutStackTrace();
             events.onEvent(event, e -> {
                 String name = e.getString("path");
-                if (name == null || !Path.of(name).toAbsolutePath().normalize().startsWith(dataset)) return;
+                if (!inDataset(name)) return;
                 file(read, Math.max(0,e.getLong(read ? "bytesRead" : "bytesWritten")),
                         e.getDuration().toNanos());
             });
@@ -87,7 +96,7 @@ public final class NationalStartupIo {
     }
 
     private synchronized void file(boolean read, long bytes, long elapsed) {
-        if (ioPhase >= counts.size()) { incomplete = true; return; }
+        if (ioPhase >= counts.size()) { failures.add("outside_phase"); return; }
         Bucket slot = counts.get(ioPhase);
         if (read) { slot.reads++; slot.readBytes += bytes; slot.readNs += elapsed; }
         else { slot.writes++; slot.writeBytes += bytes; slot.writeNs += elapsed; }
@@ -108,7 +117,7 @@ public final class NationalStartupIo {
         var instance = current;
         if (instance == null) return;
         synchronized (instance) {
-            if (instance.phases.size() >= LIMIT) { instance.incomplete = true; return; }
+            if (instance.phases.size() >= LIMIT) { instance.failures.add("phase_limit"); return; }
             instance.phases.add(phase);
             instance.counts.add(new Bucket());
             Boundary event = new Boundary();
@@ -139,7 +148,7 @@ public final class NationalStartupIo {
         // Never let a stalled diagnostic consumer strand a server shutdown.
         var drain = new FutureTask<>(() -> {
             try (var stream = instance.events) {
-                if (!stream.stop()) instance.incomplete = true;
+                if (!stream.stop()) instance.failures.add("stop_failed");
             }
             return instance.report();
         });
@@ -156,12 +165,15 @@ public final class NationalStartupIo {
     }
 
     private synchronized Map<String,Object> report() {
+        if (phases.size()!=ioPhase) failures.add("phase_count");
+        if (dropped!=0) failures.add("tick_limit");
         var observations = new ArrayList<Map<String,Object>>();
         for (int i = 0; i < phases.size(); i++) {
             observations.add(Map.of("sequence",i+1,"phase",phases.get(i),"io",counts.get(i).fields()));
         }
         return Map.of("scope","JFR dataset file events including EOF, Tellus reporter callbacks only",
-                "phases", observations, "complete", !incomplete && dropped == 0 && phases.size() == ioPhase,
+                "phases", observations, "complete", failures.isEmpty() && dropped == 0 && phases.size() == ioPhase,
+                "faults",failures.stream().sorted().toList(),"recorded_boundaries",ioPhase,
                 "server_tick_pre_to_probe_post_ns", Arrays.copyOf(ticks,samples),
                 "unrecorded_ticks",dropped);
     }

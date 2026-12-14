@@ -666,7 +666,11 @@ public final class JudgmentRegistrationServer {
             }
         }
         report.put("encounters",instance.encounters().size());report.put("live",originals.size());
-        var foe=originals.values().stream().filter(m->p.distanceToSqr(m)<=18*18&&p.hasLineOfSight(m))
+        // The first long diagonal at 17.775 blocks exhausted 4096 units.
+        // Approach through supported floor first. Never retry a refused shot
+        // or treat a clear player sight line as a verified muzzle path.
+        final double engagement=10;
+        var foe=originals.values().stream().filter(m->p.distanceToSqr(m)<=engagement*engagement&&p.hasLineOfSight(m))
                 .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
         net.minecraft.world.entity.Mob pursuit=null;
         if(foe==null&&room<0){
@@ -725,7 +729,7 @@ public final class JudgmentRegistrationServer {
             boolean approach=route.size()==1&&target!=null;
             var plan=Walking.search(here,4096,48,at->Walking.neighbors(at,shape,step,terrain,
                     pos->current.contains(pos)||next.contains(pos)),
-                    approach?at->vector(at).distanceToSqr(target.position())<=16*16
+                    approach?at->vector(at).distanceToSqr(target.position())<=engagement*engagement
                             &&PowerCombat.blockedEnd(world,p,vector(at).add(0,p.getEyeHeight(),0),target.getEyePosition())
                                     .distanceToSqr(target.getEyePosition())<1e-8:destination::contains,
                     approach?at->at.horizontalDistance(point(target.position())):destination::horizontalDistance);

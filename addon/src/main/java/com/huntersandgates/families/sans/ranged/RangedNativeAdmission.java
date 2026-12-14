@@ -184,6 +184,20 @@ public final class RangedNativeAdmission {
         }
     }
     private RangedNativeAdmission(){}
+    // Explain the original planner result. Re-running placement for a
+    // diagnostic would compete with the player's own per-tick work budget.
+    static String geometryFeedback(RangedBlasterGeometryPlan.Denial reason){
+        return switch(reason){
+            case WORK_BUDGET -> "Gaster placement reached its safety limit. Move closer or try a clearer angle.";
+            case OBSTRUCTED_TARGET -> "The beam path is blocked. Try another angle.";
+            case NO_CLEAR_MUZZLE -> "No clear space to summon Gaster here.";
+            case NODE_OVERLAP -> "Gaster heads overlap. Try fewer heads or another formation.";
+            case OUT_OF_REACH -> "That Gaster placement is out of reach.";
+            case UNAVAILABLE -> "Gaster cannot verify the surrounding terrain.";
+            case STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED -> "Gaster needs a current visible target.";
+            case INVALID_BATCH,BAD_CONTEXT,NONE -> "Gaster could not validate this placement.";
+        };
+    }
     private static Result deny(Denial denial,String reason){return new Result(denial,Optional.empty(),reason);}
     public static Result prepare(ServerPlayer owner,PowerCatalog.Ability canonical){
         if(owner==null||owner.server==null||!owner.server.isSameThread())return deny(Denial.UNAVAILABLE,"Original native player context required.");
@@ -281,6 +295,8 @@ public final class RangedNativeAdmission {
                 return deny(Denial.OBSERVATION,"The focused target is outside the current legal visible observation.");
             var plan=RangedGasterPlanning.prepare(owner,choices,observed,runtime.capacity(),development,
                     development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,reach);
+            if(plan.plan().isEmpty()&&plan.denial()==RangedGasterPlanning.Denial.GEOMETRY)
+                return deny(Denial.PLAN,geometryFeedback(plan.geometryReason()));
             if(plan.plan().isEmpty())return deny(Denial.PLAN,"Gaster cannot honor the current request: "+(plan.denial()==RangedGasterPlanning.Denial.RESOURCE?plan.resourceReason():plan.denial()));
             var prepared=new Prepared(owner,canonical,runtime,choices,development,plan.plan().orElseThrow());
             if(!prepared.beforePayment())return deny(Denial.PLAN,"The native resource or target plan changed; request again.");

@@ -8,6 +8,17 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 class RangedCompactBeamTest {
+    @Test void placementFailuresKeepBudgetDistinctFromObstructionAndPayment(){
+        var budget=RangedNativeAdmission.geometryFeedback(RangedBlasterGeometryPlan.Denial.WORK_BUDGET);
+        assertTrue(budget.contains("limit")&&budget.contains("closer"));
+        assertTrue(RangedNativeAdmission.geometryFeedback(RangedBlasterGeometryPlan.Denial.OBSTRUCTED_TARGET).contains("blocked"));
+        for(var reason:RangedBlasterGeometryPlan.Denial.values()){
+            var text=RangedNativeAdmission.geometryFeedback(reason);
+            assertFalse(text.isBlank()||text.contains("mana")||text.contains("cooldown"));
+            assertEquals(reason==RangedBlasterGeometryPlan.Denial.WORK_BUDGET,budget.equals(text));
+        }
+    }
+
     @Test void standardWingUsesTheOriginalProjectionAtEveryHeading(){
         for(int angle=0;angle<360;angle++){
             double yaw=Math.toRadians(angle);

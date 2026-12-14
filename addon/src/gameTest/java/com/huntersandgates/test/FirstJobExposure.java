@@ -21,6 +21,53 @@ final class FirstJobExposure {
     private final SololevelingModVariables.PlayerVariables state;
     private UUID attempt;
     private int entered;
+    private int steps;
+    private double walked;
+    private net.minecraft.world.phys.Vec3 entrance;
+
+    // Walk the original flat entry corridor under normal packet validation.
+    // Never target an unseen enemy, break a block or issue an attack. Stop
+    // once in contact, during knockback, or when floor/body checks fail.
+    private void approach(ServerPlayer p,int elapsed,java.util.Map<String,Object> report){
+        var level=p.serverLevel();
+        if(elapsed<60 || p.isChangingDimension() || p.isNoGravity() || p.isPassenger()
+                || p.hurtTime>0 || p.getDeltaMovement().y>.01 || level==p.server.overworld())return;
+        var at=p.blockPosition();
+        if(!level.hasChunkAt(at)||!level.getBlockState(at.below()).isFaceSturdy(level,at.below(),net.minecraft.core.Direction.UP))return;
+        if(entrance==null){
+            entrance=p.position();
+            report.put("entrance",entrance.toString());
+        }
+        var nearest=observed.stream().filter(m->m.tickCount>0 && m.level()==level && m.isAlive() && !m.isRemoved()
+                && level.getEntity(m.getUUID())==m && m instanceof net.minecraft.world.entity.monster.Enemy
+                && p.distanceToSqr(m)<24*24 && p.hasLineOfSight(m))
+                .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
+        if(nearest!=null&&p.distanceToSqr(nearest)<2.25)return;
+        var from=p.position();
+        var goal=nearest!=null?nearest.position():entrance.add(0,0,12);
+        var toward=goal.subtract(from).multiply(1,0,1);
+        if(toward.lengthSqr()<.01 || walked>=36)return;
+        for(int angle:new int[]{0,30,-30,60,-60}){
+            var delta=toward.normalize().yRot((float)Math.toRadians(angle)).scale(.14);
+            var to=from.add(delta);
+            var floor=net.minecraft.core.BlockPos.containing(to).below();
+            var box=p.getBoundingBox().expandTowards(delta);
+            if(!level.hasChunkAt(floor)||!level.getWorldBorder().isWithinBounds(box)
+                    ||!level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)
+                    ||!level.noCollision(p,box))continue;
+            float yaw=(float)Math.toDegrees(Math.atan2(-toward.x,toward.z));
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                    to.x,to.y,to.z,yaw,0,true));
+            if(p.position().distanceToSqr(to)<1e-8){
+                steps++;
+                walked+=p.position().distanceTo(from);
+                report.put("accepted_steps",steps);
+                report.put("distance",walked);
+            }
+            return;
+        }
+    }
+
     private final java.util.Set<net.minecraft.world.entity.Mob> observed =
             java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 
@@ -71,12 +118,12 @@ final class FirstJobExposure {
                     && JobChangeQuestManager.isUnlocked(p) && JobChangeQuestManager.isVisible(p),
                     "Automatic threshold=" + threshold + " ticks=" + ticks + " level=" + state.Level + " xp=" + state.Xp
                             + " points=" + state.SkillPoints + " quest=" + state.unlocked_quests);
-            // Passive exposure only. No target assignment, artificial damage,
+            // Ordinary walking only. No target assignment, artificial damage,
             // inventory, destination, AI or player-stat changes after entry.
             require(net.solocraft.procedures.JobChangeQuestEntryProcedure.execute(level,p),
                     "Enter with the same original procedure as the quest UI");
             this.attempt = JobChangeQuestManager.activeAttemptId(p);
-            this.entered = ticks;
+            this.entered = server.getTickCount();
             require(this.attempt != null && JobChangeQuestManager.isAttemptActive(server,this.attempt)
                     && JobChangeQuestManager.isDungeonActive(p), "Native attempt and active dungeon");
             report.put("attempt",attempt);
@@ -84,22 +131,30 @@ final class FirstJobExposure {
         }
         require(connected(body) && server.getPlayerList().getPlayer(p.getUUID()) == p,
                 "Original connected Hunter during the native dungeon attempt");
+        int elapsed=server.getTickCount()-entered;
         if (p.isAlive()) {
             require(this.attempt.equals(JobChangeQuestManager.activeAttemptId(p))
                     && !JobChangeQuestManager.isSelectionPending(p) && !JobChangeQuestManager.isFinished(p),
                     "Surviving failed-attempt control cannot earn a Job");
-            if ((ticks-this.entered)%5 == 1) {
+            if (elapsed%5 == 1) {
                 var nearby = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
                         p.getBoundingBox().inflate(48), m -> m.isAlive() && !m.isNoAi()
                                 && JobChangeQuestManager.matchesActiveAttempt(p, m));
                 this.observed.addAll(nearby);
                 require(this.observed.size() <= 128, "Bounded original attempt bodies");
             }
-            if ((ticks-this.entered)%200 == 0)
-                System.out.println("HG_JOB_EXPOSURE ticks=" + (ticks-this.entered) + " bodies="
-                        + this.observed.size() + " hp=" + p.getHealth() + " world=" + p.level().dimension().location());
+            approach(p,elapsed,report);
+            if (elapsed%100 == 0){
+                report.put("position",p.position().toString());
+                report.put("last_living_tick",elapsed);
+                report.put("last_hp",p.getHealth());
+                report.put("nearby_attempt_bodies",observed.size());
+                System.out.println("HG_JOB_EXPOSURE ticks=" + elapsed + " bodies="
+                        + this.observed.size() + " hp=" + p.getHealth() + " world=" + p.level().dimension().location()+" steps="+steps+" pos="+p.position());
+            }
             return false;
         }
+        require(steps>0 && walked>0 && elapsed>0 && elapsed<1500,"Original physical approach before death");
         var lethal = p.getLastDamageSource();
         var attacker = lethal == null ? null : lethal.getEntity();
         var remaining = JobChangeQuestManager.retryDelayTicks(p);
@@ -126,9 +181,9 @@ final class FirstJobExposure {
                         + " points=" + restored.SkillPoints + " retry=" + JobChangeQuestManager.retryDelayTicks(replacement));
         System.out.println("HG_JOB_DEATH owner=" + replacement.getUUID() + " attempt=" + this.attempt
                 + " attacker=" + attacker.getUUID() + " bodies=" + this.observed.size()
-                + " elapsed=" + (ticks-this.entered) + " retry=" + remaining);
+                + " elapsed=" + elapsed + " retry=" + remaining);
         report.put("attacker",attacker.getUUID());
-        report.put("elapsed",ticks-entered);
+        report.put("elapsed",elapsed);
         report.put("retry",remaining);
         report.put("bodies",observed.size());
         return true;

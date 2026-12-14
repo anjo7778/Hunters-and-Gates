@@ -50,6 +50,11 @@ public final class RangedAscensionTrials {
             new ChunkPos(0,-1), new ChunkPos(0,0));
     private static final TicketType<UUID> ROSTER = TicketType.create("huntersgates_ascension_roster",
             UUID::compareTo, 2 * CUSTODY_TICKS + ENCOUNTER_TICKS + 1);
+    // Immediate retry can otherwise race the entity unload queued by the
+    // previous return. Keep just the four fixed spawn cells briefly warm.
+    // Native expiry, one key per position, no player or encounter reference.
+    private static final TicketType<ChunkPos> TURNAROUND = TicketType.create(
+            "huntersgates_ascension_turnaround", Comparator.comparingLong(ChunkPos::toLong), 80);
     private RangedAscensionTrials() {}
     private enum Step { RESERVE, BUILD, CUSTODY, JOIN, COMBAT, RETURN }
     public enum Change { RESERVE, ARM, ROOM, FAIL, RETURN }
@@ -378,12 +383,14 @@ public final class RangedAscensionTrials {
             // Acquire the fixed native spawn cells before writing the arena.
             // Never transport the player into a room that cannot track its roster.
             if (!spawnReady()) { reason = "Waiting for the native spawn area before arena construction."; return; }
+            reason = "Building the original trial arena.";
             buildCursor = RangedJobTrial.build(level, buildCursor);
             if (buildCursor < (2 * RangedJobTrial.RADIUS + 1) * (2 * RangedJobTrial.RADIUS + 1) * 18) return;
             if (owner.serverLevel() != server.overworld() || !owner.position().equals(home) || !RangedJobTrial.safe(server.overworld(), owner, home)) {
                 returning("Original admission position changed."); return;
             }
-            if (!ready()) return;
+            if (!ready()) { reason = "Waiting for player readiness before arena travel."; return; }
+            reason = "";
             PowerCombat.clear(owner); owner.stopRiding(); owner.teleportTo(level, .5, RangedJobTrial.FEET, -10.5, 0, 0);
             if (owner.serverLevel() != level) { returning("Original ascension travel did not complete."); return; }
             enteredArena = true; owner.setDeltaMovement(Vec3.ZERO); owner.fallDistance = 0; step = Step.CUSTODY; started = tick;
@@ -400,8 +407,16 @@ public final class RangedAscensionTrials {
             return true;
         }
         void releaseSpawns() {
-            for (var chunk : held) level.getChunkSource().removeRegionTicket(ROSTER, chunk, 2, attempt);
-            held.clear();
+            var source = level.getChunkSource();
+            try {
+                if (enteredArena && step == Step.RETURN && live() && !server.isStopped()
+                        && owner.serverLevel() == level && held.size() == SPAWNS.size()) {
+                    for (var chunk : held) source.addRegionTicket(TURNAROUND, chunk, 2, chunk);
+                }
+            } finally {
+                for (var chunk : held) source.removeRegionTicket(ROSTER, chunk, 2, attempt);
+                held.clear();
+            }
         }
         void armRoom(int tick) {
             if (!solo() || !RangedJobTrial.inside(owner.position())) { returning("Original solo arena custody changed."); return; }

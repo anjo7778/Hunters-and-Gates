@@ -177,6 +177,15 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
                 "Actual rejoined owner, three payments and native bank after "+elapsed+" ticks, level="+state.Level
                         +" points="+state.SkillPoints+" xp="+state.Xp+" mode="+p.gameMode.getGameModeForPlayer());
         if(elapsed<205)return false;
+        var arena=server.getLevel(RangedJobTrial.DIMENSION);
+        h.assertTrue(arena!=null&&arena.players().isEmpty(),"No trial player remains after return");
+        for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++){
+            var cell=new net.minecraft.world.level.ChunkPos(x,z);
+            var holder=arena.getChunkSource().chunkMap.getVisibleChunkIfPresent(cell.toLong());
+            h.assertTrue((holder==null||holder.getTicketLevel()>31)
+                    &&!arena.isPositionEntityTicking(cell.getMiddleBlockPosition(64)),
+                    "No ticking spawn ticket left after the native return grace at "+cell);
+        }
         h.assertTrue(p.tickCount-bodyTick>=200&&RangedAscensionQualification.earned(p).orElse(null)==RangedDevelopmentLimits.DIVINE
                 &&RangedPlayerSessions.ready(p).filter(session->session.current(p)).isPresent()
                 &&NativeStageBankWitness.save(p),"Real rejoined Divine owner remains eligible after two reconciliation cycles");

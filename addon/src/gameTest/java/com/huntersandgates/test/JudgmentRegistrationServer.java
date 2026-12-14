@@ -71,7 +71,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("job-death","first","reopen","eye","practice","rotation","pressure","synergy","elite","elite-reopen","scaling","scaled-reopen","titan","party").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("job-death","job-retry","first","reopen","eye","practice","rotation","pressure","synergy","elite","elite-reopen","scaling","scaled-reopen","titan","party").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -84,7 +84,7 @@ public final class JudgmentRegistrationServer {
             String digest=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(profile)));
             report.put("release_sha256",digest);
             if(!PHASE.equals("first")&&!PHASE.equals("job-death")){
-                var prior=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve("first.json"))).getAsJsonObject();
+                var prior=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve(PHASE.equals("job-retry")?"job-death.json":"first.json"))).getAsJsonObject();
                 require(digest.equals(prior.get("release_sha256").getAsString()),"Same native release file after restart");
             }
             report.put("status","passed");
@@ -1254,6 +1254,31 @@ public final class JudgmentRegistrationServer {
     private static FirstJobExposure exposure;
 
     private static boolean step(MinecraftServer server,Path world)throws Exception{
+        if(PHASE.equals("job-retry")){
+            require(++age<=1500,"Bounded native re-entry and second exposure");
+            if(age==1){
+                var id=UUID.fromString(System.getProperty("huntersgates.judgment.player"));
+                var prior=com.google.gson.JsonParser.parseString(Files.readString(world.getParent().resolve("job-death.json"))).getAsJsonObject();
+                require(server.isDedicatedServer()&&server.overworld().getSeed()==9&&PowerPolicyServer.healthy(server)
+                        &&com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
+                        &&!com.huntersandgates.release.Alpha1Profile.newMonarchsWorld()
+                        &&Files.isRegularFile(world.resolve("playerdata").resolve(id+".dat"))
+                        &&prior.get("run").getAsString().equals(RUN)&&prior.get("owner").getAsString().equals(id.toString())
+                        &&prior.get("source").getAsString().equals(System.getProperty("huntersgates.associationSource"))
+                        &&prior.get("pid").getAsLong()!=ProcessHandle.current().pid()
+                        &&prior.get("status").getAsString().equals("passed")&&prior.get("stage").getAsString().equals("job-death"),
+                        "Same stopped actor and successful native death in another process");
+                body=new NativeSansRangedJourneyServer.Player(server,id);
+                body.join();
+                report.put("owner",id);report.put("controlled_start",true);report.put("earned_campaign_qualified",false);
+                exposure=new FirstJobExposure(body,prior,report);
+                return false;
+            }
+            body.acknowledge();
+            if(!exposure.tick(body,report))return false;
+            body.close();
+            return true;
+        }
         if(PHASE.equals("job-death")){
             require(++age<=1500,"Native dungeon exposure must finish within the original limit");
             if(age==1){

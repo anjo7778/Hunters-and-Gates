@@ -415,7 +415,7 @@ def alpha1RunId = UUID.randomUUID().toString()
 def associationRun = providers.gradleProperty('associationRun').getOrElse(alpha1RunId)
 def associationPhase = providers.gradleProperty('associationPhase').getOrElse('first')
 if (!(associationRun ==~ /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)
-        || !(associationPhase in ['job-death','first','reopen','eye','practice','rotation','pressure','synergy','elite','elite-reopen','scaling','scaled-reopen','titan','party']))
+        || !(associationPhase in ['job-death','job-retry','first','reopen','eye','practice','rotation','pressure','synergy','elite','elite-reopen','scaling','scaled-reopen','titan','party']))
     throw new GradleException('Expected a disposable Association UUID and first, reopen or eye.')
 def associationDirectory = "alpha2-association/${associationRun}"
 def associationOwner = UUID.nameUUIDFromBytes(("HG-Association-" + associationRun).getBytes('UTF-8')).toString()
@@ -1295,7 +1295,12 @@ def prepareJudgmentEnvironment = tasks.register('prepareJudgmentEnvironment') {
                     'level-name=native-world\nlevel-type=minecraft:normal\nlevel-seed=9\ngamemode=survival\ndifficulty=normal\n' +
                     'view-distance=4\nsimulation-distance=4\ngenerate-structures=true\nspawn-monsters=false\n'
         } else {
-            def first = new groovy.json.JsonSlurper().parse(new File(directory,'first.json'))
+            boolean retry = associationPhase=='job-retry'
+            def first = new groovy.json.JsonSlurper().parse(new File(directory,retry?'job-death.json':'first.json'))
+            if (retry && (first.stage!='job-death' || first.controlled_start!=true || first.earned_campaign_qualified!=false ||
+                    !first.attempt || !first.attacker || first.retry!=200 || first.retry_deadline!=first.death_time+200 ||
+                    !new File(directory,"native-world/playerdata/"+associationOwner+".dat").isFile()))
+                throw new GradleException('Job retry requires the original stopped native death and saved player.')
             if (first.status!='passed' || first.run!=associationRun || first.owner!=associationOwner ||
                     first.source!=providers.environmentVariable('GITHUB_SHA').getOrElse('') ||
                     new File(directory,'alpha1-association.marker').text.trim()!=associationRun ||

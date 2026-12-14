@@ -25,6 +25,9 @@ final class FirstJobExposure {
     private final SololevelingModVariables.PlayerVariables state;
     private UUID attempt;
     private int entered;
+    private UUID previous;
+    private long retryAt,joinedAt;
+    private int lockedTicks;
     private int steps;
     private double walked;
     private net.minecraft.world.phys.Vec3 entrance;
@@ -176,6 +179,23 @@ final class FirstJobExposure {
                 && body.p.connection.player==body.p && body.p.server.getConnection().getConnections().contains(body.transport);
     }
 
+    // Reload only. Deliberately never invoke the controlled starting constructor.
+    FirstJobExposure(NativeSansRangedJourneyServer.Player body,com.google.gson.JsonObject prior,java.util.Map<String,Object> report){
+        var p=body.p;
+        start=p.tickCount;role=HunterClassAccess.role(p);state=variables(p);
+        previous=UUID.fromString(prior.get("attempt").getAsString());
+        joinedAt=p.server.overworld().getGameTime();
+        retryAt=prior.get("retry_deadline").getAsLong();
+        int remaining=JobChangeQuestManager.retryDelayTicks(p);
+        report.put("first_attempt",previous);report.put("joined_at",joinedAt);report.put("remaining_at_login",remaining);
+        require(connected(body)&&role.isPresent()&&state.Player&&state.Level==threshold&&state.Xp==.25&&state.SkillPoints==10
+                &&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&p.isAlive()&&p.serverLevel()==p.server.overworld()
+                &&p.getPersistentData().getCompound("PlayerPersisted").getLong("slr_job_change_retry_after")==retryAt
+                &&retryAt==prior.get("death_time").getAsLong()+200&&remaining==retryAt-joinedAt&&remaining>1&&remaining<=200
+                &&JobChangeQuestManager.isUnlocked(p)&&JobChangeQuestManager.activeAttemptId(p)==null
+                &&!JobChangeQuestManager.isAttemptActive(p.server,previous),"Original retry deadline on disk and at login");
+    }
+
     FirstJobExposure(NativeSansRangedJourneyServer.Player body) {
         var p=body.p;
         require(connected(body) && p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Original Survival owner");
@@ -205,8 +225,26 @@ final class FirstJobExposure {
                     && role.equals(HunterClassAccess.role(p)) && VesselRegistry.of(p).isEmpty()
                     && state.JOB == 0 && state.jobadvpoint == 0 && !JobChangeQuestManager.isFinished(p)
                     && !JobChangeQuestManager.isSelectionPending(p), "One original Survival Fighter with no Job or Vessel");
-            if(ticks<5)return false;
-            require(ticks <= 25 && state.Level == threshold && state.Xp == .25 && state.SkillPoints == 10
+            if(previous!=null){
+                long now=level.getGameTime();
+                int remaining=JobChangeQuestManager.retryDelayTicks(p);
+                require(now==joinedAt+lockedTicks+1&&remaining==retryAt-now&&state.Level==threshold
+                        &&state.Xp==.25&&state.SkillPoints==10&&JobChangeQuestManager.isUnlocked(p)
+                        &&JobChangeQuestManager.activeAttemptId(p)==null&&!JobChangeQuestManager.isAttemptActive(server,previous),
+                        "Original retry must advance exactly once per real world tick");
+                if(remaining>0){
+                    if(remaining==1){
+                        require(!net.solocraft.procedures.JobChangeQuestEntryProcedure.execute(level,p)
+                                &&JobChangeQuestManager.activeAttemptId(p)==null&&JobChangeQuestManager.retryDelayTicks(p)==1,
+                                "Ordinary quest entry remains blocked on the last locked tick");
+                        report.put("denied_at",now);
+                    }
+                    report.put("locked_ticks",++lockedTicks);return false;
+                }
+                require(report.containsKey("denied_at")&&now==retryAt,"No early, missing or delayed unlock");
+                report.put("unlocked_at",now);
+            }else if(ticks<5)return false;
+            require((previous!=null||ticks <= 25) && state.Level == threshold && state.Xp == .25 && state.SkillPoints == 10
                     && JobChangeQuestManager.isUnlocked(p) && JobChangeQuestManager.isVisible(p),
                     "Automatic threshold=" + threshold + " ticks=" + ticks + " level=" + state.Level + " xp=" + state.Xp
                             + " points=" + state.SkillPoints + " quest=" + state.unlocked_quests);
@@ -218,6 +256,7 @@ final class FirstJobExposure {
             this.entered = server.getTickCount();
             require(this.attempt != null && JobChangeQuestManager.isAttemptActive(server,this.attempt)
                     && JobChangeQuestManager.isDungeonActive(p), "Native attempt and active dungeon");
+            require(!attempt.equals(previous),"A failed attempt ID cannot be reused");
             report.put("attempt",attempt);
             return false;
         }
@@ -284,6 +323,8 @@ final class FirstJobExposure {
                 + " elapsed=" + elapsed + " retry=" + remaining);
         report.put("attacker",attacker.getUUID());
         report.put("elapsed",elapsed);
+        report.put("death_time",level.getGameTime());
+        report.put("retry_deadline",replacement.getPersistentData().getCompound("PlayerPersisted").getLong("slr_job_change_retry_after"));
         report.put("retry",remaining);
         report.put("bodies",observed.size());
         return true;

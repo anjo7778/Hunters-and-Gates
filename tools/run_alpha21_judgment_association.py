@@ -526,6 +526,25 @@ def check_victory(previous,current,hit):
     require(set(elite)=={victim} and ident(elite,victim)==receipt,"Victory missing, copied, or duplicated")
 
 
+def check_reopened_victories(previous,current,hit,contacts):
+    """The fifth process earns two *additional* kills after loading the first."""
+    victim,receipt=hit['target'],hit['receipt']
+    targets={c['target'] for c in contacts}
+    require(len(contacts)==len(targets)==2 and all(c['loss']==100 for c in contacts)
+            and all(uuid.UUID(v).int and str(uuid.UUID(v))==v for v in targets)
+            and targets.isdisjoint({victim,hit['owner'],receipt}), "Two fresh 100 HP victims required")
+    require(set(previous)==set(current) and 'elite' in previous
+            and set(tag(previous,'elite',10))=={victim}
+            and ident(tag(previous,'elite',10),victim)==receipt,"Missing original victory")
+    for group in previous:
+        before,after=tag(previous,group,10),tag(current,group,10)
+        require(targets.isdisjoint(before)
+                and set(after)==set(before).union(targets if group=='elite' else ())
+                and all(ident(before,k)==receipt for k in before)
+                and all(ident(after,k)==receipt for k in after),
+                "Expected only the two new paid victories and all prior receipt-bound evidence")
+
+
 def verify_elite(dest,prior,phase,hit):
     def saved(name):
         world=tag(read_nbt(dest/(name+'-policy.dat')),'data',10)
@@ -575,9 +594,14 @@ def verify_scaling(dest, expected, run):
         processes.append(row["pid"])
         if phase == "scaling":
             check_scaling(row)
+            verify_elite(dest,'eye',phase,row)
         else:
             verify_paid_cycles(row)
-        verify_elite(dest,'eye',phase,read(dest/'scaling.json'))
+            prior=read(dest/'scaling.json')
+            def history(stage):
+                world=tag(read_nbt(dest/(stage+'-policy.dat')),'data',10)
+                return victory_history(world,row['owner'],row['receipt'])
+            check_reopened_victories(history('scaling'),history(phase),prior,row['contacts'])
         player = read_nbt(dest / (phase+"-player.dat"), limit=8 * 1024 * 1024)
         require(ident(player, "UUID") == first["owner"] and tag(player, "playerGameType", 3) == 0, "scaling player")
         z = tag(player, "neoforge:attachments", 10)

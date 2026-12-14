@@ -35,6 +35,31 @@ class ClientReceipts(unittest.TestCase):
         for bad in [dict(hit,after_hp=1),dict(hit,before_hp=10),dict(hit,target=owner)]:
             with self.assertRaises(ValueError):association.check_victory(prior,current,bad)
 
+    def test_two_new_paid_victims_keep_exact_original_elite_and_prior_marks(self):
+        from verify_native_parking_commission import NbtTag as T
+        import struct
+        owner,receipt,original,one,two,other,mark=[fresh() for _ in range(7)]
+        def record(*targets, stamp=receipt):
+            return T(10,{v:T(11,list(struct.unpack('>4i',uuid.UUID(stamp).bytes))) for v in targets})
+        hit=dict(owner=owner,receipt=receipt,target=original)
+        prior=dict(elite=record(original),karma=record(mark))
+        after=dict(prior,elite=record(original,one,two))
+        def check(before=prior,current=after,second=two,loss=100):
+            association.check_reopened_victories(before,current,hit,
+                    [dict(target=one,loss=100),dict(target=second,loss=loss)])
+        check()
+        for changed in [record(one,two),record(original,one),record(original,one,other),
+                        record(original,one,two,other),record(original,one,two,stamp=owner)]:
+            with self.assertRaises(ValueError):check(current=dict(after,elite=changed))
+        for changed in [dict(after,gates=record(one)),dict(after,karma=record(other)),
+                        dict(after,karma=record(mark,stamp=owner))]:
+            with self.assertRaises(ValueError):check(current=changed)
+        for target in [original,one,mark,owner,receipt,str(uuid.UUID(int=0))]:
+            with self.assertRaises(ValueError):check(current=dict(after,elite=record(original,one,target)),second=target)
+        with self.assertRaises(ValueError):check(loss=99)
+        with self.assertRaises(ValueError):check(before=dict(prior,elite=record(original,one)))
+        with self.assertRaises(ValueError):check(before=dict(prior,elite=record(original,stamp=owner)))
+
     def setUp(self):
         self.marker = dict(victim=fresh(), source="a"*40, native_development="beginner",
                            visual_variant="association", owner=fresh())

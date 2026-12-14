@@ -24,9 +24,16 @@ public final class ManaPerceptionService {
                 && NativeHunterAccess.isAwakened(observer) && !TournamentService.protectedEntity(observer);
     }
 
+    // A hidden body must not consume one of the 32 local inspection slots.
+    // Keep the same inexpensive checks for both the broad query and a direct
+    // inspection. Only the bounded inspection does tracing and profile reads.
+    private static boolean visibleCandidate(ServerPlayer observer, LivingEntity target) {
+        return target != null && target != observer && target.level()==observer.level()
+                && target.isAlive() && !target.isRemoved() && !target.isSpectator() && !target.isInvisible();
+    }
+
     public static ManaPerceptionPolicy.Signal inspect(ServerPlayer observer, LivingEntity target) {
-        if (!eligible(observer) || target == null || target == observer || target.level()!=observer.level()
-                || !target.isAlive() || target.isRemoved() || target.isSpectator() || target.isInvisible()
+        if (!eligible(observer) || !visibleCandidate(observer,target)
                 || TournamentService.protectedEntity(target)) return ManaPerceptionPolicy.Signal.NONE;
         double range = ManaPerceptionPolicy.range(NativeHunterAccess.perception(observer));
         if (observer.distanceToSqr(target)>range*range || !PowerCombat.hasLoadedLineOfSight(observer,target))
@@ -52,7 +59,7 @@ public final class ManaPerceptionService {
         double range = ManaPerceptionPolicy.range(NativeHunterAccess.perception(observer));
         var candidates = observer.level().getEntitiesOfClass(LivingEntity.class,
                 observer.getBoundingBox().inflate(range),
-                target -> target!=observer && target.isAlive() && !target.isRemoved()
+                target -> visibleCandidate(observer,target)
                         && observer.distanceToSqr(target)<=range*range)
                 .stream().sorted(Comparator.comparingDouble((LivingEntity e) -> observer.distanceToSqr(e))
                         .thenComparing(LivingEntity::getUUID)).limit(32).toList();

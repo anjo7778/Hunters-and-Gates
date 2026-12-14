@@ -536,6 +536,73 @@ public final class JudgmentRegistrationServer {
         return false;
     }
 
+    private static final boolean GATE_CHECK=Boolean.getBoolean("huntersgates.associationGateCheck");
+
+    // Registration follows the same service as the Association's register
+    // action. Never register on reload, even when a record is missing.
+    private static void verifyLicense(ServerPlayer p,boolean first,Path dir)throws Exception{
+        var services=com.huntersandgates.society.SocietyServices.state(p.server);
+        require(services!=null&&JudgmentAwakening.awakened(p),"Live Society and original evaluated owner");
+        var before=services.civic().registration(p.getUUID());
+        if(first){
+            report.put("license_before",before==null?"none":before.status().name());
+            report.put("license_message",com.huntersandgates.society.civic.CivicService.registerPlayer(p));
+        }
+        var row=services.civic().registration(p.getUUID());
+        require(row!=null&&row.id().equals(p.getUUID())&&row.player()&&"E".equals(row.rank())
+                &&row.status()==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE
+                &&row.raids()==0,"One active provisional E licence with no clears, got "+row);
+        if(!first){
+            var firstReport=com.google.gson.JsonParser.parseString(Files.readString(dir.resolve("first.json"))).getAsJsonObject();
+            require(row.registeredCycle()==firstReport.get("license_cycle").getAsLong()
+                    &&row.country()==firstReport.get("license_country").getAsInt()
+                    &&p.getStringUUID().equals(firstReport.get("owner").getAsString()),
+                    "Original licence, jurisdiction and owner restored without registration");
+        }
+        report.put("license_cycle",row.registeredCycle());
+        report.put("license_country",row.country());
+        report.put("license_rank",row.rank());
+    }
+
+    // One temporary controlled Gate after the actual paid attack. The request
+    // runs at player permission and must never authorize entry or mint credit.
+    private static void checkReadiness(ServerPlayer p)throws Exception{
+        var level=p.serverLevel();
+        var gate=net.solocraft.init.SololevelingModEntities.DATAPACK_GATE.get().create(level);
+        require(gate!=null,"Original native Gate entity factory");
+        gate.setPos(p.position().add(8,0,0));
+        net.solocraft.dungeon.DatapackDungeonGateHandler.initializeSpawn(gate,net.minecraft.world.entity.MobSpawnType.COMMAND);
+        require(net.solocraft.dungeon.DatapackDungeonGateHandler.bind(gate,
+                net.minecraft.resources.ResourceLocation.parse("slrdungeons:blood_catacombs"),
+                net.solocraft.dungeon.ProceduralDungeonRank.D),"Register the original D-rank dungeon");
+        require(level.addFreshEntity(gate),"Controlled Gate enters the actual server");
+        try{
+            require(com.huntersandgates.society.gate.GateAccessService.nearestGate(p)==gate
+                    &&p.hasLineOfSight(gate)&&!p.getPersistentData().hasUUID("hs_active_gate"),"Visible Gate and no raid");
+            body.acknowledge();
+            body.feedback.clear();
+            var source=p.createCommandSourceStack().withPermission(0);
+            int remain=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");
+            var expected="Skills cooling down · Gaster "+((remain+19)/20)+"s";
+            var history=PowerPolicyServer.judgmentHistory(p);
+            double mana=HunterMana.current(p);
+            int code=p.server.getCommands().getDispatcher().execute("huntergates readiness",source);
+            body.acknowledge();
+            report.put("readiness",List.copyOf(body.feedback));
+            report.put("readiness_gate",gate.getUUID());
+            report.put("readiness_ticks",remain);
+            require(code==1&&remain>0&&remain<=240&&body.feedback.stream().filter(expected::equals).count()==1
+                    &&body.feedback.stream().anyMatch(line->line.startsWith("Your native power is ")),
+                    "Original command must deliver one private active cooldown and power estimate, got "+body.feedback);
+            require(mana==HunterMana.current(p)&&casts.size()==1
+                    &&remain==AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")
+                    &&history.equals(PowerPolicyServer.judgmentHistory(p))
+                    &&!p.getPersistentData().hasUUID("hs_active_gate")
+                    &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
+                    "Reading readiness leaves payment, clock, raid and mastery alone");
+        }finally{gate.discard();}
+    }
+
     private static boolean paidContact(ServerPlayer p){
         boolean combo=PHASE.equals("rotation")||advancedStudy();
         String skill=combo&&rotation.size()%3!=1?"bone_barrage":"gaster_blaster";
@@ -918,6 +985,7 @@ public final class JudgmentRegistrationServer {
                     &&JudgmentAwakening.awakened(p)&&receipt.equals(PowerPolicyServer.judgmentReceipt(p)),
                     "Association Judgment cannot start a second native Job or alter the existing receipt");
             report.put("second_job_denied",true);
+            if(GATE_CHECK)verifyLicense(p,first,world.getParent());
         }
         // This observer runs at ServerTick.Post, after damage and mastery are
         // already committed. Require the exact transition on the finishing hit.
@@ -970,6 +1038,7 @@ public final class JudgmentRegistrationServer {
                 &&com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.earnedStage(p).isEmpty()
                 &&!com.huntersandgates.monarch.god.NativeGodQualification.earned(p),"Receipt cannot supply trial, Authority or Divine");
         if(first&&!paidContact(p))return false;
+        if(first&&GATE_CHECK)checkReadiness(p);
         if(!first){
             var prior=com.google.gson.JsonParser.parseString(Files.readString(world.getParent().resolve("first.json"))).getAsJsonObject();
             verifyProgress(p,UUID.fromString(prior.get("victim").getAsString()));

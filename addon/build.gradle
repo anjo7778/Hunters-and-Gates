@@ -865,6 +865,7 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir(associationDirectory).get().asFile
             systemProperty 'huntersgates.associationCheck', associationRun
             systemProperty 'huntersgates.associationPhase', associationPhase
+            systemProperty 'huntersgates.associationGateCheck', providers.gradleProperty('associationGateCheck').getOrElse('false')
             systemProperty 'huntersgates.associationSource', providers.environmentVariable('GITHUB_SHA').getOrElse('')
             systemProperty 'huntersgates.judgment.player', associationOwner
             jvmArgument '-Xmx3072m'

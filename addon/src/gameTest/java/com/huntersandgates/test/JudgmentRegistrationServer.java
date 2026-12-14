@@ -444,20 +444,27 @@ public final class JudgmentRegistrationServer {
             p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(slot));
             var level=p.serverLevel();
             var pos=p.blockPosition();
-            for(int x=-3;x<=3;x++)for(int z=6;z<=14;z++){
-                // Eye sight is a ray. The Standard beam needs a full block
-                // of width, so leave the middle open between the posts.
-                if((x==0&&z==6)||(Math.abs(x)!=3&&z!=6&&z!=14))continue;
-                var rail=pos.offset(x,0,z);
-                if(resumed){
-                    require(level.getBlockState(rail).is(net.minecraft.world.level.block.Blocks.OAK_FENCE)
-                            &&level.getBlockState(rail.below()).is(net.minecraft.world.level.block.Blocks.STONE),
-                            "Reuse the original enclosure after restart");
-                    continue;
+            // Connected bars leave 1.875 blocks through the centre, clear
+            // for a Standard beam but narrower than the 1.95-block Ravager.
+            // Keep native movement and confirm the same lane on restart.
+            var wall=net.minecraft.world.level.block.Blocks.STONE;
+            var post=net.minecraft.world.level.block.Blocks.IRON_BARS;
+            for(int x=-2;x<=2;x++)for(int z=6;z<=14;z++){
+                require(level.getBlockState(pos.offset(x,-1,z)).is(wall),"Original test platform");
+                for(int y=0;y<3;y++){
+                    var at=pos.offset(x,y,z);
+                    if(Math.abs(x)<2&&z!=14&&(z!=6||x==0)){
+                        require(level.isEmptyBlock(at),"Open sight corridor");
+                        continue;
+                    }
+                    var block=z==6&&Math.abs(x)==1?post:wall;
+                    if(resumed){
+                        require(level.getBlockState(at).is(block),"Reuse the original enclosure after restart");
+                    }else{
+                        require(level.isEmptyBlock(at),"Build only in clear space");
+                        level.setBlockAndUpdate(at,block.defaultBlockState());
+                    }
                 }
-                require(level.isEmptyBlock(rail)&&level.getBlockState(rail.below()).is(net.minecraft.world.level.block.Blocks.STONE),
-                        "Rails only on the existing test platform");
-                level.setBlockAndUpdate(rail,net.minecraft.world.level.block.Blocks.OAK_FENCE.defaultBlockState());
             }
             target=new net.minecraft.world.entity.monster.Ravager(net.minecraft.world.entity.EntityType.RAVAGER,level);
             target.setPos(p.getX(),p.getY(),p.getZ()+10);
@@ -507,17 +514,17 @@ public final class JudgmentRegistrationServer {
         health=previousHp;
         double mana=HunterMana.current(p);
         watch=NativeCastCommits.observe(p,100,casts::add).orElseThrow();
-        HunterAbilityRegistry.cast(p,ability.name());
+        var runtime=com.huntersandgates.families.sans.ranged.RangedCombatRuntime.current(p).orElseThrow();
+        int beforeWork=runtime.observation().currentWorkUnits();
+        var feedback=TestHunters.observeNativeCastFeedback(body.channel,()->HunterAbilityRegistry.cast(p,ability.name()));
+        report.put("volley_feedback",Map.of("age",age,"before_work",beforeWork,
+                "after_work",runtime.observation().currentWorkUnits(),"messages",feedback.messages(),
+                "truncated",feedback.truncated(),"returned",feedback.nativeReturned()));
         eliteCast=age;
         int eliteCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",ability.id());
         report.put("last_volley",Map.of("age",age,"caster",p.position(),"opponent",target.position(),
                 "target_eye",target.getEyePosition(),"visible",p.hasLineOfSight(target),"cooldown",eliteCooldown,
                 "mana_before",mana,"mana_after",HunterMana.current(p),"receipts",casts.size(),"hp",health));
-        if(casts.isEmpty()){
-            // Failure-only diagnostic. Do not retry or submit this proposal.
-            var diagnosis=com.huntersandgates.families.sans.ranged.RangedNativeAdmission.prepare(p,ability);
-            report.put("after_refusal",diagnosis.denial().name()+" "+diagnosis.reason());
-        }
         require(casts.size()==1&&casts.getFirst().actorId().equals(p.getUUID())&&!casts.getFirst().borrowed()
                 &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                 &&casts.getFirst().ability()==ability&&casts.getFirst().paidAmount()>0

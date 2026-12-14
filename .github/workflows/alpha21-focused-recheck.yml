@@ -1,7 +1,7 @@
 name: Alpha 2.1 Judgment repeated paid elite credit
 on:
   push:
-    branches: [ci/alpha21-manifest-control-20261213]
+    branches: [ci/alpha21-judgment-elite-20261213]
 permissions:
   contents: read
 jobs:

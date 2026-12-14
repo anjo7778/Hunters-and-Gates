@@ -140,7 +140,13 @@ public final class CountryGeography {
             try{bounds=reference.bounds();}catch(IllegalArgumentException outside){continue;}
             var cities=new ArrayList<CountryModel.City>();
             int x=(int)Math.floor(projection.x(region.label().longitude())),z=(int)Math.floor(projection.z(region.label().latitude()));
+            // A terrain search can shift the capital one whole radius in each
+            // direction. Reserve all nine candidate footprints before placing
+            // regional lots. Old multi-country plans retain their original grid.
+            boolean reserveCapital=config.countryCount()==1 && config.regionalCities()==4
+                    && config.settlementLayout().modern();
             int step=2*Math.max(config.cityRadius(true),config.cityRadius(false))+64;
+            if(reserveCapital) step+=config.cityRadius(false);
             int rotation=(int)Math.floorMod(CountryModel.mixed(seed,region.code().hashCode()),4);
             for(int candidate=0;candidate<2048&&cities.size()<=config.regionalCities();candidate++){
                 int[] offset=spiral(candidate);int dx=offset[0],dz=offset[1];
@@ -156,7 +162,7 @@ public final class CountryGeography {
             }
             if(cities.size()!=config.regionalCities()+1)continue;
             var country=new CountryModel.Country(result.size(),region.name(),"Civic Assembly",association(region.name()),bounds,cities,CountryModel.Policy.defaults(),reference);
-            result.add(config.settlementLayout().modern()?com.huntersandgates.city.infrastructure.GeographicCoastalPlacement.propose(seed,country):country);
+            result.add(config.settlementLayout().modern()?com.huntersandgates.city.infrastructure.GeographicCoastalPlacement.propose(seed,country,reserveCapital):country);
             if(result.size()==config.countryCount())return List.copyOf(result);
         }
         throw new IllegalStateException("The requested 1-32 real countries and complete city footprints do not fit this native projection; no rectangular fallback was assigned");

@@ -35,7 +35,11 @@ public final class CoastalSurvey {
             if(!terrain.admitted(city.countryId(),city.cityId()))continue;
             var owner=owners.get(city.countryId());Map<Long,CityTerrainSurvey.Sample> cache=new LinkedHashMap<>();
             Site found=null;int completeAttempts=0;
-            outer:for(var box:candidates(city,owner.geography()!=null)){
+            // Only the fresh national coastal proposal can look past a shallow shelf.
+            // Retain the 24 raw sample and three full envelope budgets across both rings.
+            boolean shelf=owner.geography()!=null && countries.size()==1 && owner.cities().size()==5
+                    && city.cityId()==owner.cities().getLast().id();
+            outer:for(var box:candidates(city,owner.geography()!=null,shelf)){
                 int x=box.minX(),z=box.minZ();
                 if(owner.geography()==null&&(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47)))continue;
                 if(owner.geography()!=null&&(water==null||!GeographicCoastAdmission.allows(owner,city,box)))continue;
@@ -65,11 +69,18 @@ public final class CoastalSurvey {
      * Legacy callers retain the original center/fallback geometry. Both use
      * exactly the original directions/distances, footprints and world guard. */
     public static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city,boolean geographic){
+        return candidates(city, geographic, false);
+    }
+    private static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city,boolean geographic,boolean shelf){
         Objects.requireNonNull(city);
         int[][] directions={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
         boolean fromPerimeter=geographic||searchTrappedByCity(city,directions);
         var result=new ArrayList<InfrastructurePlan.Footprint>();
-        for(int distance:new int[]{192,320,448})for(int[] direction:directions){
+        // Preserve every original proposal in its original order. A farther
+        // site must still pass the 2048-block same-landmass test, road/access
+        // checks, the protected core, and all 2048 original water columns.
+        int[] distances=shelf?new int[]{192,320,448,768,1152,1664}:new int[]{192,320,448};
+        for(int distance:distances)for(int[] direction:directions){
             var corner=candidateCorner(city,direction,distance,fromPerimeter);
             int x=corner[0],z=corner[1];
             // Never clamp a vessel footprint or sample beyond the original world guard.

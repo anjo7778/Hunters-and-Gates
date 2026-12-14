@@ -337,8 +337,17 @@ public final class CityProviderPreview {
                 throw new IllegalStateException("Selected native generator must supply physical cities without a Lost Cities toggle");
             if(creationStage==1){
                 var count=widgets(screen.children()).stream().filter(w->w instanceof EditBox&&w.getMessage().getString().equals("Countries")).map(w->(EditBox)w).findFirst().orElseThrow();
+                var regionals=widgets(screen.children()).stream().filter(w->w instanceof EditBox&&w.getMessage().getString().equals("Regional city sites per country")).map(w->(EditBox)w).findFirst().orElseThrow();
+                if(Boolean.getBoolean("huntersgates.cityGeographicCandidate")
+                        && "national".equals(System.getProperty("huntersgates.cityGeographicPlan","national"))
+                        && (screen.configDraft().countryCount()!=1 || screen.configDraft().regionalCities()!=4
+                        || !count.getValue().equals("1") || !regionals.getValue().equals("4")))
+                    throw new IllegalStateException("Fresh national controls must show one capital and four regional sites");
+                // Keep the existing four-by-four saved-world fixture explicit in the real UI.
                 count.setValue("4");
-                if(screen.configDraft().countryCount()!=4)throw new IllegalStateException("Real native country responder did not update the draft");
+                regionals.setValue("3");
+                if(screen.configDraft().countryCount()!=4||screen.configDraft().regionalCities()!=3)
+                    throw new IllegalStateException("Real native country responders did not update the draft");
                 click("Use for this world");
                 if(!screen.resultStatus().equals("draft_applied"))throw new IllegalStateException("Country creation Apply did not commit");
                 checks.add(Map.of("step","applied actual native creation controls","preset","huntersgates:modern_civilization","countries",4,"physical_cities",true,"city_toggle_editable",false));

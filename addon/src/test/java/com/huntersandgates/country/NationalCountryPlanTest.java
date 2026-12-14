@@ -1,6 +1,7 @@
 package com.huntersandgates.country;
 
 import java.util.List;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.junit.jupiter.api.parallel.Resources;
@@ -34,6 +35,30 @@ class NationalCountryPlanTest {
         }
     }
 
+    @Test void aRegionalLotCannotConsumeTheOnlyDryCapitalRelocation() {
+        var projection = new CountryGeography.Projection("mercator", 30);
+        var config = CountryConfig.geographicDefaults("national").atOrigin(
+                (int)projection.x(127.0),(int)projection.z(37.5));
+        var countries = CountryGeography.generate(9L, config, projection);
+        var capital = countries.getFirst().cities().getFirst();
+        // The earlier 32-site native run used this exact east fallback. Only the
+        // nine samples there are dry in this controlled survey.
+        assertEquals(475443,capital.x());
+        assertEquals(-145124,capital.z());
+        var actual = CityTerrainSurvey.survey(9L, countries, (x,z) -> {
+            boolean dry = x >= capital.x() && x <= capital.x()+2*capital.radius()
+                    && Math.abs(z-capital.z()) <= capital.radius();
+            return new CityTerrainSurvey.Heights(72, dry ? 72 : 75);
+        });
+        var decision = actual.decisions().getFirst();
+        assertEquals(CityTerrainSurvey.Outcome.RELOCATED, decision.outcome());
+        assertEquals(475955,decision.selectedX());
+        assertEquals(-145124,decision.selectedZ());
+        assertEquals(1,actual.admittedSiteCount());
+        var denied = CityTerrainSurvey.survey(9L, countries, (x,z) -> new CityTerrainSurvey.Heights(72,75));
+        assertEquals(0,denied.admittedSiteCount());
+    }
+
     @Test void nationalSitesAreDeterministicOwnedPlansInBothProjections() {
         for (String mode : List.of("mercator","legacy")) {
             var projection = new CountryGeography.Projection(mode,30);
@@ -51,6 +76,11 @@ class NationalCountryPlanTest {
                 assertEquals(i==0,city.capital());
                 assertEquals(i==0?512:320,city.radius());
                 assertTrue(country.containsFootprint(city.x(),city.z(),city.radius()));
+                if (i>0) {
+                    var capital=country.cities().getFirst();
+                    int margin=2*capital.radius()+city.radius();
+                    assertTrue(Math.abs(city.x()-capital.x())>margin || Math.abs(city.z()-capital.z())>margin);
+                }
             }
         }
     }

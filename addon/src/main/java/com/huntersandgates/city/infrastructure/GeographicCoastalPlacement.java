@@ -17,6 +17,10 @@ public final class GeographicCoastalPlacement {
     /** Preserve capital, identities, sizes, all other cities and the exact country
      * polygon. A landlocked or too-small region keeps its original valid layout. */
     public static CountryModel.Country propose(long seed,CountryModel.Country original){
+        return propose(seed,original,false);
+    }
+
+    public static CountryModel.Country propose(long seed,CountryModel.Country original,boolean reserveCapital){
         var reference=original.geography();
         if(reference==null||original.cities().size()<2)return original;
         var target=original.cities().getLast();
@@ -46,6 +50,11 @@ public final class GeographicCoastalPlacement {
             int x=Math.floorDiv(coast.x()-direction[0]*reach,16)*16+8;
             int z=Math.floorDiv(coast.z()-direction[1]*reach,16)*16+8;
             if(!seen.add(new Point(x,z))||distance(x,z,target.x(),target.z())>MAX_DISTANCE)continue;
+            if(reserveCapital){
+                var capital=original.cities().getFirst();
+                int clearance=2*capital.radius()+target.radius();
+                if(Math.abs((long)x-capital.x())<=clearance && Math.abs((long)z-capital.z())<=clearance)continue;
+            }
             if(!original.containsFootprint(x,z,target.radius()))continue;
             CountryModel.Country proposed;
             try{proposed=original.withSite(new CountryModel.City(target.id(),target.name(),x,z,target.radius(),false));}

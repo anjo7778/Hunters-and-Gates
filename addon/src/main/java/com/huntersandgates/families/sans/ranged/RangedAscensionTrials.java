@@ -49,7 +49,7 @@ public final class RangedAscensionTrials {
     private static final List<ChunkPos> SPAWNS = List.of(new ChunkPos(-1,-1), new ChunkPos(-1,0),
             new ChunkPos(0,-1), new ChunkPos(0,0));
     private static final TicketType<UUID> ROSTER = TicketType.create("huntersgates_ascension_roster",
-            UUID::compareTo, CUSTODY_TICKS + ENCOUNTER_TICKS + 1);
+            UUID::compareTo, 2 * CUSTODY_TICKS + ENCOUNTER_TICKS + 1);
     private RangedAscensionTrials() {}
     private enum Step { RESERVE, BUILD, CUSTODY, JOIN, COMBAT, RETURN }
     public enum Change { RESERVE, ARM, ROOM, FAIL, RETURN }
@@ -375,6 +375,9 @@ public final class RangedAscensionTrials {
         void buildArena(int tick) {
             if (!homeCustody.ready()) { reason = homeCustody.reason(); return; }
             if (!level.players().isEmpty()) { returning("Solo arena custody changed during preparation."); return; }
+            // Acquire the fixed native spawn cells before writing the arena.
+            // Never transport the player into a room that cannot track its roster.
+            if (!spawnReady()) { reason = "Waiting for the native spawn area before arena construction."; return; }
             buildCursor = RangedJobTrial.build(level, buildCursor);
             if (buildCursor < (2 * RangedJobTrial.RADIUS + 1) * (2 * RangedJobTrial.RADIUS + 1) * 18) return;
             if (owner.serverLevel() != server.overworld() || !owner.position().equals(home) || !RangedJobTrial.safe(server.overworld(), owner, home)) {

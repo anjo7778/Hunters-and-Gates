@@ -518,6 +518,20 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     /** Last-only diagnostics of the cached actual JOIN roster. Never loads a
      * body/chunk, joins a future, requests custody or changes an input guard. */
     private void observeJoinReadiness(RangedAscensionTrials.Observation observation){
+        if((observation.step().equals("BUILD")||observation.step().equals("CUSTODY"))&&age%100==0){
+            var arena=f.player.server.getLevel(RangedJobTrial.DIMENSION);
+            if(arena!=null){
+                var cells=new ArrayList<Map<String,Object>>();
+                for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++){
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);
+                    cells.add(Map.of("x",x,"z",z,"loaded",arena.areEntitiesLoaded(chunk.toLong()),
+                            "ticking",arena.isPositionEntityTicking(chunk.getMiddleBlockPosition(64)),
+                            "holder",arena.getChunkSource().getChunkDebugData(chunk)));
+                }
+                System.out.println("HG_ASCENSION_SPAWN_CELLS "+new com.google.gson.Gson().toJson(Map.of(
+                        "stage",observation.step(),"age",age,"attempt",observation.attempt(),"cells",cells)));
+            }
+        }
         if(!observation.step().equals("JOIN"))return;
         try{
             int tick=f.player.server.getTickCount();long nanos=System.nanoTime();

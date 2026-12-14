@@ -145,7 +145,10 @@ final class TrialSupplyInputs {
         var row=menu.rows().get(best.row());
         var economy=saved.economy();
         var quote=economy.quote(p.getUUID(),menu.business(),row.item(),1,false);
-        if(!ready() || !com.huntersandgates.monarch.MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth())
+        // Recheck the same need that authorized the request. A full-health
+        // buyer may still be below the field hunger requirement.
+        if(!ready() || !TrialSupplyRules.mayShop(p.getFoodData().getFoodLevel(),
+                find(MonarchTrialSupplies::staple)>=0,free>=0&&free<9,attempted,WorldCredits.balance(p))
                 || !quote.available() || quote.cost()!=best.price() || quote.stock()!=best.stock()
                 || p.getFoodData().getFoodLevel()!=food || p.getInventory().getFreeSlot()!=free
                 || WorldCredits.balance(p)!=wallet)return "stale_or_unavailable";

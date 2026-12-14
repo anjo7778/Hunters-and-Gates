@@ -26,9 +26,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class FoodCommerceGameTests {
-    @SuppressWarnings("unchecked")
     @GameTest(template="food_site",timeoutTicks=80)
     public static void nativeFoodPurchaseUsesCreditsWithoutSocietyAndPreservesPrivateGold(GameTestHelper helper)throws Exception {
+        withCounter(helper, null, null);
+        helper.succeed();
+    }
+
+    interface CounterExercise {
+        void visit(BlockPos counter, FoodSavedData saved, String business);
+    }
+
+    @SuppressWarnings("unchecked")
+    static void withCounter(GameTestHelper helper, ServerPlayer visitor, CounterExercise exercise)throws Exception {
+        helper.assertTrue((visitor==null)==(exercise==null), "A separate exercise requires its connected visitor");
         var level=helper.getLevel();var server=level.getServer();
         var activeField=FoodRuntime.class.getDeclaredField("ACTIVE");activeField.setAccessible(true);
         var active=(Map<MinecraftServer,FoodSavedData>)activeField.get(null);
@@ -66,6 +76,22 @@ public final class FoodCommerceGameTests {
         var players=(List<ServerPlayer>)playersField.get(server.getPlayerList());
         var leasesField=FoodRuntime.class.getDeclaredField("LEASES");leasesField.setAccessible(true);
         var leases=(Map<UUID,?>)leasesField.get(null);
+        if (exercise!=null) {
+            try {
+                helper.assertTrue(byId.get(visitor.getUUID())==visitor && players.contains(visitor)
+                        && !leases.containsKey(visitor.getUUID()), "Only the fresh logged-in buyer at this counter");
+                active.put(server,saved);
+                try {
+                    exercise.visit(site.counter(),saved,business);
+                } finally {
+                    leases.remove(visitor.getUUID());
+                }
+            } finally {
+                clerk.discard();
+                active.put(server,previous);
+            }
+            return;
+        }
         try(var fixture=TestHunters.unawakened(helper)){
             var player=fixture.player;fixture.state().golds=7319;
             player.setPos(site.counter().getX()+.5,site.counter().getY(),site.counter().getZ()+.5);
@@ -111,7 +137,6 @@ public final class FoodCommerceGameTests {
                 leases.remove(player.getUUID());byId.remove(player.getUUID(),player);players.remove(player);active.put(server,previous);
             }
         }finally{clerk.discard();active.put(server,previous);}
-        helper.succeed();
     }
 
     private static FoodNetwork.Shop menu(Object lease)throws Exception{

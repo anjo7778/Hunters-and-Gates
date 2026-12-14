@@ -1,0 +1,28 @@
+name: Alpha 2.1 save regions and backup refusal controls
+on:
+  push:
+    branches: [ci/alpha21-region-20261213]
+permissions:
+  contents: read
+jobs:
+  regions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check player, region, backup, byte identity and symlink controls
+        env:
+          PYTHONPATH: tests
+        run: |
+          python -B -S - <<'PY'
+          import sys,unittest
+          modules = 'tests.test_alpha21_save_preflight tests.test_world_backup tests.test_native_parking_commission tests.test_native_parking_reopen tests.test_alpha21_judgment_client'.split()
+          tests = unittest.defaultTestLoader.loadTestsFromNames(modules)
+          r = unittest.TextTestRunner(verbosity=2).run(tests)
+          sys.exit(0 if r.testsRun >= 63 and r.wasSuccessful() and not r.skipped else 1)
+          PY

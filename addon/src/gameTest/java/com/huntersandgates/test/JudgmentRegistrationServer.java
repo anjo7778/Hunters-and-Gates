@@ -624,6 +624,20 @@ public final class JudgmentRegistrationServer {
             watch.close();damageWatch.close();
             return true;
         }
+        // Dimension travel retires the original family session. Do not attach
+        // damage observations or spend the first attack against a pending owner.
+        boolean ready=RangedPlayerSessions.ready(p).filter(s->s.current(p)).isPresent();
+        boolean eligible=PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS);
+        if(!ready||!eligible){
+            report.put("last_pending_tick",age);
+            report.put("pending_custody",RangedPlayerSessions.pendingReason(p));
+            report.put("pending_eligible",eligible);
+            report.put("pending_session_ready",ready);
+            report.put("pending_travel",p.isChangingDimension());
+            require(casts.isEmpty()&&watch==null&&damageWatch==null,"No contact while reacquiring native custody");
+            return false;
+        }
+        report.putIfAbsent("dungeon_ready_tick",age);
         originals.clear();
         List<Walking.Region> regions=new ArrayList<>();
         for(var placed:instance.rooms())regions.add(new Walking.Region(bounds(placed.bounds()),false));
@@ -664,7 +678,8 @@ public final class JudgmentRegistrationServer {
                     "Native aim and unarmed placement");
             var skill=PowerCatalog.get().abilities().get("gaster_blaster");
             watch=NativeCastCommits.observe(p,60,casts::add).orElseThrow();
-            damageWatch=FamilyDamageObservations.open(p,()->true,t->originals.get(t.getUUID())==t,contacts::add).orElseThrow();
+            damageWatch=FamilyDamageObservations.open(p,()->true,t->originals.get(t.getUUID())==t,contacts::add)
+                    .orElseThrow(()->new AssertionError("Paid damage observation refused after current native eligibility"));
             double before=HunterMana.current(p);
             shotAt=age;report.put("shot_tick",age);report.put("aimed",foe.getUUID());report.put("originals",List.copyOf(originals.keySet()));
             HunterAbilityRegistry.cast(p,skill.name());

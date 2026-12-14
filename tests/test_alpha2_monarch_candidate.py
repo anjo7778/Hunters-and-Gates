@@ -12,6 +12,31 @@ import run_alpha2_monarch_candidate as runner
 
 
 class Alpha2MonarchCandidateChecks(unittest.TestCase):
+    def test_distinct_paid_elite_body_must_match_the_only_disk_victory(self):
+        from verify_native_parking_commission import NbtTag as T
+        from copy import deepcopy
+        def token(text):return T(11,list(struct.unpack('>4i',uuid.UUID(text).bytes)))
+        paths=[dict(identity=k,owner=str(uuid.uuid4())) for k in runner.EXPECTED]
+        def blank(owner,name):
+            return T(10,dict(owner=token(owner),monarch=T(8,name),registration=token(str(uuid.uuid4())),
+                              gates=T(10,{}),elites=T(10,{}),apex=T(10,{})))
+        rows={p['owner']+'/'+p['identity']:blank(p['owner'],p['identity']) for p in paths}
+        owner,key,body=[str(uuid.uuid4()) for _ in range(3)]
+        name=owner+'/iron_body'
+        rows[name]=blank(owner,'iron_body')
+        rows[name].value.update(registration=token(key),elites=T(10,{'0':token(body)}))
+        line=f'HG_ALPHA21_ELITE owner={owner} registration={key} target={body} cost=200 hp=100 rejoin=true'
+        def check(text,source):return runner.checked_encounters(text,{'independent_monarch_evidence_v1':T(10,source)},paths)
+        fresh,combat=check(line,rows)
+        self.assertEqual((7,body),(len(fresh),combat['target']))
+        for bad in ('',line+'\n'+line,line.replace('cost=200','cost=0'),line.replace(body,key),line.replace('100','99')):
+            with self.assertRaises(ValueError):check(bad,rows)
+        for k,value in [('elites',T(10,{})),('elites',T(10,{'0':token(body),'1':token(key)})),
+                        ('owner',token(paths[0]['owner'])),('registration',token(body)),
+                        ('apex',T(10,{'0':token(body)})),('monarch',T(8,'frost'))]:
+            bad=deepcopy(rows);bad[name].value[k]=value
+            with self.assertRaises(ValueError):check(line,bad)
+
     def test_registration_cannot_be_copied_reused_or_start_with_victories(self):
         from verify_native_parking_commission import NbtTag as T
         from copy import deepcopy

@@ -156,9 +156,45 @@ def paid_starters(console,paths):
     return sorted(results,key=lambda r:r['identity'])
 
 
+ELITE_PREFIX='HG_ALPHA21_ELITE'
+ELITE=re.compile(ELITE_PREFIX+r' owner=([a-f0-9-]{36}) registration=([a-f0-9-]{36}) target=([a-f0-9-]{36}) cost=([1-9][0-9]{0,9}) hp=100 rejoin=true(?=\s|$)')
+
+
+def checked_encounters(console,saved,paths):
+    rows=closed.tag(saved,'independent_monarch_evidence_v1',10)
+    matches=ELITE.findall(console)
+    require(len(matches)==console.count(ELITE_PREFIX)==1 and len(rows)==8,'One separate elite journey required')
+    owner,registration,target,cost=matches[0]
+    wanted=owner+'/iron_body'
+    require(wanted in rows and int(cost)<=2147483647,'Missing controlled Iron Body holder or invalid cost')
+    fresh=fresh_rows({k:v for k,v in rows.items() if k!=wanted},paths)
+    used={str(uuid.UUID(int=0))}|{item[k] for item in fresh for k in ('owner','registration')}
+    row=closed.tag(rows,wanted,10)
+    def verify(group,key,expected):
+        raw=closed.tag(group,key,11)
+        require(len(raw)==4 and all(-(2**31)<=i<2**31 for i in raw),'Invalid UUID words')
+        body=str(uuid.UUID(bytes=b''.join(i.to_bytes(4,'big',signed=True) for i in raw)))
+        require(body==expected and body not in used,'Copied or mismatched elite evidence')
+        used.add(body)
+    require(set(row)=={'owner','monarch','registration','gates','elites','apex'}
+            and closed.tag(row,'monarch',8)=='iron_body' and not closed.tag(row,'gates',10)
+            and not closed.tag(row,'apex',10),'Elite must not earn another type of evidence')
+    verify(row,'owner',owner)
+    verify(row,'registration',registration)
+    elites=closed.tag(row,'elites',10)
+    require(set(elites)=={'0'},'Require one single victory')
+    verify(elites,'0',target)
+    return fresh,dict(owner=owner,registration=registration,target=target,cost=int(cost),controlled=True,
+                      original_hp=100,earned_campaign_qualified=False)
+
+
 def independent_world_records(saved,paths):
     """Every tested acquisition has its own world proof and starts with zero victories."""
     rows=closed.tag(saved,'independent_monarch_evidence_v1',10)
+    return fresh_rows(rows,paths)
+
+
+def fresh_rows(rows,paths):
     wanted={p['owner']+'/'+p['identity'] for p in paths}
     require(len(wanted)==len(paths)==7 and set(rows)==wanted,'World registration count or holder mismatch')
     def stored_uuid(row,key):
@@ -295,7 +331,7 @@ def main() -> int:
                                                                    item['original_observations'],item['disk_rejoins'])
                     item['paid_starters']=paid_starters(log_text,item['independent_paths'])
                     policy=closed.read_nbt(world/'world/data/huntersgates_world_powers.dat',limit=64*1024*1024)
-                    item['world_registrations']=independent_world_records(closed.tag(policy,'data',10),item['independent_paths'])
+                    item['world_registrations'],item['elite_combat']=checked_encounters(log_text,closed.tag(policy,'data',10),item['independent_paths'])
                 require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')
                         and inventory()[1]==hashes,'Original source changed during native candidate qualification')
                 item['status']='passed'

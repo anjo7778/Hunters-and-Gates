@@ -358,6 +358,76 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         }
     }
 
+    /** A distinct controlled combatant. The seven fresh identity records must still
+     * contain no exceptional kills. Only a real death with a paid original hit can
+     * change this eighth record. No earned level or natural campaign claim. */
+    private static void elite(GameTestHelper h){
+        var server=h.getLevel().getServer();
+        var ledger=VesselClaimSavedData.get(server.overworld());
+        String id="iron_body",root="super_strength_1";
+        try(var first=TestHunters.unawakened(h)){
+            first.observeNativePresences();
+            var p=first.player;var owner=p.getUUID();
+            p.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(p.getAbilities());p.onUpdateAbilities();
+            h.assertTrue(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled striker");
+            var state=first.state();
+            state.Level=state.prevLevel=Math.max(100,p.level().getGameRules().getInt(
+                    net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL));
+            state.Player=true;state.Intelligence=65_536;state.Mana=state.MP=HunterMana.maximum(p);
+            JobChangeQuestManager.unlockIfEligible(p.serverLevel(),p,(int)state.Level);
+            try{
+                h.assertTrue(choose(p,id,true)==1&&com.huntersandgates.monarch.NaturalMonarchProgress.observing(p),
+                        "New eligible independent Iron Body combatant");
+                var at=h.absolutePos(new net.minecraft.core.BlockPos(8,2,8));
+                p.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);p.setYRot(0);p.setXRot(0);
+                var mob=net.minecraft.world.entity.EntityType.RAVAGER.create(p.serverLevel());
+                h.assertTrue(mob!=null,"Live elite");
+                mob.setPos(p.position().add(0,0,3));
+                h.assertTrue(p.serverLevel().addFreshEntity(mob)&&!mob.isNoAi()&&p.hasLineOfSight(mob)
+                        &&mob.getHealth()==mob.getMaxHealth()&&mob.getMaxHealth()==100,"Unmodified full health Ravager");
+                var target=mob.getUUID();
+                var row=PowerPolicyServer.encounters(p,id);
+                var events=new java.util.ArrayList<NativeCastCommits.Receipt>();
+                var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get(root);
+                var name=com.huntersandgates.power.PowerAbilities.byId(root).name();
+                int cost=NativeCastCommits.previewPlayerMana(p,ability);
+                double before=HunterMana.current(p);
+                try(var witness=NativeCastCommits.observe(p,2,events::add).orElseThrow()){
+                    PowerPolicyServer.recordEncounter(p,id,com.huntersandgates.monarch.MonarchEncounters.Event.ELITE,target);
+                    h.assertTrue(row.elites().isEmpty()&&row.apex().isEmpty()&&row.gates().isEmpty()
+                            &&row.equals(PowerPolicyServer.encounters(p,id)),"Untrusted caller cannot record a living elite");
+                    h.assertTrue(cost>0&&before>=cost&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL
+                            &&!HunterMana.isFree(p)&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",root),"Paid source ready");
+                    net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name);
+                    h.assertTrue(events.size()==1&&events.getFirst().actorId().equals(owner)
+                            &&events.getFirst().ability()==ability&&!events.getFirst().borrowed()
+                            &&events.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                            &&events.getFirst().paidAmount()==cost&&before-HunterMana.current(p)==cost
+                            &&AbilityCooldowns.isOnCooldown(p,"huntersgates",root),"Actual paid strike");
+                    h.assertTrue(mob.isDeadOrDying()&&mob.getHealth()==0&&mob.getKillCredit()==p,
+                            "Original paid strike must defeat the full Ravager, HP="+mob.getHealth());
+                    h.assertTrue(!net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name)&&events.size()==1
+                            &&HunterMana.current(p)==before-cost,"Repeated strike cannot pay twice");
+                }finally{mob.discard();}
+                var proof=PowerPolicyServer.encounters(p,id);
+                h.assertTrue(proof.registration().equals(row.registration())&&proof.elites().equals(List.of(target))
+                        &&proof.apex().isEmpty()&&proof.gates().isEmpty()&&proof.stage(true).isEmpty(),
+                        "Exactly the native lethal event and no Authority award: "+proof);
+                first.close();
+                try(var second=TestHunters.reopenIdentity(h,p.getGameProfile())){
+                    second.observeNativePresences();var live=second.player;
+                    h.assertTrue(p!=live&&live.getUUID().equals(owner)&&proof.equals(PowerPolicyServer.encounters(live,id))
+                            &&com.huntersandgates.monarch.NaturalMonarchProgress.observing(live)
+                            &&choose(live,id,true)==0&&proof.equals(PowerPolicyServer.encounters(live,id)),
+                            "Encounter binding on native login and claim replay");
+                    com.mojang.logging.LogUtils.getLogger().info(
+                            "HG_ALPHA21_ELITE owner={} registration={} target={} cost={} hp=100 rejoin=true",
+                            owner,proof.registration(),target,cost);
+                }
+            }finally{ledger.release(owner);}
+        }
+    }
+
     private static void selection(GameTestHelper helper,String id){
         profile(helper,id);var server=helper.getLevel().getServer();
         var entry=MonarchRoster.byId(id).orElseThrow();var vessel=MonarchNativeAccess.vessel(entry).orElseThrow();
@@ -469,6 +539,11 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
         independent(helper,id,vessel,key);
         helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
                 "The independent path restores the prior claim ledger and policy");
+        if(id.equals("iron_body")){
+            elite(helper);
+            helper.assertTrue(before.equals(Alpha2NativeMonarchClaimsGameTests.claims(helper))&&PowerPolicyServer.policy(server).equals(priorPolicy),
+                    "The elite probe restores the native ledger and world policy");
+        }
         helper.succeed();
     }
 }

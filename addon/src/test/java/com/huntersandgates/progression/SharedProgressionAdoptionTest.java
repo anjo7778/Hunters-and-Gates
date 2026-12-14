@@ -59,6 +59,74 @@ class SharedProgressionAdoptionTest {
         Files.writeString(backup.resolve("manifest.json"),manifest.toString());
     }
 
+    private void rejectWithoutWrite() throws Exception {
+        NbtIo.writeCompressed(original,policy);
+        backup();
+        byte[] before=Files.readAllBytes(policy);
+        assertAll(
+            ()->assertThrows(IllegalArgumentException.class,()->SharedProgressionAdoption.migrate(world,null,false)),
+            ()->assertThrows(IllegalArgumentException.class,()->SharedProgressionAdoption.migrate(world,backup,true)),
+            ()->assertArrayEquals(before,Files.readAllBytes(policy)),
+            ()->assertArrayEquals(before,Files.readAllBytes(backup.resolve("world/data/huntersgates_world_powers.dat"))));
+    }
+
+    @Test void corruptAuthorityCannotPassEitherPhaseEvenWithMatchingBackup() throws Exception {
+        seed();
+        var ledger=new CompoundTag();
+        ledger.putInt("schema",5);ledger.putLong("revision",1);
+        original.getCompound("data").put("authority_v1",ledger);
+        rejectWithoutWrite();
+    }
+
+    @Test void orphanedRangedVersionCannotPassEitherPhase() throws Exception {
+        seed();
+        original.getCompound("data").putInt("sans_ranged_version",1);
+        rejectWithoutWrite();
+    }
+
+    @Test void futureLedgerRevisionCannotBecomeValidByIncrementingPolicy() throws Exception {
+        seed();
+        var ledger=com.huntersandgates.policy.AuthorityLedgerCodec.write(
+                com.huntersandgates.policy.AuthorityLedger.empty());
+        ledger.putLong("revision",8);
+        original.getCompound("data").put("authority_v1",ledger);
+        rejectWithoutWrite();
+    }
+
+    @Test void currentLedgerIsPreservedOnMetadataAdoption() throws Exception {
+        seed();
+        var ledger=com.huntersandgates.policy.AuthorityLedgerCodec.write(
+                com.huntersandgates.policy.AuthorityLedger.empty());
+        original.getCompound("data").put("authority_v1",ledger);
+        NbtIo.writeCompressed(original,policy);
+        backup();
+        assertEquals("PREFLIGHT_ONLY",SharedProgressionAdoption.migrate(world,null,false).get("status").getAsString());
+        assertEquals("ADOPTED_FOR_NEXT_START",SharedProgressionAdoption.migrate(world,backup,true).get("status").getAsString());
+        var after=NbtIo.readCompressed(policy,NbtAccounter.create(16*1024*1024)).getCompound("data");
+        assertEquals(ledger,after.getCompound("authority_v1"));
+        assertTrue(com.huntersandgates.policy.PowerPolicySavedData.load(after,null).healthy());
+    }
+
+    @Test void rangedTransitionPreservesPreviouslyQualifiedLedgerAndUnknownData() throws Exception {
+        seed();
+        var saved=original.getCompound("data");
+        saved.putInt("shared_progression_version",1);
+        saved.put("authority_v1",com.huntersandgates.policy.AuthorityLedgerCodec.write(
+                com.huntersandgates.policy.AuthorityLedger.empty()));
+        NbtIo.writeCompressed(original,policy);
+        backup();
+        assertEquals("PREFLIGHT_ONLY",SharedProgressionAdoption.migrateRanged(world,null,false).get("status").getAsString());
+        SharedProgressionAdoption.migrateRanged(world,backup,true);
+        var actual=NbtIo.readCompressed(policy,NbtAccounter.create(16*1024*1024));
+        var expected=original.copy();
+        var changed=expected.getCompound("data");
+        changed.putInt("schema",2);changed.putInt("sans_ranged_version",1);changed.putLong("revision",8);
+        assertEquals(expected,actual);
+        assertTrue(com.huntersandgates.policy.PowerPolicySavedData.load(actual.getCompound("data"),null).healthy());
+        assertEquals(original,NbtIo.readCompressed(backup.resolve("world/data/huntersgates_world_powers.dat"),
+                NbtAccounter.create(16*1024*1024)));
+    }
+
     @Test void preflightAndMissingBackupNeverWrite() throws Exception {
         seed(); byte[] before=Files.readAllBytes(policy);
         assertEquals("PREFLIGHT_ONLY",SharedProgressionAdoption.migrate(world,null,false).get("status").getAsString());

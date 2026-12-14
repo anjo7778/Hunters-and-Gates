@@ -25,6 +25,11 @@ import net.minecraft.nbt.Tag;
  * that backup and the still-locked source before an atomic metadata-only write.
  * Never call it on production saves without separate operator authorization. */
 public final class SharedProgressionAdoption {
+    private static void requireReadablePolicy(CompoundTag data) {
+        if(!com.huntersandgates.policy.PowerPolicySavedData.load(data.copy(),null).healthy())
+            throw new IllegalArgumentException("Original power policy is quarantined; retain it without adoption");
+    }
+
     private static final String VERSION="shared_progression_version";
     private static final String POLICY="huntersgates_world_powers.dat";
     private static final long NBT_LIMIT=16L*1024*1024;
@@ -91,6 +96,9 @@ public final class SharedProgressionAdoption {
                 for(Tag family:families) if(!owners.observe(holder,family.getAsString()))
                     throw new IllegalArgumentException("Duplicate existing family history");
             }
+            // Check the unmodified revision first. Incrementing it can mask
+            // an invalid ledger one generation ahead of its native owner.
+            requireReadablePolicy(data);
             int prior=version(data);
             var result=new JsonObject();
             result.addProperty("schema",1); result.addProperty("previous_version",prior);
@@ -111,6 +119,7 @@ public final class SharedProgressionAdoption {
             CompoundTag before=root.copy();
             data.putInt(VERSION,1);
             data.putLong("revision",data.getLong("revision")+1);
+            requireReadablePolicy(data);
             // Prove the in-memory change is confined to the version and existing revision.
             var restored=root.copy();
             if(before.getCompound("data").contains(VERSION)) restored.getCompound("data").putInt(VERSION,prior);
@@ -155,8 +164,7 @@ public final class SharedProgressionAdoption {
             CompoundTag data=root.getCompound("data");
             int prior=com.huntersandgates.families.sans.ranged.RangedWorldVersion.read(data);
             if(version(data)!=1)throw new IllegalArgumentException("Ranged adoption requires existing persisted shared progression1");
-            if(!com.huntersandgates.policy.PowerPolicySavedData.load(data.copy(),null).healthy())
-                throw new IllegalArgumentException("Original power policy is quarantined; retain it without adoption");
+            requireReadablePolicy(data);
             var result=new JsonObject();result.addProperty("schema",1);
             result.addProperty("scope","sans-ranged-world-metadata-only");result.addProperty("previous_version",prior);
             result.addProperty("target_version",1);result.addProperty("policy_before_sha256",sha(original));
@@ -176,6 +184,7 @@ public final class SharedProgressionAdoption {
             data.putInt("schema",com.huntersandgates.families.sans.ranged.RangedWorldVersion.RANGED_POLICY_SCHEMA);
             data.putInt(ranged,com.huntersandgates.families.sans.ranged.RangedWorldVersion.VERSION);
             data.putLong("revision",data.getLong("revision")+1);
+            requireReadablePolicy(data);
             var restored=root.copy();var originalData=before.getCompound("data");
             restored.getCompound("data").putInt("schema",originalData.getInt("schema"));
             if(originalData.contains(ranged))restored.getCompound("data").putInt(ranged,prior);

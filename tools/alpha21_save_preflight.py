@@ -74,6 +74,8 @@ def policy_header(saved):
     require(tag(saved, "schema", 3) == 1, "Unsupported world-power schema")
     for name in ("shared_progression_version", "sans_ranged_version"):
         require(name not in saved or tag(saved, name, 3) == 0, "Already adopted or unknown version")
+    require("independent_monarch_evidence_v1" not in saved,
+            "Unexpected independent Monarch history in a pre-adoption world")
     revision = tag(saved, "revision", 4)
     require(revision >= 0 and tag(saved, "legacy_unique_blocked", 1) in (0, 1), "Invalid ownership header")
     encoded = tag(saved, "policy_json", 8)
@@ -167,6 +169,8 @@ def player_record(saved, *, embedded=False):
     tag(native, "vesselIdentity", 8)
     extra = tag(saved, "NeoForgeData", 10) if "NeoForgeData" in saved else {}
     persisted = tag(extra, "PlayerPersisted", 10) if "PlayerPersisted" in extra else {}
+    require("huntersgates:independent_vessel_v1" not in persisted,
+            "Unexpected independent Vessel in a pre-adoption player")
     require("huntersgates:monarch_stage_xp_v1" not in persisted,
             "Unexpected stage rewards in a pre-adoption player")
     return actor, (inventory, attachments, persisted)

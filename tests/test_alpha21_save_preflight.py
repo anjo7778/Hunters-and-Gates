@@ -84,7 +84,7 @@ def fixture(path):
     (path / "empty").mkdir()
 
 
-def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=("", "", 0)):
+def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=("", "", 0), independent=False):
     native = b"".join(field(6, name, struct.pack(">d", xp if name == "Xp" else 40.0))
                       for name in ("Level", "Xp", "SkillPoints", "Classes", "HunterRank", "Strength",
                                    "Intelligence", "Vitality", "Durability", "perception", "Mana", "MP"))
@@ -96,7 +96,8 @@ def player_fields(actor=ACTOR, xp=.125, duplicates=False, paid=False, vessel=(""
             + field(9, "Inventory", struct.pack(">Bi", 10, count) + item*count)
             + compound("neoforge:attachments", compound("sololeveling:player_variables", native))
             + compound("NeoForgeData", compound("PlayerPersisted",
-                       compound("huntersgates:monarch_stage_xp_v1", b"") if paid else b"")))
+                       (compound("huntersgates:monarch_stage_xp_v1", b"") if paid else b"")
+                       + (compound("huntersgates:independent_vessel_v1", b"") if independent else b""))))
 
 
 class Preservation(unittest.TestCase):
@@ -208,7 +209,7 @@ class Preservation(unittest.TestCase):
 
     def test_invalid_players_never_repaired(self):
         for fields in (player_fields(duplicates=True), player_fields(xp=float("nan")),
-                       player_fields(xp=-1), player_fields(paid=True)):
+                       player_fields(xp=-1), player_fields(paid=True), player_fields(independent=True)):
             with self.subTest(fields=fields[:16]):
                 path = self.source / PLAYER
                 data = nbt(fields)
@@ -281,6 +282,8 @@ class Preservation(unittest.TestCase):
                 (MARKER + "_old", wrong), (POLICY, policy(2)), (POLICY, policy(ledger=6)),
                 (POLICY, policy(additional=number("shared_progression_version", 1))),
                 (POLICY, policy(additional=number("sans_ranged_version", 1))),
+                (POLICY, policy(additional=compound("independent_monarch_evidence_v1", b""))),
+                (POLICY + "_old", policy(additional=number("independent_monarch_evidence_v1", 0))),
                 (POLICY, policy(settings=True)), (POLICY + "_old", policy(99)))):
             with self.subTest(index=index, name=name):
                 stage = self.root / str(index)

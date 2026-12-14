@@ -43,8 +43,17 @@ public final class ContextualSolo {
 
     public static String advice(ServerPlayer p,Entity gate,net.minecraft.nbt.CompoundTag snapshot){
         if(!eligible(p,gate))return "";
-        return GateCombatReadiness.advice(snapshot,gate.getUUID(),p.getHealth(),p.getMaxHealth(),
+        var assessment=GateCombatReadiness.advice(snapshot,gate.getUUID(),p.getHealth(),p.getMaxHealth(),
                 NativeHunterAccess.mana(p),NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel());
+        if(assessment.isBlank())return assessment;
+        return GateCombatReadiness.withIronRecovery(assessment,remaining(p,"monarch_iron_rebuke"),
+                remaining(p,"monarch_iron_manifestation"));
+    }
+
+    private static int remaining(ServerPlayer p,String id){
+        var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get(id);
+        return ability!=null && net.solocraft.api.skill.HunterSkills.hasLearned(p,ability.name())
+                ?net.solocraft.api.AbilityCooldowns.remainingTicks(p,"huntersgates",id):0;
     }
 
     private static boolean ready(ServerPlayer p,Entity gate){

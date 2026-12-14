@@ -132,6 +132,18 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                             +" available="+provisions.hasInput(food)+" shop="+provisions.shop());
                     return false;
                 }
+                // After Divine the previous attempt met a guard only 262 ticks
+                // after a paid 300-tick Rebuke. Rest on the original world clock
+                // before committing to a new raid. Never adjust native deadlines.
+                if("1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))){
+                    int guard=AbilityCooldowns.remainingTicks(p,"huntersgates","monarch_iron_rebuke");
+                    int form=AbilityCooldowns.remainingTicks(p,"huntersgates","monarch_iron_manifestation");
+                    if(age==1||age%20==0||guard==0&&form==0)
+                        System.out.println("HG_FIELD_PREP age="+age+" tick="+p.server.getTickCount()
+                                +" rebuke="+guard+" form="+form+" mana="+HunterMana.current(p)+" hp="+p.getHealth());
+                    h.assertTrue(guard>=0&&form>=0&&age<1200,"Original paid defenses must recover before the field test");
+                    if(guard>0||form>0)return false;
+                }
                 openContextual();
             }else open();
             next();return false;
@@ -524,7 +536,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         PowerCatalog.Operator.BARRIER,PowerCatalog.Operator.BUFF)));
         face(threat.getEyePosition());
         if(age-lastCast>=24){
-            for(String root:List.of("monarch_iron_rebuke","super_strength_2","reinforcement_2")){
+            for(String root:List.of("monarch_iron_rebuke","reinforcement_2","super_strength_2")){
                 int range=switch(root){case "monarch_iron_rebuke"->12;case "reinforcement_2"->7;default->18;};
                 if(nearest>range*range||AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0)continue;
                 var ability=PowerCatalog.get().abilities().get(root);

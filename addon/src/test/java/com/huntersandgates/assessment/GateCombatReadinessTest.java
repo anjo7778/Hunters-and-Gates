@@ -67,6 +67,20 @@ class GateCombatReadinessTest {
         assertTrue(GateCombatReadiness.advice(row,KEY,90,100,60,100,18).isEmpty());
     }
 
+    @Test void defenseCooldownsExplainRiskWithoutChangingTheNativeDecision(){
+        String yes=GateCombatReadiness.advice(observed(),KEY,90,100,100,100,20);
+        String no=GateCombatReadiness.advice(observed(),KEY,20,100,100,100,20);
+        assertTrue(yes.contains("challenge confirm"));
+        assertEquals("", GateCombatReadiness.withIronRecovery("",300,400));
+        assertEquals(yes,GateCombatReadiness.withIronRecovery(yes,0,0));
+        assertEquals(yes+" Consider waiting for Rebuke in 2s and Manifestation in 1s before entering.",
+                GateCombatReadiness.withIronRecovery(yes,21,20));
+        assertEquals(no+" Consider waiting for Manifestation in 1s before entering.",
+                GateCombatReadiness.withIronRecovery(no,0,1));
+        assertFalse(GateCombatReadiness.withIronRecovery(no,300,400).contains("challenge confirm"));
+        assertTrue(GateCombatReadiness.withIronRecovery(yes,Integer.MAX_VALUE,0).contains("107374183s"));
+    }
+
     @Test void readinessUsesRealRecoveryBands(){
         assertTrue(GateCombatReadiness.prepared(80,100,50,100,18));
         for(double bad:new double[]{-1,0,Double.NaN,Double.POSITIVE_INFINITY,101}){

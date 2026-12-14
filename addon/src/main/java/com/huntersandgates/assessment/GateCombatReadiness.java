@@ -46,6 +46,15 @@ public final class GateCombatReadiness {
                 + ". Then check /huntergates readiness again.";
     }
 
+    /** Private guidance only. A cooldown is neither a permit nor a new lock. */
+    public static String withIronRecovery(String assessment, int rebukeTicks, int formTicks) {
+        if (assessment.isBlank() || rebukeTicks<=0 && formTicks<=0) return assessment;
+        var timers = new java.util.ArrayList<String>();
+        if (rebukeTicks>0) timers.add("Rebuke in " + ((rebukeTicks+19L)/20) + "s");
+        if (formTicks>0) timers.add("Manifestation in " + ((formTicks+19L)/20) + "s");
+        return assessment + " Consider waiting for " + String.join(" and ", timers) + " before entering.";
+    }
+
     public static boolean prepared(double hp,double maxHp,double mana,double maxMana,int food){
         // Share the existing between-trial recovery thresholds. Missing, free
         // or inconsistent banks cannot be interpreted as preparedness.

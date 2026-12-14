@@ -71,13 +71,19 @@ final class TrialSupplyInputs {
         for(int slot=0;slot<36;slot++)if(accepts.test(p.getInventory().getItem(slot)))return slot;
         return -1;
     }
+    private boolean injured(){
+        return com.huntersandgates.monarch.MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth());
+    }
+    boolean fieldDue(int elapsed,int sinceInput){
+        return TrialSupplyRules.fieldInputDue(elapsed,sinceInput,injured(),p.getFoodData().getFoodLevel(),p.isUsingItem());
+    }
     boolean hasInput(int food){
-        return (food<18 && find(MonarchTrialSupplies::staple)>=0) || find(MonarchTrialSupplies::medicine)>=0;
+        return (food<18 && find(MonarchTrialSupplies::staple)>=0) || injured() && find(MonarchTrialSupplies::medicine)>=0;
     }
     void tryInput(int food){
-        if(!ready())return;
+        if(!ready() || food!=p.getFoodData().getFoodLevel() || food<0 || food>20)return;
         int slot=food<18 ? find(MonarchTrialSupplies::staple) : -1;
-        if(slot<0)slot=find(MonarchTrialSupplies::medicine);
+        if(slot<0 && injured())slot=find(MonarchTrialSupplies::medicine);
         if(slot<0 && food<18 && !attempted){
             // A failed, unavailable or declined quote is final for this stage.
             shop=tryPurchase(food);
@@ -107,8 +113,8 @@ final class TrialSupplyInputs {
             if(inv.selected!=slot)return;
         }
         var stack=p.getItemInHand(hand);
-        if(!ready() || !com.huntersandgates.monarch.MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth())
-                || !(MonarchTrialSupplies.medicine(stack)
+        if(!ready() || food!=p.getFoodData().getFoodLevel()
+                || !(injured() && MonarchTrialSupplies.medicine(stack)
                 || p.getFoodData().getFoodLevel()<18 && MonarchTrialSupplies.staple(stack)))return;
         beforeFood=p.getFoodData().getFoodLevel();beforeHealth=p.getHealth();
         beforeUnits=p.getInventory().countItem(stack.getItem());

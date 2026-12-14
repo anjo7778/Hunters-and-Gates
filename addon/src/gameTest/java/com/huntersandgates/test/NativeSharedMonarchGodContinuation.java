@@ -121,8 +121,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                         com.huntersandgates.integration.NativeHunterAccess.mana(p),
                         com.huntersandgates.integration.NativeHunterAccess.maxMana(p),p.getFoodData().getFoodLevel())){
                     int food=p.getFoodData().getFoodLevel();
-                    boolean hurt=com.huntersandgates.monarch.MonarchTrialPreparationRules.injured(p.getHealth(),p.getMaxHealth());
-                    if(age<=600&&TrialSupplyRules.inputDue(age,age-lastProvision,hurt,p.isUsingItem())){
+                    if(provisions.fieldDue(age,age-lastProvision)){
                         lastProvision=age;
                         provisions.tryInput(food);
                         if(!provisions.settled(age))return false;

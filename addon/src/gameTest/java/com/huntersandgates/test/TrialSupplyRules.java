@@ -7,6 +7,10 @@ final class TrialSupplyRules {
     static boolean inputDue(int elapsed,int sinceInput,boolean injured,boolean using) {
         return injured && !using && elapsed>=0 && elapsed<600 && sinceInput>=40;
     }
+    // The solo challenge separately requires nine full hunger icons.
+    static boolean fieldInputDue(int elapsed,int sinceInput,boolean injured,int food,boolean using) {
+        return food>=0 && food<=20 && inputDue(elapsed,sinceInput,injured || food<18,using);
+    }
     static boolean mayShop(int food,boolean ownsFood,boolean freeHotbar,boolean tried,long wallet) {
         return food>=0 && food<18 && !ownsFood && freeHotbar && !tried && wallet>0;
     }

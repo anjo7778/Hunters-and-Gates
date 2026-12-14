@@ -596,7 +596,8 @@ public final class JudgmentRegistrationServer {
     private static final boolean RETURN_CHECK="1".equals(System.getenv("HG_ALPHA21_PARTY_RETURN"));
     private static int enteredAt,shotAt,steps,contactAt,exitAt,homeAt,nextAction;
     private static UUID portalId;
-    private static final Walking.SightHold aimHold=new Walking.SightHold();
+    private static final Map<UUID,Walking.SightHold> aimHolds=new LinkedHashMap<>();
+    private static int seenTicks,hurtTicks,exposedTicks;
     private static final List<Map<String,Object>> chargeView=new ArrayList<>();
     private static final List<Map<String,Object>> followup=new ArrayList<>();
     private static void partyAim(ServerPlayer p,net.minecraft.world.phys.Vec3 aim){
@@ -749,9 +750,31 @@ public final class JudgmentRegistrationServer {
         // or treat a clear player sight line as a verified muzzle path.
         final double engagement=10;
         var laneTerrain=walkingTerrain(world,p);
-        var foe=originals.values().stream().filter(m->!m.isInvisible()&&p.distanceToSqr(m)<=engagement*engagement&&p.hasLineOfSight(m))
-                .filter(m->Walking.standardLane(here,point(m.getEyePosition()),laneTerrain))
-                .min(java.util.Comparator.comparingDouble(m->p.distanceToSqr(m))).orElse(null);
+        net.minecraft.world.entity.Mob foe=null;
+        if(contactAt==0){
+            // A hurt or rapidly moving opponent in front must not hide a
+            // second exposed target. Each sighting belongs to its own body.
+            var visible=originals.values().stream().filter(m->!m.isInvisible()
+                    &&p.distanceToSqr(m)<=engagement*engagement&&p.hasLineOfSight(m)
+                    &&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(p,m))
+                    .sorted(Comparator.comparingDouble(m->p.distanceToSqr(m))).limit(16).toList();
+            aimHolds.keySet().removeIf(key->visible.stream().noneMatch(m->m.getUUID().equals(key)));
+            if(!visible.isEmpty())seenTicks++;
+            boolean waitingForPose=false;
+            if(!visible.isEmpty()&&visible.getFirst().invulnerableTime>0)hurtTicks++;
+            for(var candidate:visible){
+                if(candidate.invulnerableTime>0||!Walking.standardLane(here,point(candidate.getEyePosition()),laneTerrain))continue;
+                var hold=aimHolds.computeIfAbsent(candidate.getUUID(),key->new Walking.SightHold());
+                if(!hold.settled(candidate.getUUID(),age,point(candidate.getBoundingBox().getCenter()))){
+                    waitingForPose=true;continue;
+                }
+                foe=candidate;break;
+            }
+            if(waitingForPose||foe!=null)exposedTicks++;
+            report.put("opening_view",Map.of("visible_ticks",seenTicks,"closest_hurt_ticks",hurtTicks,
+                    "ready_lane_ticks",exposedTicks,"current_visible",visible.size(),"age",age));
+            if(waitingForPose&&foe==null)return false;
+        }
         net.minecraft.world.entity.Entity pursuit=null;
         boolean exiting=instance.completed();
         if(contactAt!=0){
@@ -810,7 +833,6 @@ public final class JudgmentRegistrationServer {
         report.put("next_room",room);
         if(foe!=null){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||foe.invulnerableTime>0)return false;
-            if(!aimHold.settled(foe.getUUID(),age,point(foe.getBoundingBox().getCenter())))return false;
             var d=foe.getBoundingBox().getCenter().subtract(p.getEyePosition());
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot(
                     (float)Math.toDegrees(Math.atan2(-d.x,d.z)),(float)-Math.toDegrees(Math.atan2(d.y,d.horizontalDistance())),p.onGround()));

@@ -153,6 +153,25 @@ public final class RangedBlasterGeometryPlan {
             return prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,null,RangedPreferences.Formation.OVERHEAD);
         return result;
     }
+    static boolean sameCompactBeam(RangedPreferences.Formation requested,RangedPreferences.Formation alternative,
+                                   List<Kind> kinds,Placement placement,Vec3 forward){
+        if(placement!=null||kinds.isEmpty()||kinds.size()>2||kinds.contains(Kind.TITAN))return false;
+        var formation=requested==RangedPreferences.Formation.AUTO
+                ?(alternative==null?RangedPreferences.Formation.WING:alternative):requested;
+        if(formation==RangedPreferences.Formation.WALL)return kinds.size()==1;
+        if(formation!=RangedPreferences.Formation.WING)return false;
+        // With one Standard rank the height is 1.8 and depth zero on both
+        // grids. A rotated pair can spread further apart on the large grid.
+        return kinds.size()==1||wingSide(kinds.size(),false,true,wingGap(false,true,forward))
+                ==wingSide(kinds.size(),false,false,wingGap(false,false,forward));
+    }
+    private static double wingGap(boolean largeGrid,boolean fullSize,Vec3 forward){
+        double projection=Math.max(Math.abs(forward.x),Math.abs(forward.z));
+        return fullSize?(largeGrid?6.67:2.67)/projection:(largeGrid?3.74:1.50);
+    }
+    private static double wingSide(int total,boolean largeGrid,boolean fullSize,double gap){
+        return total>1&&(largeGrid||fullSize)?Math.max(1.6,gap*.5):1.6;
+    }
     private static boolean retryGeometry(Denial denial){return denial==Denial.NO_CLEAR_MUZZLE||denial==Denial.NODE_OVERLAP||denial==Denial.OBSTRUCTED_TARGET||denial==Denial.OUT_OF_REACH;}
     private static Result prepareFormation(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
             List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement,RangedPreferences.Formation automaticAlternative){
@@ -160,6 +179,12 @@ public final class RangedBlasterGeometryPlan {
         // compact grid only after a fresh complete check at the same cost,
         // count, type and targeting intent. Never retry a work-budget denial.
         var large=fit(owner,observation,settings,kinds,nativeReach,assigned,placement,automaticAlternative,true);
+        // A smaller skull can clear a blocked muzzle, but cannot unblock
+        // an identical beam. Reject only this duplicate negative. Every
+        // alternative that can move the beam still needs its own full fit.
+        if(large.denial()==Denial.OBSTRUCTED_TARGET
+                &&sameCompactBeam(settings.formation(),automaticAlternative,kinds,placement,flat(owner.getLookAngle())))
+            return large;
         return retryGeometry(large.denial())
                 ?fit(owner,observation,settings,kinds,nativeReach,assigned,placement,automaticAlternative,false):large;
     }
@@ -266,10 +291,9 @@ public final class RangedBlasterGeometryPlan {
         double ring=fullSize?(largeGrid?6.75:3):(largeGrid?2.7:2.5);
         // The collision boxes stay world-aligned as the player turns.
         // At 45 degrees either axis covers only sqrt(1/2) of the gap.
-        double projection=Math.max(Math.abs(forward.x),Math.abs(forward.z));
-        double wingGap=fullSize?(largeGrid?6.67:2.67)/projection:(largeGrid?3.74:1.50);
+        double wingGap=wingGap(largeGrid,fullSize,forward);
         double wingDepth=((total-1)/2*.5-index/2)*wingGap;
-        double wingSide=total>1&&(largeGrid||fullSize)?Math.max(1.6,wingGap*.5):1.6;
+        double wingSide=wingSide(total,largeGrid,fullSize,wingGap);
         if(formation==RangedPreferences.Formation.WING&&fullSize&&largeGrid&&total==1){
             // A single full Titan sits forward on the opposite shoulder
             // from Standard. Leave headroom for its horns and keep the jaw

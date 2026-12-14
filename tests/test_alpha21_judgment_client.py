@@ -18,6 +18,23 @@ def fresh():
 
 
 class ClientReceipts(unittest.TestCase):
+    def test_controlled_kill_is_unique_and_persists_earlier_history(self):
+        from verify_native_parking_commission import NbtTag as T
+        import struct
+        def token(v):return T(11,list(struct.unpack('>4i',uuid.UUID(v).bytes)))
+        def record(v):return T(10,{v:token(receipt)})
+        owner,receipt,body,other=[str(uuid.uuid4()) for _ in range(4)]
+        hit=dict(owner=owner,receipt=receipt,target=body,before_hp=100,after_hp=0)
+        prior={'karma':record(other)}
+        current=dict(prior,elite=record(body))
+        association.check_victory(prior,current,hit)
+        for bad in [prior,dict(current,karma=record(owner)),dict(current,elite=record(other)),
+                    dict(current,elite=T(10,{body:token(owner)})),dict(current,gates=record(body)),
+                    dict(current,elite=T(10,{body:token(receipt),other:token(receipt)}))]:
+            with self.assertRaises(ValueError):association.check_victory(prior,bad,hit)
+        for bad in [dict(hit,after_hp=1),dict(hit,before_hp=10),dict(hit,target=owner)]:
+            with self.assertRaises(ValueError):association.check_victory(prior,current,bad)
+
     def setUp(self):
         self.marker = dict(victim=fresh(), source="a"*40, native_development="beginner",
                            visual_variant="association", owner=fresh())

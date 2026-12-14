@@ -501,6 +501,38 @@ def verify_paid_cycles(row):
         previous = hit["tick"]
 
 
+def victory_history(world,owner,receipt):
+    require(ident(world,'judgment_candidate')==owner and tag(world,'shared_progression_version',3)==1,
+            "Different Judgment policy or character")
+    holders=[e.value for e in tag(world,'holdings',9) if tag(e.value,'holder',8)=='PLAYER:'+owner]
+    require(len(holders)==1 and ident(holders[0],'judgment_initial')==receipt
+            and [x.value for x in tag(holders[0],'families',9)]==['sans'],"Wrong registration")
+    return tag(holders[0],'judgment_history',10)
+
+
+def check_victory(previous,current,hit):
+    owner,receipt,victim=(hit[key] for key in ('owner','receipt','target'))
+    require(all(str(uuid.UUID(v))==v and uuid.UUID(v).int!=0 for v in (owner,receipt,victim))
+            and len({owner,receipt,victim})==3 and hit['before_hp']==100 and hit['after_hp']==0,
+            "Original full-health elite must die")
+    require('elite' not in previous and 'apex' not in previous and 'gates' not in previous
+            and set(current)==set(previous)|{'elite'},"One new elite and no other new outcomes")
+    for group in previous:
+        before,after=tag(previous,group,10),tag(current,group,10)
+        require(set(before)==set(after) and victim not in before
+                and all(ident(before,k)==ident(after,k)==receipt for k in before),
+                "Earlier Judgment history or receipt changed")
+    elite=tag(current,'elite',10)
+    require(set(elite)=={victim} and ident(elite,victim)==receipt,"Victory missing, copied, or duplicated")
+
+
+def verify_elite(dest,prior,phase,hit):
+    def saved(name):
+        world=tag(read_nbt(dest/(name+'-policy.dat')),'data',10)
+        return victory_history(world,hit['owner'],hit['receipt'])
+    check_victory(saved(prior),saved(phase),hit)
+
+
 def verify_titan(dest, expected, run):
     baseline = read(dest / "practice-evidence.json")
     require(baseline["source"] == expected and baseline["run"] == run and baseline["mastery"] == "ADVANCED"
@@ -512,6 +544,7 @@ def verify_titan(dest, expected, run):
             and row["run"] == run and type(row["pid"]) is int and row["pid"] > 0 and row["pid"] not in baseline["processes"]
             and all(row[k] == original[k] for k in ("receipt","owner","release_sha256")), "fifth Titan process")
     check_scaling(row, titan=True)
+    verify_elite(dest,'practice','titan',row)
     player = read_nbt(dest / "titan-player.dat", limit=8 * 1024 * 1024)
     z = tag(player, "neoforge:attachments", 10)
     require(ident(player, "UUID") == row["owner"] and tag(player, "playerGameType", 3) == 0
@@ -544,6 +577,7 @@ def verify_scaling(dest, expected, run):
             check_scaling(row)
         else:
             verify_paid_cycles(row)
+        verify_elite(dest,'eye',phase,read(dest/'scaling.json'))
         player = read_nbt(dest / (phase+"-player.dat"), limit=8 * 1024 * 1024)
         require(ident(player, "UUID") == first["owner"] and tag(player, "playerGameType", 3) == 0, "scaling player")
         z = tag(player, "neoforge:attachments", 10)

@@ -256,9 +256,24 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                 default->false;
             };
             h.assertTrue(effect,"Original live effect for "+root);
-            h.assertTrue(!net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name)&&events.size()==1
-                    &&HunterMana.current(p)==before-cost&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==remaining,
-                    "Immediate second input denied without another payment or restart "+root);
+            // SLR 1.3.3 cast returns true for a registered cooldown refusal. It
+            // returns false for an unknown name. Check dispatch AND its effects.
+            float settled=mob.getHealth();
+            var active=com.huntersandgates.platform.PowerRuntime.activeTechniques(p,type);
+            var allies=com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(p);
+            var area=p.getBoundingBox().inflate(16);
+            var bodies=p.serverLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,
+                    area,body->body.ownedBy(p));
+            boolean handled=net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name);
+            h.assertTrue(handled&&events.size()==1&&HunterMana.current(p)==before-cost
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==remaining
+                    &&mob.getHealth()==settled&&active.equals(com.huntersandgates.platform.PowerRuntime.activeTechniques(p,type))
+                    &&allies.equals(com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(p))
+                    &&bodies.equals(p.serverLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,
+                            area,body->body.ownedBy(p))),
+                    "Cooldown refusal "+root+" handled="+handled+" commits="+events.size()+" cost="+cost
+                            +" debit="+(before-HunterMana.current(p))+" cd="+remaining+" now="
+                            +AbilityCooldowns.remainingTicks(p,"huntersgates",root)+" hp="+settled+" now="+mob.getHealth());
             com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA21_STARTER id={} owner={} root={} paid={} cd={} effect={} repeat=false",
                     id,p.getUUID(),root,cost,remaining,type);
         }finally{mob.discard();}
@@ -406,8 +421,10 @@ public final class Alpha2ConfiguredMonarchSelectionGameTests {
                             &&AbilityCooldowns.isOnCooldown(p,"huntersgates",root),"Actual paid strike");
                     h.assertTrue(mob.isDeadOrDying()&&mob.getHealth()==0&&mob.getKillCredit()==p,
                             "Original paid strike must defeat the full Ravager, HP="+mob.getHealth());
-                    h.assertTrue(!net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name)&&events.size()==1
-                            &&HunterMana.current(p)==before-cost,"Repeated strike cannot pay twice");
+                    int remaining=AbilityCooldowns.remainingTicks(p,"huntersgates",root);
+                    h.assertTrue(remaining>0&&net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name)&&events.size()==1
+                            &&HunterMana.current(p)==before-cost&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==remaining,
+                            "Handled cooldown refusal cannot pay twice or restart the lock");
                 }finally{mob.discard();}
                 var proof=PowerPolicyServer.encounters(p,id);
                 h.assertTrue(proof.registration().equals(row.registration())&&proof.elites().equals(List.of(target))

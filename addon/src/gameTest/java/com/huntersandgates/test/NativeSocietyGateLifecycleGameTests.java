@@ -141,10 +141,37 @@ public final class NativeSocietyGateLifecycleGameTests {
         run(helper, false, false, false, true);
     }
 
+    private static final String CREDIT = "huntersgates_alpha21_independent_return";
+    private static final String BELOW = "huntersgates_alpha21_independent_ordinary";
+    @BeforeBatch(batch = CREDIT)
+    public static void creditStart(ServerLevel level) { prepareRedRegion(level); }
+    @AfterBatch(batch = CREDIT)
+    public static void creditStop(ServerLevel level) { restoreRedRegion(level); }
+    @BeforeBatch(batch = BELOW)
+    public static void ordinaryStart(ServerLevel level) { prepareHiddenRegion(level); }
+    @AfterBatch(batch = BELOW)
+    public static void ordinaryStop(ServerLevel level) { restoreHiddenRegion(level); }
+
+    // Separate controlled acquisition cases. Reuse the actual raid machine
+    // including its original boss fixture and preserve all three earlier cases.
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> independentReturns() {
+        if (!Boolean.getBoolean("huntersgates.alpha2MonarchAdmissionTests")) return List.of();
+        return List.of(
+                new net.minecraft.gametest.framework.TestFunction(CREDIT, "huntersgates:alpha21_red_career",
+                        "huntersgates:empty", 30_000, 0, true, h -> run(h, true, false, false, false, true)),
+                new net.minecraft.gametest.framework.TestFunction(BELOW, "huntersgates:alpha21_ordinary_career",
+                        "huntersgates:empty", 30_000, 0, true, h -> run(h, false, false, false, true, true)));
+    }
+
     private static void run(GameTestHelper helper, boolean red, boolean neighbors) {
         run(helper, red, neighbors, false, false);
     }
     private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption, boolean hidden) {
+        run(helper, red, neighbors, forceNativeConsumption, hidden, false);
+    }
+    private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption,
+                            boolean hidden, boolean independent) {
         Fixture[] current = {null};
         boolean[] closed = {false};
         long started = System.nanoTime();
@@ -182,6 +209,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                 if (current[0] == null) {
                     if (!capitalReady(helper.getLevel())) return;
                     current[0] = new Fixture(helper);
+                    current[0].independent = independent;
                     current[0].forceNativeConsumption = forceNativeConsumption;
                     if (red || hidden) current[0].startDungeon(hidden); else current[0].startDeadline();
                     if (neighbors) current[0].addYoungGateNeighbors();
@@ -189,6 +217,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                 }
                 if (hidden) current[0].observeHiddenProgress();
                 if ((red || hidden) ? current[0].tickDungeon() : current[0].tickDeadline()) {
+                    if (independent) current[0].confirmCredit();
                     close.run();
                     helper.succeed();
                 }
@@ -261,6 +290,8 @@ public final class NativeSocietyGateLifecycleGameTests {
         int nativeMarkCalls, nativePublications, nativeConsumptions;
         long nativeProfileClearsBefore;
         int careerCallbacks;
+        boolean independent;
+        com.huntersandgates.monarch.MonarchEncounters originalPath;
         boolean exactCareer;
         boolean forceNativeConsumption, attemptedEarlyNativeCleanup;
         long stableReturnAfter = -1;
@@ -359,7 +390,7 @@ public final class NativeSocietyGateLifecycleGameTests {
 
         void player() throws Exception {
             hunter = civic.player(true);
-            hunter.player.getAbilities().invulnerable = true;
+            if (!independent) hunter.player.getAbilities().invulnerable = true;
             civic.online(hunter.player);
             for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) for (int y = -1; y <= 3; y++) {
                 BlockPos p = civic.fixtureOrigin.offset(x, y, z);
@@ -367,6 +398,46 @@ public final class NativeSocietyGateLifecycleGameTests {
                 overworld.setBlock(p, y == -1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
             }
             overworld.addNewPlayer(hunter.player);
+            if (independent) chooseIndependent();
+        }
+
+        void chooseIndependent() throws Exception {
+            var p = hunter.player;
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            net.minecraft.world.level.GameType.SURVIVAL.updatePlayerAbilities(p.getAbilities());
+            p.onUpdateAbilities();
+            var state = hunter.state();
+            state.Player = true;
+            state.Level = state.prevLevel = Math.max(100, overworld.getGameRules().getInt(
+                    SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL));
+            net.solocraft.util.JobChangeQuestManager.unlockIfEligible(overworld, p, (int)state.Level);
+            var ledger = net.solocraft.util.VesselClaimSavedData.get(overworld);
+            cleanup.add(() -> ledger.release(p.getUUID()));
+            helper.assertTrue(server.getCommands().getDispatcher().execute("huntermonarch path iron_body confirm",
+                    p.createCommandSourceStack().withPermission(0)) == 1
+                    && com.huntersandgates.monarch.NaturalMonarchProgress.observing(p),
+                    "Controlled eligible Survival player selects the real independent path before any raid");
+            originalPath = com.huntersandgates.policy.PowerPolicyServer.encounters(p, "iron_body");
+            helper.assertTrue(originalPath != null && originalPath.gates().isEmpty(),
+                    "New registered actor must have no previous Gate credit");
+        }
+
+        void confirmCredit() {
+            var p = hunter.player;
+            var path = com.huntersandgates.policy.PowerPolicyServer.encounters(p, "iron_body");
+            var expected = hidden ? List.<UUID>of() : List.of(gate.getUUID());
+            helper.assertTrue(path != null && path.registration().equals(originalPath.registration())
+                    && path.owner().equals(p.getUUID()) && path.gates().equals(expected)
+                    && path.elites().isEmpty() && path.apex().isEmpty() && path.stage(true).isEmpty()
+                    && com.huntersandgates.monarch.NaturalMonarchProgress.observing(p),
+                    "Only the released Red D raid may count once, with no synthetic elite, mastery or Authority");
+            com.huntersandgates.monarch.NaturalMonarchProgress.cleared(p, UUID.randomUUID(), 9, true);
+            helper.assertTrue(path.equals(com.huntersandgates.policy.PowerPolicyServer.encounters(p, "iron_body"))
+                    && com.huntersandgates.policy.PowerPolicyServer.checkpointAuthority(server),
+                    "A copied clear cannot add evidence and original world data must checkpoint");
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_INDEPENDENT_GATE owner={} gate={} red={} retained={} registration={}",
+                    p.getUUID(), gate.getUUID(), !hidden, path.gates().size(), path.registration());
         }
 
         void startDeadline() throws Exception {

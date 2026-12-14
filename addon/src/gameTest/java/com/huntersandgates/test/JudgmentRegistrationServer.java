@@ -690,11 +690,22 @@ public final class JudgmentRegistrationServer {
                     .orElseThrow(()->new AssertionError("Paid damage observation refused after current native eligibility"));
             double before=HunterMana.current(p);
             shotAt=age;report.put("shot_tick",age);report.put("aimed",foe.getUUID());report.put("originals",List.copyOf(originals.keySet()));
-            HunterAbilityRegistry.cast(p,skill.name());
+            // Observe the original input once. A second preflight would spend
+            // the same native visibility/geometry work allowance a second time.
+            var runtime=com.huntersandgates.families.sans.ranged.RangedCombatRuntime.current(p).orElseThrow();
+            int initialWork=runtime.observation().currentWorkUnits();
+            var feedback=TestHunters.observeNativeCastFeedback(body.channel,()->HunterAbilityRegistry.cast(p,skill.name()));
+            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");
+            report.put("shot_feedback",Map.of("returned",feedback.nativeReturned(),"messages",feedback.messages(),
+                    "truncated",feedback.truncated(),"initial_work",initialWork,"final_work",runtime.observation().currentWorkUnits(),
+                    "before",before,"after",HunterMana.current(p),"cooldown",cooldown,"receipts",casts.size()));
+            report.put("shot_pose",Map.of("target",foe.position(),"eye",p.getEyePosition(),"direction",p.getLookAngle(),
+                    "distance",p.distanceTo(foe),"visible",p.hasLineOfSight(foe),"alive",foe.isAlive(),"actor_hp",p.getHealth(),
+                    "target_hp",foe.getHealth(),"learned",HunterSkills.hasLearned(p,skill.name())));
             require(casts.size()==1&&casts.getFirst().actorId().equals(p.getUUID())&&casts.getFirst().ability()==skill
                     &&!casts.getFirst().borrowed()&&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                     &&casts.getFirst().paidAmount()>0&&before-HunterMana.current(p)==casts.getFirst().paidAmount()
-                    &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"One paid native dungeon shot");
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0,"One paid native dungeon shot: "+report.get("shot_feedback"));
             report.put("paid",casts.getFirst().paidAmount());report.put("commit",casts.getFirst().eventId());
             return false;
         }

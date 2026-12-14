@@ -18,6 +18,21 @@ def fresh():
 
 
 class ClientReceipts(unittest.TestCase):
+    def test_elite_requires_uninterrupted_original_health_and_separate_paid_casts(self):
+        victim, event = fresh(), fresh()
+        a = dict(target=victim, cast=event, age=22, impact=39, cooldown=240, before=100., after=55., loss=45.,
+                 paid=19, mana_before=500., mana_after=481.)
+        b = dict(a, cast=fresh(), age=262, impact=287, before=55., after=0., loss=55.)
+        row = dict(elite_target=victim, elite_once=True, strikes=[a,b], age=287)
+        self.assertEqual(victim, association.elite_strikes(row, []))
+        for k,v in dict(target=fresh(), cast=event, age=261, impact=343, cooldown=239, before=54., after=1.,
+                        loss=54., paid=0, mana_after=500.).items():
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                association.elite_strikes(dict(row, strikes=[a,dict(b, **{k:v})]), [])
+        for used in ([victim],[event],[b["cast"]]):
+            with self.assertRaises(ValueError):association.elite_strikes(row, used)
+
+
     def test_original_target_window_before_arm_and_keydown(self):
         def rows(start):
             return [dict(renderFrame=start+i,clientTick=2*i+start,preToPostNanos=20_000_000,

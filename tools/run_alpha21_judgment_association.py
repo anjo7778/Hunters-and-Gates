@@ -240,6 +240,69 @@ def practice_contacts(row, victims, prior_events):
     return [item["target"] for item in hits], hits[-1]["event"]
 
 
+def elite_strikes(row, excluded):
+    target = row["elite_target"]
+    seen = set(excluded)
+    require(str(uuid.UUID(target)) == target and target not in seen, "original elite identity")
+    seen.add(target)
+    strikes = row["strikes"]
+    require(2 <= len(strikes) <= 12 and row["elite_once"] is True, "one paid elite victory")
+    hp, ready = 100., 1
+    for shot in strikes:
+        event, age, impact = shot["cast"], shot["age"], shot["impact"]
+        require(str(uuid.UUID(event)) == event and event not in seen and shot["target"] == target,
+                "duplicate cast or substituted target")
+        seen.add(event)
+        require(paid(shot) and type(age) is int and type(impact) is int and age >= ready
+                and age < impact <= age + 80 and shot["cooldown"] == 240,
+                "native payment, impact window or cooldown")
+        require(shot["before"] == hp and 0 <= shot["after"] < hp
+                and math.isclose(hp - shot["after"], shot["loss"], abs_tol=1e-5),
+                "discontinuous or unpaid health loss")
+        hp, ready = shot["after"], age + 240
+    require(hp == 0 and impact == row["age"], "paid lethal contact required")
+    return target
+
+
+def verify_elite(dest, expected, run):
+    baseline = read(dest / "evidence.json")
+    require(all(digest(dest / k) == v for k, v in baseline["sha256"].items()), "prior evidence changed")
+    first, reopen, eye, row = [read(dest / (s + ".json")) for s in ("first", "reopen", "eye", "elite")]
+    owner, rec = first["owner"], first["receipt"]
+    require(row["source"] == expected and row["run"] == run and row["stage"] == "elite"
+            and row["status"] == "passed" and type(row["pid"]) is int and row["pid"] > 0
+            and row["pid"] not in baseline["processes"] and row["unearned_authority_credit"] is False
+            and all(row[k] == eye[k] for k in ("receipt", "owner", "job", "level", "rank", "learned", "release_sha256")),
+            "fresh process with the original earned character")
+    victims = [first["victim"]] + [h["target"] for h in reopen["reopened_contacts"]]
+    target = elite_strikes(row, victims + [rec, owner, eye["eye_victim"], eye["eye_source"], reopen["earned_milestone"]])
+    policy = tag(read_nbt(dest / "elite-policy.dat"), "data", 10)
+    records = [x.value for x in tag(policy, "holdings", 9) if tag(x.value, "holder", 8) == "PLAYER:" + owner]
+    require(ident(policy, "judgment_candidate") == owner and tag(policy, "shared_progression_version", 3) == 1
+            and len(records) == 1 and ident(records[0], "judgment_initial") == rec
+            and [x.value for x in tag(records[0], "families", 9)] == ["sans"], "elite owner")
+    hist = tag(records[0], "judgment_history", 10)
+    groups = {"karma": victims + [target], "mastery_1": [reopen["earned_milestone"]], "elite": [target]}
+    require(set(hist) == set(groups), "no premature Gate or apex credit")
+    for key, ids in groups.items():
+        entries = tag(hist, key, 10)
+        require(set(entries) == set(ids) and all(ident(entries, k) == rec for k in ids), "elite binding")
+    player = read_nbt(dest / "elite-player.dat", limit=8 * 1024 * 1024)
+    require(ident(player, "UUID") == owner and tag(player, "playerGameType", 3) == 0 and tag(player, "Health", 5) > 0
+            and "huntersgates:monarch_stage_xp_v1" not in tag(tag(player, "NeoForgeData", 10), "PlayerPersisted", 10),
+            "living Survival owner without stage credit")
+    z = tag(player, "neoforge:attachments", 10)
+    a = tag(z, "huntersgates:judgment_initial", 10)
+    stats = tag(z, "sololeveling:player_variables", 10)
+    require(ident(a, "owner") == owner and ident(a, "receipt") == rec and tag(stats, "Player", 1) == 0
+            and tag(stats, "JOB", 6) == eye["job"], "same judgment registration")
+    result = dict(source=expected, run=run, receipt=rec, target=target, strikes=len(row["strikes"]),
+                  controlled_dedicated=True, natural_campaign_verified=False, authority_credit_verified=False,
+                  sha256={p.name: digest(p) for p in sorted(dest.iterdir()) if p.is_file()})
+    with (dest / "elite-evidence.json").open("x", encoding="utf8") as output:
+        json.dump(result, output, indent=2)
+
+
 def verify_practice(dest, expected, run):
     baseline = read(dest / "evidence.json")
     require(all(digest(dest / key) == value for key, value in baseline["sha256"].items()), "prior evidence changed")
@@ -656,6 +719,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--retain-client-input", action="store_true",
                         help="Keep an independent verified copy after first exit for the CI-only Beginner client.")
+    parser.add_argument("--elite", action="store_true", help="Fourth launch against one intact hostile without statistical grants.")
     parser.add_argument("--practice", action="store_true", help="After the original three checks, earn Advanced in another process.")
     parser.add_argument("--mastery", action="store_true", help="Seven native processes through Transcendent mastery, without Authority.")
     parser.add_argument("--rotation", action="store_true", help="Earn Expert following the stopped practice world.")
@@ -663,6 +727,8 @@ def main():
     parser.add_argument("--scaling", action="store_true",
                         help="Controlled high-stat fixture after the original three dedicated checks, never a campaign.")
     args = parser.parse_args()
+    require(not args.elite or not (args.mastery or args.scaling or args.rotation or args.practice or args.titan or args.retain_client_input),
+            "Run elite credit independently")
     require(not args.mastery or not (args.scaling or args.rotation or args.practice or args.titan or args.retain_client_input),
             "Run earned mastery independently")
     require(not args.titan or not (args.scaling or args.rotation or args.practice or args.retain_client_input),
@@ -677,6 +743,8 @@ def main():
     dest.mkdir(parents=True)
     gradle = str(ADDON / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     phases = ("first", "reopen", "eye") + (("practice","rotation") if args.rotation else ("practice",) if args.practice else ())
+    if args.elite:
+        phases += ("elite",)
     if args.mastery:
         phases += ("practice","rotation","pressure","synergy")
     if args.titan:
@@ -737,6 +805,8 @@ def main():
             )
             capture(world / "alpha1-runtime-inputs.json", dest / "alpha1-runtime-inputs.json")
             verify(dest, expected, run)
+        elif phase == "elite":
+            verify_elite(dest,expected,run)
         elif phase == "practice":
             verify_practice(dest, expected, run)
         elif phase in ("rotation","pressure","synergy"):

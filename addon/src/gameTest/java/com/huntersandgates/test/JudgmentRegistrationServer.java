@@ -63,7 +63,7 @@ public final class JudgmentRegistrationServer {
         var server=event.getServer();
         Path dir=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
         Path world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(List.of("first","reopen","eye","practice","rotation","pressure","synergy","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
+        require(List.of("first","reopen","eye","practice","rotation","pressure","synergy","elite","scaling","scaled-reopen","titan").contains(PHASE)&&UUID.fromString(RUN).toString().equals(RUN)
                 &&world.equals(dir.resolve("native-world"))&&dir.getFileName().toString().equals(RUN)
                 &&Files.readString(dir.resolve("alpha1-association.marker")).trim().equals(RUN)
                 &&!Files.exists(dir.resolve(PHASE+".json")),"Fresh disposable Association run only");
@@ -399,6 +399,94 @@ public final class JudgmentRegistrationServer {
         hit.put("capacity",live.tier().name());
         rotation.add(Map.copyOf(hit));report.put(PHASE,rotation);lastHit=age;
     }
+    // Dedicated fourth launch. The same unarmed character faces one intact
+    // hostile behind a low physical rail. One ability and one body throughout.
+    private static final List<Map<String,Object>> eliteHits=new ArrayList<>();
+    private static int eliteCast;
+    private static float previousHp;
+    private static boolean eliteStep(ServerPlayer p){
+        if(age-awakened<45||RangedPlayerSessions.ready(p).isEmpty()||body.controls==null
+                ||body.controls.status()!=MonarchControlStatePacket.Status.READY)return false;
+        var history=PowerPolicyServer.judgmentHistory(p);
+        var receipt=PowerPolicyServer.judgmentReceipt(p);
+        require(!history.contains("gates")&&!history.contains("apex")&&!history.contains("mastery_2")
+                &&history.getCompound("mastery_1").size()==1&&p.isAlive()&&!p.isCreative()
+                &&!p.isInvulnerable()&&!HunterMana.isFree(p),"Live Intermediate without Gate or higher credit");
+        if(target==null){
+            require(history.size()==2&&history.getCompound("karma").size()==4,"Original four paid contacts");
+            int slot=p.getInventory().getFreeSlot();
+            require(slot>=0&&slot<9&&p.getOffhandItem().isEmpty(),"Unarmed slot");
+            p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(slot));
+            var level=p.serverLevel();
+            var pos=p.blockPosition();
+            for(int x=-3;x<=3;x++)for(int z=6;z<=14;z++){
+                if(Math.abs(x)!=3&&z!=6&&z!=14)continue;
+                var rail=pos.offset(x,0,z);
+                require(level.isEmptyBlock(rail)&&level.getBlockState(rail.below()).is(net.minecraft.world.level.block.Blocks.STONE),
+                        "Rails only on the existing test platform");
+                level.setBlockAndUpdate(rail,net.minecraft.world.level.block.Blocks.OAK_FENCE.defaultBlockState());
+            }
+            target=new net.minecraft.world.entity.monster.Ravager(net.minecraft.world.entity.EntityType.RAVAGER,level);
+            target.setPos(p.getX(),p.getY(),p.getZ()+10);
+            require(level.addFreshEntity(target)&&!target.isNoAi()&&target.getMaxHealth()==100
+                    &&target.getHealth()==100,"Native full health Ravager");
+            target.setTarget(p);
+            previousHp=health=target.getHealth();
+            report.put("elite_target",target.getUUID());
+            report.put("strikes",eliteHits);
+            return false;
+        }
+        var victim=target.getStringUUID();
+        require(!target.isNoAi()&&!target.isOnFire()&&p.getMainHandItem().isEmpty()
+                &&p.getOffhandItem().isEmpty()&&target.getMaxHealth()==100,"Same hostile and empty hands");
+        if(target.getHealth()!=previousHp){
+            require(casts.size()==1&&age>eliteCast&&age-eliteCast<=80&&target.getHealth()<previousHp
+                    &&target.getLastHurtByMob()==p,"Damage requires one current paid attack");
+            var row=eliteHits.getLast();
+            row.put("after",target.getHealth());
+            row.put("loss",health-target.getHealth());
+            row.put("impact",age);
+            previousHp=target.getHealth();
+        }
+        if(target.isDeadOrDying()){
+            var marks=history.getCompound("karma");
+            var wins=history.getCompound("elite");
+            require(target.getKillCredit()==p&&target.getHealth()==0&&casts.size()==1&&eliteHits.size()>=2
+                    &&history.size()==3&&marks.size()==5&&marks.hasUUID(victim)&&receipt.equals(marks.getUUID(victim))
+                    &&wins.size()==1&&wins.hasUUID(victim)&&receipt.equals(wins.getUUID(victim)),
+                    "Exactly one lethal body and one new Karma source tied to this owner");
+            watch.close();
+            report.put("elite_once",true);
+            return true;
+        }
+        require(!history.contains("elite")&&target.isAlive()&&!target.isRemoved(),"No premature elite credit");
+        if(!casts.isEmpty()){
+            require(casts.size()==1,"One receipt per attack");
+            if(age-eliteCast<=80)return false;
+            require(previousHp<health,"Each paid volley must land");
+            watch.close();casts.clear();
+        }
+        if(target.tickCount<3||AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||HunterMana.current(p)<40)return false;
+        require(eliteHits.size()<12&&p.hasLineOfSight(target)&&target.tickCount>0,"Visible original target");
+        p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,target.getEyePosition());
+        var ability=PowerCatalog.get().abilities().get("gaster_blaster");
+        health=previousHp;
+        double mana=HunterMana.current(p);
+        watch=NativeCastCommits.observe(p,100,casts::add).orElseThrow();
+        HunterAbilityRegistry.cast(p,ability.name());
+        eliteCast=age;
+        int eliteCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",ability.id());
+        require(casts.size()==1&&casts.getFirst().actorId().equals(p.getUUID())&&!casts.getFirst().borrowed()
+                &&casts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                &&casts.getFirst().ability()==ability&&casts.getFirst().paidAmount()>0
+                &&mana-HunterMana.current(p)==casts.getFirst().paidAmount()&&eliteCooldown==240,
+                "Original paid Standard volley with full cooldown");
+        eliteHits.add(new LinkedHashMap<>(Map.of("cast",casts.getFirst().eventId(),"age",age,"before",health,
+                "paid",casts.getFirst().paidAmount(),"mana_before",mana,"mana_after",HunterMana.current(p),
+                "cooldown",eliteCooldown,"target",victim)));
+        return false;
+    }
+
     private static boolean paidContact(ServerPlayer p){
         boolean combo=PHASE.equals("rotation")||advancedStudy();
         String skill=combo&&rotation.size()%3!=1?"bone_barrage":"gaster_blaster";
@@ -644,6 +732,7 @@ public final class JudgmentRegistrationServer {
         // Five independent 240-tick cooldowns plus two 600-tick encounter breaks
         // alone consume 2400 ticks, before initial login/aim and projectile travel.
         if(PHASE.equals("practice"))require(age<=5*240+2*600+300,"Three real encounters and eight paid attacks");
+        else if(PHASE.equals("elite"))require(age<=3400,"Bounded repeated paid strikes");
         else if(advancedStudy())require(age<=4800,"Six separate encounters with real recovery");
         else if(PHASE.equals("rotation"))require(age<=2400,"Three paid three-contact combinations");
         else if(checkedOriginal)require(age<=1200,"Post-restart cooldown and earned contact window expired");
@@ -761,7 +850,7 @@ public final class JudgmentRegistrationServer {
                 :PHASE.equals("pressure")?(finishingHit?PowerMastery.MASTER:PowerMastery.EXPERT)
                 :PHASE.equals("rotation")?(finishingHit?PowerMastery.EXPERT:PowerMastery.ADVANCED)
                 :PHASE.equals("practice")?(finishingHit?PowerMastery.ADVANCED:PowerMastery.INTERMEDIATE)
-                :finishingHit||PHASE.equals("eye")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
+                :finishingHit||PHASE.equals("eye")||PHASE.equals("elite")?PowerMastery.INTERMEDIATE:PowerMastery.BEGINNER;
         require(PowerProgression.earned(p,"sans")==expectedMastery,
                 "Expected "+expectedMastery+" at contact count "+reopenedContacts.size()+" finishing="+finishingHit);
         // The historical sans_authority ID is the ordinary Manifestation
@@ -781,6 +870,7 @@ public final class JudgmentRegistrationServer {
                 "No Job Change, System, levels or Authority granted");
         var learned=STARTERS.stream().filter(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())).toList();
         report.put("learned",learned);
+        if(PHASE.equals("elite"))return learned.equals(STARTERS)&&eliteStep(p)&&finish();
         if(advancedStudy())return studyStep(p)&&finish();
         if(PHASE.equals("rotation"))return rotationStep(p)&&finish();
         if(PHASE.equals("practice"))return practiceStep(p,learned.equals(STARTERS))&&finish();

@@ -582,6 +582,9 @@ public final class JudgmentRegistrationServer {
 
     // Readiness and real matchmaking are separate actions. Native Society
     // must pick the actual helpers and own every reservation and release.
+    private record Search(net.minecraft.world.entity.Entity gate,long funds,int started,
+                          net.minecraft.nbt.CompoundTag history,String feedback) {}
+    private static Search waiting;
     private static void checkFinder(ServerPlayer p,net.minecraft.world.entity.Entity gate){
         var data=p.getPersistentData();
         var id=gate.getUUID();
@@ -600,6 +603,43 @@ public final class JudgmentRegistrationServer {
         report.put("finder_direction",guide.cardinal());
         report.put("finder_distance",guide.blocks());
         require(guide.cardinal().equals("E")&&guide.blocks()>=7&&guide.blocks()<=9,"Near east entrance");
+        waiting=new Search(gate,wallet,age,PowerPolicyServer.judgmentHistory(p).copy(),response);
+        observeTeam(p);
+    }
+
+    // Remote matching is asynchronous. The native manager polls each 100
+    // world ticks. Do not repeat its action, invoke its tick, change a
+    // helper or grant a permit. The original total 600-tick limit applies.
+    private static boolean observeTeam(ServerPlayer p){
+        var gate=waiting.gate();
+        var id=gate.getUUID();
+        var data=p.getPersistentData();
+        var response=waiting.feedback();
+        long wallet=waiting.funds();
+        int elapsed=age-waiting.started();
+        report.put("finder_elapsed",elapsed);
+        require(p.isAlive()&&gate.isAlive()&&p.serverLevel().getEntity(id)==gate&&p.hasLineOfSight(gate)
+                &&data.hasUUID("hs_raid_finder_gate")&&id.equals(data.getUUID("hs_raid_finder_gate"))
+                &&GateNavigationService.snapshot(p).status()==GateNavigation.Status.REGISTERED
+                &&!data.contains("hs_active_gate")&&!GateEntryManager.isOccupied(gate)
+                &&wallet==PlayerGuildFunds.balance(p)&&waiting.history().equals(PowerPolicyServer.judgmentHistory(p))
+                &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
+                "Same visible unentered Gate, original wallet, history and registration while matching");
+        if(elapsed%100==0||data.hasUUID("hs_gate_pending_gate")){
+            var view=GateEntryManager.buildSnapshot(p,gate,"");
+            report.put("finder_poll_"+elapsed,Map.of("search",view.getBoolean("matchmaking"),
+                    "ready",view.getBoolean("publicPartyReady"),"selected",view.getBoolean("publicPartySelected"),
+                    "helpers",view.getList("helpers",net.minecraft.nbt.Tag.TAG_COMPOUND).size(),
+                    "available",view.getInt("availableIndependentHunters"),"minimum",view.getInt("publicMinimumHunters"),
+                    "target_power",view.getLong("targetPower"),"team_power",view.getLong("partyPower"),
+                    "hunter_power",view.getLong("hunterPower"),"world_tick",p.level().getGameTime()));
+        }
+        if(!data.hasUUID("hs_gate_pending_gate")){
+            require(data.hasUUID("hs_gate_matchmaking_gate")&&id.equals(data.getUUID("hs_gate_matchmaking_gate"))
+                    &&data.getBoolean("hs_gate_matchmaking_remote")&&elapsed<210,
+                    "Expected an actual ready team after two native search cycles: "+response);
+            return false;
+        }
         var pending=data.getList("hs_gate_pending_helpers",net.minecraft.nbt.Tag.TAG_COMPOUND);
         var selected=new HashSet<UUID>();
         for(int i=0;i<pending.size();i++){
@@ -622,6 +662,9 @@ public final class JudgmentRegistrationServer {
         require(finderEmpty(p)&&!GateEntryManager.isOccupied(gate)&&wallet==PlayerGuildFunds.balance(p),
                 "Cancellation releases the team and compass without opening the Gate or charging the wallet");
         report.put("finder_released",true);
+        waiting=null;
+        gate.discard();
+        return true;
     }
 
     // One temporary controlled Gate after the actual paid attack. The request
@@ -666,7 +709,7 @@ public final class JudgmentRegistrationServer {
                     &&history.equals(PowerPolicyServer.judgmentHistory(p))
                     &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
                     "Reserving and withdrawing confer no raid or progression credit");
-        }finally{gate.discard();}
+        }finally{if(waiting==null&&!gate.isRemoved())gate.discard();}
     }
 
     private static boolean paidContact(ServerPlayer p){
@@ -966,7 +1009,7 @@ public final class JudgmentRegistrationServer {
             if(first){
                 var level=server.overworld();
                 var start=level.getSharedSpawnPos();
-                for(int x=-5;x<=5;x++)for(int z=-3;z<=14;z++){
+                for(int x=-5;x<=(GATE_CHECK?10:5);x++)for(int z=-3;z<=14;z++){
                     var floor=new net.minecraft.core.BlockPos(start.getX()+x,279,start.getZ()+z);
                     for(int y=0;y<=14;y++)require(level.isEmptyBlock(floor.above(y)),"Clear test platform required");
                     level.setBlockAndUpdate(floor,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
@@ -986,6 +1029,10 @@ public final class JudgmentRegistrationServer {
         body.acknowledge();
         var p=body.p;
         if(age<8)return false;
+        if(waiting!=null){
+            require(GATE_CHECK&&first,"Only the original first process can search");
+            return observeTeam(p)&&finish();
+        }
         if(age==8&&first){
             require(!HunterClassRegistry.isAwakened(p)&&JudgmentAwakening.selected(p)&&JudgmentAwakening.available(p)
                     &&PowerPolicyServer.judgmentReceipt(p)==null&&!JudgmentAwakening.awakened(p),"Selection alone cannot awaken");
@@ -1157,7 +1204,7 @@ public final class JudgmentRegistrationServer {
             lastHit=age;
             return false;
         }
-        return finish();
+        return waiting==null&&finish();
     }
     // Isolated controlled stat test. Never feed this world into an earned journey.
     private static boolean probing;

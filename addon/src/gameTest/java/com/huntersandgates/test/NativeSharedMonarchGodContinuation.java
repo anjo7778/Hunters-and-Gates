@@ -273,6 +273,10 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             row.put("approach_swings",approachSwings);
             row.put("approach_hits",approachHits);
             row.put("lateral_steps",lateralSteps);
+            if(phase==2&&"1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))
+                    &&event.getNewDamage()>0&&p.isAlive()&&p.serverLevel()==dungeon
+                    &&footing.hurt(age,point(p.position())))
+                row.put("avoid_ground",p.position());
             // First incoming contact is real. Do not look up invisible actors,
             // read an attack plan, extend the window on pulses or dodge in the callback.
             if(phase==2&&"1".equals(System.getenv("HG_ALPHA21_FIELD_BALANCE"))
@@ -535,6 +539,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
     private final List<Map<String,Object>> approachInputs=new ArrayList<>();
     private int approachSwings,approachHits,lateralSteps;
     private Walking.Burst observedBurst;
+    private final Walking.Footing footing=new Walking.Footing();
     private final Walking.WarningWindow warnings=new Walking.WarningWindow();
     private int publicSignals;
     private int burstSteps,burstStarts;
@@ -562,6 +567,7 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
             if(mob instanceof DungeonMobEntity seen){
                 String action=seen.currentAction();
                 int elapsed=warnings.observe(mob.getUUID(),seen.actionSequence(),age);
+                if(elapsed==0)footing.seen(age,action);
                 boolean special=Walking.fieldSpecial(action);
                 if(publicSignals<128&&elapsed==0){
                     publicSignals++;
@@ -578,6 +584,19 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 }
             }
             if(distance<=nearest){threat=mob;nearest=distance;}
+        }
+        if(footing.active(age)&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
+            var here=point(p.position());
+            double step=Math.min(.6,Math.max(0,p.maxUpStep()));
+            var away=footing.escape(age,here,close,box(p.getBoundingBox().move(p.position().scale(-1))),
+                    step,walkingTerrain(dungeon,p),at->walkingRegions.stream().anyMatch(r->r.bounds().contains(at)));
+            if(away!=null){
+                face(vector(away).add(0,p.getEyeHeight(),0));
+                route.clear();walkingStatus="visible_collapse_escape";
+                moveSupported(away,step);
+                if(p.position().distanceToSqr(vector(here))>1e-10)lateralSteps++;
+                return true;
+            }
         }
         if(warning!=null&&PowerCombat.hasLoadedBlockSupport(dungeon,p)){
             var here=point(p.position());
@@ -834,6 +853,9 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
         moveSupported(next,step);
     }
     private void moveSupported(Walking.Point next,double step){
+        if(phase==2&&footing.returning(age,point(p.position()),next)){
+            route.clear();walkingStatus="holding_clear_of_impact";return;
+        }
         var before=p.position();double mana=HunterMana.current(p);float health=p.getHealth();
         p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x(),next.y(),next.z(),p.getYRot(),p.getXRot(),p.onGround()));
         walkingInputs++;
@@ -1004,6 +1026,50 @@ final class NativeSharedMonarchGodContinuation implements AutoCloseable {
                 }
                 attackers.put(id,new Seen(sequence,age));
                 return 0;
+            }
+        }
+        // Use a recently seen public cue and the player's own first hurt
+        // location. This is a precaution, not knowledge of an ability target.
+        static final class Footing {
+            private int warning=-1,hit=-1;
+            private Point origin;
+            void seen(int age,String name){
+                if(age>=0&&age>warning&&"special_collapse".equals(name))warning=age;
+            }
+            boolean hurt(int age,Point at){
+                if(warning<0||age<warning||age-warning>40||at==null||!at.finite()||age<=hit)return false;
+                warning=-1;
+                if(active(age))return false;
+                origin=at;hit=age;
+                return true;
+            }
+            boolean active(int age){return origin!=null&&age>hit&&age-hit<=80;}
+            boolean returning(int age,Point at,Point next){
+                return active(age)&&at.horizontalDistance(origin)>=6&&next.horizontalDistance(origin)<6;
+            }
+            Point escape(int age,Point at,List<Point> close,Box body,double step,Terrain terrain,Predicate<Point> allowed){
+                if(!active(age)||!at.finite()||!allowed.test(at)||close.size()>16)return null;
+                double radius=at.horizontalDistance(origin);
+                if(radius>=6)return null;
+                double angle=Math.atan2(at.z-origin.z,at.x-origin.x);
+                Point best=null;double score=-1;
+                for(int i=0;i<16;i++){
+                    double bearing=angle+i*Math.PI/8;
+                    Point goal=new Point(at.x+Math.cos(bearing),at.y,at.z+Math.sin(bearing));
+                    Point next=advance(at,goal,.24,body,step,terrain,allowed);
+                    if(next==null||next.horizontalDistance(origin)<=radius+EPS)continue;
+                    double clearance=8;
+                    for(Point other:close){
+                        if(!other.finite()||next.horizontalDistance(other)+EPS<Math.min(5,at.horizontalDistance(other))){
+                            clearance=-1;break;
+                        }
+                        clearance=Math.min(clearance,next.horizontalDistance(other));
+                    }
+                    if(clearance<0)continue;
+                    double gain=next.horizontalDistance(origin)-radius+.05*clearance;
+                    if(gain>score+EPS){score=gain;best=next;}
+                }
+                return best;
             }
         }
         static boolean fieldSpecial(String name){return name!=null&&SPECIALS.contains(name);}

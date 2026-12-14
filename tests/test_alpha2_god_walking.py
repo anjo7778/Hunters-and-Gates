@@ -212,6 +212,31 @@ public final class GodWalkingProbe {
         limited.loaded=new Box(-1,0,-1,15,5,3);
         need(!standardLane(at,eye,limited),"unavailable shoulder");
     }
+    static void footing(){
+        var memory=new Footing();var floor=new World().floor();var start=new Point(0,1,0);
+        memory.seen(340,"special_devour");
+        need(!memory.hurt(341,start),"unrelated cue cannot trigger");
+        memory.seen(342,"special_collapse");
+        need(!memory.hurt(383,start),"expired warning");
+        memory.seen(400,"special_collapse");
+        need(!memory.active(425)&&memory.hurt(426,start)&&!memory.active(426),"no movement before or during contact");
+        need(memory.escape(427,start,List.of(),BODY,.6,new World(),ALL)==null,"support required");
+        need(memory.escape(427,start,List.of(),BODY,.6,floor,q->false)==null,"regions required");
+        var guard=new Point(3,1,0);
+        var at=start;
+        for(int tick=427;tick<=452;tick++){
+            if(tick==436||tick==446)need(!memory.hurt(tick,at),"pulses cannot reset anchor");
+            if(at.horizontalDistance(start)>=6)break;
+            var next=memory.escape(tick,at,List.of(guard),BODY,.6,floor,ALL);
+            need(next!=null&&next.horizontalDistance(at)<=.240001&&next.horizontalDistance(start)>at.horizontalDistance(start)
+                    &&next.horizontalDistance(guard)>=3,"walk away from own exposure and nearer guard");
+            at=next;
+        }
+        need(at.horizontalDistance(start)>=6&&memory.escape(453,at,List.of(),BODY,.6,floor,ALL)==null,"stop after walking clear");
+        need(memory.returning(506,at,new Point(-5.95,1,0))&&!memory.returning(507,at,new Point(-5.95,1,0)),
+                "ordinary combat steering cannot immediately return onto a lingering attack");
+        need(!memory.hurt(508,at),"no stale pulse after expiry");
+    }
     static void staleSignals(){
         var w=new WarningWindow();
         UUID split=new UUID(0,1),other=new UUID(0,2);
@@ -351,7 +376,7 @@ public final class GodWalkingProbe {
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
-            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "shoulder"->shoulder();case "signals"->staleSignals();case "special"->special();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
+            case "withdrawal"->withdrawal();case "pursuit"->pursuit();case "shoulder"->shoulder();case "footing"->footing();case "signals"->staleSignals();case "special"->special();case "group"->group();case "passage"->passage();case "burst"->burst();case "flank"->visibleFlank();case "sight"->firingPosition();case "raised_marker"->raisedMarker();case "distant_rooms"->distantRooms();
             case "unrecorded_connections"->unrecordedConnections();case "away_from_goal"->awayFromGoal();
             case "unloaded"->unloaded();case "ordinary_stairs"->ordinaryStairs();case "too_high"->tooHigh();
             case "swept_obstructions"->sweptObstructions();case "changed_terrain"->changedTerrain();case "bounds"->bounds();
@@ -420,6 +445,7 @@ class GodWalkingJdkControls(unittest.TestCase):
     def test_withdraw_on_visible_swing_only(self): self.control("withdrawal")
     def test_active_encounter_uses_native_regions(self): self.control("pursuit")
     def test_shoulder_and_corridor(self): self.control("shoulder")
+    def test_collapse_uses_only_recent_cue_and_first_hurt_location(self): self.control("footing")
     def test_one_public_sequence_cannot_displace_every_defense(self): self.control("signals")
     def test_public_special_reaction_respects_other_guards(self): self.control("special")
     def test_supported_guard_pass(self): self.control("passage")

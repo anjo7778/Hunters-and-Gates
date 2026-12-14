@@ -1594,7 +1594,21 @@
          if (isEnd()) {
              context(chunk);
              CompletableFuture<ChunkAccess> islands =
-@@ -661,7 +743,7 @@
+@@ -603,7 +685,13 @@
+                         CitySites.Site site = citySites.influencing(chunkX, chunkZ);
+                         boolean built = false;
+                         if (site != null) {
++                            // Tellus may fill sections without populating the native WG heightmaps.
++                            // Initialize them on the completed NOISE chunk before CityWorld reads them.
++                            if (terrainDelegate.isPresent()) {
++                                Heightmap.primeHeightmaps(filled, java.util.EnumSet.of(
++                                        Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));
++                            }
+                             shapeCityGround(context, filled, site);
+                             built = isBuiltLot(context, chunkX, chunkZ);
+                             if (built) {
+                                 InitialBlocks blocks = new InitialBlocks(context, filled, chunkX, chunkZ);
+@@ -661,7 +749,7 @@
      }
  
      /** Vanilla's overworld generator for this world, built once; see {@link #vanillaEnd()} for the pattern. */
@@ -1603,7 +1617,7 @@
          var local = vanillaOverworld;
          if (local == null)
              synchronized (this) {
-@@ -702,16 +784,21 @@
+@@ -702,16 +790,21 @@
                              : net.minecraft.world.level.biome.MultiNoiseBiomeSource.createFromPreset(
                                      registries.lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST).getOrThrow(
                                              net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists.OVERWORLD));
@@ -1628,7 +1642,7 @@
                      inner = built.getBiomeSource();
                      if (this.biomeSource instanceof CityWorldVanillaBiomeSource wrapped)
                          wrapped.bind(inner, random.sampler());
-@@ -719,19 +806,18 @@
+@@ -719,19 +812,18 @@
                          handover.bindVanilla(inner, random.sampler());
                      else
                          me.daddychurchill.CityWorld.CityWorldMod.LOGGER.warn(
@@ -1652,7 +1666,7 @@
                              (x, z) -> {
                                  var found = land.getNoiseBiome(x >> 2, UPSTREAM_SEA_LEVEL >> 2, z >> 2, climate);
                                  var key = found == null ? null : found.unwrapKey().orElse(null);
-@@ -739,18 +825,21 @@
+@@ -739,18 +831,21 @@
                                          || key == net.minecraft.world.level.biome.Biomes.FROZEN_RIVER;
                              },
                              citiesConfig(), oceansStamped());
@@ -1675,7 +1689,7 @@
                                  for (int y = highest; y >= lowest; y -= cell)
                                      if (surface.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, y, z)) > 0.390625)
                                          return y;
-@@ -763,8 +852,8 @@
+@@ -763,8 +858,8 @@
          return local;
      }
  
@@ -1686,7 +1700,7 @@
      private volatile RandomState vanillaOverworldRandom;
      /** Where the cities are; exists exactly when {@link #vanillaOverworld} does. */
      private volatile CitySites citySites;
-@@ -832,7 +921,7 @@
+@@ -832,7 +927,7 @@
                  int top = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
                  int sky = Math.max(top, chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z));
                  // the deck: a whole block at its floor, and a slab on it where the climb is half a block or more past
@@ -1695,7 +1709,7 @@
                  int deck = deckY(near, floor, ceiling, pavementSlab != null);
                  boolean halfStep = halfStep(near, floor, ceiling, deck, pavementSlab != null);
                  var kind = near.kind();
-@@ -894,7 +983,7 @@
+@@ -894,7 +989,7 @@
                  int cutTo = deck + (int) Math.ceil(e);
                  int bankTo = deck - (int) Math.ceil(e);
                  // The second drawing: the terrain mod has refilled its lakes and rivers to the level of the ground it
@@ -1704,7 +1718,7 @@
                  // a highway out of a valley city, under twenty blocks of it). The cut is drained down its slopes, and
                  // its outermost row holds back what water lies beyond it.
                  if (again) {
-@@ -1159,14 +1248,14 @@
+@@ -1159,14 +1254,14 @@
      }
  
      /**
@@ -1722,7 +1736,7 @@
       * only if that names no block, the street's own.
       */
      private BlockState highwayPavement(CityWorldGenerator context) {
-@@ -1230,8 +1319,8 @@
+@@ -1230,8 +1325,8 @@
                          var kind = near.kind();
                          if (d <= deckEdge + 1) {
                              boolean kerb = d > deckEdge;
@@ -1733,7 +1747,7 @@
                              // undone: the deck is laid again
                              BlockState on = level.getBlockState(cursor.set(bx, deck, bz));
                              if (kind != Highways.Kind.TUNNEL && (on.isAir() || !on.getFluidState().isEmpty()
-@@ -1277,7 +1366,7 @@
+@@ -1277,7 +1372,7 @@
      }
  
      /**
@@ -1742,7 +1756,7 @@
       * and its houses sit on the road. Underground ones (mineshafts, strongholds) pass beneath and stay.
       */
      private void dropStartsOnHighways(ChunkAccess chunk) {
-@@ -1373,7 +1462,7 @@
+@@ -1373,7 +1468,7 @@
      }
  
      /**
@@ -1751,7 +1765,7 @@
       * past its edge where a mall may stand ({@link #isSpillLot}).
       */
      private boolean isBuiltLot(CityWorldGenerator context, int chunkX, int chunkZ) {
-@@ -1402,14 +1491,14 @@
+@@ -1402,14 +1497,14 @@
       * Columns of a chunk whose ground {@link #shapeCityGround} LOWERED, kept from the noise stage to the surface
       * stage. Vanilla's surface rules lay grass and dirt only near where the noise said the surface would be, so a
       * hillside cut back for a city comes out of them as bare stone; {@link #coverCutGround} dresses those columns.
@@ -1768,7 +1782,7 @@
       * bends to a structure, here the land bends to the plan. Never digs below the city's level, which is never
       * below the sea, so it cannot open a pit for water to stand in.
       */
-@@ -1420,8 +1509,8 @@
+@@ -1420,8 +1515,8 @@
          boolean cityChunk = citySites.isCityChunk(chunkX, chunkZ) || isSpillLot(context, chunkX, chunkZ);
          boolean riverChunk = citySites.isRiverChunk(chunkX, chunkZ);
          // The river is vanilla's, in the city and out of it (owner, 2026-10-04: "a complete navigable river flows
@@ -1779,7 +1793,7 @@
          // a mooring or loading quay, so a boat can reach it.
          if (riverChunk) {
              if (cityChunk) {
-@@ -1476,7 +1565,7 @@
+@@ -1476,7 +1571,7 @@
                      targets[x << 4 | z] = site.level() + (int) Math.round((top - site.level()) * natural);
                  }
          } else {
@@ -1788,7 +1802,7 @@
              // natural banks outside the city (owner: "we kind of want the river bit left alone")
              int[] riverX = new int[RIVER_GRID * RIVER_GRID], riverZ = new int[RIVER_GRID * RIVER_GRID];
              int riverSamples = 0;
-@@ -1575,7 +1664,7 @@
+@@ -1575,7 +1670,7 @@
  
      /**
       * A river chunk's land, where it meets the city: eased toward the city's level near the edge it shares with
@@ -1797,7 +1811,7 @@
       * never the water, nor the land within {@link #WATER_MARGIN} of it: the river and its own edge stay vanilla's.
       */
      private void easeRiverLand(ChunkAccess chunk, CitySites.Site site, int chunkX, int chunkZ) {
-@@ -1759,7 +1848,7 @@
+@@ -1759,7 +1854,7 @@
          InitialBlocks blocks = new InitialBlocks(context, chunk, chunkX, chunkZ);
  
          // Fetch (or plan) the city block this chunk belongs to, then let it drive. The platmap
@@ -1806,7 +1820,7 @@
          // so terrain and city come from one path rather than two.
          PlatMap platmap = context.getPlatMap(chunkX, chunkZ);
  
-@@ -1776,18 +1865,18 @@
+@@ -1776,18 +1871,18 @@
          platmap.generateChunk(blocks, IGNORE_BIOMES);
  
          // Make room for any structure that expects the terrain to get out of its way. Vanilla does this
@@ -1829,7 +1843,7 @@
          // rewriting blocks behind their back desynchronises the world from its own plan.
          //
          // The rework is to smooth the PLAN: adjust the cached heights before terrain is drawn (and
-@@ -1802,16 +1891,16 @@
+@@ -1802,16 +1897,16 @@
       * <p><b>This is CityWorld's stand-in for vanilla's {@code Beardifier}, and without it ancient cities
       * generate buried.</b> Vanilla feeds {@code Beardifier.forStructuresInChunk} into the density
       * function that shapes terrain, so the ground is pushed away from a structure before a single block
@@ -1849,7 +1863,7 @@
       * </ul>
       *
       * <p>Carving the piece's own bounding box is a fair stand-in: for {@code BEARD_BOX}, vanilla's
-@@ -1824,7 +1913,7 @@
+@@ -1824,7 +1919,7 @@
              int halo = Math.max(0, context.getSettings().caves.structureCarveHalo());
              int haloUp = Math.max(0, context.getSettings().caves.structureCarveHaloUp());
              ChunkPos pos = chunk.getPos();
@@ -1858,7 +1872,7 @@
              // whose fixed start at y 33 buries them under a full-height city).
              var cavern = structureManager.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(CARVE_CAVERN);
              List<net.minecraft.world.level.levelgen.structure.StructureStart> starts =
-@@ -1833,16 +1922,16 @@
+@@ -1833,16 +1928,16 @@
              if (starts.isEmpty())
                  return;
  
@@ -1879,7 +1893,7 @@
              // keeps ancient cities, Cataclysm's ancient_factory (y -30) and tagged bastions carving,
              // and leaves anything standing on the surface to sit on the land as vanilla intends.
              // Ground comes from the shaper that laid the terrain, so it cannot disagree with it.
-@@ -1858,7 +1947,7 @@
+@@ -1858,7 +1953,7 @@
  
              int minX = pos.getMinBlockX(), minZ = pos.getMinBlockZ();
  
@@ -1888,7 +1902,7 @@
              // The tag exists for something entombed -- a bastion sits at a fixed y 33 under a
              // full-height city -- and for those, deleting the whole box is exactly right. Cataclysm's
              // acropolis is tagged too, but it FLOATS: it wanted a clear rather than a fill (bearding
-@@ -1896,7 +1985,7 @@
+@@ -1896,7 +1991,7 @@
                  }
                  if (boxes.isEmpty())
                      continue;
@@ -1897,7 +1911,7 @@
                  // structure's cavern look like a cave rather than a box -- 10 blocks of ragged,
                  // noise-driven wall. Around something that stands in the open it just eats the
                  // landscape: the acropolis's pillars sit against a hillside and the halo chewed 10
-@@ -1913,7 +2002,7 @@
+@@ -1913,7 +2008,7 @@
  
                  for (int x = minX; x <= minX + 15; x++)
                      for (int z = minZ; z <= minZ + 15; z++) {
@@ -1906,7 +1920,7 @@
                          // boxes that survive. outsideness() is O(boxes) per BLOCK, so the old shape --
                          // every column x every level of the whole structure's Y span x every piece --
                          // is cubic in a big jigsaw. Cataclysm's acropolis spans ~85 levels with a large
-@@ -1933,7 +2022,7 @@
+@@ -1933,7 +2028,7 @@
                          if (column.isEmpty())
                              continue;
                          // The ground the shaper actually laid, so this cannot disagree with it.
@@ -1915,7 +1929,7 @@
                          // ocean deletes the WATER COLUMN and leaves a dry rectangular hole in the sea
                          // -- the owner, standing under the acropolis in a warm ocean: "its stopped
                          // messin gland under it - but the water is gone still". Same rule the pad
-@@ -1974,7 +2063,7 @@
+@@ -1974,7 +2069,7 @@
       * <p>CityWorld lays its own terrain and never runs vanilla's {@code Beardifier}, so for a jigsaw
       * structure only half of vanilla's contract was ever honoured: villages declare
       * {@code terrain_adaptation: beard_thin} and {@code project_start_to_heightmap: WORLD_SURFACE_WG},
@@ -1924,7 +1938,7 @@
       * terrain. Hence houses in mid-air. This is that missing half.
       *
       * <p><b>Measured 2026-09-22, one taiga village, 31 RIGID pieces, 745 columns, judged against each
-@@ -1983,17 +2072,17 @@
+@@ -1983,17 +2078,17 @@
       * <table>
       *   <tr><th></th><th>beard OFF</th><th>beard ON</th></tr>
       *   <tr><td>seated exactly</td><td>499/709 (70.4%)</td><td><b>745/745 (100.0%)</b></td></tr>
@@ -1945,7 +1959,7 @@
       * sits above its box bottom, it is a field on {@code PoolElementStructurePiece}, and it was simply
       * missing. Aiming at {@code box.minY()} could not work for any constant, because the delta varies
       * per piece. Also from vanilla rather than from eye: only RIGID pieces ({@code TERRAIN_MATCHING}
-@@ -2005,7 +2094,7 @@
+@@ -2005,7 +2100,7 @@
       * the pad reaches one chunk past a structure's bounding box and no further ({@link #BLEND_CHUNKS});
       * it never lowers a column below the waterline, because CityWorld floods what it plans under sea
       * level and a "hollow" becomes a moat (WATERLINE, in {@code padPlanForStructures}); and under
@@ -1954,7 +1968,7 @@
       * the highest built terrain up to the roof of a 97-piece, 116-block-tall prison.
       *
       * <p>That exclusion matters: a desert pyramid is a {@code ScatteredFeaturePiece} and re-levels
-@@ -2013,8 +2102,8 @@
+@@ -2013,8 +2108,8 @@
       * layer-for-layer identical pyramids (140 cut_sandstone, 46 chiseled, 17 stairs both times), so
       * shaping for it was pointless and mildly harmful. It is skipped.
       *
@@ -1965,7 +1979,7 @@
       * blocks in a snowy taiga. Every measurement before that fix is skewed the same way, including the
       * ones in {@code 413d525f} and {@code 6e0bfb83}.
       *
-@@ -2029,7 +2118,7 @@
+@@ -2029,7 +2124,7 @@
       *
       * <p>{@code clearanceChunks} is <b>deliberately ignored</b>, and the signature is kept only so a
       * per-structure taper can come back if {@link #BLEND_CHUNKS} ever rises. It briefly returned
@@ -1974,7 +1988,7 @@
       * reasoning that a big structure wants a longer run-out. That is backwards. The blend is
       * {@code smoothstep(dist / taper)}, so the taper is the LENGTH of the transition: at 124 a column
       * a whole chunk out is still held at 97% of the structure's level, which is a plateau rather than
-@@ -2063,7 +2152,7 @@
+@@ -2063,7 +2158,7 @@
       * <p>One chunk is still the fix for what the owner saw. Before this, a chunk OUTSIDE a structure's
       * bounding box got no pad at all, which is what put a sheer drop at the box edge. A LONGER taper
       * would be worse, not better: the blend is {@code smoothstep(dist / taper)}, so taper is the
@@ -1983,7 +1997,7 @@
       * structure's level, the flat dome the owner photographed under the frosted_prison.
       */
      private static final int BLEND_CHUNKS = 1;
-@@ -2193,7 +2282,7 @@
+@@ -2193,7 +2288,7 @@
       * <p><b>Why this exists.</b> Judging the pad from the finished world does not work: a height
       * transect through a desert pyramid showed flat sand at y64 butting straight into the structure with
       * no dish and no taper (2026-09-21), and that single observation is consistent with two completely
@@ -1992,7 +2006,7 @@
       * because the ground was already at the target. Those want opposite fixes, and no amount of reading
       * blocks afterwards can separate them. So the pad says which branch it took.
       *
-@@ -2216,19 +2305,19 @@
+@@ -2216,19 +2311,19 @@
       *
       * <p>Kept from the old one because they were right: buried and {@code #cityworld:carve_cavern}
       * starts belong to {@link #carveForStructures}, and the target is an inverse-square distance-weighted
@@ -2015,7 +2029,7 @@
       * is half-buried on purpose, a bastion floats over lava, a shipwreck lies on the seabed. And
       * {@link #buildCity} runs in EVERY dimension, so a blanket rule would reach the Nether and the End.
       * A mod whose pieces are template-based and expect pre-existing terrain (Cataclysm's cursed pyramid
-@@ -2281,7 +2370,7 @@
+@@ -2281,7 +2376,7 @@
  
      /**
       * Level the planned ground over a reserved site's core to the site's height and ease it back to natural across
@@ -2024,7 +2038,7 @@
       * own ({@link #PAD_SLOPE}, never under {@link #PAD_TAPER_MIN}), and capped at the ring so it never reaches a
       * chunk the city may have built on. One-shot per chunk, for the reason {@code isPadded} is.
       */
-@@ -2308,12 +2397,12 @@
+@@ -2308,12 +2403,12 @@
                      double dist = Math.max(dx, dz);
                      double natural = ys.getPerciseY(x, z);
                      // A nature lot's planned height IS its top solid block, and so is a site's y. (5.15.1 planned
@@ -2040,7 +2054,7 @@
                          // proportion to the distance, so the core edge stays put: a beard's added wobble put some edge
                          // columns a quarter of the way down the ring already, which on a big rise is a step
                          double n = carveNoise().noise(wx * PAD_NOISE_SCALE, 0.0, wz * PAD_NOISE_SCALE);
-@@ -2348,7 +2437,7 @@
+@@ -2348,7 +2443,7 @@
                  return;
  
              // Exactly vanilla's filter (Beardifier.forStructuresInChunk): a structure declaring NONE
@@ -2049,7 +2063,7 @@
              // RE-LEVELS ITSELF at placement time via updateHeightPositionToLowestGroundHeight, which
              // moves its whole bounding box onto whatever ground it finds. Measured 2026-09-22: pad off
              // and pad on gave layer-for-layer identical pyramids, offset only by the 1 block the pad
-@@ -2359,7 +2448,7 @@
+@@ -2359,7 +2454,7 @@
              if (PAD_LOG) {
                  LOGGER_STRUCTURES.warn("PLANPAD: structures declaring a structure_fit: {}",
                          "(not listed on this line)");
@@ -2058,7 +2072,7 @@
                  // detector that has never produced a real positive proves nothing. The GROUND map is
                  // known-good (13 entries decoded on the Forge line), so counting biomes that carry it
                  // says whether getData() works at all on a DATAPACK registry holder.
-@@ -2411,7 +2500,7 @@
+@@ -2411,7 +2506,7 @@
                      }
                  if (unreadable > 0 && PAD_LOG)
                      LOGGER_STRUCTURES.warn("PLANPAD chunk {},{}: {} of 9 neighbours unreadable at this"
@@ -2067,7 +2081,7 @@
              }
              if (starts.isEmpty())
                  return;
-@@ -2433,7 +2522,7 @@
+@@ -2433,7 +2528,7 @@
                  if (!shave && !wanted.test(start.getStructure()))
                      continue;
                  if (PAD_LOG && optedIn.contains(start.getStructure()))
@@ -2076,7 +2090,7 @@
                              pos.x, pos.z, id);
                  // How far this structure's ground bends past its own pieces, in blocks. Small ON
                  // PURPOSE: the blend is smoothstep(dist/taper), so a longer taper holds the ground near
-@@ -2442,14 +2531,14 @@
+@@ -2442,14 +2537,14 @@
                  var whole = start.getBoundingBox();
                  if (!shave && cavern.map(set -> set.stream().anyMatch(h -> h.value() == start.getStructure())).orElse(false)) {
                      if (PAD_LOG)
@@ -2093,7 +2107,7 @@
                                  pos.x, pos.z, id, whole.minY(), whole.maxY(), groundAtCentre);
                      continue;
                  }
-@@ -2466,7 +2555,7 @@
+@@ -2466,7 +2561,7 @@
                          if (pool.getElement().getProjection()
                                  != net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID)
                              continue;
@@ -2102,7 +2116,7 @@
                          // box.minY() + groundLevelDelta, per piece, not box.minY().
                          delta = pool.getGroundLevelDelta();
                      }
-@@ -2521,10 +2610,10 @@
+@@ -2521,10 +2616,10 @@
                              int dz = Math.max(0, Math.max(b.minZ() - wz, wz - b.maxZ()));
                              double dist = Math.max(dx, dz);
                              if (dx == 0 && dz == 0)
@@ -2115,7 +2129,7 @@
                              // a wall with floors at y65/85/112/132 the average aimed at ~98, which is
                              // the ~y95 cliff top the owner stood on next to the prison (2026-09-23).
                              if (!b.ground())
-@@ -2539,7 +2628,7 @@
+@@ -2539,7 +2634,7 @@
                              double q = dist * dist + 1.0;
                              double w = 1.0 / (q * q);
                              weightSum += w;
@@ -2124,7 +2138,7 @@
                              // below), so blend toward the plane the pad can REACH. The cursed pyramid's
                              // box bottom is its underground chambers, ~35 blocks under the desert:
                              // blending toward that sized an 88-block taper and sank the whole ring to
-@@ -2572,7 +2661,7 @@
+@@ -2572,7 +2667,7 @@
                              double ease = d * d * (3.0 - 2.0 * d);
                              target = blended + (natural - blended) * ease;
                          }
@@ -2133,7 +2147,7 @@
                          // under sea level, so lowering ground onto a buried piece's floor fills with
                          // water. A column AT sea level is a dry beach (ShapeProvider_Normal: "on the
                          // beach"), so that is the floor. It was seaLevel + 1, which left a structure that
-@@ -2646,40 +2735,40 @@
+@@ -2646,40 +2741,40 @@
      }
  
      /**
@@ -2183,7 +2197,7 @@
       * to be built anyway, and never in the taper. The worst case is therefore a structure sitting on a
       * gentle mound, never a pit cut into the landscape.
       *
-@@ -2691,7 +2780,7 @@
+@@ -2691,7 +2786,7 @@
          try {
              ChunkPos pos = chunk.getPos();
              // EVERY start, not only the beard-declaring ones. terrain_adaptation describes what
@@ -2192,7 +2206,7 @@
              // never runs that pass at all. Cataclysm's cursed_pyramid declares "none", so gating on the
              // beard skipped it entirely and it sat in untouched terrain with a hard diagonal edge
              // (owner, 2026-09-21). Vanilla's own mansions, monuments, shipwrecks, desert pyramids and
-@@ -2701,7 +2790,7 @@
+@@ -2701,7 +2796,7 @@
              if (starts.isEmpty())
                  return;
  
@@ -2201,7 +2215,7 @@
              // bastion breaks the surface, so the buried test below would not catch it and it would get
              // a pad on top of its cavern.
              var cavern = structureManager.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(CARVE_CAVERN);
-@@ -2713,7 +2802,7 @@
+@@ -2713,7 +2808,7 @@
                  var whole = start.getBoundingBox();
                  if (cavern.map(set -> set.stream().anyMatch(h -> h.value() == start.getStructure())).orElse(false)) {
                      if (PAD_LOG)
@@ -2210,7 +2224,7 @@
                                  pos.x, pos.z, id, whole.minY(), whole.maxY());
                      continue;
                  }
-@@ -2722,7 +2811,7 @@
+@@ -2722,7 +2817,7 @@
                          (whole.minX() + whole.maxX()) / 2, (whole.minZ() + whole.maxZ()) / 2);
                  if (whole.maxY() <= groundAtCentre) {
                      if (PAD_LOG)
@@ -2219,7 +2233,7 @@
                                  pos.x, pos.z, id, whole.minY(), whole.maxY(), groundAtCentre);
                      continue;
                  }
-@@ -2736,13 +2825,13 @@
+@@ -2736,13 +2831,13 @@
                  }
                  if (PAD_LOG)
                      LOGGER_STRUCTURES.warn(
@@ -2235,7 +2249,7 @@
                              pos.x, pos.z, starts.size());
                  return;
              }
-@@ -2765,18 +2854,18 @@
+@@ -2765,18 +2860,18 @@
  
              for (int x = minX; x <= minX + 15; x++)
                  for (int z = minZ; z <= minZ + 15; z++) {
@@ -2257,7 +2271,7 @@
                      // sees a different blend depending on which chunk computed it, and there is no seam.
                      double nearest = 1.0, weightSum = 0.0, baseSum = 0.0;
                      for (net.minecraft.world.level.levelgen.structure.BoundingBox b : boxes) {
-@@ -2796,7 +2885,7 @@
+@@ -2796,7 +2891,7 @@
  
                      int natural = chunk.getHeight(
                              net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
@@ -2266,7 +2280,7 @@
                      // rather than linear, so the join has no crease where the pad meets the landscape.
                      double ease = nearest * nearest * (3.0 - 2.0 * nearest);
                      int target = (int) Math.round(blended + (natural - blended) * ease);
-@@ -2806,14 +2895,14 @@
+@@ -2806,14 +2901,14 @@
  
                      if (natural < target) {
                          padFilled++;
@@ -2283,7 +2297,7 @@
                          // ground that eases into the landscape instead of on a shelf cut out of it.
                          //
                          // This is only safe because the ground is RESERVED. Every structure that gets a pad
-@@ -2821,7 +2910,7 @@
+@@ -2821,7 +2916,7 @@
                          // structure; and StructureReservations keeps the city out of those. So there is
                          // nothing here to quarry. When the shave was last this generous it ran on
                          // unreserved land with a 10-block halo and open-cast a pit through a farm and a
@@ -2292,7 +2306,7 @@
                          for (int y = Math.max(target + 1, floorLimit); y <= Math.min(natural, roofLimit); y++) {
                              cursor.set(x, y, z);
                              if (!chunk.getBlockState(cursor).isAir())
-@@ -2829,7 +2918,7 @@
+@@ -2829,7 +2924,7 @@
                          }
                      } else {
                          // Target already equals the natural surface. Counted, because a chunk full of
@@ -2301,7 +2315,7 @@
                          // the flat-desert pyramid transect could not distinguish from a pad that never ran.
                          padUnchanged++;
                      }
-@@ -2841,7 +2930,7 @@
+@@ -2841,7 +2936,7 @@
                          padDeltaMin == Integer.MAX_VALUE ? 0 : padDeltaMin,
                          padDeltaMax == Integer.MIN_VALUE ? 0 : padDeltaMax);
          } catch (Throwable t) {
@@ -2310,7 +2324,7 @@
              // hide either. A silently swallowed throw is indistinguishable from "ran and did nothing",
              // which is the very ambiguity this instrumentation exists to remove, and this project has
              // already lost half a day to a caught exception reading as scarcity (populateLots FAILED).
-@@ -2877,7 +2966,7 @@
+@@ -2877,7 +2972,7 @@
          return best;
      }
  
@@ -2319,7 +2333,7 @@
      private static final double CARVE_NOISE_SCALE = 1.0 / 9.0;
  
      private volatile me.daddychurchill.CityWorld.compat.noise.SimplexNoiseGenerator carveNoise;
-@@ -2910,12 +2999,12 @@
+@@ -2910,12 +3005,12 @@
      public void buildSurface(WorldGenRegion region, StructureManager structureManager,
              RandomState randomState, ChunkAccess chunk) {
          // Nothing: the shaper lays its own surface down in fillFromNoise (that is what the
@@ -2334,7 +2348,7 @@
          if (vanillaTerrain()) {
              int chunkX = chunk.getPos().getMinBlockX() >> 4, chunkZ = chunk.getPos().getMinBlockZ() >> 4;
              if (citySites.influencing(chunkX, chunkZ) != null && isBuiltLot(context(chunk), chunkX, chunkZ)) {
-@@ -2929,7 +3018,7 @@
+@@ -2929,7 +3024,7 @@
  
      /**
       * An End chunk CityWorld leaves to nature (or to an end city). It gets the End's own surface rules, which in a
@@ -2343,7 +2357,7 @@
       * and null end stone). City chunks are skipped: the rules repaint any exposed end stone, yards and all.
       */
      private boolean isEndWild(StructureManager structureManager, ChunkAccess chunk) {
-@@ -2948,12 +3037,12 @@
+@@ -2948,12 +3043,12 @@
      public void applyCarvers(WorldGenRegion region, long seed, RandomState randomState,
              BiomeManager biomeManager, StructureManager structureManager, ChunkAccess chunk,
              net.minecraft.world.level.levelgen.GenerationStep.Carving step) {
@@ -2358,7 +2372,7 @@
              // On Terrarium's Earth no chunk of a city's patch is carved, built or not: the mod ends this stage by
              // refilling its lakes and rivers to the level of the ground it remembers, and where the city's patch has
              // lowered that ground a whole chunk stood full of water on the hillside (the owner's Earth).
-@@ -2962,7 +3051,7 @@
+@@ -2962,7 +3057,7 @@
              if (citySites.influencing(chunkX, chunkZ) == null || !isBuiltLot(context(chunk), chunkX, chunkZ)) {
                  vanillaOverworld().applyCarvers(region, seed, vanillaOverworldRandom, biomeManager, structureManager, chunk, step);
                  // Terrarium Expanded ends this stage by putting its Earth back: every block above its ground cleared,
@@ -2367,7 +2381,7 @@
                  // half-step slabs gone (a pitted road), bridge decks deleted over the sea, roads through wetland
                  // under water (the owner's first Earth, 2026-11-23). The road is drawn again over what it left.
                  if (highways != null && earth)
-@@ -2973,16 +3062,16 @@
+@@ -2973,16 +3068,16 @@
  
      /**
       * Fills the chunk's biomes from CityWorld's own terrain instead of the flat plains a fixed source
@@ -2388,7 +2402,7 @@
       */
      @Override
      public CompletableFuture<ChunkAccess> createBiomes(RandomState randomState, Blender blender,
-@@ -2994,12 +3083,12 @@
+@@ -2994,12 +3089,12 @@
      }
  
      /**
@@ -2403,7 +2417,7 @@
       * is precisely the state this wave exists to fix. The chunk doubles as the {@code LevelHeightAccessor}
       * the context needs, which is why binding can happen here and not in {@link #createState}.
       */
-@@ -3009,7 +3098,7 @@
+@@ -3009,7 +3104,7 @@
          context(chunk);
          // In a vanilla-terrain world a city's patch (and the ring its ground blends across) starts no structure:
          // vanilla would seat a village on the raw land, and the land there is about to be moved. A structure that
@@ -2412,7 +2426,7 @@
          // could be let through, and one stronghold in a ring of them may be lost to a city.
          if (vanillaTerrain() && citySites.influencing(chunk.getPos().getMinBlockX() >> 4,
                  chunk.getPos().getMinBlockZ() >> 4) != null)
-@@ -3066,11 +3155,11 @@
+@@ -3066,11 +3161,11 @@
      /**
       * The structure-set tag that says which vanilla and mod structures a CityWorld world keeps by default;
       * a world's own {@link CityWorldSettingsData.Structures} lists (the Customize screen's Structures page)
@@ -2426,7 +2440,7 @@
       * change, which is the same seam the block palettes use.
       *
       * <p><b>Absent means none.</b> If the tag is missing, no vanilla structure places: an empty tag
-@@ -3081,11 +3170,11 @@
+@@ -3081,11 +3176,11 @@
              ResourceLocation.fromNamespaceAndPath("cityworld", "allowed"));
  
      /**
@@ -2440,7 +2454,7 @@
       * it also hardcodes {@code 0L} as the <em>concentric-rings seed</em>, where the normal factory
       * passes the level seed. That seed is exactly what positions strongholds, so the flat path would
       * put every CityWorld world's strongholds in identical places. The constructor taking both seeds is
-@@ -3093,20 +3182,21 @@
+@@ -3093,20 +3188,21 @@
       *
       * <p>It comes from {@link #onlyAllowed}: {@code createForNormal} reads the lookup through
       * {@code listElements()} and nothing else, so a filtering delegate gives us both halves with no
@@ -2464,7 +2478,7 @@
          // The End's biomes come from its noise, and structure placement asks for biomes before any chunk exists:
          // a /locate (or the probe's) on a dimension nobody has visited found no end city in 87,000 candidate
          // cells, because an unbound source answers "barrens" and barrens hold none. Bind now, not at first chunk.
-@@ -3126,7 +3216,7 @@
+@@ -3126,7 +3222,7 @@
              choice = choice.alsoAllowing(OCEAN_STRUCTURE_SETS);
          // A vanilla-terrain world places vanilla's structures by vanilla's own noise (strongholds search biomes
          // through the random state), and keeps every structure set its settings do not turn off: the wild is a
@@ -2473,7 +2487,7 @@
          boolean vanillaNow = vanillaTerrain() && net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() != null;
          if (vanillaNow)
              vanillaOverworld();
-@@ -3204,7 +3294,7 @@
+@@ -3204,7 +3300,7 @@
      /**
       * The world's structure placements, kept so the <em>planner</em> can ask where structures are going
       * before it lays a city on one. Vanilla hands this out exactly once per world, here, and never
@@ -2482,7 +2496,7 @@
       * planning side can ever see it. Read by {@link StructureReservations}; see there for why the
       * question is answerable with no chunk, no terrain and no biomes.
       */
-@@ -3226,7 +3316,7 @@
+@@ -3226,7 +3322,7 @@
      }
  
      /**
@@ -2491,7 +2505,7 @@
       * the tag simply isn't there.
       *
       * <p>Only {@code listElements()} actually needs filtering ({@code createForNormal} calls nothing
-@@ -3295,7 +3385,7 @@
+@@ -3295,7 +3391,7 @@
              CityWorldSettingsData.Structures choice, StructureBase base) {
          // The world's own allow/deny lists (settings "structures") overrule the base, set by set. An absent tag is
          // an empty one: no vanilla structures under TAG, nothing left out under WIDE.
@@ -2500,7 +2514,7 @@
          // when Cobblemon is installed (CityWorldDataMaps.PlacedSet); the world's own lists still win.
          java.util.function.Predicate<Holder.Reference<StructureSet>> allowed = set -> choice
                  .allows(set.key().location().toString(), inBase(all, set, base));
-@@ -3325,7 +3415,7 @@
+@@ -3325,7 +3421,7 @@
      /**
       * Draws the city.
       *
@@ -2509,7 +2523,7 @@
       * {@link #fillFromNoise}. The split is upstream's own: its {@code ChunkGenerator} only ever
       * shaped terrain, and a separate {@code BlockPopulator} laid down the roads, buildings, sewers
       * and bridges afterwards. {@code RoadLot.generateActualChunk} is literally empty, with the
-@@ -3335,12 +3425,12 @@
+@@ -3335,12 +3431,12 @@
       * hands us a {@link WorldGenLevel}, which is exactly what {@link RealBlocks} was built to take.
       *
       * <p>Vanilla's own biome decoration (trees, flowers, ores, lakes) is suppressed by not calling
@@ -2524,7 +2538,7 @@
       * it did under Bukkit.
       */
      @Override
-@@ -3355,14 +3445,15 @@
+@@ -3355,14 +3451,15 @@
          CityWorldGenerator context = context(level);
          ChunkPos pos = chunk.getPos();
  
@@ -2542,7 +2556,7 @@
                  if (highways != null)
                      sweepHighways(context, level, chunk);
                  return;
-@@ -3392,47 +3483,47 @@
+@@ -3392,47 +3489,47 @@
              context.endDecoration();
          }
  
@@ -2599,7 +2613,7 @@
          drawCavernShafts(context, level, chunk, structureManager);
      }
  
-@@ -3442,7 +3533,7 @@
+@@ -3442,7 +3539,7 @@
       *
       * <p>Why it exists: a bastion starts at absolute y 33 whatever the terrain, which in a full-height ruined-city
       * Nether is well under the streets. {@link #carveForStructures} gives it a cavern; this gives a player a reason
@@ -2608,7 +2622,7 @@
       *
       * <p>Self-sizing: the bottom is the highest piece box under the shaft column, so nothing here assumes where a
       * structure sits. No shaft when that roof is within four blocks of the street (nothing to dig down to), or when
-@@ -3461,15 +3552,15 @@
+@@ -3461,15 +3558,15 @@
                  if (!start.isValid())
                      continue;
                  int street = context.streetLevel + 1;
@@ -2627,7 +2641,7 @@
                  // bastion. Candidate columns keep two blocks inside their chunk so the 5x5 never crosses a chunk edge.
                  var footprint = start.getBoundingBox();
                  int bestX = 0, bestZ = 0, roof = Integer.MIN_VALUE;
-@@ -3509,13 +3600,13 @@
+@@ -3509,13 +3606,13 @@
  
      /**
       * The real surface at a column: scan UP from below the planned street for the first two-tall air gap and take
@@ -2643,7 +2657,7 @@
          // under a y 76 surface (measured 2026-09-16). WORLD_SURFACE is the first free Y above the column, so the
          // top solid block is one below it.
          int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-@@ -3562,22 +3653,22 @@
+@@ -3562,22 +3659,22 @@
      }
  
      /**
@@ -2671,7 +2685,7 @@
       *       {@code dripstone_caves} and {@code deep_dark} both list {@code trees_plains},
       *       {@code flower_plains} and {@code patch_pumpkin} in it. Vanilla gets away with that because
       *       those biomes are never at the surface. Running the step on a city chunk would sprout trees
-@@ -3593,8 +3684,8 @@
+@@ -3593,8 +3690,8 @@
          try {
              List<Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature>> features = caveOnlyFeatures();
              // A realm with no cave pool (the Nether, the End) still has underground to fill: run what the
@@ -2682,7 +2696,7 @@
              // and rose quartz never appeared anywhere but a wild nature lot (owner, in game, 2026-09-16).
              if (features.isEmpty())
                  features = ownBiomeUndergroundFeatures(chunk);
-@@ -3623,7 +3714,7 @@
+@@ -3623,7 +3720,7 @@
      }
  
      /**
@@ -2691,7 +2705,7 @@
       * sulfur caves, today. See {@link CaveRegions#wallRockFor} for why that is a real distinction and not
       * an optimisation.
       *
-@@ -3632,7 +3723,7 @@
+@@ -3632,7 +3729,7 @@
       * to {@code #base_stone_overworld} so it can never eat a CityWorld build, an ore vein, or bedrock.
       *
       * <p>Runs before both decoration branches: vanilla's sulfur spikes only replace sulfur, so the rock
@@ -2700,7 +2714,7 @@
       * biome with fog and water colour and nothing else.
       */
      private void paintCaveWalls(CityWorldGenerator context, WorldGenLevel level, ChunkAccess chunk) {
-@@ -3686,7 +3777,7 @@
+@@ -3686,7 +3783,7 @@
          }
      }
  
@@ -2709,7 +2723,7 @@
      private static boolean touchesCaveAir(WorldGenLevel level,
              net.minecraft.core.BlockPos.MutableBlockPos cursor) {
          int x = cursor.getX(), y = cursor.getY(), z = cursor.getZ();
-@@ -3702,7 +3793,7 @@
+@@ -3702,7 +3799,7 @@
          return false;
      }
  
@@ -2718,7 +2732,7 @@
      private boolean containsCaveBiome(ChunkAccess chunk) {
          if (!(this.biomeSource instanceof CityWorldBiomes cityBiomes))
              return false;
-@@ -3723,7 +3814,7 @@
+@@ -3723,7 +3820,7 @@
      }
  
      /**
@@ -2727,7 +2741,7 @@
       * pool of its own.
       *
       * <p><b>Two steps only.</b> {@code UNDERGROUND_DECORATION} and {@code LOCAL_MODIFICATIONS} are where the
-@@ -3764,7 +3855,7 @@
+@@ -3764,7 +3861,7 @@
       * and it is computed against {@code possibleBiomes()} rather than a hardcoded list, so it stays
       * correct as the palette or the pool changes. Shared features are the deliberate cost:
       * {@code glow_lichen} and {@code amethyst_geode} are in half the overworld, so they are dropped
@@ -2736,7 +2750,7 @@
       */
      public List<Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature>> caveOnlyFeatures() {
          List<Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature>> local = caveOnlyFeatures;
-@@ -3832,24 +3923,24 @@
+@@ -3832,24 +3929,24 @@
      }
  
      /**
@@ -2766,7 +2780,7 @@
       * overlap. Wrapped so a structure can never take chunk generation down, the same as ore.
       */
      private void placeStructures(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
-@@ -3893,7 +3984,7 @@
+@@ -3893,7 +3990,7 @@
      }
  
      /**
@@ -2775,7 +2789,7 @@
       * Vanilla's equivalent ({@code ChunkGenerator.getWritableArea}) is private, and it is four lines.
       */
      private static net.minecraft.world.level.levelgen.structure.BoundingBox writableArea(ChunkAccess chunk) {
-@@ -3908,8 +3999,8 @@
+@@ -3908,8 +4005,8 @@
              com.mojang.logging.LogUtils.getLogger();
  
      /**
@@ -2786,7 +2800,7 @@
       * wild does, without any of the surface/fluid features that would damage a build. Mirrors the
       * seeding {@code ChunkGenerator.applyBiomeDecoration} uses so placement is deterministic. Wrapped so
       * an ore feature can never take chunk generation down.
-@@ -3938,7 +4029,7 @@
+@@ -3938,7 +4035,7 @@
      }
  
      /** Remove snow layers that vanilla decoration left sitting directly on ice (an illegal, cascading
@@ -2795,7 +2809,7 @@
      private static void stripSnowOnIce(ChunkAccess chunk) {
          ChunkPos pos = chunk.getPos();
          for (int x = 0; x < 16; x++)
-@@ -4023,19 +4114,20 @@
+@@ -4023,19 +4120,20 @@
  
      @Override
      public int getGenDepth() {
@@ -2818,7 +2832,7 @@
       * beaches sit flush with that waterline (sand at 63, dry), which is what makes them read as
       * beaches. So the terrain is right and it is upstream's; it is only the number reported to
       * vanilla that has to be translated, or vanilla thinks our oceans are a block deeper than they
-@@ -4043,6 +4135,7 @@
+@@ -4043,6 +4141,7 @@
       */
      @Override
      public int getSeaLevel() {
@@ -2826,7 +2840,7 @@
          if (vanillaTerrain())
              return UPSTREAM_SEA_LEVEL; // vanilla's own number, for vanilla's own sea
          return UPSTREAM_SEA_LEVEL + 1;
-@@ -4050,20 +4143,21 @@
+@@ -4050,20 +4149,21 @@
  
      @Override
      public int getMinY() {
@@ -2850,7 +2864,7 @@
       * under the water.
       */
      @Override
-@@ -4073,12 +4167,14 @@
+@@ -4073,12 +4173,14 @@
          if (isEnd())
              return vanillaEnd().getBaseHeight(x, z, type, level, vanillaEndRandom);
          // Raw vanilla terrain, city or not: structures are seated by it, and a city's patch starts none.
@@ -2866,7 +2880,7 @@
          // vanilla asks this on the server thread for /locate, explorer maps and dolphins (measured 2026-11-02).
          CityWorldGenerator context = context(level);
          int terrainY = context.shapeProvider.findBlockY(context, x, z);
-@@ -4091,8 +4187,8 @@
+@@ -4091,8 +4193,8 @@
      /**
       * The block column at a position, without generating the chunk.
       *
@@ -2877,7 +2891,7 @@
       * detail that needs a whole chunk to compute (caves, lava fields, the exact beach/snow
       * banding). Vanilla asks this to find somewhere solid to stand, so what has to be right is
       * where solid ends and where water sits.
-@@ -4154,7 +4250,7 @@
+@@ -4154,7 +4256,7 @@
              CitySites.Site site = verdict == null ? null : verdict.site();
              info.add(verdict == null ? "CityWorld: this cell is not judged yet"
                      : site == null ? "CityWorld: no city in this cell"
@@ -2886,7 +2900,7 @@
                              me.daddychurchill.CityWorld.Support.PlaceNames.ofCity(context, site),
                              site.centreX(), site.centreZ(), site.districts(), site.level() + 1,
                              (int) sites.edgeDistance(site, pos.getX(), pos.getZ())));
-@@ -4162,7 +4258,7 @@
+@@ -4162,7 +4264,7 @@
              info.add("CityWorld: " + me.daddychurchill.CityWorld.Support.PlaceNames.at(context, pos.getX() >> 4, pos.getZ() >> 4));
      }
  

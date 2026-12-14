@@ -1407,7 +1407,21 @@ public final class JudgmentRegistrationServer {
     }
     private static FirstJobExposure exposure;
 
+    private static int retryLogout=-1;
+    private static final List<Map<String,Object>> retryDrain=new ArrayList<>();
     private static boolean step(MinecraftServer server,Path world)throws Exception{
+        // Both controlled deaths and their respawn assertions already ran.
+        // Only the second process stays up briefly after removing the player.
+        // The first process must still stop immediately with retry outstanding.
+        if(retryLogout>=0){
+            int elapsed=server.getTickCount()-retryLogout;
+            require(PHASE.equals("job-retry")&&elapsed>0&&elapsed<=100
+                    &&server.getPlayerList().getPlayerCount()==0
+                    &&server.overworld().getGameTime()==((Long)report.get("death_time"))+elapsed,
+                    "Bounded empty-server observation after second disconnect");
+            if(elapsed%20==0)retryDrain.add(exposure.observeShutdown(body.p,elapsed));
+            return elapsed==100;
+        }
         if(PHASE.equals("job-retry")){
             require(++age<=1500,"Bounded native re-entry and second exposure");
             if(age==1){
@@ -1431,7 +1445,10 @@ public final class JudgmentRegistrationServer {
             body.acknowledge();
             if(!exposure.tick(body,report))return false;
             body.close();
-            return true;
+            retryLogout=server.getTickCount();
+            retryDrain.add(exposure.observeShutdown(body.p,0));
+            report.put("after_logout",retryDrain);
+            return false;
         }
         if(PHASE.equals("job-death")){
             require(++age<=1500,"Native dungeon exposure must finish within the original limit");

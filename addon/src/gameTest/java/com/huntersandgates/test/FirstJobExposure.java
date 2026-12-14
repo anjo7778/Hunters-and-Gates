@@ -163,6 +163,32 @@ final class FirstJobExposure {
         }
     }
 
+    private net.minecraft.server.level.ServerLevel deathWorld;
+    private net.minecraft.world.level.ChunkPos deathChunk;
+
+    // A visible holder lookup reads the existing map. No chunk tickets,
+    // synchronous generation, save requests or scheduling changes.
+    java.util.Map<String,Object> observeShutdown(ServerPlayer player,int elapsed){
+        var row=new java.util.LinkedHashMap<String,Object>();
+        row.put("offline_ticks",elapsed);
+        for(String key:java.util.List.of("death","respawn")){
+            var level=key.equals("death")?deathWorld:player.serverLevel();
+            var center=key.equals("death")?deathChunk:player.chunkPosition();
+            var source=level.getChunkSource();
+            int visible=0,generating=0,waiting=0;
+            for(int x=center.x-12;x<=center.x+12;x++)for(int z=center.z-12;z<=center.z+12;z++){
+                var holder=source.chunkMap.getVisibleChunkIfPresent(net.minecraft.world.level.ChunkPos.asLong(x,z));
+                if(holder==null)continue;
+                visible++;
+                if(holder.getGenerationRefCount()>0)generating++;
+                if(!holder.isReadyForSaving())waiting++;
+            }
+            row.put(key,java.util.Map.of("world",level.dimension().location().toString(),"center",center.toString(),
+                    "visible",visible,"generating",generating,"waiting",waiting,"pending_tasks",source.getPendingTasksCount()));
+        }
+        return row;
+    }
+
     private final java.util.Set<net.minecraft.world.entity.Mob> observed =
             java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 
@@ -302,6 +328,8 @@ final class FirstJobExposure {
                 && !JobChangeQuestManager.isAttemptActive(server, this.attempt),
                 "Death must come from a previously seen original attempt mob and revoke the attempt. Source="
                         + lethal + " bodies=" + this.observed.size() + " retry=" + remaining);
+        deathWorld=p.serverLevel();
+        deathChunk=p.chunkPosition();
         body.respawnRetainingMode();
         var replacement = body.p;
         var restored = replacement.getCapability(

@@ -40,6 +40,7 @@ public final class Alpha21FieldProvisionsGameTests {
     // A controlled Roll slot on the original logged-in Survival body.
     // No stamina writes, animation calls, clock advances or manual regeneration.
     private static void stamina(GameTestHelper h){
+        h.setBlock(new net.minecraft.core.BlockPos(1,0,1),net.minecraft.world.level.block.Blocks.STONE);
         var f=connected(h);
         var p=f.player;
         var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(p);
@@ -59,14 +60,28 @@ public final class Alpha21FieldProvisionsGameTests {
         int start=p.server.getTickCount();
         int[] first={-1},gains={0,0};
         float[] last={0},after={0};
+        var replies=new java.util.ArrayList<String>();
+        boolean[] finish={false};
         h.onEachTick(()->{
             // Service the actual connected transport between observations.
             // The prior run filled all 128 snapshot slots with older packets.
             // Never drain inside inspect or replay a command or Roll request.
             h.assertTrue(f.ownsNativeConnectionTicking(),"Live native connection during recovery");
             f.acknowledgeNativeKeepAlives();
+            if(!replies.isEmpty()){
+                var actual=f.pendingPreparationReplies();
+                h.assertTrue(actual.size()==2&&actual.getFirst().contains(replies.getFirst())
+                        &&actual.getLast().contains(replies.getLast()),
+                        "Original ordered private stamina messages after native flush: "+actual+" expected="+replies);
+                System.out.println("HG_STAMINA_FLUSH owner="+p.getUUID()+" replies="+actual);
+                replies.clear();
+                if(finish[0]){f.close();h.succeed();return;}
+            }
             f.acknowledgeNativeTeleports();
             int age=p.server.getTickCount()-start;
+            if(age>0&&com.huntersandgates.power.PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))
+                p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                        p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),true));
             float value=patch.getStamina();
             h.assertTrue(age<600&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()
                     &&patch.getMaxStamina()==max&&value>=last[0]&&value<=max,
@@ -75,18 +90,19 @@ public final class Alpha21FieldProvisionsGameTests {
             last[0]=value;
             if(age%50==0)System.out.println("HG_STAMINA_SAMPLE age="+age+" stamina="+value+" first="+first[0]+" ground="+p.onGround());
             if(value<max||age<65)return;
-            inspect(h,f);
+            h.assertTrue(f.pendingPreparationReplies().isEmpty(),"No previous preparation reply");
+            inspect(h,f,replies);
             h.assertTrue(slot.requestCasting(patch,args)&&patch.getStamina()>=0&&patch.getStamina()<value
                     &&yesman.epicfight.gameasset.Animations.BIPED_ROLL_FORWARD.registryName()
                     .equals(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName()),
                     "Recovered paid Roll must start the native animation at age="+age+" current="+value+" onGround="+p.onGround());
             last[0]=patch.getStamina();
-            inspect(h,f);
+            inspect(h,f,replies);
             if(first[0]<0){first[0]=age;after[0]=last[0];return;}
             h.assertTrue(age>first[0]&&gains[0]>0&&gains[1]>0,"Two separate native recovery periods");
             System.out.println("HG_STAMINA_REST owner="+p.getUUID()+" max="+max+" price="+price+" first="+first[0]
                     +" after="+after[0]+" second="+age+" end="+last[0]+" gains="+gains[0]+","+gains[1]);
-            f.close();h.succeed();
+            finish[0]=true;
         });
     }
 
@@ -194,6 +210,9 @@ public final class Alpha21FieldProvisionsGameTests {
     }
 
     private static String inspect(GameTestHelper h,TestHunters f){
+        return inspect(h,f,null);
+    }
+    private static String inspect(GameTestHelper h,TestHunters f,List<String> deferred){
         var p=f.player;
         var chest=p.getItemBySlot(EquipmentSlot.CHEST).copy();
         var combat=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(p);
@@ -207,14 +226,21 @@ public final class Alpha21FieldProvisionsGameTests {
                         p.createCommandSourceStack().withPermission(0))==1;
             }catch(com.mojang.brigadier.exceptions.CommandSyntaxException e){throw new AssertionError(e);}
         });
-        h.assertTrue(feedback.nativeReturned()&&!feedback.truncated()&&feedback.messages().size()==1
-                &&feedback.messages().getFirst().startsWith("chat: Preparation: HP ")
-                &&feedback.messages().getFirst().contains(String.format(java.util.Locale.ROOT,"Stamina %.1f/%.1f.",stamina,maximum))
+        String expected=String.format(java.util.Locale.ROOT,"Stamina %.1f/%.1f.",stamina,maximum);
+        h.assertTrue(feedback.nativeReturned()&&!feedback.truncated()
                 &&combat.getStamina()==stamina&&combat.getMaxStamina()==maximum
                 &&net.solocraft.api.HunterMana.current(p)==mana
                 &&xp==p.experienceLevel&&ItemStack.matches(chest,p.getItemBySlot(EquipmentSlot.CHEST)),
                 "Private read-only preparation message at player permission: "+feedback);
         System.out.println("HG_PREPARE_NATIVE owner="+p.getUUID()+" stamina="+stamina+" maximum="+maximum+" mana="+mana);
+        if(deferred!=null){
+            // Active connections bundle these until the end of this server tick.
+            // Require both actual packets next tick even if a send was immediate.
+            deferred.add(expected);
+            return null;
+        }
+        h.assertTrue(feedback.messages().size()==1&&feedback.messages().getFirst().startsWith("chat: Preparation: HP ")
+                &&feedback.messages().getFirst().contains(expected),"Private immediate reply: "+feedback);
         return feedback.messages().getFirst();
     }
 

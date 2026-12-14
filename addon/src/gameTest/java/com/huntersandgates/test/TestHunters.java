@@ -300,6 +300,16 @@ public final class TestHunters implements AutoCloseable {
                 packet instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket chat
                 &&chat.overlay()&&text.equals(chat.content().getString())).count();
     }
+    // Read only after the ordinary server flush, before normal acknowledgement.
+    List<String> pendingPreparationReplies(){
+        var pending=outboundSnapshot(channel);
+        if(pending.truncated())throw new AssertionError("Incomplete preparation packet observation");
+        return pending.packets().stream()
+                .filter(net.minecraft.network.protocol.game.ClientboundSystemChatPacket.class::isInstance)
+                .map(net.minecraft.network.protocol.game.ClientboundSystemChatPacket.class::cast)
+                .filter(chat->!chat.overlay()).map(chat->chat.content().getString())
+                .filter(text->text.startsWith("Preparation: HP ")).toList();
+    }
     private record OutboundSnapshot(List<Object> packets,boolean truncated){}
     private static OutboundSnapshot outboundSnapshot(EmbeddedChannel channel){
         var packets=new ArrayList<Object>();var pending=channel.outboundMessages().iterator();

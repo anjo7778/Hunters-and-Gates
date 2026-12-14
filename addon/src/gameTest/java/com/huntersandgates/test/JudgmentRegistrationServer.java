@@ -2,6 +2,8 @@ package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.families.sans.ranged.RangedGasterController;
+import com.huntersandgates.families.sans.ranged.RangedManifestationController;
+import com.huntersandgates.families.sans.ranged.RangedManifestationRules;
 import com.huntersandgates.platform.extensions.FamilyConstructs;
 import com.huntersandgates.platform.extensions.FamilyExecution;
 import com.huntersandgates.platform.extensions.FamilyDamageObservations;
@@ -275,11 +277,82 @@ public final class JudgmentRegistrationServer {
             }else require(pref.gaster().equals(STUDY),"Saved Standard volley retained on restart");
             checkedOriginal=true;
         }
+        // Use the existing first encounter break, without lengthening it
+        // or clearing any cooldown, item, training state or resource.
+        if(combined&&rotation.size()==3&&target==null&&!manifestFinished){
+            require(age-lastHit<=600,"Manifestation must settle inside the original rest");
+            if(age-lastHit>=100)manifestDuringRest(p);
+            return false;
+        }
         if(rotation.size()%3==0&&target==null){
             if(!rotation.isEmpty()&&age-lastHit<=600)return false;
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0)return false;
         }
         return paidContact(p);
+    }
+    private static int manifestRequest,manifestEntry,manifestDismiss;
+    private static boolean manifestFinished;
+    private static RangedManifestationController manifestBody;
+    private static NativeCastCommits.Subscription manifestWatch;
+    private static final List<NativeCastCommits.Receipt> manifestCasts=new ArrayList<>();
+    private static final Map<String,Object> manifest=new LinkedHashMap<>();
+    private static void manifestDuringRest(ServerPlayer p){
+        int tick=p.server.getTickCount();
+        require(PowerProgression.earned(p,"sans")==PowerMastery.MASTER
+                &&body.controls!=null&&body.controls.status()==MonarchControlStatePacket.Status.READY
+                &&RangedPreferencesStore.read(p).preferences().orElseThrow().authority()==RangedPreferences.Authority.MANIFESTATION
+                &&p.getMainHandItem().isEmpty()&&p.getOffhandItem().isEmpty(),"Original Master unarmed control");
+        if(manifestRequest==0){
+            manifestRequest=tick;
+            report.put("manifestation",manifest);
+            manifest.put("request_tick",tick);
+            manifest.put("session",body.controls.session());
+            var root=PowerCatalog.get().abilities().get(RangedManifestationRules.ROOT);
+            require(HunterSkills.hasLearned(p,root.name())&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",root.id())
+                    &&RangedManifestationController.observe(p).isEmpty(),"Ready original learned Manifestation");
+            manifestWatch=NativeCastCommits.observe(p,80,r->{
+                require(r.ability()==root&&r.actorId().equals(p.getUUID())&&!r.borrowed()&&r.paidAmount()>0
+                        &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,"Original paid Manifestation");
+                manifestEntry=p.server.getTickCount();manifestCasts.add(r);
+                manifest.put("entry_tick",manifestEntry);manifest.put("event",r.eventId());manifest.put("paid",r.paidAmount());
+            }).orElseThrow();
+            groupKey(p,20,11,MonarchInputArbiter.Kind.TAP);
+            groupKey(p,20,11,MonarchInputArbiter.Kind.TAP);
+            return;
+        }
+        require(body.controls.session().equals(manifest.get("session"))&&tick-manifestRequest<60,"Bounded original input session "+manifest);
+        if(manifestCasts.isEmpty()){require(tick-manifestRequest<12,"Authority tap did not pay "+body.feedback);return;}
+        require(manifestCasts.size()==1,"No duplicate Manifestation payment");
+        if(manifestDismiss>0){
+            if(tick-manifestDismiss<5)return;
+            require(manifestBody.isRemoved()&&RangedManifestationController.observe(p).isEmpty()
+                    &&RangedManifestationController.observedIntensity(p).isEmpty(),"Dismissed source and bonus retired");
+            manifest.put("retired_tick",tick);manifestWatch.close();manifestFinished=true;return;
+        }
+        if(tick<=manifestEntry+1)return;
+        var live=RangedManifestationController.observe(p).orElseThrow();
+        require(live.active()&&live.entryPaid()==manifestCasts.getFirst().paidAmount()
+                &&RangedManifestationController.observedIntensity(p).orElseThrow()==RangedManifestationRules.Intensity.LOW,
+                "Master without Authority has only the paid low interval");
+        if(manifestBody==null){
+            manifestBody=(RangedManifestationController)p.serverLevel().getEntity(live.source());
+            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",RangedManifestationRules.ROOT);
+            require(manifestBody!=null&&cooldown>0&&live.continuingPayments()==0,"Single live Manifestation with cooldown");
+            manifest.put("source",live.source());manifest.put("cooldown",cooldown);
+        }
+        require(manifestBody==p.serverLevel().getEntity(live.source()),"Same original body");
+        if(live.continuingPayments()==0)return;
+        var debits=manifestBody.continuingDebits();
+        require(live.continuingPayments()==1&&debits.size()==1,"One continuation");
+        var debit=debits.getFirst();
+        require(debit.source().equals(live.source())&&debit.nativeTick()==manifestEntry+20
+                &&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana()
+                &&debit.paidMana()==live.continuingMana(),"Exact source and native upkeep debit");
+        manifest.put("maintenance_tick",debit.nativeTick());manifest.put("upkeep",debit.paidMana());
+        manifest.put("before",debit.beforeMana());manifest.put("after",debit.afterMana());
+        manifestDismiss=tick;manifest.put("dismiss_tick",tick);
+        groupKey(p,21,11,MonarchInputArbiter.Kind.TAP);
+        groupKey(p,21,11,MonarchInputArbiter.Kind.TAP);
     }
     private static void studyHit(ServerPlayer p,String root){
         int i=rotation.size();

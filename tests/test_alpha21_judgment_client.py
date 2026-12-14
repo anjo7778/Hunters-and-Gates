@@ -60,6 +60,17 @@ class ClientReceipts(unittest.TestCase):
         with self.assertRaises(ValueError):check(before=dict(prior,elite=record(original,one)))
         with self.assertRaises(ValueError):check(before=dict(prior,elite=record(original,stamp=owner)))
 
+    def test_manifestation_has_one_real_interval_and_exact_retirement(self):
+        row=dict(owner=fresh(),receipt=fresh())
+        proof=dict(source=fresh(),event=fresh(),session=fresh(),request_tick=10,entry_tick=11,
+                   maintenance_tick=31,dismiss_tick=31,retired_tick=36,paid=20,cooldown=13,upkeep=17,before=80,after=63)
+        association.verify_manifestation(dict(row,manifestation=proof))
+        for key,value in [("source",row["owner"]),("event",proof["session"]),("entry_tick",12),
+                          ("request_tick",12),("paid",True),("cooldown",0),("maintenance_tick",30),
+                          ("dismiss_tick",30),("retired_tick",35),("upkeep",16),("before",float("inf")),("after",-1)]:
+            with self.assertRaises(ValueError):
+                association.verify_manifestation(dict(row,manifestation={**proof,key:value}))
+
     def setUp(self):
         self.marker = dict(victim=fresh(), source="a"*40, native_development="beginner",
                            visual_variant="association", owner=fresh())

@@ -347,6 +347,21 @@ def study_contacts(row,phase,used):
     return [h["target"] for h in hits],hits[-1]["event"]
 
 
+def verify_manifestation(row):
+    proof=row["manifestation"]
+    ids=[row["owner"],row["receipt"],proof["event"],proof["session"],proof["source"]]
+    require(len(set(ids))==5 and all(uuid.UUID(v).int and str(uuid.UUID(v))==v for v in ids),
+            "Distinct original Manifestation identities")
+    require(all(type(proof[k]) is int and proof[k]>0 for k in
+                ("request_tick","entry_tick","maintenance_tick","dismiss_tick","retired_tick","paid","cooldown","upkeep"))
+            and 0<=proof["entry_tick"]-proof["request_tick"]<12
+            and proof["maintenance_tick"]==proof["entry_tick"]+20
+            and proof["maintenance_tick"]==proof["dismiss_tick"]
+            and proof["retired_tick"]==proof["dismiss_tick"]+5
+            and all(type(proof[k]) in (float,int) and math.isfinite(proof[k]) and proof[k]>=0 for k in ("before","after"))
+            and proof["before"]-proof["after"]==proof["upkeep"],"Paid Master Manifestation and retirement")
+
+
 def verify_rotation(dest,expected,run,phase="rotation"):
     previous,earned,count={"rotation":("practice","EXPERT",21),"pressure":("rotation","MASTER",37),
                            "synergy":("pressure","TRANSCENDENT",55)}[phase]
@@ -362,6 +377,7 @@ def verify_rotation(dest,expected,run,phase="rotation"):
             "same original player on new process")
     if phase=="synergy":
         require(row["manifestation_learned"] is True,"Master grants Manifestation")
+        verify_manifestation(row)
     victims=[first["victim"]]+[h["target"] for h in reopen["reopened_contacts"]+practice["practice"]]
     old_events=[first["outcome"],reopen["earned_milestone"]]+[h["event"] for h in practice["practice"]]
     prior=read(dest/"rotation.json")

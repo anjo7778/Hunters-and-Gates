@@ -88,6 +88,34 @@ class GateReadinessTest {
         return tag;
     }
 
+    @Test void publicPoolIsNotAReadyTeamOrAnEntryRight() {
+        var tag=publicGroup();
+        tag.putInt("publicMinimumHunters",2);
+        tag.putInt("availableIndependentHunters",400);
+        tag.putLong("partyPower",1510);
+        tag.putLong("targetPower",2100);
+        tag.putBoolean("publicPartyReady",false);
+        tag.putBoolean("publicPartySelected",false);
+        tag.putBoolean("matchmaking",false);
+        var original=tag.copy();
+        var result=GateReadiness.describe(tag,90,100,50,100,false,true).toString();
+        assertEquals(original,tag);
+        assertTrue(result.contains("No suitable team")&&result.contains("No helpers are reserved"));
+        assertFalse(result.contains("1510")||result.contains("2100"));
+        assertFalse(GateReadiness.describe(tag,90,100,50,100,false,false).toString().contains("suitable team"));
+        tag.putBoolean("matchmaking",true);
+        result=GateReadiness.describe(tag,90,100,50,100,false,true).toString();
+        assertTrue(result.contains("is searching")&&!result.contains("Check matchmaking"));
+        tag.putBoolean("matchmaking",false);
+        tag.putBoolean("publicPartyReady",true);
+        tag.putBoolean("publicPartySelected",true);
+        result=GateReadiness.describe(tag,90,100,50,100,false,true).toString();
+        assertTrue(result.contains("Review the roster")&&result.contains("unavailable"));
+        assertFalse(result.contains("No helpers")||result.contains("check passed"));
+        tag.putByte("publicPartySelected",(byte)2);
+        assertFalse(GateReadiness.describe(tag,90,100,50,100,false,true).toString().contains("Review the roster"));
+    }
+
     @Test void realStaffingGapDoesNotCreatePartyOrSoloAuthority() {
         var tag=publicGroup();
         var before=tag.copy();

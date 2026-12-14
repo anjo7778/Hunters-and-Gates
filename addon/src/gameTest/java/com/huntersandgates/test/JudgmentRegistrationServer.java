@@ -585,13 +585,18 @@ public final class JudgmentRegistrationServer {
     private record Search(net.minecraft.world.entity.Entity gate,long funds,int started,
                           net.minecraft.nbt.CompoundTag history,String feedback) {}
     private static Search waiting;
+    // Separate negative and positive scenarios. The original D-only
+    // reservation case stays intact and still requires an actual roster.
+    private static final boolean PAIR=Boolean.getBoolean("huntersgates.associationGatePair");
+    private static boolean searchingD(){return PAIR&&!report.containsKey("declined_gate");}
     private static void checkFinder(ServerPlayer p,net.minecraft.world.entity.Entity gate){
         var data=p.getPersistentData();
         var id=gate.getUUID();
         long wallet=PlayerGuildFunds.balance(p);
         require(finderEmpty(p)&&!GateEntryManager.isOccupied(gate),"Reading did not reserve a team");
         String response=GateEntryManager.startRemoteMatchmaking(p,id.toString());
-        report.put("finder_response",response);
+        report.put(searchingD()?"declined_response":"finder_response",response);
+        report.put(searchingD()?"first_gate":"reservation_gate",id);
         var view=GateNavigationService.snapshot(p);
         var target=view.target();
         require(data.hasUUID("hs_raid_finder_gate")&&id.equals(data.getUUID("hs_raid_finder_gate"))
@@ -617,7 +622,7 @@ public final class JudgmentRegistrationServer {
         var response=waiting.feedback();
         long wallet=waiting.funds();
         int elapsed=age-waiting.started();
-        report.put("finder_elapsed",elapsed);
+        report.put(searchingD()?"declined_elapsed":"finder_elapsed",elapsed);
         require(p.isAlive()&&gate.isAlive()&&p.serverLevel().getEntity(id)==gate&&p.hasLineOfSight(gate)
                 &&data.hasUUID("hs_raid_finder_gate")&&id.equals(data.getUUID("hs_raid_finder_gate"))
                 &&GateNavigationService.snapshot(p).status()==GateNavigation.Status.REGISTERED
@@ -627,12 +632,39 @@ public final class JudgmentRegistrationServer {
                 "Same visible unentered Gate, original wallet, history and registration while matching");
         if(elapsed%100==0||data.hasUUID("hs_gate_pending_gate")){
             var view=GateEntryManager.buildSnapshot(p,gate,"");
-            report.put("finder_poll_"+elapsed,Map.of("search",view.getBoolean("matchmaking"),
+            report.put((searchingD()?"declined_poll_":"finder_poll_")+elapsed,Map.of("search",view.getBoolean("matchmaking"),
                     "ready",view.getBoolean("publicPartyReady"),"selected",view.getBoolean("publicPartySelected"),
                     "helpers",view.getList("helpers",net.minecraft.nbt.Tag.TAG_COMPOUND).size(),
                     "available",view.getInt("availableIndependentHunters"),"minimum",view.getInt("publicMinimumHunters"),
                     "target_power",view.getLong("targetPower"),"team_power",view.getLong("partyPower"),
                     "hunter_power",view.getLong("hunterPower"),"world_tick",p.level().getGameTime()));
+        }
+        if(searchingD()){
+            require(!data.hasUUID("hs_gate_pending_gate")&&data.hasUUID("hs_gate_matchmaking_gate")
+                    &&id.equals(data.getUUID("hs_gate_matchmaking_gate"))&&data.getBoolean("hs_gate_matchmaking_remote"),
+                    "Native search must stay pending for this underpowered team");
+            if(elapsed<200)return false;
+            var pendingView=GateEntryManager.buildSnapshot(p,gate,"");
+            require(pendingView.getInt("gateRank")==2&&pendingView.getLong("targetPower")==2100
+                    &&pendingView.getLong("partyPower")>0&&pendingView.getLong("partyPower")<1596
+                    &&pendingView.getBoolean("matchmaking")&&!pendingView.getBoolean("publicPartyReady")
+                    &&!pendingView.getBoolean("publicPartySelected"),"Two real cycles without a ready party");
+            report.put("declined_cancel",GateEntryManager.cancelRaidFinder(p));
+            require(finderEmpty(p)&&PlayerGuildFunds.balance(p)==wallet,"Withdraw the search without a charge");
+            report.put("declined_gate",id);
+            var level=p.serverLevel();
+            var next=net.solocraft.init.SololevelingModEntities.DATAPACK_GATE.get().create(level);
+            require(next!=null,"Native E dungeon factory");
+            next.setPos(gate.position());
+            waiting=null;
+            gate.discard();
+            net.solocraft.dungeon.DatapackDungeonGateHandler.initializeSpawn(next,net.minecraft.world.entity.MobSpawnType.COMMAND);
+            require(net.solocraft.dungeon.DatapackDungeonGateHandler.bind(next,
+                    net.minecraft.resources.ResourceLocation.parse("slrdungeons:goblin_ruins"),
+                    net.solocraft.dungeon.ProceduralDungeonRank.E)&&level.addFreshEntity(next)
+                    &&!next.getUUID().equals(id)&&p.hasLineOfSight(next),"Distinct original E-rank Goblin Ruins");
+            checkFinder(p,next);
+            return waiting==null;
         }
         if(!data.hasUUID("hs_gate_pending_gate")){
             require(data.hasUUID("hs_gate_matchmaking_gate")&&id.equals(data.getUUID("hs_gate_matchmaking_gate"))
@@ -703,6 +735,8 @@ public final class JudgmentRegistrationServer {
                     &&!p.getPersistentData().hasUUID("hs_active_gate")
                     &&com.huntersandgates.society.SocietyServices.state(p.server).civic().registration(p.getUUID()).raids()==0,
                     "Reading readiness leaves payment, clock, raid and mastery alone");
+            if(PAIR)require(body.feedback.stream().anyMatch(line->line.contains("No suitable team")),
+                    "A listed pool alone is not a ready team");
             checkFinder(p,gate);
             require(mana==HunterMana.current(p)&&casts.size()==1
                     &&remain==AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")

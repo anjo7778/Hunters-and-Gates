@@ -78,12 +78,24 @@ public final class GateReadiness {
         int available=snapshot.getInt("availableIndependentHunters");
         if (required<1 || available<0) return;
         lines.add("The Gate lists "+available+" independent Hunters available now and requires "+required+" helpers.");
+        // Native availability counts the pool, not the strength of the
+        // offered team. Do not expose its private roster or target rating.
+        if (flag(snapshot,"publicPartySelected") && snapshot.getBoolean("publicPartySelected")) {
+            lines.add("A team is reserved. Review the roster and entry conditions at the Gate.");
+            return;
+        }
+        if (flag(snapshot,"matchmaking") && snapshot.getBoolean("matchmaking")) {
+            lines.add("Raid Finder is searching. You can check progress or cancel on the Tablet.");
+            return;
+        }
         if (available<required) {
             int shortfall=required-available;
             lines.add("The public party needs "+shortfall+" more "+(shortfall==1?"helper":"helpers")
                     +". Check again later or form a player party at the Gate.");
         } else {
-            lines.add("Check matchmaking at the Gate. No helpers are reserved by this assessment.");
+            if (flag(snapshot,"publicPartyReady") && !snapshot.getBoolean("publicPartyReady"))
+                lines.add("No suitable team is ready yet. Try a lower Gate or form a player party. No helpers are reserved by this assessment.");
+            else lines.add("Check matchmaking at the Gate. No helpers are reserved by this assessment.");
         }
     }
 

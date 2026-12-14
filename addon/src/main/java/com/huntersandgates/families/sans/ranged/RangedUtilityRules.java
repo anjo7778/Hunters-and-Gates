@@ -18,6 +18,20 @@ public final class RangedUtilityRules {
     private static final Set<String> RELEASE=Set.of("root","stasis","tether","soul_lock","pull","metal_pull","lift",
             "blue_soul","soul_slam","gravity_reverse","confuse","interrupt");
     private RangedUtilityRules(){}
+
+    record Impact(int tick,long order,double actual,double submitted){}
+    // Input order reflects distance. Use the original paid callback order
+    // within this Eye, and never read a body outside the current visible set.
+    static <T> Impact lastVisible(java.util.IdentityHashMap<T,Impact> hits,java.util.List<T> visible,int now){
+        Impact latest=null;
+        for(T body:visible){
+            var hit=hits.get(body);
+            if(hit==null)continue;
+            int age=now-hit.tick();
+            if(age>=0&&age<=EYE_TICKS&&(latest==null||hit.order()>latest.order()))latest=hit;
+        }
+        return latest;
+    }
     public static Optional<Mode> mode(String root){return EYE.equals(root)?Optional.of(Mode.EYE):BREAK_FREE.equals(root)?Optional.of(Mode.BREAK_FREE):Optional.empty();}
     public static boolean supportedControl(String mode){return mode!=null&&RELEASE.contains(mode);}
     /** Conservative full native source pressure, not an invented hidden stat.

@@ -6,6 +6,7 @@ import com.huntersandgates.platform.extensions.*;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import java.util.*;
+import com.huntersandgates.families.sans.ranged.RangedUtilityRules.Impact;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,7 +28,7 @@ public final class RangedUtilityController extends LeasedFamilyController implem
     private int paidAt=-1,samples,lastSlot=-1,visible;private boolean tracked,released,threatKnown,threat;
     private double karma;private String impact="unobserved";
     private final IdentityHashMap<LivingEntity,Impact> impacts=new IdentityHashMap<>();
-    private record Impact(int tick,double actual,double submitted){}
+    private long impactOrder;
     public record Observation(UUID source,String mode,int nativePaidTick,int manaPaid,int samples,int visibleTargets,
             boolean threatKnown,boolean imminentThreat,double observedKarma,String observedImpact,boolean released,boolean active){}
     public RangedUtilityController(EntityType<? extends RangedUtilityController> type,Level level){super(type,level);}
@@ -109,7 +110,7 @@ public final class RangedUtilityController extends LeasedFamilyController implem
         if(!Double.isFinite(actual)||actual<=0||!Double.isFinite(submitted)||submitted<=0)return;
         source.impacts.entrySet().removeIf(e->!source.visible(e.getKey())||owner.server.getTickCount()-e.getValue().tick()>RangedUtilityRules.EYE_TICKS);
         if(!source.impacts.containsKey(outcome.originalTarget())&&source.impacts.size()>=RangedUtilityRules.VISIBLE_LIMIT)return;
-        source.impacts.put(outcome.originalTarget(),new Impact(owner.server.getTickCount(),actual,submitted));
+        source.impacts.put(outcome.originalTarget(),new Impact(owner.server.getTickCount(),++source.impactOrder,actual,submitted));
     }
     private void sample(){
         if(!active()||plan.utility().mode()!=RangedUtilityRules.Mode.EYE||EYES.get(plan.owner())!=this)return;
@@ -125,14 +126,16 @@ public final class RangedUtilityController extends LeasedFamilyController implem
                 .filter(this::visible).sorted(Comparator.comparingDouble(owner::distanceToSqr)).limit(RangedUtilityRules.VISIBLE_LIMIT).toList();
         visible=bodies.size();for(var body:bodies){
             karma+=RangedKarma.observe(owner,body).map(RangedKarma.Observation::marks).orElse(0.0);
-            var recent=impacts.get(body);if(recent!=null&&owner.server.getTickCount()-recent.tick()<=RangedUtilityRules.EYE_TICKS)
-                impact=String.format(Locale.ROOT,"%.1f / %.1f",recent.actual(),recent.submitted());
         }
+        int now=owner.server.getTickCount();
+        var recent=RangedUtilityRules.lastVisible(impacts,bodies,now);
+        if(recent!=null)impact=String.format(Locale.ROOT,"%.1f / %.1f (%dt ago)",
+                recent.actual(),recent.submitted(),now-recent.tick());
         var incoming=RangedThreatObservation.capture(owner).snapshot().orElse(null);
         if(incoming!=null){threatKnown=true;threat=incoming.currentlyThreatened();}
         owner.displayClientMessage(Component.literal(String.format(Locale.ROOT,
-                "Awakened Eye: %d visible hostiles; observed Karma %.1f; last paid impact %s; %s.",visible,karma,impact,
-                !threatKnown?"threat reading unavailable":threat?"incoming observed threat":"no immediate threat observed")),true);
+                "Eye · %d seen · Karma %.1f · last paid hit %s · %s",visible,karma,impact,
+                !threatKnown?"threat unknown":threat?"incoming threat":"no threat seen")),true);
     }
     @Override protected void serverTick(FamilyExecution original,int age){
         if(!active()||plan.utility().mode()==RangedUtilityRules.Mode.BREAK_FREE){discard();return;}sample();

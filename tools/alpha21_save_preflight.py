@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import struct
 import uuid
 from pathlib import Path
@@ -15,7 +16,7 @@ import sys
 import zlib
 
 import world_backup as backup
-from verify_native_parking_commission import checksum, identity, parse_json, read_nbt, tag
+from verify_native_parking_commission import checksum, decode_nbt, identity, parse_json, read_nbt, tag
 
 PROFILE = "alpha1-awakening-v1"
 UNMARKED = "legacy-unmarked"  # Operator assertion only. Absence proves no provenance.
@@ -255,7 +256,83 @@ def inspect_claims(root, reference):
             "matched_claims": len(expected), "native_reopen_verified": False}
 
 
-def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False, vessel_claims=False):
+def region_payload(encoded, kind, limit):
+    if kind == 3:
+        require(0 < len(encoded) <= limit, "Invalid uncompressed region payload size")
+        return encoded
+    require(kind in (1, 2), "Unsupported region compression or external payload")
+    inflater = zlib.decompressobj(31 if kind == 1 else 15)
+    raw = inflater.decompress(encoded, limit + 1)
+    require(0 < len(raw) <= limit and inflater.eof and not inflater.unconsumed_tail
+            and not inflater.unused_data, "Oversized, truncated or concatenated region payload")
+    return raw
+
+
+def inspect_regions(root, reference):
+    files = reference["files"]
+    names = sorted(n for n in files if n.lower().endswith((".mca", ".mcc", ".mcr")))
+    require(0 < len(names) <= 1024 and sum(files[n]["size"] for n in names) <= 512*MIB,
+            "Missing or oversized region cohort")
+    counts = dict(region=0, entities=0, poi=0)
+    empty_sidecars = []
+    expanded = 0
+    for name in names:
+        path = root / name
+        role = path.parent.name
+        match = re.fullmatch(r"r\.(-?[0-9]{1,7})\.(-?[0-9]{1,7})\.mca", path.name)
+        require(role in counts and match, "Unknown region file or external storage")
+        rx, rz = map(int, match.groups())
+        require(path.name == f"r.{rx}.{rz}.mca", "Ambiguous region coordinates")
+        size = files[name]["size"]
+        # Native 1.21.1 can leave a never-populated auxiliary file at
+        # zero bytes. Keep it in the manifest and flag it for independent
+        # review. It cannot establish the absence of lost entities or POIs.
+        if size == 0 and role in ("entities", "poi"):
+            empty_sidecars.append(name)
+            continue
+        require(size >= 8192 and size % 4096 == 0, "Incomplete region header or sector")
+        with path.open("rb") as stream:
+            index = stream.read(4096)
+            require(len(index) == 4096, "Truncated region index")
+            occupied = {0, 1}
+            for slot, (entry,) in enumerate(struct.iter_unpack(">I", index)):
+                if not entry:
+                    continue
+                offset, length = entry >> 8, entry & 255
+                sectors = range(offset, offset+length)
+                require(length and offset+length <= size//4096 and occupied.isdisjoint(sectors),
+                        "Outside or overlapping region allocation")
+                occupied.update(sectors)
+                stream.seek(offset*4096)
+                header = stream.read(5)
+                require(len(header) == 5, "Missing region chunk")
+                used, kind = struct.unpack(">IB", header)
+                require(1 < used <= length*4096-4, "Chunk escapes sector allocation")
+                encoded = stream.read(used-1)
+                require(len(encoded) == used-1, "Truncated region chunk")
+                limit = min(8*MIB, 1024*MIB-expanded)
+                require(limit > 0 and sum(counts.values()) < 65536, "Region inspection budget exceeded")
+                raw = region_payload(encoded, kind, limit)
+                expanded += len(raw)
+                data = decode_nbt(raw, limit)
+                require(tag(data, "DataVersion", 3) == VERSION, "Unknown chunk data version")
+                coords = [32*rx + slot%32, 32*rz + slot//32]
+                if role == "region":
+                    require([tag(data, "xPos", 3), tag(data, "zPos", 3)] == coords,
+                            "Terrain chunk stored in wrong slot")
+                elif role == "entities":
+                    require(list(tag(data, "Position", 11)) == coords, "Entity chunk stored in wrong slot")
+                    tag(data, "Entities", 9)
+                else:
+                    tag(data, "Sections", 10)
+                counts[role] += 1
+    require(counts["region"] > 0, "No terrain chunks in region inspection")
+    return dict(files=len(names), chunks=counts, expanded_bytes=expanded,
+                empty_sidecars=empty_sidecars, needs_sidecar_review=bool(empty_sidecars))
+
+
+def check(source, archive, rollback, source_profile, manifest_sha256, *, player_checkpoints=False,
+          vessel_claims=False, region_checkpoints=False):
     roots = [directory(path) for path in (source, archive, rollback)]
     source, archive, rollback = roots
     for i, root in enumerate(roots):
@@ -274,6 +351,8 @@ def check(source, archive, rollback, source_profile, manifest_sha256, *, player_
             for name in reference["files"]:
                 independent_file(root / name)
         observed = headers(archive / "world", reference, source_profile)
+        if region_checkpoints:
+            observed["region_checkpoints"] = inspect_regions(archive / "world", reference)
         if player_checkpoints or vessel_claims:
             observed["player_checkpoints"] = inspect_players(archive / "world", reference)
         if vessel_claims:
@@ -300,6 +379,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ("source", "archive", "rollback", "source_profile", "manifest_sha256"):
         parser.add_argument(name)
+    parser.add_argument("--region-checkpoints", action="store_true",
+                        help="Check bounded original region allocations, compression and native chunk headers")
     parser.add_argument("--player-checkpoints", action="store_true",
                         help="Also inspect bounded native pre-adoption profiles, previous saves and paired owner data")
     parser.add_argument("--vessel-claims", action="store_true",

@@ -269,6 +269,11 @@ def read_nbt(path, limit=128 * 1024 * 1024, exact_types=False):
     """Bounded, read-only NBT decoder for original retained save payloads."""
     with gzip.open(regular(path), "rb") as stream:
         raw = stream.read(limit+1)
+    return decode_nbt(raw, limit, exact_types)
+
+
+def decode_nbt(raw, limit, exact_types=False):
+    """Use the same bounded decoder for already inflated region payloads."""
     require(0 < len(raw) <= limit, "Unbounded original NBT evidence")
     stream = io.BytesIO(raw)
     budget = [1_000_000]

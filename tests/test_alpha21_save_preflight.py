@@ -10,6 +10,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 import uuid
+import zlib
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,6 +131,70 @@ class Preservation(unittest.TestCase):
         (self.source / (PLAYER + "_old")).write_bytes(nbt(player_fields(xp=0)))
         data = number("DataVersion", 3955) + field(1, "initialized", b"\1") + compound("Player", embedded)
         (self.source / "level.dat").write_bytes(nbt(compound("Data", data)))
+
+    def region(self, fields, *, slot=0, kind=2, record=None):
+        raw = compound("", number("DataVersion",3955)+fields)
+        payload = record if record is not None else {1:gzip.compress(raw),2:zlib.compress(raw),3:raw}.get(kind,raw)
+        image = bytearray(12288)
+        struct.pack_into(">I",image,slot*4,513)
+        struct.pack_into(">IB",image,8192,len(payload)+1,kind)
+        image[8197:8197+len(payload)] = payload
+        return image
+
+    def test_real_region_layout_including_negative_slots(self):
+        (self.source/"dimensions/a/b/region/r.0.0.mca").write_bytes(self.region(number("xPos",0)+number("zPos",0)))
+        for role,fields,kind in [
+                ("region",number("xPos",-1)+number("zPos",-32),1),
+                ("entities",field(11,"Position",struct.pack(">iii",2,-1,-32))+field(9,"Entities",bytes(5)),2),
+                ("poi",compound("Sections",b""),3)]:
+            (self.source/role).mkdir(exist_ok=True)
+            (self.source/role/"r.-1.-1.mca").write_bytes(self.region(fields,slot=31,kind=kind))
+        self.rehearse()
+        result=self.cli("--region-checkpoints")
+        self.assertEqual(0,result.returncode,result.stderr)
+        row=json.loads(result.stdout)
+        self.assertEqual(row["region_checkpoints"]["chunks"],dict(region=2,entities=1,poi=1))
+        self.assertFalse(row["migration_authorized"])
+        self.assertFalse(row["native_compatibility_verified"])
+
+    def test_empty_auxiliary_native_files_are_flagged_and_never_approve_an_upgrade(self):
+        (self.source/"dimensions/a/b/region/r.0.0.mca").write_bytes(self.region(number("xPos",0)+number("zPos",0)))
+        for role in ("entities","poi"):
+            (self.source/role).mkdir(exist_ok=True)
+            (self.source/role/"r.0.0.mca").touch()
+        self.rehearse()
+        result=self.cli("--region-checkpoints")
+        self.assertEqual(0,result.returncode,result.stderr)
+        row=json.loads(result.stdout)
+        self.assertFalse(row["migration_authorized"])
+        self.assertFalse(row["native_compatibility_verified"])
+        audit=row["region_checkpoints"]
+        self.assertTrue(audit["needs_sidecar_review"])
+        self.assertEqual(audit["empty_sidecars"],["entities/r.0.0.mca","poi/r.0.0.mca"])
+        self.assertEqual(audit["chunks"],dict(region=1,entities=0,poi=0))
+
+    def test_bad_region_cannot_pass_despite_equal_backup_bytes(self):
+        self.rehearse()
+        self.assertEqual(1,self.cli("--region-checkpoints").returncode)
+
+    def test_invalid_region_records(self):
+        fields=number("xPos",0)+number("zPos",0)
+        good=self.region(fields)
+        def corrupt(i,n):
+            image=good.copy()
+            struct.pack_into(">I",image,i,n)
+            return image
+        for bad in [b'',good[:-1],corrupt(4,513),corrupt(0,257),corrupt(0,512),corrupt(0,769),
+                    corrupt(8192,4093),self.region(fields,slot=1),self.region(fields,kind=130),
+                    self.region(fields,record=zlib.compress(b"x")*2),
+                    self.region(fields,record=zlib.compress(compound("",number("DataVersion",3956)+fields))),
+                    self.region(fields,record=zlib.compress(compound("",number("DataVersion",3955)+fields)+b"x"))]:
+            name="dimensions/a/b/region/r.0.0.mca"
+            (self.source/name).write_bytes(bad)
+            with self.assertRaises(ValueError):
+                preflight.inspect_regions(self.source,dict(files={name:dict(size=len(bad))}))
+        for encoded in [zlib.compress(bytes(1025)),zlib.compress(b"hello")[:-1],zlib.compress(b"hi")*2]:
+            with self.assertRaises(ValueError):preflight.region_payload(encoded,2,1024)
 
     def test_paired_player_rehearsal_remains_offline(self):
         self.strict_fixture(player_fields())

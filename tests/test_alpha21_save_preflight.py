@@ -55,7 +55,22 @@ def marker(profile=PROFILE, schema=number("schema", 1), extra=b""):
     return saved(schema + field(8, "profile", text(profile)) + extra)
 
 
-def policy(schema=1, additional=b"", ledger=5, settings=1, holders=()):
+def authority_body(schema, identities=None):
+    names = identities if identities is not None else (
+        "shadow", "destruction", "judgment", "frost", "evolution", "plague", "iron_body", "creation", "void")
+    flags = ("fragments", "trading", "partial", "complete")
+    access = b"".join(field(8, "monarch", text(name))
+                      + b"".join(field(1, key, b"\1") for key in flags) + b"\0" for name in names)
+    settings = (b"".join(field(1, "npc_" + key, bytes([key != "complete"])) for key in flags)
+                + number("discovery_per_million", 100)
+                + field(9, "npc_access", struct.pack(">Bi", 10, len(names)) + access))
+    lists = ("discoveries", "fragments", "transactions", "attempts", "progress",
+             "last_judgments", "judgment_completions", "judgment_ascensions", "monarch_journeys")
+    return compound("settings", settings) + b"".join(
+        field(9, key, struct.pack(">Bi", 0, 0)) for key in lists[:schema + 4])
+
+
+def policy(schema=1, additional=b"", ledger=5, settings=1, holders=(), body=None):
     options = {"schema": settings, "families": {}, "player_pools": {},
                "npc_pools": {}, "npc_mastery": {}, "player_start": {}}
     return saved(number("schema", schema) + field(4, "revision", struct.pack(">q", 2))
@@ -63,7 +78,9 @@ def policy(schema=1, additional=b"", ledger=5, settings=1, holders=()):
                  + field(8, "policy_json", text(json.dumps(options)))
                  + field(9, "holdings", struct.pack(">Bi", 10, len(holders))
                          + b"".join(row+b"\0" for row in holders))
-                 + compound("authority_v1", number("schema", ledger) + field(4, "revision", struct.pack(">q", 1)))
+                 + (b"" if ledger is None else compound(
+                     "authority_v1", number("schema", ledger) + field(4, "revision", struct.pack(">q", 1))
+                     + (authority_body(ledger) if body is None else body)))
                  + additional)
 
 
@@ -419,6 +436,44 @@ class Preservation(unittest.TestCase):
         player.write_bytes(nbt(player_fields(extra_attachments=compound("foreign:judgment_initial", b""))))
         owner, _ = preflight.player_record(preflight.read_nbt(player))
         self.assertEqual(ACTOR, owner)
+
+    def read_authority(self, **kwargs):
+        (self.source / POLICY).write_bytes(policy(**kwargs))
+        return preflight.policy_header(preflight.checkpoint(self.source, POLICY, 16 * preflight.MIB))
+
+    def test_authority_envelope_tracks_native_versions_and_absence(self):
+        for schema in (None, 1, 2, 3, 4, 5):
+            with self.subTest(schema=schema):
+                self.assertEqual(schema, self.read_authority(ledger=schema)["authority_schema"])
+
+    def test_authority_missing_or_unexpected_lists_denied(self):
+        for schema in range(1, 6):
+            for body in (b"", authority_body(schema - 1), authority_body(schema) + number("future", 1)):
+                with self.subTest(schema=schema, size=len(body)), self.assertRaises(ValueError):
+                    self.read_authority(ledger=schema, body=body)
+
+    def test_authority_list_types_and_fragment_limit(self):
+        empty = field(9, "fragments", struct.pack(">Bi", 0, 0))
+        for bad in (number("fragments", 0), field(9, "fragments", struct.pack(">Bib", 1, 1, 0)),
+                    field(9, "fragments", struct.pack(">Bi", 10, 4097) + bytes(4097))):
+            with self.subTest(size=len(bad)), self.assertRaises(ValueError):
+                self.read_authority(body=authority_body(5).replace(empty, bad))
+
+    def test_authority_settings_obey_native_bounds_and_identities(self):
+        original = authority_body(5)
+        for bad in (original.replace(text("void"), text("shadow")),
+                    authority_body(5, ["void"]),
+                    original.replace(number("discovery_per_million", 100), number("discovery_per_million", 1000001)),
+                    original.replace(field(1, "partial", b"\1"), field(1, "partial", b"\2")),
+                    original.replace(field(1, "npc_complete", b"\0"), number("npc_complete", 0))):
+            with self.subTest(size=len(bad)), self.assertRaises(ValueError):
+                self.read_authority(body=bad)
+
+    def test_truncated_authority_in_rollback_generation_denied(self):
+        (self.source / (POLICY + "_old")).write_bytes(policy(body=b""))
+        self.rehearse()
+        with self.assertRaisesRegex(ValueError, "Authority"):
+            self.check()
 
     def test_unadopted_power_header_rejects_judgment_candidate(self):
         path = self.source / (POLICY + "_old")

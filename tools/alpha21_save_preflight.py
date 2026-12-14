@@ -69,6 +69,30 @@ def checkpoint(root, name, limit):
     return tag(nbt, "data", 10)
 
 
+def authority_envelope(ledger, schema):
+    # Header checks only. AuthorityLedgerCodec and AuthorityLedger still own
+    # decoding individual records and validating their relationships.
+    limits = {"discoveries": 16384, "fragments": 4096, "transactions": 16384,
+              "attempts": 8192, "progress": 8192}
+    later = ("last_judgments", "judgment_completions", "judgment_ascensions", "monarch_journeys")
+    limits.update(dict.fromkeys(later[:schema - 1], 8192))
+    require(set(ledger) == {"schema", "revision", "settings", *limits}, "Incomplete or unknown Authority fields")
+    for name, maximum in limits.items():
+        rows = tag(ledger, name, 9)
+        require(len(rows) <= maximum and all(row.kind == 10 for row in rows), "Invalid Authority list")
+    settings = tag(ledger, "settings", 10)
+    flags = {"fragments", "trading", "partial", "complete"}
+    global_flags = {"npc_" + name for name in flags}
+    require(set(settings) == {"discovery_per_million", "npc_access", *global_flags}
+            and 0 <= tag(settings, "discovery_per_million", 3) <= 1000000
+            and all(tag(settings, name, 1) in (0, 1) for name in global_flags), "Invalid Authority settings")
+    identities = {"shadow", "destruction", "judgment", "frost", "evolution", "plague", "iron_body", "creation", "void"}
+    access = tag(settings, "npc_access", 9)
+    require(len(access) == len(identities) and all(row.kind == 10 and set(row.value) == {"monarch", *flags}
+            and all(tag(row.value, name, 1) in (0, 1) for name in flags) for row in access)
+            and {tag(row.value, "monarch", 8) for row in access} == identities, "Invalid Authority access")
+
+
 def policy_header(saved):
     # Scope v1 to schema-1 pre-adoption saves. SharedProgressionAdoption and
     # RangedKitAdoption remain separate, uninvoked native decisions.
@@ -102,6 +126,7 @@ def policy_header(saved):
         authority = tag(ledger, "schema", 3)
         require(1 <= authority <= 5 and 0 <= tag(ledger, "revision", 4) <= revision,
                 "Unsupported Authority checkpoint")
+        authority_envelope(ledger, authority)
     return {"schema": 1, "revision": revision, "settings_schema": settings["schema"],
             "holding_count": len(holdings), "authority_schema": authority}
 

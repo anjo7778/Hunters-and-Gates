@@ -211,7 +211,16 @@ public final class NativeGeographicGradeProof {
             var actual=nativeSites.influencing(target.x(),target.z());
             require(actual!=null&&actual.level()==target.grade(),"Observed native grade changed across construction/reopen");
             Phase phase;
-            if(previous==null){synchronized(this){phase=phases.get(target.chunk().toLong());}require(phase!=null,"Selected native chunk never reached the original shaping call: "+target.chunk());}
+            Capture physical=null;
+            if(previous==null){
+                synchronized(this){
+                    phase=phases.get(target.chunk().toLong());
+                    physical=captures.get(target.chunk().toLong());
+                }
+                require(phase!=null&&physical!=null,"Selected native chunk lacks the original shaping call and independent physical capture: "+target.chunk());
+                require(physical.before().physicalTop().length==256&&physical.after().physicalTop().length==256,
+                        "Incomplete independent physical column capture: "+target.chunk());
+            }
             else{
                 var old=oldCheck(previous).getAsJsonArray("chunks").asList().stream().map(e->e.getAsJsonObject()).filter(r->r.getAsJsonArray("chunk").get(0).getAsInt()==target.x()&&r.getAsJsonArray("chunk").get(1).getAsInt()==target.z()).findFirst().orElseThrow();
                 int[] before=new com.google.gson.Gson().fromJson(old.get("before"),int[].class),shaped=new com.google.gson.Gson().fromJson(old.get("shaped"),int[].class);phase=new Phase(target,before,shaped);
@@ -219,8 +228,19 @@ public final class NativeGeographicGradeProof {
             require(phase.before().length==256&&phase.shaped().length==256,"Incomplete original native shaping columns");
             for(int i=0;i<256;i++){
                 int before=phase.before()[i],after=phase.shaped()[i];
-                require(before>=level.getMinBuildHeight()&&before<level.getMaxBuildHeight()&&after>=Math.min(before,target.grade())&&after<=Math.max(before,target.grade()),"Native shaping escaped the original raw-to-grade cut/fill envelope: target="+target+" column="+i
-                        +" world="+(target.x()*16+i%16)+","+(target.z()*16+i/16)+" before="+before+" after="+after+" grade="+target.grade());
+                String location=" target="+target+" column="+i+" world="+(target.x()*16+i%16)+","+(target.z()*16+i/16);
+                String evidence=" before="+before+" after="+after+" grade="+target.grade();
+                if(physical!=null){
+                    int rawPhysical=physical.before().physicalTop()[i],shapedPhysical=physical.after().physicalTop()[i];
+                    evidence+=" physical_before="+rawPhysical+" physical_after="+shapedPhysical
+                            +" before_status="+physical.before().status()+" after_status="+physical.after().status();
+                    // The original generator itself consumes the native heightmap. A mismatch is
+                    // a native integration defect, not permission to substitute scanned heights.
+                    require(rawPhysical==before&&shapedPhysical==after,
+                            "Native shaping heightmap disagrees with the independent physical column:"+location+evidence);
+                }
+                require(before>=level.getMinBuildHeight()&&before<level.getMaxBuildHeight()&&after>=Math.min(before,target.grade())&&after<=Math.max(before,target.grade()),
+                        "Native shaping escaped the original raw-to-grade cut/fill envelope:"+location+evidence);
                 if(target.zone().equals("core"))require(after==target.grade(),"Original core failed to reach its actual native grade");
                 if(before!=after)changed++;
                 if(target.zone().equals("apron")&&after!=before&&after!=target.grade())transition++;

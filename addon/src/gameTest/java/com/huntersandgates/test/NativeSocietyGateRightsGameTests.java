@@ -664,7 +664,10 @@ public final class NativeSocietyGateRightsGameTests {
         withReadyFixture(helper, f -> {
             var player = f.player(true).player;
             var level = player.serverLevel();
+            // The shared gate factory moves all players beside its new Gate.
+            // Complete both factory calls before positioning the observer once.
             Entity near = f.gate();
+            Entity farther = f.gate();
             var site = f.fixtureOrigin.atY(level.getMaxBuildHeight() - 20);
             player.setPos(site.getX() + .5, site.getY(), site.getZ() + .5);
             near.setPos(player.getX() + 6, player.getY(), player.getZ());
@@ -692,11 +695,15 @@ public final class NativeSocietyGateRightsGameTests {
                             "An opaque wall must hide both the direct and portable reading, advanced=" + advanced
                                     + ", directed=" + directed + ", portable=" + portable);
                 }
-                Entity farther = f.gate();
+                helper.assertTrue(player.distanceToSqr(farther) > 16 * 16,
+                        "The second Gate was outside scanner range during the wall test");
                 farther.setPos(player.getX(), player.getY(), player.getZ() + 10);
                 int other = DungeonExpansionCompatibility.gateRank(farther);
                 helper.assertTrue(other >= 1 && other <= 9 && player.hasLineOfSight(farther)
-                        && com.huntersandgates.society.gate.GateAccessService.nearestGate(player) == near, "Second Gate is farther away but visible");
+                        && !player.hasLineOfSight(near) && player.distanceToSqr(near) == 36
+                        && player.distanceToSqr(farther) == 100
+                        && com.huntersandgates.society.gate.GateAccessService.nearestGate(player) == near,
+                        "Second Gate is farther away but visible, original target is still occluded");
                 for (boolean advanced : new boolean[]{false, true}) {
                     helper.assertTrue(com.huntersandgates.immersion.GateScannerService.read(player, advanced).equals(
                             com.huntersandgates.immersion.GateScannerReading.format(other, advanced)),

@@ -274,6 +274,59 @@ class Preservation(unittest.TestCase):
         self.rehearse()
         self.assertIn("path and record disagree", self.cli("--player-checkpoints").stderr)
 
+    @staticmethod
+    def holder(key="PLAYER:"+ACTOR, families=("sans",), extra=b""):
+        return (field(8,"holder",text(key)) + extra
+                + field(9,"families",struct.pack(">Bi",8,len(families))+b"".join(map(text,families))))
+
+    def test_duplicate_power_holder_blocks_equal_backup(self):
+        entry = self.holder()
+        (self.source / POLICY).write_bytes(policy(holders=(entry,entry)))
+        self.rehearse()
+        with self.assertRaisesRegex(ValueError,"Duplicate power holder"):
+            self.check()
+
+    def test_old_checkpoint_cannot_conceal_duplicate_power(self):
+        (self.source / POLICY).write_bytes(policy(holders=(self.holder(),)))
+        (self.source / (POLICY+"_old")).write_bytes(policy(holders=(self.holder(families=("sans","sans")),)))
+        self.rehearse()
+        with self.assertRaisesRegex(ValueError,"Duplicate saved family"):
+            self.check()
+
+    def test_typed_conflicts_are_preserved_without_merging_native_and_player_keys(self):
+        rows = (self.holder(extra=field(8,"foreign",text("preserve"))),
+                self.holder("NATIVE_HUNTER:"+ACTOR, ("sans","legacy_0")),
+                self.holder("ENTITY_HUNTER:"+ACTOR, ("a"*80,)))
+        raw = policy(holders=rows)
+        (self.source / POLICY).write_bytes(raw)
+        (self.source / (POLICY+"_old")).write_bytes(policy(holders=rows[:1]))
+        self.rehearse()
+        report = self.check()
+        self.assertEqual(3,report["power_header"]["holding_count"])
+        self.assertEqual(4,report["power_header"]["family_claims"])
+        self.assertFalse(report["migration_authorized"])
+        for root in (self.source,self.restored,self.archive/"world"):
+            self.assertEqual(raw,(root/POLICY).read_bytes())
+
+    def test_holder_and_family_shape_match_native_limits(self):
+        path = self.source / POLICY
+        def inspect(entry):
+            path.write_bytes(policy(holders=(entry,)))
+            return preflight.headers(self.source,backup.describe(self.source,source=True),PROFILE)
+        for bad in ("", "HUNTER:"+ACTOR, "PLAYER:"+ACTOR.upper(), "PLAYER:"+str(uuid.UUID(int=0)),
+                    "NATIVE_HUNTER:"+ACTOR+":extra", "player:"+ACTOR):
+            with self.subTest(key=bad), self.assertRaises(ValueError):
+                inspect(self.holder(bad))
+        names=tuple("skill_"+str(i) for i in range(257))
+        self.assertEqual(256,inspect(self.holder(families=names[:256]))["power_header"]["family_claims"])
+        for families in (names, (), ("a"*81,), ("0name",), ("a:b",), ("UPPER",), ("a\n",), ("sans","sans")):
+            with self.subTest(count=len(families)), self.assertRaises(ValueError):
+                inspect(self.holder(families=families))
+        for malformed in (number("holder",0),field(8,"holder",text("PLAYER:"+ACTOR)),
+                          field(8,"holder",text("PLAYER:"+ACTOR))+field(9,"families",struct.pack(">Bii",3,1,1))):
+            with self.assertRaises(ValueError):
+                inspect(malformed)
+
     def test_unrelated_owner_names_are_preserved(self):
         path = self.source / POLICY
         path.write_bytes(policy(holders=(field(8, "unknown", text("judgment_initial")),)))

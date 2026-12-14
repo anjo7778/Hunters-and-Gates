@@ -106,6 +106,33 @@ def policy_header(saved):
             "holding_count": len(holdings), "authority_schema": authority}
 
 
+def policy_checkpoint(root, name):
+    saved = checkpoint(root, name, 16 * MIB)
+    result = policy_header(saved)
+    # PowerHolder, PowerOwnership and PowerPolicy.requireId. The same family
+    # may occur on multiple historical owners. Never resolve that conflict.
+    seen = set()
+    claims = 0
+    for entry in tag(saved, "holdings", 9):
+        key = tag(entry.value, "holder", 8)
+        kind, _, actor = key.partition(":")
+        require(kind in ("PLAYER", "NATIVE_HUNTER", "ENTITY_HUNTER") and identity(actor),
+                "Unsupported or malformed power holder")
+        require(key not in seen, "Duplicate power holder")
+        seen.add(key)
+        families = tag(entry.value, "families", 9)
+        require(1 <= len(families) <= 256, "Invalid holder family count")
+        ids = set()
+        for family in families:
+            require(family.kind == 8 and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", family.value),
+                    "Malformed family identifier")
+            require(family.value not in ids, "Duplicate saved family")
+            ids.add(family.value)
+        claims += len(ids)
+        require(claims <= 1_600_000, "Unsupported number of family claims")
+    return dict(result, family_claims=claims)
+
+
 def headers(root, record, source_profile):
     files = record["files"]
     require(source_profile in (PROFILE, UNMARKED), "Unsupported source expectation")
@@ -140,9 +167,9 @@ def headers(root, record, source_profile):
                         and tag(saved, "profile", 8) == PROFILE, "Unsupported or conflicting release marker")
     else:
         require(MARKER not in files and MARKER + "_old" not in files, "Unmarked fixture has release data")
-    policy = policy_header(checkpoint(root, POLICY, 16 * MIB))
+    policy = policy_checkpoint(root, POLICY)
     if POLICY + "_old" in files:
-        policy_header(checkpoint(root, POLICY + "_old", 16 * MIB))
+        policy_checkpoint(root, POLICY + "_old")
     return {"release_marker": PROFILE if source_profile == PROFILE else None,
             "power_header": policy, "player_file_count": len(players), "integrated_player": embedded}
 

@@ -109,3 +109,9 @@ The pre-adoption check rejects a Judgment candidate at the world root and regist
 Use --level-recovery for a stopped, pre-adoption copy that includes level.dat_old. This includes the player audit. The reader checks both world headers for initialized 1.21.1 data, matching world seeds and nondecreasing game time. If the recovery level has an embedded player, it checks that native record and requires the same current owner. Earlier inventory and progression may differ. A previous level without a player can predate the first login. An empty inventory accepts only the empty or compound item list type.
 
 This comparison cannot establish provenance from a seed or qualify a native reopen. Keep the independent backup and rollback tree. A missing, incompatible or later checkpoint stops this optional check. Never copy recovery data over the primary to obtain a pass.
+
+## Ownership records
+
+The offline check inspects each typed owner and family list in the current power checkpoint and independently in its previous generation when available. It blocks unknown owner kinds, noncanonical and zero UUIDs, duplicate typed owners, malformed or repeated family IDs and counts outside the native storage limits. A zero UUID needs independent review even if a parser can read it.
+
+The family_claims count covers the current file only. Distinct historical owners may have the same family. The checker preserves those conflicts, unknown fields and syntactically valid old family names without assigning a winner. This step does not validate catalogue availability, reconcile Authority or authorize migration.

@@ -76,6 +76,19 @@ public final class Alpha21ShadowRejoinGameTests {
                 expected.putString("Plist",normalized);
                 Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,expected,claims,
                         "Only the class sentinel can change before saving Shadow");
+                // The native capacity owner runs on a staggered 40-tick
+                // cadence. A same-tick logout can otherwise snapshot the
+                // unselected 10 slots. Reconcile on the first body only.
+                var initial=fixture.state().shadowstorage;
+                helper.assertTrue(initial==10||initial==20,"Known fresh or reconciled native capacity");
+                net.solocraft.procedures.ShadowStorageTiersProcedure.execute(player);
+                helper.assertTrue(fixture.state().shadowstorage==20&&fixture.state().shadowstorageusage==0,
+                        "Actual level 40 capacity without any stored army");
+                var reconciled=expected.copy();
+                reconciled.putDouble("shadowstorage",20); // comparison only
+                Alpha2NativeMonarchClaimsGameTests.unchanged(helper,player,reconciled,claims,
+                        "Only the pinned Shadow tier may change during capacity reconciliation");
+                var snapshot=fixture.state().serializeNBT(player.registryAccess()).copy();
                 fixture.close();
                 helper.assertTrue(player.isRemoved()&&server.getPlayerList().getPlayer(uuid)==null
                                 &&java.nio.file.Files.isRegularFile(file)&&java.nio.file.Files.size(file)>0
@@ -88,20 +101,22 @@ public final class Alpha21ShadowRejoinGameTests {
                     helper.assertTrue(live!=player&&live.getUUID().equals(uuid)&&VesselRegistry.of(live).isEmpty(),
                             "Fresh body with original profile starts without a copied job");
                     second.observeNativePresences();
-                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,expected,claims,
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,snapshot,claims,
                             "Native Shadow presentation must survive disk login");
                     helper.assertTrue(server.getPlayerList().getPlayer(uuid)==live
                                     &&live.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL
                                     &&HunterClassAccess.role(live).equals(ordinaryClass)&&HunterMana.current(live)==mana
                                     &&VesselRegistry.of(live).orElse(null)==owner&&ledger.count(definition.key())==1
                                     &&MonarchNativeAccess.holdsClaim(server,uuid,definition.key())
+                                    &&second.state().shadowstorage==20&&second.state().shadowstorageusage==0
                                     &&second.state().jobtimer==JobChangeQuestManager.STATE_SHADOW_PRESENTATION
                                     &&!JobChangeQuestManager.isSelectionPending(live)&&!SansQualification.trueAuthority(live),
                             "One living Shadow claim retains its class and unfinished presentation without Judgment");
                     JobChangeQuestManager.selectVessel(live,"ruler","ashborn");
-                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,expected,claims,
+                    Alpha2NativeMonarchClaimsGameTests.unchanged(helper,live,snapshot,claims,
                             "Replayed Shadow selection cannot pay or reset progress");
                     System.out.println("HG_SHADOW_PRESENTATION_REJOIN owner="+uuid+" sha256="+digest
+                            +" capacity="+second.state().shadowstorage+" initial="+initial+" usage="+second.state().shadowstorageusage
                             +" state="+second.state().jobtimer+" claims="+ledger.count(definition.key()));
                 }
             }catch(java.io.IOException|java.security.NoSuchAlgorithmException failure){

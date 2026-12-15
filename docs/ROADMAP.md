@@ -2,6 +2,8 @@
 
 ## Revised master release roadmap — 2026-12-14
 
+**Alpha 3 living cities.** [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) defines the approved calendar, individual NPC routines, property and service requirements, and a repeatable way to extend an existing archipelago. Use the new 180-minute default for new worlds. Preserve original saves and the current road priorities.
+
 **Current owner-approved Judgment-first, living-world-first release scope.** Read the
 [consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first,
 particularly section 3.3 for the streamlined pre-1.0 scope and acceptance matrix.

@@ -955,6 +955,9 @@ all gates. Do not present this specification as existing gameplay.
 
 **Strength assessment, not a universal power threshold.**
 
+Use the [Alpha 3 Association roster rules](ALPHA3_LIVING_CITIES.md#gate-raid-requirements)
+when selecting an authorized party. Assess combat risk separately.
+
 - Preserve Hunter ranks, registered assessments, existing gate threat/rank API,
   innate power, fixed human potential and the unique player's System. Keep
   numeric power and optional combined strength as approximate planning,
@@ -1664,6 +1667,10 @@ board a working service and reach another city or country without constructing
 or configuring transport first.
 
 ### Gate access and independent Hunters
+
+Follow the [Alpha 3 Gate raid requirements](ALPHA3_LIVING_CITIES.md#gate-raid-requirements)
+for ordinary party sizes and Hunter rank quotas, recruitment, exceptional solo
+permits and illegal entry. Apply them alongside contextual combat readiness.
 
 Guild membership is optional throughout progression. Public, Association,
 unclaimed and other eligible gates may support independent parties or authorized

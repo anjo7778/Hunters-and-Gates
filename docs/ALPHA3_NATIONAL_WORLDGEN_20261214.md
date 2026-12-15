@@ -4,6 +4,8 @@ Owner-approved sequencing change; design and implementation handoff, not complet
 
 ## Alpha 3.1 — National Civilization
 
+Follow [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) throughout 3.1. Establish the versioned city import and safe expansion workflow in 3.1.1, including a fifth-site trial on a disposable save. Qualify accessible interiors in 3.1.2. Use the shared 180-minute day, individual routines and playable neighborhood test in 3.1.3. Preserve existing clocks and property changes. The Lakeline road regression remains open.
+
 ### 3.1.1 — Imported-city correctness and performance first
 
 **Owner decision, 2026-12-14.** For new worlds, adopt the Metropolitan Archipelago method. Import authored city maps into a shared Overworld, preserve existing buildings and districts, and connect the cities through a common road network. CityWorld moves to legacy-save support and comparison testing. The previous CityWorld-first sequencing is superseded. Preserve compatible Tellus terrain and the country, province, infrastructure and service authorities. Keep existing saves on their original providers.

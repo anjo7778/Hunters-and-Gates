@@ -1,10 +1,14 @@
 # Hunters & Gates development scope
 
-## Revised master release roadmap — 2026-12-14
+<a id="revised-master-release-roadmap--2026-12-14"></a>
 
-**Six-city plan.** The [Main city roster](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) retains Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth national site in Alpha 3.1. Adapt Zeemo’s Future City as the luxury world capital for Alpha 3.2. Both additions await import and verification.
+## Revised master release roadmap — 2026-12-15
 
-**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Qualify the Mattupolis week with earned income, then national scaling and international travel.
+**Owner decision (2026-12-15).** [Alpha 3.2 — Metropolitan Expansion](ALPHA3_NATIONAL_WORLDGEN_20261214.md#alpha-32--metropolitan-expansion) replaces international expansion. No Alpha release requires countries, political borders, national governments or scaling by country count. Keep legacy code, save compatibility and test records. Reconsider countries only if the owner restores them after Alpha.
+
+**One shared world.** The [six-city plan](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) starts with the private reference maps of Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth city in Alpha 3.1. Adapt Zeemo’s Future City as the sixth city and sole world capital in Alpha 3.2. Both additions await import and verification.
+
+**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Qualify the Mattupolis week with earned income, then verify the five-city economy and repeat the week alongside six-city travel tests.
 
 **Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
 
@@ -23,7 +27,7 @@ World Progression Director and divine monster expansion.
 
 **Open Alpha 3.1.1 fix — divided roads.** Correct the two-way markings on each half of divided boulevards. Check both sides together for consistent lane directions and intersection markings in all four cities. See the [Lakeline regression test](ALPHA3_NATIONAL_WORLDGEN_20261214.md#311--imported-city-correctness-and-performance-first).
 
-**Alpha 3 update (2026-12-14).** The owner selected authored city imports as the primary method for new urban areas. The private four-city Archipelago is the reference. Retain CityWorld for existing saves and comparisons. Follow the [national implementation and testing handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md) for lane checks, startup profiling, asset rights and qualification. This decision changes the plan only. It does not authorize distribution, activation or save migration. Codex owns implementation and test selection. Keep source-matched public Linux and private Windows testing where safe. Automatic dispatch remains pending.
+**Alpha 3 update (2026-12-14).** The owner selected authored city imports as the primary method for new urban areas. The private four-city Archipelago is the reference. Retain CityWorld for existing saves and comparisons. Follow the [Metropolitan Archipelago implementation and testing handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md) for lane checks, startup profiling, asset rights and qualification. This decision changes the plan only. It does not authorize distribution, activation or save migration. Codex owns implementation and test selection. Keep source-matched public Linux and private Windows testing where safe. Automatic dispatch remains pending.
 
 **Mandatory Codex expansion lock:** [POST_1_0_EXPANSION_ROADMAP.md](POST_1_0_EXPANSION_ROADMAP.md) is inactive/reference-only. Do not use it for implementation, planning, workers, branches, assets, tests, merges or prerequisites until the complete main roadmap through 1.0 is integrated, verified and explicitly accepted, and the owner separately authorizes expansion development. No post-1.0 parallel workers. Continue only approved main-roadmap work, preserve deferred code, and do not treat this backlog as an instruction set.
 
@@ -31,9 +35,9 @@ World Progression Director and divine monster expansion.
 | --- | --- |
 | Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |
 | Alpha 2 — Age of Monarchs | Full Judgment, reused native Shadow, seven functional simplified Monarchs, shared progression and representative endgame qualification; no seven separate bespoke God campaigns. |
-| Alpha 3.1 — National Civilization | Qualify imported cities, street connections and performance first with one country and five planned sites, then licensed architecture, functional cities, Society/Gates/intelligence, Guild Empire/deputy management, Ascension, Covenants/Apostles, human conflict and World Progression Director. |
-| Alpha 3.2 — International Civilization | Measure and qualify multiple countries after the national baseline; retain existing multi-country code and saved geography. |
-| Alpha 4 — War of Sovereigns | Dynamic eras, rival Monarchs and patron factions, shared advanced Ascension/Covenants, international guild branches, human and supernatural conflicts, small divine roster and functional disaster recovery. |
+| Alpha 3.1 — Metropolitan Foundations | Qualify imported cities, street connections and performance first in one shared world, then licensed architecture, functional cities, Society/Gates/intelligence, Guild Empire/deputy management, Ascension, Covenants/Apostles, human conflict and World Progression Director. Qualify intercity simulation, economy and performance across five cities. |
+| Alpha 3.2 — Metropolitan Expansion | Connect Future City after 3.1 acceptance. Verify six-city travel, trade, migration, guild branches and rivalries, city and global recognition, simultaneous Gate emergencies, save continuity and performance. |
+| Alpha 4 — War of Sovereigns | Dynamic eras, rival Monarchs and patron factions, shared advanced Ascension/Covenants, advanced guild and faction alliances, human and supernatural conflicts, small divine roster and functional disaster recovery. |
 | Beta — Complete Experience | Integrated ordinary gameplay, balancing, performance, persistence, visuals/UI/audio, compatibility and acceptance. |
 | 1.0 | Stable, polished and documented RPG. |
 | Post-1.0 | Full individual Monarch expansions, extensive custom quests and inherited movesets, advanced civilian/corporate/industrial simulation and transport, larger divine civilizations, Beyond the Sovereigns/Outer Gods and optional expansions. |
@@ -124,7 +128,7 @@ without erasing their historical records.
 
 ---
 
-The December 10 roadmap and subsequent historical record follow unchanged.
+**Historical record below.** The December 10 roadmap and earlier phase plans retain their original wording. The December 15 decision above supersedes all country and international expansion requirements for Alpha. Preserve prior results as evidence of the versions tested.
 
 
 ## Approved playable release roadmap - 2026-12-10

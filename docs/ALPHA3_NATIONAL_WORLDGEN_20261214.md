@@ -1,45 +1,51 @@
-# Alpha 3 national-first world generation and testing — 2026-12-14
+# Alpha 3 — Metropolitan Archipelago and testing — 2026-12-15
 
-Owner-approved sequencing change; design and implementation handoff, not completion evidence. Preserve existing code, saved identities, mandatory acceptance checks, separate release approvals and the post-1.0 expansion lock.
+**Owner decision, 2026-12-15.** Build one connected world of six cities. This replaces the country rollout throughout Alpha 1–4. Countries remain an optional idea for the owner to reconsider after Alpha, with no scheduled return. Preserve existing code, old save identities, test evidence, release approvals and the post-1.0 expansion lock. The filename is retained for existing links.
 
-## Alpha 3.1 — National Civilization
+New Alpha worlds need no country selection, country or province generation, political borders, national capitals, governments, national licensing rules or diplomacy between states. Keep legacy country support isolated from the new gameplay path. Preserve the original controls for comparison. Retire the nine-site and twenty-settlement growth targets and the two-, four- and eight-country scaling trials from Alpha acceptance. Measure actual city coverage and playable performance instead.
+
+<a id="alpha-31--national-civilization"></a>
+
+## Alpha 3.1 — Metropolitan Foundations
 
 Follow [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) throughout 3.1. Establish the versioned city import and safe expansion workflow in 3.1.1, including a fifth-site trial on a disposable save. Qualify accessible interiors in 3.1.2. Use the shared 180-minute day, individual routines and playable neighborhood test in 3.1.3. Preserve existing clocks and property changes. The Lakeline road regression remains open.
 
 ### Main city roster
 
-Six cities are selected for the main world. The first four share a private reference save. Weston and Future City are planned additions. Keep the five-site national test separate from the international capital. Count only verified imports as playable cities.
+The private reference contains the first four maps. Weston City and Future City still need approval for their intended use, import and gameplay verification. Count a city as playable only after checking its routes, services and persistence. Six is the planned Alpha roster. Keep the [import workflow](ALPHA3_LIVING_CITIES.md) reusable for additional cities without Java changes or recompilation.
 
-| City | Role in the rollout | Starting point |
+Give every city a local Hunter Association branch, hospital, shops, guild access and apartments. Specialties affect prices, stock, work and opportunities. A Hunter can live in any city and travel for a better offer.
+
+| City | Planned identity and reasons to visit | Rollout |
 | --- | --- | --- |
-| Mattupolis | National reference | Preserve existing geography and identity |
-| Midtown Manhattan | National reference | Preserve existing geography and identity |
-| Lakeline | National reference | Retain the divided-road regression |
-| Greenfield | National reference | Preserve existing geography and identity |
-| Weston City | Fifth national site, luxury coastal metropolis | Test the waterfront, transit, homes and commercial access in Alpha 3.1 |
-| Future City | Sixth site, world capital above national capitals | Prepare adaptations in isolation, qualify international access in Alpha 3.2 |
+| Mattupolis | Main starting city, balanced economy, local Hunter headquarters and accessible first contracts | Private reference, first Survival district |
+| Midtown Manhattan | Finance, major corporations, luxury apartments and elite guild recruitment | Private reference |
+| Lakeline | Affordable housing, residential neighborhoods and local businesses | Private reference, divided-road regression first |
+| Greenfield | Industry, manufacturing, logistics and equipment supply | Private reference |
+| Weston City | Coastal luxury, entertainment, tourism and waterfront homes | Fifth city, qualify in 3.1 |
+| Future City | Sole world capital, advanced technology, mana research and elite Hunters | Sixth city, qualify in 3.2 |
 
 **Weston City by TheBuildingDuck.** Prefer [V0.4](https://www.curseforge.com/minecraft/worlds/weston-city/files/10278688) for the international airport, expanded waterfront, two additional marinas, downtown towers and southern business district. Its advertised Java versions are newer than 1.21.1. Inspect a copy offline, inventory unsupported blocks, entities and resource pack changes, and verify replacements on 1.21.1 before import. If conversion loses essential details, use [V0.3](https://www.curseforge.com/minecraft/worlds/weston-city/files/8512943), listed for 1.21.1. Keep one Weston identity across versions. Record which features are present and never assume the airport exists on V0.3. Test the marina-to-downtown route, apartment lease and shop access. Check airport connections when present.
 
-**[Future City 5.5](https://www.minecraftmaps.com/13204-future-city) by Zeemo.** Use the 1.21 map as the basis of a luxury, mana-powered world capital. Preserve its skyline, elevated highways, SkyTrain, subways, bridges and promenade. Exclude Axion Heights. Measure the developed footprint, height range and performance before setting boundaries. Keep the international role separate from national capital IDs and existing country borders.
+**[Future City 5.5](https://www.minecraftmaps.com/13204-future-city) by Zeemo.** Use the 1.21 map as the basis of a luxury, mana-powered world capital. Preserve its skyline, elevated highways, SkyTrain, subways, bridges and promenade. Exclude Axion Heights. Measure the developed footprint, height range and performance before setting boundaries. Assign the capital role through the city manifest. Preserve old save IDs.
 
 - Pilot the promenade and one tower as a luxury shopping district with accessible penthouses, guild offices and rooftop gardens. Base rents and purchase prices on earned income and travel time under the shared property system.
-- Proposed conversions include the Citadel for the International Hunter Association, the pyramid for international auctions and the space docks for mana research. Review each for usable interiors and access. Replace out-of-setting spacecraft and battle props while retaining the city silhouette.
-- Verify a continuous route from an international arrival point to transit, street, lobby and upper floors. Test NPC navigation across stacked roads, elevators and pedestrian bridges, including a return journey after unload and restart. Check that nearby decks at different heights never become false intersections.
+- Proposed conversions include the Citadel for the Central Hunter Association headquarters, the pyramid for legendary equipment auctions and the space docks for mana research. Review each for usable interiors and access. Replace out-of-setting spacecraft and battle props while retaining the city silhouette.
+- Verify a continuous route from an intercity arrival point to transit, street, lobby and upper floors. Test NPC navigation across stacked roads, elevators and pedestrian bridges, including a return journey after unload and restart. Check that nearby decks at different heights never become false intersections.
 
 **Acceptance for both additions.** Follow the [city import workflow](ALPHA3_LIVING_CITIES.md) on disposable copies. Record source version, checksum, attribution, permission for edits and redistribution, dependencies, bounds and rollback data separately for each map. Keep unlicensed assets out of public builds. Check 1.21.1 load, roads, services, property persistence, performance and save integrity before counting either site. Preserve existing saves and the Lakeline fix priority.
 
 ### 3.1.1 — Imported-city correctness and performance first
 
-**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Codex should implement by milestone, beginning with the existing Lakeline priority. Record the seven-day run separately from free roam and staged recovery cases. Verify nearby rush-hour traffic, long-term save growth and safe upgrades before international scaling.
+**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Codex should implement by milestone, beginning with the existing Lakeline priority. Record the seven-day run separately from free roam and staged recovery cases. Verify nearby rush-hour traffic, long-term save growth and safe upgrades before connecting the sixth city.
 
 **Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
 
 After the Lakeline fix, follow [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving). Compare existing providers on a disposable district, validate signals, signs, parking, billboards and bridge approaches, then leave a car ready for local free roam. Qualify the pilot before scaling to all four cities. Carry the emergency display integration into 3.1.3.
 
-**Owner decision, 2026-12-14.** For new worlds, adopt the Metropolitan Archipelago method. Import authored city maps into a shared Overworld, preserve existing buildings and districts, and connect the cities through a common road network. CityWorld moves to legacy-save support and comparison testing. The previous CityWorld-first sequencing is superseded. Preserve compatible Tellus terrain and the country, province, infrastructure and service authorities. Keep existing saves on their original providers.
+**Owner decision, 2026-12-14.** For new worlds, adopt the Metropolitan Archipelago method. Import authored city maps into a shared Overworld, preserve existing buildings and districts, and connect the cities through a common road network. CityWorld moves to legacy-save support and comparison testing. The previous CityWorld-first sequencing is superseded. Preserve compatible Tellus terrain and the infrastructure and service authorities. Keep existing saves on their original providers.
 
-The private reference combines Mattupolis, Midtown Manhattan, Lakeline and Greenfield on an ocean base. The approved choice is the import method. Each map and its derivatives still require separate rights and technical review under 3.1.2. Keep the national qualification target of one country, one capital and four regional sites. Qualify Weston City as the fifth site and verify national roles before claiming five-city coverage. Preserve the existing 1:30 Tellus control and multi-country capability.
+The private reference combines Mattupolis, Midtown Manhattan, Lakeline and Greenfield on an ocean base. The approved choice is the import method. Each map and its derivatives still require separate rights and technical review under 3.1.2. Qualify Weston City as the fifth site before claiming five-city coverage. Preserve the existing 1:30 Tellus control and legacy compatibility.
 
 - Preprocess versioned, licensed sources offline. Record source and conversion hashes, bounds, offsets, height range and stable city IDs. Check overlap, shoreline joins, spawn safety, block entities and chunk boundaries. Keep a verified pristine backup and a separate playable copy. Load a prepared starting area without parsing entire maps at startup.
 - Map actual entrances, sidewalks, roads, bridges, districts and service sites to the existing registries. Verify each starting service in gameplay. Establish an authoritative direction and width for each street before painting lanes, reserving parking or routing vehicles. Resolve shared junctions once across both axes. Preserve pedestrian paths and access for emergency services.
@@ -51,10 +57,10 @@ The private reference combines Mattupolis, Midtown Manhattan, Lakeline and Green
 **Historical Tellus/CityWorld control.** Windows run 49367512749 in anjo7778/Hunters-and-Gates-Testing on project source f15ede0061a672205d768b631e796af0a00b14b9. Eight countries, 32 planned sites, server startup 1390.565 s (23m10s), native construction failed the existing 20-minute limit. Approximate log intervals: 10m01s before geographic city admission, 12m30s between admission and spawn selection, 39s remaining startup. These are timestamp intervals, not function-level CPU profiles. Approximately 97% is before spawn preparation. Keep both intervals visible in comparative profiling and investigate corresponding delays in the import path. Hosted native shaping also failed with before-height -65; establish actual physical column versus heightmap cause from native captures. No claimed fix.
 
 Apply the following tests and optimizations to the imported-city path and retain the original baseline for comparison.
-1. Measure phase timings and CPU/I/O, dataset reads/downloads, cache hits/misses, terrain samples, admission, infrastructure planning, spawn selection, heap and tick latency. Preserve unchanged eight-country control; compare single-country fresh cold, dataset-warm fresh, and same-world reopen.
+1. Measure phase timings and CPU/I/O, dataset reads/downloads, cache hits/misses, terrain samples, admission, infrastructure planning, spawn selection, heap and tick latency. Retain the original eight-country measurements as historical evidence. Compare cold creation, dataset-warm creation and reopening the same save at four, five and six cities as each becomes available.
 2. Fix native terrain handoff, grade transitions and physical generation correctness. Preserve original assertions, land/water and ownership guards.
 3. Eliminate duplicate sampling and use bounded batching, spatial indexing and existing native query preparation where safe. Reuse verified persistent geographic dataset caches, separate from save data and physical chunks; include dataset versions, projection, scale and all applicable terrain/seed settings in identities; bound storage and memory, reject incompatible/corrupt inputs.
-4. Lightweight national logical records first, fully qualified starting settlement before player entry; lazily finalize distant regions before physical generation or travel, with predictive preparation and Waystone destination readiness. Bound asynchronous pure-data work and publish immutable plans through original thread/ownership rules. Avoid synchronous global planning, duplicate jobs, partial publication, seams, retroactive overwrites, or unlimited background chunk generation. Distant society/economy remains abstract with finite resources. Never generate the entire Earth.
+4. Create lightweight city records first and fully qualify the starting district before player entry. Lazily finalize distant regions before physical generation or travel, with predictive preparation and Waystone destination readiness. Bound asynchronous pure-data work and publish immutable plans through original thread/ownership rules. Avoid synchronous global planning, duplicate jobs, partial publication, seams, retroactive overwrites, or unlimited background chunk generation. Distant society/economy remains abstract with finite resources. Never generate the entire Earth.
 5. Evaluate a proposed pilot of 5–10 precomputed compatible geography plans after measurement; choose deterministically by seed, freeze the plan identity in saves, retain independent civilization variation and an explicit compatible fallback for missing plans. Never silently switch a saved world to a different provider. Do not assume terrain/seed independence or make plan-library breadth a release gate.
 6. Optimize based on measurements, not just increased RAM/timeouts. Proposed engineering goals: fresh startup initially <=180 s, stretch <=90 s, cached reopen <=30 s where feasible; define timing boundaries, report cold/warm/reopen separately. These are targets, not measured results or permission to weaken existing gates. If infeasible, report evidence and seek revised targets.
 
@@ -81,7 +87,7 @@ Within the supplemental asset library, retain the owner-approved priorities of C
 | Modern Apartments 1.20.1 | TCzeze | Residential variety |
 | Cubus House #3 | ArcturusPhoenix | Suburban housing |
 | Cubus House #14 | ArcturusPhoenix / Tranukii | Suburban housing |
-| SITARIA Imperial Towers | ArcturusPhoenix | National Association HQ candidate |
+| SITARIA Imperial Towers | ArcturusPhoenix | Hunter Association office candidate |
 | Sapphire Tower / Sapphire Hotel | ArcturusPhoenix | Major guild HQ adaptation |
 | Modern Office Building | Kingslav_Games | Offices, agencies, guild branches |
 | OMEGA Observatory | ArcturusPhoenix | Research / Gate analysis |
@@ -99,13 +105,32 @@ Within the supplemental asset library, retain the owner-approved priorities of C
 **Acceptance:** actual generated streets look coherent and useful, not random clutter; preserve all required building categories, accessible services, ownership and performance. Test the pilot with Linux/Windows appropriate suites, same-world reopen and real renders, without weakening 3.1.1 performance gates. Report which source assets were discovered, cleared, converted, rejected, integrated and verified separately.
 
 ### 3.1.3 — Living civilization
-Integrate all existing mandatory Alpha 3 systems nationally: Society, Gates, intelligent Hunters/monsters, Guild Empire and autonomous deputy/raids, finite economy and services, Ascension, Covenants/Apostles, human conflict, era-aware World Progression Director, equipment and public UI. Reuse existing authorities and implemented work.
 
-### 3.1.4 — National expansion
-Benchmark nine sites, then investigate about 20 varied settlements after extending current eight-regional-city cap compatibly. Do not impose a giant default. Roads, walking and Waystones remain required. Reuse Automobility driving/ownership/parking; investigate free realistic civilian, emergency, delivery, bus, taxi and guild vehicle models. Extra physical transport breadth remains optional under streamlined scope; preserve MTR and Simple Planes.
+Integrate all existing mandatory Alpha 3 systems across the shared world, including Society, Gates, intelligent Hunters/monsters, Guild Empire and autonomous deputy/raids, finite economy and services, Ascension, Covenants/Apostles, human conflict, era-aware World Progression Director, equipment and public UI. Reuse existing authorities and implemented work.
 
-## Alpha 3.2 — International Civilization
-After national correctness and performance are qualified, scale to two, four and eight countries. Compare independently varied country and city counts (e.g. 1x5, 1x9, 1x20 after extension, 2x5, 4x5, 8x5, plus matched total-site comparisons). These are proposed benchmark configurations, not mandatory defaults. Measure startup, native chunk latency, tick latency/TPS, heap, disk, offscreen simulation, cross-border identities/economy, and save/reopen. Choose sustainable defaults using evidence. Alpha 4 retains advanced story, international guild branches/alliances, patron factions and supernatural conflicts. Alpha 3.1/3.2 are internal milestones of Alpha 3, not separate public release commitments.
+<a id="314--national-expansion"></a>
+
+### 3.1.4 — Intercity simulation, economy and optimization
+
+Qualify the five-city network before adding the capital. Compare prices, rents, wages, stock and contracts across cities. Trace a Greenfield delivery through inventory, travel time, payment and sale in another city. Check that a shortage changes availability and that replenishment consumes real supply. Follow an NPC changing cities for work and verify housing, schedule, contacts and a single persistent identity after reload.
+
+Run the [multi-week checks](ALPHA3_LIVING_CITIES.md#314--intercity-simulation-economy-and-optimization) with cities unloaded and revisit them. Compare startup, chunk latency, tick times, memory, disk growth and rendered performance with the four-city baseline. Keep the original performance and correctness checks.
+
+Roads, walking and Waystones remain required. Reuse Automobility driving/ownership/parking; investigate free realistic civilian, emergency, delivery, bus, taxi and guild vehicle models. Extra physical transport breadth remains optional under streamlined scope; preserve MTR and Simple Planes.
+
+<a id="alpha-32--international-civilization"></a>
+
+## Alpha 3.2 — Metropolitan Expansion
+
+Once 3.1 passes, connect Future City to the other five cities and verify the entire archipelago as one living world. Allow early visits when a route is ready. Use achievements, fame, funds or professional eligibility for specific opportunities. Never lock the whole city behind a level threshold.
+
+- **World capital.** Link the Central Hunter Association to local branches. Provide global Hunter rankings, special Gate monitoring, world Hunter conferences, high-rank tournaments, legendary equipment auctions, mana labs and elite guild offices. Check the promenade, luxury shopping, penthouses, rooftop gardens and the stacked transit routes above.
+- **Recognition.** Track city reputation separately from worldwide fame. Maintain city and global Hunter rankings. Show how a witnessed deed reaches another branch through credible news, with no disclosure of hidden powers. Keep “National-Level Hunter” as an earned prestige title independent of geography.
+- **Guilds and residents.** Open an intercity branch with a real budget, staff and premises. Verify recruitment, migration, rivalry over contracts, autonomous operations and consistent accounts while the player is away. Keep the option to play independently.
+- **Gate emergencies.** Exercise a citywide alert and simultaneous outbreaks in different cities. Verify worldwide warnings, finite responders, travel time, coordinated aid and recovery. Prevent double assignment of Hunters or resources. Check the effect on services and trade after returning.
+- **Acceptance.** Complete the [six-city travel and persistence checks](ALPHA3_LIVING_CITIES.md#32--metropolitan-expansion). Repeat the five-city economy, offscreen simulation and performance measurements with the sixth city. Record each route, failure and measured difference. Keep map rights, native and rendered checks, save safety and the full RPG requirements in force.
+
+Both stages are internal Alpha 3 milestones. Alpha 4 retains advanced guild alliances, patron factions, story, major crises and supernatural conflicts across the same world.
 
 ## Development and testing
 ChatGPT primarily handles design discussion, roadmap updates and independent review. Codex owns implementation/integration and chooses tests based on changes and required acceptance; owner need not enumerate each test. Public anjo7778/Hunters-and-Gates uses hosted Linux CI; private anjo7778/Hunters-and-Gates-Testing is the exclusive gateway to the Windows self-hosted runner (HuntersGates-PC, label hunters-gates). Run independent Linux/Windows jobs in parallel on approved immutable commits; one heavy local job at a time, including Codex local testing. Use B: caches and isolated directories, no admin elevation, no public untrusted PR execution, no secrets or unrelated files in artifacts. Do not assume all profiles work because runner qualification passed. Windows has launched native Minecraft and uploaded reports, but city startup failed; rendered/GPU qualification and general dispatcher/scheduling are pending. Implement a shared test selector and queue around existing suites, reviewed pins, resource guards, original evidence and failure uploads. Prefer native Windows for gameplay, persistence, startup and rendered tests when qualified, Linux for broad regressions and independent native checks. If remote dispatch is unavailable, provide exact manual invocation. Preserve original release gates and separate deployment approval.

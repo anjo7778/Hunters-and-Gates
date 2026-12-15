@@ -1,18 +1,18 @@
 # Alpha 3 — Living cities, world time and adding cities
 
-Owner-approved design for the Metropolitan Archipelago. Implementation and acceptance remain open. Follow the [master roadmap](MASTER_RELEASE_ROADMAP_20261212.md) and [national handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md). Keep the current divided-road and Lakeline checks first. Preserve the Alpha 1 and 2 acceptance requirements, existing gameplay owners, national and international milestones, and post-1.0 lock. Examples, prices, population limits and timing budgets below are starting points for measurement.
+Owner-approved design for the Metropolitan Archipelago. Implementation and acceptance remain open. Follow the [master roadmap](MASTER_RELEASE_ROADMAP_20261212.md) and [Metropolitan Archipelago handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md). Keep the current divided-road and Lakeline checks first. Preserve the Alpha 1 and 2 acceptance requirements, existing gameplay owners, the five-city and six-city milestones, and post-1.0 lock. Examples, prices, population limits and timing budgets below are starting points for measurement.
 
 ## 3.1.1 — Make adding a city routine
 
 A supported city, village or wilderness island should require one local folder and a versioned manifest. Provide a guided import command or screen, a sample manifest and a short operator guide. The owner supplies the map, display name and desired role, previews the proposed location and connections, resolves only ambiguous items and confirms installation. Derive technical fields automatically where safe. No per-city Java edits, recompilation, global renumbering or full reimport. Never assume a fixed roster, capital name or city order.
 
-- Keep a permanent namespaced ID independent of display name, coordinates and list order. Map to the existing country, province, city, district and service identities. Preserve legacy numeric IDs and provider bindings. Detect capacity limits before writing. Extend capped registries compatibly before crossing their supported limits.
+- Keep a permanent namespaced ID independent of display name, coordinates and list order. Use stable city, district and service identities in new worlds. Retain any country and province references in existing saves for compatibility. Preserve legacy numeric IDs and provider bindings. Detect capacity limits before writing. Extend capped registries compatibly before crossing their supported limits.
 - Record schema and pack versions, source and converted hashes, game version, dependencies, credits and use rights, bounds including underground structures, sea level, offsets, protected areas, spawn, road and bridge endpoints, Waystones and service anchors. Support local overrides for missed entrances, plots, lane directions and building types. Keep third-party archives and derivatives private unless authorized for distribution.
 - Scan offline. Preview an overhead placement map, suggested free ocean slots and future expansion space, coast blending, build limits, access routes, disk cost and affected chunks. Check existing player builds, claims, routes, terrain changes and planned infrastructure. Refuse overlaps, unsafe content, incompatible versions and duplicate identities. Never assume explored water is empty. Preserve current road directions and emergency access.
 - Install while the save is closed using a verified backup and staged copy. Limit writes to the approved footprint, shore and connector corridors plus required registry records. Validate before activation. Recover from interruption and roll back failed installs. Repeat imports of the same version must be harmless. Handle upgrades separately with a preview of differences. Never overwrite renovations or silently remove a city when its source folder is missing.
 - Connect the new region through the existing road graph, pedestrian routes, Waystones and discovery rules. Register applicable map labels, properties, economy, NPC schedules, Gate zones, guilds, public information and Director events through existing systems. Permit scenery-only islands without invented businesses. Only count a city as playable after actual service, travel and persistence tests. Load a compact index on startup and keep distant chunks unloaded.
 
-**Acceptance exercise.** On a disposable copy of the private four-city save, use Weston City for the fifth-site trial once eligible. Repeat the workflow for Future City after national acceptance. See the [Main city roster](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) for versions, adaptation and route tests. Compare existing city IDs, buildings, renovations, player inventory and progression, ownership, balances, NPC histories, schedules, roads and discovered destinations before and after. Drive or walk the connecting route, discover a Waystone and return, use a service, leave, unload and restart. Verify unchanged regions outside approved edits. Test duplicate import, conflicting placement, interrupted write, backup restoration and an upgrade preserving player edits. Demonstrate reuse with a second small fixture without code changes. Record hands-on steps, preprocessing time, world size, startup, tick and frame times and memory. This test grants no permission to change the owner's live save.
+**Acceptance exercise.** On a disposable copy of the private four-city save, use Weston City for the fifth-site trial once eligible. Repeat the workflow for Future City after the five-city network passes 3.1. See the [Main city roster](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) for versions, adaptation and route tests. Compare existing city IDs, buildings, renovations, player inventory and progression, ownership, balances, NPC histories, schedules, roads and discovered destinations before and after. Drive or walk the connecting route, discover a Waystone and return, use a service, leave, unload and restart. Verify unchanged regions outside approved edits. Test duplicate import, conflicting placement, interrupted write, backup restoration and an upgrade preserving player edits. Demonstrate reuse with a second small fixture without code changes. Record hands-on steps, preprocessing time, world size, startup, tick and frame times and memory. This test grants no permission to change the owner's live save.
 
 ## Street infrastructure and driving
 
@@ -75,7 +75,7 @@ Use these as a placement catalog. Match the district and available space. Keep i
 - [ ] Test an ad, emergency override and restoration with a controlled event. Verify the live event integration in 3.1.3. Check persistence after leaving the area and a full restart.
 - [ ] Compare preparation and startup time, FPS, frame times, memory, server tick time and chunk loading against baseline. Record builds, coordinates, screenshots, failures and provider decisions. Disable or simplify expensive features and retest. Confirm no full street rescan at launch.
 - [ ] After automated checks, leave the local interactive free-roam client open at the test district with a usable car, controls, parking location and suggested route. Keep the original save intact. Report manual driving impressions separately from automated evidence.
-- [ ] After the pilot passes, roll out one city at a time. Repeat lane, parking, bridge, route, performance and restart checks in each city. Verify the fifth-site import inherits the profile without city-specific code. Document any skipped areas and remaining manual checks.
+- [ ] After the pilot passes, roll out one city at a time. Repeat lane, parking, bridge, route, performance and restart checks in each city. Verify each new city inherits the profile without city-specific code. Document any skipped areas and remaining manual checks.
 
 ## Shared Living Time
 
@@ -159,7 +159,7 @@ Approved 2026-12-15. Codex owns implementation and verification. These are Alpha
 
 - Make recurring personal expenses configurable. Show rent, electricity, water, due dates and total recurring costs before signing. Support reminders, optional automatic payments, a grace period, arrears and eviction with a documented way to recover belongings. Test insufficient funds, cancelled leases, skipped deadlines and a restart during payment. Never charge twice or silently erase possessions.
 - Support mortgages and bank loans with visible terms, repayment schedules and balances. Let owners manage multiple properties and collect rental income from actual tenants. Prevent double leasing, phantom income and payments after ownership changes. Balance against earned credits and real play time.
-- Persist NPC friendships, neighbour relationships and contact histories. Let witnessed deeds, reliable reports and public records influence recognition. Track national fame separately from international fame. Test concealed identities, unknown Hunters and mistaken or unverified reports. Keep hidden abilities and private System information out of public reactions.
+- Persist NPC friendships, neighbour relationships and contact histories. Let witnessed deeds, reliable reports and public records influence recognition. Track local reputation in each city separately from worldwide fame. Test concealed identities, unknown Hunters and mistaken or unverified reports. Keep hidden abilities and private System information out of public reactions.
 - Connect recognition to fans, interview requests, sponsorship offers, guild recruitment and invitations to exclusive events. Let civilians react to destructive battles, file complaints and trigger investigations based on evidence. Test both justified emergency action and avoidable damage.
 
 ### Smartphone services
@@ -175,7 +175,7 @@ Use the existing public phone and underlying service records. Every action shoul
 | Hunter Association | Check ranks, licences and contracts |
 | Guild | Recruit, manage members and communicate |
 | Marketplace | Trade equipment and materials and participate in auctions |
-| News | Follow local and international developments |
+| News | Follow city and worldwide developments |
 | Contacts | Call and message NPCs and review relationships |
 | Emergency | Report Gates and request assistance |
 | Transport | Book taxis and check public transport, fares and arrival times |
@@ -188,16 +188,28 @@ Use the existing public phone and underlying service records. Every action shoul
 - Use bounded crowds around incidents, respecting cordons and evacuation paths. Deliver evacuation alerts on phones, close affected roads and reroute traffic. Provide emergency shelters, temporary accommodation for displaced residents, hospital overflow handling and missing-person reports with resolution updates.
 - Track insurance claims and compensation, temporary business relocation, reopening, memorials after major disasters and district property values after repeated Gate damage and recovery. Verify that phone listings, prices, access and resident destinations reflect the same state after a restart.
 
-### 3.1.4 — National scaling and recovery
+<a id="314--national-scaling-and-recovery"></a>
+
+### 3.1.4 — Intercity simulation, economy and optimization
+
+Qualify Mattupolis, Midtown Manhattan, Lakeline, Greenfield and Weston City together. Compare local jobs, wages, housing costs, goods and services. Verify a resident can relocate for a job and that trade affects real stock at both ends of the journey. Follow the same people and goods through travel, unload and restart.
 
 - Demonstrate nearby NPC traffic with morning and evening rush hours driven by actual shifts. Check signals, crossings, parking, queues, detours and gridlock recovery. Keep distant journeys statistical. Reserve full physical traffic across the entire world for later work.
 - Reconcile abandoned vehicles through recorded storage or impound with owner notification and retrieval. Never treat an unloaded vehicle or an offline owner as abandonment. Activate interiors only as needed and preserve offscreen schedules and outcomes.
 - Run multi-week simulation tests across presets. Track disk growth, duplicate entities, parked vehicles, stalled jobs, housing availability, essential stock, wages, debt and transaction counts. Test recovery from an economic deadlock through accessible work, shelter and essential supplies. Preserve legitimate losses and prevent free-money loops.
 - Use server-controlled multiplayer time. A single player must not advance other players through commitments or danger. Test a declined skip, agreed skip, disconnect, active raid, simultaneous rent and wage deadlines, and restart during catch-up. Compare with normal elapsed time.
 
-### 3.2 — International travel and the world capital
+<a id="32--international-travel-and-the-world-capital"></a>
 
-After national acceptance, repeat travel, trade, fame and property checks across borders and in Future City. Confirm international news and recognition follow credible information. Verify the return journey preserves home access, vehicles, balances, contacts and obligations. Keep international travel accessible without owning or driving a car.
+### 3.2 — Metropolitan Expansion
+
+Add Future City as the sole world capital after 3.1 acceptance. Apply the [Metropolitan Expansion requirements](ALPHA3_NATIONAL_WORLDGEN_20261214.md#alpha-32--metropolitan-expansion) to all six cities. Record a result for each city and each return journey.
+
+1. Reach each city from the connected road network, use a local Association branch and a working service, inspect housing and complete a transaction. Verify walking and discovered Waystones support travel without owning a car. Repeat representative journeys by car and check parking and retrieval.
+2. Compare real prices and opportunities. Follow a local deed into city rankings and credible worldwide coverage. Check an unknown Hunter remains unknown elsewhere without a report. Verify branch records, guild rivalry, NPC moves and changes in unloaded cities.
+3. Visit Future City early, take transit to a tower and return safely. Check eligibility separately for premium property, elite events and auction purchases. Confirm local and central Association records agree after reopening the save.
+4. Return home after travel, unload and restart. Verify tenancy, belongings, vehicles, balances, contacts, fame, deadlines and guild accounts. Test simultaneous Gate alerts and recovery separately from ordinary play.
+5. Repeat the seven-day Survival route on the integrated six-city world. Keep the original district run, the six-city travel checks and staged recovery evidence separate. The week does not require visiting all six cities.
 
 ### Seven-day Survival playtest
 

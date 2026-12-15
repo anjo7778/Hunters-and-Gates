@@ -119,6 +119,16 @@ Lower priority than combat, exploration and supernatural interactions. Audit def
 
 Keep Waystones, independent solo play and delegated guild operations convenient. No routine corporate micromanagement required for a Hunter. Use bounded abstraction for offscreen operations and actual physical custody for loaded actors. Preserve compatible old worlds, real economy and ownership, safe reconstruction, lawful assets and performance. Separate these into useful optional slices rather than a single mandatory civilization simulation.
 
+### Advanced construction
+
+Deferred by owner decision on 2026-12-15. This optional construction simulation remains subject to the expansion lock in section 0. The main roadmap retains simple catalogue construction and disaster recovery.
+
+- Simulated developers and competing contractors, land speculation, project finance, investment returns, pre-sales, insolvency, detailed zoning applications, permits and inspections.
+- Architectural firms, custom mansion design, modular wings, room layouts, selectable amenities and finishes, plot combinations and interactive three-dimensional previews.
+- Specialized construction workers with individual assignments and shifts. Model excavation, foundations, structural floors, scaffolding, exterior work, interiors and final inspection as visible stages.
+- Animated and operable excavators, cranes, concrete equipment and other site machinery. Connect physical deliveries, stock shortages, labour, weather and interruptions to project progress. Keep offscreen costs bounded.
+- Detailed redevelopment after disasters, including contractor bidding, material logistics and district rebuilding. Preserve ordinary Hunter access to housing and services without requiring management of a construction company.
+
 ## 9. Stories and Creation — optional campaigns and Gate creator
 
 Optional original authored quests, regional mysteries, branching story arcs, voiced scenes where lawful, historical encounters and independent NPC outcomes. Dynamic mode remains default; Guided offers optional original arcs; Sandbox reduces scripted events. Preserve choices and generated identities; do not force the manhwa plot. Use actual recorded events and distinguish rumor, seeded backstory and witnessed achievements.

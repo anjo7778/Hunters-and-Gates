@@ -106,6 +106,8 @@ Within the supplemental asset library, retain the owner-approved priorities of C
 
 ### 3.1.3 — Living civilization
 
+Follow [Simple construction in Alpha 3](ALPHA3_LIVING_CITIES.md#simple-construction-in-alpha-3) for approved lots, catalogue orders, decorative work sites and basic repairs. Keep the same limits through 3.2. No detailed construction simulation is required for city qualification.
+
 Integrate all existing mandatory Alpha 3 systems across the shared world, including Society, Gates, intelligent Hunters/monsters, Guild Empire and autonomous deputy/raids, finite economy and services, Ascension, Covenants/Apostles, human conflict, era-aware World Progression Director, equipment and public UI. Reuse existing authorities and implemented work.
 
 <a id="314--national-expansion"></a>

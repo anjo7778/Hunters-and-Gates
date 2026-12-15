@@ -10,6 +10,8 @@
 
 **Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Qualify the Mattupolis week with earned income, then verify the five-city economy and repeat the week alongside six-city travel tests.
 
+**Construction scope (2026-12-15).** [Simple construction in Alpha 3](ALPHA3_LIVING_CITIES.md#simple-construction-in-alpha-3) covers limited development of approved vacant lots, player orders from a fixed catalogue, decorative work sites and basic repairs after Gate outbreaks. Keep large-scale disaster recovery in Alpha 4. Detailed construction simulation belongs exclusively to the locked [Living Earth expansion](POST_1_0_EXPANSION_ROADMAP.md#advanced-construction). This decision supersedes broader construction requirements for pre-1.0 releases.
+
 **Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
 
 **Alpha 3.1.1 roads and free roam.** [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving) covers the mod trials, reusable street upgrades, signs, signals, billboards, parking, bridges and a car for local exploration. Keep the Lakeline fix first, then validate one district before wider rollout.
@@ -144,7 +146,7 @@ are not the new release numbers.
 | Alpha 1 - Awakening | Six native SLR Hunter classes, combat/movement, awakening/ranks/skills, Gates, Hunter Association, guilds, basic NPC Hunter activities, equipment/economy, basic functional settlements, Waystones, and verified existing events/services. |
 | Alpha 2 - Age of Monarchs | Nine Monarchs, Sans V2, advanced leveling/mastery, Authority, God qualification and deeper endgame. |
 | Alpha 3 - Modern Civilization | Imported urban layouts, compatible national geography, regional architecture, functional living cities and deeper civilian life. |
-| Alpha 4 - Living World | Regional production, utilities, autonomous construction/upgrades, reconstruction and dynamic history. |
+| Alpha 4 - Living World | Regional production, utilities, large-scale disaster recovery and dynamic history. |
 | Beta - Complete Experience | Combined enabled systems, long-running simulation, balancing, performance, visual polish and ordinary gameplay qualification. |
 
 ### Alpha 1 Hunter experience revision — started 2026-12-10

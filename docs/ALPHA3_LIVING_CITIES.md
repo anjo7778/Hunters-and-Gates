@@ -135,6 +135,17 @@ Permit suitable outdoor, urban, industrial, interior, rooftop, underground, high
 
 Use detection, Association assessment, cordons, contracts, raids, evacuation, emergency response, cleanup and reopening. Maintain real raid and reward ownership across distant resolution. Track compressed original blueprint references, renovations, occupants, damage, closures, repairs and insurance where available. Restore authorized edits and protect containers. Prioritize access, hospitals, infrastructure, housing and services. Test basic repairs in Alpha 3 and retain large-scale disaster recovery for Alpha 4.
 
+#### Simple construction in Alpha 3
+
+Keep Hunter progression, Gates and guilds playable without managing a building project. Retain functional imported buildings, accessible interiors, property sales and rentals, ordinary NPC schedules and existing roads. Use the same lightweight rules across the five Alpha 3.1 cities and Future City in 3.2.
+
+- **Sites.** Use reviewed vacant plots and existing building templates. An empty roadside in Manhattan may be an unfinished district, park, reserved route or space above a subway. Leave it untouched unless approved for development. Check fit, entrances, underground clearance, ownership, player changes and infrastructure before starting and again before placement.
+- **Orders.** When local demand warrants a building, the city can select an affordable, district-appropriate template. Players can also commission a complete catalogue building, such as a mansion, on a suitable plot they control. Show a fixed price and completion time. Use existing funds, property and transaction records. Leave unused plots vacant when there is no demand.
+- **Progress.** Use a scheduled start, a temporary fenced site with a sign and decorative equipment, then the completed template. Advance by the shared clock while unloaded. Apply changes safely when the area loads, preserving the project ID across restarts. If the lot becomes unsafe, pause placement and allow cancellation with settlement of any outstanding payment. Never overwrite player work or charge twice.
+- **Recovery.** After Gate damage, restore approved building states and reopen affected services using the existing repair flow. Preserve renovations, contents and ownership. Keep large-scale disaster recovery in Alpha 4. Construction crews, equipment operation and supply chains are outside the pre-1.0 construction requirements.
+
+**Acceptance.** On a disposable district copy, let demand fill one approved lot and commission one catalogue home. Leave a protected roadside plot unchanged. Unload and restart mid-project, then check one payment per order, one accessible building per site and persistent ownership. Verify a conflicting player edit stops placement. Repair a damaged service and confirm it reopens with its records intact.
+
 ### D. Distant cities and public information
 
 Continue employment, migration, finite trade, guild and Hunter decisions, Gate outcomes, recovery, property and regional history through existing simulation owners. Preserve consequences on return. Expose appropriate estimated city statistics, public rankings, news, notices and event history via phone and available public displays. Respect discovery and private information. Preserve intelligent raids, Ascension, Covenants, Apostles, human conflict and all remaining master-roadmap requirements.

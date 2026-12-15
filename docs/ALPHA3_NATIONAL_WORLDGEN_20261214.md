@@ -8,6 +8,8 @@ Follow [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) th
 
 ### 3.1.1 — Imported-city correctness and performance first
 
+After the Lakeline fix, follow [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving). Compare existing providers on a disposable district, validate signals, signs, parking, billboards and bridge approaches, then leave a car ready for local free roam. Qualify the pilot before scaling to all four cities. Carry the emergency display integration into 3.1.3.
+
 **Owner decision, 2026-12-14.** For new worlds, adopt the Metropolitan Archipelago method. Import authored city maps into a shared Overworld, preserve existing buildings and districts, and connect the cities through a common road network. CityWorld moves to legacy-save support and comparison testing. The previous CityWorld-first sequencing is superseded. Preserve compatible Tellus terrain and the country, province, infrastructure and service authorities. Keep existing saves on their original providers.
 
 The private reference combines Mattupolis, Midtown Manhattan, Lakeline and Greenfield on an ocean base. The approved choice is the import method. Each map and its derivatives still require separate rights and technical review under 3.1.2. Keep the national qualification target of one country, one capital and four regional sites. Identify a suitable fifth site and assign roles before claiming five-city coverage. Preserve the existing 1:30 Tellus control and multi-country capability.

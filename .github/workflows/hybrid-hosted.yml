@@ -1,0 +1,80 @@
+name: Hosted source and documentation checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hosted-light-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Parse tracked Python and verify CI policy links and runner boundary
+        run: |
+          python -I - <<'PY'
+          import ast, pathlib, re, subprocess, tokenize
+          paths = subprocess.check_output(['git','ls-files','-z','--','tools/*.py','tests/*.py']).decode().split('\0')
+          for name in filter(None,paths):
+              with tokenize.open(name) as f:
+                  ast.parse(f.read(), filename=name)
+          root = pathlib.Path()
+          policy = (root/'AGENTS.md').read_text(encoding='utf8')
+          guide = (root/'docs/HYBRID_CI.md').read_text(encoding='utf8')
+          assert '(docs/HYBRID_CI.md)' in policy and '## Verification matrix' in guide
+          for doc in (policy, guide):
+              assert not re.search(r'^(<{7}|={7}|>{7})',doc,re.M)
+          for file in (root/'.github/workflows').glob('*.y*ml'):
+              body = file.read_text(encoding='utf8')
+              assert not re.search(r'(?im)^\s*runs-on:.*(?:self-hosted|hunters-gates\b)', body), file
+          print(f'Parsed {len(paths)-1} Python sources and validated CI policy.')
+          PY
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and exercise independent history models
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=addon/src/main/java/com/huntersandgates/history
+          out="$(mktemp -d)"
+          javac --release 21 -d "$out" \
+            "$src/WorldChronicle.java" "$src/ChronicleCodec.java" "$src/ChronicleBlockCodec.java" \
+            "$src/HistoricalLegacy.java" "$src/HistoricalRelations.java" "$src/HistoricalArcs.java" \
+            tools/history-smoke/HistoryRulesSmoke.java
+          java -cp "$out" HistoryRulesSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/HistoryArchiveView.java" tools/history-smoke/HistoryArchiveSmoke.java
+          java -cp "$out" HistoryArchiveSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleBlockSmoke.java
+          java -cp "$out" ChronicleBlockSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleCapacitySmoke.java
+          java -Xmx512m -cp "$out" ChronicleCapacitySmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleMigrationSmoke.java
+          java -cp "$out" ChronicleMigrationSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/StoryDefense.java" tools/history-smoke/StoryDefenseSmoke.java
+          java -cp "$out" StoryDefenseSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/AwakeningHistorySource.java" "$src/GuildHistorySource.java" tools/history-smoke/HistoryIntegrationSmoke.java
+          java -cp "$out" HistoryIntegrationSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/RegionalEraSmoke.java
+          java -cp "$out" RegionalEraSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/GuildPolitics.java" "$src/StoryObjectives.java" tools/history-smoke/LastTwoSmoke.java
+          java -cp "$out" LastTwoSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/CityChronicleSource.java" tools/history-smoke/CityChronicleSmoke.java
+          java -cp "$out" CityChronicleSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/HunterMemorialSource.java" tools/history-smoke/HunterMemorialSmoke.java
+          java -cp "$out" HunterMemorialSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/CityWorkSmoke.java
+          java -cp "$out" CityWorkSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/CityRescueSmoke.java
+          java -cp "$out" CityRescueSmoke
+

@@ -1677,6 +1677,10 @@ unclaimed and other eligible gates may support independent parties or authorized
 solo raids. Guild-owned and government-restricted gates use permits or owner
 authorization rather than a blanket guild-membership requirement. Exceptional
 solo clearance is based on demonstrated capability, not party size alone.
+Under [S-rank solo clearance](ALPHA3_LIVING_CITIES.md#s-rank-solo-clearance),
+players and NPC Hunters can earn a one-time permit without a prior solo S-rank
+clear. One verified solo S-rank clear grants provisional clearance and three
+total grant permanent clearance. Reevaluation remains optional.
 Preserve native SLR dungeon and access contracts where possible; test the
 integration rather than introduce competing gate owners.
 

@@ -190,7 +190,7 @@ Use detection, Association assessment, cordons, contracts, raids, evacuation, em
 
 **Combat readiness.** Assess actual power, equipment, condition, healing capacity, abilities and team composition against the encounter. Report roster shortfalls separately from combat risk. A high power total cannot buy clearance. Avoid universal class quotas. Audit existing power checks and party limits before changing them. Retain native safeguards and report unsupported party sizes until the integration can handle them.
 
-**Exceptional solo raids.** Allow an exceptionally capable Hunter to request explicit solo clearance based on demonstrated ability. A solo permit waives the ordinary roster minimum for that authorized Gate. Keep the relevant access rights, special approvals and native solo readiness checks. Rank or power alone never grants this exception.
+**Exceptional solo raids.** Allow an exceptionally capable Hunter to request explicit solo clearance based on demonstrated ability. Apply [S-rank solo clearance](#s-rank-solo-clearance) for one-time and standing exceptions. A solo permit waives the ordinary roster minimum for the Gate it covers. Keep the relevant access rights, special approvals and native solo readiness checks. Rank or power alone never grants this exception.
 
 **Illegal entry.** Keep unauthorized entry distinct from an approved raid. An explicit illegal route must record the violation and apply consequences through the existing Association enforcement and reputation systems. Reject invalid ordinary requests without treating a failed application as an offense. Preserve safe exit and rescue.
 
@@ -198,6 +198,23 @@ Use detection, Association assessment, cordons, contracts, raids, evacuation, em
 
 - [ ] **Worker 3** implements the shared roster checks, shortage reasons, recruitment and NPC selection. Test every row at the threshold, below headcount and below rank quota, including duplicate, unavailable and deceased members. Keep the existing rank-one examples as regression cases. The 602 + 289 pair needs its eligible 259 third member. The resulting 1,150 exceeds the 1,100 test target. The 338 + 327 pair remains short when the other candidates are ineligible. The 1,100 value belongs to that encounter only.
 - [ ] **Integration lead** connects the same rules to the Association, player and NPC entry, native party capacity, permits, illegal-entry consequences and final dispatch. Show unmet requirements to the player. Verify authorized solo, denied, illegal and ordinary raids through travel, offscreen resolution and restart. Check that a changed roster cannot reuse old clearance and that fees, consequences and rewards settle once. Keep earlier failure evidence and verify the larger parties in the approved private CI build before acceptance.
+
+#### S-rank solo clearance
+
+**Owner decision, 2026-12-15.** Players and exceptionally capable NPC Hunters can earn the same clearance. The Association can approve a first solo attempt **without a previous solo S-rank clear**. A Hunter can choose an official reevaluation, present verified achievements such as solo A-rank clears or defeating an S-rank monster, or rely on credible reports from officials or Hunters who witnessed combat during a raid or dungeon break. These are alternative ways to demonstrate readiness. Show which evidence the Association considered and why it approved or denied the request.
+
+| Evidence available to the Association | Solo authorization |
+| --- | --- |
+| Sufficient demonstrated ability, zero solo S-rank clears | Issue a one-time permit for one identified S-rank Gate. |
+| 1 or 2 verified solo S-rank Gate clears | Grant provisional clearance for further eligible S-rank Gates, including the attempts needed to reach three clears. |
+| 3 verified solo S-rank Gate clears in total | Grant permanent clearance. No repeat application for the solo exception at each eligible S-rank Gate. |
+
+**Limits.** An approved solo exception replaces the ordinary S-rank team and guild coordination requirements. It does not confer ownership or waive licensing, restricted-site approvals, other Gate rights or current combat readiness checks. Keep the ordinary party rules for group attempts. Count each verified successful solo S-rank raid once per Hunter, including the first permitted clear. Group clears, failed attempts and duplicate reports do not advance the count. A failed first attempt leaves the Hunter able to apply again with evidence.
+
+**Concealment.** Reevaluation is optional. Base decisions on what the Association can verify. A Hunter may keep their strength hidden. A witness can establish an observed feat without revealing the Hunter's private stats, System or God identity. Hidden power, God qualification, registered rank or payment alone cannot grant clearance.
+
+- [ ] **Worker 3** models evidence, eligibility and clearance progression for players and NPCs, including distant NPC raids. Test each first-permit route independently, insufficient evidence, concealment and the 0, 1, 2 and 3 clear boundaries.
+- [ ] **Integration lead** connects the shared decision to Association applications, permit use, entry and verified raid completion. Test the full path from zero through permanent clearance, including a failed attempt and reapplication, wrong-Gate reuse, access restrictions, duplicate completion and save/reload. Preserve safe return travel.
 
 #### Simple construction in Alpha 3
 

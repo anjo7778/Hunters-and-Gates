@@ -4,6 +4,8 @@
 
 **Six-city plan.** The [Main city roster](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) retains Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth national site in Alpha 3.1. Adapt Zeemo’s Future City as the luxury world capital for Alpha 3.2. Both additions await import and verification.
 
+**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Qualify the Mattupolis week with earned income, then national scaling and international travel.
+
 **Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
 
 **Alpha 3.1.1 roads and free roam.** [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving) covers the mod trials, reusable street upgrades, signs, signals, billboards, parking, bridges and a car for local exploration. Keep the Lakeline fix first, then validate one district before wider rollout.

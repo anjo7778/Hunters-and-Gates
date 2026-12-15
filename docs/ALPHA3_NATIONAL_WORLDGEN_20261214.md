@@ -31,6 +31,8 @@ Six cities are selected for the main world. The first four share a private refer
 
 ### 3.1.1 — Imported-city correctness and performance first
 
+**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Codex should implement by milestone, beginning with the existing Lakeline priority. Record the seven-day run separately from free roam and staged recovery cases. Verify nearby rush-hour traffic, long-term save growth and safe upgrades before international scaling.
+
 **Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
 
 After the Lakeline fix, follow [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving). Compare existing providers on a disposable district, validate signals, signs, parking, billboards and bridge approaches, then leave a car ready for local free roam. Qualify the pilot before scaling to all four cities. Carry the emergency display integration into 3.1.3.

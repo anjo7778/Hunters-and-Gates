@@ -5,13 +5,13 @@
 **Current owner-approved Judgment-first, living-world-first release scope.** Read the
 [consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first,
 particularly section 3.3 for the streamlined pre-1.0 scope and acceptance matrix.
-It includes the previously agreed hybrid city generation, reuse-first and zero-cost
+It includes the imported-city approach, reuse-first and zero-cost
 asset policies, latest local Sans redesign requirement, parallel worker workflow,
 permanent UI/visual/audio track, and the newly approved Guild Empire, Hunter
 Ascension, Sovereign Covenants/Apostles, Human Conflict and Underworld, era-aware
 World Progression Director and divine monster expansion.
 
-**Alpha 3 sequencing and testing update (2026-12-14):** Read [the national-first world generation and dual-runner handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md). Both pre-spawn delays are the first optimization priority. Codex owns implementation/test selection; ChatGPT primarily maintains design and roadmap. Use public Linux and private Windows testing concurrently when safe and source-matched. Automatic dispatch remains to be implemented; no new qualification is implied.
+**Alpha 3 update (2026-12-14).** The owner selected authored city imports as the primary method for new urban areas. The private four-city Archipelago is the reference. Retain CityWorld for existing saves and comparisons. Follow the [national implementation and testing handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md) for lane checks, startup profiling, asset rights and qualification. This decision changes the plan only. It does not authorize distribution, activation or save migration. Codex owns implementation and test selection. Keep source-matched public Linux and private Windows testing where safe. Automatic dispatch remains pending.
 
 **Mandatory Codex expansion lock:** [POST_1_0_EXPANSION_ROADMAP.md](POST_1_0_EXPANSION_ROADMAP.md) is inactive/reference-only. Do not use it for implementation, planning, workers, branches, assets, tests, merges or prerequisites until the complete main roadmap through 1.0 is integrated, verified and explicitly accepted, and the owner separately authorizes expansion development. No post-1.0 parallel workers. Continue only approved main-roadmap work, preserve deferred code, and do not treat this backlog as an instruction set.
 
@@ -19,7 +19,7 @@ World Progression Director and divine monster expansion.
 | --- | --- |
 | Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |
 | Alpha 2 — Age of Monarchs | Full Judgment, reused native Shadow, seven functional simplified Monarchs, shared progression and representative endgame qualification; no seven separate bespoke God campaigns. |
-| Alpha 3.1 — National Civilization | Optimize and correct Tellus/CityWorld first with one country and five planned city sites; then licensed architecture, functional cities, Society/Gates/intelligence, Guild Empire/deputy management, Ascension, Covenants/Apostles, human conflict and World Progression Director. |
+| Alpha 3.1 — National Civilization | Qualify imported cities, street connections and performance first with one country and five planned sites, then licensed architecture, functional cities, Society/Gates/intelligence, Guild Empire/deputy management, Ascension, Covenants/Apostles, human conflict and World Progression Director. |
 | Alpha 3.2 — International Civilization | Measure and qualify multiple countries after the national baseline; retain existing multi-country code and saved geography. |
 | Alpha 4 — War of Sovereigns | Dynamic eras, rival Monarchs and patron factions, shared advanced Ascension/Covenants, international guild branches, human and supernatural conflicts, small divine roster and functional disaster recovery. |
 | Beta — Complete Experience | Integrated ordinary gameplay, balancing, performance, persistence, visuals/UI/audio, compatibility and acceptance. |
@@ -127,7 +127,7 @@ are not the new release numbers.
 | --- | --- |
 | Alpha 1 - Awakening | Six native SLR Hunter classes, combat/movement, awakening/ranks/skills, Gates, Hunter Association, guilds, basic NPC Hunter activities, equipment/economy, basic functional settlements, Waystones, and verified existing events/services. |
 | Alpha 2 - Age of Monarchs | Nine Monarchs, Sans V2, advanced leveling/mastery, Authority, God qualification and deeper endgame. |
-| Alpha 3 - Modern Civilization | Tellus/CityWorld, regional architecture, functional living cities and deeper civilian life. |
+| Alpha 3 - Modern Civilization | Imported urban layouts, compatible national geography, regional architecture, functional living cities and deeper civilian life. |
 | Alpha 4 - Living World | Regional production, utilities, autonomous construction/upgrades, reconstruction and dynamic history. |
 | Beta - Complete Experience | Combined enabled systems, long-running simulation, balancing, performance, visual polish and ordinary gameplay qualification. |
 
@@ -1408,7 +1408,7 @@ requests. See [the road-network guide](PHASE4_ROAD_NETWORK.md) and
 
 | Subphase | Accepted scope |
 |---|---|
-| 4.1 | Country territories, capital and regional city placement; Lost Cities profile/style integration |
+| 4.1 | Country territories, capital and regional city placement, qualified city imports and road integration |
 | 4.2 | Gate ownership, raid rights, Association permits and independent solo access |
 | 4.3 | Connected city street, regional, national and international road graph |
 | 4.4 | Vehicle-friendly road construction, bridges, tunnels, intersections and border crossings |
@@ -1427,14 +1427,7 @@ requests. See [the road-network guide](PHASE4_ROAD_NETWORK.md) and
 | 4.17 | Gate ecology, civilian disasters, evacuation, emergency services and reconstruction |
 | 4.18 | Street addresses, freight and additional modern transport services |
 
-Use The Lost Cities as the primary modern physical city generator, subject to
-verified Minecraft 1.21.1 / NeoForge 21.1.259 integration. Discover its actual
-city and road placement capabilities for the pinned version before relying on
-them; do not assume that existing highways form a connected network. Reuse its
-roads, styles and templates wherever feasible, and add a bounded custom planner
-and missing-link generator where needed. Keep cities and national borders
-consistent with Phase 3's country records. Avoid medieval structures, damaged
-or obstructed roads by default, and unintended duplicate structures.
+Use the imported-city method in [master roadmap section 4.1](MASTER_RELEASE_ROADMAP_20261212.md#41-imported-cities-and-national-geography) for new physical cities. Validate Minecraft 1.21.1 and NeoForge 21.1.259 compatibility. Derive the road graph from surveyed city streets and prove each intercity connection. Add bounded links where needed. Keep city placement and national borders consistent with Phase 3 country records. Preserve original architecture and avoid damaged roads, unintended duplicate structures and changes to old saves. Older generator-specific implementation notes remain compatibility history.
 
 ### Connected road network and vehicle integration
 

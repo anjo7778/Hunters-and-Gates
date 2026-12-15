@@ -877,7 +877,7 @@ persisted defaults:
 | Starting Hunter population | Small 1,000; Normal 3,000; Large 10,000; Massive 50,000 (targets subject to workload validation; not a promise of supported sizes) |
 | Starting history | First Awakening (new gates); Developing (early guilds); Established (mature society); Veteran (decades of history) |
 | Dynamic progression | Enable/disable earned NPC growth |
-| Permanent NPC deaths | [NPC Hunter deaths are always permanent](ALPHA3_LIVING_CITIES.md#hunter-deaths-and-player-recovery). Any configurable behavior applies only to other NPCs. Preserve legacy save data. Players respawn, with destination pending. |
+| Permanent NPC deaths | [NPC Hunter deaths are always permanent](ALPHA3_LIVING_CITIES.md#hunter-deaths-and-player-recovery). Any configurable behavior applies only to other NPCs. Preserve legacy save data. Players respawn at the nearest safe, operating hospital. If none qualifies, use a safe home the player can access, then a protected public spawn. |
 | Dynamic guild formation | Enable/disable creation; preserve existing ownership |
 | Procedural world events | Configurable frequency/intensity, including optional conflict and crime |
 | Exceptional NPC awakenings | Enable/disable eligible rare outcomes within human limits and Phase 2.5 policy |

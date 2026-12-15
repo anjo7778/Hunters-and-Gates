@@ -32,7 +32,13 @@ These requirements replace conflicting realism targets, including older test pla
 
 **Confirmed rule — NPC Hunters.** Death is permanent. Injury can heal, but a dead Hunter can never respawn. Worker 3 must persist the outcome against the same Hunter ID across travel, chunk unloading, distant simulation, time skips and server restarts. Unloading, disconnects and missing records alone are never death. Reconcile rosters, leadership succession, contracts and pending transfers once. Preserve history. Any new recruit has a new identity. Preserve old save fields for compatibility and ensure the legacy optional death setting cannot revive NPC Hunters. The lead must verify this in-game, including a guild leader dying offscreen and a repeated death event.
 
-**Confirmed rule — players.** Players respawn. **Destination pending owner choice.** The recommendation is the nearest safe, operating hospital to the death site, using the originating Gate entrance for a dungeon death. If unavailable, try a safe home the player still has access to, then a protected public spawn. Recovery must remain possible without money or housing. Worker 2 identifies usable locations and the lead owns respawn integration. Keep the destination proposal separate from implementation until decided. Leave inventory, XP and other death penalties unchanged by this proposal.
+**Player respawn order (owner decision, 2026-12-15).** Use the first available destination in this order.
+
+1. **Hospital.** Respawn at the nearest safe, operating hospital to the death site. For deaths inside a dungeon, measure from the originating Gate entrance. Skip closed or unsafe hospitals.
+2. **Home.** If no hospital qualifies, use the player's home only if it is safe and the player still has access.
+3. **Protected public spawn.** If neither qualifies, use a safe public spawn. Players must be able to respawn even without money or housing.
+
+Worker 2 verifies hospital availability, home access and safe arrival points. The integration lead implements the order and tests all three outcomes in-game, including a dungeon death, a closed hospital, expired home access and a restart. Keep existing inventory, XP and other death penalties unchanged.
 
 ## 3.1.1 — Make adding a city routine
 

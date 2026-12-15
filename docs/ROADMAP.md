@@ -11,6 +11,8 @@ permanent UI/visual/audio track, and the newly approved Guild Empire, Hunter
 Ascension, Sovereign Covenants/Apostles, Human Conflict and Underworld, era-aware
 World Progression Director and divine monster expansion.
 
+**Open Alpha 3.1.1 fix — divided roads.** Correct the two-way markings on each half of divided boulevards. Check both sides together for consistent lane directions and intersection markings in all four cities. See the [Lakeline regression test](ALPHA3_NATIONAL_WORLDGEN_20261214.md#311--imported-city-correctness-and-performance-first).
+
 **Alpha 3 update (2026-12-14).** The owner selected authored city imports as the primary method for new urban areas. The private four-city Archipelago is the reference. Retain CityWorld for existing saves and comparisons. Follow the [national implementation and testing handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md) for lane checks, startup profiling, asset rights and qualification. This decision changes the plan only. It does not authorize distribution, activation or save migration. Codex owns implementation and test selection. Keep source-matched public Linux and private Windows testing where safe. Automatic dispatch remains pending.
 
 **Mandatory Codex expansion lock:** [POST_1_0_EXPANSION_ROADMAP.md](POST_1_0_EXPANSION_ROADMAP.md) is inactive/reference-only. Do not use it for implementation, planning, workers, branches, assets, tests, merges or prerequisites until the complete main roadmap through 1.0 is integrated, verified and explicitly accepted, and the owner separately authorizes expansion development. No post-1.0 parallel workers. Continue only approved main-roadmap work, preserve deferred code, and do not treat this backlog as an instruction set.

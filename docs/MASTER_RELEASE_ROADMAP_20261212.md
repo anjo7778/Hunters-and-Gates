@@ -240,6 +240,8 @@ No implementation, worker launch, CI result, release or merge is implied by this
 
 Use the private Metropolitan Archipelago as the working reference. It places Mattupolis, Midtown Manhattan, Lakeline and Greenfield in one ocean Overworld, connects them by road and bridge, and adapts their streets to a common driving standard. Preserve each city's architecture and neighborhood character. Qualify the method independently of the rights to any particular map. Keep third-party worlds and derived assets out of distribution until the intended uses are authorized.
 
+**Open Alpha 3.1.1 fix — divided roads.** Treat both sides of a median as one boulevard. On four-lane divided streets, require two lanes going the same way on each side, with opposing traffic across the median. Verify arrows, markings and stop lines across all four cities using the Lakeline regression test.
+
 Follow the [Alpha 3 national handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md) for implementation and testing. Start with safe import, physical terrain and street continuity, bounded startup and persistent identities. The national target remains one capital and four regional sites. The four-city demonstration leaves a fifth site to qualify. Alpha 3.2 still requires measured national acceptance. All required civilization gameplay below remains in scope.
 
 Use qualified, zero-cost building templates and original construction to fill missing facilities and adapt regions. Preserve architectural variety across North American, European, East Asian and other settings. Prior template-count ambitions remain optional.

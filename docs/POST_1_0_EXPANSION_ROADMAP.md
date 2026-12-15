@@ -119,6 +119,23 @@ Lower priority than combat, exploration and supernatural interactions. Audit def
 
 Keep Waystones, independent solo play and delegated guild operations convenient. No routine corporate micromanagement required for a Hunter. Use bounded abstraction for offscreen operations and actual physical custody for loaded actors. Preserve compatible old worlds, real economy and ownership, safe reconstruction, lawful assets and performance. Separate these into useful optional slices rather than a single mandatory civilization simulation.
 
+### Civilian life and city simulation
+
+**Moved here by the owner on 2026-12-15.** These optional systems are locked under section 0. They are outside Alpha, Beta and 1.0 acceptance. Keep existing implementations, test results and saved records for later review. No development or additional workers are authorized by this entry. The [Alpha 3 scope](ALPHA3_LIVING_CITIES.md#hunter-gameplay-in-alpha-3) remains playable without enabling any of these features.
+
+| Area | Optional Living Earth features |
+| --- | --- |
+| Streets and driving | Rush hours derived from individual commutes, detailed traffic control, queues, gridlock management, transport bookings and timetables, parking fines, abandoned vehicle processing and impound administration |
+| Vehicles and streetscapes | Fuel, EV charging, vehicle insurance and claims, detailed rental administration, large street decoration catalogues and advanced advertising with scheduled campaigns, rotating media and video |
+| World building | Cities beyond the six selected for Alpha, extensive suburbs, wilderness development, deeper procedural city generation, autonomous urban expansion and complex municipal infrastructure |
+| Housing and finance | Mortgages, bank loans, utility bills, automated household payments, landlord portfolios, tenant income collection, detailed real estate markets, property depreciation, disaster claims and compensation |
+| Ordinary premises | Fully furnishing ordinary buildings throughout the world, elaborate retail operations, detailed hotel administration and hospital management |
+| Civilian routines | Individual workweeks, employment contracts, shift swaps, chronotypes, naps, fatigue models, private appointments, physical commutes, job transfers and full household relocation workflows |
+| Civilian economy and services | Household budgets and financial histories, personal shopping decisions, full per-resident economic simulation, staff rosters, continuous coverage calculations and detailed emergency workforce dispatch |
+| Phone administration | Separate transport booking, appointment and bill calendars, insurance and property administration, civilian media management, household reminders and detailed personal finance screens |
+
+These deferrals concern ordinary civilian simulation. Hunter development, guild finances and autonomous raids, Gate alerts, rescues, basic medical care, reputation, city markets, simple property transactions and vehicle recovery remain part of the main game. Any future expansion must preserve those paths and avoid duplicate payments, identities or ownership.
+
 ### Advanced construction
 
 Deferred by owner decision on 2026-12-15. This optional construction simulation remains subject to the expansion lock in section 0. The main roadmap retains simple catalogue construction and disaster recovery.

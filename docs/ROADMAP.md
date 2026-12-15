@@ -4,19 +4,21 @@
 
 ## Revised master release roadmap — 2026-12-15
 
+**Hunter gameplay priority (2026-12-15).** [Alpha 3 scope and acceptance](ALPHA3_LIVING_CITIES.md#hunter-gameplay-in-alpha-3) supersedes earlier civilian realism requirements. Keep the six cities, hybrid world simulation, three-hour day, visuals and Hunter systems. Focus on finding Gates, preparing a team or going solo, clearing raids, trading rewards, gaining recognition and growing a guild. Keep civilian life lightweight. [Living Earth](POST_1_0_EXPANSION_ROADMAP.md#civilian-life-and-city-simulation) holds the deferred simulation features under the post-1.0 lock. Preserve earlier code, saves, tests and evidence.
+
 **Owner decision (2026-12-15).** [Alpha 3.2 — Metropolitan Expansion](ALPHA3_NATIONAL_WORLDGEN_20261214.md#alpha-32--metropolitan-expansion) replaces international expansion. No Alpha release requires countries, political borders, national governments or scaling by country count. Keep legacy code, save compatibility and test records. Reconsider countries only if the owner restores them after Alpha.
 
 **One shared world.** The [six-city plan](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) starts with the private reference maps of Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth city in Alpha 3.1. Adapt Zeemo’s Future City as the sixth city and sole world capital in Alpha 3.2. Both additions await import and verification.
 
-**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, configurable expenses, vehicle services, phone apps, social life, fame, city atmosphere and disaster recovery. Qualify the Mattupolis week with earned income, then verify the five-city economy and repeat the week alongside six-city travel tests.
+**Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, earned purchases, vehicles, the Hunter phone, social life, fame, emergency alerts and basic repairs. Qualify the Mattupolis week with earned income, then verify the five-city economy and repeat the week alongside six-city travel tests.
 
 **Construction scope (2026-12-15).** [Simple construction in Alpha 3](ALPHA3_LIVING_CITIES.md#simple-construction-in-alpha-3) covers limited development of approved vacant lots, player orders from a fixed catalogue, decorative work sites and basic repairs after Gate outbreaks. Keep large-scale disaster recovery in Alpha 4. Detailed construction simulation belongs exclusively to the locked [Living Earth expansion](POST_1_0_EXPANSION_ROADMAP.md#advanced-construction). This decision supersedes broader construction requirements for pre-1.0 releases.
 
 **Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
 
-**Alpha 3.1.1 roads and free roam.** [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving) covers the mod trials, reusable street upgrades, signs, signals, billboards, parking, bridges and a car for local exploration. Keep the Lakeline fix first, then validate one district before wider rollout.
+**Alpha 3.1.1 roads and free roam.** [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving) covers the mod trials, reusable street upgrades, signs, signals, Gate alerts, parking, bridges and a car for local exploration. Keep the Lakeline fix first, then validate one district before wider rollout.
 
-**Alpha 3 living cities.** [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) defines the approved calendar, individual NPC routines, property and service requirements, and a repeatable way to extend an existing archipelago. Use the new 180-minute default for new worlds. Preserve original saves and the current road priorities.
+**Alpha 3 living cities.** [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) defines the approved calendar, individual Hunters and basic civilian routines, property and service requirements, and a repeatable way to extend an existing archipelago. Use the new 180-minute default for new worlds. Preserve original saves and the current road priorities.
 
 **Current owner-approved Judgment-first, living-world-first release scope.** Read the
 [consolidated master release roadmap](MASTER_RELEASE_ROADMAP_20261212.md) first,
@@ -38,7 +40,7 @@ World Progression Director and divine monster expansion.
 | Alpha 1 — Awakening | Preserve candidate; finish outstanding human acceptance. |
 | Alpha 2 — Age of Monarchs | Full Judgment, reused native Shadow, seven functional simplified Monarchs, shared progression and representative endgame qualification; no seven separate bespoke God campaigns. |
 | Alpha 3.1 — Metropolitan Foundations | Qualify imported cities, street connections and performance first in one shared world, then licensed architecture, functional cities, Society/Gates/intelligence, Guild Empire/deputy management, Ascension, Covenants/Apostles, human conflict and World Progression Director. Qualify intercity simulation, economy and performance across five cities. |
-| Alpha 3.2 — Metropolitan Expansion | Connect Future City after 3.1 acceptance. Verify six-city travel, trade, migration, guild branches and rivalries, city and global recognition, simultaneous Gate emergencies, save continuity and performance. |
+| Alpha 3.2 — Metropolitan Expansion | Connect Future City after 3.1 acceptance. Verify six-city travel, trade, occasional simulated relocation, guild branches and rivalries, city and global recognition, simultaneous Gate emergencies, save continuity and performance. |
 | Alpha 4 — War of Sovereigns | Dynamic eras, rival Monarchs and patron factions, shared advanced Ascension/Covenants, advanced guild and faction alliances, human and supernatural conflicts, small divine roster and functional disaster recovery. |
 | Beta — Complete Experience | Integrated ordinary gameplay, balancing, performance, persistence, visuals/UI/audio, compatibility and acceptance. |
 | 1.0 | Stable, polished and documented RPG. |

@@ -1,10 +1,25 @@
 # Alpha 3 — Living cities, world time and adding cities
 
-Owner-approved design for the Metropolitan Archipelago. Implementation and acceptance remain open. Follow the [master roadmap](MASTER_RELEASE_ROADMAP_20261212.md) and [Metropolitan Archipelago handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md). Keep the current divided-road and Lakeline checks first. Preserve the Alpha 1 and 2 acceptance requirements, existing gameplay owners, the five-city and six-city milestones, and post-1.0 lock. Examples, prices, population limits and timing budgets below are starting points for measurement.
+Owner-approved design for the Metropolitan Archipelago. Implementation and acceptance remain open. Follow the [master roadmap](MASTER_RELEASE_ROADMAP_20261212.md) and [Metropolitan Archipelago handoff](ALPHA3_NATIONAL_WORLDGEN_20261214.md). Keep the Lakeline divided-road regression and prioritize remaining gameplay blockers. Preserve the Alpha 1 and 2 acceptance requirements, existing gameplay owners, the five-city and six-city milestones, and post-1.0 lock. Examples, prices, population limits and timing budgets below are starting points for measurement.
+
+## Hunter gameplay in Alpha 3
+
+**Owner decision, 2026-12-15.** Build the world around the Hunter's choices. Players can stay independent, work with friends or run a guild. They can find a Gate, assess risk, prepare, raid, rescue civilians, sell materials, improve equipment and see their reputation change. Housing, transport and city services should support that experience.
+
+Keep the six distinct cities, the shared three-hour day, visual improvements and hybrid simulation. Simulate nearby action directly, track important people and events while away and aggregate ordinary background activity. The first five cities qualify in 3.1. Future City joins as the sole world capital in 3.2. The import tool remains reusable.
+
+| Responsibility | What must work before advancing |
+| --- | --- |
+| Roads and integration | Safe, readable routes to services and Gates, working cars, walking, Waystones, parking, recovery, basic traffic and emergency alerts. Move on when a route is safe, functional and visually acceptable. Record cosmetic imperfections separately. |
+| Imports | Rights, conversion, stable identities, route and service connections, rollback, upgrades and preservation of prior cities and player edits. |
+| Buildings | Enter, use and leave Hunter facilities and selected homes. Verify transactions, access rights, protected possessions, simple construction and repair. |
+| Society | Hunters pursue goals, compete, raid and recover independently. Civilians follow simple routines, use public spaces, recognize Hunters and react to danger. Services and finite markets remain usable. |
+
+These requirements replace conflicting realism targets, including older test plans. The [Living Earth backlog](POST_1_0_EXPANSION_ROADMAP.md#civilian-life-and-city-simulation) is locked until after 1.0 and separate owner approval. Retain previous work, saved data and failure records. Record deferred tests as deferred. Check any functionality that remains enabled and preserve current safety, compatibility and performance tests.
 
 ## 3.1.1 — Make adding a city routine
 
-A supported city, village or wilderness island should require one local folder and a versioned manifest. Provide a guided import command or screen, a sample manifest and a short operator guide. The owner supplies the map, display name and desired role, previews the proposed location and connections, resolves only ambiguous items and confirms installation. Derive technical fields automatically where safe. No per-city Java edits, recompilation, global renumbering or full reimport. Never assume a fixed roster, capital name or city order.
+A supported city should require one local folder and a versioned manifest. Provide a guided import command or screen, a sample manifest and a short operator guide. The owner supplies the map, display name and desired role, previews the proposed location and connections, resolves only ambiguous items and confirms installation. Derive technical fields automatically where safe. No per-city Java edits, recompilation, global renumbering or full reimport. Never assume a fixed roster, capital name or city order.
 
 - Keep a permanent namespaced ID independent of display name, coordinates and list order. Use stable city, district and service identities in new worlds. Retain any country and province references in existing saves for compatibility. Preserve legacy numeric IDs and provider bindings. Detect capacity limits before writing. Extend capped registries compatibly before crossing their supported limits.
 - Record schema and pack versions, source and converted hashes, game version, dependencies, credits and use rights, bounds including underground structures, sea level, offsets, protected areas, spawn, road and bridge endpoints, Waystones and service anchors. Support local overrides for missed entrances, plots, lane directions and building types. Keep third-party archives and derivatives private unless authorized for distribution.
@@ -27,7 +42,7 @@ For Minecraft Java 1.21.1 NeoForge, check existing dependencies first. Record ex
 | [TrafficCraft](https://modrinth.com/mod/trafficcraft/versions) | Test working signal cycles, custom signs, stop, speed, one-way and construction signs. Compare stable and beta features where necessary. Check DragonLib requirements for the chosen version. |
 | [Roads](https://www.curseforge.com/minecraft/mc-mods/roads) | Compare layered surfaces with TrafficCraft on curves, ramps, parking, bridge transitions and high-speed driving. Select by collision, handling, appearance and cost. |
 | [CityWorks](https://modrinth.com/mod/cityworks) | Try adjustable streetlights, grouped lighting, overhead destination signs and street furniture. Verify the NeoForge minimum. Benchmark optional live camera monitors separately in Association, municipal, police and highway offices. |
-| [WATERFrAMES](https://modrinth.com/mod/waterframes/versions) | Test still images, rotation, emergency overrides and limited downtown video. Verify offline operation and local media support. Default to bundled textures if unavailable. Restrict external media to approved sources. |
+| [WATERFrAMES](https://modrinth.com/mod/waterframes/versions) | Optional only if a basic emergency display requires it. Prefer the existing local display and an offline fallback. |
 | [JINZAI Street Props](https://www.curseforge.com/minecraft/search?class=mc-mods&search=JINZAI%20Street%20props) and the [City Decorations Pack](ALPHA3_NATIONAL_WORLDGEN_20261214.md) | Inspect the 126-schematic pack first among supplemental assets. Compare scale, style, clearance and rendering cost with CityWorks and JINZAI. Keep useful pieces without duplicate clutter. |
 | Automobility, JourneyMap and Waystones | Verify the existing vehicle configuration, route labels, destination discovery and fast travel together. Provide a usable car in the free-roam test profile. |
 
@@ -42,39 +57,39 @@ For Minecraft Java 1.21.1 NeoForge, check existing dependencies first. Record ex
 
 ### Upgrade imported streets once
 
-1. Extend the guided city import with a versioned infrastructure profile. Define driving side, signal style, marking colors, surface, streetlight design and spacing, bridge and highway sign standards, parking rules, district decoration and billboard density, emergency signs and protected areas. New cities inherit shared defaults with data overrides.
+1. Extend the guided city import with a versioned infrastructure profile. Define driving side, signal style, marking colors, surface, streetlight design and spacing, bridge and highway sign standards, parking rules, essential lighting, emergency signs and protected areas. New cities inherit shared defaults with data overrides.
 2. Survey offline using the existing street and service registries. Pair divided carriageways, determine lane directions and junctions, identify sidewalks, crossings, driveways, parking, service access and building entrances. Flag uncertain geometry for inspection. Skip unresolved placements.
 3. Preview a deterministic change map with affected chunks and conflicts. Preserve original maps, player edits, landmarks, doors, sightlines and accessible paths. Apply to a backed-up copy with rollback. Repeat the import and verify no duplicate signs, lights or parking spaces. Save prepared data and rebuild only changed areas.
 4. Place markings, lights, signs, parking and props from the approved layout. Validate drivable and walking routes before opening the district. Generate exit numbers, distances and directions from real connections. Keep road signs, JourneyMap labels and Waystone destinations consistent.
 
 ### Street details by location
 
-Use these as a placement catalog. Match the district and available space. Keep intersections and entrances clear.
+Use this catalogue selectively for safety, navigation and access. Preserve existing details where safe. Extensive decoration is optional Living Earth work.
 
 | Location | Details |
 |---|---|
 | Intersections | Stop lines, arrows, turn lanes, crosswalks, curb ramps, working vehicle signals, pedestrian walk signals and countdowns, street names, speed limits and one-way signs. Coordinate neighboring lights where supported. |
-| Residential streets | Driveways, parked cars, resident restrictions, mailboxes, recycling and garbage bins, hydrants, school zones, speed bumps, trees, utility boxes and storm drains. |
-| Downtown | Taxi stands, bus shelters, benches, bike racks, vending machines, newspaper stands, outdoor seating, playgrounds, chess tables, scaffolding, meters, accessible bays, loading zones and signed parking garage entrances. |
+| Residential streets | Clear entrances, sidewalks, safe parking, lighting and crossings. |
+| Downtown | Signs to services, accessible parking and safe pedestrian routes. |
 | Highways and bridges | Reusable bridge spans and smooth approaches, merges, exits, overhead signs, shoulders, guardrails, reflective markings, lighting, expansion joints, distance markers, service stations, maintenance access, breakdown areas and electronic traffic boards. |
-| Industrial areas | Loading docks, containers, truck bays, warehouses, fences, forklift areas, freight terminals, staff parking and dungeon material processing sites. |
+| Industrial areas | Clear access to workshops, shops and Gate material collection. |
 | Hunter facilities | Hunter and guild parking, Association directions, guild branding, mana monitoring sites, Gate warnings, temporary barriers, containment perimeters, evacuation routes, shelters and material collection truck bays. |
 
 ### Advertisements, alerts and traffic behavior
 
-- Use static art for small ads, shelters and highway boards. Rotate mall displays occasionally. Reserve animation for major downtown screens and cap simultaneous video. Cache assets, simplify distant displays and activate live feeds only while viewed.
-- Include original ads for clothing, restaurants, cars, apartments, insurance, malls, hotels, equipment, potions and auctions. Mix in guild recruitment, academy enrollment, tournaments, Hunter endorsements, rankings, material auctions and Association notices.
-- Connect selected boards to district events in 3.1.3. A nearby Gate or closure should override ads with the affected district, rank when known, evacuation guidance, detours and Hunter reporting location. Restore the schedule after clearance. Test overlapping alerts, restart, unavailable media and unaffected districts.
+- Reuse local static signs or the existing notice display. Show essential navigation and alerts even when optional artwork is unavailable.
+- Retain existing safe artwork and ambient signs. No advertising campaign, rotation or video player is required.
+- Connect selected boards to district events in 3.1.3. A nearby Gate or closure should override ordinary notices with the affected district, rank when known, evacuation guidance, detours and Hunter reporting location. Restore the previous notice after clearance. Test overlapping alerts, restart, unavailable media and unaffected districts.
 - Use a shared controller per junction. Keep signal and pedestrian timing playable independently of accelerated calendar time. Check conflicting movements, safe crossing time, chunk reloads and synchronization. Store parking as lightweight space records with access, occupancy and reservations.
-- Integrate nearby NPCs with legal routes, crossings, signals, parking, closures and rerouting as those systems become available. Demonstrate local rush-hour congestion from individual schedules in 3.1.4. Plan emergency vehicle priority, physical deliveries and expanded live monitoring for the later transport work. Keep full traffic simulation outside the Alpha 3 release requirements. Represent distant travel statistically without keeping cities loaded.
+- Limit nearby traffic to a manageable number of vehicles following usable roads, signals, crossings, parking rules and closures. Represent distant journeys by destination and elapsed time. Keep arrivals consistent without requiring a physical commute.
 
 ### Driving trial and rollout
 
 - [ ] Pass the Lakeline paired-carriageway regression first. Capture an unmodified district baseline with fixed settings, route and time of day. Use a copy containing an intersection, parking and a bridge approach or a connected test segment.
 - [ ] Drive an Automobility car both ways, turn, cross the bridge, park, exit and rejoin traffic. Check bumps, clipping, clearance, lane arrows, sightlines, crosswalks and pedestrian access. Verify correct signals and legible signs by day and at night.
-- [ ] Test an ad, emergency override and restoration with a controlled event. Verify the live event integration in 3.1.3. Check persistence after leaving the area and a full restart.
+- [ ] Test an ordinary notice, emergency override and restoration with a controlled event. Verify the live event integration in 3.1.3. Check persistence after leaving the area and a full restart.
 - [ ] Compare preparation and startup time, FPS, frame times, memory, server tick time and chunk loading against baseline. Record builds, coordinates, screenshots, failures and provider decisions. Disable or simplify expensive features and retest. Confirm no full street rescan at launch.
-- [ ] After automated checks, leave the local interactive free-roam client open at the test district with a usable car, controls, parking location and suggested route. Keep the original save intact. Report manual driving impressions separately from automated evidence.
+- [ ] After automated checks, prepare a separate local free-roam copy for owner review at the test district with a usable car, controls, parking location and suggested route. Keep the original save intact. Report manual driving impressions separately from automated evidence.
 - [ ] After the pilot passes, roll out one city at a time. Repeat lane, parking, bridge, route, performance and restart checks in each city. Verify each new city inherits the profile without city-specific code. Document any skipped areas and remaining manual checks.
 
 ## Shared Living Time
@@ -91,7 +106,7 @@ Use the existing authoritative world calendar. Default new worlds to **180 real 
 | 00–05 | Late night | 37.5 |
 
 - Offer 1, 1.5, 2, 3, 4, 6, 12 and 24 real-hour presets and validated custom duration. Provide 12/24-hour display, reminders and appointment countdowns. Keep phase lengths consistent with one clock rate. Default to no offline advancement and respect genuine singleplayer pause. Any optional speed controls must respect combat and active encounters.
-- Calendar time drives shifts, travel estimates, rent, wages, auction deadlines, restocks, construction, social events and outbreak deadlines. Measure real commutes and calibrate work, rewards, repairs and event frequency. At 8× a 30-day month takes 90 real hours without skips. Avoid months of mandatory idle waiting. The Director considers accomplishments and world conditions alongside elapsed time.
+- Calendar time drives shifts, travel estimates, rent, wages, auction deadlines, restocks, construction, social events and outbreak deadlines. Measure playable travel times and calibrate work, rewards, repairs and event frequency. At 8× a 30-day month takes 90 real hours without skips. Avoid months of mandatory idle waiting. The Director considers accomplishments and world conditions alongside elapsed time.
 - Preserve normal gameplay timing for combat, ability costs and cooldowns, stamina, mana regeneration, animations, reaction windows, AI combat, vehicle physics and movement. Ordinary Gates share the calendar. Special time dilation is deferred. Changing day length must never rebalance combat or reset a deadline.
 - At safe beds offer 1/2/4/6/8 hours, sunrise, selected time or legitimate recovery. Allow safe waiting for 15/30 minutes, an hour, an opening, raid or appointment. Preview consequences. Restrict skipping during combat and active encounters. Stop at critical danger, with optional reminders for guild requests and appointments. Never bypass trials or give free rewards.
 - Advance scheduled events in chronological order with bounded processing and durable transaction IDs. Avoid replaying every skipped tick. Test midnight, shift changes, weekends, interrupted sleep, reload during catch-up, speed changes and simultaneous deadlines. Compare normal versus skipped outcomes for the same scheduled obligations. No double wages, expired-contract revival, duplicated rewards or missed emergencies.
@@ -100,7 +115,7 @@ Use the existing authoritative world calendar. Default new worlds to **180 real 
 
 Survey imported buildings offline. Detect addresses, footprints, floors, doors, stairs, elevators, sidewalks, garages, rooms, existing furnishings and likely use. Store confidence and review ambiguous cases with editable overrides. Confirm paths from street to service desk or dwelling before advertising availability.
 
-Use five interior tiers from preserved exterior only, accessible lobby, modular functional floors, fully furnished building, through unique landmark. Retain authored furniture. Use compatible modular bedroom, kitchen, bathroom, living room, office, meeting, medical, shop, restaurant, gym, reception and guild layouts with budget through luxury variants. Prepare high-traffic interiors offline. Prepare other eligible rooms before entry under bounded workloads. Persist the layout once, protect player edits, and prevent visible rebuilding or duplicate inventory on revisit. Never sell an inaccessible shell.
+Retain existing architecture and furnishings. Focus working interiors on Hunter facilities, hospitals, equipment shops, selected homes, restaurants and dealerships. Ordinary buildings may stay decorative or use a simple lobby or modular interior. Keep advertised rooms accessible and safe. Protect possessions, player edits and saved layouts across revisits. Never sell an inaccessible shell.
 
 ## 3.1.3 — Living civilization
 
@@ -118,14 +133,14 @@ Use physical nearby NPCs, persistent individuals simulated at a distance, and ag
 
 Start Balanced and measure frame and tick headroom. Stagger nearby noncombat decisions roughly every 1–3 real seconds, idle decisions every 5–10 seconds and distant individual reviews every 30–120 seconds or on events. Sleeping actors need a wake event. Keep combat responsive. Batch background updates and wake urgent events promptly.
 
-- Persist chronotype, sleep need, schedule consistency, recovery, naps, preparation time, leisure interests and weighted personality traits. Initial mix for testing is 8% very early, 22% early, 35% regular, 20% late, 10% night owl and 5% irregular. Vary start times individually and by day. Support overnight sleep, late raid recovery, missed shifts, replacements and spontaneous plans.
-- Track NPC fatigue independently of combat stamina. Use 0–100 as a tuning scale with increasing rest preference, declining willingness to take optional work, and safe recovery at exhaustion. Account for exertion, injury, commuting, rest and sleep. No mandatory player fatigue. Later supernatural exceptions depend on earned abilities.
-- Use a seven-day calendar, individual workweeks, weekends, days off, flexible independent Hunters, on-call and overnight shifts. Account for measured travel, shift handoffs and coverage. Hospitals and emergency Association functions need continuous coverage or an explicit degraded-service state. Vary business hours, district rush periods, nightlife, weather responses and evacuation behavior.
-- Choose among feasible activities using obligations, health, funds, equipment, risk, ambition, relationships, appointments and travel cost. Respect current commitments to avoid constant replanning. Permit interruptions, overtime, shopping, training, social visits and rest. Test a full simulated week across shifts and cities, including a raid ending at 02:30. Check staggered departures, viable commutes and absence of synchronized citywide wake-ups.
+- **Hunters and important characters.** Preserve individual personalities, goals, training, ranks, progression, rivalries, relationships, injury, recovery and death. Keep independent raids, guild recruitment and leadership, delegated operations, NPC Monarch competition, Ascension, Apostles, rogue Hunters and black markets. Simulate real risks, resources and outcomes when the player is away.
+- **Ordinary civilians.** Use assigned occupations, simple day and night schedules and active or resting states. A resident can go to work, visit a restaurant, go home, recognize a famous Hunter or flee an outbreak. Keep meaningful contacts persistent. Background groups can use aggregate demand and broad economic status.
+- **Services.** Keep essential treatment and rescue available through basic service capacity and response rules. Use a clear fallback when a specific responder is unavailable. Preserve real costs, avoid double booking and keep access controls. Alpha acceptance does not depend on proving a full week of individual staff coverage.
+- **Acceptance.** Check civilian reactions at different times and during a Gate break. Leave the district and return after a restart. Verify a Hunter’s independent raid outcome, injury or recovery, guild funds, earned rewards and public recognition. Check that shelter and treatment remain reachable without simulating each civilian's workweek.
 
 ### B. Property, services and guilds
 
-Allow eligible residences, offices and commercial premises to be bought or rented subject to lawful ownership, availability, zoning, funds and actual access. Support leases, resale, multiple properties, home destinations, authorized renovation, invitations, storage, parking and a phone real-estate browser. Calibrate prices against earned income and real play time. Reuse the existing wallet, property and transaction records. Verify denial, interrupted purchase, restart, tenant access and resale.
+Allow eligible residences, offices and commercial premises to be bought or rented subject to lawful ownership, availability, zoning, funds and actual access. Support apartments, mansions, penthouses, simple leases, purchases, resale, home destinations, authorized renovation, invitations, storage, parking and the Properties app. Calibrate prices against earned income and real play time. Reuse the existing wallet, property and transaction records. Verify denial, interrupted purchase, restart, tenant access and resale.
 
 Players and NPC guilds may establish headquarters in suitable controlled properties, from a small office to a tower or complex. Register rooms for reception, recruitment, training, raid planning, storage, medical care, administration, garages and leadership. Tie capacity to usable facilities. Preserve Guild Empire, deputy delegation, branch expansion, existing economy and staff requirements. Keep physical driving optional for ordinary careers and distant trips. Maintain journey identity and arrival time through unload and return.
 
@@ -133,7 +148,7 @@ Players and NPC guilds may establish headquarters in suitable controlled propert
 
 Permit suitable outdoor, urban, industrial, interior, rooftop, underground, highway, wilderness and offshore Gate sites. Check footprint, access, hazard, population, alternate routes and active Gate density. Default Balanced protects player interiors from direct placement while nearby emergencies remain possible. Offer Protected, Immersive and Unrestricted options within technical safety limits.
 
-Use detection, Association assessment, cordons, contracts, raids, evacuation, emergency response, cleanup and reopening. Maintain real raid and reward ownership across distant resolution. Track compressed original blueprint references, renovations, occupants, damage, closures, repairs and insurance where available. Restore authorized edits and protect containers. Prioritize access, hospitals, infrastructure, housing and services. Test basic repairs in Alpha 3 and retain large-scale disaster recovery for Alpha 4.
+Use detection, Association assessment, cordons, contracts, raids, evacuation, emergency response, cleanup and reopening. Maintain real raid and reward ownership across distant resolution. Track compressed original blueprint references, renovations, occupants, damage, closures and repairs. Restore authorized edits and protect containers. Prioritize access, hospitals, infrastructure, housing and services. Test basic repairs in Alpha 3 and retain large-scale disaster recovery for Alpha 4.
 
 #### Simple construction in Alpha 3
 
@@ -148,11 +163,11 @@ Keep Hunter progression, Gates and guilds playable without managing a building p
 
 ### D. Distant cities and public information
 
-Continue employment, migration, finite trade, guild and Hunter decisions, Gate outcomes, recovery, property and regional history through existing simulation owners. Preserve consequences on return. Expose appropriate estimated city statistics, public rankings, news, notices and event history via phone and available public displays. Respect discovery and private information. Preserve intelligent raids, Ascension, Covenants, Apostles, human conflict and all remaining master-roadmap requirements.
+Continue basic routines, occasional simulated moves, finite regional trade, guild and Hunter decisions, Gate outcomes, recovery, property and regional history through existing simulation owners. Preserve consequences on return. Expose appropriate estimated city statistics, public rankings, news, notices and event history via phone and available public displays. Respect discovery and private information. Preserve intelligent raids, Ascension, Covenants, Apostles, human conflict and all remaining master-roadmap requirements.
 
 ## Everyday life and the seven-day playtest
 
-Approved 2026-12-15. Codex owns implementation and verification. These are Alpha 3 requirements. Keep the Lakeline divided-road correction first, followed by the existing district and vehicle trials. Reuse current services, the shared calendar, persistent identities and one transaction history. Track each milestone separately from the original free-roam and Survival checks.
+Approved 2026-12-15. Codex owns implementation and verification. These are Alpha 3 requirements. Reuse the Lakeline, district and vehicle trial results. Address remaining gameplay blockers before cosmetic work. Reuse current services, the shared calendar, persistent identities and one transaction history. Track each milestone separately from the original free-roam and Survival checks.
 
 ### 3.1.1 — Vehicles, streets and performance
 
@@ -162,52 +177,52 @@ Approved 2026-12-15. Codex owns implementation and verification. These are Alpha
 
 ### 3.1.2 — Housing, shops and transport facilities
 
-- Provide temporary accommodation for new arrivals, hotels and short-term rentals with check-in, checkout and secure belongings. Verify an affordable route to shelter and Association work before the player can afford a lease.
-- Give new and used vehicles physical dealerships, showrooms, ownership transfer, rental and return. Connect insurance, accident damage, repairs, fuel stations, electric charging, customization shops, private and public garages, reserved bays and parking to the same vehicle record.
+- Provide affordable temporary accommodation, secure belongings and a route to Association work before the player can afford a lease. A hotel needs only basic access, payment and checkout. Keep hospital treatment, restaurants and dealerships straightforward.
+- Allow players to buy a car at a dealership, transfer ownership, park and recover it. Keep owner, keys, condition, cargo and location consistent in one vehicle record.
 - Test buying, parking and retrieving a vehicle after a restart. Recover a stranded vehicle through the phone or a staffed service. Preserve cargo, prevent duplicate recovery and show the destination and charge before confirmation. Keep walking and Waystones viable for progression.
 
-### 3.1.3 — Household finances and social life
+<a id="313--household-finances-and-social-life"></a>
 
-- Make recurring personal expenses configurable. Show rent, electricity, water, due dates and total recurring costs before signing. Support reminders, optional automatic payments, a grace period, arrears and eviction with a documented way to recover belongings. Test insufficient funds, cancelled leases, skipped deadlines and a restart during payment. Never charge twice or silently erase possessions.
-- Support mortgages and bank loans with visible terms, repayment schedules and balances. Let owners manage multiple properties and collect rental income from actual tenants. Prevent double leasing, phantom income and payments after ownership changes. Balance against earned credits and real play time.
+### 3.1.3 — Hunter income, property and reputation
+
+- Show the price, rent, due dates and access conditions before purchase or lease. Support basic payment reminders and safe retrieval of possessions. Keep ordinary housing affordable from real contracts and preserve aspirational luxury homes.
+- Use one wallet and transaction history for Hunter rewards, equipment, repairs, rent and property purchases. Verify failed and interrupted transactions do not duplicate items or charges. Give guilds separate treasuries and spending permissions.
 - Persist NPC friendships, neighbour relationships and contact histories. Let witnessed deeds, reliable reports and public records influence recognition. Track local reputation in each city separately from worldwide fame. Test concealed identities, unknown Hunters and mistaken or unverified reports. Keep hidden abilities and private System information out of public reactions.
-- Connect recognition to fans, interview requests, sponsorship offers, guild recruitment and invitations to exclusive events. Let civilians react to destructive battles, file complaints and trigger investigations based on evidence. Test both justified emergency action and avoidable damage.
+- Connect recognition to civilian reactions, guild recruitment, rivals, contract offers and invitations. Keep solo play viable and preserve private identities.
 
 ### Smartphone services
 
-Use the existing public phone and underlying service records. Every action should show the current outcome or a reason it is unavailable. Keep private System data separate.
+Use eleven public apps backed by the existing service records. Show the result of each action or explain why it is unavailable. Put emergency actions in Gates, deadlines beside the relevant contract or listing and public reputation in Rankings. Keep private System data separate.
 
 | App | Player actions |
 | --- | --- |
-| Maps | Navigate to entrances with GPS, traffic, closures and detours |
-| Banking | Review income and expenses, transfer credits and manage automatic payments |
-| Real estate | Find, buy, rent and manage properties |
-| Garage | Locate vehicles, check insurance and request recovery |
-| Hunter Association | Check ranks, licences and contracts |
-| Guild | Recruit, manage members and communicate |
-| Marketplace | Trade equipment and materials and participate in auctions |
-| News | Follow city and worldwide developments |
-| Contacts | Call and message NPCs and review relationships |
-| Emergency | Report Gates and request assistance |
-| Transport | Book taxis and check public transport, fares and arrival times |
-| Calendar | Review appointments, raids and payment deadlines |
-| Reputation | Review public recognition and media coverage by region |
+| Hunter Association | Check ranks, licences, evaluations and contracts |
+| Gates | Locate and assess Gates, join raids, receive alerts, report threats and request assistance |
+| Guild | Recruit, communicate, delegate, inspect funds and review raids |
+| Marketplace | Trade equipment and materials, bid at auctions and collect purchases |
+| Banking | Check income, balances, transfers and receipts |
+| Properties | Find, buy, rent and access homes and guild premises |
+| Garage | Locate, park and recover owned vehicles |
+| Maps | Navigate to entrances, Waystones, closures and detours |
+| News | Follow Gate outbreaks and city and worldwide events |
+| Contacts | Message NPCs and follow relationships |
+| Rankings | Check local and global Hunter and guild standings and public recognition |
 
 ### Street life and disaster recovery
 
-- Vary ambient sound by district and time, including distant traffic and emergency sirens. Tie apartment lights to occupancy, restaurant crowds to meal times and nightlife to opening hours. Include nightclubs, shoppers with bags, construction sites, performers, vendors, holiday events and seasonal decorations. Let weather change pedestrian routes and outdoor activity. Link Hunter advertising to public sponsorships.
-- Use bounded crowds around incidents, respecting cordons and evacuation paths. Deliver evacuation alerts on phones, close affected roads and reroute traffic. Provide emergency shelters, temporary accommodation for displaced residents, hospital overflow handling and missing-person reports with resolution updates.
-- Track insurance claims and compensation, temporary business relocation, reopening, memorials after major disasters and district property values after repeated Gate damage and recovery. Verify that phone listings, prices, access and resident destinations reflect the same state after a restart.
+- Keep district ambience, lighting, nearby pedestrians and emergency sirens. Use simple day and night variations. Protect performance and the existing visual direction.
+- Use bounded crowds, alerts, cordons, safe routes, shelter, rescues and basic medical response. Keep emergency consequences visible without managing a workforce.
+- Close damaged services, complete basic repairs and reopen them. Verify phone listings, ownership, access and inventories agree after restart. Keep large-scale disaster recovery in Alpha 4.
 
 <a id="314--national-scaling-and-recovery"></a>
 
 ### 3.1.4 — Intercity simulation, economy and optimization
 
-Qualify Mattupolis, Midtown Manhattan, Lakeline, Greenfield and Weston City together. Compare local jobs, wages, housing costs, goods and services. Verify a resident can relocate for a job and that trade affects real stock at both ends of the journey. Follow the same people and goods through travel, unload and restart.
+Qualify Mattupolis, Midtown Manhattan, Lakeline, Greenfield and Weston City together. Use regional demand and finite stock to vary equipment and material prices. Check an affordable restock, a shortage and a cross-city trade with matching inventory and payment records after unload and restart. Represent occasional relocation with a persistent destination and identity. Preserve existing housing rights.
 
-- Demonstrate nearby NPC traffic with morning and evening rush hours driven by actual shifts. Check signals, crossings, parking, queues, detours and gridlock recovery. Keep distant journeys statistical. Reserve full physical traffic across the entire world for later work.
-- Reconcile abandoned vehicles through recorded storage or impound with owner notification and retrieval. Never treat an unloaded vehicle or an offline owner as abandonment. Activate interiors only as needed and preserve offscreen schedules and outcomes.
-- Run multi-week simulation tests across presets. Track disk growth, duplicate entities, parked vehicles, stalled jobs, housing availability, essential stock, wages, debt and transaction counts. Test recovery from an economic deadlock through accessible work, shelter and essential supplies. Preserve legitimate losses and prevent free-money loops.
+- Check basic traffic near the player, working signals, crossings, parking, detours and access to emergency routes. Abstract distant travel and verify arrival times.
+- Recover a stranded car without duplicate charges or cargo. Keep parked vehicles safe while unloaded or while owners are offline. Activate interiors only as needed.
+- Run multi-week simulation tests across presets. Track disk growth, duplicate entities, parked vehicles, stalled raids, housing access, essential stock, guild funds, wages and transaction counts. Test recovery from an economic deadlock through accessible work, shelter and essential supplies. Preserve legitimate losses and prevent free-money loops.
 - Use server-controlled multiplayer time. A single player must not advance other players through commitments or danger. Test a declined skip, agreed skip, disconnect, active raid, simultaneous rent and wage deadlines, and restart during catch-up. Compare with normal elapsed time.
 
 <a id="32--international-travel-and-the-world-capital"></a>
@@ -217,7 +232,7 @@ Qualify Mattupolis, Midtown Manhattan, Lakeline, Greenfield and Weston City toge
 Add Future City as the sole world capital after 3.1 acceptance. Apply the [Metropolitan Expansion requirements](ALPHA3_NATIONAL_WORLDGEN_20261214.md#alpha-32--metropolitan-expansion) to all six cities. Record a result for each city and each return journey.
 
 1. Reach each city from the connected road network, use a local Association branch and a working service, inspect housing and complete a transaction. Verify walking and discovered Waystones support travel without owning a car. Repeat representative journeys by car and check parking and retrieval.
-2. Compare real prices and opportunities. Follow a local deed into city rankings and credible worldwide coverage. Check an unknown Hunter remains unknown elsewhere without a report. Verify branch records, guild rivalry, NPC moves and changes in unloaded cities.
+2. Compare real prices and opportunities. Follow a local deed into city rankings and credible worldwide coverage. Check an unknown Hunter remains unknown elsewhere without a report. Verify branch records, guild rivalry, occasional simulated moves and changes in unloaded cities.
 3. Visit Future City early, take transit to a tower and return safely. Check eligibility separately for premium property, elite events and auction purchases. Confirm local and central Association records agree after reopening the save.
 4. Return home after travel, unload and restart. Verify tenancy, belongings, vehicles, balances, contacts, fame, deadlines and guild accounts. Test simultaneous Gate alerts and recovery separately from ordinary play.
 5. Repeat the seven-day Survival route on the integrated six-city world. Keep the original district run, the six-city travel checks and staged recovery evidence separate. The week does not require visiting all six cities.
@@ -230,16 +245,16 @@ Start in the Mattupolis pilot district with one new Survival character, limited 
 | --- | --- |
 | 1 | Find temporary lodging, locate the Association and accept attainable work on foot |
 | 2 | Clear a suitable Gate, return, sell materials and cover recovery or repair costs |
-| 3 | Compare listings, rent an affordable apartment, store belongings and meet a neighbour |
-| 4 | Complete more work, build a relationship and check income, expenses and public recognition |
+| 3 | Rent an affordable apartment, store belongings and check access after leaving |
+| 4 | Prepare for another raid, interact with a guild or independent Hunter and check earnings and recognition |
 | 5 | Buy an affordable used car with earned funds, register it and park near home |
-| 6 | Commute through traffic, use a shop, pay a due expense and follow a local alert or detour |
+| 6 | Respond to a Gate notice, use a detour or Waystone, resupply and pay a due expense |
 | 7 | Return home, restart the client and verify tenancy, belongings, car, contacts, earnings and deadlines |
 
-Use a short lease or expense genuinely due that week. Test longer billing cycles, missed rent, eviction, disaster displacement and stranded recovery in separate branches of the save. If honest earnings cannot cover the route, report the shortfall and review affordability. Do not force events into the main run or count a staged scenario as natural play. Retain the existing home purchase, guild founding, death and restart checks below.
+Use a short lease or a real expense due that week, such as an equipment repair. Test lease expiry, denied access, protected belongings, disaster displacement and stranded recovery in separate branches of the save. If honest earnings cannot cover the route, report the shortfall and review affordability. Do not force events into the main run or count a staged scenario as natural play. Retain the existing home purchase, guild founding, death and restart checks below.
 
 ## Playable district acceptance
 
-Begin with one Mattupolis neighborhood. Pilot targets are three apartment buildings, 20 purchasable units, ten houses, eight shops, three restaurants, a hospital, an Association, three guilds, two eligible player headquarters, functional parking, local Waystones and suitable Gate locations. Start with 65 nearby actors and 300–500 individually simulated residents if performance permits. Tune density after measurement.
+Begin with one Mattupolis neighborhood. Pilot targets are three apartment buildings, 20 purchasable units, ten houses, eight shops, three restaurants, a hospital, an Association, three guilds, two eligible player headquarters, functional parking, local Waystones and suitable Gate locations. Start with the Balanced nearby budget if performance permits. Use aggregated background activity and persistent Hunter records. Tune density after measurement.
 
 Demonstrate the same Survival character leaving home, traveling to the Association, taking and clearing a legitimate Gate, selling materials, repairing equipment, buying property, founding a guild, recruiting and returning home. Verify death, recovery, full restart, distant-city changes, interrupted transactions and preserved renovations. Record performance and provide an isolated interactive free-roam copy for owner review with working cars and actual control references. Preserve the clean baseline. Keep manual exploration separate from earned Survival evidence.

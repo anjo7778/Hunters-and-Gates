@@ -234,6 +234,8 @@ No implementation, worker launch, CI result, release or merge is implied by this
 
 ## 4. Alpha 3 — Hunter Civilization
 
+**Approved living-city requirements.** Follow [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) alongside the national handoff. Default new worlds to a three-hour day at constant 8× calendar speed. Preserve gameplay timing and existing save clocks. Include individual sleep, shifts and fatigue, time skipping, tiered interiors, property and guild premises, urban Gates, restoration, distant society and news. New supported cities must be installable through a guided, data-driven import without per-city code or rebuilding existing regions. Prove expansion on a copy of the four-city save.
+
 **Owner decision, 2026-12-14.** Use imported city maps as the primary source of urban layouts for new Hunters & Gates worlds. This supersedes the earlier direction to prioritize CityWorld generation. Keep CityWorld for existing saves and controlled comparisons. Preserve compatible Tellus geography, country and province identities, and existing gameplay systems.
 
 ### 4.1 Imported cities and national geography

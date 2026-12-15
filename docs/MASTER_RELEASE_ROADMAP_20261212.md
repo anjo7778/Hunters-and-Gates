@@ -234,6 +234,8 @@ No implementation, worker launch, CI result, release or merge is implied by this
 
 ## 4. Alpha 3 — Hunter Civilization
 
+**Alpha 3.1.1 vehicle task.** Codex owns the [Kuruma conversion pilot](ALPHA3_LIVING_CITIES.md#kuruma-conversion-pilot) for HYPER Motors Dasko and Raijo, including source review, implementation and in-game comparison with Automobility. Keep the existing road fix first.
+
 **Alpha 3.1.1 street upgrades.** Follow [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving) after correcting divided lanes. Evaluate reusable mods, prepare upgrades offline and run a one-district driving and performance trial before four-city rollout. Include playable free roam and district alerts. Full traffic simulation stays deferred under section 3.3.
 
 **Approved living-city requirements.** Follow [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) alongside the national handoff. Default new worlds to a three-hour day at constant 8× calendar speed. Preserve gameplay timing and existing save clocks. Include individual sleep, shifts and fatigue, time skipping, tiered interiors, property and guild premises, urban Gates, restoration, distant society and news. New supported cities must be installable through a guided, data-driven import without per-city code or rebuilding existing regions. Prove expansion on a copy of the four-city save.

@@ -31,6 +31,15 @@ For Minecraft Java 1.21.1 NeoForge, check existing dependencies first. Record ex
 | [JINZAI Street Props](https://www.curseforge.com/minecraft/search?class=mc-mods&search=JINZAI%20Street%20props) and the [City Decorations Pack](ALPHA3_NATIONAL_WORLDGEN_20261214.md) | Inspect the 126-schematic pack first among supplemental assets. Compare scale, style, clearance and rendering cost with CityWorks and JINZAI. Keep useful pieces without duplicate clutter. |
 | Automobility, JourneyMap and Waystones | Verify the existing vehicle configuration, route labels, destination discovery and fast travel together. Provide a usable car in the free-roam test profile. |
 
+### Kuruma conversion pilot
+
+**Alpha 3.1.1 • Codex implementation task • 2026-12-15.** After the Lakeline divided-road correction, evaluate Kuruma as the driving engine for two HYPER Motors cars on NeoForge 1.21.1. Keep Automobility as the comparison and fallback. Installing two engines side by side does not transfer physics.
+
+1. Codex owns sourcing and verification. Check existing project inputs, [HYPER Motors 1.0.2](https://www.curseforge.com/minecraft/mc-mods/hyper-motors/files/10051045), [Kuruma](https://modrinth.com/mod/kuruma) and its [car pack guide](https://kuruma.jdm-mc.com/guide-car.html). Record exact versions, checksums and permitted uses. Distinguish modpack inclusion, adaptation and redistribution. Keep third-party assets out of the public repository. If source art or permission is missing, document the gap and continue independent tests with original fixtures.
+2. Target Dasko (everyday) and Raijo (sport) first. For creator-provided or user-supplied assets cleared for adaptation, implement a repeatable local conversion to Kuruma packs. Align scale, axes, wheel centres, body, seating and collision bounds. Verify paints, lights, doors and individual handling. Report any unsupported features explicitly.
+3. Test both cars on the same disposable district route as Automobility. Check spawning, camera and key conflicts, steering, braking, slopes, bridge clearance, parking, passenger synchronization, save/rejoin and frame and tick costs. Preserve walking and Waystones. Record the exact builds and native results.
+4. Keep both conversions open until the actual cars pass. Sample bodies and archive checks alone do not qualify. Report a recommendation before expanding to the remaining 28 cars or changing the active vehicle provider.
+
 ### Upgrade imported streets once
 
 1. Extend the guided city import with a versioned infrastructure profile. Define driving side, signal style, marking colors, surface, streetlight design and spacing, bridge and highway sign standards, parking rules, district decoration and billboard density, emergency signs and protected areas. New cities inherit shared defaults with data overrides.

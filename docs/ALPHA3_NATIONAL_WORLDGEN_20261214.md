@@ -6,13 +6,36 @@ Owner-approved sequencing change; design and implementation handoff, not complet
 
 Follow [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) throughout 3.1. Establish the versioned city import and safe expansion workflow in 3.1.1, including a fifth-site trial on a disposable save. Qualify accessible interiors in 3.1.2. Use the shared 180-minute day, individual routines and playable neighborhood test in 3.1.3. Preserve existing clocks and property changes. The Lakeline road regression remains open.
 
+### Main city roster
+
+Six cities are selected for the main world. The first four share a private reference save. Weston and Future City are planned additions. Keep the five-site national test separate from the international capital. Count only verified imports as playable cities.
+
+| City | Role in the rollout | Starting point |
+| --- | --- | --- |
+| Mattupolis | National reference | Preserve existing geography and identity |
+| Midtown Manhattan | National reference | Preserve existing geography and identity |
+| Lakeline | National reference | Retain the divided-road regression |
+| Greenfield | National reference | Preserve existing geography and identity |
+| Weston City | Fifth national site, luxury coastal metropolis | Test the waterfront, transit, homes and commercial access in Alpha 3.1 |
+| Future City | Sixth site, world capital above national capitals | Prepare adaptations in isolation, qualify international access in Alpha 3.2 |
+
+**Weston City by TheBuildingDuck.** Prefer [V0.4](https://www.curseforge.com/minecraft/worlds/weston-city/files/10278688) for the international airport, expanded waterfront, two additional marinas, downtown towers and southern business district. Its advertised Java versions are newer than 1.21.1. Inspect a copy offline, inventory unsupported blocks, entities and resource pack changes, and verify replacements on 1.21.1 before import. If conversion loses essential details, use [V0.3](https://www.curseforge.com/minecraft/worlds/weston-city/files/8512943), listed for 1.21.1. Keep one Weston identity across versions. Record which features are present and never assume the airport exists on V0.3. Test the marina-to-downtown route, apartment lease and shop access. Check airport connections when present.
+
+**[Future City 5.5](https://www.minecraftmaps.com/13204-future-city) by Zeemo.** Use the 1.21 map as the basis of a luxury, mana-powered world capital. Preserve its skyline, elevated highways, SkyTrain, subways, bridges and promenade. Exclude Axion Heights. Measure the developed footprint, height range and performance before setting boundaries. Keep the international role separate from national capital IDs and existing country borders.
+
+- Pilot the promenade and one tower as a luxury shopping district with accessible penthouses, guild offices and rooftop gardens. Base rents and purchase prices on earned income and travel time under the shared property system.
+- Proposed conversions include the Citadel for the International Hunter Association, the pyramid for international auctions and the space docks for mana research. Review each for usable interiors and access. Replace out-of-setting spacecraft and battle props while retaining the city silhouette.
+- Verify a continuous route from an international arrival point to transit, street, lobby and upper floors. Test NPC navigation across stacked roads, elevators and pedestrian bridges, including a return journey after unload and restart. Check that nearby decks at different heights never become false intersections.
+
+**Acceptance for both additions.** Follow the [city import workflow](ALPHA3_LIVING_CITIES.md) on disposable copies. Record source version, checksum, attribution, permission for edits and redistribution, dependencies, bounds and rollback data separately for each map. Keep unlicensed assets out of public builds. Check 1.21.1 load, roads, services, property persistence, performance and save integrity before counting either site. Preserve existing saves and the Lakeline fix priority.
+
 ### 3.1.1 — Imported-city correctness and performance first
 
 After the Lakeline fix, follow [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving). Compare existing providers on a disposable district, validate signals, signs, parking, billboards and bridge approaches, then leave a car ready for local free roam. Qualify the pilot before scaling to all four cities. Carry the emergency display integration into 3.1.3.
 
 **Owner decision, 2026-12-14.** For new worlds, adopt the Metropolitan Archipelago method. Import authored city maps into a shared Overworld, preserve existing buildings and districts, and connect the cities through a common road network. CityWorld moves to legacy-save support and comparison testing. The previous CityWorld-first sequencing is superseded. Preserve compatible Tellus terrain and the country, province, infrastructure and service authorities. Keep existing saves on their original providers.
 
-The private reference combines Mattupolis, Midtown Manhattan, Lakeline and Greenfield on an ocean base. The approved choice is the import method. Each map and its derivatives still require separate rights and technical review under 3.1.2. Keep the national qualification target of one country, one capital and four regional sites. Identify a suitable fifth site and assign roles before claiming five-city coverage. Preserve the existing 1:30 Tellus control and multi-country capability.
+The private reference combines Mattupolis, Midtown Manhattan, Lakeline and Greenfield on an ocean base. The approved choice is the import method. Each map and its derivatives still require separate rights and technical review under 3.1.2. Keep the national qualification target of one country, one capital and four regional sites. Qualify Weston City as the fifth site and verify national roles before claiming five-city coverage. Preserve the existing 1:30 Tellus control and multi-country capability.
 
 - Preprocess versioned, licensed sources offline. Record source and conversion hashes, bounds, offsets, height range and stable city IDs. Check overlap, shoreline joins, spawn safety, block entities and chunk boundaries. Keep a verified pristine backup and a separate playable copy. Load a prepared starting area without parsing entire maps at startup.
 - Map actual entrances, sidewalks, roads, bridges, districts and service sites to the existing registries. Verify each starting service in gameplay. Establish an authoritative direction and width for each street before painting lanes, reserving parking or routing vehicles. Resolve shared junctions once across both axes. Preserve pedestrian paths and access for emergency services.

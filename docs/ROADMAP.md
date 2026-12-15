@@ -2,6 +2,8 @@
 
 ## Revised master release roadmap — 2026-12-14
 
+**Six-city plan.** The [Main city roster](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) retains Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth national site in Alpha 3.1. Adapt Zeemo’s Future City as the luxury world capital for Alpha 3.2. Both additions await import and verification.
+
 **Alpha 3.1.1 roads and free roam.** [Street infrastructure and driving](ALPHA3_LIVING_CITIES.md#street-infrastructure-and-driving) covers the mod trials, reusable street upgrades, signs, signals, billboards, parking, bridges and a car for local exploration. Keep the Lakeline fix first, then validate one district before wider rollout.
 
 **Alpha 3 living cities.** [Living cities, world time and adding cities](ALPHA3_LIVING_CITIES.md) defines the approved calendar, individual NPC routines, property and service requirements, and a repeatable way to extend an existing archipelago. Use the new 180-minute default for new worlds. Preserve original saves and the current road priorities.

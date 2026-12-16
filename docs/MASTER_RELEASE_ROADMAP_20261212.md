@@ -245,6 +245,8 @@ No implementation, worker launch, CI result, release or merge is implied by this
 
 **[S-rank solo clearance](ALPHA3_LIVING_CITIES.md#s-rank-solo-clearance).** Players and NPC Hunters can earn a first permit through reevaluation, verified achievements or witnessed combat, even with zero prior solo S-rank clears. Grant provisional clearance after one verified solo S-rank clear and permanent clearance after three total. Respect concealment, Gate rights and combat readiness.
 
+**Playable Alpha 3 priorities (2026-12-16).** Follow the [owner-approved work and qualification sequence](ALPHA3_LIVING_CITIES.md#playable-alpha-3-priorities). Build fresh four-city Survival alongside Weston repairs. Give new Hunters [paid Association work](ALPHA3_LIVING_CITIES.md#beginner-association-jobs) before their first Gate. Prepare Future City separately until 3.1 passes and permissions are confirmed.
+
 **Qualification.** Keep the [low-funds Survival week](ALPHA3_LIVING_CITIES.md#seven-day-survival-playtest), district qualification, multi-week economy and performance checks, multiplayer time safety and intercity continuity. Evaluate actual Hunter activities and the services needed for them.
 
 **Construction scope (2026-12-15).** [Simple construction in Alpha 3](ALPHA3_LIVING_CITIES.md#simple-construction-in-alpha-3) covers limited development of approved vacant lots, player orders from a fixed catalogue, decorative work sites and basic repairs after Gate outbreaks. Keep large-scale disaster recovery in Alpha 4. Detailed construction simulation belongs exclusively to the locked [Living Earth expansion](POST_1_0_EXPANSION_ROADMAP.md#advanced-construction). This decision supersedes broader construction requirements for pre-1.0 releases.

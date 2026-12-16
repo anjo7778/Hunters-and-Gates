@@ -19,7 +19,7 @@ These requirements replace conflicting realism targets, including older test pla
 
 ### Four-city playtest and worker assignments
 
-**Open work, 2026-12-15.** Test a playable Hunter loop on a disposable copy of the existing four-city world while the import worker investigates Weston. Start in Mattupolis. This internal checkpoint can proceed before the fifth city is ready. It leaves the five-city 3.1 and six-city 3.2 requirements intact.
+Start in Mattupolis. Use a disposable copy of the original four-city world for exploration and service diagnostics. Use fresh Survival generation for earned progression. The internal four-city checkpoint can proceed before Weston is ready and preserves five-city 3.1 and six-city 3.2 acceptance.
 
 - [ ] **Integration lead — in-game playtest.** Connect reviewed worker changes in an isolated build. Walk from a paid Waystone arrival to the Association, accept a contract, clear a Gate, collect rewards and reputation, sell loot, buy equipment and use the services below. Check solo and guild play. Restart at transaction boundaries, retry interrupted actions and compare actual balances, items, access, progression and raid state. Record failures against the owning worker. Keep staged tests separate from the earned seven-day Survival run.
 - [ ] **Worker 2 and integration lead — Weston City (3.1.1).** Follow the [reviewed Weston reconstruction decision](#reviewed-weston-reconstruction). Worker 2 owns the survey, repair candidate and offline checks. The lead owns shared integration, rollback verification and native qualification.
@@ -27,6 +27,18 @@ These requirements replace conflicting realism targets, including older test pla
 - [ ] **Worker 3 — shared RPG rules (4.2–4.7).** Coordinate with Worker 2 on city-specific behavior and the five-city economy in 3.1.3–3.1.4. Apply the [Gate raid requirements](#gate-raid-requirements) to recruitment and selection. Verify independent NPC and guild raids, deputy authority, progression, reputation and auction settlement. Exercise expired, repriced and relisted lots, interrupted transfers and retries. Reconcile gold and items exactly once. Cover permanent deaths below in both physical and distant simulation. Hand the lead reproducible in-game checks.
 - [ ] **Worker 3 and integration lead — population recovery.** Test an established city with zero living NPC Hunters, then a separate case with no surviving NPC Hunters anywhere and no eligible grown dependents. Trace the existing population and recruitment systems over simulated days, including while the city is unloaded. Record time to first recruit, local coverage and whether guilds and raids can resume. A global population count alone cannot prove local recovery. Confirm that vacancies can be filled without surviving Hunter parents, that the deceased stay dead and that recruits have independent identities and progression. Check caps, duplicate registration and save/restart. Preserve existing family records. Detailed family simulation remains deferred.
 - [ ] **Worker 1 and integration lead — Future City (3.2).** Prepare permission, compatibility and route reviews separately. Once the five-city 3.1 tests pass, trial the sixth city as sole world capital on a copy. Verify six-city travel, services, identity continuity, save safety, performance and rollback.
+
+### Playable Alpha 3 priorities
+
+**Owner decision, 2026-12-16.** These tasks are open until the team records the required evidence. Work on the first four cities and Weston can proceed in parallel.
+
+- [ ] **Main — fresh Survival world.** Extract permitted architecture and terrain from Mattupolis, Midtown Manhattan, Lakeline and Greenfield into the hybrid generator. Preserve city identities, streets, entrances and connections. Start a new Survival save with the approved three-hour day and normal spawning. Exclude old player data, progression, inventories, time, claims and Creative settings. Check boundaries, interrupted generation and reopening before admitting players. Keep the original exploration world intact.
+- [ ] **Worker 2 and Main — fifth city.** Continue [reviewed Weston reconstruction](#reviewed-weston-reconstruction) separately. Preserve the full buffer and unresolved evidence. Qualify Weston alongside the original four after repair and conversion checks.
+- [ ] **Worker 2 and Main — usable services.** Match each public entrance, counter, property, business and employee to the same installed district and save. Walk there and complete a real purchase, treatment or stay. Check a closed counter, staff replacement, expired access and restart. Keep public directions available where permitted.
+- [ ] **Workers 2 and 3 with Main — first earnings.** Implement [beginner Association jobs](#beginner-association-jobs) before the first Gate. Verify an empty-handed start through a paid meal, lodging and basic equipment.
+- [ ] **Worker 1 — sixth city.** Continue isolated Future City development now. Integrate it as the sole capital only after five-city 3.1 acceptance and map permissions. Verify all six cities and return trips.
+- [ ] **Main — consolidated native qualification.** Combine reviewed fixes, including the startup crash correction, into a traceable code-only candidate. Preserve the original failure and isolated correction. Show the exact public commit and changes for owner review. Run heavy tests one at a time through the private Windows workflow only after explicit approval of that SHA. Check startup, rendering, world generation, compatibility, gameplay, interrupted transactions, restart, memory and performance. Retain reports and all existing acceptance tests.
+- [ ] **Main — earned Survival week.** Run the [seven-day playtest](#seven-day-survival-playtest) on a fresh disposable save with real receipts and progression. Capture failures against the exact build and retest the affected paths. Keep the four-city checkpoint separate from five-city qualification and the six-city repeat.
 
 ### Hunter deaths and player recovery
 
@@ -265,6 +277,23 @@ Approved 2026-12-15. Codex owns implementation and verification. These are Alpha
 - Persist NPC friendships, neighbour relationships and contact histories. Let witnessed deeds, reliable reports and public records influence recognition. Track local reputation in each city separately from worldwide fame. Test concealed identities, unknown Hunters and mistaken or unverified reports. Keep hidden abilities and private System information out of public reactions.
 - Connect recognition to civilian reactions, guild recruitment, rivals, contract offers and invitations. Keep solo play viable and preserve private identities.
 
+### Beginner Association jobs
+
+Give a new Hunter a way to earn food, a bed and basic equipment before clearing a Gate. Offer optional work at a staffed Association desk reachable on foot from the starting district. A player with zero funds, no gear, no phone, no vehicle and no prior clear must be able to take a funded job without a purchase, deposit or paid trip.
+
+| Job | Evidence of completion |
+|---|---|
+| Deliver supplies | The issuing counter releases a specific parcel and the named Hunter facility records its receipt. |
+| Sort dungeon materials | A staffed facility records the assigned batch sorted from its existing stock. |
+| Run an Association errand | The named recipient acknowledges the assigned request. |
+| Help after a raid | A cleared, safe site records completion of an assigned cleanup task. No active Gate entry is required. |
+
+Worker 2 owns reachable offers, local demand, counter interactions and completion evidence. Worker 3 owns reusable eligibility, assignment and payment rules. Main integrates the existing contract, wallet, save and interface code. Start with one complete delivery, then verify the other jobs. Use the same work identity across the offer, player, issuer, destination, completion and payment receipt.
+
+Show the task, destination, pay, conditions and deadline before acceptance. Reserve pay from a funded issuer. Give the player only the materials the task requires. Prevent resale or duplicate handouts of entrusted goods. Settle verified work once in the existing wallet. Preserve amounts due if collection fails. Resolve cancellation, expiry and undelivered goods without duplicating funds or items. These jobs grant no Gate clear, rank, raid eligibility or solo clearance.
+
+Test an unavailable issuer, wrong recipient, simultaneous applicants, expired work, interrupted handoff, payment failure, retry and restart. Verify an alternative funded assignment when one route is unavailable. Measure how many jobs and how much active play cover actual local food, lodging and equipment prices. Record any shortfall and adjust pay or availability against the finite budget. No grants, staged buyers or assumed Gate income count toward this check.
+
 ### Smartphone services
 
 Use eleven public apps backed by the existing service records. Show the result of each action or explain why it is unavailable. Put emergency actions in Gates, deadlines beside the relevant contract or listing and public reputation in Rankings. Keep private System data separate.
@@ -318,7 +347,7 @@ Start in the Mattupolis pilot district with one new Survival character, limited 
 
 | Day | Evidence to capture |
 | --- | --- |
-| 1 | Find temporary lodging, locate the Association and accept attainable work on foot |
+| 1 | Walk to the Association, complete a beginner job, collect the pay and use earned funds for food and temporary lodging. Record any additional jobs needed. |
 | 2 | Clear a suitable Gate, return, sell materials and cover recovery or repair costs |
 | 3 | Rent an affordable apartment, store belongings and check access after leaving |
 | 4 | Prepare for another raid, interact with a guild or independent Hunter and check earnings and recognition |

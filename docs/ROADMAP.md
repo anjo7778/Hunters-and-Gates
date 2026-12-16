@@ -8,7 +8,7 @@
 
 **Owner decision (2026-12-15).** [Alpha 3.2 — Metropolitan Expansion](ALPHA3_NATIONAL_WORLDGEN_20261214.md#alpha-32--metropolitan-expansion) replaces international expansion. No Alpha release requires countries, political borders, national governments or scaling by country count. Keep legacy code, save compatibility and test records. Reconsider countries only if the owner restores them after Alpha.
 
-**One shared world.** The [six-city plan](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) starts with the private reference maps of Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth city in Alpha 3.1. Adapt Zeemo’s Future City as the sixth city and sole world capital in Alpha 3.2. Both additions await import and verification.
+**One shared world.** The [six-city plan](ALPHA3_NATIONAL_WORLDGEN_20261214.md#main-city-roster) starts with the private reference maps of Mattupolis, Midtown Manhattan, Lakeline and Greenfield. Qualify Weston City as the fifth city in Alpha 3.1. The [reviewed reconstruction decision](ALPHA3_LIVING_CITIES.md#reviewed-weston-reconstruction) permits repairing missing terrain while retaining the full buffer and all acceptance checks. Adapt Zeemo’s Future City as the sixth city and sole world capital in Alpha 3.2. Both additions await import and verification.
 
 **Alpha 3 everyday life (2026-12-15).** [Everyday life and the seven-day playtest](ALPHA3_LIVING_CITIES.md#everyday-life-and-the-seven-day-playtest) covers housing, earned purchases, vehicles, the Hunter phone, social life, fame, emergency alerts and basic repairs. Qualify the Mattupolis week with earned income, then verify the five-city economy and repeat the week alongside six-city travel tests.
 

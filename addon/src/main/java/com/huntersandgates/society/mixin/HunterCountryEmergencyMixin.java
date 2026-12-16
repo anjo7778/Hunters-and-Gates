@@ -9,6 +9,9 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.nexshey.huntersociety.data.GuildOperationRecord;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.Optional;
+import java.util.stream.Stream;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
 import net.solocraft.guild.GuildData;
@@ -44,6 +47,19 @@ public abstract class HunterCountryEmergencyMixin {
         return NativeEmergencyTactics.prefer(
                 NativeSocietyCountryBridge.emergencyCandidates(original.call(data), excludedGuild),excludedGuild);
     }
+    @WrapOperation(method = "strongestResponder", require = 1, allow = 1, at = @At(value = "INVOKE",
+            target = "Ljava/util/stream/Stream;max(Ljava/util/Comparator;)Ljava/util/Optional;"))
+    private static Optional<?> hg$rankIntactTeams(Stream<?> proposals, Comparator<?> comparator,
+                                                  Operation<Optional<?>> original) {
+        return NativeEmergencyTactics.rank(proposals, comparator, original);
+    }
+
+    @Inject(method = "resolveOne", cancellable = true, require = 1, allow = 1,
+            at = @At(value = "INVOKE_ASSIGN", target = "Lcom/nexshey/huntersociety/gate/EmergencyOperationsManager;strongestResponder(Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Ljava/util/UUID;)Lcom/nexshey/huntersociety/gate/EmergencyOperationsManager$Candidate;"))
+    private static void hg$recheckBeforeSettlement(CallbackInfo callback) {
+        if (!NativeEmergencyTactics.maySettle()) callback.cancel();
+    }
+
     @WrapOperation(method = "resolveOne", at = @At(value = "INVOKE",
             target = "Lcom/nexshey/huntersociety/data/HunterSocietySavedData;recordOperation(Lcom/nexshey/huntersociety/data/GuildOperationRecord;)V"))
     private static void hg$attribute(HunterSocietySavedData data, GuildOperationRecord response, Operation<Void> original,

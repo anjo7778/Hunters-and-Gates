@@ -55,16 +55,23 @@ public final class CivicState {
     static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
     // Preserve streaming serialization of the large existing civic domain instead of
     // building an entire second JSON tree merely to omit an empty extension.
-    private static final Gson LEGACY_JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls()
+    private static final Gson LEGACY_JSON = writer(3);
+    private static final Gson AUTHORITY_JSON = writer(4);
+    private static final Gson SOLO_JSON = writer(5);
+    private static Gson writer(int version) {
+        return new GsonBuilder().disableHtmlEscaping().serializeNulls()
             .addSerializationExclusionStrategy(new com.google.gson.ExclusionStrategy() {
                 public boolean shouldSkipField(com.google.gson.FieldAttributes field) {
-                    return field.getDeclaringClass() == Saved.class && field.getName().equals("authorityDisclosures");
+                    return field.getDeclaringClass() == Saved.class && (field.getName().equals("sDefeats")
+                            || version<5 && field.getName().equals("soloS")
+                            || version<4 && field.getName().equals("authorityDisclosures"));
                 }
                 public boolean shouldSkipClass(Class<?> type) { return false; }
             }).create();
+    }
     public enum LicenseStatus { UNREGISTERED, ACTIVE, SUSPENDED, RETIRED, DECEASED }
     public enum PublicUse { ALLOWED, LICENSED, EMERGENCY_ONLY }
-    public enum Offense { ASSAULT, KILLING, PROPERTY_DAMAGE, UNLICENSED_POWER, THEFT, BRIBERY }
+    public enum Offense { ASSAULT, KILLING, PROPERTY_DAMAGE, UNLICENSED_POWER, THEFT, BRIBERY, ILLEGAL_GATE_ENTRY }
     public enum CaseStatus { REPORTED, INVESTIGATING, WARRANT, DISMISSED, RESOLVED, EXPIRED }
     public enum Source { REPORT, WITNESS, VERIFIED }
     public enum Topic { REGISTRATION, REASSESSMENT, RAID_SUCCESS, RAID_FAILURE, RESCUE, DISCOVERY,
@@ -178,7 +185,7 @@ public final class CivicState {
                  long completedCycle, long workCycle, List<UUID> pending, int cursor, int untrackedPopulation, CivicCrimeState.Saved underground,
                  CivicContractsState.Saved contracts, List<CouncilDirective> directives, CivicCompetitionState.Saved competitions,
                  GateRightsState.Saved gateRights, List<NationalRecognitionRules.Award> nationalAwards,
-                 List<AuthorityDisclosure> authorityDisclosures) {}
+                 List<AuthorityDisclosure> authorityDisclosures, List<SoloSClearance.Proof> soloS, List<SMonsterDefeat> sDefeats) {}
 
     private final Map<Integer, Law> laws = new LinkedHashMap<>();
     private final Map<UUID, Registration> people = new LinkedHashMap<>();
@@ -189,6 +196,9 @@ public final class CivicState {
     private final Map<Integer, Council> councils = new LinkedHashMap<>();
     private final Map<Integer, CouncilDirective> directives = new LinkedHashMap<>();
     private final Map<UUID, NationalRecognitionRules.Award> nationalAwards = new LinkedHashMap<>();
+    private final Map<UUID,SMonsterDefeat> sDefeats = new LinkedHashMap<>();
+    private final Set<UUID> creditedMonsters = new LinkedHashSet<>();
+    private final Map<UUID, SoloSClearance.Proof> soloS = new LinkedHashMap<>();
     private final Map<UUID, EventReceipt> events = new LinkedHashMap<>();
     private final Map<UUID, AuthorityDisclosure> authorityDisclosures = new LinkedHashMap<>();
     private final List<News> news = new ArrayList<>();
@@ -210,7 +220,96 @@ public final class CivicState {
         long privateRecords=CivicCrimeState.MAX_CELLS*434L+CivicCrimeState.MAX_TRANSFERS*350L+CivicCrimeState.MAX_DOSSIERS*1202L;
         long contracts=CivicContractsState.MAX_BOUNTIES*303L+CivicContractsState.MAX_BRIBES*574L+32L*297;
         long competitions=CivicCompetitionState.MAX_CHALLENGES*524L+MAX_PEOPLE*73L;
-        return civil+privateRecords+contracts+competitions+GateRightsState.maximumValidJsonBytes()+4096+MAX_PEOPLE*512L+256; // root and nested wrapper fields, delimiters and scalar checkpoints
+        return civil+privateRecords+contracts+competitions+GateRightsState.maximumValidJsonBytes()+4096+MAX_PEOPLE*512L+MAX_PEOPLE*192L+MAX_PEOPLE*192L+288; // root and nested wrapper fields, delimiters and scalar checkpoints
+    }
+    /** One durable achievement per licensed Hunter. Duplicate notifications have no effect. */
+    public boolean recordSDefeat(SMonsterDefeat proof, boolean player,
+                                 com.huntersandgates.monster.MonsterDisasters.Incident current) {
+        return recordConfirmedDefeat(proof,player,current,current);
+    }
+
+    /** Resolve both episodes through the same authoritative disaster ledger. A missing
+     * or rolled-back owner never authorizes discarding a saved receipt. */
+    public boolean recordLiveSDefeat(SMonsterDefeat proof,boolean player,
+                                     com.huntersandgates.monster.MonsterDisasters ledger) {
+        if (proof==null || ledger==null) return false;
+        var prior=sDefeats.get(proof.hunter());
+        return recordConfirmedDefeat(proof,player,ledger.incident(proof.incident()).orElse(null),
+                prior==null ? null : ledger.incident(prior.incident()).orElse(null));
+    }
+
+    private boolean recordConfirmedDefeat(SMonsterDefeat proof,boolean player,
+            com.huntersandgates.monster.MonsterDisasters.Incident current,
+            com.huntersandgates.monster.MonsterDisasters.Incident previous) {
+        if (proof==null || current==null || !current.id().equals(proof.incident())
+                || !com.huntersandgates.history.MonsterChronicleSource.confirmedEscape(
+                        current,proof.creature(),proof.episode())) return false;
+        var person = people.get(proof.hunter());
+        if (person == null || person.player()!=player || person.status()!=LicenseStatus.ACTIVE
+                || memorials.containsKey(proof.hunter()) || creditedMonsters.contains(proof.creature())) return false;
+        var prior=sDefeats.get(proof.hunter());
+        if (prior!=null) {
+            // A reopened break expires the earlier episode at review. Rotate a single slot only
+            // after confirming a different casualty and the older episode's permanent tombstone.
+            if (previous==null || !previous.id().equals(prior.incident())
+                    || previous.civilEpisode()<=prior.episode()
+                    || !previous.hasConfirmedLoss(prior.creature())
+                    || previous.members().stream().noneMatch(m -> m.id().equals(prior.creature())
+                        && m.status()==com.huntersandgates.monster.MonsterDisasters.MemberStatus.DEAD))
+                return false;
+            creditedMonsters.remove(prior.creature());
+        }
+        creditedMonsters.add(proof.creature());
+        sDefeats.put(proof.hunter(),proof);
+        changes++;
+        return true;
+    }
+
+    /** Private Association decision only. The rights owner must bind and consume the actual permit. */
+    public SoloSClearance.Decision reviewSoloS(UUID hunter, GateRightsState.GateKey gate, int assessedRank,
+                                               List<? extends SoloSClearance.Evidence> evidence) {
+        return reviewSoloS(hunter,gate,assessedRank,evidence,null);
+    }
+
+    /** Only the calling world's live casualty ledger can substantiate a stored private credit. */
+    public SoloSClearance.Decision reviewSoloS(UUID hunter, GateRightsState.GateKey gate, int assessedRank,
+            List<? extends SoloSClearance.Evidence> evidence,
+            com.huntersandgates.monster.MonsterDisasters current) {
+        var person = people.get(hunter);
+        var proof = soloS.get(hunter);
+        boolean active = person != null && person.status() == LicenseStatus.ACTIVE && !memorials.containsKey(hunter);
+        if (active && proof==null && sDefeats.containsKey(hunter)) {
+            var facts=new ArrayList<SoloSClearance.Evidence>(evidence);
+            var receipt = sDefeats.get(hunter);
+            // Schema 6 records only explicitly S-ranked defeats. Revalidate the exact creature
+            // and episode, including after restart. A new incident cannot inherit an old credit.
+            facts.addFirst(SoloSClearance.escapedMonsterDefeat(hunter,receipt.creature(),new SoloSClearance.MonsterRecords() {
+                public com.huntersandgates.monster.MonsterDisasters disasters() { return current; }
+                public SoloSClearance.MonsterCredit creditedDefeat(UUID creature) {
+                    if (current==null || !receipt.creature().equals(creature) || sDefeats.get(hunter)!=receipt)
+                        return null;
+                    var incident=current.incident(receipt.incident()).orElse(null);
+                    if (incident==null || !com.huntersandgates.history.MonsterChronicleSource.confirmedEscape(
+                            incident,creature,receipt.episode())) return null;
+                    return new SoloSClearance.MonsterCredit(receipt.incident(),creature,hunter,6);
+                }
+            }));
+            evidence=facts;
+        }
+        return SoloSClearance.review(this, hunter, gate, assessedRank, active, proof == null ? 0 : proof.raids().size(), evidence);
+    }
+
+    /** Call after the native owner has verified a committed result, including distant NPC simulation. */
+    public boolean recordSoloS(SoloSClearance.Outcome outcome) {
+        if (!outcome.qualifies() || !people.containsKey(outcome.hunter())) return false;
+        var prior = soloS.get(outcome.hunter());
+        if (prior != null && (prior.raids().size() >= SoloSClearance.PERMANENT_AT
+                || prior.raids().contains(outcome.raid()))) return false;
+        var ids = prior == null ? new ArrayList<UUID>() : new ArrayList<>(prior.raids());
+        ids.add(outcome.raid());
+        soloS.put(outcome.hunter(), new SoloSClearance.Proof(outcome.hunter(), ids));
+        changes++;
+        return true;
     }
     public CivicCrimeState underground() { return underground; }
     public CivicContractsState contracts() { return contracts; }
@@ -715,6 +814,14 @@ public final class CivicState {
         if (workCycle < 0 || cursor < pending.size()) return false;
         completedCycle = workCycle; workCycle = -1; pending = List.of(); cursor = 0; changes++; return true;
     }
+    /** A deliberate unauthorized crossing is unavailable while the incident ledger is closed or saturated. */
+    public boolean canReportEntry(UUID subject,long cycle) {
+        var r=people.get(subject);
+        return r!=null && r.player() && r.status()==LicenseStatus.ACTIVE && crimeIntensity>0
+                && cycle>=0 && cycle>eventFloor
+                && (cases.size()<MAX_CASES || cases.values().stream().anyMatch(Investigation::terminal))
+                && (events.size()<MAX_EVENTS || events.values().stream().anyMatch(e->e.cycle()<cycle));
+    }
     private boolean receipt(UUID id, long cycle) {
         Objects.requireNonNull(id); if (cycle < 0) invalid("Invalid event time");
         if (cycle <= eventFloor || events.containsKey(id)) return false;
@@ -726,19 +833,19 @@ public final class CivicState {
         events.put(id, new EventReceipt(id, cycle)); changes++; return true;
     }
     public String toJson() {
-        boolean legacy = authorityDisclosures.isEmpty();
-        var saved = new Saved(legacy ? 3 : 4, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
+        int schema = !sDefeats.isEmpty() ? 6 : !soloS.isEmpty() || cases.values().stream().anyMatch(c -> c.offense()==Offense.ILLEGAL_GATE_ENTRY) ? 5 : authorityDisclosures.isEmpty() ? 3 : 4;
+        var saved = new Saved(schema, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
                 List.copyOf(recognition.values()), List.copyOf(cases.values()), List.copyOf(news), List.copyOf(offices.values()),
                 List.copyOf(memorials.values()), List.copyOf(councils.values()), List.copyOf(events.values()), eventFloor,
-                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values()),List.copyOf(authorityDisclosures.values()));
-        // Keep the exact old writer shape for worlds that have never disclosed a fragment.
-        String json = (legacy ? LEGACY_JSON : JSON).toJson(saved);
+                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values()),List.copyOf(authorityDisclosures.values()),List.copyOf(soloS.values()),List.copyOf(sDefeats.values()));
+        // Existing worlds retain their exact writer until the first new proof.
+        String json = (schema == 3 ? LEGACY_JSON : schema == 4 ? AUTHORITY_JSON : schema == 5 ? SOLO_JSON : JSON).toJson(saved);
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Society civil checkpoint too large");
         return json;
     }
     public static CivicState fromJson(String json) { return CivicCodec.read(json); }
     static CivicState restore(Saved saved) {
-        if (saved.schema() != 4 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
+        if (saved.schema() != 6 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
                 || saved.eventFloor() < -1 || saved.completedCycle() < -1 || saved.workCycle() < -1
                 || saved.cursor() < 0 || saved.cursor() > saved.pending().size() || saved.untrackedPopulation() < 0
                 || saved.workCycle() < 0 && (!saved.pending().isEmpty() || saved.cursor() != 0)
@@ -785,6 +892,15 @@ public final class CivicState {
         result.contracts = CivicContractsState.restore(saved.contracts(),result.people.keySet(),result.cases);
         result.competitions=CivicCompetitionState.restore(saved.competitions(),result.people.keySet());
         result.gateRights=GateRightsState.restore(saved.gateRights());
+        for (var defeat : saved.sDefeats()) {
+            if (!result.people.containsKey(defeat.hunter()) || !result.creditedMonsters.add(defeat.creature()))
+                invalid("Unbound or reused S monster defeat");
+            unique(result.sDefeats,defeat.hunter(),defeat);
+        }
+        for (var proof : saved.soloS()) {
+            if (!result.people.containsKey(proof.hunter())) invalid("Unknown solo S Hunter");
+            unique(result.soloS, proof.hunter(), proof);
+        }
         var nationalDates = new java.util.HashSet<String>();
         for (var award : saved.nationalAwards()) {
             var person = result.people.get(award.hunter());

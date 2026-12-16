@@ -129,6 +129,20 @@ public final class NativeGateNavigation {
         return boundedTarget(gate.getUUID(), pos.getX(), pos.getY(), pos.getZ());
     }
 
+    /** Server-only return anchor. A selected Gate, pending entry or old compass
+     * observation never changes where a player respawns. Read before native cleanup.
+     */
+    public static java.util.Optional<BlockPos> enteredOrigin(ServerPlayer player) {
+        if (!available(player) || player.getServer().getPlayerList().getPlayer(player.getUUID()) != player)
+            return java.util.Optional.empty();
+        var data = player.getPersistentData();
+        UUID active = NativeGateCredit.entered(data, data.getInt("hs_active_gate_rank"));
+        if (active == null) return java.util.Optional.empty();
+        Target origin = activeOrigin(player, active);
+        if (origin == null) return java.util.Optional.empty();
+        return java.util.Optional.of(new BlockPos(origin.x(),origin.y(),origin.z()));
+    }
+
     /** The native begin-entry owner records the actual Gate position, not player coordinates. */
     private static Target activeOrigin(ServerPlayer player, UUID selected) {
         CompoundTag data = player.getPersistentData();

@@ -54,6 +54,20 @@ class LifeStateTest {
         assertEquals(50, loaded.relationship(id(1), id(2)).interactions());
     }
 
+    @Test void aSavedCasualtyCannotReceiveAnotherSharedRaidMemory() {
+        var state = people(3);
+        assertTrue(state.relationshipEvent(id(1), id(2), Activity.RAID_SUCCESS, 1, "native_raid", 1));
+        assertTrue(state.observe(id(2), 2, 0, 2, false, true, 0, Routine.DECEASED));
+        state = LifeState.fromJson(state.toJson());
+        String saved = state.toJson();
+        assertFalse(state.relationshipEvent(id(1), id(2), Activity.RAID_FAILURE, 2, "native_raid", 2));
+        assertFalse(state.relationshipEvent(id(2), id(3), Activity.RAID_SUCCESS, 3, "native_raid", 3));
+        assertEquals(saved, state.toJson());
+        assertEquals(5, state.relationship(id(1), id(2)).trust());
+        assertNull(state.relationship(id(2), id(3)));
+        assertTrue(state.person(id(2)).dead());
+    }
+
     @Test void romanceRequiresMutualAdultChoiceAndRepeatedActualInteraction() {
         LifeState state = people(2);
         for (int i = 1; i <= 11; i++) state.relationshipEvent(id(1), id(2), Activity.RESCUE, i, "rescue", i);

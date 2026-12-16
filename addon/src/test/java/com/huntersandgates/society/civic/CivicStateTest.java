@@ -233,7 +233,7 @@ final class CivicStateTest {
         assertEquals(retained,state.nextPending());assertNotNull(state.registration(player));
     }
     @Test void allLogicalRecordCapsFitTheCodecIncludingWorstCaseJsonEscaping() {
-        assertEquals(51_100_352L,maximumValidJsonBytes());
+        assertEquals(57_391_840L,maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes()<MAX_BYTES,"All full records and retained tombstones fit together without a huge-world allocation");
         String name="\u2028".repeat(79)+"漢",detail="\u2029".repeat(159)+"漢";long max=Long.MAX_VALUE;
         List<UUID> ids=java.util.stream.IntStream.range(0,16).mapToObj(i->new UUID(82,i)).toList();
@@ -246,6 +246,8 @@ final class CivicStateTest {
         recordFits(new Office(31,Department.EMERGENCY_RESPONSE,ids.subList(0,4),max,max),290);
         recordFits(new Memorial(HUNTER,name,31,max,max,max),640);
         recordFits(new Council(31,ids.subList(0,5),max),257);
+        recordFits(new SoloSClearance.Proof(HUNTER,ids.subList(0,3)),192);
+        recordFits(new SMonsterDefeat(HUNTER,SECOND,OFFICER,Integer.MAX_VALUE),192);
         recordFits(new EventReceipt(HUNTER,max),74);recordFits(HUNTER,39);
         recordFits(new AuthorityDisclosure(HUNTER,WITNESS,max),144);
         recordFits(new CivicCrimeState.Cell(HUNTER,31,Integer.MAX_VALUE,CivicCrimeState.Purpose.SECRET_RESEARCH,ids.subList(0,4),max,max,max,max,max),434);
@@ -271,7 +273,7 @@ final class CivicStateTest {
             var raw = JsonParser.parseString(json).getAsJsonObject(); raw.add("revision",JsonParser.parseString(number));
             assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(raw.toString()));
         }
-        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",5);
+        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",6);
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(future.toString()));
         var missing = JsonParser.parseString(json).getAsJsonObject(); missing.remove("underground");
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));

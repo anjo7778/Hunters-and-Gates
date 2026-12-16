@@ -1,5 +1,6 @@
 package com.huntersandgates.society.mixin;
 
+import com.huntersandgates.society.civic.CivicRaidObservation;
 import com.huntersandgates.society.civic.CivicService;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import java.util.ArrayDeque;
@@ -18,11 +19,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets="com.nexshey.huntersociety.hunter.HunterLifeSimulation",remap=false)
 public abstract class CivicRaidOutcomeMixin {
-    @Unique private static final ThreadLocal<ArrayDeque<Map<UUID,Long>>> huntersgates$civicRaids=ThreadLocal.withInitial(ArrayDeque::new);
+    @Unique private static final ThreadLocal<ArrayDeque<Map<UUID,CivicRaidObservation>>> huntersgates$civicRaids=ThreadLocal.withInitial(ArrayDeque::new);
     @Inject(method="recordRaidProfiles(Ljava/lang/Iterable;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;IZLjava/util/Random;Z)V",at=@At("HEAD"))
     private static void huntersgates$beginPublicRaid(Iterable<UUID> participants,HunterSocietySavedData data,int rank,boolean success,Random random,boolean mayInjure,CallbackInfo callback) {
-        Map<UUID,Long> before=new LinkedHashMap<>();
-        for(UUID id:participants){if(before.size()>=64)break;var profile=data.getHunterProfile(id);if(profile!=null)before.put(id,profile.raids);}
+        Map<UUID,CivicRaidObservation> before=new LinkedHashMap<>();
+        long cycle = data.getSimulationCycle();
+        for (UUID id : participants) {
+            if (before.size() >= 64) break;
+            if (id == null || before.containsKey(id)) continue;
+            var profile = data.getHunterProfile(id);
+            if (profile == null || !id.equals(profile.hunterId)) continue;
+            var observation = CivicRaidObservation.capture(id, cycle, profile.raids, profile.wins, profile.losses);
+            if (observation != null) before.put(id, observation);
+        }
         var stack=huntersgates$civicRaids.get();if(stack.size()>=8)stack.clear();stack.push(before);
     }
     @Inject(method="recordRaidProfiles(Ljava/lang/Iterable;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;IZLjava/util/Random;Z)V",at=@At("RETURN"))

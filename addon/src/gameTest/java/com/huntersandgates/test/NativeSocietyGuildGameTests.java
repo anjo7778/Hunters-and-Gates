@@ -5,15 +5,26 @@ import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountrySavedData;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.history.ChronicleCarrier;
+import com.huntersandgates.history.ChronicleStorage;
+import com.huntersandgates.history.CivicChronicleSource;
+import com.huntersandgates.history.GuildPolitics;
+import com.huntersandgates.history.NativeGuildPolitics;
+import com.huntersandgates.history.WorldChronicle;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.mixin.GuildOffersAccessor;
+import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
 import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.GuildOrganizationService;
+import com.huntersandgates.society.life.HunterMortality;
 import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.civic.CivicService;
+import com.nexshey.huntersociety.data.GuildOperationRecord;
+import com.nexshey.huntersociety.gate.GateOperationsManager;
 import com.huntersandgates.phone.PhoneChat;
 import com.huntersandgates.phone.PhoneChatService;
 import com.huntersandgates.phone.PhoneItems;
@@ -38,6 +49,7 @@ import com.nexshey.huntersociety.ranker.RankerCareerManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
@@ -49,6 +61,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.guild.GuildData;
 import net.solocraft.guild.GuildHunter;
+import net.solocraft.guild.GuildDeployment;
 import net.solocraft.guild.GuildSavedData;
 
 /** Actual native owner/grades, contract acceptance, guild treasury and extension save checkpoints. */
@@ -56,6 +69,172 @@ import net.solocraft.guild.GuildSavedData;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyGuildGameTests {
     private static final String BATCH="huntersgates_society_guilds";
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void viceMasterSquadCompletionPreservesOnePaidOutcomeAfterReload(GameTestHelper helper) throws Exception {
+        completeSquad(helper, Change.NONE);
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void paidSquadSurvivesDeathOfItsHomeMaster(GameTestHelper helper) throws Exception {
+        completeSquad(helper, Change.MASTER_DIES);
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void transferredGuildRejectsOldIssuerAndSettlesOnePendingSquad(GameTestHelper helper) throws Exception {
+        completeSquad(helper, Change.OWNER_CHANGES);
+    }
+
+    private enum Change { NONE, MASTER_DIES, OWNER_CHANGES }
+
+    private static void completeSquad(GameTestHelper helper, Change change) throws Exception {
+        NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
+        var clock = HunterSocietySavedData.class.getDeclaredField("simulationCycle");
+        clock.setAccessible(true);
+        var data = HunterSocietySavedData.get(helper.getLevel().getServer().overworld());
+        long original = clock.getLong(data);
+        try (Fixture f = new Fixture(helper)) {
+            var guild = f.guild(null, "Station master");
+            var master = f.member(guild, "Station master", GuildMemberGrade.GUILD_MASTER, 0);
+            var deputy = f.member(guild, "Field deputy", GuildMemberGrade.VICE_MASTER, 0);
+            var squad = List.of(deputy, f.member(guild, "River", GuildMemberGrade.MEMBER, 0),
+                    f.member(guild, "Park", GuildMemberGrade.MEMBER, 0));
+            var team = guild.teams.getFirst();
+            var city = f.countries.country(0).cities().getFirst();
+            for (var hunter : squad) {
+                f.countries.enroll(hunter.hunterId, false, "", city.x(), city.z(), true, guild.id, f.cycle);
+                guild.getHunter(hunter.hunterId).status = "idle";
+                team.memberIds.add(hunter.hunterId);
+            }
+            f.reconcile(guild, 0);
+            var roster = Set.copyOf(team.memberIds);
+            helper.assertTrue(team.memberIds.size() == 3 && roster.size() == 3 && roster.contains(deputy.hunterId)
+                            && !roster.contains(master.hunterId)
+                            && deputy.guildGrade == GuildMemberGrade.VICE_MASTER
+                            && master.hunterId.equals(GuildOrganizationService.leaderId(f.server, guild.id)),
+                    "Vice master is the ranking deployed member while the master retains command of the guild");
+
+            // Check the native operator independently of the deputy's administrative grade.
+            UUID issuer = guild.ownerUUID;
+            helper.assertTrue(guild.canOperate(issuer), "Only an authorized native operator supplies the order");
+            // This fixture seeds the pending deployment and one prior expense. The live dispatch
+            // test separately exercises the native Gate reservation and native fee.
+            long initial = GuildTreasuryManager.balance(guild, f.data);
+            helper.assertTrue(GuildTreasuryManager.spend(guild, 17, f.data, GuildTreasuryManager.FlowKind.OPERATIONS)
+                            && GuildTreasuryManager.balance(guild, f.data) == initial - 17,
+                    "One existing operations debit before deployment");
+            var profile = f.data.getProfile(guild.id);
+            long incomeBefore = profile.totalRaidIncome;
+            long now = helper.getLevel().getGameTime();
+            UUID gate = UUID.randomUUID();
+            guild.deployments.add(new GuildDeployment(UUID.randomUUID(), team.id, team.name,
+                    "E-Rank Gate", 1, gate.toString(), now, 200));
+            if (change != Change.NONE) {
+                if (change == Change.MASTER_DIES) {
+                    master.status = HunterLifeStatus.DEAD;
+                    HunterMortality.remember(f.data, master);
+                    HunterMortality.remember(f.data, master);
+                } else {
+                    guild.ownerUUID = UUID.randomUUID();
+                    guild.ownerName = deputy.name;
+                    helper.assertTrue(!guild.canOperate(issuer) && guild.canOperate(guild.ownerUUID),
+                            "A former operator cannot authorize another order");
+                }
+                f.reconcile(guild, 0);
+                helper.assertTrue(GuildOrganizationService.leaderId(f.server, guild.id) == null,
+                        "An unreconciled loss of leadership has no current NPC spokesman");
+                var access = helper.getLevel().registryAccess();
+                var pending = GuildData.load(guild.save(access), access);
+                var checkpoint = load(f.data.save(new CompoundTag(), access), access);
+                helper.assertTrue(pending.deployments.size() == 1 && roster.equals(Set.copyOf(pending.teams.getFirst().memberIds))
+                                && pending.canOperate(issuer) == (change == Change.MASTER_DIES)
+                                && GuildTreasuryManager.balance(pending, checkpoint) == initial - 17
+                                && checkpoint.recentOperations(guild.id, 20).isEmpty()
+                                && squad.stream().allMatch(p -> checkpoint.getHunterProfile(p.hunterId).raids == 0),
+                        "The pending checkpoint preserves authority, one debit and no early result");
+                var prior = f.carrier.hg$getServices();
+                try {
+                    f.carrier.hg$setServices(((SocietyServicesCarrier)(Object)checkpoint).hg$getServices());
+                    helper.assertTrue(GuildOrganizationService.leaderId(f.server, guild.id) == null,
+                            "Reloaded organization records cannot reinstate a stale leader");
+                } finally {
+                    f.carrier.hg$setServices(prior);
+                }
+                clock.setLong(f.data, f.cycle + 1);
+                f.reconcile(guild, 1);
+                f.reconcile(guild, 1);
+                helper.assertTrue(deputy.hunterId.equals(GuildOrganizationService.leaderId(f.server, guild.id))
+                                && deputy.guildGrade == GuildMemberGrade.GUILD_MASTER
+                                && GuildTreasuryManager.balance(guild, f.data) == initial - 17
+                                && guild.deployments.size() == 1 && roster.equals(Set.copyOf(team.memberIds)),
+                        "Reconciliation cannot replace, charge or settle the pending team");
+            }
+            GateOperationsManager.completeDeploymentForGateFallback(gate, 1, guild.id, team.memberIds, now, f.guilds, f.data);
+            var operations = f.data.recentOperations(guild.id, 20);
+            helper.assertTrue(operations.size() == 1 && gate.equals(operations.getFirst().gateId)
+                            && "SUCCESS".equals(operations.getFirst().outcome) && guild.deployments.isEmpty()
+                            && guild.totalClears == 1 && profile.successfulRaids == 1 && profile.totalRaidIncome > incomeBefore
+                            && master.raids == 0 && squad.stream().allMatch(p -> p.raids == 1 && p.wins == 1),
+                    "The native operation owner pays the guild and records only the deployed Hunters");
+            UUID operation = operations.getFirst().id;
+            long balance = GuildTreasuryManager.balance(guild, f.data), income = profile.totalRaidIncome;
+            long xp = guild.xp;
+            var members = f.hunters.stream().map(SocietyHunterProfile::save).toList();
+            var registries = helper.getLevel().registryAccess();
+            var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+            var savedGuild = GuildData.load(guild.save(registries), registries);
+            var saved = ((SocietyServicesCarrier)(Object) loaded).hg$getServices();
+            var savedOperations = loaded.recentOperations(guild.id, 20);
+            helper.assertTrue(savedOperations.size() == 1 && operation.equals(savedOperations.getFirst().id)
+                            && savedGuild.deployments.isEmpty() && savedGuild.totalClears == 1 && savedGuild.xp == xp
+                            && savedGuild.teams.getFirst().memberIds.size() == roster.size()
+                            && roster.equals(Set.copyOf(savedGuild.teams.getFirst().memberIds))
+                            && savedGuild.ownerUUID.equals(guild.ownerUUID)
+                            && squad.stream().allMatch(p -> {
+                                var restored = loaded.getHunterProfile(p.hunterId);
+                                return restored != null && restored.raids == 1 && restored.wins == 1
+                                        && restored.level == p.level && restored.xp == p.xp && restored.marketGold == p.marketGold;
+                            })
+                            && GuildTreasuryManager.balance(savedGuild, loaded) == balance
+                            && loaded.getProfile(guild.id).totalRaidIncome == income
+                            && loaded.getHunterProfile(deputy.hunterId).guildGrade == (change == Change.NONE
+                                    ? GuildMemberGrade.VICE_MASTER : GuildMemberGrade.GUILD_MASTER)
+                            && (change != Change.MASTER_DIES || (savedGuild.ownerUUID.equals(issuer)
+                                    && HunterMortality.recorded(loaded, master.hunterId)
+                                    && loaded.getHunterProfile(master.hunterId).status == HunterLifeStatus.DEAD
+                                    && saved.civic().news().stream().filter(n -> guild.id.equals(n.subject())
+                                        && n.topic() == CivicState.Topic.GUILD_LEADERSHIP).count() == 1))
+                            && (change != Change.OWNER_CHANGES || !savedGuild.canOperate(issuer))
+                            && loaded.getHunterProfile(master.hunterId).raids == 0
+                            && saved.civic().news().stream().filter(n -> operation.equals(n.id())
+                                && guild.id.equals(n.subject()) && n.topic() == CivicState.Topic.RAID_SUCCESS).count() == 1,
+                    "Guild, roster, original operation, payment and recognition agree after save and reload");
+
+            // Live native managers own settlement. Replay the saved callback against the restored
+            // civic ledger on the matching server fixture, then retry the original completion.
+            f.carrier.hg$setServices(saved);
+            String publicBefore = saved.civic().toJson();
+            var completed = savedOperations.getFirst();
+            CivicService.operationRecorded(f.server, completed);
+            var copy = GuildOperationRecord.load(completed.save());
+            copy.id = UUID.randomUUID();
+            CivicService.operationRecorded(f.server, copy);
+            GateOperationsManager.completeDeploymentForGateFallback(gate, 1, guild.id, team.memberIds, now, f.guilds, f.data);
+            helper.assertTrue(publicBefore.equals(saved.civic().toJson())
+                            && (change != Change.MASTER_DIES || HunterMortality.recorded(f.data, master.hunterId))
+                            && (change != Change.OWNER_CHANGES || !guild.canOperate(issuer))
+                            && GuildTreasuryManager.balance(guild, f.data) == balance && profile.totalRaidIncome == income
+                            && guild.xp == xp && guild.totalClears == 1 && profile.successfulRaids == 1
+                            && guild.deployments.isEmpty() && team.memberIds.size() == roster.size()
+                            && roster.equals(Set.copyOf(team.memberIds))
+                            && f.data.recentOperations(guild.id, 20).size() == 1
+                            && members.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList()),
+                    "Replay cannot charge, pay, recognize, reassign or train the same squad again");
+        } finally {
+            clock.setLong(data, original);
+        }
+        helper.succeed();
+    }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void nativeGuildLeaderInvitesOnlyEligibleKnownPlayer(GameTestHelper helper){
@@ -116,7 +295,10 @@ public final class NativeSocietyGuildGameTests {
             helper.assertTrue(master.hunterId.equals(GuildOrganizationService.leaderId(f.server,guild.id))
                             &&master.guildGrade==GuildMemberGrade.GUILD_MASTER&&guild.ownerUUID.equals(owner),
                     "Existing canonical native leader remains authoritative despite a stronger ambitious officer; synthetic owner UUID is preserved");
-            master.status=HunterLifeStatus.DEAD;f.reconcile(guild,21);
+            master.status=HunterLifeStatus.DEAD;
+            com.huntersandgates.society.life.HunterMortality.remember(f.data, master);
+            com.huntersandgates.society.life.HunterMortality.remember(f.data, master);
+            f.reconcile(guild,21);
             helper.assertTrue(successor.hunterId.equals(GuildOrganizationService.leaderId(f.server,guild.id))
                             &&guild.ownerName.equals(successor.name)&&successor.guildGrade==GuildMemberGrade.GUILD_MASTER&&guild.ownerUUID.equals(owner),
                     "A genuine native vacancy appoints one living roster member and projects its actual identity into the existing guild");
@@ -125,7 +307,9 @@ public final class NativeSocietyGuildGameTests {
             HunterSocietySavedData restored=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
             var state=((SocietyServicesCarrier)(Object)restored).hg$getServices().commerce();
             GuildData restoredGuild=GuildData.load(guild.save(helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
-            helper.assertTrue(state.organizations().organization(guild.id).leaderId().equals(successor.hunterId)
+            helper.assertTrue(restored.getHunterProfile(master.hunterId).status == HunterLifeStatus.DEAD
+                            && com.huntersandgates.society.life.HunterMortality.recorded(restored, master.hunterId)
+                            && state.organizations().organization(guild.id).leaderId().equals(successor.hunterId)
                             &&restored.getHunterProfile(successor.hunterId).guildGrade==GuildMemberGrade.GUILD_MASTER
                             &&restoredGuild.ownerUUID.equals(owner)&&restoredGuild.ownerName.equals(successor.name),
                     "Native guild ownership and the native society's stable successor identity survive their actual serialization");
@@ -318,7 +502,7 @@ public final class NativeSocietyGuildGameTests {
             player.state().golds=1000;var applicant=f.data.getOrCreatePlayerProfile(player.player.getUUID());f.players.add(applicant);
             RankerCareerManager.recordGateClear(player.player,UUID.randomUUID(),1,false,true);applicant.publicReputation=30;
             GuildData business=f.guild(null,"Commercial master");f.data.getProfile(business.id).strategy=GuildStrategy.ECONOMIC;
-            f.member(business,"Commercial master",GuildMemberGrade.MEMBER,5);f.reconcile(business,0);
+            var master=f.member(business,"Commercial master",GuildMemberGrade.MEMBER,5);f.reconcile(business,0);
             long starting=GuildTreasuryManager.balance(business,f.data);
             var sponsored=CommerceService.requestGuildSponsorship(player.player,f.data,f.commerce,business.id);
             helper.assertTrue(sponsored.ok()&&GuildTreasuryManager.balance(business,f.data)==starting-5000
@@ -326,11 +510,23 @@ public final class NativeSocietyGuildGameTests {
                     "A native economic guild's real business treasury funds a finite 5000-gold campaign, held in escrow until an earned outcome");
             helper.assertTrue(!CommerceService.requestGuildSponsorship(player.player,f.data,f.commerce,business.id).ok(),
                     "A business cannot be charged for a duplicate campaign within its persisted cooldown");
+            f.member(business,master.name,GuildMemberGrade.MEMBER,0);
+            helper.assertTrue(CommerceService.canGuildSponsor(f.server,f.data,business.id),
+                    "A second matching name cannot displace the recorded living master");
+            master.status=HunterLifeStatus.DEAD;
+            HunterMortality.remember(f.data,master);
+            helper.assertTrue(!CommerceService.canGuildSponsor(f.server,f.data,business.id)
+                            && GuildTreasuryManager.balance(business,f.data)==starting-5000,
+                    "A namesake cannot authorize another campaign before succession or redirect the reserve");
             RankerCareerManager.recordGateClear(player.player,UUID.randomUUID(),1,false,true);
             CommerceService.advance(f.server,f.data,f.commerce,f.cycle+1,8);
             helper.assertTrue(CommerceService.claimProceeds(player.player,f.data,f.commerce).ok()
                             &&PlayerGuildFunds.balance(player.player)==6000&&GuildTreasuryManager.balance(business,f.data)==starting-5000,
                     "The actual native gate-clear owner advances the contract checkpoint; the organization-funded reward transfers once without minted gold");
+            helper.assertTrue(!CommerceService.claimProceeds(player.player,f.data,f.commerce).ok()
+                            && PlayerGuildFunds.balance(player.player)==6000
+                            && GuildTreasuryManager.balance(business,f.data)==starting-5000,
+                    "A second claim during a vacancy cannot duplicate the earned payout");
             GuildData unused=f.guild(null,"Unused campaign master");f.data.getProfile(unused.id).strategy=GuildStrategy.ECONOMIC;
             f.member(unused,"Unused campaign master",GuildMemberGrade.MEMBER,5);f.reconcile(unused,0);
             long unusedBefore=GuildTreasuryManager.balance(unused,f.data);
@@ -339,6 +535,306 @@ public final class NativeSocietyGuildGameTests {
             helper.assertTrue(GuildTreasuryManager.balance(unused,f.data)==unusedBefore&&!CommerceService.claimProceeds(player.player,f.data,f.commerce).ok(),
                     "A campaign with no subsequent native clear returns its exact unused reserve to the original native organization treasury");
         }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void competingRegionalOfficesPayOneRecruitAfterReload(GameTestHelper helper) throws Exception {
+        regionalBids(helper, BidScenario.FUNDED);
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void lostFundingCannotPublishCompetitionAfterReload(GameTestHelper helper) throws Exception {
+        regionalBids(helper, BidScenario.SHORTFALL);
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void lostFundingCannotBlockAlliedBidAfterReload(GameTestHelper helper) throws Exception {
+        regionalBids(helper, BidScenario.ALLIED_SHORTFALL);
+        helper.succeed();
+    }
+
+    private enum BidScenario { FUNDED, SHORTFALL, ALLIED_SHORTFALL }
+
+    private static void regionalBids(GameTestHelper helper, BidScenario scenario) throws Exception {
+        try (Fixture f = new Fixture(helper)) {
+            var carrier = (ChronicleCarrier)(Object)f.data;
+            var prior = carrier.hg$getChronicleSnapshot();
+            var clock = HunterSocietySavedData.class.getDeclaredField("simulationCycle");
+            clock.setAccessible(true);
+            long original = clock.getLong(f.data);
+            try {
+                var region = CivicChronicleSource.countryRegion(f.countries.seed(), 0);
+                var history = WorldChronicle.existingWorld(f.countries.seed(), f.cycle, WorldChronicle.Era.ESTABLISHED,
+                        List.of(region, CivicChronicleSource.countryRegion(f.countries.seed(), 1)));
+                carrier.hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+                var first = f.guild(null, "Harbor master");
+                var second = f.guild(null, "Hill master");
+                var harbor = f.member(first, first.ownerName, GuildMemberGrade.GUILD_MASTER, 0);
+                var hill = f.member(second, second.ownerName, GuildMemberGrade.GUILD_MASTER, 0);
+                var recruit = f.localRecruit("Shared applicant");
+                long gold = recruit.marketGold;
+                var pair = new GuildPolitics.Pair(region, first.id, second.id);
+                var open = GuildOrganizationService.class.getDeclaredMethod("openBranch", MinecraftServer.class,
+                        HunterSocietySavedData.class, CommerceState.class, GuildData.class, int.class, long.class);
+                open.setAccessible(true);
+                long beforeFirst = GuildTreasuryManager.balance(first, f.data);
+                long beforeSecond = GuildTreasuryManager.balance(second, f.data);
+                for (var guild : List.of(first, second)) {
+                    var result = (CommerceService.Result)open.invoke(null, f.server, f.data, f.commerce, guild, 1, f.cycle);
+                    helper.assertTrue(result.ok(), "Each NPC guild pays for its own regional office");
+                }
+                if (scenario != BidScenario.FUNDED) {
+                    // Establish both NPC leaders before the first offer. Opening day has no upkeep.
+                    f.reconcile(first, 0);
+                    f.reconcile(second, 0);
+                    boolean allied = scenario == BidScenario.ALLIED_SHORTFALL;
+                    if (allied) {
+                        for (int i = 0; i < 3; i++)
+                            GuildPolitics.observe(history, pair, f.cycle + i, GuildPolitics.Signal.COOPERATION, true);
+                    }
+                    clock.setLong(f.data, f.cycle + 3);
+                    f.reconcile(first, 3);
+                    verifyShortfallBeforeBid(helper, f, first, second, harbor, recruit, pair, allied);
+                    return;
+                }
+                clock.setLong(f.data, f.cycle + 1);
+                f.reconcile(first, 1);
+                f.reconcile(second, 1);
+                var a = f.data.getHunterRecruitmentOffer(f.commerce.organizations().organization(first.id).branches().getFirst().offerId());
+                var b = f.data.getHunterRecruitmentOffer(f.commerce.organizations().organization(second.id).branches().getFirst().offerId());
+                helper.assertTrue(a != null && b != null && !a.id.equals(b.id)
+                                && a.isOpen() && b.isOpen() && first.id.equals(a.guildId) && second.id.equals(b.guildId)
+                                && recruit.hunterId.equals(a.hunterId) && recruit.hunterId.equals(b.hunterId)
+                                && GuildOrganizationService.permitsOffer(f.server, f.data, first, recruit, a, a.decisionCycle)
+                                && GuildOrganizationService.permitsOffer(f.server, f.data, second, recruit, b, b.decisionCycle),
+                        "Both paid offices offer the same free agent an independently funded contract");
+                var contest = singleContest(helper, history, pair);
+                long decision = Math.max(a.decisionCycle, b.decisionCycle);
+                clock.setLong(f.data, decision);
+                for (var guild : List.of(first, second))
+                    GuildOrganizationService.reconcileGuild(f.server, f.data, f.commerce, guild.id, decision);
+                long cost = GuildOrganizationService.BRANCH_SETUP
+                        + (decision == f.cycle + 1 ? 1 : 2) * GuildOrganizationService.BRANCH_DAILY;
+                helper.assertTrue(GuildTreasuryManager.balance(first, f.data) == beforeFirst - cost
+                                && GuildTreasuryManager.balance(second, f.data) == beforeSecond - cost && recruit.marketGold == gold,
+                        "Only setup and the distinct office reviews have charged either treasury");
+                HunterRecruitmentContractManager.runDaily(f.server, decision);
+                var winner = first.id.equals(recruit.slrGuildId) ? first : second;
+                var loser = winner == first ? second : first;
+                var signed = winner == first ? a : b;
+                var other = winner == first ? b : a;
+                long paid = (winner == first ? beforeFirst : beforeSecond) - cost - signed.signingBonus;
+                long retained = (winner == first ? beforeSecond : beforeFirst) - cost;
+                helper.assertTrue(winner.id.equals(recruit.slrGuildId) && signed.status == HunterRecruitmentOfferStatus.ACCEPTED
+                                && signed.signingBonus > 0 && recruit.marketGold == gold + signed.signingBonus
+                                && recruit.dailySalary == signed.salaryOffer && other.status != HunterRecruitmentOfferStatus.ACCEPTED
+                                && GuildTreasuryManager.balance(winner, f.data) == paid && GuildTreasuryManager.balance(loser, f.data) == retained,
+                        "The native manager picks one employer and transfers exactly its signing bonus");
+
+                var registries = helper.getLevel().registryAccess();
+                var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+                var savedWinner = GuildData.load(winner.save(registries), registries);
+                var savedLoser = GuildData.load(loser.save(registries), registries);
+                helper.assertTrue(savedWinner.hunters.stream().filter(h -> recruit.hunterId.equals(h.id)).count() == 1
+                                && savedLoser.getHunter(recruit.hunterId) == null,
+                        "Only one native roster contains the saved recruit");
+                // Resolve the existing key by identity. The callback must see the reloaded society
+                // through its own getter. Restore the disposable fixture synchronously, even on failure.
+                var storage = f.server.overworld().getDataStorage();
+                String key = societyKey(f);
+                try {
+                    storage.set(key, loaded);
+                    helper.assertTrue(SocietyServices.nativeData(f.server) == loaded, "Replay uses the restored owner");
+                    var commerce = SocietyServices.state(f.server).commerce();
+                    var current = loaded.getHunterProfile(recruit.hunterId);
+                    helper.assertTrue(winner.id.equals(current.slrGuildId) && current.marketGold == gold + signed.signingBonus
+                                    && current.dailySalary == signed.salaryOffer
+                                    && GuildTreasuryManager.balance(winner, loaded) == paid && GuildTreasuryManager.balance(loser, loaded) == retained
+                                    && !GuildOrganizationService.permitsOffer(f.server, loaded, loser, current,
+                                            loaded.getHunterRecruitmentOffer(other.id), decision),
+                            "The saved winner is paid and the competing contract cannot settle again");
+                    var master = loaded.getHunterProfile((loser == first ? harbor : hill).hunterId);
+                    long free = retained - master.dailySalary;
+                    helper.assertTrue(GuildOrganizationService.permitsDiscretionarySpending(f.server, loaded, loser, free)
+                                    && !GuildOrganizationService.permitsDiscretionarySpending(f.server, loaded, loser, free + 1),
+                            "The lost quote is released immediately while existing payroll stays reserved");
+                    for (int retry = 0; retry < 2; retry++) {
+                        GuildOrganizationService.reconcileGuild(f.server, loaded, commerce, loser.id, decision);
+                        GuildOrganizationService.reconcileGuild(f.server, loaded, commerce, winner.id, decision);
+                        HunterRecruitmentContractManager.runDaily(f.server, decision);
+                    }
+                    var after = load(loaded.save(new CompoundTag(), registries), registries);
+                    var applicant = after.getHunterProfile(recruit.hunterId);
+                    var losingOffer = after.getHunterRecruitmentOffer(other.id);
+                    helper.assertTrue(after.getHunterRecruitmentOffer(signed.id).status == HunterRecruitmentOfferStatus.ACCEPTED
+                                    && !losingOffer.isOpen() && losingOffer.status != HunterRecruitmentOfferStatus.ACCEPTED
+                                    && winner.id.equals(applicant.slrGuildId) && applicant.dailySalary == signed.salaryOffer
+                                    && winner.hunters.stream().filter(h -> recruit.hunterId.equals(h.id)).count() == 1
+                                    && loser.getHunter(recruit.hunterId) == null && applicant.marketGold == gold + signed.signingBonus
+                                    && GuildTreasuryManager.balance(winner, after) == paid && GuildTreasuryManager.balance(loser, after) == retained,
+                            "The second save retains one salary and bonus, no extra office charge and a closed competing offer");
+                    var savedHistory = ((ChronicleCarrier)(Object)after).hg$getChronicleSnapshot().chronicle();
+                    helper.assertTrue(contest.equals(singleContest(helper, savedHistory, pair)),
+                            "The original competition survives both saves without a new event on signing or replay");
+                } finally {
+                    storage.set(key, f.data);
+                    SocietyServices.nativeData(f.server);
+                }
+            } finally {
+                clock.setLong(f.data, original);
+                carrier.hg$setChronicleSnapshot(prior);
+            }
+        }
+    }
+
+    private static String societyKey(Fixture f) {
+        var storage = f.server.overworld().getDataStorage();
+        var cache = ((WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+        return cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                .map(Map.Entry::getKey).findFirst().orElseThrow();
+    }
+
+    private static void verifyShortfallBeforeBid(GameTestHelper helper, Fixture f, GuildData first, GuildData second,
+                                                  SocietyHunterProfile master, SocietyHunterProfile recruit,
+                                                  GuildPolitics.Pair pair, boolean allied) throws Exception {
+        long day = f.data.getSimulationCycle();
+        var office = f.commerce.organizations().organization(first.id).branches().getFirst();
+        var original = f.data.getHunterRecruitmentOffer(office.offerId());
+        helper.assertTrue(original != null && original.isOpen() && recruit.hunterId.equals(original.hunterId)
+                        && GuildOrganizationService.permitsOffer(f.server, f.data, first, recruit, original, day),
+                "The original office starts with a valid paid quote");
+        long retained = master.dailySalary + original.signingBonus + original.salaryOffer - 1;
+        long spend = GuildTreasuryManager.balance(first, f.data) - retained;
+        helper.assertTrue(retained >= GuildOrganizationService.BRANCH_DAILY && spend > 0
+                        && GuildTreasuryManager.spend(first, spend, f.data, GuildTreasuryManager.FlowKind.OPERATIONS),
+                "A treasury expense leaves upkeep available but the quoted commitment one gold short");
+        long bidder = GuildTreasuryManager.balance(second, f.data);
+        long gold = recruit.marketGold;
+        var registries = helper.getLevel().registryAccess();
+        var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+        var storage = f.server.overworld().getDataStorage();
+        String key = societyKey(f);
+        try {
+            storage.set(key, loaded);
+            helper.assertTrue(SocietyServices.nativeData(f.server) == loaded, "The new bid uses the saved treasury");
+            var commerce = SocietyServices.state(f.server).commerce();
+            var prior = commerce.organizations().organization(first.id).branches().getFirst();
+            var stale = loaded.getHunterRecruitmentOffer(prior.offerId());
+            var applicant = loaded.getHunterProfile(recruit.hunterId);
+            helper.assertTrue(prior.funded() && stale.isOpen() && GuildTreasuryManager.balance(first, loaded) == retained
+                            && GuildTreasuryManager.canSpend(first, GuildOrganizationService.BRANCH_DAILY, loaded)
+                            && !GuildOrganizationService.permitsOffer(f.server, loaded, first, applicant, stale, day),
+                    "A paid office can no longer afford its saved quote");
+            helper.assertTrue(NativeGuildPolitics.allied(f.server, loaded, first.id, second.id) == allied,
+                    "Both active leaders and the configured relationship survive the save");
+            for (int retry = 0; retry < 2; retry++)
+                GuildOrganizationService.reconcileGuild(f.server, loaded, commerce, second.id, day);
+            var next = commerce.organizations().organization(second.id).branches().getFirst();
+            helper.assertTrue(next.offerId() != null, "The valid bidder can proceed even when allied to the first guild");
+            var bid = loaded.getHunterRecruitmentOffer(next.offerId());
+            long operating = bidder - GuildOrganizationService.BRANCH_DAILY;
+            helper.assertTrue(bid.isOpen() && applicant.hunterId.equals(bid.hunterId)
+                            && GuildOrganizationService.permitsOffer(f.server, loaded, second, applicant, bid, day)
+                            && GuildTreasuryManager.balance(second, loaded) == operating && applicant.marketGold == gold,
+                    "A single review charge and a real native offer precede any transfer");
+            var clock = HunterSocietySavedData.class.getDeclaredField("simulationCycle");
+            clock.setAccessible(true);
+            clock.setLong(loaded, bid.decisionCycle);
+            for (int retry = 0; retry < 2; retry++)
+                HunterRecruitmentContractManager.runDaily(f.server, bid.decisionCycle);
+            var after = load(loaded.save(new CompoundTag(), registries), registries);
+            var signed = after.getHunterProfile(recruit.hunterId);
+            helper.assertTrue(after.getHunterRecruitmentOffer(bid.id).status == HunterRecruitmentOfferStatus.ACCEPTED
+                            && after.getHunterRecruitmentOffer(stale.id).status != HunterRecruitmentOfferStatus.ACCEPTED
+                            && second.id.equals(signed.slrGuildId) && first.getHunter(signed.hunterId) == null
+                            && second.hunters.stream().filter(h -> signed.hunterId.equals(h.id)).count() == 1
+                            && signed.marketGold == gold + bid.signingBonus && signed.dailySalary == bid.salaryOffer
+                            && GuildTreasuryManager.balance(first, after) == retained
+                            && GuildTreasuryManager.balance(second, after) == operating - bid.signingBonus,
+                    "Only the funded contract enrolls, reserves a salary and pays a bonus across callback replay");
+            var history = ((ChronicleCarrier)(Object)after).hg$getChronicleSnapshot().chronicle();
+            helper.assertTrue(GuildPolitics.current(history, pair) == (allied ? GuildPolitics.Relation.ALLIED : GuildPolitics.Relation.NEUTRAL)
+                            && history.snapshot().events().stream().noneMatch(e -> e.kind() == WorldChronicle.Kind.GUILD_CONTEST_OBSERVED
+                                    || e.kind() == WorldChronicle.Kind.RIVALRY),
+                    "An unsupported quote produces no public competition and preserves the existing relationship");
+        } finally {
+            storage.set(key, f.data);
+            SocietyServices.nativeData(f.server);
+        }
+    }
+
+    private static WorldChronicle.Event singleContest(GameTestHelper helper, WorldChronicle history, GuildPolitics.Pair pair) {
+        var events = history.snapshot().events();
+        var contests = events.stream().filter(e -> e.kind() == WorldChronicle.Kind.GUILD_CONTEST_OBSERVED).toList();
+        helper.assertTrue(contests.size() == 1 && contests.getFirst().region().equals(pair.region())
+                        && contests.getFirst().visibility() == WorldChronicle.Visibility.PUBLIC
+                        && contests.getFirst().subjects().equals(List.of(pair.first(), pair.second()))
+                        && events.stream().noneMatch(e -> e.kind() == WorldChronicle.Kind.RIVALRY)
+                        && GuildPolitics.current(history, pair) == GuildPolitics.Relation.NEUTRAL,
+                "One public contest names only the two NPC guilds and cannot declare a rivalry");
+        return contests.getFirst();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void restoredRegionalOfferCannotHireFromAnotherRoster(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper); var player = TestHunters.unawakened(helper)) {
+            var guild = f.guild(player, "Regional employer");
+            var rival = f.guild(null, "New employer");
+            var recruit = f.localRecruit("Regional applicant");
+            helper.assertTrue(GuildOrganizationService.openBranch(player.player, f.data, f.commerce, guild.id, 1).ok(),
+                    "Fund one regional office");
+            f.reconcile(guild, 1);
+            var office = f.commerce.organizations().organization(guild.id).branches().getFirst();
+            var offer = f.data.getHunterRecruitmentOffer(office.offerId());
+            helper.assertTrue(offer != null && recruit.hunterId.equals(offer.hunterId) && offer.isOpen()
+                            && GuildOrganizationService.permitsOffer(f.server, f.data, guild, recruit, offer, offer.decisionCycle),
+                    "A funded offer has a valid free agent before the roster change");
+            helper.assertTrue(HunterRecruitmentContractManager.interestScore(guild, recruit, offer, f.data, offer.expiresCycle + 1) == 1
+                            && HunterRecruitmentContractManager.interestScore(rival, recruit, offer, f.data, offer.decisionCycle) == 1,
+                    "An expired decision or substituted guild cannot use this quote");
+
+            // Stage an existing rival membership without resolving or paying the pending offer.
+            recruit.joinGuild(rival.id, f.cycle + 1);
+            rival.hunters.add(new GuildHunter(recruit.hunterId, recruit.name, recruit.rank, recruit.hunterClass));
+            long balance = GuildTreasuryManager.balance(guild, f.data);
+            long rivalBalance = GuildTreasuryManager.balance(rival, f.data);
+            long wallet = recruit.marketGold, salary = recruit.dailySalary;
+            var registries = helper.getLevel().registryAccess();
+            var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+            var saved = ((SocietyServicesCarrier)(Object) loaded).hg$getServices();
+            var restoredOffer = loaded.getHunterRecruitmentOffer(offer.id);
+            var restoredRival = GuildData.load(rival.save(registries), registries);
+            helper.assertTrue(restoredOffer != null && restoredOffer.isOpen()
+                            && rival.id.equals(loaded.getHunterProfile(recruit.hunterId).slrGuildId)
+                            && restoredRival.getHunter(recruit.hunterId) != null
+                            && offer.id.equals(saved.commerce().organizations().organization(guild.id).branches().getFirst().offerId()),
+                    "The original offer reference and rival roster survive both save owners");
+
+            // The manager must use the live registry even when the matching office checkpoint has been restored.
+            f.carrier.hg$setServices(saved);
+            helper.assertTrue(HunterRecruitmentContractManager.interestScore(guild, recruit, offer, f.data, offer.decisionCycle) == 1
+                            && !GuildOrganizationService.permitsOffer(f.server, f.data, guild, recruit, restoredOffer, offer.decisionCycle),
+                    "Neither a changed allegiance nor a detached quote authorizes signing");
+            for (int attempt = 0; attempt < 2; attempt++)
+                GuildOrganizationService.reconcileGuild(f.server, f.data, saved.commerce(), guild.id, f.cycle + 2);
+            helper.assertTrue(offer.status == HunterRecruitmentOfferStatus.WITHDRAWN,
+                    "The issuing office withdraws its stale offer at its next review");
+            for (int attempt = 0; attempt < 2; attempt++)
+                HunterRecruitmentContractManager.runDaily(f.server, offer.decisionCycle);
+            helper.assertTrue(GuildTreasuryManager.balance(guild, f.data) == balance - GuildOrganizationService.BRANCH_DAILY
+                            && GuildTreasuryManager.balance(rival, f.data) == rivalBalance
+                            && recruit.marketGold == wallet && recruit.dailySalary == salary
+                            && rival.id.equals(recruit.slrGuildId) && guild.getHunter(recruit.hunterId) == null
+                            && rival.hunters.stream().filter(h -> recruit.hunterId.equals(h.id)).count() == 1,
+                    "Exactly one office day, no bonus, salary replacement or second membership");
+            var finalSave = load(f.data.save(new CompoundTag(), registries), registries);
+            helper.assertTrue(finalSave.getHunterRecruitmentOffer(offer.id).status == HunterRecruitmentOfferStatus.WITHDRAWN
+                            && finalSave.getGuildEconomyAccount(guild.id).treasury == balance - GuildOrganizationService.BRANCH_DAILY,
+                    "Withdrawal and the single operating charge remain settled after another load");
+        }
+        helper.succeed();
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)

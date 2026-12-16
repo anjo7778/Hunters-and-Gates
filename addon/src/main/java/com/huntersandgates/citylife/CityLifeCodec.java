@@ -35,6 +35,12 @@ public final class CityLifeCodec {
         root.add("incidents", JSON.toJsonTree(s.incidents.values())); root.add("reports", JSON.toJsonTree(s.reports.values()));
         root.add("trainingSessions", JSON.toJsonTree(s.trainingSessions.values()));
         root.add("repairs",JSON.toJsonTree(s.repairs.values()));
+        // Optional bounded extension: old schema-1 records without the pilot remain byte-compatible.
+        if(!s.powerObservations.isEmpty()){
+            JsonArray observations=new JsonArray();s.powerObservations.forEach((facility,mask)->{
+                JsonObject row=new JsonObject();row.addProperty("facility",facility);row.addProperty("mask",mask);observations.add(row);
+            });root.add("powerObservations",observations);
+        }
         root.add("parcels",JSON.toJsonTree(s.parcels.values()));
         root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
         JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
@@ -52,7 +58,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        fields(root, "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -97,11 +103,23 @@ public final class CityLifeCodec {
         }
         for (JsonElement raw : array(root,"civilians",CityLifeState.MAX_CIVILIANS)) {
             JsonObject row = object(raw);
-            optionalFields(row,Set.of("trip","position"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
+            optionalFields(row,Set.of("trip","position","lastPaidShiftDay","commuteShiftDay","missedShiftDay","fatigue"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
             Civilian c = new Civilian(uuid(row,"id"),uuid(row,"household"),text(row,"name",80,false),text(row,"home",128,false),
                     integer(row,"country",0,31),integer(row,"city",0,8),integer(row,"adultAge",18,100),enumeration(row,"job",Job.class),number(row,"gold",0,CityLifeState.MAX_MONEY));
             c.workplace = text(row,"workplace",128,true); c.location = text(row,"location",128,false); c.destination = text(row,"destination",128,true);
             c.lastPaidCycle = number(row,"lastPaidCycle",-1,Long.MAX_VALUE); c.lastNeedsCycle = number(row,"lastNeedsCycle",-1,Long.MAX_VALUE);
+            if (row.has("lastPaidShiftDay")) {
+                if (c.lastPaidCycle < 0) throw invalid();
+                c.lastPaidShiftDay = number(row,"lastPaidShiftDay",0,Long.MAX_VALUE / 24_000);
+            }
+            if (row.has("commuteShiftDay")) c.commuteShiftDay = number(row,"commuteShiftDay",0,Long.MAX_VALUE / 24_000);
+            if (row.has("missedShiftDay")) c.missedShiftDay = number(row,"missedShiftDay",0,Long.MAX_VALUE / 24_000);
+            if (row.has("fatigue")) {
+                JsonObject f = object(row.get("fatigue"));
+                fields(f, "minute", "tenths", "resting");
+                c.fatigue = new CivilianDuty.Fatigue(number(f, "minute", 0, Long.MAX_VALUE),
+                        integer(f, "tenths", 0, 1000), flag(f, "resting"));
+            }
             c.lastRoutineSlot = number(row,"lastRoutineSlot",-1,Long.MAX_VALUE); c.routine = enumeration(row,"routine",Routine.class);
             c.nextTravelTick=number(row,"nextTravelTick",0,Long.MAX_VALUE);
             c.health = integer(row,"health",0,20); c.recoveryUntil = number(row,"recoveryUntil",-1,Long.MAX_VALUE);
@@ -118,12 +136,13 @@ public final class CityLifeCodec {
             b.totalSales = number(row,"totalSales",0,Long.MAX_VALUE); b.totalWages = number(row,"totalWages",0,Long.MAX_VALUE); put(s.businesses,b.facility,b);
         }
         for (JsonElement raw : array(root,"incidents",CityLifeState.MAX_INCIDENTS)) {
-            JsonObject row = object(raw); fields(row,"id","kind","country","city","source","position","openedCycle","status","changedCycle","shelter","hospital","responder","affected","workers","nativeResolved");
+            JsonObject row = object(raw); optionalFields(row,Set.of("lastDispatchSlot"),"id","kind","country","city","source","position","openedCycle","status","changedCycle","shelter","hospital","responder","affected","workers","nativeResolved");
             Incident i = new Incident(uuid(row,"id"),enumeration(row,"kind",IncidentKind.class),integer(row,"country",0,31),integer(row,"city",0,8),text(row,"source",128,false),position(object(row.get("position"))),number(row,"openedCycle",0,Long.MAX_VALUE));
             i.status = enumeration(row,"status",IncidentStatus.class); i.changedCycle = number(row,"changedCycle",i.openedCycle,Long.MAX_VALUE);
             i.shelter = text(row,"shelter",128,true); i.hospital = text(row,"hospital",128,true); i.responder = text(row,"responder",128,true);
             for (JsonElement id : array(row,"affected",CityLifeState.MAX_CIVILIANS)) if (!i.affected.add(uuid(id))) throw invalid();
             for(JsonElement id:array(row,"workers",8))if(!i.workers.add(uuid(id)))throw invalid();
+            if (row.has("lastDispatchSlot")) i.lastDispatchSlot = number(row,"lastDispatchSlot",0,Long.MAX_VALUE);
             i.nativeResolved = flag(row,"nativeResolved"); put(s.incidents,i.id,i);
         }
         for (JsonElement raw : array(root,"reports",CityLifeState.MAX_REPORTS)) {
@@ -185,6 +204,12 @@ public final class CityLifeCodec {
             if(journey.stage==JourneyStage.TRAVELLING&&journey.trip==null)throw invalid();
             put(s.hunterJourneys,journey.hunter,journey);
         }
+        if(root.has("powerObservations"))for(JsonElement raw:array(root,"powerObservations",4)){
+            JsonObject row=object(raw);fields(row,"facility","mask");
+            String id=text(row,"facility",128,false);int mask=integer(row,"mask",0,7);
+            if(!CityLifeState.validPowerObservation(s.property(id),mask))throw invalid();
+            put(s.powerObservations,id,mask);
+        }
         validate(s); return s;
     }
     static void validate(CityLifeState s) {
@@ -221,6 +246,9 @@ public final class CityLifeCodec {
         for (TrainingReport report : s.reports.values()) if (!s.properties.containsKey(report.facility())) throw invalid();
         for (TrainingReservation reservation:s.trainingSessions.values()) if(!s.properties.containsKey(reservation.facility())||s.reports.containsKey(reservation.id())) throw invalid();
         for(RepairJob job:s.repairs.values())if(!s.properties.containsKey(job.facility))throw invalid();
+        if(s.powerObservations.size()>4||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue()))
+                ||s.powerObservations.keySet().stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1
+                ||s.powerObservations.keySet().stream().map(s::property).map(p->p.kind).distinct().count()!=s.powerObservations.size())throw invalid();
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
                 ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
                 ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")

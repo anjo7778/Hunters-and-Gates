@@ -1,6 +1,8 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.gate.GateAccessService;
+import com.huntersandgates.society.gate.NativeGateClearance;
+import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
 import com.huntersandgates.society.civic.GateRightsState.Mode;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
@@ -28,6 +30,56 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.gate.GateEntryManager", remap = false)
 public abstract class CivicGateEntryMixin {
+    @org.spongepowered.asm.mixin.Shadow(remap=false)
+    private static int helperSearchLimit(int rank) {throw new AssertionError();}
+
+    @Inject(method="markPendingEntry(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerPlayer;J)V",
+            at=@At("HEAD"),require=1)
+    private static void huntersgates$tagIntent(Entity gate,ServerPlayer player,long now,CallbackInfo ci) {
+        NativeGateClearance.pending(player,gate);
+    }
+
+    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(
+            method="finishRaid(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/gate/GateEntryManager;reputationForGateClear(II)I"),require=1)
+    private static int huntersgates$officialStanding(int original,ServerPlayer p,GuildSavedData guilds) {
+        return NativeGateClearance.unapproved(p) ? 0 : original;
+    }
+
+    // Preserve the direct finishRaid -> recordGateClear caller for NativeGateCredit.returning.
+    @com.llamalad7.mixinextras.injector.v2.WrapWithCondition(
+            method="finishRaid(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/ranker/RankerCareerManager;recordGateClear(Lnet/minecraft/server/level/ServerPlayer;Ljava/util/UUID;IZZ)V"),require=1)
+    private static boolean huntersgates$officialCredit(ServerPlayer player,UUID guild,int rank,boolean external,boolean solo) {
+        return !NativeGateClearance.unapproved(player);
+    }
+
+    @Inject(method="storePendingPublicParty(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Ljava/util/List;Z)V",
+            at=@At("RETURN"),require=1)
+    private static void huntersgates$rememberReservation(ServerPlayer player, Entity gate,
+            List<SocietyHunterProfile> helpers, boolean remote, CallbackInfo callback) {
+        NativeGateClearance.remember(player,gate,helpers);
+    }
+    @Inject(method="clearPendingPublicParty(Lnet/minecraft/server/level/ServerPlayer;)V",at=@At("HEAD"),require=1)
+    private static void huntersgates$discardReservation(ServerPlayer player,CallbackInfo callback) {
+        NativeGateClearance.forget(player);
+    }
+    @Inject(method="commitFreshRaidEntry(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/solocraft/guild/GuildSavedData;J)V",
+            at=@At("RETURN"),require=1)
+    private static void huntersgates$observeEntrants(ServerPlayer p,Entity gate,GuildSavedData guilds,long now,CallbackInfo ci) {
+        NativeGateClearance.entered(p,gate);
+    }
+    @Inject(method="clearActiveSessionData(Lnet/minecraft/nbt/CompoundTag;)V",at=@At("HEAD"),require=1)
+    private static void huntersgates$forgetEntrants(net.minecraft.nbt.CompoundTag tag,CallbackInfo ci) {
+        NativeGateClearance.forgetSession(tag);
+    }
+    @Inject(method="finishRaid(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",
+            at=@At("RETURN"),require=1)
+    private static void huntersgates$settled(ServerPlayer p,GuildSavedData guilds,CallbackInfo ci) {
+        if(p!=null && !p.getPersistentData().hasUUID("hs_active_gate"))
+            NativeGateClearance.forgetSession(p.getPersistentData());
+    }
+
     @Inject(method = "beforeGateEntry(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/lang/Boolean;", at = @At("HEAD"), cancellable = true)
     private static void huntersgates$civicGateEntry(LevelAccessor level, Entity gate, Entity actor, CallbackInfoReturnable<Boolean> callback) {
         if (level == null || level.isClientSide() || !(actor instanceof ServerPlayer player)
@@ -69,6 +121,9 @@ public abstract class CivicGateEntryMixin {
             List<GuildHunter> helpers, String partyType, GuildSavedData guilds, long permitCost, CallbackInfo callback) {
         var permission = "PLAYER_PARTY".equals(partyType) ? GateAccessService.authorizeParty(player, gate, helpers != null && !helpers.isEmpty())
                 : GateAccessService.authorize(player, gate, "SOLO".equals(partyType) ? Mode.SOLO : Mode.PARTY);
+        if(permission.allowed() && NativeGateClearance.enabled())
+            permission=NativeGateClearance.start(player,gate,guild,helpers,partyType,
+                    1+helperSearchLimit(DungeonExpansionCompatibility.gateRank(gate)));
         if (!permission.allowed()) {
             player.displayClientMessage(Component.literal(permission.reason()), true);
             callback.cancel();
@@ -80,6 +135,9 @@ public abstract class CivicGateEntryMixin {
     private static void huntersgates$beforeIndependentRaid(ServerPlayer player, Entity gate,
             List<SocietyHunterProfile> helpers, GuildSavedData guilds, CallbackInfo callback) {
         var permission = GateAccessService.authorize(player, gate, Mode.PARTY);
+        if(permission.allowed() && NativeGateClearance.enabled())
+            permission=NativeGateClearance.independentStart(player,gate,helpers,
+                    1+helperSearchLimit(DungeonExpansionCompatibility.gateRank(gate)));
         if (!permission.allowed()) {
             player.displayClientMessage(Component.literal(permission.reason()), true);
             callback.cancel();
@@ -90,6 +148,8 @@ public abstract class CivicGateEntryMixin {
             at = @At("HEAD"), cancellable = true)
     private static void huntersgates$beforeJoinRaid(ServerPlayer player, Entity gate, GuildSavedData guilds, CallbackInfo callback) {
         var permission = GateAccessService.authorize(player, gate, Mode.PARTY);
+        if(permission.allowed() && NativeGateClearance.enabled())
+            permission=NativeGateClearance.join(player,gate);
         if (!permission.allowed()) {
             player.displayClientMessage(Component.literal(permission.reason()), true);
             callback.cancel();

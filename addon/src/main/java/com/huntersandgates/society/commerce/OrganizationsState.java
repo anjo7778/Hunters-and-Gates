@@ -3,6 +3,7 @@ package com.huntersandgates.society.commerce;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -61,6 +62,25 @@ public final class OrganizationsState {
     int cursor;
     public Organization organization(UUID guildId){return organizations.get(guildId);}
     public List<Organization> organizations(){return List.copyOf(organizations.values());}
+
+    /** Resolve an NPC identity for current civic and economic decisions. Never elect a successor on read. */
+    static UUID currentLeader(Organization org, UUID owner, String name, Map<UUID,String> living) {
+        if (owner == null) return null;
+        if (org != null) {
+            if (!owner.equals(org.observedOwner)) return null;
+            if (org.leader != null || org.lastCycle >= 0)
+                return org.leader != null && living.containsKey(org.leader) ? org.leader : null;
+        }
+        // Before reconciliation, a native founding name must identify exactly one living member.
+        if (name == null || name.isBlank()) return null;
+        UUID founding = null;
+        for (var member : living.entrySet()) {
+            if (!name.equals(member.getValue())) continue;
+            if (founding != null) return null;
+            founding = member.getKey();
+        }
+        return founding;
+    }
 
     CompoundTag toTag(){
         CompoundTag root=new CompoundTag();root.putInt("schema",1);root.putLong("pending_cycle",pendingCycle);root.putInt("cursor",cursor);

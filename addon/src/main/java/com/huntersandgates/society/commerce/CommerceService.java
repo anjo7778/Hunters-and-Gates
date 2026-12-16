@@ -1,6 +1,7 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.life.HunterMortality;
 import com.huntersandgates.equipment.NativeRefiningCommission;
 import com.huntersandgates.equipment.EquipmentMarketValue;
 import com.huntersandgates.equipment.WorkshopSupplyCatalog;
@@ -222,7 +223,7 @@ public final class CommerceService {
     }
     private static Result placeFixedPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              Lot lot,Owner buyer,long expected,long cycle,ServerPlayer present){
-        if(lot==null||lot.status!=LotStatus.FIXED_PRICE||cycle<lot.openedCycle||cycle>=lot.endsCycle
+        if(lot==null||state.lot(lot.id)!=lot||lot.status!=LotStatus.FIXED_PRICE||cycle<lot.openedCycle||cycle>=lot.endsCycle
                 ||(lot.owner.kind()!=Kind.PLAYER&&lot.owner.kind()!=Kind.HUNTER)
                 ||lot.owner.equals(buyer)||lot.uniqueAegis||lot.dutyArmament||lot.dungeonMaterialSource!=null
                 ||!lot.pressShop.isEmpty()||lot.equipped||!lot.accessorySlot.isEmpty()
@@ -238,7 +239,8 @@ public final class CommerceService {
         // Prepare the payable and seller record before the only debit.
         var seller=lot.owner;
         var hunterSeller=seller.kind()==Kind.HUNTER?data.getHunterProfile(seller.id()):null;
-        if(seller.kind()==Kind.HUNTER&&hunterSeller==null)return fail("The original Hunter seller's account is unavailable; no charge.");
+        if (!marketParticipant(data, seller) || !marketParticipant(data, buyer))
+            return fail("The original Hunter account is unavailable. No charge.");
         var sellerProfile=seller.kind()==Kind.PLAYER?data.getOrCreatePlayerProfile(seller.id()):null;
         var payable=new Payment(UUID.randomUUID(),seller,expected,"Fixed-price sale: "+trim(lot.title,72));
         if(state.payments.containsKey(payable.id))return fail("Payment identity unavailable; no charge.");
@@ -981,6 +983,9 @@ public final class CommerceService {
             }
             if(profile!=null){
                 victim=Owner.hunter(profile.hunterId);
+                if (profile.status == HunterLifeStatus.DEAD
+                        || hunter.isDeadOrDying() && hunter.getUUID().equals(profile.presenceEntityId))
+                    com.huntersandgates.society.life.HunterMortality.remember(data, profile);
                 if(detached!=null&&detached.status==LotStatus.STORED&&detached.equipped&&detached.owner.equals(victim)){
                     detached.equipped=false;profile.mainWeaponId="";
                     hunter.getPersistentData().remove(com.nexshey.huntersociety.equipment.HunterEquipmentManager.TAG_WEAPON_MAIN);
@@ -1094,11 +1099,7 @@ public final class CommerceService {
             }
         }
         // Delivery is idempotent and stays pending when an account or registry is unavailable.
-        int paid = 0;
-        for (Payment payment : List.copyOf(state.payments.values())) {
-            if (paid++ >= limit) break;
-            if (payment.owner.kind() != Kind.PLAYER && deliver(server, data, payment)) { state.payments.remove(payment.id); state.changed(); }
-        }
+        state.deliverPending(limit, payment -> deliver(server, data, payment));
         if (state.changes() != before) data.setDirty();
     }
 
@@ -1301,7 +1302,11 @@ public final class CommerceService {
     }
     private static Result placeBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state,
                            Lot lot, Owner bidder, long amount, long cycle,ServerPlayer presentPlayer) {
-        if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
+        if (lot == null || state.lot(lot.id) != lot || lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle)
+            return fail("This auction has closed.");
+        if (!marketParticipant(data, lot.owner) || !marketParticipant(data, bidder)
+                || (lot.bidder != null && !marketParticipant(data, lot.bidder)))
+            return fail("The original Hunter account is unavailable. Escrow is unchanged.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
         var item=decode(lot.stack,server);
         if(item.is(com.huntersandgates.equipment.ArtifactContent.AUTHORITY_FRAGMENT.get())){
@@ -1338,8 +1343,22 @@ public final class CommerceService {
         return ok("Bid funded and held in escrow.", lot.id);
     }
 
+    // A saved Hunter profile can represent an estate. Do not start or complete a new sale
+    // against it, even while a stale active projection is waiting for mortality reconciliation.
+    private static boolean marketParticipant(HunterSocietySavedData data, Owner owner) {
+        return owner.kind() != Kind.HUNTER || marketHunter(data, owner.id());
+    }
+
+    private static boolean marketHunter(HunterSocietySavedData data, UUID id) {
+        var hunter = data.getHunterProfile(id);
+        return hunter != null && id.equals(hunter.hunterId) && hunter.status != HunterLifeStatus.DEAD
+                && !HunterMortality.recorded(data, id);
+    }
+
     private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
-        if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if (!state.readyToSettle(lot, cycle, id -> marketHunter(data, id))) return;
+        var original = listingStack(lot, server);
+        if (lot.bidder != null && original.isEmpty()) return;
         if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(server,data,state,lot))return;
         if(lot.authorityFragment!=null&&!AuthorityFragmentCommerce.canSettle(server,data,state,lot))return;
         var fragmentMove=lot.authorityFragment==null||lot.bidder==null?null:
@@ -1365,7 +1384,7 @@ public final class CommerceService {
         }
         // For collectibles the closed day records actual settlement, not an old
         // scheduled date from before a queue backlog. No new saved clock required.
-        if(lot.dungeonMaterialSource!=null||PrintedCollectible.read(decode(lot.stack,server))!=null)
+        if(lot.dungeonMaterialSource!=null||PrintedCollectible.read(original)!=null)
             lot.endsCycle=Math.max(lot.endsCycle,cycle);
         state.changed();data.setDirty();
         if(settledSeller!=null)recordCompletedTrade(server,data,settledSeller,settledBuyer);
@@ -1558,14 +1577,15 @@ public final class CommerceService {
         autonomousBid(server,data,state,hunter,cycle,RegionalAuctionMarket.capture(server,state,cycle));
     }
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle,RegionalAuctionMarket market) {
-        if (!canWork(server, hunter) || hunter.marketGold < 4) return;
+        long currentCycle = data.getSimulationCycle();
+        if (cycle != currentCycle || !canWork(server, hunter) || hunter.marketGold < 4) return;
         Owner owner = Owner.hunter(hunter.hunterId);
         // Do not reserve several equipment purchases while an earlier bid is unsettled.
         if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)
                 ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return;
         Lot equipped=equippedLot(state,owner,null);
         for (Lot lot : state.lots.values()) {
-            if ((lot.status != LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE) || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
+            if (!lot.availableForDecision(cycle, currentCycle) || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if(item.isEmpty())continue;
             if(lot.authorityFragment!=null){
@@ -1636,7 +1656,7 @@ public final class CommerceService {
             // One offer per native identity and committed cycle, in the persisted queue.
             if(lot.status==LotStatus.FIXED_PRICE){
                 if(Math.max(cycle,data.getSimulationCycle())>=lot.endsCycle)continue;
-                if(placeFixedPurchase(server,data,state,lot,owner,next,data.getSimulationCycle(),null).ok())return;
+                if(placeFixedPurchase(server,data,state,lot,owner,next,cycle,null).ok())return;
             }else if(placeBid(server,data,state,lot,owner,next,cycle).ok())return;
         }
         CityPressService.buyForHunter(server,data,state,hunter,cycle);
@@ -1940,7 +1960,8 @@ public final class CommerceService {
     private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {
         if (contract.status != ContractStatus.ACTIVE || cycle <= contract.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 3) return;
         SocietyHunterProfile provider = contract.specialist == null ? null : data.getHunterProfile(contract.specialist);
-        boolean unavailable = provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED;
+        boolean unavailable = provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED
+                || com.huntersandgates.society.life.HunterMortality.recorded(data, provider.hunterId);
         if (contract.kind == ContractKind.SPONSORSHIP) {
             var player = data.getPlayerProfile(contract.customer.id());
             long clears = player == null ? contract.checkpoint : player.soloGateClears + player.partyGateClears;
@@ -2049,7 +2070,9 @@ public final class CommerceService {
                     &&GuildTreasuryManager.credit(guild,payment.amount,data,GuildTreasuryManager.FlowKind.OTHER);
         }
         SocietyHunterProfile hunter = data.getHunterProfile(payment.owner.id());
-        if (hunter == null || hunter.marketGold < 0 || hunter.marketGold > Long.MAX_VALUE - payment.amount) return false;
+        // A committed payable stays with the exact original account, including after a death.
+        if (hunter == null || !payment.owner.id().equals(hunter.hunterId)
+                || hunter.marketGold < 0 || hunter.marketGold > Long.MAX_VALUE - payment.amount) return false;
         hunter.marketGold += payment.amount; return true;
     }
     private static boolean deliverPlayer(ServerPlayer player,Payment payment) {

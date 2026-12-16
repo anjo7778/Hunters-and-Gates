@@ -575,6 +575,103 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void municipalPowerFeedCapacityControlsRealRetailAndRecovers(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var shop=fixture.shop.id();var supermarket=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.SUPERMARKET).findFirst().orElseThrow();
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f))
+                level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long wallet=PlayerGuildFunds.balance(customer.player);
+            int bread=fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD);
+            helper.assertTrue(!com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                    &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet,"Commissioned metadata alone does not produce electricity or settle purchases");
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f)){
+                var point=cell.position();var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,point.getX(),point.getY(),point.getZ());
+                helper.assertTrue(expected!=null&&expected.is(cell.block()),"The exact saved template authors the real feeder or meter cell");
+                level.setBlock(point,expected,3);
+            }
+            var full=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(full.available()&&full.capacity()==6&&full.allocated()==5,"Three intact feeds cover the finite demand of the three commissioned connections");
+            var damaged=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source).stream()
+                    .filter(c->c.block()==Blocks.REDSTONE_BLOCK&&c.bit()<2).map(c->c.position()).toList();
+            // The original native explosion test remains separate. This deterministic
+            // fixture records exact original cells then removes the real blocks.
+            CityReconstruction.observe(level,damaged);
+            for(var point:damaged)level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var shortage=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(!shortage.available()&&shortage.capacity()==2&&shortage.allocated()==2
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,supermarket.id()).available(),
+                    "Partial physical failure supplies priority demand without oversubscribing the remaining feed");
+            helper.assertTrue(CityLifeService.shopOffers(server,shop).isEmpty()
+                    &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==bread,"A real utility shortage blocks ordinary retail without financial settlement");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(restored.hg$getServices().cityLife().municipalPowerObservation(source.id())==4,
+                    "The existing Society save retains the partial physical observation");
+            long cycle=CityLifeService.cycle(server),cityGold=fixture.state.totalGold(),treasury=fixture.state.publicBalance(0);
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            var recovered=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(damaged.stream().allMatch(p->level.getBlockState(p).is(Blocks.REDSTONE_BLOCK))
+                    &&recovered.available()&&recovered.capacity()==6
+                    &&fixture.state.publicBalance(0)==treasury-2&&fixture.state.totalGold()==cityGold,
+                    "The existing funded original-block repairs restore the feed and conserve city money");
+            helper.assertTrue(CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==bread-1,"Ordinary native retail resumes with its original stock and wallet");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            customer.state().golds=1_000;
+            var level=fixture.level;String shop=fixture.shop.id();
+            var point=fixture.shop.entrance().relative(Direction.SOUTH,4);
+            level.setBlock(point,Blocks.BRICKS.defaultBlockState(),3);
+            // Deliberate original-block fixture; the separate explosion test retains
+            // genuine native explosion and protection coverage.
+            CityReconstruction.observe(level,List.of(point));
+            level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long cycle=CityLifeService.cycle(level.getServer());
+            long wallet=PlayerGuildFunds.balance(customer.player),total=fixture.state.totalGold();
+            int stock=fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD);
+            helper.assertTrue(fixture.state.ordinaryRetailRepairPending(shop)
+                    &&CityLifeService.shopOffers(level.getServer(),shop).isEmpty()
+                    &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==stock,
+                    "A recorded public repair holds ordinary purchases without moving stock or gold");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(restored.hg$getServices().cityLife().ordinaryRetailRepairPending(shop),
+                    "The hold survives the original Society save decoder");
+            var occupant=EntityType.HUSK.create(level);occupant.setNoAi(true);occupant.setNoGravity(true);
+            occupant.setPos(Vec3.atBottomCenterOf(point));level.addFreshEntity(occupant);
+            try{
+                CityReconstruction.advance(level,fixture.state,cycle+1,8);
+                helper.assertTrue(fixture.state.ordinaryRetailRepairPending(shop)&&level.getBlockState(point).isAir()
+                        &&fixture.state.totalGold()==total,"An occupied repair remains pending without a charge");
+            }finally{occupant.discard();}
+            long treasury=fixture.state.publicBalance(0),company=fixture.state.business(fixture.workshop.id()).cash();
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            helper.assertTrue(level.getBlockState(point).is(Blocks.BRICKS)&&!fixture.state.ordinaryRetailRepairPending(shop)
+                    &&fixture.state.publicBalance(0)==treasury-1&&fixture.state.business(fixture.workshop.id()).cash()==company+1
+                    &&fixture.state.totalGold()==total,"The native repair reopens ordinary retail and transfers one existing funded payment");
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            helper.assertTrue(fixture.state.publicBalance(0)==treasury-1,"Repeated processing cannot pay again");
+            helper.assertTrue(CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==stock-1,
+                    "The original purchase path resumes with finite stock and exact native payment");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
@@ -596,6 +693,210 @@ public final class NativeSocietyCityLifeGameTests {
             var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
             helper.assertTrue(restored.hg$getServices().cityLife().business(fixture.shop.id()).stock().equals(fixture.state.business(fixture.shop.id()).stock()),
                     "Actual supply stock survives the same native save as its funded revenues and households");
+        }helper.succeed();
+    }
+
+    /** A disposable component fixture: original template cells and real native settlement,
+     * not a claim about a naturally generated CityWorld shop or physical walking. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void indoorCountersUseOriginalFacilityAndConserveBulkRetailAndCare(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;
+            var flag=ModernWorldServer.class.getDeclaredField("ACTIVE");flag.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)flag.get(null);
+            var old=active.put(level,true);
+            try{
+                customer.state().golds=1_000;
+                var shop=fixture.shop;var hospital=fixture.hospital;
+                var shopPos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(shop).orElseThrow();
+                var hospitalPos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(hospital).orElseThrow();
+                helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(fixture.home).isEmpty(),
+                        "A private residence cannot become a public retail terminal");
+                for(var f:List.of(shop,hospital)){
+                    var pos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(f).orElseThrow();
+                    var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                    helper.assertTrue(expected.is(Blocks.LECTERN),"The authored original facility contains its exact indoor lectern");
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(pos,expected,3);
+                    var approach=pos.offset(1,0,0);
+                    level.setBlock(approach.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(approach,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(approach.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                customer.player.setPos(Vec3.atBottomCenterOf(shopPos.offset(1,0,0)));
+                helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,shop.id(),shopPos),
+                        "The real nearby original indoor shop counter is admitted");
+                var unrelated=shopPos.offset(2,0,0);level.setBlock(unrelated,Blocks.LECTERN.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,shop.id(),unrelated)
+                        &&!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,hospital.id(),hospitalPos),
+                        "Unrelated furniture and distant facility counters are denied");
+                var section=com.huntersandgates.city.ui.CityTerminalNetwork.Section.SERVICES;
+                var bread=CityLifeState.Good.BREAD;
+                var business=fixture.state.business(shop.id());
+                int before=business.stock().get(bread);long cash=business.cash(),sales=business.totalSales(),total=fixture.state.totalGold();
+                int inventory=customer.player.getInventory().countItem(Items.BREAD);
+                com.huntersandgates.city.ui.CityTerminalNetwork.Action action=null;
+                int offset=0;
+                for(int page=0;page<16&&action==null;page++){
+                    var snapshot=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,
+                            new com.huntersandgates.city.ui.CityTerminalNetwork.Request(page,shop.id(),section,offset,"read","","",0));
+                    action=snapshot.rows().stream().flatMap(row->row.actions().stream()).filter(a->a.verb().equals("shop_buy")&&a.target().equals("bread")&&a.value().equals("16")).findFirst().orElse(null);
+                    offset+=snapshot.rows().size();if(offset>=snapshot.total())break;
+                }
+                helper.assertTrue(action!=null,"The actual services page advertises sixteen in-stock bread items");
+                var purchase=new com.huntersandgates.city.ui.CityTerminalNetwork.Request(20,shop.id(),section,0,action.verb(),action.target(),action.value(),0);
+                var result=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,purchase);
+                helper.assertTrue(result.message().startsWith("Purchased")&&PlayerGuildFunds.balance(customer.player)==936
+                        &&customer.player.getInventory().countItem(Items.BREAD)==inventory+16&&business.stock().get(bread)==before-16
+                        &&business.cash()==cash+64&&business.totalSales()==sales+64&&fixture.state.totalGold()==total+64,
+                        "The original purchase path transfers actual stock, items, wallet and revenue exactly");
+                result=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,purchase);
+                helper.assertTrue(!result.message().startsWith("Purchased")&&PlayerGuildFunds.balance(customer.player)==936
+                        &&customer.player.getInventory().countItem(Items.BREAD)==inventory+16&&business.cash()==cash+64,
+                        "The now-empty stock cannot settle a repeated purchase");
+                level.setBlock(shopPos,Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,shop.id(),shopPos),
+                        "Removing the real original lectern disables its indoor interaction");
+                customer.player.setPos(Vec3.atBottomCenterOf(hospitalPos.offset(1,0,0)));customer.player.setHealth(5);
+                helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,hospital.id(),hospitalPos),
+                        "The same original access policy admits the hospital's physical indoor counter");
+                var care=new com.huntersandgates.city.ui.CityTerminalNetwork.Request(21,hospital.id(),section,0,"medical_care","","",0);
+                var treated=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,care);
+                helper.assertTrue(treated.message().startsWith("Medical care")&&customer.player.getHealth()==13
+                        &&PlayerGuildFunds.balance(customer.player)==896,"The existing treatment owner applies one paid bounded recovery");
+                com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,care);
+                helper.assertTrue(customer.player.getHealth()==13&&PlayerGuildFunds.balance(customer.player)==896,
+                        "Repeated treatment cannot bypass the saved daily limit");
+                var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+                helper.assertTrue(restored.hg$getServices().cityLife().business(shop.id()).stock().equals(business.stock())
+                        &&restored.hg$getServices().cityLife().business(shop.id()).cash()==business.cash()
+                        &&restored.hg$getServices().cityLife().totalGold()==fixture.state.totalGold(),
+                        "Native Society serialization preserves original inventory and payment records");
+                InfrastructureServer.clear(level);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,hospital.id(),hospitalPos)
+                        &&!com.huntersandgates.city.ui.CityTerminalAccess.permitted(customer.player,hospital.id()),
+                        "A real block cannot replace construction authority");
+            }finally{if(old==null)active.remove(level);else active.put(level,old);}
+        }helper.succeed();
+    }
+
+    /** Component fixture with genuine native entities and original counter geometry.
+     * Role assignment and explicit fixture positioning are not a walked-route receipt. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void originalCounterRolesAdmitOnlyPresentAssignedEmployees(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;
+            var flag=ModernWorldServer.class.getDeclaredField("ACTIVE");flag.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)flag.get(null);
+            var old=active.put(level,true);
+            try{
+                var shop=fixture.shop;
+                var counter=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(shop).orElseThrow();
+                // Use actual authored counter and native floor; no fictional inventory or business.
+                level.setBlock(counter.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                level.setBlock(counter,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(shop,counter.getX(),counter.getY(),counter.getZ()),3);
+                for(int dx=-2;dx<=2;dx++)for(int dz=-1;dz<=1;dz++){
+                    if(dx==0&&dz==0)continue;
+                    var pos=counter.offset(dx,0,dz);
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(pos.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                var staff=fixture.state.civilians().stream().filter(p->p.job()!=CityLifeState.Job.STUDENT&&p.job()!=CityLifeState.Job.RETIRED&&p.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(fixture.state.employ(staff.id(),shop.id()),"The original business employs the existing civilian identity");
+                setCityField(staff,"location",shop.id());setCityField(staff,"routine",CityLifeState.Routine.WORKING);
+                var shopper=fixture.state.civilians().stream().filter(p->!p.id().equals(staff.id())).findFirst().orElseThrow();
+                setCityField(shopper,"location",shop.id());setCityField(shopper,"routine",CityLifeState.Routine.SHOPPING);
+                var destination=com.huntersandgates.citylife.CityCounterActivity.class.getDeclaredMethod("destination",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,net.minecraft.world.entity.Entity.class);
+                destination.setAccessible(true);
+                var staffPoint=(BlockPos)destination.invoke(null,level,fixture.state,shop,staff,null);
+                var customerPoint=(BlockPos)destination.invoke(null,level,fixture.state,shop,shopper,null);
+                helper.assertTrue(staffPoint!=null&&customerPoint!=null&&staffPoint.getX()<counter.getX()&&customerPoint.getX()>counter.getX(),
+                        "Existing employees and shoppers have separate loaded supported sides of the original counter");
+                var body=EntityType.VILLAGER.create(level);body.setUUID(staff.id());
+                body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+                body.setPos(Vec3.atBottomCenterOf(staffPoint));
+                helper.assertTrue(level.addFreshEntity(body),"Original employee has its actual native villager view");
+                customer.player.setPos(Vec3.atBottomCenterOf(customerPoint));
+                helper.assertTrue(com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).orElseThrow().equals(shop.id()),
+                        "A player beside the actual assigned employee can open the original facility service");
+                setCityField(staff,"routine",CityLifeState.Routine.HOME);
+                helper.assertTrue(com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "Off-duty identity cannot authorize an employee interaction");
+                setCityField(staff,"routine",CityLifeState.Routine.WORKING);
+                body.setPos(Vec3.atBottomCenterOf(customerPoint.offset(1,0,0)));
+                helper.assertTrue(com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "A worker away from its staff position cannot substitute for a counter");
+                body.setPos(Vec3.atBottomCenterOf(staffPoint));
+                level.setBlock(counter,Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(destination.invoke(null,level,fixture.state,shop,staff,body)==null
+                        &&com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "No target or employee interaction is issued after the physical counter disappears");
+                level.setBlock(counter,Blocks.LECTERN.defaultBlockState(),3);
+                InfrastructureServer.clear(level);
+                helper.assertTrue(destination.invoke(null,level,fixture.state,shop,staff,body)==null
+                        &&com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "An assigned body and intact lectern do not replace the original construction owner");
+            }finally{if(old==null)active.remove(level);else active.put(level,old);}
+        }helper.succeed();
+    }
+
+    /** Exercise the actual routine scheduler with a deferred departure and
+     * its original economic ledger. This is not a physical trip receipt. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void deferredCivilianDeparturePreservesRoutineAndLedger(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;
+            var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var state=fixture.state;
+            var shop=state.business(fixture.shop.id());
+            var worker=state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.gold()>=8).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(worker.id(),fixture.shop.id()),"Existing household member is assigned to the original business");
+            var process=CityLifeService.class.getDeclaredMethod("processPerson",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class,long.class,long.class,InfrastructurePlan.class);
+            process.setAccessible(true);
+            long now=level.getGameTime(),cycle=CityLifeService.cycle(server);
+            setCityField(worker,"lastRoutineSlot",now/6_000);
+            setCityField(worker,"nextTravelTick",Long.MAX_VALUE);
+            setCityField(worker,"location",fixture.shop.id());
+            long gold=worker.gold(),cash=shop.cash(),wages=shop.totalWages(),sales=shop.totalSales();
+
+            setCityField(worker,"destination",worker.home());
+            setCityField(worker,"routine",CityLifeState.Routine.HOME);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.trip()==null&&worker.destination().equals(worker.home())
+                    &&worker.routine()==CityLifeState.Routine.HOME&&worker.gold()==gold
+                    &&shop.cash()==cash&&shop.totalWages()==wages&&shop.totalSales()==sales,
+                    "Waiting for the trip home must not turn the employee back into a worker or pay wages");
+
+            setCityField(worker,"destination",fixture.hotel.id());
+            setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.trip()==null&&worker.destination().equals(fixture.hotel.id())
+                    &&worker.routine()==CityLifeState.Routine.SHOPPING&&worker.gold()==gold
+                    &&shop.cash()==cash&&shop.totalWages()==wages&&shop.totalSales()==sales,
+                    "A deferred shopping departure must not debit the wallet or pay wages at the old shop");
+
+            setCityField(worker,"destination","");
+            setCityField(worker,"routine",CityLifeState.Routine.COMMUTING);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.routine()==CityLifeState.Routine.WORKING&&worker.gold()>gold
+                    &&shop.totalWages()>wages,"A settled commute still enters work and pays through the original employer");
+            long paidGold=worker.gold(),paidWages=shop.totalWages();
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.gold()==paidGold&&shop.totalWages()==paidWages,
+                    "The same work cycle cannot pay twice");
+
+            setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.routine()==CityLifeState.Routine.SHOPPING&&worker.gold()==paidGold-8
+                    &&shop.totalSales()==sales+8&&shop.totalWages()==paidWages,
+                    "A settled shopping routine at its own workplace uses the existing purchase rather than becoming work again");
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.gold()==paidGold-8&&shop.totalSales()==sales+8,
+                    "Repeated processing in one cycle cannot charge twice");
         }helper.succeed();
     }
 
@@ -1316,9 +1617,12 @@ public final class NativeSocietyCityLifeGameTests {
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
+        final boolean municipalPowerPilot;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{
+        Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,boolean municipalPowerPilot,FacilityKind...additional)throws Exception{
+            this.municipalPowerPilot=municipalPowerPilot;
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -1340,6 +1644,8 @@ public final class NativeSocietyCityLifeGameTests {
             }
             active.put(level,checkpoint);
         }
+        private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
+            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,municipalPowerPilot&&com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

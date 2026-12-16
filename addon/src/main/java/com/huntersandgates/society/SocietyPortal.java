@@ -116,7 +116,9 @@ public final class SocietyPortal {
         if(request.page()==Page.MARKET)page=page.stream().map(record->{
             if(!(record.card() instanceof Plain))return record;
             try{
-                var preview=CommerceService.previewLot(viewer,services.commerce(),UUID.fromString(record.id()));
+                var lot = services.commerce().marketLot(record.id());
+                if (lot == null) return record;
+                var preview=CommerceService.previewLot(viewer,services.commerce(),lot.id);
                 return preview==null?record:record.withCard(preview);
             }catch(IllegalArgumentException invalid){return record;}
         }).toList();
@@ -150,7 +152,11 @@ public final class SocietyPortal {
             return new Outcome(false,"Open the Market page before using fixed-price listings.");
         switch (verb) {
             case "fixed_price_open": return outcome(CommerceService.openFixedPrice(viewer,data,state.commerce(),amount(value),3));
-            case "fixed_price_buy": return outcome(CommerceService.buyFixedPrice(viewer,data,state.commerce(),uuid(target),amount(value)));
+            case "fixed_price_buy": {
+                var lot = state.commerce().marketLot(target);
+                if (lot == null) return new Outcome(false, "The consignment changed. Review the current listing before buying.");
+                return outcome(CommerceService.buyFixedPrice(viewer,data,state.commerce(),lot.id,amount(value)));
+            }
             case "fixed_price_cancel": return outcome(CommerceService.cancelFixedPrice(viewer,data,state.commerce(),uuid(target),amount(value)));
             case "history_open": {
                 if (request.page() != Page.NEWS) return new Outcome(false, "Open World History from News.");
@@ -903,7 +909,7 @@ public final class SocietyPortal {
                         "Enter the displayed total "+quoted+money(viewer, " Credits to confirm purchase of the original whole lot.")));
                     if(auction.ownSeller())actions.add(action("fixed_price_cancel","Cancel listing",
                         "Enter the displayed total "+quoted+money(viewer, " Credits to confirm cancellation. Claim your original item from the warehouse.")));
-                    result.add(row(auction.id().toString(),auction.title(),
+                    result.add(row(state.commerce().lot(auction.id()).marketTarget(),auction.title(),
                         com.huntersandgates.society.commerce.MarketListingDetails.append(List.of("Fixed price · "+quoted+money(viewer, " Credits total"),
                             "Closes on society day "+auction.endsCycle()+(auction.ownSeller()?" · your listing":"")
                                 +" · Enter exact price; collect from warehouse."),auction.details()),actions));

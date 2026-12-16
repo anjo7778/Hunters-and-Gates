@@ -129,6 +129,7 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
         if (callback.getReturnValue() != null) {
             Object loaded = callback.getReturnValue();
             SocietyServicesStorage.read((SocietyServicesCarrier) loaded, tag);
+            com.huntersandgates.society.life.HunterMortality.afterLoad(callback.getReturnValue());
             ((SocietyGenerationCarrier) loaded).hg$restoreGenerationSnapshot(SocietyGenerationStorage.read(tag));
         }
     }

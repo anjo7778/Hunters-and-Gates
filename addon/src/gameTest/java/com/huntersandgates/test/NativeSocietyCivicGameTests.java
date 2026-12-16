@@ -7,6 +7,7 @@ import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicCrimeState;
 import com.huntersandgates.society.civic.CivicCompetitionState;
+import com.huntersandgates.society.civic.CivicRaidObservation;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.civic.CivicUndergroundService;
@@ -411,6 +412,66 @@ public final class NativeSocietyCivicGameTests {
             }finally{f.data.removeProfile(guild.id);guilds.deleteGuild(guild.id);guilds.markDirty();}
         }helper.succeed();
     }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void independentRaidReportsCannotRepeatSavedAwardsOrInjury(GameTestHelper helper) throws Exception {
+        for (boolean success : new boolean[]{false, true}) {
+            try (Fixture f = new Fixture(helper, true)) {
+                var hunter = f.hunter("Independent raider", 317, false);
+                UUID id = hunter.hunterId;
+                int threat = success ? 1 : 9;
+                long gold = hunter.marketGold;
+                long mastery = totalRaidMastery(hunter);
+                long reward = Math.max(1L, Math.round(HunterProgressionRules.adjustedRaidXp(hunter, threat, success)
+                        * (.85 + hunter.potential / 250.0)));
+                var before = CivicRaidObservation.capture(id, f.data.getSimulationCycle(),
+                        hunter.raids, hunter.wins, hunter.losses);
+                var random = success ? new java.util.Random(7) : new java.util.Random(0) {
+                    @Override public double nextDouble() { return 0; }
+                    @Override public int nextInt(int bound) { return 0; }
+                };
+                HunterLifeSimulation.recordRaidProfiles(List.of(id), f.data, threat, success, random, false);
+                helper.assertTrue(hunter.raids == 1 && hunter.wins == (success ? 1 : 0)
+                                && hunter.losses == (success ? 0 : 1) && totalRaidMastery(hunter) == mastery + reward
+                                && hunter.marketGold == gold,
+                        "Profile resolution awards native mastery once without a second travel charge");
+                int injury = hunter.injuryDaysRemaining;
+                helper.assertTrue(success || injury > 0 && !hunter.isAvailable(),
+                        "The native failed raid leaves the injured Hunter unavailable");
+                var registries = helper.getLevel().registryAccess();
+                var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+                var restored = loaded.getHunterProfile(id);
+                var services = ((SocietyServicesCarrier)(Object) loaded).hg$getServices();
+                UUID event = CivicState.derived(id, "native_raid", 1);
+                var topic = success ? CivicState.Topic.RAID_SUCCESS : CivicState.Topic.RAID_FAILURE;
+                helper.assertTrue(restored != null && restored.marketGold == gold && restored.raids == 1
+                                && restored.wins == hunter.wins && restored.losses == hunter.losses
+                                && restored.injuryDaysRemaining == injury && restored.status == hunter.status
+                                && (success || !restored.isAvailable()) && totalRaidMastery(restored) == mastery + reward
+                                && services.civic().registration(id).raids() == (success ? 1 : 0)
+                                && services.civic().news().stream().filter(n -> n.id().equals(event) && n.topic() == topic).count() == 1,
+                        "One result, its native costs and the correct public report survive the same checkpoint");
+
+                // The observer requires the server's real data identity. Rebind the restored service
+                // snapshot to the fixture, keeping the matching live profile and its native wallet.
+                f.carrier.hg$setServices(services);
+                String civic = services.civic().toJson();
+                var profile = hunter.save();
+                CivicService.nativeRaidRecorded(f.server, f.data, java.util.Map.of(id, 0L), success);
+                CivicService.nativeRaidRecorded(f.server, f.data, java.util.Map.of(id, before), !success);
+                CivicService.nativeRaidRecorded(f.server, f.data, java.util.Map.of(id, before), success);
+                helper.assertTrue(civic.equals(services.civic().toJson()) && profile.equals(hunter.save()),
+                        "Conflicting and duplicate reports cannot rewrite reputation, wallet, XP or injury");
+            }
+        }
+        helper.succeed();
+    }
+
+    private static long totalRaidMastery(SocietyHunterProfile hunter) {
+        long total = hunter.xp;
+        for (int level = 1; level < hunter.level; level++) total += HunterProgressionRules.xpForNextLevel(level);
+        return total;
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void genuineNativeRaidAndSoloCountersFeedPublicNewsAndLeaderboards(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var player=TestHunters.awakened(helper)){

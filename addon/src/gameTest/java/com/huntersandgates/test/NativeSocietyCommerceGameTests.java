@@ -1,6 +1,9 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.society.SocietyPortal;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyView.Page;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.commerce.CommerceService;
@@ -52,6 +55,169 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyCommerceGameTests {
     private static final String BATCH="huntersgates_society_commerce";
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void missingAuctionWinnerKeepsFundedArmorUntilRecovery(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper); var seller = TestHunters.unawakened(helper);
+             var other = TestHunters.unawakened(helper)) {
+            seller.state().golds = 1000;
+            other.state().golds = 500;
+            var earlier = markedSword();
+            other.player.setItemSlot(EquipmentSlot.MAINHAND, earlier.copy());
+            var prior = CommerceService.openFixedPrice(other.player, f.data, f.state, 1, 3);
+            helper.assertTrue(prior.ok() && CommerceService.buyFixedPrice(seller.player, f.data, f.state, prior.id(), 1).ok(),
+                    "A different sale leaves a manual claim and a stored item");
+            var unrelated = f.state.payments().getFirst().id;
+            var displaced = f.hunter("First armor bidder", 1000);
+            var winner = f.hunter("Winning armor bidder", 1000);
+            var registry = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var armor = new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+            armor.setDamageValue(42);
+            armor.set(DataComponents.CUSTOM_NAME, Component.literal("Escrow checkpoint"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, armor.copy());
+            var sale = CommerceService.openAuction(seller.player, f.data, f.state, 20, 2);
+            helper.assertTrue(sale.ok() && seller.player.getMainHandItem().isEmpty()
+                            && CommerceService.bidHunter(f.server, f.data, f.state, displaced.hunterId, sale.id(), 20).ok()
+                            && CommerceService.bidHunter(f.server, f.data, f.state, winner.hunterId, sale.id(), 30).ok()
+                            && displaced.marketGold == 980 && winner.marketGold == 970,
+                    "The exact armor enters custody and both bids are prepaid");
+            var registries = helper.getLevel().registryAccess();
+            var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+            var absent = loaded.getHunterProfile(winner.hunterId);
+            long purchases = absent.marketPurchases;
+            helper.assertTrue(loaded.allHunterProfiles().remove(absent) && loaded.getHunterProfile(winner.hunterId) == null,
+                    "Only the reloaded fixture loses access to the permitted buyer record");
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            String key = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(e -> e.getKey()).findFirst().orElseThrow();
+            try {
+                storage.set(key, loaded);
+                var held = SocietyServices.state(f.server).commerce();
+                long due = f.cycle + 2;
+                for (int i = 0; i < 4; i++) CommerceService.advance(f.server, loaded, held, due, 1);
+                var pending = held.lot(sale.id());
+                helper.assertTrue(pending.status == CommerceState.LotStatus.AUCTION && pending.bid == 30
+                                && CommerceState.Owner.hunter(winner.hunterId).equals(pending.bidder)
+                                && pending.owner.equals(CommerceState.Owner.player(seller.player.getUUID()))
+                                && ItemStack.matches(armor, ItemStack.parseOptional(registries, pending.stack))
+                                && loaded.getHunterProfile(displaced.hunterId).marketGold == 1000
+                                && held.payments().size() == 1 && held.payments().getFirst().id.equals(unrelated)
+                                && !CommerceService.claimProceeds(seller.player, loaded, held).ok()
+                                && !CommerceService.claimLot(seller.player, loaded, held, sale.id()).ok()
+                                && !CommerceService.cancelAuction(seller.player, loaded, held, sale.id()).ok(),
+                        "A missing winner holds the original and winning bid while the displaced bidder is refunded once");
+                var restored = load(loaded.save(new CompoundTag(), registries), registries);
+                storage.set(key, restored);
+                var recovered = SocietyServices.state(f.server).commerce();
+                helper.assertTrue(restored.getHunterProfile(winner.hunterId) == null && recovered.lot(sale.id()).bid == 30,
+                        "The unpaid sale survives a second checkpoint");
+                restored.putHunterProfile(absent);
+                for (int i = 0; i < 4; i++) CommerceService.advance(f.server, restored, recovered, due, 1);
+                var sold = recovered.lot(sale.id());
+                helper.assertTrue(sold.status == CommerceState.LotStatus.STORED && sold.bidder == null && sold.bid == 0
+                                && sold.owner.equals(CommerceState.Owner.hunter(winner.hunterId))
+                                && ItemStack.matches(armor, ItemStack.parseOptional(registries, sold.stack))
+                                && recovered.payments().size() == 2 && recovered.payments().getFirst().id.equals(unrelated)
+                                && CommerceService.claimProceeds(seller.player, restored, recovered).ok()
+                                && PlayerGuildFunds.balance(seller.player) == 1029
+                                && !CommerceService.claimProceeds(seller.player, restored, recovered).ok(),
+                        "Recovery pays the funded price once and leaves unrelated proceeds untouched");
+                var replay = load(restored.save(new CompoundTag(), registries), registries);
+                storage.set(key, replay);
+                var finalState = SocietyServices.state(f.server).commerce();
+                for (int i = 0; i < 2; i++) CommerceService.advance(f.server, replay, finalState, due, 1);
+                var buyer = replay.getHunterProfile(winner.hunterId);
+                helper.assertTrue(buyer.marketGold == 970 && buyer.marketPurchases == purchases + 1
+                                && replay.getHunterProfile(displaced.hunterId).marketGold == 1000
+                                && !CommerceService.claimProceeds(seller.player, replay, finalState).ok()
+                                && finalState.payments().size() == 1 && finalState.payments().getFirst().id.equals(unrelated)
+                                && CommerceService.claimProceeds(other.player, replay, finalState).ok()
+                                && !CommerceService.claimProceeds(other.player, replay, finalState).ok()
+                                && CommerceService.claimLot(seller.player, replay, finalState, prior.id()).ok()
+                                && ItemStack.matches(earlier, seller.player.getMainHandItem())
+                                && !CommerceService.claimLot(seller.player, replay, finalState, prior.id()).ok()
+                                && ItemStack.matches(armor, ItemStack.parseOptional(registries, finalState.lot(sale.id()).stack))
+                                && finalState.payments().isEmpty() && PlayerGuildFunds.balance(other.player) == 501
+                                && PlayerGuildFunds.balance(seller.player) == 1029,
+                        "Both saved claims remain collectible exactly once and all 3500 gold is accounted for");
+            } finally {
+                storage.set(key, f.data);
+                SocietyServices.nativeData(f.server);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void permanentBidderDeathHoldsOnlyUnsettledArmorThroughRestart(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper); var seller = TestHunters.unawakened(helper)) {
+            seller.state().golds = 1000;
+            var buyer = f.hunter("Original buyer", 1000);
+            var purchased = markedSword();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, purchased.copy());
+            var accepted = CommerceService.openFixedPrice(seller.player, f.data, f.state, 1, 3);
+            helper.assertTrue(accepted.ok() && CommerceService.buyFixedPriceHunter(f.server, f.data, f.state,
+                    buyer.hunterId, accepted.id(), 1).ok(), "One completed purchase awaits payment collection");
+            var claim = f.state.payments().getFirst().id;
+            var registry = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var armor = new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+            armor.setDamageValue(37);
+            armor.set(DataComponents.CUSTOM_NAME, Component.literal("Original funded lot"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, armor.copy());
+            var auction = CommerceService.openAuction(seller.player, f.data, f.state, 20, 2);
+            helper.assertTrue(auction.ok() && CommerceService.bidHunter(f.server, f.data, f.state,
+                    buyer.hunterId, auction.id(), 30).ok() && buyer.marketGold == 969,
+                    "A separate funded bid remains in escrow before the buyer dies");
+            long purchases = buyer.marketPurchases;
+            buyer.status = HunterLifeStatus.DEAD;
+            com.huntersandgates.society.life.HunterMortality.remember(f.data, buyer);
+            var successor = f.hunter("Original buyer", 1000);
+            var registries = helper.getLevel().registryAccess();
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            String key = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(e -> e.getKey()).findFirst().orElseThrow();
+            try {
+                var data = f.data;
+                for (int pass = 0; pass < 2; pass++) {
+                    data = load(data.save(new CompoundTag(), registries), registries);
+                    storage.set(key, data);
+                    var state = SocietyServices.state(f.server).commerce();
+                    var original = data.getHunterProfile(buyer.hunterId);
+                    var replacement = data.getHunterProfile(successor.hunterId);
+                    helper.assertTrue(original.status == HunterLifeStatus.DEAD
+                                    && SocietyServices.state(f.server).life().person(buyer.hunterId).dead()
+                                    && !CommerceService.bidHunter(f.server, data, state, replacement.hunterId,
+                                            auction.id(), 40).ok(),
+                            "A distinct Hunter cannot displace a dead bidder during recovery");
+                    for (int i = 0; i < 4; i++) CommerceService.advance(f.server, data, state, f.cycle + 2, 1);
+                    var pending = state.lot(auction.id());
+                    var sold = state.lot(accepted.id());
+                    var owner = CommerceState.Owner.hunter(buyer.hunterId);
+                    helper.assertTrue(pending.status == CommerceState.LotStatus.AUCTION
+                                    && pending.owner.equals(CommerceState.Owner.player(seller.player.getUUID()))
+                                    && owner.equals(pending.bidder) && pending.bid == 30
+                                    && sold.status == CommerceState.LotStatus.STORED && owner.equals(sold.owner)
+                                    && state.lots().size() == 2 && original.marketPurchases == purchases
+                                    && ItemStack.matches(armor, ItemStack.parseOptional(registries, pending.stack))
+                                    && ItemStack.matches(purchased, ItemStack.parseOptional(registries, sold.stack)),
+                            "Only the accepted lot changed hands and both originals survive the saved review");
+                    helper.assertTrue(state.payments().size() == 1 - pass
+                                    && (pass != 0 || state.payments().getFirst().id.equals(claim))
+                                    && CommerceService.claimProceeds(seller.player, data, state).ok() == (pass == 0)
+                                    && !CommerceService.claimProceeds(seller.player, data, state).ok()
+                                    && PlayerGuildFunds.balance(seller.player) == 1001 && state.payments().isEmpty()
+                                    && original.marketGold == 969 && replacement.marketGold == 1000,
+                            "One committed payment, the original bid and three wallets conserve all 3000 gold");
+                }
+            } finally {
+                storage.set(key, f.data);
+                SocietyServices.nativeData(f.server);
+            }
+        }
+        helper.succeed();
+    }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fundedBidsConserveNativeGoldAndExactItemAcrossSave(GameTestHelper helper)throws Exception {
@@ -128,6 +294,93 @@ public final class NativeSocietyCommerceGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void expiredHunterConsignmentCannotBuySamePriceRelisting(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper); var seller = TestHunters.unawakened(helper);
+             var customer = TestHunters.unawakened(helper)) {
+            seller.state().golds = 500;
+            customer.state().golds = 1_000_000_000_000L;
+            var trader = f.hunter("Returning reseller", 1000);
+            var original = markedSword();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, original.copy());
+            var sale = CommerceService.openFixedPrice(seller.player, f.data, f.state, 1, 3);
+            helper.assertTrue(sale.ok() && CommerceService.buyFixedPriceHunter(f.server, f.data, f.state,
+                            trader.hunterId, sale.id(), 1).ok() && CommerceService.claimProceeds(seller.player, f.data, f.state).ok()
+                            && CommerceService.openHunterFixedPrice(f.server, f.data, f.state, trader.hunterId, sale.id()).ok(),
+                    "The Hunter paid for and listed the actual original");
+            var first = f.state.lot(sale.id());
+            long price = first.reserve, before = PlayerGuildFunds.balance(customer.player), sales = trader.marketSales;
+            var read = new SocietyNetwork.Request(1, 0, Page.MARKET, 0, "read", "", "");
+            var page = SocietyPortal.handle(customer.player, read);
+            var row = page.rows().stream().filter(r -> f.state.marketLot(r.id()) == first).findFirst().orElseThrow();
+            helper.assertTrue(row.card() instanceof com.huntersandgates.society.network.SocietyView.ItemPreview
+                            && row.actions().stream().anyMatch(a -> a.verb().equals("fixed_price_buy")),
+                    "A real Market preview carries the consignment action");
+            var registries = helper.getLevel().registryAccess();
+            var loaded = load(f.data.save(new CompoundTag(), registries), registries);
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            String key = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(e -> e.getKey()).findFirst().orElseThrow();
+            try {
+                storage.set(key, loaded);
+                var market = SocietyServices.state(f.server).commerce();
+                var clock = HunterSocietySavedData.class.getDeclaredField("simulationCycle");
+                clock.setAccessible(true);
+                clock.setLong(loaded, first.endsCycle);
+                var expired = new SocietyNetwork.Request(2, page.revision(), Page.MARKET, 0,
+                        "fixed_price_buy", row.id(), Long.toString(price));
+                helper.assertTrue(SocietyPortal.handle(customer.player, expired).status().equals("denied")
+                                && PlayerGuildFunds.balance(customer.player) == before && market.payments().isEmpty(),
+                        "The exact closing day denies payment even before office maintenance");
+                CommerceService.advance(f.server, loaded, market, first.endsCycle, 1);
+                var relisted = market.lot(sale.id());
+                helper.assertTrue(relisted.status == CommerceState.LotStatus.STORED
+                                && CommerceService.openHunterFixedPrice(f.server, loaded, market, trader.hunterId, sale.id()).ok()
+                                && relisted.reserve == price && relisted.openedCycle == first.endsCycle,
+                        "The same Hunter relists the same lot at the same native price");
+                var renewed = SocietyPortal.handle(customer.player, read);
+                var current = renewed.rows().stream().filter(r -> market.marketLot(r.id()) == relisted).findFirst().orElseThrow();
+                helper.assertTrue(!row.id().equals(current.id()), "Only the Market action changes between the two listings");
+                for (var stale : List.of(
+                        new SocietyNetwork.Request(3, renewed.revision(), Page.MARKET, 0, "fixed_price_buy", row.id(), Long.toString(price)),
+                        new SocietyNetwork.Request(4, renewed.revision(), Page.MARKET, 0, "fixed_price_buy", sale.id().toString(), Long.toString(price)),
+                        new SocietyNetwork.Request(5, renewed.revision(), Page.MARKET, 0, "fixed_price_buy", current.id(), Long.toString(price + 1)))) {
+                    helper.assertTrue(SocietyPortal.handle(customer.player, stale).status().equals("denied")
+                                    && PlayerGuildFunds.balance(customer.player) == before && market.payments().isEmpty()
+                                    && relisted.owner.equals(CommerceState.Owner.hunter(trader.hunterId))
+                                    && ItemStack.matches(original, ItemStack.parseOptional(registries, relisted.stack)),
+                            "Stale action, bare lot and altered price leave custody and wallet untouched");
+                }
+                var purchase = new SocietyNetwork.Request(6, renewed.revision(), Page.MARKET, 0,
+                        "fixed_price_buy", current.id(), Long.toString(price));
+                helper.assertTrue(SocietyPortal.handle(customer.player, purchase).status().equals("applied")
+                                && PlayerGuildFunds.balance(customer.player) == before - price && market.payments().size() == 1
+                                && market.payments().getFirst().owner.equals(CommerceState.Owner.hunter(trader.hunterId))
+                                && market.payments().getFirst().amount == price && market.lots().size() == 1,
+                        "One new Market action funds exactly one seller claim");
+                var replay = load(loaded.save(new CompoundTag(), registries), registries);
+                storage.set(key, replay);
+                var saved = SocietyServices.state(f.server).commerce();
+                helper.assertTrue(SocietyPortal.handle(customer.player, purchase).status().equals("denied")
+                                && saved.lot(sale.id()).owner.equals(CommerceState.Owner.player(customer.player.getUUID()))
+                                && CommerceService.claimLot(customer.player, replay, saved, sale.id()).ok()
+                                && !CommerceService.claimLot(customer.player, replay, saved, sale.id()).ok()
+                                && ItemStack.matches(original, customer.player.getMainHandItem()),
+                        "Only the buyer receives the single original with its name, damage and custom data");
+                for (int i = 0; i < 2; i++) CommerceService.advance(f.server, replay, saved, first.endsCycle, 1);
+                var paid = replay.getHunterProfile(trader.hunterId);
+                helper.assertTrue(paid.marketGold == 999 + price && paid.marketSales == sales + 1 && saved.payments().isEmpty()
+                                && PlayerGuildFunds.balance(customer.player) == before - price && PlayerGuildFunds.balance(seller.player) == 501,
+                        "Reload and repeated review preserve a single debit, sale and payout");
+            } finally {
+                storage.set(key, f.data);
+                SocietyServices.nativeData(f.server);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void npcFixedPriceResaleUsesOriginalLotAndNativeWallet(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var customer=TestHunters.unawakened(helper)){
@@ -157,7 +410,7 @@ public final class NativeSocietyCommerceGameTests {
             var publicMarket=com.huntersandgates.society.SocietyPortal.handle(customer.player,
                 new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
                     com.huntersandgates.society.network.SocietyView.Page.MARKET,0,"read","",""));
-            var publicListing=publicMarket.rows().stream().filter(r->r.id().equals(lot.id.toString())).findFirst().orElseThrow();
+            var publicListing=publicMarket.rows().stream().filter(r->f.state.marketLot(r.id())==lot).findFirst().orElseThrow();
             helper.assertTrue(publicListing.lines().contains("Fixed price · "+price+" "+com.huntersandgates.currency.WorldCredits.unitLabel(customer.player)+" total")
                 &&publicListing.actions().stream().anyMatch(action->action.verb().equals("fixed_price_buy"))
                 &&publicListing.actions().stream().noneMatch(action->action.verb().equals("auction_bid")),
@@ -239,6 +492,47 @@ public final class NativeSocietyCommerceGameTests {
                     "The existing marketplace sells and delivers the crafted original without copying it");
             CommerceService.advance(f.server,f.data,f.state,cycle,1);
             helper.assertTrue(PlayerGuildFunds.balance(customer.player)+smith.marketGold==total&&f.state.payments().isEmpty(),"Final sale conserves the native wallets");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void hunterEquipmentProceedsPassUnclaimedPlayerPayment(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){
+            seller.state().golds=500;
+            buyer.state().golds=1_000_000_000_000L;
+            var hunter=f.hunter("Equipment trader",1000);
+            var original=markedSword();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            var sale=CommerceService.openFixedPrice(seller.player,f.data,f.state,1,3);
+            helper.assertTrue(sale.ok()&&CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,
+                    hunter.hunterId,sale.id(),1).ok(),"First sale funds a manual player claim");
+            var manual=f.state.payments().getFirst();
+            helper.assertTrue(CommerceService.openHunterFixedPrice(f.server,f.data,f.state,hunter.hunterId,sale.id()).ok(),
+                    "Resell the same stored lot");
+            long price=f.state.lot(sale.id()).reserve;
+            long buyerBefore=PlayerGuildFunds.balance(buyer.player), hunterBefore=hunter.marketGold;
+            helper.assertTrue(CommerceService.buyFixedPrice(buyer.player,f.data,f.state,sale.id(),price).ok()
+                    &&f.state.payments().size()==2,"The second sale funds a separate Hunter payment");
+            var saved=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(saved.lot(sale.id()).owner.equals(CommerceState.Owner.player(buyer.player.getUUID()))
+                    &&saved.payments().size()==2&&saved.payments().getFirst().id.equals(manual.id)
+                    &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),saved.lot(sale.id()).stack)),
+                    "The exact purchased item and both payees survive checkpoint");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle,1);
+            helper.assertTrue(hunter.marketGold==hunterBefore+price&&f.state.payments().size()==1,
+                    "The first automatic slot credits the Hunter behind the unclaimed player payment");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle,1);
+            helper.assertTrue(f.state.payments().size()==1&&f.state.payments().getFirst().id.equals(manual.id)
+                    &&hunter.marketGold==hunterBefore+price&&PlayerGuildFunds.balance(buyer.player)==buyerBefore-price,
+                    "One delivery slot reaches the Hunter once while the player claim remains untouched");
+            helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                    &&!CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                    &&PlayerGuildFunds.balance(seller.player)==501&&f.state.payments().isEmpty(),
+                    "Only the player can collect the original claim once");
+            helper.assertTrue(CommerceService.claimLot(buyer.player,f.data,f.state,sale.id()).ok()
+                    &&ItemStack.matches(original,buyer.player.getMainHandItem())
+                    &&!CommerceService.claimLot(buyer.player,f.data,f.state,sale.id()).ok(),
+                    "The buyer receives the original components once");
         }helper.succeed();
     }
 
@@ -378,7 +672,7 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
-    public static void actualHunterDeathRetainsOneEstateItemAndNoPhysicalDuplicate(GameTestHelper helper) {
+    public static void actualHunterDeathRetainsOneEstateItemAndNoPhysicalDuplicate(GameTestHelper helper) throws Exception {
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
             var buyer=f.hunter("Estate bidder",1000);var lot=f.sellToNpc(seller,buyer,markedSword());
             var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
@@ -386,6 +680,15 @@ public final class NativeSocietyCommerceGameTests {
             hunter.setInvulnerable(false);hunter.invulnerableTime=0;
             hunter.hurt(hunter.damageSources().genericKill(),Float.MAX_VALUE);
             helper.assertTrue(!hunter.isAlive(),"The actual loaded native hunter dies in the fixture");
+            var biography = SocietyServices.state(f.server).life().person(buyer.hunterId);
+            helper.assertTrue(biography.dead(), "The registered physical death has reached the saved biography");
+            CommerceService.recordDeath(hunter);
+            var registries = helper.getLevel().registryAccess();
+            var restored = load(f.data.save(new CompoundTag(), registries), registries);
+            var saved = ((SocietyServicesCarrier)(Object)restored).hg$getServices().life().person(buyer.hunterId);
+            helper.assertTrue(restored.getHunterProfile(buyer.hunterId).status == HunterLifeStatus.DEAD
+                            && saved.dead() && saved.memories().stream().filter(m -> m.kind().equals("MEMORIAL")).count() == 1,
+                    "Replaying the physical death and saving cannot revive the Hunter or duplicate the memorial");
             helper.assertTrue(ItemStack.parseOptional(f.server.registryAccess(),lot.stack).getDamageValue()==141
                             &&helper.getLevel().getEntitiesOfClass(ItemEntity.class,box,item->item.getItem().has(DataComponents.CUSTOM_DATA)
                             &&"one-original".equals(item.getItem().get(DataComponents.CUSTOM_DATA).copyTag().getString("serial"))).isEmpty(),
@@ -600,6 +903,33 @@ public final class NativeSocietyCommerceGameTests {
                             &&alchemist.marketGold==50+quote.fee()&&PlayerGuildFunds.balance(customer.player)==10_000-quote.fee(),
                     "The real brewing registry produces exactly its awkward potion and actual labor payment transfers to the alchemist");
         }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void deceasedManagerReturnsUnusedRetainerOnce(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper); var customer = TestHunters.unawakened(helper)) {
+            customer.state().golds = 10_000;
+            var manager = f.hunter("Distant manager", 40);
+            manager.dailySalary = 100;
+            LifeService.changeCareer(f.server, manager.hunterId, LifeState.Career.RESEARCHER);
+            var contract = CommerceService.hireManager(customer.player, f.data, f.state, manager.hunterId, 3);
+            helper.assertTrue(contract.ok() && PlayerGuildFunds.balance(customer.player) == 9970, "A native retainer is funded");
+            manager.status = HunterLifeStatus.DEAD;
+            LifeService.advance(f.server, f.data, SocietyServices.state(f.server).life(), f.cycle + 1, 1);
+            for (int i = 0; i < 2; i++) CommerceService.advance(f.server, f.data, f.state, f.cycle + 1, 1);
+            var registries = helper.getLevel().registryAccess();
+            var saved = load(f.data.save(new CompoundTag(), registries), registries);
+            var ledger = ((SocietyServicesCarrier)(Object)saved).hg$getServices().commerce();
+            var closed = ledger.contracts().stream().filter(c -> c.id.equals(contract.id())).findFirst().orElseThrow();
+            helper.assertTrue(closed.status == CommerceState.ContractStatus.EXPIRED && closed.escrow == 0
+                            && ledger.payments().size() == 1 && ledger.payments().getFirst().amount == 30
+                            && CommerceService.claimProceeds(customer.player, saved, ledger).ok()
+                            && !CommerceService.claimProceeds(customer.player, saved, ledger).ok()
+                            && saved.getHunterProfile(manager.hunterId).marketGold == 40
+                            && PlayerGuildFunds.balance(customer.player) == 10_000,
+                    "Only unused funds return once and the deceased manager earns no new fee");
+        }
+        helper.succeed();
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
@@ -1103,6 +1433,11 @@ public final class NativeSocietyCommerceGameTests {
             helper.assertTrue(lot.bidder==null&&pending.bidder==null&&buyer.marketGold==60,
                 "Real quarter-wallet spending ceiling denies unaffordable purchases");
             buyer.marketGold=1000;
+            for(long stale:new long[]{f.cycle-1,f.cycle+1}){
+                decision.invoke(null,f.server,f.data,f.state,buyer,stale);
+                helper.assertTrue(lot.bidder==null&&pending.bidder==null&&buyer.marketGold==1000,
+                    "A decision outside the current market cycle cannot reserve funds");
+            }
             decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
             helper.assertTrue(CommerceState.Owner.hunter(buyer.hunterId).equals(lot.bidder)
                 &&lot.bid==20&&buyer.marketGold==980&&pending.bidder==null,

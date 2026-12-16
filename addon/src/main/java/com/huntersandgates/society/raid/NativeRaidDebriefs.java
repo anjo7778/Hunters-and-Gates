@@ -13,7 +13,14 @@ import static com.huntersandgates.society.raid.RaidDebriefLedger.*;
 /** Only observations of actual native commits; no reward, medical, deployment or presence mutation. */
 public final class NativeRaidDebriefs {
     private NativeRaidDebriefs() {}
-    public record Before(UUID hunter, UUID guild, Counters counters) {}
+    /** Invocation-only evidence. A load replaces the native profile even when the ID and day match. */
+    public record Before(UUID hunter, UUID guild, Counters counters, long cycle, int threat,
+                         SocietyHunterProfile source) {
+        // Keep the old constructor linkable. Unbound counters cannot prove a new settlement.
+        public Before(UUID hunter, UUID guild, Counters counters) {
+            this(hunter, guild, counters, -1, -1, null);
+        }
+    }
     public record View(UUID hunter, String name, long cycle, int threat, Outcome outcome, Condition condition,
                        long restUntil, boolean resting) {}
 
@@ -27,12 +34,14 @@ public final class NativeRaidDebriefs {
     }
     public static List<Before> begin(HunterSocietySavedData data, Iterable<UUID> participants, int threat) {
         if (owner(data)==null || participants==null || threat<1 || threat>9) return List.of();
+        long cycle=data.getSimulationCycle();
+        if(cycle<0)return List.of();
         var seen=new HashSet<UUID>();var result=new ArrayList<Before>();int visited=0;
         for(UUID id:participants){
             if(++visited>64)return List.of(); // do not pretend a partial unknown-size group was captured
             if(id==null||!seen.add(id))continue;
             var profile=data.getHunterProfile(id);var counts=counters(profile);
-            if(counts!=null&&id.equals(profile.hunterId))result.add(new Before(id,profile.slrGuildId,counts));
+            if(counts!=null&&id.equals(profile.hunterId))result.add(new Before(id,profile.slrGuildId,counts,cycle,threat,profile));
         }
         return List.copyOf(result);
     }
@@ -42,7 +51,8 @@ public final class NativeRaidDebriefs {
         boolean changed=false;
         for(var entry:before){
             var profile=data.getHunterProfile(entry.hunter());var counts=counters(profile);
-            if(counts==null||!entry.hunter().equals(profile.hunterId)||profile.status==null
+            if(entry.cycle()!=data.getSimulationCycle()||entry.threat()!=threat||entry.source()!=profile
+                    ||counts==null||!entry.hunter().equals(profile.hunterId)||profile.status==null
                     ||profile.combatFatigue<0||profile.combatFatigue>100||profile.injuryDaysRemaining<0)continue;
             Condition condition=switch(profile.status){
                 case ACTIVE -> Condition.ACTIVE;
@@ -50,7 +60,7 @@ public final class NativeRaidDebriefs {
                 case DEAD -> Condition.DECEASED;
                 default -> Condition.OTHER;
             };
-            changed|=services.raidDebriefs().record(entry.hunter(),entry.guild(),data.getSimulationCycle(),threat,
+            changed|=services.raidDebriefs().record(entry.hunter(),entry.guild(),entry.cycle(),entry.threat(),
                     success?Outcome.SUCCESS:Outcome.FAILURE,entry.counters(),counts,condition,
                     profile.combatFatigue,profile.injuryDaysRemaining);
         }

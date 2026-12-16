@@ -204,6 +204,42 @@ public final class LivingTimeServer {
         }
     }
 
+    /** Only a positively identified brand-new Alpha 3 world may acquire a default.
+     * Missing files on an initialized save are never a creation request. */
+    static void newWorld(net.minecraft.server.level.ServerLevel level, boolean initialized) {
+        if (!Boolean.getBoolean("huntersgates.alpha3.newWorldTime") || initialized
+                || com.huntersandgates.release.Alpha1Profile.reducedRuntime()) return;
+        var server=level.getServer();
+        requireThread(server);
+        if (level!=server.overworld() || server.getWorldData().overworldData().isInitialized())return;
+        var path=server.getWorldPath(LevelResource.ROOT);
+        if (!eligibleForDefault(path,initialized,level.getGameTime(),level.getDayTime(),
+                level.getDayTimePerTick(),level.getDayTimeFraction()) || data(server)!=null) return;
+        var original=LivingTimeState.create(level.getSeed(),0,0,UUID.randomUUID());
+        var next=original.configure(0,LivingTimeSettings.uniform(true,LivingTimeSettings.NEW_WORLD_MINUTES),
+                0,0,UUID.randomUUID(),new NativeTimeBaseline(level.getDayTimePerTick(),level.getDayTimeFraction()));
+        var saved=LivingTimeSavedData.create(next);
+        level.getDataStorage().set(LivingTimeSavedData.NAME,saved);
+        ACTIVE.put(server,saved);
+        installNativeRate(server,next);
+    }
+
+    static boolean eligibleForDefault(java.nio.file.Path path,boolean initialized,long elapsed,long solar,float rate,float fraction) {
+        if(initialized || elapsed!=0 || solar!=0 || rate!=-1.0f || fraction!=0.0f)return false;
+        for(String file:new String[]{"level.dat","level.dat_old","level.dat_new"}) {
+            if(!java.nio.file.Files.notExists(path.resolve(file),java.nio.file.LinkOption.NOFOLLOW_LINKS))return false;
+        }
+        for(String folder:new String[]{"region","playerdata","entities"}) {
+            var dir=path.resolve(folder);
+            if(java.nio.file.Files.notExists(dir,java.nio.file.LinkOption.NOFOLLOW_LINKS))continue;
+            if(!java.nio.file.Files.isDirectory(dir,java.nio.file.LinkOption.NOFOLLOW_LINKS))return false;
+            try(var contents=java.nio.file.Files.newDirectoryStream(dir)) {
+                if(contents.iterator().hasNext())return false;
+            } catch(java.io.IOException | java.nio.file.DirectoryIteratorException inaccessible) {return false;}
+        }
+        return true;
+    }
+
     public static void stop(MinecraftServer server) { TICKS.remove(server); ACTIVE.remove(server); }
 
     private static LivingTimeSavedData data(MinecraftServer server) {

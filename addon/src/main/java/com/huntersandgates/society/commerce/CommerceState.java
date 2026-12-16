@@ -85,6 +85,20 @@ public final class CommerceState {
         /** The same real Fragment remains in this original lot; these are custody receipts, never stock or entitlements. */
         public UUID authorityFragment;
         public com.huntersandgates.monarch.AuthorityFragmentReceipt authorityReceipt;
+        /** The warehouse keeps the lot ID across resales. A Market action identifies
+         * the particular Hunter consignment too, including a same-price relisting. */
+        public String marketTarget() {
+            if (status != LotStatus.FIXED_PRICE || owner.kind() != Kind.HUNTER) return id.toString();
+            String quote = id + "/" + owner.id() + "/" + openedCycle + "/" + endsCycle + "/" + reserve;
+            return id + "@" + UUID.nameUUIDFromBytes(quote.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+
+        // A restored decision queue may belong to a previous market cycle.
+        boolean availableForDecision(long decisionCycle, long currentCycle) {
+            return decisionCycle == currentCycle && openedCycle <= currentCycle && currentCycle < endsCycle
+                    && (status == LotStatus.AUCTION || status == LotStatus.FIXED_PRICE);
+        }
+
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
@@ -312,7 +326,54 @@ public final class CommerceState {
     public List<Order> orders() { return List.copyOf(orders.values()); }
     public List<Contract> contracts() { return List.copyOf(contracts.values()); }
     public List<Payment> payments() { return List.copyOf(payments.values()); }
+
+    /** A funded sale needs both Hunter records for ownership and trade history.
+     * Unresolved identities keep the original lot and bid together for the next review. */
+    boolean readyToSettle(Lot lot, long cycle, java.util.function.Predicate<UUID> registeredHunter) {
+        if (lots.get(lot.id) != lot || lot.status != LotStatus.AUCTION || cycle < lot.endsCycle
+                || payments.size() >= MAX_PAYMENTS - 2) return false;
+        if (lot.bidder == null) return true;
+        return (lot.owner.kind() != Kind.HUNTER || registeredHunter.test(lot.owner.id()))
+                && (lot.bidder.kind() != Kind.HUNTER || registeredHunter.test(lot.bidder.id()));
+    }
+
+    /** Player proceeds are claimed separately. Retry unavailable accounts behind unvisited payees
+     * using the insertion order already persisted by the payments list. Never create a new payable. */
+    void deliverPending(int budget, java.util.function.Predicate<Payment> credit) {
+        if (budget <= 0 || payments.isEmpty()) return;
+        var batch = new ArrayList<Payment>(Math.min(budget, payments.size()));
+        boolean more = false;
+        for (var payment : payments.values()) {
+            if (payment.owner.kind() == Kind.PLAYER) continue;
+            if (batch.size() == budget) {
+                more = true;
+                break;
+            }
+            batch.add(payment);
+        }
+        for (var payment : batch) {
+            if (payments.get(payment.id) != payment) continue;
+            if (credit.test(payment)) {
+                payments.remove(payment.id);
+                changed();
+            } else if (more) {
+                payments.putLast(payment.id, payment);
+                changed();
+            }
+        }
+    }
     public OrganizationsState organizations() { return organizations; }
+    /** Resolve only the current Market row. The purchase owner still checks price,
+     * item, buyer, route and the native clock before charging. */
+    public Lot marketLot(String target) {
+        if (target == null || (target.length() != 36 && target.length() != 73)) return null;
+        UUID id;
+        try { id = UUID.fromString(target.substring(0, 36)); }
+        catch (IllegalArgumentException invalid) { return null; }
+        var current = lots.get(id);
+        return current != null && current.marketTarget().equals(target) ? current : null;
+    }
+
     public Lot lot(UUID id) { return lots.get(id); }
     public Order order(UUID id) { return orders.get(id); }
     public long insuranceReserve() { return insuranceReserve; }

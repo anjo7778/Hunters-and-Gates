@@ -1,4 +1,8 @@
 package com.huntersandgates.test;
+import com.huntersandgates.citylife.ArchipelagoRecovery.Kind;
+import com.huntersandgates.citylife.ArchipelagoRecovery.Site;
+import com.huntersandgates.society.gate.NativeGateNavigation;
+
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
@@ -172,6 +176,16 @@ public final class NativeSocietyGateLifecycleGameTests {
     }
     private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption,
                             boolean hidden, boolean independent) {
+        run(helper, red, neighbors, forceNativeConsumption, hidden, independent, false);
+    }
+
+    @GameTest(template = "empty", batch = RED, timeoutTicks = 30_000)
+    public static void archipelagoEnteredDungeonDeathUsesEntranceAndAwardsNoClear(GameTestHelper helper) {
+        run(helper,true,false,false,false,false,true);
+    }
+
+    private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption,
+                            boolean hidden, boolean independent, boolean recoveryTrial) {
         Fixture[] current = {null};
         boolean[] closed = {false};
         long started = System.nanoTime();
@@ -210,13 +224,14 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (!capitalReady(helper.getLevel())) return;
                     current[0] = new Fixture(helper);
                     current[0].independent = independent;
+                    current[0].recoveryTrial = recoveryTrial;
                     current[0].forceNativeConsumption = forceNativeConsumption;
                     if (red || hidden) current[0].startDungeon(hidden); else current[0].startDeadline();
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
                 }
                 if (hidden) current[0].observeHiddenProgress();
-                if ((red || hidden) ? current[0].tickDungeon() : current[0].tickDeadline()) {
+                if (recoveryTrial ? current[0].testDeathReturn() : (red || hidden) ? current[0].tickDungeon() : current[0].tickDeadline()) {
                     if (independent) current[0].confirmCredit();
                     close.run();
                     helper.succeed();
@@ -388,16 +403,136 @@ public final class NativeSocietyGateLifecycleGameTests {
             }
         }
 
+        boolean recoveryTrial;
+        java.util.Optional<BlockPos> observedEntrance = java.util.Optional.empty();
+        com.huntersandgates.citylife.RecoveryHold held;
+        java.util.Optional<com.huntersandgates.citylife.ArchipelagoRecovery.Site> accepted = java.util.Optional.empty();
+        int deathCount, returnCount;
+        long diedTick = -1;
+        net.minecraft.server.level.ServerPlayer recovered;
+        int returnedAt;
+        java.util.List<com.huntersandgates.citylife.ArchipelagoRecovery.Site> choices;
+
+        void listenRecovery() {
+            var origin = civic.fixtureOrigin;
+            choices=List.of(
+                    new Site("opposite", Kind.HOSPITAL, origin.offset(-5,0,3)),
+                    new Site("near", Kind.HOSPITAL, origin.offset(2,0,3)),
+                    new Site("fallback", Kind.PUBLIC, origin.offset(4,0,-4)));
+            var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDeathEvent> death = event -> {
+                if (event.getEntity()!=hunter.player || ++deathCount!=1) return;
+                observedEntrance=NativeGateNavigation.enteredOrigin(hunter.player);
+                held=com.huntersandgates.citylife.RecoveryHold.begin(hunter.player,choices,observedEntrance);
+                com.mojang.logging.LogUtils.getLogger().info("HG_RECOVERY_DEATH dimension={} origin={} active={} pos={} gate={}",
+                        hunter.player.serverLevel().dimension(),observedEntrance,hunter.player.getPersistentData().getBoolean("hs_active_gate_entered"),
+                        hunter.player.position(),gate.blockPosition());
+            };
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent> respawn = event -> {
+                if (event.getEntity()!=hunter.player || ++returnCount!=1 || held==null) return;
+                try {
+                    accepted=com.huntersandgates.citylife.ArchipelagoRecovery.apply(event,choices,observedEntrance,
+                            (original,world,site)->world==overworld && choices.contains(site));
+                } finally { held.close(); }
+            };
+            bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,false,
+                    net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class,death);
+            cleanup.add(()->bus.unregister(death));
+            bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,false,
+                    net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent.class,respawn);
+            cleanup.add(()->bus.unregister(respawn));
+            cleanup.add(()->{if(held!=null)held.close();});
+        }
+
+        boolean testDeathReturn() {
+            helper.assertTrue(hunter.ownsNativeConnectionTicking(),"Original server connection must remain active");
+            hunter.acknowledgeNativeKeepAlives();
+            if (diedTick<0) {
+                var who=hunter.player;
+                if (who.serverLevel()!=dungeon || who.getPersistentData().getString("slr_dungeon_instance").isBlank()) return false;
+                hunter.acknowledgeNativeTeleports();
+                if (!who.getPersistentData().getBoolean("hs_active_gate_entered")) {
+                    helper.assertTrue(overworld.getGameTime()-tickStarted<800,"Actual entry must confirm for the paid session");
+                    return false;
+                }
+                var id=UUID.fromString(who.getPersistentData().getString("slr_dungeon_instance"));
+                var instance=DungeonInstanceSavedData.get(dungeon).getInstance(id).orElseThrow();
+                helper.assertTrue(hunter.state().dungeoning && instance.participants().contains(who.getUUID())
+                        && id.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
+                        && gate.getUUID().equals(who.getPersistentData().getUUID("hs_active_gate"))
+                        && !instance.completed() && !instance.rooms().isEmpty(),"Live participant in this uncleared native dungeon");
+                helper.assertTrue(!who.isCreative()&&!who.isSpectator()&&!who.getAbilities().invulnerable,
+                    "Only a vulnerable Survival Hunter can exercise recovery");
+                if(overworld.getGameTime()-tickStarted<80 || who.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)) {
+                    helper.assertTrue(overworld.getGameTime()-tickStarted<500, "Entry resistance must expire via ordinary ticks");
+                    return false;
+                }
+                helper.assertTrue(NativeGateNavigation.enteredOrigin(who).filter(gate.blockPosition()::equals).isPresent(),
+                        "Native entered anchor matches the actual Overworld Gate");
+                instanceId=id;
+                observedInstance=instance;
+                diedTick=overworld.getGameTime();
+                com.mojang.logging.LogUtils.getLogger().info("HG_RECOVERY_INPUT current={} max={} invulnerable={} tick={} invulTicks={} abilities={} effects={}",
+                        who.getHealth(),who.getMaxHealth(),who.isInvulnerable(),who.tickCount,who.invulnerableTime,who.getAbilities().invulnerable,who.getActiveEffects());
+                boolean hit=who.hurt(who.damageSources().generic(),Math.max(5000f,4*who.getMaxHealth()));
+                helper.assertTrue(hit && who.isDeadOrDying() && deathCount==1,
+                        "Controlled generic damage must actually kill the dungeon participant, hp="+who.getHealth()+" hit="+hit+" deaths="+deathCount);
+                return false;
+            }
+            if (overworld.getGameTime()<=diedTick) return false;
+            helper.assertTrue(observedEntrance.filter(gate.blockPosition()::equals).isPresent(),
+                    "Original Gate entrance observed at the death event");
+            if(recovered!=null){
+                hunter.acknowledgeNativeTeleports();
+                if(recovered.tickCount - returnedAt < 40)return false;
+                var tags=recovered.getPersistentData();
+                var status=recovered.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+                com.mojang.logging.LogUtils.getLogger().info("HG_RECOVERY_LATER alive={} pos={} dim={} ticks={} entered={} tagged={} dungeon={} native={} deaths={} returns={} originalHeld={}",
+                        recovered.isAlive(),recovered.position(),recovered.level().dimension(),recovered.tickCount-returnedAt,
+                        tags.getBoolean("hs_active_gate_entered"),tags.contains("hs_active_gate"),tags.getString("slr_dungeon_instance"),
+                        status.dungeoning,deathCount,returnCount,held.count());
+                helper.assertTrue(recovered.isAlive() && recovered.server.getPlayerList().getPlayer(recovered.getUUID())==recovered
+                        && recovered.serverLevel()==overworld && recovered.blockPosition().equals(choices.get(1).feet())
+                        && !tags.getBoolean("hs_active_gate_entered") && !tags.contains("hs_active_gate")
+                        && tags.getString("slr_dungeon_instance").isBlank() && !status.dungeoning
+                        && NativeGateNavigation.enteredOrigin(recovered).isEmpty(),
+                        "Ordinary native ticks must not restore a stale dungeon or Gate session");
+                helper.assertTrue(deathCount==1 && returnCount==1 && held.count()==0 && nativeProfileClears()==nativeProfileClearsBefore
+                        && nativePublications==0 && careerCallbacks==0 && !observedInstance.completed(),
+                        "No late settlement, ghost holds or duplicate events after the dead Hunter returned");
+                return true;
+            }
+            var after=hunter.respawnDuringJourney();
+            helper.assertTrue(returnCount==1 && accepted.isPresent() && accepted.get().id().equals("near")
+                    && held.count()==0 && after.level()==overworld && after.blockPosition().equals(choices.get(1).feet())
+                    && after.getUUID().equals(hunter.player.getUUID()) && after.isAlive(),
+                    "Same account returned to nearer controlled hospital at original Gate, actual="+after.position()+" chosen="+accepted);
+            helper.assertTrue(nativeProfileClears()==nativeProfileClearsBefore && nativePublications==0 && careerCallbacks==0,
+                    "Death cannot earn a completion or career credit");
+            com.mojang.logging.LogUtils.getLogger().info("HG_RECOVERY_RETURN location={} player={} death={} returned={} earned=0",
+                    after.blockPosition(),after.getUUID(),deathCount,returnCount);
+            recovered=after;
+            returnedAt=after.tickCount;
+            return false;
+        }
+
         void player() throws Exception {
             hunter = civic.player(true);
-            if (!independent) hunter.player.getAbilities().invulnerable = true;
-            civic.online(hunter.player);
+            if (recoveryTrial) {
+                hunter.observeNativePresences();
+                hunter.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                hunter.enableNativeConnectionTicking();
+                listenRecovery();
+            } else {
+                if (!independent) hunter.player.getAbilities().invulnerable = true;
+                civic.online(hunter.player);
+            }
             for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) for (int y = -1; y <= 3; y++) {
                 BlockPos p = civic.fixtureOrigin.offset(x, y, z);
                 floor.put(p, overworld.getBlockState(p));
                 overworld.setBlock(p, y == -1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
             }
-            overworld.addNewPlayer(hunter.player);
+            if (!recoveryTrial) overworld.addNewPlayer(hunter.player);
             if (independent) chooseIndependent();
         }
 
@@ -687,6 +822,8 @@ public final class NativeSocietyGateLifecycleGameTests {
                     gate.getUUID(), hunter.player.getPersistentData().getString("dungeon_tag"),
                     hunter.player.getPersistentData().getString("slr_dungeon_instance"),
                     hunter.player.getPersistentData().getBoolean("slr_procedural_dungeon"));
+            if(recoveryTrial) helper.assertTrue(NativeGateNavigation.enteredOrigin(hunter.player).isEmpty(),
+                    "A pending selection cannot establish a death origin");
             tickStarted = overworld.getGameTime();
         }
 
@@ -1056,7 +1193,8 @@ public final class NativeSocietyGateLifecycleGameTests {
             return profile == null ? -1 : (long)Math.max(0, profile.soloGateClears) + Math.max(0, profile.partyGateClears);
         }
         @Override public void career(net.minecraft.server.level.ServerPlayer player, UUID observed, int rank, boolean red) {
-            if (hunter == null || player != hunter.player || gate == null) return;
+            if (hunter == null || gate == null || player == null
+                    || (player != hunter.player && !(recoveryTrial && player.getUUID().equals(hunter.player.getUUID())))) return;
             var session = player.getPersistentData();
             careerCallbacks++;
             exactCareer = gate.getUUID().equals(observed) && red == !hidden

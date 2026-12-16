@@ -236,6 +236,22 @@ public final class NativeSocietyEncounterGameTests {
                                 &&com.huntersandgates.society.raid.NativeRaidDebriefs.resting(f.society,hunter),
                         "Actual native failure creates one debrief with committed counters and recovery preference");
                 byte[] checkpoint=services.raidDebriefs().encode();
+                // A missing receipt must not turn an unrelated observation into the first valid debrief.
+                var scratch=new com.huntersandgates.society.SocietyServicesState();
+                scratch.autonomousTactics(true);
+                owner.hg$setServices(scratch);
+                try {
+                    com.huntersandgates.society.raid.NativeRaidDebriefs.committed(f.society,before,1,false);
+                    var captured=before.getFirst();
+                    var stale=new com.huntersandgates.society.raid.NativeRaidDebriefs.Before(
+                            captured.hunter(),captured.guild(),captured.counters(),captured.cycle()-1,9,hunter);
+                    com.huntersandgates.society.raid.NativeRaidDebriefs.committed(f.society,List.of(stale),9,false);
+                    helper.assertTrue(scratch.raidDebriefs().size()==0,
+                            "A different threat or date cannot claim the first receipt or restart recovery");
+                    com.huntersandgates.society.raid.NativeRaidDebriefs.committed(f.society,before,9,false);
+                    helper.assertTrue(java.util.Arrays.equals(checkpoint,scratch.raidDebriefs().encode()),
+                            "The matching active invocation still commits the original evidence once");
+                } finally { owner.hg$setServices(services); }
                 long xp=hunter.xp;
                 com.huntersandgates.society.raid.NativeRaidDebriefs.committed(f.society,before,9,false);
                 helper.assertTrue(java.util.Arrays.equals(checkpoint,services.raidDebriefs().encode())&&hunter.xp==xp

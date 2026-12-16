@@ -1,6 +1,9 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.life.HunterMortality;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.OwnedArmor;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -41,6 +44,16 @@ public abstract class HunterPresenceManagerMixin {
         if (level != null && position != null
                 && level.getChunkSource().getChunkNow(position.getX() >> 4, position.getZ() >> 4) == null)
             callback.setReturnValue(false);
+    }
+
+    @Inject(method="spawnAtAnchor",at=@At("HEAD"),cancellable=true)
+    private static void huntersgates$preventDeadPresence(ServerLevel level, SocietyHunterProfile profile, long now,
+                                                         CallbackInfoReturnable<HunterEntity> callback) {
+        if (profile == null || profile.hunterId == null) return;
+        var owner = HunterSocietySavedData.get(level.getServer().overworld());
+        var current = owner.getHunterProfile(profile.hunterId);
+        if (profile.status == HunterLifeStatus.DEAD || current != null && current.status == HunterLifeStatus.DEAD
+                || HunterMortality.recorded(owner, profile.hunterId)) callback.setReturnValue(null);
     }
 
     @Inject(method="canMaterialize",at=@At("HEAD"),cancellable=true)

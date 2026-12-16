@@ -290,12 +290,18 @@ public final class LifeState {
     public boolean observe(UUID id, long cycle, long training, long raids, boolean active, boolean dead,
                            int country, Routine routine) {
         Person p = people.get(id); if (p == null) return false;
-        if (cycle < p.lastCycle || training < 0 || raids < 0 || country < -1 || country > 63) return false;
+        // A native death is terminal. Later queue entries, missing records and
+        // stale active projections must not rewrite the last living history.
+        if (p.dead || cycle < p.lastCycle || training < 0 || raids < 0 || country < -1 || country > 63) return false;
+        if (dead) {
+            active = false;
+            routine = Routine.DECEASED;
+        }
         boolean changed = p.lastCycle != cycle || p.observedTraining != training || p.observedRaids != raids
                 || p.active != active || p.dead != dead || p.country != country || p.routine != routine;
         if (!changed) return false;
         unindex(p);
-        if (p.active && !active) {
+        if (dead || p.active && !active) {
             remember(p, cycle, dead ? "MEMORIAL" : "RETIREMENT", null,
                     dead ? "Died; their recorded life and relationships are retained." : "Retired from active service.", true);
             removeMentor(p);
@@ -442,6 +448,8 @@ public final class LifeState {
         Person a = people.get(first), b = people.get(second);
         if (!relationshipsEnabled || a == null || b == null || first.equals(second)
                 || activity == null || cycle < 0 || sequence < 0) return false;
+        if ((activity == Activity.RAID_SUCCESS || activity == Activity.RAID_FAILURE) && (a.dead || b.dead))
+            return false;
         stream = metadata(stream, 96);
         if (stream.isBlank()) return false;
         String key = key(first, second);

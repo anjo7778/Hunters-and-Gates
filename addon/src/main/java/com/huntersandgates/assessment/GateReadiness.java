@@ -19,6 +19,11 @@ public final class GateReadiness {
     public static List<String> describe(CompoundTag snapshot, double hp, double maxHp,
                                         double mana, double maxMana, boolean returnedDivine,
                                         boolean partyAccess) {
+        return describe(snapshot,hp,maxHp,mana,maxMana,returnedDivine,partyAccess,false);
+    }
+
+    public static List<String> describe(CompoundTag snapshot,double hp,double maxHp,double mana,
+                                        double maxMana,boolean returnedDivine,boolean partyAccess,boolean association) {
         if (snapshot==null || !snapshot.contains("valid",Tag.TAG_BYTE) || snapshot.getByte("valid")!=1
                 || !snapshot.contains("hunterPower",Tag.TAG_LONG) || snapshot.getLong("hunterPower")<0
                 || !flag(snapshot,"soloAllowed") || !flag(snapshot,"soloPowerRequirement"))
@@ -38,7 +43,7 @@ public final class GateReadiness {
         } else if (!snapshot.getBoolean("soloAllowed")) {
             lines.add("Standard solo entry is unavailable.");
             if (partyAccess) addPartyAdvice(snapshot,lines);
-            if (flag(snapshot,"soloPermitAvailable") && snapshot.getBoolean("soloPermitAvailable")
+            if (!association && flag(snapshot,"soloPermitAvailable") && snapshot.getBoolean("soloPermitAvailable")
                     && flag(snapshot,"soloPermitAffordable") && snapshot.contains("soloPermitCost",Tag.TAG_LONG)
                     && snapshot.getLong("soloPermitCost")>0) {
                 lines.add("The listed solo permit costs "+snapshot.getLong("soloPermitCost")+" gold."
@@ -46,6 +51,9 @@ public final class GateReadiness {
                                 :" You cannot currently afford it."));
             }
         }
+        else if (association)
+            lines.add(snapshot.getBoolean("soloPowerRequirement")?"Native combat check passed. Association approval is separate."
+                    :"Native solo readiness cannot be verified while power checks are disabled.");
         else if (!snapshot.getBoolean("soloPowerRequirement"))
             lines.add("Solo power checks are disabled. Judge the encounter before entering.");
         else lines.add("The solo check passed. Confirm costs and entry at the Gate.");

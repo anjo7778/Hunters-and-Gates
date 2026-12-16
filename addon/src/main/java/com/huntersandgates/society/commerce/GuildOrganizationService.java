@@ -45,7 +45,7 @@ public final class GuildOrganizationService {
                     .limit(MAX_GUILDS).forEach(state.pending::add);state.cursor=0;state.pendingCycle=cycle;
             state.organizations.values().removeIf(org->{
                 if(guilds.getGuild(org.guildId)!=null)return false;
-                org.branches.values().forEach(branch->withdraw(data,branch,"Guild no longer exists"));return true;
+                org.branches.values().forEach(branch->withdraw(data,org.guildId,branch,"Guild no longer exists"));return true;
             });commerce.changed();
         }
         if(state.cursor<state.pending.size()){
@@ -59,7 +59,23 @@ public final class GuildOrganizationService {
         if(guild==null)return;OrganizationsState state=commerce.organizations;
         Organization org=state.organizations.get(guildId);
         if(org==null){if(state.organizations.size()>=MAX_GUILDS)return;org=new Organization(guildId);state.organizations.put(guildId,org);}
-        if(cycle<=org.lastCycle)return;
+        if(cycle<org.lastCycle)return;
+        // Release obsolete commitments before reviewing the shared payroll budget for any office.
+        for (Branch branch : org.branches.values()) {
+            var offer = branch.offer == null ? null : data.getHunterRecruitmentOffer(branch.offer);
+            if (offer == null || !offer.isOpen() || offer.hunterId == null) continue;
+            var candidate = data.getHunterProfile(offer.hunterId);
+            var pending = currentOffer(data, offer, candidate);
+            if (pending.shouldWithdraw(guild.id, branch,
+                    candidate == null ? null : candidate.hunterId, candidate == null ? null : candidate.slrGuildId,
+                    guild.getHunter(offer.hunterId) != null, cycle)) {
+                withdraw(data, guild.id, branch, pending.deceased() ? "Candidate died" : cycle > offer.expiresCycle
+                        ? "Regional offer expired" : "Candidate already joined a guild");
+            }
+        }
+        // A native signing later on the same day can invalidate an earlier quote.
+        // Only the withdrawal above is replayable. Never run the office or charge it twice.
+        if(cycle==org.lastCycle)return;
         UUID previousLeader=org.leader;
         boolean sameOwner=Objects.equals(org.observedOwner,guild.ownerUUID);
         if(!sameOwner){
@@ -73,7 +89,8 @@ public final class GuildOrganizationService {
             org.fiscal=org.fiscal.observe(cycle,Math.max(0,GuildTreasuryManager.balance(guild,data)),nativePayroll(guild,data));
             SocietyHunterProfile incumbent=find(members,org.leader);
             if(incumbent==null){
-                SocietyHunterProfile named=members.stream().filter(p->Objects.equals(p.name,guild.ownerName)).findFirst().orElse(null);
+                // A departing leader's name is not a succession instruction.
+                SocietyHunterProfile named=find(members, resolveLeader(guild, sameOwner ? org : null, members));
                 SocietyHunterProfile successor=named!=null?named:members.stream().max(Comparator.comparingInt(GuildOrganizationService::leadership)
                         .thenComparing(p->p.hunterId)).orElse(null);
                 if(successor!=null)appoint(guild,org,members,successor,cycle,org.leader==null?"Leadership reconciled":"Successor elected after vacancy");
@@ -114,6 +131,11 @@ public final class GuildOrganizationService {
 
     /** New optional extension expenses must preserve native payroll. Player ownership is unchanged. */
     public static boolean permitsDiscretionarySpending(MinecraftServer server,HunterSocietySavedData data,GuildData guild,long amount){
+        return permitsDiscretionarySpending(server,data,guild,amount,null);
+    }
+
+    private static boolean permitsDiscretionarySpending(MinecraftServer server,HunterSocietySavedData data,
+                                                         GuildData guild,long amount,UUID settling){
         thread(server);
         if(guild==null||amount<0)return false;
         if(playerOwned(server,guild,data))return true;
@@ -121,7 +143,24 @@ public final class GuildOrganizationService {
         var services=SocietyServices.state(server);if(services==null)return false;
         var org=services.commerce().organizations.organization(guild.id);
         var recovery=org==null?GuildFiscalRecovery.initial():org.fiscal;
-        return recovery.permits(GuildTreasuryManager.balance(guild,data),nativePayroll(guild,data),amount);
+        long balance=GuildTreasuryManager.balance(guild,data), payroll=nativePayroll(guild,data);
+        if(org==null||org.branches.isEmpty())return settling==null&&recovery.permits(balance,payroll,amount);
+        // Each office references at most one native offer. Never scan unrelated guilds or debit escrow.
+        var open=new ArrayList<GuildFiscalRecovery.OpenOffer>(org.branches.size());
+        for(Branch branch:org.branches.values()){
+            if(branch.offer==null)continue;
+            var offer=data.getHunterRecruitmentOffer(branch.offer);
+            if(offer==null||!offer.isOpen())continue;
+            if (offer.hunterId == null) return false;
+            var candidate = data.getHunterProfile(offer.hunterId);
+            var pending = currentOffer(data, offer, candidate);
+            if (!pending.belongsTo(guild.id, branch)) return false;
+            var commitment = pending.commitment(guild.id, branch,
+                    candidate == null ? null : candidate.hunterId, candidate == null ? null : candidate.slrGuildId,
+                    guild.getHunter(offer.hunterId) != null, data.getSimulationCycle(), offer.signingBonus, offer.salaryOffer);
+            if (commitment != null) open.add(commitment);
+        }
+        return recovery.permitsWithOffers(balance,payroll,amount,data.getSimulationCycle(),open,settling);
     }
 
     private static void publishLeadership(MinecraftServer server,GuildData guild,Organization org,long cycle){
@@ -143,10 +182,13 @@ public final class GuildOrganizationService {
         var services=SocietyServices.state(server);if(services==null)return null;
         var data=SocietyServices.nativeData(server);GuildData guild=GuildSavedData.get(server.overworld()).getGuild(guildId);
         if(guild==null||playerOwned(server,guild,data))return null;
-        var members=members(guild,data);Organization org=services.commerce().organizations.organization(guildId);
-        SocietyHunterProfile selected=org==null?null:find(members,org.leader);
-        if(selected==null)selected=members.stream().filter(p->Objects.equals(p.name,guild.ownerName)).findFirst().orElse(null);
-        return selected==null?null:selected.hunterId;
+        return resolveLeader(guild, services.commerce().organizations.organization(guildId), members(guild,data));
+    }
+
+    private static UUID resolveLeader(GuildData guild, Organization org, List<SocietyHunterProfile> members) {
+        var living = new HashMap<UUID,String>();
+        for (var member : members) living.put(member.hunterId, member.name);
+        return OrganizationsState.currentLeader(org, guild.ownerUUID, guild.ownerName, living);
     }
 
     public static CommerceService.Result openBranch(ServerPlayer player,HunterSocietySavedData data,CommerceState commerce,UUID guildId,int country){
@@ -174,22 +216,54 @@ public final class GuildOrganizationService {
         if(guild==null||!Objects.equals(guild.ownerUUID,player.getUUID()))return failure("Only the native guild owner may close this office.");
         Organization org=commerce.organizations.organizations.get(guildId);Branch branch=org==null?null:org.branches.get(country);
         if(branch==null)return failure("This regional office does not exist.");
-        withdraw(data,branch,"Regional office closed");org.branches.remove(country);commerce.changed();data.setDirty();
+        withdraw(data,guild.id,branch,"Regional office closed");org.branches.remove(country);commerce.changed();data.setDirty();
         return success("Regional office closed. Unaccepted offers were withdrawn; completed native contracts remain valid.",guildId);
     }
 
-    /** Called from the native interest-score calculation immediately before its own acceptance/payment path. */
-    public static boolean permitsOffer(MinecraftServer server,HunterSocietySavedData data,HunterRecruitmentOffer offer){
+    private static RegionalOffer regionalOffer(HunterRecruitmentOffer offer) {
+        return new RegionalOffer(offer.id, offer.guildId, offer.hunterId, offer.createdCycle, offer.expiresCycle, offer.isOpen());
+    }
+
+    private static RegionalOffer currentOffer(HunterSocietySavedData data, HunterRecruitmentOffer offer,
+                                               SocietyHunterProfile candidate) {
+        boolean dead = candidate != null && Objects.equals(offer.hunterId, candidate.hunterId) && candidate.status == HunterLifeStatus.DEAD
+                || com.huntersandgates.society.life.HunterMortality.recorded(data, offer.hunterId);
+        return new RegionalOffer(offer.id, offer.guildId, offer.hunterId, offer.createdCycle, offer.expiresCycle, offer.isOpen(), dead);
+    }
+
+    private static boolean recruitable(HunterSocietySavedData data, SocietyHunterProfile hunter) {
+        return hunter != null && !hunter.canonical && hunter.isFreeAgent()
+                && !com.huntersandgates.society.life.HunterMortality.recorded(data, hunter.hunterId)
+                && hunter.isAvailable() && !hunter.retirementRequested;
+    }
+
+    /** Compatibility entry point for callers checking a registered offer at the current native cycle. */
+    public static boolean permitsOffer(MinecraftServer server, HunterSocietySavedData data, HunterRecruitmentOffer offer) {
+        if (offer == null) return true;
+        return permitsOffer(server, data, GuildSavedData.get(server.overworld()).getGuild(offer.guildId),
+                data.getHunterProfile(offer.hunterId), offer, data.getSimulationCycle());
+    }
+
+    /** The native manager owns scoring and payment. Recheck the supplied participants against its current records. */
+    public static boolean permitsOffer(MinecraftServer server, HunterSocietySavedData data, GuildData guild,
+                                       SocietyHunterProfile hunter, HunterRecruitmentOffer offer, long cycle) {
+        if (offer == null) return true;
         var services=SocietyServices.state(server);if(services==null)return true;var state=services.commerce().organizations;
         if(!state.ownedOffers.contains(offer.id))return true;
+        if (data != SocietyServices.nativeData(server) || guild == null || !recruitable(data, hunter)
+                || data.getHunterRecruitmentOffer(offer.id) != offer
+                || data.getHunterProfile(offer.hunterId) != hunter
+                || GuildSavedData.get(server.overworld()).getGuild(offer.guildId) != guild) return false;
         Organization org=state.organizations.get(offer.guildId);if(org==null)return false;
         CountryState countries=countries(server);if(countries==null)return false;Integer home=countries.guildCountry(offer.guildId);
         for(Branch branch:org.branches.values())if(offer.id.equals(branch.offer)){
-            var citizen=countries.citizen(offer.hunterId);GuildData guild=GuildSavedData.get(server.overworld()).getGuild(offer.guildId);
-            return branch.funded&&home!=null&&guild!=null&&citizen!=null&&citizen.active()&&citizen.residence()==branch.country
+            if (!currentOffer(data, offer, hunter).canConsider(guild.id, branch, hunter.hunterId, hunter.slrGuildId,
+                    guild.getHunter(hunter.hunterId) != null, cycle, data.getSimulationCycle())) return false;
+            var citizen=countries.citizen(offer.hunterId);
+            return home!=null&&citizen!=null&&citizen.active()&&citizen.residence()==branch.country
                     &&lawful(countries,home,branch.country)&&GuildTreasuryManager.canSpend(guild,BRANCH_DAILY,data)
                     &&offer.signingBonus>=0&&offer.salaryOffer>=0&&offer.signingBonus<=Long.MAX_VALUE-offer.salaryOffer
-                    &&permitsDiscretionarySpending(server,data,guild,offer.signingBonus+offer.salaryOffer);
+                    &&permitsDiscretionarySpending(server,data,guild,offer.signingBonus+offer.salaryOffer,offer.id);
         }return false;
     }
 
@@ -211,11 +285,11 @@ public final class GuildOrganizationService {
     public static List<OrganizationView> views(ServerPlayer player,HunterSocietySavedData data,CommerceState commerce){
         CountryState countries=countries(player.server);GuildSavedData guilds=GuildSavedData.get(player.server.overworld());List<OrganizationView> rows=new ArrayList<>();
         for(Organization org:commerce.organizations.organizations.values()){
-            GuildData guild=guilds.getGuild(org.guildId);if(guild==null)continue;var leader=data.getHunterProfile(org.leader);
+            GuildData guild=guilds.getGuild(org.guildId);if(guild==null)continue;
             List<BranchView> branches=org.branches.values().stream().map(b->new BranchView(b.country,
                     countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),
                     b.funded?"OPEN":"SUSPENDED",b.outcome,Objects.equals(guild.ownerUUID,player.getUUID()))).toList();
-            rows.add(new OrganizationView(guild.id,guild.name,publicLeader(player,guild,org,leader),
+            rows.add(new OrganizationView(guild.id,guild.name,publicLeader(player,guild,org,data),
                     org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,branches,CommerceService.canGuildSponsor(player.server,data,guild.id),
                     playerOwned(player.server,guild,data)?"Player-managed treasury":switch(org.fiscal.stage()){
                         case HEALTHY -> "Ordinary native treasury operations";
@@ -225,9 +299,12 @@ public final class GuildOrganizationService {
         }return List.copyOf(rows);
     }
 
-    private static String publicLeader(ServerPlayer viewer,GuildData guild,Organization org,SocietyHunterProfile leader){
+    private static String publicLeader(ServerPlayer viewer,GuildData guild,Organization org,HunterSocietySavedData data){
         var services=SocietyServices.state(viewer.server);
-        UUID id=org.leader!=null?org.leader:guild.ownerUUID;
+        boolean player = playerOwned(viewer.server,guild,data);
+        UUID id = player ? guild.ownerUUID : resolveLeader(guild,org,members(guild,data));
+        if (id == null) return "Awaiting leadership confirmation";
+        var leader = player ? null : data.getHunterProfile(id);
         var registration=services==null||id==null?null:services.civic().registration(id);
         if(registration!=null&&registration.concealed())return "Undisclosed leader";
         if(registration!=null)return safeCardText(registration.name(),160);
@@ -255,7 +332,7 @@ public final class GuildOrganizationService {
         var offices=org.branches.values().stream().map(b->new SocietyView.GuildOffice(b.country,
                 safeCardText(countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),128),
                 b.funded,safeCardText(b.outcome,256),owner)).toList();
-        return new SocietyView.GuildPanel(publicLeader(viewer,guild,org,org.leader==null?null:data.getHunterProfile(org.leader)),
+        return new SocietyView.GuildPanel(publicLeader(viewer,guild,org,data),
                 safeCardText(org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,256),
                 owner,owner?Math.max(0,GuildTreasuryManager.balance(guild,data)):-1,roster,offices,
                 owner?administration(viewer.server,guild,data,org,countries):null);
@@ -353,6 +430,7 @@ public final class GuildOrganizationService {
     private static List<SocietyHunterProfile> members(GuildData guild,HunterSocietySavedData data){
         return guild.hunters.stream().limit(50).map(h->data.getHunterProfile(h.id)).filter(Objects::nonNull)
                 .filter(p->guild.id.equals(p.slrGuildId)&&p.status!=HunterLifeStatus.DEAD&&p.status!=HunterLifeStatus.RETIRED&&!p.retirementRequested)
+                .filter(p -> !com.huntersandgates.society.life.HunterMortality.recorded(data, p.hunterId))
                 .sorted(Comparator.comparing(p->p.hunterId)).toList();
     }
     private static SocietyHunterProfile find(List<SocietyHunterProfile> profiles,UUID id){return id==null?null:profiles.stream().filter(p->id.equals(p.hunterId)).findFirst().orElse(null);}
@@ -374,7 +452,7 @@ public final class GuildOrganizationService {
         int start=Math.floorMod(guild.id.hashCode()^Long.hashCode(cycle),candidates.size());
         for(int i=0;i<Math.min(64,candidates.size());i++){
             var candidate=data.getHunterProfile(candidates.get((start+i)%candidates.size()));
-            if(candidate==null||candidate.canonical||!candidate.isFreeAgent()||!candidate.isAvailable()||candidate.retirementRequested)continue;
+            if (!recruitable(data, candidate) || candidate.slrGuildId != null || guild.getHunter(candidate.hunterId) != null) continue;
             var citizen=countries.citizen(candidate.hunterId);
             if(citizen!=null&&citizen.active()&&citizen.residence()!=home
                     &&data.findOpenRecruitmentOffer(guild.id,candidate.hunterId)==null)
@@ -395,13 +473,13 @@ public final class GuildOrganizationService {
     private static void workBranch(MinecraftServer server,HunterSocietySavedData data,CommerceState commerce,GuildData guild,Branch branch,long cycle){
         if(cycle<=branch.lastWorkCycle)return;branch.lastWorkCycle=cycle;CountryState countries=countries(server);Integer home=countries==null?null:countries.guildCountry(guild.id);
         if(home==null||!lawful(countries,home,branch.country)){
-            branch.funded=false;branch.outcome="Suspended by regional travel policy";withdraw(data,branch,branch.outcome);return;
+            branch.funded=false;branch.outcome="Suspended by regional travel policy";withdraw(data,guild.id,branch,branch.outcome);return;
         }
         if(!permitsDiscretionarySpending(server,data,guild,BRANCH_DAILY)){
-            branch.funded=false;branch.outcome="Suspended: preserving native payroll during recovery";withdraw(data,branch,branch.outcome);return;
+            branch.funded=false;branch.outcome="Suspended: preserving native payroll during recovery";withdraw(data,guild.id,branch,branch.outcome);return;
         }
         if(!GuildTreasuryManager.spend(guild,BRANCH_DAILY,data,GuildTreasuryManager.FlowKind.OPERATIONS)){
-            branch.funded=false;branch.outcome="Suspended: treasury cannot cover office costs";withdraw(data,branch,branch.outcome);return;
+            branch.funded=false;branch.outcome="Suspended: treasury cannot cover office costs";withdraw(data,guild.id,branch,branch.outcome);return;
         }
         branch.funded=true;
         HunterRecruitmentOffer previous=branch.offer==null?null:data.getHunterRecruitmentOffer(branch.offer);
@@ -409,28 +487,37 @@ public final class GuildOrganizationService {
         if(guild.hunters.size()>=50||branch.lastOfferCycle>=0&&cycle-branch.lastOfferCycle<7||cycle>Long.MAX_VALUE-12)return;
         var profile=data.getProfile(guild.id);if(profile!=null&&guild.hunters.size()>=Math.max(8,profile.targetRosterSize))return;
         var candidates=commerce.pendingHunters.isEmpty()?data.allHunterProfiles().stream().map(p->p.hunterId).sorted().limit(CommerceState.MAX_ACTORS).toList():commerce.pendingHunters;
-        // Inspect only the already committed funded regional-office offers, not private native
-        // negotiations or hypothetical candidates. No extra money or contract is created.
-        var competing = new java.util.HashMap<UUID,java.util.List<UUID>>();
-        var alliedPeers = new java.util.HashMap<UUID,Boolean>();
-        if (com.huntersandgates.history.NativeChronicleRuntime.configured(server).isPresent())
+        // Index owned offers only. Recheck funds and policy for the actual applicant
+        // before applying the four-guild limit or consulting any alliance.
+        var competing = new HashMap<UUID,List<RegionalOffer>>();
+        var alliedPeers = new HashMap<UUID,Boolean>();
+        var services = SocietyServices.state(server);
+        if (services != null && services.commerce() == commerce
+                && com.huntersandgates.history.NativeChronicleRuntime.configured(server).isPresent())
             for (UUID owned : commerce.organizations.ownedOffers) {
                 var offer = data.getHunterRecruitmentOffer(owned);
                 if (offer == null || !offer.isOpen() || offer.expiresCycle < cycle || guild.id.equals(offer.guildId)) continue;
                 var other = commerce.organizations.organization(offer.guildId);
-                if (other == null || other.branches().stream().noneMatch(b -> b.funded() && b.country == branch.country && owned.equals(b.offerId()))) continue;
-                var peers = competing.computeIfAbsent(offer.hunterId, ignored -> new java.util.ArrayList<>());
-                if (peers.size() < 4 && !peers.contains(offer.guildId)) peers.add(offer.guildId);
+                var office = other == null ? null : other.branches.get(branch.country);
+                var quote = regionalOffer(offer);
+                if (office == null || !owned.equals(offer.id) || !office.funded()
+                        || offer.createdCycle > cycle || !quote.belongsTo(offer.guildId, office)) continue;
+                competing.computeIfAbsent(offer.hunterId, ignored -> new ArrayList<>()).add(quote);
             }
         for(int visited=0;visited<Math.min(64,candidates.size());visited++){
             if(branch.candidateCursor>=candidates.size())branch.candidateCursor=0;
             var candidate=data.getHunterProfile(candidates.get(branch.candidateCursor++));
-            if(candidate==null||candidate.canonical||!candidate.isFreeAgent()||!candidate.isAvailable()||candidate.retirementRequested)continue;
+            if (!recruitable(data, candidate) || candidate.slrGuildId != null || guild.getHunter(candidate.hunterId) != null) continue;
             var citizen=countries.citizen(candidate.hunterId);
             if(citizen==null||!citizen.active()||citizen.residence()!=branch.country||data.findOpenRecruitmentOffer(guild.id,candidate.hunterId)!=null)continue;
-            var rivals = competing.getOrDefault(candidate.hunterId, java.util.List.of());
-            if (rivals.stream().anyMatch(other -> alliedPeers.computeIfAbsent(other,
-                    id -> com.huntersandgates.history.NativeGuildPolitics.allied(server,data,guild.id,id)))) continue;
+            var competition = RegionalOffer.competition(competing.getOrDefault(candidate.hunterId, List.of()), quote -> {
+                var current = data.getHunterRecruitmentOffer(quote.id());
+                return current != null && quote.equals(regionalOffer(current))
+                        && permitsOffer(server, data, GuildSavedData.get(server.overworld()).getGuild(quote.guild()),
+                                candidate, current, cycle);
+            }, other -> alliedPeers.computeIfAbsent(other,
+                    id -> com.huntersandgates.history.NativeGuildPolitics.allied(server,data,guild.id,id)));
+            if (competition.blockedByAlly()) continue;
             long signing=Math.clamp(FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
             long salary=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,data);
             if(salary<1||salary>CommerceState.MAX_PRICE)continue;
@@ -453,13 +540,10 @@ public final class GuildOrganizationService {
             offer.addHistory("Paid regional office offered a native contract in "+countries.country(branch.country).name());
             if(negotiated)offer.addHistory("Available guild contract manager negotiated funded terms; native acceptance is still pending.");
             data.putHunterRecruitmentOffer(offer);commerce.organizations.ownedOffers.add(offer.id);
-            if(negotiated){
-                var services=SocietyServices.state(server);
-                if(services!=null)services.life().recordProfessionalWork(agent.hunterId,cycle);
-            }
+            if(negotiated && services!=null)services.life().recordProfessionalWork(agent.hunterId,cycle);
             branch.offer=offer.id;branch.lastOfferCycle=cycle;
             branch.outcome=negotiated?"Agent-negotiated native recruitment offer":"Funded native offer: "+candidate.name;
-            for (UUID other : rivals) com.huntersandgates.history.NativeGuildPolitics.contest(server,data,guild.id,other,cycle);
+            for (UUID other : competition.rivals()) com.huntersandgates.history.NativeGuildPolitics.contest(server,data,guild.id,other,cycle);
             return;
         }
         branch.outcome="Office operating; seeking eligible local recruits";
@@ -491,9 +575,14 @@ public final class GuildOrganizationService {
             }
         }return false;
     }
-    private static void withdraw(HunterSocietySavedData data,Branch branch,String reason){
-        var offer=branch.offer==null?null:data.getHunterRecruitmentOffer(branch.offer);
-        if(offer!=null&&offer.isOpen()){offer.status=HunterRecruitmentOfferStatus.WITHDRAWN;offer.lastAction="regional_office_withdrawn";offer.addHistory(reason);data.putHunterRecruitmentOffer(offer);}
+    private static void withdraw(HunterSocietySavedData data, UUID issuer, Branch branch, String reason) {
+        var offer = branch.offer == null ? null : data.getHunterRecruitmentOffer(branch.offer);
+        if (offer == null || !offer.isOpen() || !regionalOffer(offer).belongsTo(issuer, branch)) return;
+        offer.status = HunterRecruitmentOfferStatus.WITHDRAWN;
+        offer.lastAction = "regional_office_withdrawn";
+        offer.addHistory(reason);
+        data.putHunterRecruitmentOffer(offer);
+        data.setDirty();
     }
     private static CountryState countries(MinecraftServer server){var saved=CountryServer.data(server);return saved.healthy()?saved.state():null;}
     private static boolean lawful(CountryState countries,int home,int target){return target>=0&&target<countries.countries().size()&&countries.allowsCrossing(home,target,false)&&countries.allowsCrossing(target,home,false);}

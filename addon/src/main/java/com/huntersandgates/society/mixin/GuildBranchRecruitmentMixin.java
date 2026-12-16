@@ -20,6 +20,6 @@ abstract class GuildBranchRecruitmentMixin {
     private static void huntersgates$lawfulRegionalOffer(GuildData guild,SocietyHunterProfile hunter,HunterRecruitmentOffer offer,
                                                         HunterSocietySavedData data,long cycle,CallbackInfoReturnable<Integer> cir){
         var server=ServerLifecycleHooks.getCurrentServer();
-        if(server!=null&&server.isSameThread()&&!GuildOrganizationService.permitsOffer(server,data,offer))cir.setReturnValue(1);
+        if(server!=null&&server.isSameThread()&&!GuildOrganizationService.permitsOffer(server,data,guild,hunter,offer,cycle))cir.setReturnValue(1);
     }
 }

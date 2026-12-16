@@ -119,6 +119,9 @@ public final class CityLifeState {
         String workplace = "", location, destination = "";
         long gold;
         long lastPaidCycle = -1, lastNeedsCycle = -1, lastRoutineSlot = -1;
+        Long lastPaidShiftDay; // Absent on legacy saves. Never reinterpret a native cycle as a date.
+        Long commuteShiftDay, missedShiftDay;
+        CivilianDuty.Fatigue fatigue;
         long nextTravelTick;
         Routine routine = Routine.HOME;
         UUID trip;
@@ -191,6 +194,7 @@ public final class CityLifeState {
         final Set<UUID> affected = new LinkedHashSet<>();
         final Set<UUID> workers=new LinkedHashSet<>();
         boolean nativeResolved;
+        Long lastDispatchSlot; // Legacy incidents are reviewed on the next existing routine poll.
         Incident(UUID id, IncidentKind kind, int country, int city, String source, Position position, long cycle) {
             this.id = Objects.requireNonNull(id); this.kind = Objects.requireNonNull(kind); geography(country, city);
             this.country = country; this.city = city; this.source = text(source, 128); this.position = Objects.requireNonNull(position);
@@ -321,6 +325,8 @@ public final class CityLifeState {
     final Map<UUID, TrainingReport> reports = new LinkedHashMap<>();
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
+    // Physical observations only; immutable source/consumer links come from the saved plan.
+    final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -345,6 +351,33 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    /** -1 means no retained physical observation, not an intact connection. */
+    public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
+    static boolean validPowerObservation(Property p,int mask){
+        return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
+                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&mask<=1);
+    }
+    boolean recordPowerObservation(String facility,int mask){
+        if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");
+        if(!powerObservations.containsKey(facility)&&powerObservations.size()>=4)throw new IllegalStateException("Municipal pilot observation bound exceeded");
+        Integer old=powerObservations.put(facility,mask);
+        if(old!=null&&old==mask)return false;
+        changed();return true;
+    }
+    boolean forgetPowerObservation(String facility){
+        if(powerObservations.remove(facility)==null)return false;
+        changed();return true;
+    }
+    /** Ordinary public retail is held while its existing original-block repair
+     * records await inspection or restoration. A threatened block is not proof
+     * of actual damage. The repair owner advances the saved cursor; no second
+     * closure ledger, timer, or authority is introduced. */
+    public boolean ordinaryRetailRepairPending(String facility){
+        Property p=properties.get(facility);
+        return p!=null&&p.owner.kind()==OwnerKind.PUBLIC&&p.renter==null
+                &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
+                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
+    }
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}
     public Collection<HunterJourney> hunterJourneys(){return List.copyOf(hunterJourneys.values());}
@@ -432,17 +465,31 @@ public final class CityLifeState {
     }
     /** Each actual completed work day pays once, from an existing funded employer. */
     public boolean payWork(UUID id, long cycle) {
-        Civilian c = civilians.get(id); if (c == null || cycle <= c.lastPaidCycle || c.routine != Routine.WORKING || c.health <= 0) return false;
+        return payWork(id, cycle, -1, false);
+    }
+    boolean payWork(UUID id, long cycle, long shiftDay, boolean response) {
+        Civilian c = civilians.get(id);
+        if (c == null || cycle < 0 || cycle < c.lastPaidCycle || c.health <= 0
+                || c.routine != (response ? Routine.RESPONDING : Routine.WORKING)
+                || shiftDay >= 0 && c.lastPaidShiftDay != null && shiftDay <= c.lastPaidShiftDay) return false;
         Business b = businesses.get(c.workplace); if (b == null || !b.employees.contains(id)) return false;
-        c.lastPaidCycle = cycle;
+        if (cycle == c.lastPaidCycle) {
+            // A legacy payment observed during this shift must not replay at the next native tick boundary.
+            if (shiftDay >= 0 && c.lastPaidShiftDay == null) { c.lastPaidShiftDay = shiftDay; changed(); }
+            return false;
+        }
         long wage = Math.min(wage(c.job), Math.min(b.cash, MAX_MONEY - c.gold));
-        if (wage > 0) { b.cash -= wage; c.gold += wage; b.totalWages = Math.addExact(b.totalWages, wage); }
+        if (wage > Long.MAX_VALUE - b.totalWages) return false;
+        c.lastPaidCycle = cycle;
+        if (shiftDay >= 0) c.lastPaidShiftDay = shiftDay;
+        if (wage > 0) { b.cash -= wage; c.gold += wage; b.totalWages += wage; }
         changed(); return wage > 0;
     }
     public boolean purchaseNecessities(UUID id, String facility, long cycle) {
         Civilian c = civilians.get(id); Business b = businesses.get(facility); Property p = properties.get(facility);
         if (c == null || b == null || p == null || c.lastNeedsCycle >= cycle || c.gold < 8
-                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)) return false;
+                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)
+                || ordinaryRetailRepairPending(facility)) return false;
         c.gold -= 8; b.cash += 8; b.totalSales += 8; c.lastNeedsCycle = cycle; changed(); return true;
     }
     public boolean employ(UUID id, String business) {
@@ -495,6 +542,7 @@ public final class CityLifeState {
         Civilian c=civilians.get(actor);Business b=businesses.get(facility);Property p=properties.get(facility);
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
+                ||ordinaryRetailRepairPending(facility)
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

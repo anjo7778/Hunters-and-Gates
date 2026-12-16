@@ -1,6 +1,9 @@
 package com.huntersandgates.society.commerce;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 /** Observed liquidity recovery, never a second ledger or a legal bankruptcy settlement. */
 public record GuildFiscalRecovery(Stage stage, long observedCycle, int shortfallDays, int recoveryDays) {
@@ -39,6 +42,28 @@ public record GuildFiscalRecovery(Stage stage, long observedCycle, int shortfall
             if (recovered < CONFIRM_DAYS) return new GuildFiscalRecovery(Stage.RESTRUCTURING, cycle, 0, recovered);
         }
         return new GuildFiscalRecovery(Stage.HEALTHY, cycle, 0, 0);
+    }
+
+    record OpenOffer(UUID id, long expiresCycle, long signingBonus, long salary) {}
+
+    /** Reconstruct commitments from the current office offers, without reserving money twice.
+     * For acceptance, proposedSpend already includes the terms of the settling offer. */
+    boolean permitsWithOffers(long balance, long payroll, long proposedSpend, long cycle,
+                              List<OpenOffer> offers, UUID settling) {
+        if (cycle < 0 || !permits(balance, payroll, proposedSpend)) return false;
+        long free = balance - payroll - proposedSpend;
+        var seen = new HashSet<UUID>();
+        for (var offer : offers) {
+            if (offer.expiresCycle < cycle) continue;
+            if (offer.id == null || !seen.add(offer.id) || offer.signingBonus < 0 || offer.salary < 0) return false;
+            if (offer.id.equals(settling)) {
+                if (offer.signingBonus > proposedSpend || offer.salary != proposedSpend - offer.signingBonus) return false;
+                continue;
+            }
+            if (offer.signingBonus > free || offer.salary > free - offer.signingBonus) return false;
+            free -= offer.signingBonus + offer.salary;
+        }
+        return settling == null || seen.contains(settling);
     }
 
     /** Protect the next native payroll; never debit funds or cancel existing obligations. */

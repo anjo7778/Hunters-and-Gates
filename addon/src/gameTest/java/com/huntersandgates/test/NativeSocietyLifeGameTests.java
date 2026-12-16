@@ -7,6 +7,9 @@ import com.huntersandgates.country.CountryState;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicRaidObservation;
+import com.huntersandgates.society.civic.CivicService;
+import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.life.LifeService;
 import com.huntersandgates.society.life.LifeState;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -196,6 +199,71 @@ public final class NativeSocietyLifeGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void failedRaidChangesOneSavedRivalryAndTheNextParty(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper)) {
+            var first = f.hunter("Scout", 30, 100);
+            var second = f.hunter("Partner", 30, 100);
+            var third = f.hunter("Reserve", 30, 100);
+            var other = f.hunter("Observer", 30, 100);
+            var party = List.of(first, second, third);
+            var ids = party.stream().map(p -> p.hunterId).toList();
+            for (int i = 1; i <= 2; i++) {
+                f.life.relationshipEvent(first.hunterId, second.hunterId, LifeState.Activity.BETRAYAL,
+                        f.cycle, "witnessed_betrayal", i);
+                f.life.relationshipEvent(first.hunterId, second.hunterId, LifeState.Activity.COMPETITION,
+                        f.cycle, "competition", i);
+            }
+            helper.assertTrue(f.life.relationship(first.hunterId, second.hunterId).rivalry() == 68
+                            && LifeService.partyCompatible(party), "The original trio is compatible");
+            var before = LifeService.counters(f.data, ids);
+            LifeService.recordSharedActivity(f.data, ids, LifeState.Activity.RAID_FAILURE, before);
+            helper.assertTrue(f.life.relationship(first.hunterId, third.hunterId) == null,
+                    "Cancellation cannot invent a shared loss");
+
+            var access = helper.getLevel().registryAccess();
+            var loader = HunterSocietySavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class);
+            loader.setAccessible(true);
+            var pending = (HunterSocietySavedData)loader.invoke(null, f.data.save(new CompoundTag(), access), access);
+            // Exercise the committed offscreen outcome owner only. No entry or dispatch is simulated here.
+            HunterLifeSimulation.recordRaidProfiles(ids, f.data, 1, false, new Random(90), false);
+            var saved = (HunterSocietySavedData)loader.invoke(null, f.data.save(new CompoundTag(), access), access);
+            var services = ((SocietyServicesCarrier)(Object)saved).hg$getServices();
+            var bond = services.life().relationship(first.hunterId, second.hunterId);
+            helper.assertTrue(bond.rivalry() == 70 && bond.trust() == -69 && bond.interactions() == 5
+                            && services.life().relationship(first.hunterId, other.hunterId) == null
+                            && ids.stream().allMatch(id -> saved.getHunterProfile(id).losses == 1
+                                && saved.getHunterProfile(id).wins == 0 && services.civic().registration(id).raids() == 0
+                                && services.civic().news().stream().filter(n -> id.equals(n.subject())
+                                    && n.topic() == CivicState.Topic.RAID_FAILURE).count() == 1),
+                    "Only the actual participants have one failure report and no clear");
+
+            // Feed a contradictory success to a restored pre-result observer. No prior receipt can
+            // mask a bad delta here. Never repeat the native settlement itself.
+            var pendingServices = ((SocietyServicesCarrier)(Object)pending).hg$getServices();
+            f.carrier.hg$setServices(pendingServices);
+            String pendingLife = pendingServices.life().toJson();
+            LifeService.recordSharedActivity(f.data, ids, LifeState.Activity.RAID_SUCCESS, before);
+            helper.assertTrue(pendingLife.equals(pendingServices.life().toJson()),
+                    "A loss reported as a win must not consume the actual relationship checkpoint");
+            LifeService.recordSharedActivity(f.data, ids, LifeState.Activity.RAID_FAILURE, before);
+            helper.assertTrue(bond.equals(pendingServices.life().relationship(first.hunterId, second.hunterId)),
+                    "The genuine failure still applies once after the false success was refused");
+
+            // Rebind only the restored observer state to the matching native fixture.
+            f.carrier.hg$setServices(services);
+            String life = services.life().toJson(), civic = services.civic().toJson();
+            var observations = new java.util.LinkedHashMap<UUID, CivicRaidObservation>();
+            before.forEach((id, value) -> observations.put(id, value.raid()));
+            LifeService.recordSharedActivity(f.data, ids.reversed(), LifeState.Activity.RAID_FAILURE, before);
+            CivicService.nativeRaidRecorded(f.server, f.data, observations, false);
+            helper.assertTrue(life.equals(services.life().toJson()) && civic.equals(services.civic().toJson())
+                            && !LifeService.partyCompatible(party) && LifeService.partyCompatible(List.of(first, third, other)),
+                    "Replay leaves the recorded result unchanged and only the rival pair blocks another proposal");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void sharedRaidMemoryComesFromActualNativeParticipants(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var first = f.hunter("Raid partner one", 30, 100);
@@ -253,7 +321,11 @@ public final class NativeSocietyLifeGameTests {
             var select = IndependentHunterWorldRuntime.class.getDeclaredMethod("selectTeam", List.class, Set.class, int.class, Random.class);
             select.setAccessible(true);
             var before = (List<?>) select.invoke(null, List.of(first, second), Set.of(), 1, new Random(1));
-            helper.assertTrue(before.size() == 2, "The exact native selector initially proposes both candidates");
+            // This two-power fixture isolates compatibility. It cannot demonstrate full Gate strength.
+            var control = NativeSocietyPartyChecks.inspect(List.of(first, second), Set.of(), 1,
+                    before.stream().map(SocietyHunterProfile.class::cast).toList());
+            com.mojang.logging.LogUtils.getLogger().info("HG_PARTY_CHECK phase=rivalry-control {}", control);
+            helper.assertTrue(before.size() == 2, "The exact native selector initially proposes both candidates. " + control);
             for (int i = 0; i < 3; i++) f.life.relationshipEvent(first.hunterId, second.hunterId,
                     LifeState.Activity.BETRAYAL, f.cycle, "witnessed_betrayal", i);
             var after = (List<?>) select.invoke(null, List.of(first, second), Set.of(), 1, new Random(1));

@@ -59,11 +59,17 @@ public final class LivingTimeSavedData extends SavedData {
     public static LivingTimeSavedData load(CompoundTag root, HolderLookup.Provider registries) {
         try {
             keys(root, "schema", "world_seed", "epoch", "settings_revision", "settings", "position", "last_game_time", "last_day_time", "pause_reason", "ecology", "native_baseline");
-            if (integer(root, "schema") != SCHEMA) throw new IllegalArgumentException("Unknown clock schema");
-            CompoundTag policy = compound(root, "settings");
-            keys(policy, "enabled", "daylight_minutes", "night_minutes", "sunrise_minutes", "sunset_minutes");
-            var settings = new LivingTimeSettings(bool(policy, "enabled"), integer(policy, "daylight_minutes"),
-                    integer(policy, "night_minutes"), integer(policy, "sunrise_minutes"), integer(policy, "sunset_minutes"));
+            int schema=integer(root,"schema");
+            CompoundTag policy=compound(root,"settings");
+            LivingTimeSettings settings;
+            if(schema==SCHEMA) {
+                keys(policy,"enabled","daylight_minutes","night_minutes","sunrise_minutes","sunset_minutes");
+                settings=new LivingTimeSettings(bool(policy,"enabled"),integer(policy,"daylight_minutes"),
+                        integer(policy,"night_minutes"),integer(policy,"sunrise_minutes"),integer(policy,"sunset_minutes"));
+            } else if(schema==2) {
+                keys(policy,"enabled","uniform_minutes");
+                settings=LivingTimeSettings.uniform(bool(policy,"enabled"),integer(policy,"uniform_minutes"));
+            } else throw new IllegalArgumentException("Unknown clock schema");
             CompoundTag point = compound(root, "position");
             keys(point, "solar_day", "phase", "numerator", "denominator");
             BigInteger numerator = decimal(point, "numerator"), denominator = decimal(point, "denominator");
@@ -93,16 +99,20 @@ public final class LivingTimeSavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag root, HolderLookup.Provider registries) {
         if (original != null) return original.copy();
         if (!healthy()) throw new IllegalStateException("Cannot replace unreadable Living Time file");
-        // Use a new tag: stale fields from a caller must not be carried into schema 1.
+        // Use a new tag: stale fields from a caller must not be carried into a checkpoint.
         CompoundTag result = new CompoundTag();
-        result.putInt("schema", SCHEMA); result.putLong("world_seed", state.worldSeed());
+        result.putInt("schema", state.settings().uniform() ? 2 : SCHEMA); result.putLong("world_seed", state.worldSeed());
         result.putString("epoch", state.epoch().toString()); result.putLong("settings_revision", state.settingsRevision());
         CompoundTag policy = new CompoundTag();
         policy.putBoolean("enabled", state.settings().enabled());
-        policy.putInt("daylight_minutes", state.settings().daylightMinutes());
-        policy.putInt("night_minutes", state.settings().nightMinutes());
-        policy.putInt("sunrise_minutes", state.settings().sunriseMinutes());
-        policy.putInt("sunset_minutes", state.settings().sunsetMinutes());
+        if(state.settings().uniform()) {
+            policy.putInt("uniform_minutes",state.settings().uniformMinutes());
+        } else {
+            policy.putInt("daylight_minutes", state.settings().daylightMinutes());
+            policy.putInt("night_minutes", state.settings().nightMinutes());
+            policy.putInt("sunrise_minutes", state.settings().sunriseMinutes());
+            policy.putInt("sunset_minutes", state.settings().sunsetMinutes());
+        }
         result.put("settings", policy);
         CompoundTag point = new CompoundTag();
         point.putLong("solar_day", state.position().solarDay()); point.putString("phase", state.position().phase().name());

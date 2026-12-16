@@ -76,7 +76,8 @@ public final class TrainingService {
     private static Outcome start(ServerPlayer actor,String facilityId,Equipment scenario,Grade grade,String encounter) {
         CityLifeState state=CityLifeService.state(actor.server); Property property=state==null?null:state.property(facilityId);
         var facility=InfrastructureServer.facility(actor.serverLevel(),facilityId).orElse(null);
-        if(property==null||facility==null||!actor.level().dimension().equals(Level.OVERWORLD)
+        if(property==null||facility==null||!actor.isAlive()||actor.isRemoved()||actor.isSpectator()
+                ||!actor.level().dimension().equals(Level.OVERWORLD)
                 ||!InfrastructureServer.isReady(actor.serverLevel(),facilityId)||!property.mayEnter(actor.getUUID(),CityLifeService.cycle(actor.server)))
             return CityLifeService.fail("Enter an available training facility you are permitted to use.");
         if(!property.equipment.contains(scenario)||grade.ordinal()>property.grade.ordinal())
@@ -93,15 +94,19 @@ public final class TrainingService {
         if(scenario==Equipment.SIMULATION&&discoveredEncounters(actor).stream().noneMatch(e->e.id.equals(encounter)&&e.minimum.ordinal()<=grade.ordinal()))
             return CityLifeService.fail("Replay requires a personally defeated supported enemy, native gate experience and its minimum containment grade.");
         long cycle=CityLifeService.cycle(actor.server);
-        if(scenario==Equipment.RECOVERY&&(state.recoveryUsedCycle.getOrDefault(actor.getUUID(),-1L)>=cycle||actor.getHealth()>=actor.getMaxHealth()))
-            return CityLifeService.fail("Recovery is limited to one paid treatment per society day and requires an actual injury.");
-        long fee=property.mayManage(actor.getUUID())?0:20+grade.ordinal()*10L;
-        if(state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee||state.externalInflow>CityLifeState.MAX_MONEY-fee
-                ||!PlayerGuildFunds.spend(actor,fee))return CityLifeService.fail("This supervised session costs "+fee+" native "+WorldCredits.unitLabel(actor)+".");
-        if(fee>0)state.creditPublic(property.country,fee);
         TrainingReservation reservation=new TrainingReservation(UUID.randomUUID(),actor.getUUID(),facilityId,scenario,grade,actor.level().getGameTime());
         Session session=new Session(reservation,arena.bounds().deflate(.25,0,.25),facility.entrance(),actor.serverLevel(),NativeHunterAccess.mana(actor),encounter);
         for(MobEffectInstance effect:actor.getActiveEffects())session.priorEffects.put(effect.getEffect(),MobEffectInstance.load((net.minecraft.nbt.CompoundTag)effect.save()));
+        var admission=TrainingAdmission.admit(state,property,actor.getUUID(),scenario,grade,cycle,
+                actor.getHealth()<actor.getMaxHealth(),PlayerGuildFunds.balance(actor),
+                ()->{
+                    // EntityJoinLevelEvent checks the owner's live bounds synchronously.
+                    // Publish just the pending bounds during placement, never a paid reservation.
+                    sessions.put(actor.getUUID(),session);
+                    try { return spawnTarget(actor,session); }
+                    finally { sessions.remove(actor.getUUID(),session); }
+                },()->removeTargets(session),fee->PlayerGuildFunds.spend(actor,fee));
+        if(!admission.ok())return admission;
         state.trainingSessions.put(actor.getUUID(),reservation);sessions.put(actor.getUUID(),session);
         PowerCombat.clear(actor);
         BlockPos center=arena.center(); actor.connection.teleport(center.getX()+.5,center.getY(),center.getZ()+.5,0,0);actor.fallDistance=0;
@@ -109,13 +114,7 @@ public final class TrainingService {
             actor.getAttribute(Attributes.GRAVITY).removeModifier(GRAVITY);
             actor.getAttribute(Attributes.GRAVITY).addTransientModifier(new AttributeModifier(GRAVITY,.25*(grade.ordinal()+1),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
-        if(scenario==Equipment.RECOVERY){
-            state.recoveryUsedCycle.entrySet().removeIf(e->e.getValue()<cycle-30);
-            if(state.recoveryUsedCycle.size()>=4_096){stop(actor,false,"Recovery ledger capacity reached");return CityLifeService.fail("Recovery records are at capacity.");}
-            state.recoveryUsedCycle.put(actor.getUUID(),cycle); actor.heal(Math.min(4,actor.getMaxHealth()-actor.getHealth()));
-        } else if(Set.of(Equipment.DUMMY,Equipment.REFLEX,Equipment.PRECISION,Equipment.SIMULATION,Equipment.POWER_TEST,Equipment.BARRIER,Equipment.LABORATORY).contains(scenario)) {
-            if(!spawnTarget(actor,session)){stop(actor,false,"The target could not be safely placed");return CityLifeService.fail("The arena target area is obstructed.");}
-        }
+        if(scenario==Equipment.RECOVERY)actor.heal(Math.min(4,actor.getMaxHealth()-actor.getHealth()));
         state.changed();SocietyServices.changed(actor.server);
         return CityLifeService.ok("Training started: "+scenario.name().toLowerCase(java.util.Locale.ROOT)+" / "+grade+". Use the emergency stop to leave safely.",facilityId);
     }
@@ -125,6 +124,10 @@ public final class TrainingService {
         return ENEMIES.entrySet().stream().filter(e->player.getStats().getValue(net.minecraft.stats.Stats.ENTITY_KILLED,e.getValue())>0)
                 .map(e->new Encounter(e.getKey(),e.getValue().getDescription().getString(),e.getValue()==EntityType.WARDEN?Grade.SS:e.getValue()==EntityType.WITHER?Grade.S:Grade.E))
                 .sorted(java.util.Comparator.comparing(Encounter::minimum).thenComparing(Encounter::id)).toList();
+    }
+    private static void removeTargets(Session session) {
+        for(UUID id:session.entities){Entity entity=session.level.getEntity(id);if(entity!=null)entity.discard();}
+        session.entities.clear();
     }
     private static boolean spawnTarget(ServerPlayer player,Session session) {
         double x=session.bounds.minX+3,z=session.bounds.minZ+3,y=session.bounds.minY+.25;
@@ -141,7 +144,8 @@ public final class TrainingService {
         if(target.getAttribute(Attributes.ATTACK_DAMAGE)!=null)target.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(Math.min(4,1+session.reservation.grade().ordinal()*.3));
         if(target.getAttribute(Attributes.ARMOR)!=null)target.getAttribute(Attributes.ARMOR).setBaseValue(session.reservation.grade().ordinal()*2);
         target.moveTo(x,y,z,0,0);if(session.reservation.scenario()==Equipment.SIMULATION)target.setTarget(player);
-        if(!session.level.addFreshEntity(target))return false;session.entities.add(target.getUUID());return true;
+        if(!session.level.addFreshEntity(target)||target.isRemoved())return false;
+        session.entities.add(target.getUUID());return true;
     }
     public static void tick(MinecraftServer server,CityLifeState state) {
         Map<UUID,Session> sessions=ACTIVE.computeIfAbsent(server,k->new LinkedHashMap<>());
@@ -173,7 +177,7 @@ public final class TrainingService {
     }
     private static void finish(MinecraftServer server,CityLifeState state,Session session,boolean completed,String reason,ServerPlayer actor) {
         var sessions=ACTIVE.get(server);if(sessions!=null)sessions.remove(session.reservation.actor());
-        for(UUID id:session.entities){Entity entity=session.level.getEntity(id);if(entity!=null)entity.discard();}
+        removeTargets(session);
         if(actor!=null){
             PowerCombat.clear(actor);if(actor.getAttribute(Attributes.GRAVITY)!=null)actor.getAttribute(Attributes.GRAVITY).removeModifier(GRAVITY);
             cleanupInduced(actor);

@@ -160,4 +160,19 @@ class GateReadinessTest {
         tag.putByte("entryCompatibilityReady",(byte)2);
         assertEquals(blocked,GateReadiness.describe(tag,100,100,100,100,true).toString());
     }
+    @Test void associationAdviceSeparatesPaidNativeChoiceFromExceptionalClearance() {
+        var tag=snapshot(false,4000);
+        tag.putBoolean("soloPermitAvailable",true);
+        tag.putBoolean("soloPermitAffordable",true);
+        tag.putLong("soloPermitCost",123L);
+        assertTrue(GateReadiness.describe(tag,100,100,100,100,false,true).stream().anyMatch(s->s.contains("123 gold")));
+        var lines=GateReadiness.describe(tag,100,100,100,100,false,true,true);
+        assertFalse(lines.stream().anyMatch(s->s.contains("123 gold")));
+        tag.putBoolean("soloAllowed",true);
+        assertTrue(GateReadiness.describe(tag,100,100,100,100,false,true,true).stream()
+                .anyMatch(s->s.contains("Association approval is separate")));
+        tag.putBoolean("soloPowerRequirement",false);
+        assertTrue(GateReadiness.describe(tag,100,100,100,100,false,true,true).stream()
+                .anyMatch(s->s.contains("cannot be verified")));
+    }
 }

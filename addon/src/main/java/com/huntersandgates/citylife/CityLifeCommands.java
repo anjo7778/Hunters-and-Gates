@@ -8,6 +8,7 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.huntersandgates.city.ui.ImportedDeskRouting;
 import java.util.Locale;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
@@ -53,6 +54,15 @@ public final class CityLifeCommands {
         var shopCount=Commands.argument("count",IntegerArgumentType.integer(1,16)).executes(ctx->result(ctx.getSource(),CityLifeService.buyGoods(ctx.getSource().getPlayerOrException(),id(ctx),StringArgumentType.getString(ctx,"item"),IntegerArgumentType.getInteger(ctx,"count"))));
         root.then(Commands.literal("shop").then(facility().then(Commands.argument("item",StringArgumentType.word()).suggests((ctx,b)->SharedSuggestionProvider.suggest(java.util.Arrays.stream(Good.values()).map(g->g.name().toLowerCase(Locale.ROOT)),b)).then(shopCount))));
         root.then(Commands.literal("equipment").then(facility().executes(ctx->equipmentCounter(ctx.getSource().getPlayerOrException(),id(ctx)))));
+        root.then(Commands.literal("equipmentselect").then(facility()
+                .then(Commands.argument("token",UuidArgument.uuid())
+                .then(Commands.argument("row",IntegerArgumentType.integer(0,CityEquipmentCounter.MAX_ROWS-1))
+                .executes(ctx->reviewPurchase(ctx.getSource().getPlayerOrException(),id(ctx),
+                        UuidArgument.getUuid(ctx,"token"),IntegerArgumentType.getInteger(ctx,"row")))))));
+        root.then(Commands.literal("equipmentconfirm").then(facility()
+                .then(Commands.argument("receipt",UuidArgument.uuid())
+                .executes(ctx->confirmPurchase(ctx.getSource().getPlayerOrException(),id(ctx),
+                        UuidArgument.getUuid(ctx,"receipt"))))));
         root.then(Commands.literal("equipmentbuy").then(Commands.argument("token",UuidArgument.uuid())
                 .then(Commands.argument("row",IntegerArgumentType.integer(0,CityEquipmentCounter.MAX_ROWS-1)).executes(ctx->{
                     var result=CityEquipmentCounter.purchase(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"token"),IntegerArgumentType.getInteger(ctx,"row"));
@@ -99,15 +109,44 @@ public final class CityLifeCommands {
         }
         return 1;
     }
+    private static int reviewPurchase(ServerPlayer player,String id,java.util.UUID token,int row){
+        var entry=ImportedDeskRouting.select(player,id,token,row).orElse(null);
+        if(entry==null){
+            player.sendSystemMessage(Component.literal("Reopen the workshop counter to review a current offer."));
+            return 0;
+        }
+        var offer=entry.offer();
+        var item=offer.equipment();
+        player.sendSystemMessage(Component.literal(item.item()+" ×"+item.quantity()
+                +(item.maxDamage()>0?" · durability "+(item.maxDamage()-item.damage())+"/"+item.maxDamage():"")
+                +" · "+offer.price()+" gold · delivery to the Market warehouse"));
+        player.sendSystemMessage(button("[Confirm purchase for "+offer.price()+" gold]",
+                "/huntercity equipmentconfirm "+quote(offer.facility())+" "+entry.request()));
+        return 1;
+    }
+    private static int confirmPurchase(ServerPlayer player,String id,java.util.UUID receipt){
+        var result=ImportedDeskRouting.confirm(player,id,receipt);
+        player.sendSystemMessage(Component.literal(switch(result){
+            case COMPLETED -> "Purchase recorded. Check the Market warehouse for delivery.";
+            case REPLAY -> "This receipt was already processed.";
+            case PENDING -> "Settlement is pending. Check this receipt before buying again.";
+            case DECLINED -> "The workshop declined this purchase.";
+            case REJECTED -> "Return to the staffed counter and review the offer.";
+        }));
+        return result==CounterReceipts.Result.COMPLETED?1:0;
+    }
     private static int equipmentCounter(ServerPlayer player,String id){
-        var view=CityEquipmentCounter.open(player,id);
+        boolean imported=ImportedDeskRouting.reserved(player,id);
+        var view=ImportedDeskRouting.browse(player,id);
         player.sendSystemMessage(Component.literal(view.message()));
         for(int i=0;i<view.rows().size();i++){
             var row=view.rows().get(i);
             player.sendSystemMessage(Component.literal(row.title()+" ×"+row.quantity()+" · "+row.item()
                     +(row.maxDamage()>0?" · durability "+(row.maxDamage()-row.damage())+"/"+row.maxDamage():"")
                     +" · "+row.totalPrice()+" gold"));
-            if(view.token()!=null)player.sendSystemMessage(button("[Buy entire original stack · "+row.totalPrice()+" gold]",
+            if(view.token()!=null&&imported)player.sendSystemMessage(button("[Review full stack · "+row.totalPrice()+" gold]",
+                    "/huntercity equipmentselect "+quote(id)+" "+view.token()+" "+i));
+            else if(view.token()!=null)player.sendSystemMessage(button("[Buy entire original stack · "+row.totalPrice()+" gold]",
                     "/huntercity equipmentbuy "+view.token()+" "+i));
         }
         return view.open()?1:0;

@@ -1,8 +1,6 @@
 package com.huntersandgates.city.ui;
 
 import com.huntersandgates.HuntersGates;
-import com.huntersandgates.city.infrastructure.InfrastructureServer;
-import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.society.network.SocietyNetwork;
 import io.netty.handler.codec.DecoderException;
 import java.util.*;
@@ -28,14 +26,17 @@ public final class CityTerminalNetwork {
     private CityTerminalNetwork(){}
     public static void setReceiver(Consumer<Reply> receiver){RECEIVER=Objects.requireNonNull(receiver);}
     public static void open(ServerPlayer player,String facility){
-        if(!permitted(player,facility))return;
-        PacketDistributor.sendToPlayer(player,new Reply(0,CityTerminalPortal.handle(player,new Request(0,facility,Section.OVERVIEW,0,"read","","",0))));
+        open(player,facility,Section.OVERVIEW);
+    }
+    static void open(ServerPlayer player,String facility,Section section){
+        if(!CityTerminalAccess.permitted(player,facility))return;
+        PacketDistributor.sendToPlayer(player,new Reply(0,CityTerminalPortal.handle(player,new Request(0,facility,section,0,"read","","",0))));
     }
     public static void register(RegisterPayloadHandlersEvent event){
         var registrar=event.registrar("1");
         registrar.playToServer(Request.TYPE,Request.CODEC,(request,context)->{
             if(!(context.player() instanceof ServerPlayer player)||!BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.request()))return;
-            if(!permitted(player,request.facility()))return;
+            if(!CityTerminalAccess.permitted(player,request.facility()))return;
             context.reply(new Reply(request.request(),CityTerminalPortal.handle(player,request)));
         });
         registrar.playToClient(Reply.TYPE,Reply.CODEC,(reply,context)->RECEIVER.accept(reply));
@@ -43,11 +44,6 @@ public final class CityTerminalNetwork {
             if(!(context.player() instanceof ServerPlayer player)||!INSTITUTION_BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.action().requestId()))return;
             context.reply(new SocietyNetwork.Reply(request.action().requestId(),CityInstitutionService.handle(player,request.facility(),request.action())));
         });
-    }
-    private static boolean permitted(ServerPlayer player,String id){
-        if(!ModernWorldServer.enabled(player.serverLevel()))return false;
-        var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
-        return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)&&player.blockPosition().distSqr(facility.terminal())<=24*24;
     }
     private static final class Budget{
         long previous=-1,updated=System.nanoTime();double tokens=12;

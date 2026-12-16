@@ -47,7 +47,8 @@ public final class NativeMonsterGateBridge {
     private record Context(MinecraftServer server, NativeMonsterIncident incident) {}
     private static final ThreadLocal<Deque<Context>> CONTEXT = ThreadLocal.withInitial(ArrayDeque::new);
     private static final Map<MinecraftServer, LinkedHashMap<UUID, Mob>> WATCHED = new WeakHashMap<>();
-    private record PendingDeath(LivingDeathEvent event, NativeStoryRuntime.PendingDeath story) {}
+    private record PendingDeath(LivingDeathEvent event, NativeStoryRuntime.PendingDeath story,
+            com.huntersandgates.society.civic.SMonsterDefeat defeat) {}
     private static final Map<MinecraftServer, LinkedHashMap<UUID, PendingDeath>> DEATHS = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, Long>> REINFORCEMENT = new WeakHashMap<>();
     private static final Map<MinecraftServer, EmergencyDispatchQueue> DISPATCHES = new WeakHashMap<>();
@@ -140,7 +141,17 @@ public final class NativeMonsterGateBridge {
                     net.neoforged.fml.ModList.get().isLoaded("hunter_society")) {
                 story = NativeStoryRuntime.prepare(actor, mob.getPersistentData().getUUID(INCIDENT), mob.getUUID());
             }
-            deaths.put(event.getEntity().getUUID(), new PendingDeath(event, story));
+            com.huntersandgates.society.civic.SMonsterDefeat defeat=null;
+            if (event.getEntity() instanceof Mob mob && !firstParty(mob)
+                    && net.neoforged.fml.ModList.get().isLoaded("hunter_society")) {
+                try {
+                    defeat=com.huntersandgates.society.NativeSMonsterDefeat.pending(level,mob,event,
+                            mob.getPersistentData().getUUID(INCIDENT));
+                } catch (RuntimeException failure) {
+                    com.mojang.logging.LogUtils.getLogger().warn("S-rank observation unavailable",failure);
+                }
+            }
+            deaths.put(event.getEntity().getUUID(), new PendingDeath(event, story, defeat));
         }
     }
     public static void tick(MinecraftServer server) {
@@ -152,6 +163,16 @@ public final class NativeMonsterGateBridge {
             if (!event.isCanceled() && event.getEntity().isDeadOrDying()
                     && event.getEntity().level() instanceof ServerLevel level) {
                 confirmedDeath(level, (Mob) event.getEntity(),event);
+                // KILLED removal can post the casualty earlier. Only decide after all death subscribers
+                // have finished, using the original tracked episode and the ledger's exact final receipt.
+                if (pending.defeat()!=null && escaped(event.getEntity())) {
+                    try {
+                        com.huntersandgates.society.NativeSMonsterDefeat.confirmed(level,event,pending.defeat(),
+                                event.getEntity().getPersistentData().getUUID(INCIDENT));
+                    } catch (RuntimeException failure) {
+                        com.mojang.logging.LogUtils.getLogger().warn("S-rank confirmation unavailable",failure);
+                    }
+                }
                 // The native casualty ledger, not this event alone, proves completion.
                 if (pending.story() != null) NativeStoryRuntime.confirmed(server, pending.story());
             }

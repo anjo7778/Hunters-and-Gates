@@ -25,13 +25,27 @@ public final class LivingTimeCommands {
                 .then(Commands.argument("sunrise", minutes())
                 .then(Commands.argument("sunset", minutes()).executes(ctx -> {
                     var current = LivingTimeServer.status(ctx.getSource().getServer());
+                    if(current.settings().uniform()) {
+                        ctx.getSource().sendFailure(Component.literal("This world uses a constant rate. Use /hunterclock dayMinutes <minutes>."));
+                        return 0;
+                    }
                     return apply(ctx.getSource(), current, new LivingTimeSettings(current.enabled(),
                             IntegerArgumentType.getInteger(ctx, "daylight"), IntegerArgumentType.getInteger(ctx, "night"),
                             IntegerArgumentType.getInteger(ctx, "sunrise"), IntegerArgumentType.getInteger(ctx, "sunset")));
                 }))))));
+        var uniform=Commands.literal("dayMinutes").requires(LivingTimeServer::canEdit);
+        for(int preset:LivingTimeSettings.PRESETS)
+            uniform.then(Commands.literal(Integer.toString(preset)).executes(ctx -> uniform(ctx.getSource(),preset)));
+        uniform.then(Commands.argument("minutes",minutes()).executes(ctx ->
+                uniform(ctx.getSource(),IntegerArgumentType.getInteger(ctx,"minutes"))));
+        root.then(uniform);
         dispatcher.register(root);
     }
 
+    private static int uniform(CommandSourceStack source,int duration) {
+        var current=LivingTimeServer.status(source.getServer());
+        return apply(source,current,LivingTimeSettings.uniform(current.enabled(),duration));
+    }
     private static IntegerArgumentType minutes() {
         return IntegerArgumentType.integer(LivingTimeSettings.MIN_PHASE_MINUTES, LivingTimeSettings.MAX_PHASE_MINUTES);
     }
@@ -72,12 +86,12 @@ public final class LivingTimeCommands {
         var settings = current.settings(); var point = current.position();
         String date = point == null ? "Time unavailable" : "Day " + (point.civilDay() + 1) + " · "
                 + String.format(Locale.ROOT, "%02d:%02d", point.civilMinute() / 60, point.civilMinute() % 60)
-                + " · " + point.phase().name().toLowerCase(Locale.ROOT);
+                + " · " + settings.period(point);
         source.sendSuccess(() -> Component.literal(date + " | Living Time " + (current.enabled() ? "enabled" : "disabled")
                 + " | revision " + current.settingsRevision()
-                + " | daylight " + settings.daylightMinutes() + "m, night " + settings.nightMinutes()
+                + (settings.uniform() ? " | constant rate" : " | daylight " + settings.daylightMinutes() + "m, night " + settings.nightMinutes()
                 + "m, sunrise " + settings.sunriseMinutes() + "m, sunset " + settings.sunsetMinutes()
-                + "m | " + settings.cycleTicks() / LivingTimeSettings.TICKS_PER_MINUTE + " minutes per day"), false);
+                + "m") + " | " + settings.cycleTicks() / LivingTimeSettings.TICKS_PER_MINUTE + " minutes per day"), false);
         source.sendSuccess(() -> Component.literal(current.notice()), false);
         return 1;
     }

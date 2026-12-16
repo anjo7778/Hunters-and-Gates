@@ -2,6 +2,7 @@ package com.huntersandgates.society.life;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.CivicRaidObservation;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.life.LifeState.Activity;
 import com.huntersandgates.society.life.LifeState.Career;
@@ -33,7 +34,10 @@ import net.solocraft.entity.HunterEntity;
 public final class LifeService {
     public record AcademyView(int country, String name, List<String> instructors, int students, int completedLessons,
                               long graduates, long advancedGraduates) {}
-    public record OutcomeCounters(long training, long raids, long wins) {}
+    public record OutcomeCounters(long training, long raids, long wins, CivicRaidObservation raid) {
+        /** Legacy counters can still establish training, but cannot authenticate a raid. */
+        public OutcomeCounters(long training, long raids, long wins) { this(training, raids, wins, null); }
+    }
     private LifeService() {}
 
     /** At most budget identities and one millisecond; unfinished work is saved by the native owner. */
@@ -99,6 +103,10 @@ public final class LifeService {
 
     private static void process(MinecraftServer server, HunterSocietySavedData data, LifeState state,
                                 SocietyHunterProfile profile, Person person, long cycle) {
+        if (person.dead()) {
+            HunterMortality.restore(data, profile);
+            return;
+        }
         boolean dead = profile.status == HunterLifeStatus.DEAD;
         boolean active = !dead && profile.status != HunterLifeStatus.RETIRED && !profile.retirementRequested;
         int country = residence(server, profile.hunterId);
@@ -263,17 +271,25 @@ public final class LifeService {
     public static void recordSharedActivity(HunterSocietySavedData data, List<UUID> participants,
                                             Activity activity, Map<UUID, OutcomeCounters> before) {
         if (data == null || participants == null || before == null || before.isEmpty()) return;
+        boolean raid = activity == Activity.RAID_SUCCESS || activity == Activity.RAID_FAILURE;
+        if (!raid && activity != Activity.TRAINING) return;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread()) return;
         if (!NpcGuildBootstrap.isComplete(server) || !data.isWorldAgeInitialized()) return;
+        if (raid && data != SocietyServices.nativeData(server)) return;
         var services = SocietyServices.state(server); if (services == null) return;
         LifeState state = services.life(); long changes = state.changes(); long cycle = Math.max(0, data.getSimulationCycle());
         List<SocietyHunterProfile> actual = new ArrayList<>();
         for (UUID id : participants.stream().distinct().limit(64).toList()) {
+            if (id == null) continue;
             SocietyHunterProfile p = data.getHunterProfile(id); OutcomeCounters previous = before.get(id);
-            if (p == null || previous == null) continue;
-            boolean changed = activity == Activity.TRAINING ? p.trainingSessions > previous.training() : p.raids > previous.raids();
-            if (changed && enroll(state, p, cycle) != null) {
+            if (p == null || previous == null || !id.equals(p.hunterId)) continue;
+            if (raid) {
+                if (previous.raid() == null || p.status == HunterLifeStatus.DEAD || HunterMortality.recorded(data, id)
+                        || !previous.raid().verifies(id, data.getSimulationCycle(), p.raids, p.wins, p.losses,
+                                activity == Activity.RAID_SUCCESS)) continue;
+            } else if (p.trainingSessions <= previous.training()) continue;
+            if (enroll(state, p, cycle) != null) {
                 actual.add(p);
                 if (activity == Activity.TRAINING) state.recordNativeTraining(id, cycle, p.trainingSessions);
             }
@@ -286,7 +302,7 @@ public final class LifeService {
                     activity == Activity.TRAINING ? "native_training" : "native_raid", sequence);
         }
         if (state.changes() != changes) data.setDirty();
-        if (activity == Activity.RAID_SUCCESS)
+        if (activity == Activity.RAID_SUCCESS && actual.size() >= 2)
             com.huntersandgates.history.NativeGuildPolitics.sharedSuccess(server,data,actual,before,cycle);
     }
     public static Map<UUID, OutcomeCounters> counters(HunterSocietySavedData data, Iterable<UUID> participants) {
@@ -294,19 +310,24 @@ public final class LifeService {
         if (data == null || participants == null) return result;
         for (UUID id : participants) {
             if (result.size() >= 64) break;
+            if (id == null || result.containsKey(id)) continue;
             SocietyHunterProfile p = data.getHunterProfile(id);
-            if (p != null) result.put(id, new OutcomeCounters(p.trainingSessions, p.raids, p.wins));
+            if (p == null || !id.equals(p.hunterId)) continue;
+            var observation = p.status == HunterLifeStatus.DEAD || HunterMortality.recorded(data, id) ? null
+                    : CivicRaidObservation.capture(id, data.getSimulationCycle(), p.raids, p.wins, p.losses);
+            result.put(id, new OutcomeCounters(p.trainingSessions, p.raids, p.wins, observation));
         }
         return result;
     }
 
     /** Preserve all native behavior when this optional extension is unbound or has unreadable data. */
     public static boolean permitsCombat(SocietyHunterProfile profile) {
+        if (profile == null || profile.status == HunterLifeStatus.DEAD) return false;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread()) return true;
         var services = SocietyServices.state(server); if (services == null) return true;
         Person person = services.life().person(profile.hunterId);
-        return person == null || person.career().combat() || person.career() == Career.NATIVE_STAFF;
+        return person == null || !person.dead() && (person.career().combat() || person.career() == Career.NATIVE_STAFF);
     }
     /** Native team strength/role rules still run; serious witnessed rivalries can decline a proposed party. */
     public static boolean partyCompatible(List<SocietyHunterProfile> team) {

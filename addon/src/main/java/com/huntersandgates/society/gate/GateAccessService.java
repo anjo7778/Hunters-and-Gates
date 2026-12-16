@@ -283,6 +283,11 @@ public final class GateAccessService {
         lines.add("Gate " + gate.getUUID() + " · world day " + cycle(server));
         lines.add("Owner: " + (owner.owned() ? owner.guild() == null ? "unverified" : owner.guild().name : "unclaimed")
                 + " · access policy: " + (rule == null ? "public" : rule.restriction().name().toLowerCase(java.util.Locale.ROOT)));
+        if(NativeGateClearance.enabled()) {
+            lines.add(GateClearance.requirements(NativeGateClearance.assessed(gate)));
+            lines.add("Site permissions are checked for each Hunter. They do not approve the raid.");
+            lines.add("Use /huntergates readiness for a private check. Use /huntergates solo apply to request and attempt solo entry.");
+        }
         var solo = authorize(player, gate, Mode.SOLO);
         var party = authorize(player, gate, Mode.PARTY);
         lines.add("Solo entry permission: " + (solo.allowed() ? "accepted; standard readiness still applies" : solo.reason()));
@@ -294,7 +299,7 @@ public final class GateAccessService {
                         + label(grant.mode()) + ", expires world day " + grant.expiresCycle() + "; current authority is rechecked on entry.");
         }
         var profile = SocietyServices.nativeData(server).getPlayerProfile(player.getUUID());
-        if (profile != null) lines.add("Recorded solo clears: " + profile.soloGateClears
+        if (profile != null && !NativeGateClearance.enabled()) lines.add("Recorded solo clears: " + profile.soloGateClears
                 + ". Your current rank, power and the paid solo option determine readiness.");
         lines.add("An entry permit does not grant guild membership, mining rights or free solo clearance.");
         return List.copyOf(lines);
@@ -315,6 +320,50 @@ public final class GateAccessService {
         var tag = player.getPersistentData();
         return tag.hasUUID("hs_active_gate") && gate.getUUID().equals(tag.getUUID("hs_active_gate"))
                 && tag.getBoolean("hs_active_gate_entered");
+    }
+
+    static int publicSite(Entity gate) {
+        var services=SocietyServices.state(gate.getServer());
+        var world=countries(gate.getServer());
+        if (services==null || world==null || owner(gate).owned()
+                || services.civic().gateRights().rule(key(gate))!=null) return -1;
+        return world.countryAt(gate.getX(),gate.getZ());
+    }
+
+    static String authority(Entity gate) {
+        var services=SocietyServices.state(gate.getServer());
+        if(services==null)return null;
+        var owner=owner(gate);
+        if(owner.owned() && owner.fingerprint()==null)return null;
+        return GateClearance.site(owner.fingerprint(),services.civic().gateRights().rule(key(gate)));
+    }
+
+    /** Also used for helpers: a leader's rights never authorize another applicant. */
+    static CivicState.Permit memberRights(Entity gate,UUID hunter,UUID guild,Mode mode) {
+        var server=gate.getServer();
+        var services=SocietyServices.state(server);
+        var countries=countries(server);
+        if(services==null || countries==null)return deny("Gate rights are unavailable.");
+        var civic=services.civic();
+        var site=key(gate);
+        var rights=civic.gateRights();
+        var rule=rights.rule(site);
+        var owner=owner(gate);
+        long now=cycle(server);
+        if(owner.owned() && (owner.fingerprint()==null ||
+                !owner.fingerprint().guildId().equals(guild)
+                && !rights.hasGuildGrant(site,hunter,mode,owner.fingerprint(),now)))
+            return deny("A Hunter needs the current owner's permission.");
+        int destination=countries.countryAt(gate.getX(),gate.getZ());
+        if(destination>=0) {
+            var license=activeRecognizedLicense(civic,countries,hunter,destination);
+            if(!license.allowed())return license;
+            var lawful=civic.authorize(hunter,destination,countries,false,now);
+            if(!lawful.allowed())return lawful;
+        }
+        if(rule!=null && (destination!=rule.country() || !rights.hasAuthorityGrant(site,hunter,mode,rule,now)))
+            return deny("A Hunter needs a valid permit for this restricted Gate.");
+        return CivicState.Permit.allow();
     }
 
     private static Owner owner(Entity gate) {

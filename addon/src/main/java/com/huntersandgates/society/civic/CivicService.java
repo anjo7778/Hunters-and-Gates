@@ -289,15 +289,16 @@ public final class CivicService {
         requireThread(server); var services = SocietyServices.state(server); var countries = countries(server);
         if (services == null || countries == null || operation == null || operation.id == null || operation.guildId == null || operation.cycle < 0) return;
         Integer country = countries.guildCountry(operation.guildId); if (country == null) return;
-        Topic topic;
-        if ("EMERGENCY".equals(operation.type) && "SUCCESS".equals(operation.outcome)) topic = Topic.RESCUE;
-        else if ("SUCCESS".equals(operation.outcome)) topic = Topic.RAID_SUCCESS;
-        else if ("FAILURE".equals(operation.outcome) || "FAILED".equals(operation.outcome)) topic = Topic.RAID_FAILURE;
-        else return;
-        // Use only bounded public outcome fields. Native notes may contain private/debug details and are not exported.
-        if (services.civic().publishOrganization(operation.id, topic, operation.guildId, safeName(operation.guildName), country,
-                operation.cycle, topic == Topic.RESCUE ? "Completed a recorded emergency response."
-                        : topic == Topic.RAID_SUCCESS ? "Reported a successful operation." : "Reported an unsuccessful operation.")) SocietyServices.changed(server);
+        // recordOperation calls this synchronously on return. Do not recreate older or uncommitted news.
+        var data = SocietyServices.nativeData(server);
+        var recent = data.recentOperations(operation.guildId, 20).stream()
+                .filter(row -> operation.id.equals(row.id))
+                .map(CivicService::publicOperation).toList();
+        if (publicOperation(operation).publish(services.civic(), country, recent)) SocietyServices.changed(server);
+    }
+    private static GuildOperationReport publicOperation(GuildOperationRecord operation) {
+        return new GuildOperationReport(operation.id, operation.guildId, operation.gateId, operation.gateRank,
+                operation.cycle, operation.type, operation.outcome, safeName(operation.guildName));
     }
     public static boolean recordAchievement(MinecraftServer server, UUID event, UUID hunter, int country, Topic topic, boolean disclosed) {
         requireThread(server); var services = SocietyServices.state(server); var countries = countries(server);
@@ -451,13 +452,18 @@ public final class CivicService {
                 .collect(java.util.stream.Collectors.groupingBy(LeaderboardEntry::category,java.util.LinkedHashMap::new,java.util.stream.Collectors.toList()))
                 .values().stream().flatMap(values -> values.stream().limit(limit)).toList();
     }
-    public static void nativeRaidRecorded(MinecraftServer server,HunterSocietySavedData data,java.util.Map<UUID,Long> before,boolean success) {
+    public static void nativeRaidRecorded(MinecraftServer server,HunterSocietySavedData data,java.util.Map<UUID,?> before,boolean success) {
         requireThread(server);if(data!=SocietyServices.nativeData(server))return;
         var regions=countries(server);if(regions==null)return;
         for(var entry:before.entrySet()) {
+            // Older observers supplied only a raid count. It cannot prove the result or its date.
+            if (!(entry.getValue() instanceof CivicRaidObservation observation)) continue;
             var profile=data.getHunterProfile(entry.getKey());var citizen=regions.citizen(entry.getKey());
-            if(profile==null || citizen==null || profile.raids<=entry.getValue())continue;
-            recordAchievement(server,CivicState.derived(profile.hunterId,"native_raid",profile.raids),profile.hunterId,citizen.residence(),
+            if (profile == null || citizen == null || !entry.getKey().equals(profile.hunterId)) continue;
+            UUID event = observation.verifiedEvent(profile.hunterId, data.getSimulationCycle(),
+                    profile.raids, profile.wins, profile.losses, success);
+            if (event == null) continue;
+            recordAchievement(server,event,profile.hunterId,citizen.residence(),
                     success?Topic.RAID_SUCCESS:Topic.RAID_FAILURE,true);
         }
     }

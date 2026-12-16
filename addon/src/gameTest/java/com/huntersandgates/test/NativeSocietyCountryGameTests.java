@@ -6,6 +6,19 @@ import com.huntersandgates.country.CountrySavedData;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.society.NativeCountryOperationCarrier;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicService;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.raid.EmergencyResponderPolicy.Reservation;
+import com.huntersandgates.society.raid.NativeEmergencyTactics;
+import com.huntersandgates.transport.service.TransportState.Actor;
+import com.huntersandgates.transport.service.TransportState.ActorKind;
+import com.huntersandgates.transport.service.TransportState.Mode;
+import com.huntersandgates.transport.service.TransportState.Purpose;
+import com.huntersandgates.transport.service.TransportState.Route;
+import com.huntersandgates.transport.service.TransportState.ServiceStatus;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
@@ -26,6 +39,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -104,6 +118,241 @@ public final class NativeSocietyCountryGameTests {
                             && fixture.state.aidReceived(0) == received + 2,
                     "Once permission changes, the original native chooser again selects the strongest available numeric team");
             assertAttribution(helper, strongResponse, 0, 1);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void activeEmergencyTripDefersStrongerGuildAndSettlesOneBackup(GameTestHelper helper) throws Exception {
+        try (var f = new Fixture(helper)) {
+            var carrier = (SocietyServicesCarrier)(Object)f.society;
+            var prior = carrier.hg$getServices();
+            var quarantine = carrier.hg$getQuarantinedServices();
+            var services = new SocietyServicesState();
+            carrier.hg$setQuarantinedServices(null);
+            carrier.hg$setServices(services);
+            try {
+                f.configureAid(true);
+                f.state.diplomacy(0, 1, CountryModel.Relation.COOPERATIVE);
+                f.state.diplomacy(0, 2, CountryModel.Relation.COOPERATIVE);
+                var incident = f.incident(f.weaker.guild.id);
+                var actor = new Actor(ActorKind.HUNTER, f.strong.members.getFirst().hunterId);
+                var ticket = UUID.randomUUID();
+                var route = new Route("aid/local", "station/hall", "station/hospital", Mode.BUS, 0,
+                        128, 0, 10, 1, ServiceStatus.READY, "verified", List.of());
+                services.transport().register(route);
+                services.transport().book(ticket, actor, Purpose.EMERGENCY, List.of(route), f.cycle, "");
+                services.transport().advanceOffscreen(ticket, f.cycle + 4);
+                var strongBefore = f.strong.members.stream().map(SocietyHunterProfile::save).toList();
+                long received = f.state.aidReceived(0);
+                helper.assertTrue(!services.autonomousTactics() && !services.transport().trip(ticket).terminal(),
+                        "An earlier assignment stays exclusive with tactical preference disabled");
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server, f.cycle, false);
+                var response = f.response(incident);
+                helper.assertTrue(response.guildId.equals(f.weaker.guild.id) && "SUCCESS".equals(response.outcome)
+                                && f.strong.profile.emergencyOperations == 0 && f.weaker.profile.emergencyOperations == 1
+                                && f.state.aidReceived(0) == received + 1,
+                        "The actual emergency resolver selected and credited only the available backup");
+
+                var access = helper.getLevel().registryAccess();
+                var loader = HunterSocietySavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class);
+                loader.setAccessible(true);
+                var saved = (HunterSocietySavedData)loader.invoke(null, f.society.save(new CompoundTag(), access), access);
+                var restored = ((SocietyServicesCarrier)(Object)saved).hg$getServices();
+                carrier.hg$setServices(restored);
+                var record = GuildOperationRecord.load(response.save());
+                String civicBefore = restored.civic().toJson();
+                CivicService.operationRecorded(f.server, record);
+                NativeSocietyCountryBridge.responseRecorded(f.server, record);
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server, f.cycle, false);
+                helper.assertTrue(f.responses(incident).size() == 1 && f.state.aidReceived(0) == received + 1
+                                && civicBefore.equals(restored.civic().toJson())
+                                && restored.civic().news().stream().filter(n -> record.id.equals(n.id())
+                                    && f.weaker.guild.id.equals(n.subject()) && n.topic() == CivicState.Topic.RESCUE).count() == 1
+                                && f.weaker.profile.emergencyOperations == 1 && f.strong.profile.emergencyOperations == 0
+                                && strongBefore.equals(f.strong.members.stream().map(SocietyHunterProfile::save).toList())
+                                && !restored.transport().canBook(actor, List.of(route), f.cycle + 4),
+                        "Replay preserves one recorded response and leaves the original crew and ticket untouched");
+            } finally {
+                carrier.hg$setServices(prior);
+                carrier.hg$setQuarantinedServices(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void rescueBooksOnlyFreeTeamInsideSameGuild(GameTestHelper helper) {
+        resolveMixedRescue(helper, false);
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void rescueDoesNotBorrowAnyMemberWhenBothTeamsTravelling(GameTestHelper helper) {
+        resolveMixedRescue(helper, true);
+    }
+
+    private static void resolveMixedRescue(GameTestHelper helper, boolean holdBoth) {
+        String flag="huntersgates.alpha3.raidClearance";
+        String old=System.getProperty(flag);
+        try (var f=new Fixture(helper)) {
+            var carrier=(SocietyServicesCarrier)(Object)f.society;
+            var prior=carrier.hg$getServices();
+            var quarantine=carrier.hg$getQuarantinedServices();
+            var services=new SocietyServicesState();
+            try {
+                carrier.hg$setQuarantinedServices(null);
+                carrier.hg$setServices(services);
+                f.configureAid(true);
+                f.state.diplomacy(0,1,CountryModel.Relation.COOPERATIVE);
+                var guild=f.strong.guild;
+                var backup=f.weaker.guild.teams.removeFirst();
+                guild.teams.add(backup);
+                guild.hunters.addAll(f.weaker.guild.hunters);
+                f.weaker.guild.hunters.clear();
+                for (var row:guild.hunters) {
+                    var p=f.society.getHunterProfile(row.id);
+                    p.slrGuildId=guild.id;
+                    p.operationalState=HunterOperationalState.IDLE;
+                    services.life().enroll(row.id,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,
+                            "Serve",false,22,false,f.cycle,0,0);
+                    services.civic().observe(row.id,false,p.name,1,p.rank,CivicState.LicenseStatus.ACTIVE,f.cycle);
+                }
+                var route=new Route("aid/local","station/hall","station/hospital",Mode.BUS,0,
+                        128,0,10,1,ServiceStatus.READY,"verified",List.of());
+                services.transport().register(route);
+                var tickets=new ArrayList<UUID>();
+                var held=new ArrayList<SocietyHunterProfile>(f.strong.members);
+                if (holdBoth) held.addAll(f.weaker.members);
+                for (var p:holdBoth ? List.of(f.strong.members.getFirst(),f.weaker.members.getFirst())
+                                    : List.of(f.strong.members.getFirst())) {
+                    var actor=new Actor(ActorKind.HUNTER,p.hunterId);
+                    var ticket=UUID.randomUUID();
+                    services.transport().book(ticket,actor,Purpose.EMERGENCY,List.of(route),f.cycle,"");
+                    services.transport().advanceOffscreen(ticket,f.cycle+4);
+                    helper.assertTrue(!services.transport().trip(ticket).terminal(),"Unfinished departure before rescue");
+                    tickets.add(ticket);
+                }
+                var before=held.stream().map(SocietyHunterProfile::save).toList();
+                var incident=f.incident(guild.id);
+                long aid=f.state.aidReceived(0);
+                System.setProperty(flag,"true");
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server,f.cycle,false);
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server,f.cycle,false);
+                helper.assertTrue(before.equals(held.stream().map(SocietyHunterProfile::save).toList())
+                        && tickets.stream().allMatch(t -> !services.transport().trip(t).terminal())
+                        && f.weaker.profile.emergencyOperations==0 && guild.deployments.isEmpty(),
+                        "Held squads, reservations and the former guild remained untouched");
+                if (holdBoth) {
+                    helper.assertTrue("EMERGENCY_UNANSWERED".equals(incident.note) && f.responses(incident).isEmpty()
+                            && f.strong.profile.emergencyOperations==0 && f.state.aidReceived(0)==aid,
+                            "No responder means no booking, result or reward on replay");
+                } else {
+                    var result=f.response(incident);
+                    helper.assertTrue(guild.id.equals(result.guildId) && backup.id.equals(result.teamId)
+                            && "SUCCESS".equals(result.outcome) && f.strong.profile.emergencyOperations==1
+                            && f.state.aidReceived(0)==aid+1,
+                            "A disjoint team in the same guild answered and was credited exactly once");
+                    assertAttribution(helper,result,0,1);
+                }
+            } finally {
+                if (old==null) System.clearProperty(flag); else System.setProperty(flag,old);
+                carrier.hg$setServices(prior);
+                carrier.hg$setQuarantinedServices(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void exactEmergencyProposalRechecksTheSelectedSquadBeforeBooking(GameTestHelper helper) {
+        try (var f = new Fixture(helper)) {
+            var carrier = (SocietyServicesCarrier)(Object)f.society;
+            var prior = carrier.hg$getServices();
+            var quarantine = carrier.hg$getQuarantinedServices();
+            var services = new SocietyServicesState();
+            carrier.hg$setQuarantinedServices(null);
+            carrier.hg$setServices(services);
+            try {
+                // Only the disposable fixture shares these six members under a single guild.
+                var guild = f.strong.guild;
+                var first = guild.teams.getFirst().memberIds;
+                var secondTeam = f.weaker.guild.teams.removeFirst();
+                guild.teams.add(secondTeam);
+                guild.hunters.addAll(f.weaker.guild.hunters);
+                f.weaker.guild.hunters.clear();
+                var alternate = secondTeam.memberIds;
+                var selected = List.copyOf(first);
+                var backup = List.copyOf(alternate);
+                var reservations = new LinkedHashMap<UUID, Reservation>();
+                for (var row : guild.hunters) {
+                    var p = f.society.getHunterProfile(row.id);
+                    p.slrGuildId = guild.id;
+                    p.operationalState = HunterOperationalState.IDLE;
+                    services.life().enroll(row.id, LifeState.Career.HUNTER, LifeState.Specialty.FRONTLINE,
+                            "Serve", false, 22, false, f.cycle, 0, 0);
+                    services.civic().observe(row.id, false, p.name, 1, p.rank, CivicState.LicenseStatus.ACTIVE, f.cycle);
+                    reservations.put(row.id, Reservation.FREE);
+                }
+                helper.assertTrue(NativeEmergencyTactics.currentSquad(f.society, guild, first, selected, reservations::get),
+                        "The exact original proposal is initially available");
+                var lost = f.society.getHunterProfile(selected.getLast());
+                reservations.put(lost.hunterId, Reservation.HELD);
+                helper.assertTrue(!NativeEmergencyTactics.currentSquad(f.society, guild, first, selected, reservations::get)
+                                && NativeEmergencyTactics.currentSquad(f.society, guild, alternate, backup, reservations::get),
+                        "A new assignment blocks only the proposed members at the final check");
+                reservations.remove(lost.hunterId);
+                helper.assertTrue(!NativeEmergencyTactics.currentSquad(f.society, guild, first, selected, reservations::get),
+                        "Missing reservation evidence cannot release an assignment");
+                reservations.put(lost.hunterId, Reservation.FREE);
+                services.life().observe(lost.hunterId, f.cycle, 0, 0, false, true, 1, LifeState.Routine.DECEASED);
+                helper.assertTrue(!NativeEmergencyTactics.currentSquad(f.society, guild, first, selected, reservations::get)
+                                && NativeEmergencyTactics.currentSquad(f.society, guild, alternate, backup, reservations::get)
+                                && !NativeEmergencyTactics.currentSquad(f.society, guild, alternate, selected, reservations::get)
+                                && services.life().person(lost.hunterId).dead() && guild.deployments.isEmpty()
+                                && services.civic().news().isEmpty() && f.strong.profile.emergencyOperations == 0,
+                        "A saved death vetoes the old team without booking or awarding the alternate");
+            } finally {
+                carrier.hg$setServices(prior);
+                carrier.hg$setQuarantinedServices(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void recordedDeathAndInjuredBackupLeaveOneEmergencyUnanswered(GameTestHelper helper) {
+        try (var f = new Fixture(helper)) {
+            var carrier = (SocietyServicesCarrier)(Object)f.society;
+            var prior = carrier.hg$getServices();
+            var quarantine = carrier.hg$getQuarantinedServices();
+            var services = new SocietyServicesState();
+            carrier.hg$setQuarantinedServices(null);
+            carrier.hg$setServices(services);
+            try {
+                f.configureAid(true);
+                f.state.diplomacy(0, 1, CountryModel.Relation.COOPERATIVE);
+                f.state.diplomacy(0, 2, CountryModel.Relation.COOPERATIVE);
+                var incident = f.incident(f.strong.guild.id);
+                var lost = f.strong.members.getFirst();
+                // Simulate the saved death reaching the biography before the active roster projection.
+                services.life().enroll(lost.hunterId, LifeState.Career.HUNTER, LifeState.Specialty.FRONTLINE,
+                        "Serve", false, 22, false, f.cycle, 0, 0);
+                helper.assertTrue(services.life().observe(lost.hunterId, f.cycle, 0, 0, false, true,
+                                1, LifeState.Routine.DECEASED) && lost.status == HunterLifeStatus.ACTIVE,
+                        "The saved death must override the stale active responder");
+                f.weaker.members.getFirst().injuryDaysRemaining = 1;
+                long received = f.state.aidReceived(0);
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server, f.cycle, false);
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server, f.cycle, false);
+                helper.assertTrue("EMERGENCY_UNANSWERED".equals(incident.note) && f.responses(incident).isEmpty()
+                                && f.state.aidReceived(0) == received && services.life().person(lost.hunterId).dead()
+                                && f.strong.profile.emergencyOperations == 0 && f.weaker.profile.emergencyOperations == 0
+                                && services.civic().news().stream().noneMatch(n -> n.topic() == CivicState.Topic.RESCUE),
+                        "Neither guild can supply a complete squad or receive credit on replay");
+            } finally {
+                carrier.hg$setServices(prior);
+                carrier.hg$setQuarantinedServices(quarantine);
+            }
         }
         helper.succeed();
     }

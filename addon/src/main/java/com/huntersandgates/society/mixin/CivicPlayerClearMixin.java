@@ -31,6 +31,7 @@ public abstract class CivicPlayerClearMixin {
             UUID gate=credit==null?null:credit.gate();
             CivicService.nativePlayerClearRecorded(player,gate,before,after);
             if(credit!=null && before>=0 && after-before==1){
+                com.huntersandgates.society.gate.NativeGateClearance.completed(player,credit,rank,solo);
                 boolean red=credit.red();
                 com.huntersandgates.families.sans.ranged.JudgmentDevelopment.cleared(player,gate,rank,red);
                 com.huntersandgates.monarch.NaturalMonarchProgress.cleared(player,gate,rank,red);

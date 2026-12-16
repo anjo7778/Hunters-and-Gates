@@ -7,8 +7,10 @@ import com.huntersandgates.country.CountryState;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicRaidObservation;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.gate.NativeGateClearance;
 import com.huntersandgates.society.civic.GateRightsState;
 import com.huntersandgates.society.civic.GateRightsState.Authority;
 import com.huntersandgates.society.civic.GateRightsState.GateKey;
@@ -17,11 +19,18 @@ import com.huntersandgates.society.civic.GateRightsState.Ownership;
 import com.huntersandgates.society.civic.GateRightsState.Restriction;
 import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.society.gate.GateAssessmentService;
+import com.huntersandgates.society.life.HunterMortality;
+import com.huntersandgates.society.life.LifeService;
+import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
+import com.huntersandgates.society.raid.NativeTacticalReadiness;
 import com.huntersandgates.phone.DeviceSociety;
 import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
 import com.nexshey.huntersociety.data.GateMiningOperation;
+import com.nexshey.huntersociety.data.GuildMemberGrade;
 import com.nexshey.huntersociety.data.GuildStrategy;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.PlayerGuildRole;
 import com.nexshey.huntersociety.data.SocietyGuildProfile;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -30,6 +39,9 @@ import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
 import com.nexshey.huntersociety.gate.GateRaidPartyManager;
 import com.nexshey.huntersociety.gameplay.HunterSocietyGameRules;
+import com.nexshey.huntersociety.hunter.HunterLifeSimulation;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -37,6 +49,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -61,6 +75,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.guild.GuildData;
 import net.solocraft.guild.GuildGateHelper;
+import net.solocraft.guild.GuildHunter;
 import net.solocraft.guild.GuildSavedData;
 import net.solocraft.init.SololevelingModEntities;
 import net.solocraft.network.SololevelingModVariables;
@@ -807,6 +822,77 @@ public final class NativeSocietyGateRightsGameTests {
         });
     }
 
+    /** Direct boundary control can run alongside legacy behavior. The enabled profile must also exercise native actions. */
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void alphaThreeNoPermitFromPowerOrGold(GameTestHelper helper) {
+        withReadyFixture(helper,f->{
+            var hunter=f.player(true).player;
+            f.online(hunter);
+            var gate=f.gate();
+            var profile=f.data.getPlayerProfile(hunter.getUUID());
+            helper.assertTrue(profile!=null && profile.soloGateClears==0 && profile.partyGateClears==0,
+                    "Fresh career with no raid evidence");
+            long balance=PlayerGuildFunds.balance(hunter);
+            var snapshot=GateEntryManager.buildSnapshot(hunter,gate,"");
+            helper.assertTrue(snapshot.getBoolean("valid") && snapshot.getBoolean("soloAllowed") && balance>0,
+                    "The native balance and power control must be positive before testing denial");
+            var cases=f.state.investigations();
+            var denied=com.huntersandgates.society.gate.NativeGateClearance.start(hunter,gate,null,List.of(),"SOLO",1);
+            helper.assertTrue(!denied.allowed() && !denied.reason().isBlank(),
+                    "A fresh qualified profile must receive an explanation, never an implicit permit");
+            if(com.huntersandgates.society.gate.NativeGateClearance.enabled()){
+                GateEntryManager.handleAction(hunter,gate.getStringUUID(),"solo");
+                f.assertNoEntry(hunter,gate,balance,"Native solo cannot silently grant clearance");
+                GateEntryManager.handleAction(hunter,gate.getStringUUID(),"solo_permit");
+                f.assertNoEntry(hunter,gate,balance,"Gold cannot replace demonstrated ability");
+                helper.assertTrue(com.huntersandgates.society.gate.NativeGateClearance.apply(hunter,gate)==0,
+                        "An explicit application is rejected without demonstration");
+            }
+            f.assertNoEntry(hunter,gate,balance,"Refused applications cannot allocate a session or charge");
+            helper.assertTrue(cases.equals(f.state.investigations()) && profile.soloGateClears==0 && profile.partyGateClears==0,
+                    "A refused application creates neither criminal evidence nor career credit");
+            if(NativeGateClearance.enabled())checkDeliberateCrossing(f,hunter,gate,balance);
+        });
+    }
+
+    /** Isolated pending/commit/settlement probe, only on the explicit Alpha 3 policy profile.
+     * Uses the existing controlled portal fixture and native confirmation helper. No dungeon or combat claim. */
+    private static void checkDeliberateCrossing(Fixture f,ServerPlayer hunter,Entity gate,long balance) throws Exception {
+        var helper=f.helper;
+        var profile=f.data.getPlayerProfile(hunter.getUUID());
+        int standing=profile.publicReputation;
+        long lost=profile.reputationLost;
+        var cases=f.state.investigations();
+        if(f.state.crimeIntensity()==0)f.state.configure(f.state.revision(),1,f.state.law(0));
+        helper.assertTrue(NativeGateClearance.trespass(hunter,gate,null)==1,
+                "Explicit warning available for an otherwise ready, unowned public Gate");
+        helper.assertTrue(NativeGateClearance.trespass(hunter,gate,UUID.randomUUID())==0,
+                "A different Gate cannot use the warning's confirmation");
+        f.assertNoEntry(hunter,gate,balance,"No entry from reading consequences or naming the wrong Gate");
+        helper.assertTrue(NativeGateClearance.trespass(hunter,gate,gate.getUUID())==1
+                && NativeGateClearance.unapproved(hunter) && !GateEntryManager.isOccupied(gate)
+                && cases.equals(f.state.investigations()) && profile.publicReputation==standing,
+                "A deliberate request is pending only, without a violation or reputation change");
+        confirm(hunter,gate,f.guilds,helper.getLevel().getGameTime());
+        helper.assertTrue(GateEntryManager.isOccupied(gate) && f.state.investigations().size()==cases.size()+1
+                && f.state.investigations().stream().anyMatch(c->c.subject().equals(hunter.getUUID())
+                && c.offense()==CivicState.Offense.ILLEGAL_GATE_ENTRY && c.evidence().size()==1
+                && c.evidence().getFirst().witness().equals(gate.getUUID()))
+                && profile.publicReputation==standing-1 && profile.reputationLost==lost+1,
+                "Actual confirmation must open one verified case and apply exactly one native standing loss");
+        helper.assertTrue(GateAccessService.authorize(hunter,gate,Mode.SOLO).allowed(),
+                "An investigation cannot strand the player");
+        confirm(hunter,gate,f.guilds,helper.getLevel().getGameTime());
+        GuildGateHelper.markGateCleared(helper.getLevel(),gate.getStringUUID());
+        finish(hunter,f.guilds);
+        finish(hunter,f.guilds);
+        helper.assertTrue(!NativeGateClearance.unapproved(hunter) && !hunter.getPersistentData().hasUUID("hs_active_gate")
+                && profile.publicReputation==standing-1 && profile.reputationLost==lost+1
+                && f.state.investigations().size()==cases.size()+1
+                && profile.soloGateClears==0 && profile.partyGateClears==0 && PlayerGuildFunds.balance(hunter)==balance,
+                "Exit closes the original session without awarding an official clear or repeating the penalty");
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void publicUnclaimedGatePreservesNaturalFreeIndependentSolo(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
@@ -1162,6 +1248,424 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(!GateAccessService.authorize(visitor.player, gate, Mode.SOLO).allowed()
                             && !GateAccessService.requestAssociationPermit(visitor.player, gate, Mode.SOLO).ok(),
                     "Changing the civic mandate invalidates old Association permission and cannot be self-upgraded to government access");
+        });
+    }
+
+    /** Controlled native dispatch and cancellation probe. Calls the real matcher and advances at its
+     * recorded deadlines. This is not elapsed travel, a raid clear, or either seven-day recovery test. */
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void dueIndependentETrioReservesRechecksAndReleases(GameTestHelper helper) {
+        withReadyFixture(helper,f -> {
+            var gate=f.gate();
+            var type=IndependentHunterWorldRuntime.class;
+            var select=type.getDeclaredMethod("selectTeam",List.class,Set.class,int.class,Random.class);
+            var match=type.getDeclaredMethod("matchSeekersToGates",MinecraftServer.class,ServerLevel.class,
+                    GuildSavedData.class,HunterSocietySavedData.class,long.class,Random.class);
+            var advance=type.getDeclaredMethod("advanceGroups",match.getParameterTypes());
+            var eligible=type.getDeclaredMethod("eligibleLoadedGates",ServerLevel.class,GuildSavedData.class);
+            for(var method:List.of(select,match,advance,eligible))method.setAccessible(true);
+            var level=f.server.overworld();
+            long now=level.getGameTime();
+            String pending="huntersgates:independent_application_v1";
+            String flag="huntersgates.alpha3.raidClearance";
+            var roster=new ArrayList<SocietyHunterProfile>();
+            String prior=System.getProperty(flag);
+            try {
+                System.setProperty(flag,"true");
+                // Do not process anyone else's journey or use a different loaded Gate.
+                helper.assertTrue(now>0 && DungeonExpansionCompatibility.gateRank(gate)==1
+                        && HunterProgressionRules.gateTeamPower(1)==1100
+                        && List.of(gate).equals(eligible.invoke(null,level,f.guilds))
+                        && f.data.allHunterProfiles().stream().noneMatch(p->p.independentActivityGroupId!=null
+                        || p.operationalState==HunterOperationalState.SEEKING_CONTRACT),
+                        "Isolated capital needs one unclaimed E Gate and no competing independent activities");
+                for(int i=0;i<3;i++) {
+                    var rank=i==0?"C":"D";
+                    var p=new SocietyHunterProfile(UUID.randomUUID(),null,"E trip "+i,rank,
+                            List.of("Fighter","Healer","Assassin").get(i));
+                    p.markIndependent();
+                    p.level=1;
+                    p.potential=50;
+                    p.awakeningPower=List.of(602,289,259).get(i);
+                    p.powerCeiling=List.of(693,346,301).get(i);
+                    p.power=p.awakeningPower;
+                    p.combatFatigue=0;
+                    f.data.putHunterProfile(p);
+                    roster.add(p);
+                    var resident=f.countries.enroll(p.hunterId,false,"",gate.getX(),gate.getZ(),true,null,f.cycle());
+                    f.state.observe(p.hunterId,false,p.name,resident.residence(),rank,CivicState.LicenseStatus.ACTIVE,f.cycle());
+                    LifeService.enroll(SocietyServices.state(f.server).life(),p,f.cycle());
+                    helper.assertTrue(p.isAvailable() && f.state.authorize(p.hunterId,0,f.countries,false,f.cycle()).allowed(),
+                            "Current local Association license");
+                }
+                var tag=gate.getPersistentData();
+                UUID cancelled=null;
+                for(int attempt=0;attempt<2;attempt++) {
+                    for(var p:roster) {
+                        p.operationalState=HunterOperationalState.SEEKING_CONTRACT;
+                        p.independentActivityStartedTick=Math.max(0,now-200);
+                        p.independentActivityDueTick=now;
+                    }
+                    var third=roster.getLast();
+                    var pair=(List<?>)select.invoke(null,new ArrayList<>(roster),Set.of(),1,new Random(10));
+                    helper.assertTrue(pair.equals(roster.subList(0,2)) && roster.getFirst().power+roster.get(1).power==891,
+                            "Native E early stop keeps C Fighter and D Healer");
+                    third.independentActivityDueTick=now+1;
+                    match.invoke(null,f.server,level,f.guilds,f.data,now,new Random(10));
+                    helper.assertTrue(!tag.contains(pending) && roster.stream().allMatch(p->p.independentActivityGroupId==null
+                            && p.independentActivityGateId==null && p.operationalState==HunterOperationalState.SEEKING_CONTRACT),
+                            "Two due applicants cannot reserve the Gate or borrow a future third");
+                    third.independentActivityDueTick=now;
+                    match.invoke(null,f.server,level,f.guilds,f.data,now,new Random(10));
+                    UUID group=third.independentActivityGroupId;
+                    helper.assertTrue(group!=null && !group.equals(cancelled) && tag.getString(pending).startsWith(group+"/")
+                            && roster.stream().allMatch(p->p.operationalState==HunterOperationalState.TRAVELING_TO_GATE
+                            && group.equals(p.independentActivityGroupId) && gate.getUUID().equals(p.independentActivityGateId)
+                            && p.independentActivityGateRank==1 && !p.isAvailable() && p.independentActivityDueTick>now),
+                            "Actual native departure reserves exactly the three consenting Hunters");
+                    long travel=roster.stream().mapToLong(p->p.independentActivityDueTick).max().orElseThrow();
+                    advance.invoke(null,f.server,level,f.guilds,f.data,travel,new Random(10));
+                    helper.assertTrue(roster.stream().allMatch(p->p.operationalState==HunterOperationalState.RAID_PREP
+                            && p.independentActivityDueTick>travel) && !tag.getBoolean("hs_live_independent_raid"),
+                            "Arrival still requires the original native preparation interval");
+                    long ready=roster.stream().mapToLong(p->p.independentActivityDueTick).max().orElseThrow();
+                    if(attempt==0) {
+                        cancelled=group;
+                        third.retirementRequested=true;
+                        advance.invoke(null,f.server,level,f.guilds,f.data,ready,new Random(10));
+                        helper.assertTrue(!tag.contains(pending) && !tag.getBoolean("hs_live_independent_raid")
+                                && roster.stream().allMatch(p->!p.hasIndependentWorldActivity() && p.isAvailable()
+                                && p.independentActivityGroupId==null && p.independentActivityGateId==null && p.raids==0),
+                                "An invalidated member releases all reservations before occupation");
+                        third.retirementRequested=false;
+                    } else {
+                        advance.invoke(null,f.server,level,f.guilds,f.data,ready-1,new Random(10));
+                        helper.assertTrue(tag.contains(pending) && !tag.getBoolean("hs_live_independent_raid"),
+                                "No occupation before the last deadline");
+                        advance.invoke(null,f.server,level,f.guilds,f.data,ready,new Random(10));
+                        helper.assertTrue(!tag.contains(pending) && tag.getBoolean("hs_live_independent_raid")
+                                && group.equals(tag.getUUID("hs_live_independent_group"))
+                                && roster.stream().allMatch(p->group.equals(p.independentActivityGroupId)
+                                && p.operationalState==HunterOperationalState.RAIDING),
+                                "Only the new matching group occupies this E Gate");
+                    }
+                }
+            } finally {
+                if(prior==null)System.clearProperty(flag);else System.setProperty(flag,prior);
+                for(var p:roster) {
+                    com.nexshey.huntersociety.presence.HunterPresenceManager.clearProfile(f.server,p);
+                    f.data.allHunterProfiles().remove(p);
+                }
+            }
+        });
+    }
+
+    /** D is the first unsupported independent party. Probe the real chooser and the pre-trip denial.
+     * The portal supplies the existing fixture location only. This does not claim a D raid was run. */
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void fiveLicensedDApplicantsCannotReserveAThreePlaceRoute(GameTestHelper helper) {
+        withReadyFixture(helper,f -> {
+            var site=f.gate();
+            var roster=new ArrayList<SocietyHunterProfile>();
+            var select=IndependentHunterWorldRuntime.class.getDeclaredMethod("selectTeam",
+                    List.class,Set.class,int.class,Random.class);
+            var maximum=IndependentHunterWorldRuntime.class.getDeclaredMethod("maximumTeamSize",int.class);
+            maximum.setAccessible(true);
+            select.setAccessible(true);
+            int rank=2;
+            int cap=(int)maximum.invoke(null,rank);
+            long required=HunterProgressionRules.gateTeamPower(rank);
+            helper.assertTrue(cap==3 && required>0,"The native D route must be requalified before expansion");
+            try {
+                for(int i=0;i<5;i++) {
+                    var p=new SocietyHunterProfile(UUID.randomUUID(),null,"D applicant "+i,"D","Fighter");
+                    p.markIndependent();
+                    p.level=1;
+                    p.potential=50;
+                    p.awakeningPower=Math.toIntExact(required);
+                    p.powerCeiling=p.awakeningPower;
+                    p.power=p.awakeningPower;
+                    p.combatFatigue=0;
+                    f.data.putHunterProfile(p);
+                    roster.add(p);
+                    var citizen=f.countries.enroll(p.hunterId,false,"",site.getX(),site.getZ(),true,null,f.cycle());
+                    f.state.observe(p.hunterId,false,p.name,citizen.residence(),"D",CivicState.LicenseStatus.ACTIVE,f.cycle());
+                    LifeService.enroll(SocietyServices.state(f.server).life(),p,f.cycle());
+                    helper.assertTrue(p.isAvailable() && f.state.authorize(p.hunterId,0,f.countries,false,f.cycle()).allowed(),
+                            "Each applicant needs a current license and availability");
+                }
+                var report=com.huntersandgates.society.raid.NativeRaidRecruitment.inspectIndependent(rank,roster,Set.of());
+                helper.assertTrue(report.rosterMet(),"The full five-person proposal meets the D legal minimum");
+                var assigned=new java.util.HashSet<UUID>();
+                var chosen=((List<?>)select.invoke(null,new ArrayList<>(roster),assigned,rank,new Random(1)))
+                        .stream().map(SocietyHunterProfile.class::cast).toList();
+                helper.assertTrue(chosen.size()>=2 && chosen.size()<=cap && roster.containsAll(chosen)
+                                && chosen.stream().map(p->p.hunterId).distinct().count()==chosen.size()
+                                && chosen.stream().mapToLong(p->p.power).sum()>=required,
+                        "Real selector must return a powered but undersized native group");
+                var others=roster.stream().filter(p->!chosen.contains(p)).toList();
+                var result=com.huntersandgates.society.raid.NativeRaidRecruitment.propose(rank,5,null,
+                        chosen,others,assigned,p->{throw new AssertionError("Unsupported route attempted admission");},
+                        p->{throw new AssertionError("Unsupported route attempted encounter");});
+                helper.assertTrue(result.status()==com.huntersandgates.society.raid.RaidRecruitment.Status.UNSUPPORTED_CAPACITY
+                                && result.invitations().isEmpty() && assigned.isEmpty()
+                                && roster.stream().allMatch(p->p.independentActivityGroupId==null
+                                && p.independentActivityGateId==null && p.raids==0 && p.isAvailable()),
+                        "A powerful prefix cannot reserve the D route or spend a raid");
+            } finally {
+                for(var p:roster) f.data.allHunterProfiles().remove(p);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    @SuppressWarnings("unchecked")
+    public static void localIndependentPartyRejectsStaleMembersAndReplayedClear(GameTestHelper helper) {
+        withReadyFixture(helper, f -> {
+            var gate = f.gate();
+            String runtime = IndependentHunterWorldRuntime.class.getName();
+            int rank = DungeonExpansionCompatibility.gateRank(gate);
+            helper.assertTrue(rank >= 1 && rank <= 9 && npcSelector(runtime, "canClaimForIndependentRaid", gate, f.guilds),
+                    "A public, deployable local Gate is a native independent candidate");
+            var select = IndependentHunterWorldRuntime.class.getDeclaredMethod("selectTeam",
+                    List.class, Set.class, int.class, Random.class);
+            select.setAccessible(true);
+            var roster = new ArrayList<SocietyHunterProfile>();
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            var key = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(Map.Entry::getKey).findFirst().orElseThrow();
+            var registries = helper.getLevel().registryAccess();
+            long required = HunterProgressionRules.gateTeamPower(rank);
+            String partyRank = List.of("E","D","C","B","A","S").stream()
+                    .filter(value -> HunterProgressionRules.rankScore(value) == rank).findFirst().orElseThrow();
+            try {
+                for (int i = 0; i < 2; i++) {
+                    var p = new SocietyHunterProfile(UUID.randomUUID(), null, "Local " + i, partyRank, "Fighter");
+                    p.markIndependent();
+                    p.level = 1;
+                    p.potential = 50;
+                    p.awakeningPower = Math.toIntExact(required / 2 + 1);
+                    p.powerCeiling = p.awakeningPower;
+                    p.combatFatigue = 0;
+                    p.marketGold = 100;
+                    // The fixture needs both members to reach the native threshold.
+                    p.power = Math.toIntExact(required / 2 + 1);
+                    f.data.putHunterProfile(p);
+                    roster.add(p);
+                    var citizen = f.countries.enroll(p.hunterId, false, "", gate.getX(), gate.getZ(), true, null, f.cycle());
+                    f.state.observe(p.hunterId, false, p.name, citizen.residence(), partyRank, CivicState.LicenseStatus.ACTIVE, f.cycle());
+                    LifeService.enroll(SocietyServices.state(f.server).life(), p, f.cycle());
+                    helper.assertTrue(citizen.city() == 0 && f.state.authorize(p.hunterId, 0, f.countries, false, f.cycle()).allowed()
+                                    && p.isAvailableForPublicContract(f.server.overworld().getGameTime()) && p.isAvailable(),
+                            "Local independent Hunter has Association clearance and public contract availability");
+                }
+                long beforeSelection = roster.stream().mapToLong(p -> p.power).sum();
+                var party = (List<SocietyHunterProfile>)select.invoke(null, new ArrayList<>(roster), Set.of(), rank, new Random(1));
+                com.mojang.logging.LogUtils.getLogger().info("HG_LOCAL_PARTY rank={} required={} selected={} details={} original={} compatible={} tactical={} current={}",
+                        rank,required,party.size(),roster.stream().map(p->p.rank+":"+p.power+":"+p.powerCeiling+":"+p.status).toList(),
+                        roster.stream().allMatch(p->f.data.getHunterProfile(p.hunterId)==p), LifeService.partyCompatible(roster),
+                        com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(roster,rank),
+                        com.huntersandgates.society.raid.NativeTacticalReadiness.currentIndependentParty(roster, Set.of()));
+                var fresh = NativeSocietyPartyChecks.inspect(roster, Set.of(), rank, party);
+                com.mojang.logging.LogUtils.getLogger().info("HG_PARTY_CHECK phase=fresh rank={} before={} tactics={} {}",
+                        rank, beforeSelection, NativeTacticalReadiness.enabled(f.server, f.data), fresh);
+                helper.assertTrue(party.size() == 2 && party.containsAll(roster)
+                                && party.stream().mapToLong(p -> p.power).sum() >= required
+                                && fresh.result() == NativeSocietyPartyChecks.Result.ROSTER_SHORT
+                                && fresh.missingHunters() > 0 && fresh.rosterIssues() == 0
+                                && fresh.selectedPower() >= fresh.required(),
+                        "A two-Hunter selector control has combat power but lacks ordinary clearance. " + fresh);
+                var ids = party.stream().map(p -> p.hunterId).toList();
+                var reserved = Set.copyOf(ids);
+                var stale = (List<?>)select.invoke(null, new ArrayList<>(roster), reserved, rank, new Random(1));
+                helper.assertTrue(stale.isEmpty(), "The same native assignment set cannot supply a second party");
+                var second = party.getLast();
+                f.state.observe(second.hunterId, false, second.name, 0, partyRank, CivicState.LicenseStatus.SUSPENDED, f.cycle());
+                helper.assertTrue(((List<?>)select.invoke(null, new ArrayList<>(roster), Set.of(), rank, new Random(1))).isEmpty(),
+                        "Suspension invalidates the stale proposal even with optional tactics off");
+                f.state.observe(second.hunterId, false, second.name, 0, partyRank, CivicState.LicenseStatus.ACTIVE, f.cycle());
+                f.state.gateRights().configure(f.key(gate), 0, Restriction.ASSOCIATION, f.cycle());
+                helper.assertTrue(!npcSelector(runtime, "canClaimForIndependentRaid", gate, f.guilds),
+                        "A new restriction blocks the candidate before dispatch");
+                f.state.gateRights().makePublic(f.key(gate));
+
+                // Exercise the saved native group projection independently of the live dispatcher.
+                var initial = f.data.save(new CompoundTag(), registries);
+                var interrupted = load(initial.copy(), registries);
+                var group = UUID.randomUUID();
+                for (var id : ids) {
+                    var p = interrupted.getHunterProfile(id);
+                    p.independentActivityGroupId = group;
+                    p.operationalState = HunterOperationalState.TRAVELING_TO_GATE;
+                }
+                var travelling = load(interrupted.save(new CompoundTag(), registries), registries);
+                storage.set(key, travelling);
+                var busy = ids.stream().map(travelling::getHunterProfile).toList();
+                helper.assertTrue(busy.stream().allMatch(p -> group.equals(p.independentActivityGroupId)
+                                && p.raids == 0 && p.marketGold == 100)
+                                && !NativeTacticalReadiness.currentIndependentParty(busy, Set.of()),
+                        "An interrupted group survives reload without a second assignment or premature reward");
+                busy.getLast().status = HunterLifeStatus.DEAD;
+                HunterMortality.remember(travelling, busy.getLast());
+                var casualty = load(travelling.save(new CompoundTag(), registries), registries);
+                storage.set(key, casualty);
+                var lost = casualty.getHunterProfile(second.hunterId);
+                helper.assertTrue(lost.status == HunterLifeStatus.DEAD && HunterMortality.recorded(casualty, second.hunterId)
+                                && !NativeTacticalReadiness.currentIndependentParty(List.of(lost), Set.of())
+                                && lost.raids == 0, "A saved casualty cannot rejoin or earn a fabricated result");
+
+                // Separate uninterrupted control. Only the existing completion owner is invoked, exactly once.
+                var active = load(initial, registries);
+                storage.set(key, active);
+                var members = ids.stream().map(active::getHunterProfile).toList();
+                // Profile loading may change the available strength. Never settle a now-insufficient control.
+                var restored = NativeSocietyPartyChecks.inspect(members, Set.of(), rank, members);
+                var activeCivic = SocietyServices.state(f.server).civic();
+                boolean cleared = members.stream().allMatch(p -> {
+                    var license = activeCivic.registration(p.hunterId);
+                    return license != null && license.status() == CivicState.LicenseStatus.ACTIVE
+                            && activeCivic.authorize(p.hunterId, 0, f.countries, false, f.cycle()).allowed()
+                            && p.isAvailableForPublicContract(f.server.overworld().getGameTime());
+                });
+                com.mojang.logging.LogUtils.getLogger().info("HG_PARTY_CHECK phase=restored rank={} cleared={} {}",
+                        rank, cleared, restored);
+                helper.assertTrue(NativeTacticalReadiness.currentIndependentParty(members, Set.of()) && cleared && restored.result() == NativeSocietyPartyChecks.Result.ROSTER_SHORT
+                                && restored.missingHunters() == fresh.missingHunters() && restored.rosterIssues() == 0
+                                && restored.selectedPower() >= restored.required()
+                                && npcSelector(runtime, "canClaimForIndependentRaid", gate, f.guilds),
+                        "Reload preserves the technical control and its headcount shortage. " + restored);
+                // Replay the previously committed native result directly. This fixture never admits
+                // a two-Hunter party through the ordinary Association entry path.
+                var observations = new LinkedHashMap<UUID, CivicRaidObservation>();
+                var mastery = new LinkedHashMap<UUID, Long>();
+                for (var p : members) {
+                    observations.put(p.hunterId, CivicRaidObservation.capture(p.hunterId, active.getSimulationCycle(),
+                            p.raids, p.wins, p.losses));
+                    mastery.put(p.hunterId, raidMastery(p) + Math.max(1L, Math.round(
+                            HunterProgressionRules.adjustedRaidXp(p, rank, true) * (.85 + p.potential / 250.0))));
+                }
+                HunterLifeSimulation.recordRaidProfiles(ids, active, rank, true, new Random(7), false);
+                var settled = load(active.save(new CompoundTag(), registries), registries);
+                storage.set(key, settled);
+                var civic = SocietyServices.state(f.server).civic();
+                var before = civic.toJson();
+                var profiles = ids.stream().map(id -> settled.getHunterProfile(id).save()).toList();
+                CivicService.nativeRaidRecorded(f.server, settled, observations, true);
+                CivicService.nativeRaidRecorded(f.server, settled, observations, false);
+                helper.assertTrue(before.equals(civic.toJson())
+                                && profiles.equals(ids.stream().map(id -> settled.getHunterProfile(id).save()).toList()),
+                        "Replayed and conflicting observations leave the saved result unchanged");
+                for (var id : ids) {
+                    var p = settled.getHunterProfile(id);
+                    var event = CivicState.derived(id, "native_raid", 1);
+                    helper.assertTrue(p.raids == 1 && p.wins == 1 && p.losses == 0 && p.marketGold == 100
+                                    && raidMastery(p) == mastery.get(id) && civic.registration(id).raids() == 1
+                                    && civic.news().stream().filter(n -> n.id().equals(event)
+                                            && n.topic() == CivicState.Topic.RAID_SUCCESS).count() == 1,
+                            "One native progression award and one public clear per member, without changing the wallet");
+                }
+            } finally {
+                storage.set(key, f.data);
+                SocietyServices.nativeData(f.server);
+                for (var p : roster) f.data.allHunterProfiles().remove(p);
+            }
+        });
+    }
+
+    private static long raidMastery(SocietyHunterProfile profile) {
+        long total = profile.xp;
+        for (int level = 1; level < profile.level; level++) total += HunterProgressionRules.xpForNextLevel(level);
+        return total;
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void authorizedNpcGuildDispatchReservesOneGateAndOneFee(GameTestHelper helper) {
+        withReadyFixture(helper, f -> {
+            // One isolated native guild. Do not let any existing guild become the test responder.
+            var level = helper.getLevel();
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            var guildKey = cache.entrySet().stream().filter(e -> e.getValue() == f.guilds)
+                    .map(Map.Entry::getKey).findFirst().orElseThrow();
+            var societyKey = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(Map.Entry::getKey).findFirst().orElseThrow();
+            var guilds = new GuildSavedData();
+            var data = new HunterSocietySavedData();
+            var services = new SocietyServicesState();
+            ((SocietyServicesCarrier)(Object)data).hg$setServices(services);
+            Entity gate = f.gate();
+            try {
+                storage.set(guildKey, guilds);
+                storage.set(societyKey, data);
+                helper.assertTrue(GuildSavedData.get(f.server.overworld()) == guilds
+                                && SocietyServices.nativeData(f.server) == data,
+                        "The isolated native owners must both be active");
+                var guild = guilds.createGuild("Dispatch fixture", UUID.randomUUID(), "Home master");
+                guild.level = 10;
+                var profile = new SocietyGuildProfile(guild.id, "hg_dispatch_" + guild.id,
+                        GuildStrategy.BALANCED, 1_000_000, 90);
+                profile.targetRosterSize = 50;
+                data.putProfile(profile);
+                f.countries.registerGuild(guild.id, 0);
+                var team = guild.teams.getFirst();
+                var roles = List.of("Fighter", "Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin");
+                for (int i = 0; i < roles.size(); i++) {
+                    var p = new SocietyHunterProfile(UUID.randomUUID(), guild.id, i == 0 ? guild.ownerName : "Squad " + i,
+                            "C", roles.get(i));
+                    p.level = 30;
+                    p.potential = 50;
+                    p.awakeningPower = 1_000;
+                    p.powerCeiling = 2_000;
+                    p.guildGrade = i == 0 ? GuildMemberGrade.GUILD_MASTER
+                            : i == 1 ? GuildMemberGrade.VICE_MASTER : GuildMemberGrade.MEMBER;
+                    HunterProgressionRules.recalculatePower(p);
+                    data.putHunterProfile(p);
+                    var member = new GuildHunter(p.hunterId, p.name, p.rank, p.hunterClass);
+                    member.status = "idle";
+                    guild.hunters.add(member);
+                    if (i > 0) team.memberIds.add(p.hunterId);
+                    f.countries.enroll(p.hunterId, false, "", gate.getX(), gate.getZ(), true, guild.id, 0);
+                    services.civic().observe(p.hunterId, false, p.name, 0, p.rank, CivicState.LicenseStatus.ACTIVE, 0);
+                }
+                String runtime = "com.nexshey.huntersociety.gate.GateWorldRuntime";
+                var start = Class.forName(runtime).getDeclaredMethod("tryStartNpcRaid", ServerLevel.class,
+                        Entity.class, GuildSavedData.class, HunterSocietySavedData.class, long.class, Random.class);
+                start.setAccessible(true);
+                long before = GuildTreasuryManager.balance(guild, data);
+                services.civic().gateRights().configure(f.key(gate), 0, Restriction.ASSOCIATION, 0);
+                helper.assertTrue(!npcSelector(runtime, "isAvailableForNpcRaid", gate, guilds)
+                                && GuildTreasuryManager.balance(guild, data) == before && !GateEntryManager.isOccupied(gate),
+                        "A restricted Gate cannot become a dispatch candidate or incur an expense");
+                services.civic().gateRights().makePublic(f.key(gate));
+                helper.assertTrue(npcSelector(runtime, "isAvailableForNpcRaid", gate, guilds),
+                        "The native autonomous selector authorizes the same public Gate");
+                boolean started = (boolean)start.invoke(null, level, gate, guilds, data, level.getGameTime(), new Random(7));
+                long paid = GuildTreasuryManager.balance(guild, data);
+                var participants = GateEntryManager.occupiedHunterIds(gate);
+                var assigned = Set.copyOf(participants);
+                com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_GUILD_DISPATCH started={} selected={} fee={} eligibleSquad={}",
+                        started, assigned.size(), before - paid, team.memberIds.size());
+                helper.assertTrue(started && !assigned.isEmpty() && participants.size() == assigned.size()
+                                && assigned.stream().allMatch(id -> guild.getHunter(id) != null)
+                                && paid < before && paid >= 0 && GateEntryManager.isOccupied(gate),
+                        "Only the native dispatcher may charge and commit a real NPC team");
+                var access = level.registryAccess();
+                var savedGuild = GuildData.load(guild.save(access), access);
+                var savedData = load(data.save(new CompoundTag(), access), access);
+                helper.assertTrue(!npcSelector(runtime, "isAvailableForNpcRaid", gate, guilds)
+                                && GuildTreasuryManager.balance(guild, data) == paid
+                                && GuildTreasuryManager.balance(savedGuild, savedData) == paid
+                                && assigned.equals(Set.copyOf(GateEntryManager.occupiedHunterIds(gate)))
+                                && savedData.recentOperations(guild.id, 20).isEmpty()
+                                && assigned.stream().allMatch(id -> savedData.getHunterProfile(id).raids == 0),
+                        "Committed occupancy blocks repeat selection and the saved debit precedes any raid reward");
+            } finally {
+                storage.set(societyKey, f.data);
+                storage.set(guildKey, f.guilds);
+                SocietyServices.nativeData(f.server);
+            }
         });
     }
 

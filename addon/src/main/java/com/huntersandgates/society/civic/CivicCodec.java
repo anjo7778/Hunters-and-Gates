@@ -36,6 +36,12 @@ final class CivicCodec {
             } else if (schema == 4) {
                 fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
                         "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights", "nationalAwards", "authorityDisclosures");
+            } else if (schema == 5) {
+                fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
+                        "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights", "nationalAwards", "authorityDisclosures", "soloS");
+            } else if (schema == 6) {
+                fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
+                        "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights", "nationalAwards", "authorityDisclosures", "soloS", "sDefeats");
             } else throw new IllegalArgumentException("Unsupported civil checkpoint schema");
             ints(root, "schema", "crimeIntensity", "cursor", "untrackedPopulation"); longs(root, "revision", "eventFloor", "completedCycle", "workCycle");
             for (JsonElement raw : array(root, "laws", 32)) {
@@ -55,6 +61,8 @@ final class CivicCodec {
                 uuid(required(value, "id")); uuid(required(value, "subject"));
                 if (!required(value, "investigator").isJsonNull()) uuid(value.get("investigator"));
                 ints(value, "country"); strings(value, "offense", "status"); longs(value, "openedCycle", "reviewedCycle", "warrantUntil");
+                if(schema<5 && "ILLEGAL_GATE_ENTRY".equals(value.get("offense").getAsString()))
+                    throw new IllegalArgumentException("New incident in legacy record");
                 for (JsonElement item : array(value, "evidence", 16)) {
                     JsonObject evidence = item.getAsJsonObject(); fields(evidence, "witness", "source", "cycle");
                     uuid(required(evidence, "witness")); strings(evidence, "source"); longs(evidence, "cycle");
@@ -154,6 +162,25 @@ final class CivicCodec {
                 JsonObject value = raw.getAsJsonObject();
                 fields(value, "event", "subject", "cycle");
                 uuid(required(value, "event")); uuid(required(value, "subject")); longs(value, "cycle");
+            }
+            if (schema < 5) {
+                // Aggregate raid counts do not establish a solo S clear.
+                root.add("soloS", new JsonArray());
+                root.addProperty("schema", 5);
+            } else for (JsonElement raw : array(root, "soloS", CivicState.MAX_PEOPLE)) {
+                JsonObject value = raw.getAsJsonObject();
+                fields(value, "hunter", "raids");
+                uuid(required(value, "hunter"));
+                for (JsonElement raid : array(value, "raids", SoloSClearance.PERMANENT_AT)) uuid(raid);
+            }
+            if (schema < 6) {
+                root.add("sDefeats", new JsonArray());
+                root.addProperty("schema",6);
+            } else for (JsonElement raw : array(root, "sDefeats", CivicState.MAX_PEOPLE)) {
+                JsonObject value=raw.getAsJsonObject();
+                fields(value,"hunter","incident","creature","episode");
+                for (String key : java.util.List.of("hunter","incident","creature")) uuid(required(value,key));
+                ints(value,"episode");
             }
             return CivicState.restore(CivicState.JSON.fromJson(root, CivicState.Saved.class));
         } catch (Exception invalid) {

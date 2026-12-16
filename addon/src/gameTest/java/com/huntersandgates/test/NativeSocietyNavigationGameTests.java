@@ -11,6 +11,7 @@ import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionSavedData;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.huntersandgates.transport.roads.RoadSurfacePalette;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
 import com.huntersandgates.transport.service.TransportService;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -205,9 +206,9 @@ public final class NativeSocietyNavigationGameTests {
             var roadsField = RoadConstructionServer.class.getDeclaredField("ACTIVE"); roadsField.setAccessible(true);
             roads = (Map<ServerLevel, Object>) roadsField.get(null);
             var type = Class.forName(RoadConstructionServer.class.getName() + "$Active");
-            var constructor = type.getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class);
+            var constructor = type.getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class, RoadSurfacePalette.class);
             constructor.setAccessible(true);
-            previousRoads = roads.put(level, constructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(false, 0, 0)));
+            previousRoads = roads.put(level, constructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(false, 0, 0), RoadSurfacePalette.legacy()));
         }
         @Override public void close() {
             modern.remove(level); if (previousModern != null) modern.put(level, previousModern);

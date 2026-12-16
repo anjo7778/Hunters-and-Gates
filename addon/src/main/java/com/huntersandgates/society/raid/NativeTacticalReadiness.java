@@ -1,8 +1,10 @@
 package com.huntersandgates.society.raid;
 
 import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.life.HunterMortality;
 import com.huntersandgates.society.life.LifeService;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
@@ -26,6 +28,11 @@ public final class NativeTacticalReadiness {
     }
 
     private static List<List<Member>> squads(GuildData guild, HunterSocietySavedData data) {
+        return squads(guild,data,null);
+    }
+
+    private static List<List<Member>> squads(GuildData guild, HunterSocietySavedData data,
+                                             Set<net.solocraft.guild.GuildTeam> eligible) {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (!enabled(server,data) || guild == null || guild.ownerUUID == null
                 || GuildTreasuryManager.isPlayerOwned(guild.id,data)
@@ -46,7 +53,7 @@ public final class NativeTacticalReadiness {
         var result = new ArrayList<List<Member>>();
         for (var squad : guild.teams) {
             if (squad == null || squad.memberIds == null || squad.memberIds.size() > 50) return List.of();
-            if (squad.memberIds.isEmpty()) continue;
+            if (squad.memberIds.isEmpty() || eligible!=null && !eligible.contains(squad)) continue;
             var ids = new HashSet<UUID>();
             var team = new ArrayList<Member>();
             var available = new ArrayList<SocietyHunterProfile>();
@@ -81,17 +88,34 @@ public final class NativeTacticalReadiness {
 
     /**
      * Review only the actual saved squad of a lawful potential responder.
-     * Unknown, player-managed, financially distressed and active-deployment
-     * candidates stay subject to the original emergency manager's eligibility.
+     * Current capacity is independent of optional tactics. Unknown tactical
+     * readiness remains subject to the original emergency manager's eligibility.
      * A ready alternative needs a fully available, compatible native squad.
      */
     public static EmergencyResponderPolicy.Readiness emergencyReadiness(GuildData guild,HunterSocietySavedData data,int threat) {
-        if(guild==null||data==null||threat<1||threat>9)return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        return emergencyReadiness(guild, data, threat, null);
+    }
+
+    static EmergencyResponderPolicy.Readiness emergencyReadiness(GuildData guild, HunterSocietySavedData data,
+                                                                 int threat, Set<UUID> occupied) {
+        if(guild==null||guild.id==null||data==null||threat<1||threat>9)return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        var server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null || !server.isSameThread() || server.overworld() == null
+                || data != HunterSocietySavedData.get(server.overworld())) return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        if (occupied == null) occupied = NativeEmergencyTactics.travelling(data);
+        if (NativeEmergencyTactics.blocked(server, data, guild, occupied)) return EmergencyResponderPolicy.Readiness.BLOCKED;
+        return exactEmergency(guild,data,threat,null);
+    }
+
+    static EmergencyResponderPolicy.Readiness exactEmergency(GuildData guild, HunterSocietySavedData data,
+            int threat, Set<net.solocraft.guild.GuildTeam> eligible) {
+        var server=ServerLifecycleHooks.getCurrentServer();
+        if (!enabled(server, data)) return EmergencyResponderPolicy.Readiness.UNKNOWN;
         var profile=data.getProfile(guild.id);
         if(profile==null||profile.recoveryDaysRemaining>0
                 ||com.nexshey.huntersociety.economy.GuildEconomyRules.isFinancialEmergency(guild,profile,data))
             return EmergencyResponderPolicy.Readiness.UNKNOWN;
-        var teams=squads(guild,data);
+        var teams=squads(guild,data,eligible);
         if(teams.isEmpty())return EmergencyResponderPolicy.Readiness.UNKNOWN;
         long required=HunterProgressionRules.gateTeamPower(threat);
         Risk best=Risk.UNAVAILABLE;
@@ -108,7 +132,106 @@ public final class NativeTacticalReadiness {
         return best==Risk.UNAVAILABLE?EmergencyResponderPolicy.Readiness.UNAVAILABLE:EmergencyResponderPolicy.Readiness.HIGH_RISK;
     }
 
-    /** Only the same native selector's returned party is reviewed. No substitute IDs are inserted. */
+    /** Recheck the proposed party before the native runtime reserves it, even with optional tactics off.
+     * The selector has no Gate argument. Destination and claim permissions stay with the Gate owner. */
+    public static boolean currentIndependentParty(List<SocietyHunterProfile> selected, Set<UUID> assigned) {
+        return currentIndependentParty(selected, assigned, false);
+    }
+
+    // A due applicant is available only to the owner's E matcher, never to general recruitment.
+    static boolean dueSeeker(SocietyHunterProfile p,long now) {
+        return p!=null && p.hunterId!=null && p.isIndependent() && p.slrGuildId==null
+                && p.status==HunterLifeStatus.ACTIVE && !p.retirementRequested && p.injuryDaysRemaining<=0
+                && p.operationalState==HunterOperationalState.SEEKING_CONTRACT
+                && p.independentActivityStartedTick>=0 && p.independentActivityDueTick>p.independentActivityStartedTick
+                && p.independentActivityDueTick<=now && p.independentActivityGateId==null
+                && p.independentActivityGroupId==null && p.independentActivityGateRank==0
+                && p.combatFatigue<95 && !p.hasActivePublicContractReservation(now);
+    }
+
+    private static boolean currentIndependentParty(List<SocietyHunterProfile> selected,Set<UUID> assigned,boolean seeking) {
+        if (selected == null || selected.isEmpty()) return !seeking;
+        if (assigned == null) return false;
+        var server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null || !server.isSameThread() || server.overworld() == null) return false;
+        var data = HunterSocietySavedData.get(server.overworld());
+        var carrier = (SocietyServicesCarrier)(Object)data;
+        if (carrier.hg$getQuarantinedServices() != null) return false;
+        var services = carrier.hg$getServices();
+        if(seeking && (services==null))return false;
+        long now = server.overworld().getGameTime();
+        var seen = new HashSet<UUID>();
+        for (var profile : selected) {
+            if (profile == null || profile.hunterId == null || !seen.add(profile.hunterId)
+                    || assigned.contains(profile.hunterId) || data.getHunterProfile(profile.hunterId) != profile
+                    || !profile.isIndependent() || profile.slrGuildId != null
+                    || profile.status != HunterLifeStatus.ACTIVE || profile.retirementRequested
+                    || profile.injuryDaysRemaining > 0 || HunterMortality.recorded(data, profile.hunterId)
+                    || profile.independentActivityGroupId != null || profile.hasActivePublicContractReservation(now)
+                    || (seeking ? !dueSeeker(profile,now) || NativeRaidDebriefs.resting(data,profile)
+                                : profile.hasIndependentWorldActivity() || !profile.isAvailable())) return false;
+            var license = services == null ? null : services.civic().registration(profile.hunterId);
+            if (license != null && switch (license.status()) {
+                case DECEASED, RETIRED, SUSPENDED -> true;
+                default -> false;
+            }) return false;
+        }
+        return true;
+    }
+
+    /** A pair can be a selector result but never a cleared roster. The Gate owner verifies
+     * the actual licenses, rights and complete headcount before any native reservation. */
+    public static boolean reviewSeekers(List<SocietyHunterProfile> party,Set<UUID> assigned) {
+        if(party==null || party.size()<2 || !fitsRankOneParty(party)
+                || !currentIndependentParty(party,assigned,true) || !LifeService.partyCompatible(party))return false;
+        var server=ServerLifecycleHooks.getCurrentServer();
+        var data=HunterSocietySavedData.get(server.overworld());
+        if(!NativeRaidRecruitment.uncommitted(data,party))return false;
+        return !enabled(server,data) || TacticalRaidReadiness.approveSelected(
+                party.stream().map(p->currentMember(p,true)).toList(),HunterProgressionRules.gateTeamPower(1));
+    }
+
+    public static boolean meetsIndependentERequirement(List<SocietyHunterProfile> party,long required) {
+        return party!=null && party.size()==3 && fitsRankOneParty(party)
+                && RankOneParty.completes(List.of(candidate(party.getFirst()),candidate(party.get(1))),
+                        candidate(party.getLast()),required);
+    }
+
+    static RankOneParty.Candidate candidate(SocietyHunterProfile p) {
+        int score = p.rank == null || p.rank.isBlank() ? 0 : HunterProgressionRules.rankScore(p.rank);
+        return new RankOneParty.Candidate(p.hunterId, score, p.power);
+    }
+
+    public static boolean fitsRankOneParty(List<SocietyHunterProfile> party) {
+        return party != null && party.size() <= RankOneParty.SLOTS && party.stream().noneMatch(Objects::isNull)
+                && RankOneParty.fits(party.stream().map(NativeTacticalReadiness::candidate).toList());
+    }
+
+    /** Keep the same vetoes for an original proposal and a possible final slot. */
+    public static boolean reviewIndependent(List<SocietyHunterProfile> party, Set<UUID> assigned, int rank) {
+        return currentIndependentParty(party, assigned) && LifeService.partyCompatible(party)
+                && approveIndependent(party, rank);
+    }
+
+    /**
+     * One pre-reservation check for the native chooser. Pass only its next eligible candidate,
+     * in native order, after native rank, slot, destination and assignment checks. The return
+     * hook sees the raw pool and cannot infer these permissions. Never reroll or replace a pair.
+     */
+    public static boolean canCompleteIndependentPair(List<SocietyHunterProfile> pair, SocietyHunterProfile next,
+                                                     Set<UUID> assigned, int rank) {
+        if (rank != 1 || pair == null || pair.size() != 2 || next == null || assigned == null
+                || pair.getFirst() == null || pair.getLast() == null) return false;
+        var first = pair.getFirst();
+        var second = pair.getLast();
+        if (!RankOneParty.completes(List.of(candidate(first), candidate(second)), candidate(next),
+                HunterProgressionRules.gateTeamPower(rank))) return false;
+        var full = List.of(first, second, next);
+        return reviewIndependent(pair, assigned, rank) && reviewIndependent(full, assigned, rank)
+                && NativeRaidRecruitment.inspectIndependent(rank, full, assigned).rosterMet();
+    }
+
+    /** Tactical review never reserves members or changes the proposed roster. */
     public static boolean approveIndependent(List<SocietyHunterProfile> selected,int threat) {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread() || server.overworld() == null || selected == null
@@ -125,11 +248,53 @@ public final class NativeTacticalReadiness {
         return TacticalRaidReadiness.approveSelected(members,HunterProgressionRules.gateTeamPower(threat));
     }
 
+    /** A traveling Hunter is busy to every new selector. Only the matching journey can assess that Hunter. */
+    public static boolean approveArrival(MinecraftServer server,HunterSocietySavedData data,
+                                         List<SocietyHunterProfile> party,UUID group,UUID gate,int rank) {
+        if(server==null || !server.isSameThread() || server.overworld()==null
+                || data==null || data!=HunterSocietySavedData.get(server.overworld())
+                || party==null || party.isEmpty() || party.size()>50 || group==null || gate==null
+                || rank<1 || rank>9)return false;
+        var seen=new HashSet<UUID>();
+        if(!NativeRaidRecruitment.arrived(server,data,party,group))return false;
+        var crew=new ArrayList<Member>(party.size());
+        for(var p:party) {
+            if(!atGate(p,group,gate,rank) || p.operationalState!=party.getFirst().operationalState || !seen.add(p.hunterId)
+                    || data.getHunterProfile(p.hunterId)!=p || HunterMortality.recorded(data,p.hunterId)
+                    || p.hasActivePublicContractReservation(server.overworld().getGameTime())
+                    || NativeRaidDebriefs.resting(data,p))return false;
+            crew.add(currentMember(p,true));
+        }
+        return !enabled(server,data) || TacticalRaidReadiness.approveSelected(crew,HunterProgressionRules.gateTeamPower(rank));
+    }
+
+    static boolean ownsTrip(SocietyHunterProfile p,UUID group,UUID gate,int rank) {
+        return bound(p,group,gate,rank) && p.operationalState==HunterOperationalState.TRAVELING_TO_GATE;
+    }
+
+    // advanceGroups transitions every traveler to RAID_PREP before canClaimForIndependentRaid.
+    // The native maxDue test still owns the preparation delay and the occupation decision.
+    static boolean atGate(SocietyHunterProfile p,UUID group,UUID gate,int rank) {
+        return bound(p,group,gate,rank) && (p.operationalState==HunterOperationalState.RAID_PREP
+                || p.operationalState==HunterOperationalState.WAITING_FOR_RAID);
+    }
+
+    private static boolean bound(SocietyHunterProfile p,UUID group,UUID gate,int rank) {
+        return p!=null && p.hunterId!=null && p.isIndependent() && p.slrGuildId==null
+                && p.status==HunterLifeStatus.ACTIVE && !p.retirementRequested && p.injuryDaysRemaining<=0
+                && p.combatFatigue<95
+                && group!=null && group.equals(p.independentActivityGroupId)
+                && gate!=null && gate.equals(p.independentActivityGateId) && rank==p.independentActivityGateRank;
+    }
+
     private static Member member(HunterSocietySavedData data,SocietyHunterProfile profile) {
+        return currentMember(profile,profile.isAvailable() && !NativeRaidDebriefs.resting(data,profile));
+    }
+
+    static Member currentMember(SocietyHunterProfile profile,boolean available) {
         int fatigue = Math.clamp(profile.combatFatigue,0,100);
         boolean ready = profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested
-                && profile.injuryDaysRemaining <= 0 && profile.isAvailable() && fatigue < 95
-                && !NativeRaidDebriefs.resting(data,profile);
+                && profile.injuryDaysRemaining <= 0 && available && fatigue < 95;
         return new Member(profile.hunterId,role(profile.hunterClass),Math.max(0L,profile.power),fatigue,ready);
     }
 

@@ -90,6 +90,17 @@ public final class MonsterSocietyServer {
         if (server == null || !server.isSameThread() || server.overworld() == null) return null;
         var saved = data(server,false); return saved != null && saved.healthy(seed(server)) ? saved : null;
     }
+    /** Missing history on a pristine world is valid. Never interpret a quarantined save as empty. */
+    public static boolean visitRescueHistory(MinecraftServer server,
+            java.util.function.Consumer<MonsterDisasters.Incident> reader) {
+        if (server == null || !server.isSameThread() || server.overworld() == null) return false;
+        var saved = data(server,false);
+        if (saved == null) return true;
+        if (!saved.healthy(seed(server))) return false;
+        saved.state().disasters().incidents().forEach(reader);
+        return true;
+    }
+
     public static List<MonsterDisasters.Incident> knownCrises(ServerPlayer viewer) {
         if (viewer == null || viewer.getServer() == null) return List.of();
         var saved = existingData(viewer.getServer()); if (saved == null) return List.of();

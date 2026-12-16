@@ -5,7 +5,6 @@ import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import net.minecraft.world.level.block.state.BlockState;
 import com.huntersandgates.citylife.CityLifeState.Position;
 import com.huntersandgates.citylife.TemplateCommission.Order;
-import com.huntersandgates.citylife.TemplateCommission.Orders;
 import com.huntersandgates.citylife.TemplateCommission.Site;
 import com.huntersandgates.citylife.TemplatePlot.Bounds;
 import com.huntersandgates.country.CountryServer;
@@ -21,13 +20,20 @@ import net.minecraft.server.level.ServerPlayer;
  * transaction owner. No plot, price, clock or approval comes from a packet. */
 public final class TemplateService {
     private final MinecraftServer server;
-    private final Orders orders;
+    private final TemplateOrders orders;
     private final Site site;
 
-    public TemplateService(MinecraftServer server, Orders orders, Site site) {
+    public TemplateService(MinecraftServer server, TemplateOrders.Proof proof, Site site) {
+        CountryServer.requireThread(server);
         this.server = server;
-        this.orders = orders;
-        this.site = site;
+        this.orders = new TemplateOrders(CityLifeService.state(server), () -> CityLifeService.state(server),
+                () -> SocietyServices.changed(server), proof);
+        this.site = java.util.Objects.requireNonNull(site);
+    }
+
+    public boolean retireCancelled(UUID project) {
+        CountryServer.requireThread(server);
+        return orders.retire(project);
     }
 
     /** The approval binds the entire reserved facility, approach and reviewed
@@ -104,6 +110,21 @@ public final class TemplateService {
             SocietyServices.changed(server);
             return true;
         });
+    }
+
+    /** Server-only. Use the demand owner's persistent request ID across retries.
+     * The returned phase distinguishes scheduled projects from unresolved claims. */
+    public Optional<Order> commission(UUID request, String deed) {
+        CountryServer.requireThread(server);
+        return TemplateCommission.commission(orders,site,CityLifeService.state(server),
+                LivingTimeServer.clocks(server).calendar().orElse(null),request,deed,
+                () -> SocietyServices.changed(server));
+    }
+
+    public void cancelMunicipal(UUID project) {
+        CountryServer.requireThread(server);
+        TemplateCommission.cancelMunicipal(orders,CityLifeService.state(server),project,
+                () -> SocietyServices.changed(server));
     }
 
     public void advance(UUID project, boolean retryPaused) {

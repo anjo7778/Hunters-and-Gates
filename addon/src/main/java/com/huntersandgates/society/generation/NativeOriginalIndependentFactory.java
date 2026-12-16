@@ -59,9 +59,9 @@ public final class NativeOriginalIndependentFactory {
     public static void register(HunterSocietySavedData owner, SocietyHunterProfile profile) {
         var snapshot = active(owner);
         if (snapshot == null) {
-            boolean fresh = profile != null && profile.hunterId != null && owner.getHunterProfile(profile.hunterId) == null;
+            if (!NativeIndependentResidence.canRegister(owner, profile)) return;
             owner.putHunterProfile(profile);
-            if (fresh) NativeIndependentResidence.registered(owner, profile);
+            NativeIndependentResidence.registered(owner, profile);
             return;
         }
         var progress = snapshot.independents();

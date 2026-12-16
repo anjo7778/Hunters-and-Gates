@@ -54,10 +54,19 @@ final class CivilianEmployment {
 
     /** Consume only the original travel owner's result. A disruption keeps the exact ticket and progress. */
     static void reconcile(CityLifeState state, Civilian person, Trip ticket) {
+        reconcile(state, person, ticket, site -> false);
+    }
+
+    static void reconcile(CityLifeState state, Civilian person, Trip ticket,
+                          java.util.function.Predicate<String> safeArrival) {
         if (person.trip == null) return;
+        boolean evacuation = person.routine == Routine.EVACUATING;
         if (ticket == null || !person.trip.equals(ticket.id())
                 || ticket.actor().kind() != ActorKind.CIVILIAN || !person.id.equals(ticket.actor().id())
-                || !ticket.origin().equals(person.location) || !ticket.destination().equals(person.destination)
+                || !ticket.origin().equals(person.location)
+                // A reassigned emergency request must never move the passenger to the new address.
+                || evacuation && (ticket.purpose() != Purpose.EMERGENCY || state.property(ticket.destination()) == null)
+                || !evacuation && !ticket.destination().equals(person.destination)
                 || person.routine == Routine.COMMUTING && ticket.purpose() != Purpose.COMMUTE
                 || ticket.status() == Status.CANCELLED) {
             interrupt(person);
@@ -66,7 +75,7 @@ final class CivilianEmployment {
             person.destination = "";
             person.trip = null;
             person.position = null;
-            if (person.routine == Routine.EVACUATING) person.routine = Routine.SHELTERED;
+            if (evacuation && safeArrival.test(person.location)) person.routine = Routine.SHELTERED;
         } else return;
         state.changed();
     }

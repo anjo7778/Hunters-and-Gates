@@ -105,6 +105,15 @@ public final class CityEquipmentCounter {
         var life=counter.services().life().person(lot.owner.id());
         if(seller==null||seller.status!=HunterLifeStatus.ACTIVE||life==null||!life.active()||life.dead()
                 ||life.country()!=counter.facility().countryId())return null;
+        // A seller move cannot relocate frozen stock. Keep legacy unlocated lots on the existing path.
+        if(lot.stockCountry>=0&&lot.stockCountry!=counter.facility().countryId())return null;
+        // Preserve physical production custody at display, selection and final settlement.
+        var city=counter.services().cityLife();
+        var office=counter.facility();
+        var deed=city.property(office.id());
+        if(deed==null||deed.owner()==null||deed.version()!=counter.version()
+                ||!lot.stockedAt(office.countryId(),city.infrastructureFingerprint(),office.id(),
+                        deed.owner().id(),counter.version()))return null;
         ItemStack stack;
         try{stack=ItemStack.parseOptional(player.server.registryAccess(),lot.stack);}
         catch(RuntimeException invalid){return null;}
@@ -115,6 +124,8 @@ public final class CityEquipmentCounter {
             if(!WorkshopCounterPolicy.finishedGear(profile.kind()))return null;
         }else if(!(stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem
                 || stack.getItem() instanceof DiggerItem || CommerceService.recognizedMarketWeapon(stack)))return null;
+        // Match fixed-price checkout before a lot takes a row. The seller sets the price.
+        if(CommerceService.marketValue(stack,data)<=0)return null;
         var item=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if(item.isBlank()||item.length()>256||stack.getDamageValue()<0||stack.getDamageValue()>stack.getMaxDamage())return null;
         var row=new Row(lot.title,item,stack.getCount(),stack.getDamageValue(),stack.getMaxDamage(),lot.reserve);
@@ -142,12 +153,12 @@ public final class CityEquipmentCounter {
             if(current!=null)offers.add(current);
             if(offers.size()>=MAX_ROWS)break;
         }
-        if(offers.isEmpty())return new View(true,List.of(),null,"The staffed counter has no eligible local Hunter consignments. No stock is generated.");
+        if(offers.isEmpty())return new View(true,List.of(),null,"No eligible Hunter consignments at this counter. No stock is generated.");
         UUID token=UUID.randomUUID();
         LEASES.put(player,new Lease(token,player.getUUID(),id,counter.services().cityLife().infrastructureFingerprint(),
                 counter.version(),counter.worker(),player.server.overworld().getGameTime(),List.copyOf(offers),
                 desk==null?null:new Binding(desk.installation(),UUID.randomUUID(),counter.services().cityLife().property(id),clicked)));
-        return new View(true,offers.stream().map(Offer::row).toList(),token,"Local Hunter consignments · up to 16 real lots. Claim purchases through the native Market warehouse.");
+        return new View(true,offers.stream().map(Offer::row).toList(),token,"Hunter consignments · Up to 16 listings. Item locations aren't shown. Claim purchases through the Market warehouse.");
     }
 
     public static CommerceService.Result purchase(ServerPlayer player,UUID token,int index){

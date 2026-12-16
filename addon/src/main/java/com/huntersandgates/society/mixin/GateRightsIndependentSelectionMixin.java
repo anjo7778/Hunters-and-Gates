@@ -73,7 +73,7 @@ public abstract class GateRightsIndependentSelectionMixin {
     @Inject(method="advanceGroups",at=@At(value="INVOKE",shift=At.Shift.AFTER,
             target="Lcom/nexshey/huntersociety/gate/GateEntryManager;occupyForIndependentRaid(Lnet/minecraft/world/entity/Entity;Ljava/util/List;J)V"),
             require=1,allow=1,remap=false)
-    private static void hg$occupied(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci,
+    private static void hg$occupied(CallbackInfoReturnable<Boolean> ci,
             @Local(index=11) List<SocietyHunterProfile> members,@Local(index=14) Entity gate) {
         if(NativeGateClearance.enabled())IndependentGateClearance.release(gate,members);
     }

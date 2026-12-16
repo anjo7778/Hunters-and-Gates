@@ -26,18 +26,18 @@ public final class CivicUndergroundService {
         var services = SocietyServices.state(server); if (services == null) return 0;
         var book = state.underground();
         // This scan considers only already known profiles. It creates no NPC, location, or criminal event.
-        List<SocietyHunterProfile> residents = data.allHunterProfiles().stream().filter(p -> eligible(p)
-                && state.registration(p.hunterId) != null && countries.citizen(p.hunterId) != null)
+        List<SocietyHunterProfile> residents = data.allHunterProfiles().stream().filter(p -> eligible(state, p)
+                && countries.citizen(p.hunterId) != null)
                 .sorted(Comparator.comparing(p -> p.hunterId)).toList();
         if (book.cells().size() < CivicCrimeState.MAX_CELLS) {
-            var candidates = residents.stream().filter(p -> !book.member(p.hunterId) && p.morality <= 30 && p.greed >= 65
-                    && services.life().person(p.hunterId) != null
-                    && services.life().person(p.hunterId).career() == LifeState.Career.HUNTER).toList();
+            var candidates = residents.stream().filter(p -> !book.member(p.hunterId)
+                    && CivicCrimeState.willing(state, services.life(), p.hunterId, p.morality, p.greed, cycle)).toList();
             for (var leader : candidates) {
                 var place = countries.citizen(leader.hunterId);
                 var members = candidates.stream().filter(p -> sameCity(countries,leader.hunterId,p.hunterId))
                         .limit(4).map(p -> p.hunterId).toList();
-                if (members.size() >= 2) {
+                members = CivicCrimeState.compatible(members, services.life(), cycle);
+                if (members.size() >= 2 && members.getFirst().equals(leader.hunterId)) {
                     UUID id = CivicState.derived(leader.hunterId,"local_cell",cycle);
                     book.form(id,place.residence(),place.city(),Purpose.values()[Math.floorMod(id.hashCode(),Purpose.values().length)],members,cycle);
                     break;
@@ -48,20 +48,20 @@ public final class CivicUndergroundService {
         int used = 0;
         for (int offset = 0; offset < Math.min(cells.size(),Math.min(2,budget)); offset++) {
             Cell cell = cells.get((int) Math.floorMod(cycle + offset,cells.size()));
-            var members = cell.members().stream().map(data::getHunterProfile).filter(CivicUndergroundService::eligible)
-                    .filter(p -> inCity(countries,p.hunterId,cell.country(),cell.city())).toList();
+            var proposal = volunteers(data, state, services.life(), countries, cell, cycle);
+            var members = proposal.members();
             if (members.size() < 2 || !book.attempt(cell.id(),cycle)) continue;
             // Intensity affects real opportunities, never the evidence required to issue a warrant.
             SplittableRandom random = new SplittableRandom(cell.id().getMostSignificantBits() ^ Long.rotateLeft(cycle,17));
             if (random.nextInt(100) >= state.crimeIntensity() * 3) continue;
-            SocietyHunterProfile leader = members.getFirst();
+            SocietyHunterProfile leader = data.getHunterProfile(members.getFirst());
             boolean completed = switch (cell.purpose()) {
                 case ROGUE -> false;
-                case BLACK_MARKET -> trade(server,data,state,cell,leader,residents,countries,cycle);
-                case SECRET_RESEARCH -> research(server,data,state,cell,leader,residents,countries,cycle);
+                case BLACK_MARKET -> trade(server,data,state,cell,leader,members,countries,cycle);
+                case SECRET_RESEARCH -> research(server,data,state,cell,leader,members,residents,countries,cycle);
             };
             if (completed) { used++; continue; }
-            if (cell.purpose() == Purpose.SECRET_RESEARCH && cell.studies() > 0) continue;
+            if (!proposal.allowsTheft(cell)) continue;
             var victims = residents.stream().filter(p -> !cell.members().contains(p.hunterId) && p.marketGold >= 20
                     && sameCity(countries,leader.hunterId,p.hunterId)).toList();
             if (victims.isEmpty()) continue;
@@ -85,11 +85,19 @@ public final class CivicUndergroundService {
         var book = state.underground(); Cell cell = book.cell(cellId);
         var thief = data.getHunterProfile(thiefId); var victim = data.getHunterProfile(victimId);
         if (state.crimeIntensity() == 0 || cell == null || !cell.members().contains(thiefId) || cell.members().contains(victimId)
-                || !eligible(thief) || !eligible(victim) || amount <= 0 || amount > 100L * state.crimeIntensity()
+                || !eligible(state, thief) || !eligible(state, victim) || !victimId.equals(victim.hunterId) || amount <= 0 || amount > 100L * state.crimeIntensity()
                 || victim.marketGold < amount || thief.marketGold < 0 || thief.marketGold > Long.MAX_VALUE - amount
                 || !sameCity(countries,thiefId,victimId) || !inCity(countries,thiefId,cell.country(),cell.city())) return false;
-        if (encounterWitness != null && (!noticed || cell.members().contains(encounterWitness) || encounterWitness.equals(victimId)
-                || !eligible(data.getHunterProfile(encounterWitness)) || !sameCity(countries,thiefId,encounterWitness))) return false;
+        if (encounterWitness != null) {
+            var witness = data.getHunterProfile(encounterWitness);
+            if (!noticed || cell.members().contains(encounterWitness) || encounterWitness.equals(victimId)
+                    || !eligible(state, witness) || !encounterWitness.equals(witness.hunterId)
+                    || !sameCity(countries, thiefId, encounterWitness)) return false;
+        }
+        var services = SocietyServices.state(server);
+        if (services == null) return false;
+        var proposal = volunteers(data, state, services.life(), countries, cell, cycle);
+        if (!proposal.allowsTheft(cell) || !proposal.members().getFirst().equals(thiefId)) return false;
         UUID id = CivicState.derived(cellId,"wallet_theft",cycle);
         if (!book.canTransfer(id,cellId,Trade.THEFT,cycle)) return false;
         Transfer transfer = new Transfer(id,cellId,Trade.THEFT,victimId,thiefId,null,encounterWitness,amount,cycle);
@@ -97,20 +105,19 @@ public final class CivicUndergroundService {
         if (noticed) {
             state.report(id,thiefId,cell.country(),CivicState.Offense.THEFT,victimId,CivicState.Source.WITNESS,cycle);
             if (encounterWitness != null) state.report(id,thiefId,cell.country(),CivicState.Offense.THEFT,encounterWitness,CivicState.Source.WITNESS,cycle);
-            var services = SocietyServices.state(server);
-            if (services != null) services.life().relationshipEvent(thiefId,victimId,LifeState.Activity.BETRAYAL,cycle,"witnessed_betrayal",cycle);
+            services.life().relationshipEvent(thiefId,victimId,LifeState.Activity.BETRAYAL,cycle,"witnessed_betrayal",cycle);
         }
         data.setDirty(); return true;
     }
     private static boolean trade(MinecraftServer server,HunterSocietySavedData data,CivicState state,Cell cell,
-                                 SocietyHunterProfile buyer,List<SocietyHunterProfile> residents,CountryState countries,long cycle) {
+                                 SocietyHunterProfile buyer,List<UUID> members,CountryState countries,long cycle) {
         var services = SocietyServices.state(server); if (services == null || buyer.marketGold < 200) return false;
         for (var lot : services.commerce().lots()) {
             if (lot.status != CommerceState.LotStatus.STORED || lot.equipped || lot.owner.kind() != CommerceState.Kind.HUNTER
                     || lot.owner.id().equals(buyer.hunterId)) continue;
             var seller = data.getHunterProfile(lot.owner.id());
-            if (!eligible(seller) || seller.morality > 40 || !sameCity(countries,buyer.hunterId,seller.hunterId)
-                    || state.registration(seller.hunterId) == null) continue;
+            if (!eligible(state, seller) || !lot.owner.id().equals(seller.hunterId) || seller.morality > 40 || !sameCity(countries,buyer.hunterId,seller.hunterId)
+                    || cell.members().contains(seller.hunterId) && !members.contains(seller.hunterId)) continue;
             long amount = Math.min(10_000,buyer.marketGold / 4);
             UUID id = CivicState.derived(cell.id(),"private_item",cycle);
             if (!state.underground().canTransfer(id,cell.id(),Trade.PRIVATE_ITEM,cycle)) return false;
@@ -122,12 +129,13 @@ public final class CivicUndergroundService {
         return false;
     }
     private static boolean research(MinecraftServer server,HunterSocietySavedData data,CivicState state,Cell cell,
-                                    SocietyHunterProfile patron,List<SocietyHunterProfile> residents,CountryState countries,long cycle) {
+                                    SocietyHunterProfile patron,List<UUID> members,List<SocietyHunterProfile> residents,CountryState countries,long cycle) {
         var services = SocietyServices.state(server); if (services == null || patron.marketGold < 25) return false;
         // A clandestine group pays an existing researcher to analyze its actual transaction history.
         // Completed studies make future theft less attractive; they do not reveal or create powers.
         if (state.underground().transfers().stream().noneMatch(t -> t.cell().equals(cell.id()))) return false;
         for (var provider : residents) {
+            if (cell.members().contains(provider.hunterId) && !members.contains(provider.hunterId)) continue;
             var career = services.life().person(provider.hunterId);
             if (provider.hunterId.equals(patron.hunterId) || career == null || career.career() != LifeState.Career.RESEARCHER
                     || !sameCity(countries,patron.hunterId,provider.hunterId) || provider.marketGold < 0 || provider.marketGold > Long.MAX_VALUE - 25) continue;
@@ -139,8 +147,29 @@ public final class CivicUndergroundService {
         }
         return false;
     }
-    private static boolean eligible(SocietyHunterProfile profile) {
-        return profile != null && profile.hunterId != null && !profile.canonical && profile.status == HunterLifeStatus.ACTIVE
+    private static Proposal volunteers(HunterSocietySavedData data, CivicState state, LifeState life,
+                                       CountryState countries, Cell cell, long cycle) {
+        int available = 0;
+        var willing = new java.util.ArrayList<UUID>();
+        for (UUID id : cell.members()) {
+            var profile = data.getHunterProfile(id);
+            if (!eligible(state, profile) || !id.equals(profile.hunterId)
+                    || !inCity(countries, id, cell.country(), cell.city())) continue;
+            var standing = state.underground().standing(cell.id(), id, cycle);
+            if (standing == Standing.UNVERIFIED) return new Proposal(List.of(), true);
+            if (standing == Standing.LEFT) continue;
+            available++;
+            if (standing != Standing.DECLINED
+                    && CivicCrimeState.willing(state, life, id, profile.morality, profile.greed, cycle)) willing.add(id);
+        }
+        return CivicCrimeState.proposal(willing, available, life, cycle);
+    }
+
+    private static boolean eligible(CivicState state, SocietyHunterProfile profile) {
+        if (profile == null || profile.hunterId == null) return false;
+        var registration = state.registration(profile.hunterId);
+        return registration != null && !registration.player() && !profile.canonical && profile.status == HunterLifeStatus.ACTIVE
+                && registration.status() != CivicState.LicenseStatus.DECEASED && state.memorial(profile.hunterId) == null
                 && profile.isOperationallyIdle() && !profile.retirementRequested && profile.injuryDaysRemaining <= 0
                 && profile.presenceEntityId == null;
     }

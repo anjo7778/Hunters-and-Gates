@@ -208,7 +208,10 @@ public final class SocietyPortal {
                 var result=PlayerAcademyService.act(viewer,state,verb,target,value);
                 return new Outcome(result.ok(),result.message());
             }
-            case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
+            case "talk": {
+                var meeting = LifeService.meet(viewer, uuid(target));
+                return new Outcome(meeting.accepted(), meeting.message());
+            }
             case "profession_duty": {
                 var result = com.huntersandgates.immersion.ProfessionDutyService.interact(viewer, uuid(target));
                 return new Outcome(result.ok(), result.message());

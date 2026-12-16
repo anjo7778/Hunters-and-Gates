@@ -98,8 +98,13 @@ public final class CityLifeCommands {
         var state=CityLifeService.state(player.server);Property p=state==null?null:state.property(id);
         if(p==null){player.sendSystemMessage(Component.literal("This facility is still being commissioned."));return 0;}
         player.sendSystemMessage(Component.literal(p.address()+" · "+p.kind().toLowerCase(Locale.ROOT)+" · owner "+p.owner().kind().name().toLowerCase(Locale.ROOT)));
-        if(p.listed())player.sendSystemMessage(button("[Buy furnished · "+p.price()+" gold]","/huntercity buy "+quote(id)+" "+p.version()));
-        if(p.nightlyRent()>0&&p.owner().kind()==OwnerKind.PUBLIC)player.sendSystemMessage(button("[Rent one day · "+p.nightlyRent()+" gold]","/huntercity rent "+quote(id)+" 1 "+p.version()));
+        long day=CityLifeService.cycle(player.server);
+        if(hasReminder(p,player.getUUID(),day)||occupied(p,day))
+            player.sendSystemMessage(Component.literal(propertyTerms(p,player.getUUID(),day)));
+        if(!occupied(p,day)&&p.owner().kind()==OwnerKind.PUBLIC){
+            if(p.listed()&&p.price()>0)player.sendSystemMessage(button("[Buy furnished · "+p.price()+" gold]","/huntercity buy "+quote(id)+" "+p.version()));
+            if(rentOffered(p,day))player.sendSystemMessage(button("[Rent one day · "+p.nightlyRent()+" gold · ends next society day]","/huntercity rent "+quote(id)+" 1 "+p.version()));
+        }
         if(p.mayManage(player.getUUID()))player.sendSystemMessage(Component.literal("Owner access active. Guest keycards, storage, rentals and equipment use the registered deed."));
         if(p.kind().equals("WORKSHOP"))player.sendSystemMessage(button("[Local Hunter equipment counter]","/huntercity equipment "+quote(id)));
         if(!p.equipment().isEmpty()){
@@ -152,7 +157,48 @@ public final class CityLifeCommands {
         return view.open()?1:0;
     }
     private static int status(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null){player.sendSystemMessage(Component.literal("Civilian services paused: original unreadable society data is preserved."));return 0;}player.sendSystemMessage(Component.literal("City services: "+state.properties().size()+" commissioned facilities, "+state.civilians().size()+" civilians, "+state.households().size()+" households, "+state.businesses().size()+" businesses. Physical density "+state.density()+"."));player.sendSystemMessage(button("[Properties and services]","/huntercity properties"));player.sendSystemMessage(button("[Training reports]","/huntercity train reports"));return 1;}
-    private static int list(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.properties().stream().filter(p->p.listed()||p.mayManage(player.getUUID())||p.kind().equals("HOTEL")||!p.equipment().isEmpty()).limit(30).forEach(p->player.sendSystemMessage(button(p.address()+" · "+(p.mayManage(player.getUUID())?"owned":p.price()+" gold"),"/huntercity property "+quote(p.id()))));return 1;}
+    private static int list(ServerPlayer player){
+        var state=CityLifeService.state(player.server);
+        if(state==null)return 0;
+        var properties=state.properties();
+        UUID viewer=player.getUUID();
+        long day=CityLifeService.cycle(player.server);
+        // Keep personal reminders ahead of the public listing cap without sorting every deed.
+        int shown=0;
+        for(boolean reminders : new boolean[]{true,false}){
+            for(Property p:properties){
+                if(hasReminder(p,viewer,day)!=reminders)continue;
+                if(!reminders&&!p.listed()&&!p.mayManage(viewer)&&!p.kind().equals("HOTEL")&&p.equipment().isEmpty())continue;
+                player.sendSystemMessage(button(p.address()+" · "+propertyTerms(p,viewer,day),"/huntercity property "+quote(p.id())));
+                if(++shown==30)return 1;
+            }
+        }
+        return 1;
+    }
+    private static boolean occupied(Property p,long day){
+        return p.renter()!=null&&day<p.rentalUntil();
+    }
+    private static boolean rentOffered(Property p,long day){
+        return p.owner().kind()==OwnerKind.PUBLIC&&!occupied(p,day)&&p.nightlyRent()>0&&day<Long.MAX_VALUE;
+    }
+    private static boolean hasReminder(Property p,UUID viewer,long day){
+        return viewer.equals(p.renter())&&day<=p.rentalUntil();
+    }
+    private static String propertyTerms(Property p,UUID viewer,long day){
+        if(hasReminder(p,viewer,day)){
+            // Rent is prepaid. The exclusive end day is the first possible new booking.
+            long remaining=p.rentalUntil()-day;
+            if(remaining==0)return "Your rental ended today (society day "+day+") · 0 days left"
+                    +(rentOffered(p,day)?" · Rent "+p.nightlyRent()+" gold/day":"");
+            return "Your rental · "+p.nightlyRent()+" gold/day · access ends on society day "+p.rentalUntil()
+                    +" · "+remaining+(remaining==1?" day left":" days left");
+        }
+        if(p.mayManage(viewer))return "owned";
+        if(occupied(p,day))return "occupied";
+        if(rentOffered(p,day))
+            return "Rent "+p.nightlyRent()+" gold/day"+(p.listed()?" · Buy "+p.price()+" gold":"");
+        return p.price()+" gold";
+    }
     private static int reports(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.reports().stream().filter(r->r.actor().equals(player.getUUID())).sorted(java.util.Comparator.comparingLong(TrainingReport::endedTick).reversed()).limit(8).forEach(r->player.sendSystemMessage(Component.literal(r.scenario()+" "+r.grade()+" · "+r.hits()+" hits / "+Math.round(r.damage())+" actual damage / "+r.successes()+" successes · "+r.reason())));return 1;}
     private static int parcels(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.parcels().stream().filter(p->p.sender().equals(player.getUUID())||p.recipient().equals(player.getUUID())).limit(24).forEach(p->{
         player.sendSystemMessage(Component.literal(p.id()+" · "+p.status()+" · "+p.origin()+" → "+p.destination()));

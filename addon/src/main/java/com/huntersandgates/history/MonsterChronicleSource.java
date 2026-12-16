@@ -15,15 +15,51 @@ public final class MonsterChronicleSource {
     public record Progress(int next, int examined, int blocked, boolean changed) {}
     private MonsterChronicleSource() {}
 
+    private static final List<Kind> EPISODE_REPORTS = List.of(
+            Kind.MONSTER_RESPONDERS_RECORDED, Kind.MONSTER_INFESTATION_OBSERVED,
+            Kind.MONSTER_EVACUATION_OBSERVED, Kind.MONSTER_DISASTER_OBSERVED,
+            Kind.MONSTER_CONTAINMENT_OBSERVED, Kind.MONSTER_RECLAMATION_OBSERVED,
+            Kind.MONSTER_RECOVERY_OBSERVED, Kind.MONSTER_RESOLUTION_OBSERVED);
+
     private static UUID id(MonsterDisasters.Incident incident, Kind kind) {
+        return id(incident.id(), incident.civilEpisode(), kind);
+    }
+
+    private static UUID id(UUID incident, int episode, Kind kind) {
         return UUID.nameUUIDFromBytes(("huntersgates:history:monster-public:v1:" +
-                incident.id() + ":" + incident.civilEpisode() + ":" + kind.name())
+                incident + ":" + episode + ":" + kind.name())
                 .getBytes(StandardCharsets.UTF_8));
     }
 
     /** Identity of the exact public civil episode, shared by optional story participation. */
     public static UUID rootId(MonsterDisasters.Incident incident) {
         return id(incident, Kind.MONSTER_INCIDENT_OBSERVED);
+    }
+
+    /** A restored incident ledger can trail either the inbox or the archive. The first
+     * witnessed episode may be later than zero. Each episode required a distinct member. */
+    static boolean retainedIncident(WorldChronicle history, UUID incident) {
+        if (history.pendingCount() == 0 && history.archivedCount() == 0) return false;
+        for (int episode = 0; episode < MonsterDisasters.MAX_MEMBERS_PER_INCIDENT; episode++) {
+            UUID root = id(incident, episode, Kind.MONSTER_INCIDENT_OBSERVED);
+            if (history.retainedEvent(root).isPresent()) return true;
+        }
+        return false;
+    }
+
+    /** Native resolution is checked separately. An unpolled episode has no public pair to compare. */
+    static boolean consistentResolution(WorldChronicle history, MonsterDisasters.Incident prior,
+                                        UUID region, long cycle) {
+        UUID key = rootId(prior);
+        UUID end = recoveryEvidenceId(prior, true);
+        var root = history.retainedEvent(key).orElse(null);
+        var resolved = history.retainedEvent(end).orElse(null);
+        if (root == null || resolved == null) return root == null && resolved == null;
+        return root.cycle() <= resolved.cycle() && resolved.cycle() <= cycle
+                && root.equals(new Event(key, root.cycle(), region, Kind.MONSTER_INCIDENT_OBSERVED,
+                        Origin.COMMITTED, Visibility.PUBLIC, List.of(), List.of()))
+                && resolved.equals(new Event(end, resolved.cycle(), region, Kind.MONSTER_RESOLUTION_OBSERVED,
+                        Origin.COMMITTED, Visibility.PUBLIC, List.of(), List.of(key)));
     }
 
     public static UUID recoveryEvidenceId(MonsterDisasters.Incident incident, boolean resolved) {
@@ -79,6 +115,29 @@ public final class MonsterChronicleSource {
         return result == Offer.QUEUED || result == Offer.ALREADY_QUEUED || result == Offer.ALREADY_RECORDED;
     }
 
+    // Sibling milestones share a root, so checking only the candidate's own ID misses later reports.
+    // Missed episodes have no root. Each episode requires a distinct member, bounding the lookback.
+    private static boolean canObserve(WorldChronicle history, MonsterDisasters.Incident incident,
+                                      Kind milestone, long cycle) {
+        for (int episode = incident.civilEpisode(); episode >= 0; episode--) {
+            var root = history.retainedEvent(id(incident.id(), episode, Kind.MONSTER_INCIDENT_OBSERVED));
+            if (root.isEmpty()) continue;
+            if (root.get().cycle() > cycle) return false;
+            for (Kind kind : EPISODE_REPORTS) {
+                var report = history.retainedEvent(id(incident.id(), episode, kind));
+                if (report.isEmpty()) continue;
+                if (report.get().cycle() > cycle) return false;
+                // An older ecology save can arrive on a later Society cycle. A fresh
+                // escape after clearance has its own civil episode and may start over.
+                if (episode != incident.civilEpisode() || milestone == Kind.MONSTER_RESOLUTION_OBSERVED) continue;
+                if (kind == Kind.MONSTER_RESOLUTION_OBSERVED) return false;
+                if (kind == Kind.MONSTER_RECOVERY_OBSERVED && milestone != kind) return false;
+            }
+            break;
+        }
+        return true;
+    }
+
     /** No private creature, Hunter, territory or coordinate is serialized into the public chronology. */
     private static boolean importIncident(WorldChronicle history, CountryState countries,
                                            MonsterSocietyState monsters, MonsterDisasters.Incident incident,
@@ -87,7 +146,8 @@ public final class MonsterChronicleSource {
         int country = countries.countryAt(incident.anchor().x(), incident.anchor().z());
         if (country < 0) return false; // No invented regional affiliation.
         UUID region = CivicChronicleSource.countryRegion(countries.seed(), country);
-        if (!history.containsRegion(region)) return false;
+        Kind milestone = reportedMilestone(monsters, incident);
+        if (!history.containsRegion(region) || !canObserve(history, incident, milestone, cycle)) return false;
         UUID root = rootId(incident);
         if (!retain(history, new Event(root, cycle, region, Kind.MONSTER_INCIDENT_OBSERVED,
                 Origin.COMMITTED, Visibility.PUBLIC, List.of(), List.of()))) return false;
@@ -101,8 +161,7 @@ public final class MonsterChronicleSource {
                     Origin.COMMITTED, Visibility.PUBLIC, List.of(), List.of(root)))) return false;
         }
 
-        Kind kind = reportedMilestone(monsters, incident);
-        return kind == null || retain(history, new Event(id(incident, kind), cycle, region, kind,
+        return milestone == null || retain(history, new Event(id(incident, milestone), cycle, region, milestone,
                 Origin.COMMITTED, Visibility.PUBLIC, List.of(), List.of(root)));
     }
 
@@ -114,7 +173,7 @@ public final class MonsterChronicleSource {
         Objects.requireNonNull(monsters);
         if (cursor < 0 || budget < 1 || budget > MAX_BUDGET)
             throw new IllegalArgumentException("Invalid monster history cursor");
-        if (history.seed() != countries.seed() || cycle < history.startCycle())
+        if (history.seed() != countries.seed() || history.seed() != monsters.seed() || cycle < history.startCycle())
             return new Progress(0, 0, 0, false);
         var incidents = monsters.disasters().incidents();
         if (incidents.isEmpty()) return new Progress(0, 0, 0, false);

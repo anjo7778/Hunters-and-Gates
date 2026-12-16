@@ -229,6 +229,9 @@ class WorkshopReservationsTest {
         assertTrue(WorkshopCollection.releaseSettled(closed,receipt));
         assertFalse(WorkshopCollection.releaseSettled(closed,receipt));
         assertEquals(LotStatus.STORED,closed.lot(job.id()).status);
+        var releasedTag=closed.toTag().getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND).stream()
+            .map(CompoundTag.class::cast).filter(row->row.getUUID("id").equals(job.id())).findFirst().orElseThrow();
+        assertEquals(job.facility(),releasedTag.getCompound("workshop_stock").getString("facility"));
         assertEquals(LotStatus.STORED,closed.lot(pattern.id).status);
         assertNull(closed.lot(a.id).workshopFor);
         assertFalse(WorkshopReservations.protects(closed,job.station(),false));
@@ -240,10 +243,69 @@ class WorkshopReservationsTest {
         assertTrue(WorkshopCollection.currentHeld(interruptedReopen,receipt));
         assertTrue(WorkshopCollection.releaseSettled(interruptedReopen,receipt));
         assertEquals(result,interruptedReopen.lot(job.id()).stack);
+        var output=interruptedReopen.lot(job.id());
+        assertTrue(output.stockedAt(0,job.infrastructure(),job.facility(),job.deedOwner(),job.version()));
+        assertFalse(output.stockedAt(0,job.infrastructure(),"workshop-b",job.deedOwner(),job.version()));
+        assertFalse(output.stockedAt(0,"other-plan",job.facility(),job.deedOwner(),job.version()));
+        assertFalse(output.stockedAt(0,job.infrastructure(),job.facility(),UUID.randomUUID(),job.version()));
+        assertFalse(output.stockedAt(0,job.infrastructure(),job.facility(),job.deedOwner(),job.version()+1));
+        assertFalse(output.stockedAt(1,job.infrastructure(),job.facility(),job.deedOwner(),job.version()));
+        assertFalse(WorkshopReservations.reserve(interruptedReopen,job(hunter,"workshop-b",job.station(),job.pylon(),
+            debit(output,1,false))));
+        assertTrue(interruptedReopen.lot(a.id).stockedAt(0,"other-plan","workshop-b",null,0));
         assertEquals(1,interruptedReopen.productionEvidence(job.production()).orElseThrow().completedOrders());
         assertTrue(WorkshopReservations.reserve(interruptedReopen,job(hunter,"next-job",job.station(),job.pylon(),
             debit(interruptedReopen.lot(a.id),1,false))));
 
+    }
+
+    @Test void workshopStockRejectsMismatchedRecordsAndEndsWithSale(){
+        var state=new CommerceState();var hunter=UUID.randomUUID();
+        var input=stock(state,hunter,"huntersgates:argentite_ingot",1);
+        var job=job(hunter,"workshop-a",new BlockPos(1,64,1),new BlockPos(2,64,1),debit(input,1,false));
+        var product=new Lot(job.id(),Owner.hunter(hunter),stackTag(job.production().item(),1),"Output",2);
+        product.stockCountry=0;state.lots.put(product.id,product);
+        assertThrows(IllegalStateException.class,()->input.bindWorkshopOutput(job));
+        product.bindWorkshopOutput(job);
+        assertThrows(IllegalStateException.class,()->product.bindWorkshopOutput(job));
+        var saved=state.toTag();
+        for(String field:List.of("lot","hunter","country","facility","version","deed_owner","infrastructure")){
+            var altered=saved.copy();
+            var stock=altered.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(1)
+                    .getCompound("workshop_stock");
+            stock.remove(field);
+            assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(altered));
+        }
+        var wrong=saved.copy();
+        wrong.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(1).putInt("stock_country",1);
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(wrong));
+        var copied=saved.copy();
+        var lots=copied.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND);
+        lots.getCompound(0).put("workshop_stock",lots.getCompound(1).getCompound("workshop_stock").copy());
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(copied));
+        var loaded=CommerceState.fromTag(saved);
+        var original=loaded.lot(job.id());
+        original.transferTo(original.owner);
+        assertFalse(original.stockedAt(0,"other-plan","other",null,0));
+        original.transferTo(Owner.hunter(UUID.randomUUID()));
+        var buyerLot=CommerceState.fromTag(loaded.toTag()).lot(job.id());
+        assertTrue(buyerLot.stockedAt(0,"other-plan","other",null,0));
+        assertFalse(buyerLot.stockedAt(1,"other-plan","other",null,0));
+        assertEquals(product.stack,buyerLot.stack);
+    }
+
+    @Test void unlocatedAndCountryOnlyLotsKeepLegacyScope(){
+        var state=new CommerceState();
+        var lot=stock(state,UUID.randomUUID(),"huntersgates:argentite_ingot",1);
+        var saved=state.toTag();
+        assertTrue(lot.stockedAt(0,"plan","a",null,0));
+        assertTrue(lot.stockedAt(0,"plan","b",null,0));
+        assertFalse(lot.stockedAt(1,"plan","a",null,0));
+        assertEquals(saved,CommerceState.fromTag(saved).toTag());
+        saved.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).remove("stock_country");
+        var unknown=CommerceState.fromTag(saved).lot(lot.id);
+        assertEquals(-1,unknown.stockCountry);
+        assertTrue(unknown.stockedAt(1,"plan","b",null,0));
     }
 
     @Test void invalidAndOrphanedLocksFailClosed(){

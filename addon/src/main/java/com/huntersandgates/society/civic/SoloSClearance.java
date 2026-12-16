@@ -11,6 +11,8 @@ import java.util.UUID;
 /** Association evidence supplied by trusted server owners. No private stats, money or client claims.
  * Decisions concern only the solo exception. They are never entry credentials or consumable permits. */
 public final class SoloSClearance {
+    private static final UUID NIL = new UUID(0, 0);
+
     private SoloSClearance() {}
 
     public enum Action { DENY, ELIGIBLE_ONCE, PROVISIONAL, PERMANENT }
@@ -121,6 +123,7 @@ public final class SoloSClearance {
         }
         boolean qualifies() {
             return verified && success && solo && confirmedRank == 6
+                    && !NIL.equals(hunter) && !NIL.equals(raid) && !NIL.equals(gate.gateId())
                     && entrants.size() == 1 && hunter.equals(entrants.getFirst());
         }
     }
@@ -136,12 +139,24 @@ public final class SoloSClearance {
         }
     }
 
+    // Old checkpoints accepted the native missing-ID sentinel. Leave their bytes
+    // alone on review and retain only genuine IDs when the next clear commits.
+    static Proof creditedProof(Proof saved) {
+        if (saved == null || NIL.equals(saved.hunter())) return null;
+        if (!saved.raids().contains(NIL)) return saved;
+        var ids = new ArrayList<>(saved.raids());
+        ids.remove(NIL);
+        return ids.isEmpty() ? null : new Proof(saved.hunter(), ids);
+    }
+
     static Decision review(CivicState reviewer, UUID hunter, GateKey gate, int rank, boolean active, int credited,
                            List<? extends Evidence> evidence) {
         Objects.requireNonNull(hunter);
         Objects.requireNonNull(gate);
-        if (rank != 6) return new Decision(hunter, gate, Action.DENY, Reason.NOT_S_GATE, credited, List.of());
-        if (!active) return new Decision(hunter, gate, Action.DENY, Reason.INACTIVE_LICENSE, credited, List.of());
+        if (rank != 6 || NIL.equals(gate.gateId()))
+            return new Decision(hunter, gate, Action.DENY, Reason.NOT_S_GATE, credited, List.of());
+        if (!active || NIL.equals(hunter))
+            return new Decision(hunter, gate, Action.DENY, Reason.INACTIVE_LICENSE, credited, List.of());
         if (credited > 0) return new Decision(hunter, gate,
                 credited >= PERMANENT_AT ? Action.PERMANENT : Action.PROVISIONAL,
                 Reason.PRIOR_SOLO_CLEARS, credited, List.of());

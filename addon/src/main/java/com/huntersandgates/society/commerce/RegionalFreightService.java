@@ -64,6 +64,7 @@ final class RegionalFreightService {
 
     /** Called after the native money/item settlement and only for its existing funded winning bid. */
     static void receive(MinecraftServer server, Lot lot, boolean regional, long cycle) {
+        if (lot.workshopShipment != null) return;
         lot.regionalBid = false;
         lot.freight = null;
         if (!regional) {
@@ -79,7 +80,7 @@ final class RegionalFreightService {
 
     /** One observed native day per owned lot. Reroute at a stop, never teleport a partially traveled leg. */
     static void advance(MinecraftServer server, CommerceState state, Lot lot, long cycle) {
-        if (lot.status != LotStatus.IN_TRANSIT || cycle <= lot.lastActionCycle) return;
+        if (lot.workshopShipment != null || lot.status != LotStatus.IN_TRANSIT || cycle <= lot.lastActionCycle) return;
         lot.lastActionCycle = cycle;
         state.changed();
         CountryState countries = countries(server);

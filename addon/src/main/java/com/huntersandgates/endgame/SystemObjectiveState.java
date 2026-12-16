@@ -8,6 +8,7 @@ import net.minecraft.nbt.Tag;
 /** Immutable private objective history. No quest reward, XP or native lifecycle authority. */
 public final class SystemObjectiveState {
     public static final int MAX_ENTRIES=64;
+    static final String HIDDEN_DUNGEON="huntersgates:buried_annex";
     public enum Kind { HIDDEN, EMERGENCY }
     public enum Status { ACTIVE, COMPLETED, ABANDONED }
     public record Key(Kind kind,UUID target,int episode){
@@ -21,6 +22,13 @@ public final class SystemObjectiveState {
             Objects.requireNonNull(key);Objects.requireNonNull(status);
             if(acceptedAt<0||(status==Status.ACTIVE?finishedAt!=-1:finishedAt<acceptedAt))
                 throw new IllegalArgumentException("Invalid objective time");
+        }
+
+        /** Only receipts from this player's private archive. Its save can be ahead of the world clock. */
+        boolean confirmsHiddenClear(SystemArchiveLedger.Entry clear,long now){
+            return status==Status.ACTIVE&&key.kind()==Kind.HIDDEN&&key.target().equals(clear.instance())
+                    &&HIDDEN_DUNGEON.equals(clear.dungeon())&&clear.completedBosses()>=2
+                    &&acceptedAt<=clear.observedAt()&&clear.observedAt()<=now;
         }
     }
     private final List<Entry> entries;

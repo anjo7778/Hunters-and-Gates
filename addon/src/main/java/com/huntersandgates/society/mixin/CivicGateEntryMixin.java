@@ -58,7 +58,9 @@ public abstract class CivicGateEntryMixin {
             at=@At("RETURN"),require=1)
     private static void huntersgates$rememberReservation(ServerPlayer player, Entity gate,
             List<SocietyHunterProfile> helpers, boolean remote, CallbackInfo callback) {
-        NativeGateClearance.remember(player,gate,helpers);
+        if (NativeGateClearance.enabled())
+            NativeGateClearance.remember(player,gate,helpers,
+                    1+helperSearchLimit(DungeonExpansionCompatibility.gateRank(gate)));
     }
     @Inject(method="clearPendingPublicParty(Lnet/minecraft/server/level/ServerPlayer;)V",at=@At("HEAD"),require=1)
     private static void huntersgates$discardReservation(ServerPlayer player,CallbackInfo callback) {

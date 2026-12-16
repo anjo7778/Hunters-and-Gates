@@ -284,14 +284,19 @@ public final class GateAccessService {
         lines.add("Owner: " + (owner.owned() ? owner.guild() == null ? "unverified" : owner.guild().name : "unclaimed")
                 + " · access policy: " + (rule == null ? "public" : rule.restriction().name().toLowerCase(java.util.Locale.ROOT)));
         if(NativeGateClearance.enabled()) {
-            lines.add(GateClearance.requirements(NativeGateClearance.assessed(gate)));
+            lines.add(GateClearance.requirements(NativeGateClearance.publicAssessment(gate)));
             lines.add("Site permissions are checked for each Hunter. They do not approve the raid.");
             lines.add("Use /huntergates readiness for a private check. Use /huntergates solo apply to request and attempt solo entry.");
         }
         var solo = authorize(player, gate, Mode.SOLO);
         var party = authorize(player, gate, Mode.PARTY);
-        lines.add("Solo entry permission: " + (solo.allowed() ? "accepted; standard readiness still applies" : solo.reason()));
-        lines.add("Party entry permission: " + (party.allowed() ? "accepted; each player needs permission and readiness" : party.reason()));
+        if (NativeGateClearance.enabled()) {
+            lines.add("Solo site access · " + (solo.allowed() ? "Allowed here. Separate solo clearance required." : solo.reason()));
+            lines.add("Party site access · " + (party.allowed() ? "Allowed here. Check every member and the current roster." : party.reason()));
+        } else {
+            lines.add("Solo entry permission: " + (solo.allowed() ? "accepted; standard readiness still applies" : solo.reason()));
+            lines.add("Party entry permission: " + (party.allowed() ? "accepted; each player needs permission and readiness" : party.reason()));
+        }
         long now = cycle(server);
         for (Grant grant : services.civic().gateRights().grants()) {
             if (grant.key().equals(key(gate)) && grant.recipient().equals(player.getUUID()) && grant.expiresCycle() > now)

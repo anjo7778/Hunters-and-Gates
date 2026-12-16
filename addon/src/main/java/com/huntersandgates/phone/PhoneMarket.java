@@ -133,4 +133,16 @@ public final class PhoneMarket {
     private static void text(String value, int max) {
         if (value == null || value.length() > max) throw new IllegalArgumentException("Invalid market text");
     }
+
+    static List<Action> listingOrder(boolean shop) {
+        return shop ? List.of(Action.OPEN_FIXED_PRICE, Action.OPEN_AUCTION)
+                : List.of(Action.OPEN_AUCTION, Action.OPEN_FIXED_PRICE);
+    }
+
+    static String counterHelp(boolean canList) {
+        return (canList ? "Choose List fixed price to offer the whole held stack."
+                        : "To list an eligible stack, hold it in your main hand and your phone in your offhand.")
+                + " A buyer must pay first. After a sale, reopen the phone and choose Bank > Collect proceeds."
+                + " Shop checkout needs your bank card.";
+    }
 }

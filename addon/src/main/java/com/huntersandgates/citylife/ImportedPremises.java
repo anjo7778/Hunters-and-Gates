@@ -131,9 +131,31 @@ public final class ImportedPremises {
     }
 
     public Map<String,Site> sites() { return sites; }
+    String cityKey() { return district.city(); }
+    int countryId() { return district.legacyCountry(); }
+    int cityId() { return district.legacyCity(); }
     String infrastructure() { return district.infrastructure(); }
     String districtId() { return district.city() + "/" + district.district(); }
     boolean sameIndex(ImportedPremises other) { return district.equals(other.district); }
+
+    /** Arrival, directions and transactions must agree on exactly one facility for a desk. */
+    String uniqueCounter(Survey survey, Position clicked) {
+        if (clicked == null) return null;
+        String found = null;
+        for (var entry : sites.entrySet()) {
+            var site = entry.getValue();
+            if (!clicked.equals(survey.counter(site))) continue;
+            if (found != null || !ImportedRoom.adjacent(site.destination(),clicked)) return null;
+            found = entry.getKey();
+        }
+        return found;
+    }
+
+    /** Reproduce a single-site review without changing either geographic identity. */
+    ImportedPremises singleSite(String id) {
+        return new ImportedPremises(district.infrastructure(),district.city(),district.district(),
+                district.legacyCountry(),district.legacyCity(),List.of(sites.get(id)));
+    }
 
     public String encode() {
         String json = JSON.toJson(district);
@@ -198,7 +220,8 @@ public final class ImportedPremises {
         return property != null && property.kind().equals(site.kind().name())
                 && property.country() == district.legacyCountry() && property.city() == district.legacyCity()
                 && property.address().equals(site.address()) && (!site.kind().residential() || property.locked())
-                && (!CityLifeState.BUSINESS.contains(property.kind()) || state.business(property.id()) != null);
+                && (!CityLifeState.BUSINESS.contains(property.kind()) || state.business(property.id()) != null)
+                && !state.retailBusinessMismatch(property.id());
     }
 
     /** Per-site staged install. No world writes, implicit binding, or restoration of missing businesses. */
@@ -235,6 +258,7 @@ public final class ImportedPremises {
                 || !district.infrastructure().equals(state.infrastructureFingerprint())) return false;
         // An intact approach does not clear a second unfinished local repair.
         // Keep the live route and Gate survey authoritative after completion.
+        if (state.ordinaryRetailRepairPending(id)) return false;
         if ((site.kind() == FacilityKind.HOSPITAL || CityLifeState.RESIDENTIAL.contains(site.kind().name()))
                 && state.repairs().stream().anyMatch(job -> id.equals(job.facility()) && !job.complete()))
             return false;
@@ -267,5 +291,58 @@ public final class ImportedPremises {
         Site site = id == null ? null : sites.get(id);
         return site != null && site.destination().equals(feet) && actor != null && cycle >= 0
                 && ready(state, id, survey) && state.property(id).mayEnter(actor, cycle);
+    }
+
+    private boolean publicShop(CityLifeState state, String id, Survey survey, Position counter) {
+        var site = id == null ? null : sites.get(id);
+        if (site == null || site.kind() != FacilityKind.SHOP || survey == null
+                || !id.equals(uniqueCounter(survey, counter))) return false;
+        var deed = state.property(id);
+        return !deed.locked() && deed.owner().kind() == CityLifeState.OwnerKind.PUBLIC
+                && deed.renter() == null && !state.hasPendingRepair(id);
+    }
+
+    private static boolean onShift(CityLifeState state, String id, CityLifeState.Civilian clerk) {
+        if (clerk == null || state.civilian(clerk.id()) != clerk || clerk.health() <= 0
+                || clerk.routine() != CityLifeState.Routine.WORKING || !id.equals(clerk.workplace())
+                || !id.equals(clerk.location()) || clerk.trip() != null || !clerk.destination().isEmpty()) return false;
+        var business = state.business(id);
+        return business != null && business.job() == clerk.job() && business.employees().contains(clerk.id());
+    }
+
+    /** Observed in this tick only. A saved position is never proof of a loaded employee. */
+    record ClerkView(UUID id, int health, double x, double y, double z) {
+        boolean at(CityLifeState.Civilian clerk, Position counter) {
+            if (clerk == null || counter == null || !clerk.id().equals(id) || health != clerk.health()
+                    || !Double.isFinite(y) || Math.floor(y) != counter.y()) return false;
+            double dx = x - (counter.x() + 0.5), dy = y - counter.y(), dz = z - (counter.z() + 0.5);
+            return dx*dx + dy*dy + dz*dz <= 2.5 * 2.5;
+        }
+    }
+
+    /** Exact commissioned workplace. This is not a point to spawn a worker or a customer's access permit. */
+    Position shopWorkplace(CityLifeState state, String id, Survey survey, CityLifeState.Civilian clerk) {
+        if (state == null || id == null || !onShift(state, id, clerk)) return null;
+        var site = sites.get(id);
+        if (site == null || site.kind() != FacilityKind.SHOP || !ready(state, id, survey)) return null;
+        var counter = survey.counter(site);
+        return publicShop(state, id, survey, counter) ? counter : null;
+    }
+
+    boolean retainsShopClerk(CityLifeState state, String id, Survey survey, Position counter,
+                             CityLifeState.Civilian clerk, ClerkView body) {
+        return body != null && body.at(clerk, counter) && counter.equals(shopWorkplace(state, id, survey, clerk));
+    }
+
+    /** Context for market directions only. A clerk can explain how to list, never buy on the visitor's behalf. */
+    boolean staffedShop(CityLifeState state, String id, Survey survey, Position counter, Position feet,
+                        UUID visitor, long cycle, java.util.function.Predicate<CityLifeState.Civilian> present) {
+        if (present == null || !atService(state, id, survey, feet, visitor, cycle)
+                || !publicShop(state, id, survey, counter)) return false;
+        for (var employee : state.business(id).employees()) {
+            var clerk = state.civilian(employee);
+            if (!employee.equals(visitor) && onShift(state, id, clerk) && present.test(clerk)) return true;
+        }
+        return false;
     }
 }

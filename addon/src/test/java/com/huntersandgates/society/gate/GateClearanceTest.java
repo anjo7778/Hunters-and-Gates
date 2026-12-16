@@ -4,6 +4,14 @@ import com.huntersandgates.society.raid.GateRaidRoster.*;
 import static com.huntersandgates.society.gate.GateClearance.*;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.Tag;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.*;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.civic.GateRightsState;
@@ -18,6 +26,122 @@ class GateClearanceTest {
         return new Plan(id(100),"minecraft:overworld",rank,id(1),route,guild,"claim1",List.of(crew));
     }
     static Review again(Plan p,String prior,Consent c) {return inspect(p,20,"","",c,prior);}
+    private static CompoundTag guildRaid(UUID guild) {
+        var gate=new CompoundTag();
+        gate.putBoolean("hs_live_npc_raid",true);
+        gate.putBoolean("hs_raid_occupied",true);
+        gate.putString("hs_raid_party_type","NPC_GUILD");
+        gate.putUUID("hs_raid_party_id",id(20));
+        gate.putUUID("hs_raid_party_guild",guild);
+        gate.putUUID("hs_raid_party_owner",id(30));
+        gate.putLong("hs_raid_party_started",110);
+        gate.putLong("hs_live_npc_raid_started",110);
+        var roster=new ListTag();
+        for(int n=1;n<=3;n++) {
+            var row=new CompoundTag();
+            row.putUUID("id",id(n));
+            row.putString("kind","GUILD_HUNTER");
+            roster.add(row);
+        }
+        gate.put("hs_raid_party_members",roster);
+        return gate;
+    }
+
+    private static CompoundTag reload(CompoundTag tag) throws IOException {
+        var bytes=new ByteArrayOutputStream();
+        NbtIo.writeCompressed(tag,bytes);
+        return NbtIo.readCompressed(new ByteArrayInputStream(bytes.toByteArray()),
+                NbtAccounter.create(65536));
+    }
+
+    @Test void aCompetingGuildCannotAliasTheSameSavedNpcParty() throws IOException {
+        var original=OccupiedRaid.read(reload(guildRaid(id(40))));
+        assertNotNull(original);
+        assertEquals(original,OccupiedRaid.read(reload(guildRaid(id(40)))));
+        assertNotEquals(original,OccupiedRaid.read(reload(guildRaid(id(41)))));
+    }
+
+    @Test void npcGuildOccupancyRequiresAnIdentifiableGuild() throws IOException {
+        var gate=guildRaid(id(40));
+        gate.remove("hs_raid_party_guild");
+        assertNull(OccupiedRaid.read(reload(gate)));
+        gate.putUUID("hs_raid_party_guild",new UUID(0,0));
+        assertNull(OccupiedRaid.read(reload(gate)));
+        gate.putUUID("hs_raid_party_guild",id(40));
+        gate.putByte("hs_raid_occupied",(byte)2);
+        assertNull(OccupiedRaid.read(reload(gate)));
+    }
+
+    @Test void onlyTheDispatchedGuildMatchesALiveUnreinforcedOperation() throws IOException {
+        var site=new GateRightsState.GateKey(id(100),"minecraft:overworld");
+        var gate=reload(guildRaid(id(40)));
+        var roster=List.of(id(3),id(2),id(1));
+        assertTrue(OccupiedRaid.confirmsGuild(site,gate,site,id(20),id(40),roster));
+        assertFalse(OccupiedRaid.confirmsGuild(site,gate,site,id(20),id(41),roster));
+        assertFalse(OccupiedRaid.confirmsGuild(site,gate,site,id(20),id(30),roster)); // owner
+        assertFalse(OccupiedRaid.confirmsGuild(site,gate,site,id(21),id(40),roster));
+        assertFalse(OccupiedRaid.confirmsGuild(site,gate,new GateRightsState.GateKey(id(101),"minecraft:overworld"),
+                id(20),id(40),roster));
+        assertFalse(OccupiedRaid.confirmsGuild(site,gate,new GateRightsState.GateKey(id(100),"minecraft:the_end"),
+                id(20),id(40),roster));
+        for(var wrong:List.of(List.of(id(1),id(2)), List.of(id(1),id(2),id(2)), List.of(id(1),id(2),id(4))))
+            assertFalse(OccupiedRaid.confirmsGuild(site,gate,site,id(20),id(40),wrong));
+
+        gate.putUUID("hs_raid_party_owner",id(31));
+        gate.putLong("hs_live_npc_raid_started",120); // transit can delay combat
+        assertTrue(OccupiedRaid.confirmsGuild(site,reload(gate),site,id(20),id(40),roster));
+        gate.putBoolean("hs_live_npc_raid",false);
+        assertFalse(OccupiedRaid.confirmsGuild(site,reload(gate),site,id(20),id(40),roster));
+        gate.putBoolean("hs_live_npc_raid",true);
+        gate.putString("hs_raid_party_type","SOLO");
+        assertFalse(OccupiedRaid.confirmsGuild(site,gate,site,id(20),id(40),roster));
+        gate.putString("hs_raid_party_type","NPC_GUILD");
+        gate.getList("hs_raid_party_members",Tag.TAG_COMPOUND).getCompound(0).putString("kind","PLAYER");
+        assertFalse(OccupiedRaid.confirmsGuild(site,reload(gate),site,id(20),id(40),roster));
+    }
+
+    @Test void onlyAnEnteredPlayerOfTheCurrentPartyCanVerifyTheGate() {
+        var session=new CompoundTag();
+        session.putUUID("hs_active_gate",id(100));
+        session.putUUID("hs_active_gate_party_id",id(20));
+        session.putBoolean("hs_active_gate_entered",true);
+        var occupation=new CompoundTag();
+        occupation.putBoolean("hs_raid_occupied",true);
+        occupation.putUUID("hs_raid_party_id",id(20));
+        var roster=new ListTag();
+        for(int n=1;n<=3;n++) {
+            var row=new CompoundTag();
+            row.putUUID("id",id(n));
+            row.putString("kind",n==3?"INDEPENDENT_HUNTER":"PLAYER");
+            roster.add(row);
+        }
+        occupation.put("hs_raid_party_members",roster);
+        assertTrue(OccupiedRaid.confirmsPlayer(id(100),id(2),session,occupation));
+        assertFalse(OccupiedRaid.confirmsPlayer(id(101),id(2),session,occupation));
+        assertFalse(OccupiedRaid.confirmsPlayer(id(100),id(3),session,occupation));
+        assertFalse(OccupiedRaid.confirmsPlayer(id(100),id(4),session,occupation));
+        occupation.putUUID("hs_raid_party_id",id(21));
+        assertFalse(OccupiedRaid.confirmsPlayer(id(100),id(2),session,occupation));
+        occupation.putUUID("hs_raid_party_id",id(20));
+        session.putInt("hs_active_gate_entered",1);
+        assertFalse(OccupiedRaid.confirmsPlayer(id(100),id(2),session,occupation));
+        session.putBoolean("hs_active_gate_entered",true);
+        roster.getCompound(2).putUUID("id",id(1));
+        assertFalse(OccupiedRaid.confirmsPlayer(id(100),id(2),session,occupation));
+    }
+
+    @Test void aCorrectionInvalidatesTheOldReviewEvenWhenTheSamePartyQualifies() {
+        var crew=List.of(m(1,Rank.D),m(2,Rank.D),m(3,Rank.E),m(4,Rank.E),m(5,Rank.E));
+        var provisional=plan(Gate.E,Route.LOBBY,null,crew.toArray(Member[]::new));
+        var corrected=plan(Gate.D,Route.LOBBY,null,crew.toArray(Member[]::new));
+        String stamp=provisional.identity();
+        assertTrue(inspect(provisional,5,"","",null,stamp).cleared());
+        assertFalse(inspect(corrected,5,"","",null,stamp).cleared());
+        assertFalse(inspect(corrected,5,"Rights changed","",null,null).cleared());
+        assertFalse(inspect(corrected,5,"","Needs aid",null,null).cleared());
+        assertTrue(inspect(corrected,5,"","",null,null).cleared());
+    }
+
     @Test void capacityIsSeparateFromClearanceAndCombat() {
         var p=plan(Gate.D,Route.LOBBY,null,m(1,Rank.D),m(2,Rank.D),m(3,Rank.E),m(4,Rank.E),m(5,Rank.E));
         var r=inspect(p,4,"","Equipment damaged.",null,null);
@@ -122,5 +246,51 @@ class GateClearanceTest {
         assertTrue(requirements(Gate.A).contains("15 Hunters total, including 10 A or 1 S"));
         assertTrue(requirements(Gate.S).contains("at least 2 S Hunters, guild coordination and explicit Association approval"));
         assertFalse(requirements(null).contains("E Gate"));
+    }
+
+    @Test void independentEPreviewIsBoundToTheExactPartyAndRecheckedOnEntry() throws IOException {
+        var leader=m(1,Rank.E);
+        var helper=m(2,Rank.E);
+        var second=m(4,Rank.E);
+        var team=plan(Gate.E,Route.INDEPENDENT_HELP,null,leader,helper,second);
+        var offer=preview(team,3,"","");
+        assertEquals(team.identity(),offer.stamp());
+        assertTrue(offer.feedback().contains("still requires"));
+        assertFalse(offer.feedback().contains(offer.stamp()));
+        var tags=new CompoundTag();
+        tags.putString("stamp",offer.stamp());
+        var bytes=new ByteArrayOutputStream();
+        NbtIo.write(tags,new java.io.DataOutputStream(bytes));
+        String restored=NbtIo.read(new java.io.DataInputStream(new ByteArrayInputStream(bytes.toByteArray()))).getString("stamp");
+        assertTrue(inspect(team,3,"","",null,restored).cleared());
+        assertTrue(inspect(team,3,"Permission expired.","",null,restored).explanation().contains("Permission expired."));
+        assertFalse(inspect(team,3,"","Helper conflict.",null,restored).cleared());
+        assertFalse(inspect(team,3,"","",null,"").cleared());
+        assertTrue(inspect(team,3,"","",null,"").explanation().contains("No current roster review"));
+        var switched=plan(Gate.E,team.route(),null,leader,helper,m(6,Rank.E));
+        assertTrue(inspect(switched,3,"","",null,restored).explanation().contains("team changed"));
+        var revoked=new Member(new Hunter(id(4),Rank.E,true,false,true,false),false,7,9,null);
+        var changed=plan(Gate.E,team.route(),null,leader,helper,revoked);
+        assertTrue(inspect(changed,3,"","",null,restored).explanation().contains("unlicensed"));
+        assertNull(preview(changed,3,"","").stamp());
+        assertTrue(offer.stamp().equals(team.identity()));
+    }
+
+    @Test void previewExplainsShortageInsteadOfStampingAFullOrShortNativeListBlindly() {
+        var leader=m(1,Rank.E);
+        var helper=m(2,Rank.E);
+        var pair=plan(Gate.E,Route.INDEPENDENT_HELP,null,leader,helper);
+        var shortage=preview(pair,3,"","");
+        assertNull(shortage.stamp());
+        assertEquals("Need 1 more eligible Hunter (E+).",shortage.feedback());
+        assertFalse(shortage.feedback().contains("team changed"));
+        var trio=plan(Gate.E,pair.route(),null,leader,helper,m(4,Rank.E));
+        assertNull(preview(trio,2,"","").stamp());
+        assertTrue(preview(trio,2,"","").feedback().contains("2 places"));
+        assertNull(preview(trio,3,"Permit expired.","").stamp());
+        assertNull(preview(trio,3,"","Helper conflict.").stamp());
+        assertNull(preview(plan(Gate.E,pair.route(),null,leader,helper,helper),3,"","").stamp());
+        assertNull(preview(null,3,"","").stamp());
+        assertNull(preview(plan(Gate.E,Route.SOLO,null,leader),3,"","").stamp());
     }
 }

@@ -1,5 +1,7 @@
 package com.huntersandgates.citylife;
 
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
 import com.google.gson.JsonParser;
 import com.huntersandgates.citylife.CityLifeState.*;
 import java.util.List;
@@ -71,6 +73,26 @@ final class CityLifeStateTest {
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/hospital/0",11));
         assertEquals(buyer-8,person.gold());assertEquals(business+8,state.business("f/0/0/shop/0").cash());assertEquals(total,state.totalGold());
+    }
+    @Test void parkingWaitsForEveryLocalInspectionAcrossRestart(){
+        var state=populated();
+        String parking="f/0/0/parking/0",other="f/0/0/garage/0";
+        state.registerFacility(parking,"PARKING",0,0,"30 Cedar Avenue");
+        state.registerFacility(other,"GARAGE",0,0,"32 Cedar Avenue");
+        var first=new RepairBlock(new Position(12,80,9),"minecraft:stone",java.util.Map.of());
+        var second=new RepairBlock(new Position(13,80,9),"minecraft:stone",java.util.Map.of());
+        var inspected=new RepairJob(UUID.randomUUID(),parking,List.of(first),1);
+        var pending=new RepairJob(UUID.randomUUID(),parking,List.of(second),2);
+        state.repairs.put(inspected.id,inspected);
+        state.repairs.put(pending.id,pending);
+        inspected.cursor=1;
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(restored.hasPendingRepair(parking));
+        assertFalse(restored.hasPendingRepair(other));
+        assertFalse(restored.ordinaryRetailRepairPending(parking));
+        restored.repairs.get(pending.id).cursor=1;
+        assertFalse(restored.hasPendingRepair(parking));
+        assertEquals(0,restored.repairs.get(inspected.id).restored);
     }
     @Test void pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected(){
         var state=populated();String shop="f/0/0/shop/0";
@@ -312,5 +334,126 @@ final class CityLifeStateTest {
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
         state.hunterJourneys.remove(duplicate.hunter);journey.trip=null;
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+    }
+    @Test void noPartialOrUnbackedNecessitiesPaymentEvenAfterReopen(){
+        var state=populated();String shop="f/0/0/shop/0";
+        UUID buyer=state.civilians().iterator().next().id();
+        var stock=state.business(shop).stock;
+        stock.replaceAll((good,count)->0);
+        for(int bread=0;bread<=1;bread++){
+            stock.put(Good.BREAD,bread);stock.put(Good.APPLE,bread);
+            String before=CityLifeCodec.encode(state);
+            var reopened=CityLifeCodec.decode(before);
+            assertFalse(reopened.purchaseNecessities(buyer,shop,10));
+            assertEquals(before,CityLifeCodec.encode(reopened));
+        }
+        stock.put(Good.BAKED_POTATO,1);
+        assertTrue(state.purchaseNecessities(buyer,shop,10));
+        assertEquals(1,state.business(shop).stock().get(Good.BREAD).intValue());
+    }
+    @Test void necessitiesConsumeExactValueOnceAcrossCountersAndReload(){
+        var state=populated();String shop="f/0/0/shop/0", restaurant="f/0/0/restaurant/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"24 Forest Lane");
+        var buyer=state.civilians().iterator().next();var store=state.business(shop);
+        var before=store.stock();long gold=buyer.gold(),cash=store.cash(),all=state.totalGold();
+        assertTrue(state.purchaseNecessities(buyer.id(),shop,10));
+        var next=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(gold-8,next.civilian(buyer.id()).gold());
+        assertEquals(cash+8,next.business(shop).cash());assertEquals(all,next.totalGold());
+        assertEquals(8,next.business(shop).totalSales());
+        var after=next.business(shop).stock();
+        assertEquals(before.get(Good.APPLE)-1,after.get(Good.APPLE).intValue());
+        assertEquals(before.get(Good.BAKED_POTATO)-1,after.get(Good.BAKED_POTATO).intValue());
+        assertEquals(before.get(Good.BREAD),after.get(Good.BREAD));
+        var snapshot=CityLifeCodec.encode(next);
+        assertFalse(next.purchaseNecessities(buyer.id(),restaurant,10));
+        assertFalse(next.purchaseNecessities(buyer.id(),shop,9));
+        assertEquals(snapshot,CityLifeCodec.encode(next));
+    }
+    @Test void twoLoavesCoverAnEightGoldShortageWithoutTakingTheLastApple(){
+        var state=populated();String facility="f/0/0/supermarket/0";
+        state.registerFacility(facility,"SUPERMARKET",0,0,"1 Market Lane");
+        var buyer=state.civilians().iterator().next();
+        var store=state.business(facility);
+        store.stock.put(Good.BAKED_POTATO,0);store.stock.put(Good.APPLE,1);store.stock.put(Good.BREAD,2);
+        assertTrue(state.purchaseNecessities(buyer.id(),facility,21));
+        var next=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(0,next.business(facility).stock().get(Good.BREAD).intValue());
+        assertEquals(1,next.business(facility).stock().get(Good.APPLE).intValue());
+        assertFalse(next.purchaseNecessities(buyer.id(),facility,22));
+    }
+    @Test void necessitiesOverflowRefusalPreservesTheEntireStore(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var buyer=state.civilians().iterator().next();
+        state.business(shop).totalSales=Long.MAX_VALUE-7;
+        var before=CityLifeCodec.encode(state);
+        assertFalse(state.purchaseNecessities(buyer.id(),shop,10));
+        assertEquals(before,CityLifeCodec.encode(state));
+        state.business(shop).totalSales=Long.MAX_VALUE-8;
+        assertTrue(state.purchaseNecessities(buyer.id(),shop,10));
+        assertEquals(Long.MAX_VALUE,CityLifeCodec.decode(CityLifeCodec.encode(state)).business(shop).totalSales());
+    }
+
+    private static final class Attached implements SocietyServicesCarrier {
+        SocietyServicesState services;
+        net.minecraft.nbt.Tag quarantine;
+        public SocietyServicesState hg$getServices() { return services; }
+        public net.minecraft.nbt.Tag hg$getQuarantinedServices() { return quarantine; }
+        public void hg$setServices(SocietyServicesState state) { throw new AssertionError("Unexpected write"); }
+        public void hg$setQuarantinedServices(net.minecraft.nbt.Tag tag) { throw new AssertionError("Unexpected write"); }
+    }
+
+    @Test void newResponseUsesTheAttachedJourneyWithoutCreatingOrRepairingServices() {
+        var owner = new Attached();
+        var hunter = UUID.randomUUID();
+        assertTrue(SocietyServicesCarrier.travelAllowsNewResponse(owner, hunter));
+        assertNull(owner.services);
+        assertFalse(SocietyServicesCarrier.travelAllowsNewResponse(null, hunter));
+        assertFalse(SocietyServicesCarrier.travelAllowsNewResponse(owner, null));
+        owner.quarantine = new net.minecraft.nbt.CompoundTag();
+        assertFalse(SocietyServicesCarrier.travelAllowsNewResponse(owner, hunter));
+        owner.services = new SocietyServicesState();
+        assertFalse(SocietyServicesCarrier.travelAllowsNewResponse(owner, hunter));
+        owner.quarantine = null;
+        assertTrue(SocietyServicesCarrier.travelAllowsNewResponse(owner, hunter));
+    }
+
+    @Test void newResponseChecksEveryJourneyStageForOnlyTheSelectedHunter() {
+        var owner = new Attached();
+        owner.services = new SocietyServicesState();
+        UUID hunter = UUID.randomUUID(), free = UUID.randomUUID();
+        for (var kind : JourneyKind.values()) {
+            var j = new HunterJourney(hunter,UUID.randomUUID(),kind,"f/0/0/house/0","f/0/0/shop/0",
+                    new Position(10,71,20),9);
+            owner.services.cityLife().hunterJourneys.put(hunter,j);
+            for (var stage : JourneyStage.values()) {
+                j.stage = stage;
+                boolean released = stage == JourneyStage.ARRIVED || stage == JourneyStage.CANCELLED;
+                assertEquals(released,SocietyServicesCarrier.travelAllowsNewResponse(owner,hunter),kind+" "+stage);
+                assertTrue(SocietyServicesCarrier.travelAllowsNewResponse(owner,free));
+                assertSame(j,owner.services.cityLife().hunterJourney(hunter));
+                assertEquals(stage,j.stage());
+            }
+        }
+    }
+
+    @Test void aReloadedEmergencyPassengerStillOwnsTheTicketUntilTheJourneyCloses() {
+        var state = populated();
+        UUID hunter = UUID.randomUUID(), operation = UUID.randomUUID(), ticket = UUID.randomUUID();
+        var j = new HunterJourney(hunter,operation,JourneyKind.EMERGENCY,"f/0/0/house/0","f/0/0/shop/0",
+                new Position(10,71,20),9);
+        j.view = UUID.randomUUID();
+        j.trip = ticket;
+        j.stage = JourneyStage.TRAVELLING;
+        state.hunterJourneys.put(hunter,j);
+        var restored = CityLifeCodec.decode(CityLifeCodec.encode(state)).hunterJourney(hunter);
+        var owner = new Attached();
+        owner.services = new SocietyServicesState();
+        owner.services.cityLife().hunterJourneys.put(hunter,restored);
+        assertFalse(SocietyServicesCarrier.travelAllowsNewResponse(owner,hunter));
+        assertEquals(ticket,restored.trip());
+        assertEquals(operation,restored.operation());
+        restored.stage = JourneyStage.ARRIVED;
+        assertTrue(SocietyServicesCarrier.travelAllowsNewResponse(owner,hunter));
     }
 }

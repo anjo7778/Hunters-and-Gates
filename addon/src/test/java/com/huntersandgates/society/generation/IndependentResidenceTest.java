@@ -182,6 +182,80 @@ class IndependentResidenceTest {
         assertEquals(1, state.citizen(NEXT).city());
     }
 
+    @Test void missingProfileDuringReconciliationCannotFreeTheLastLocalPlace() {
+        for (boolean returnedFirst : List.of(false, true)) {
+            var original = region();
+            place(original, FALLEN, 1);
+            place(original, SURVIVOR, 1);
+            original.observe(FALLEN, null, false, false, 50, -1);
+            // A sweep without a profile marks even a living citizen inactive.
+            original.observe(SURVIVOR, null, false, false, 50, -1);
+            var state = CountryState.restore(original.save());
+            if (returnedFirst) state.observe(SURVIVOR, null, true, false, 50, -1);
+            IndependentResidence.register(state, RECRUIT, 3,
+                    () -> state.enroll(RECRUIT, false, "Test", 0, 0, false, null, 3),
+                    id -> id.equals(FALLEN) ? DEAD : returnedFirst ? LIVING : UNKNOWN);
+            // The ordinary population owner can still enroll its candidate at the default home.
+            state.enroll(RECRUIT, false, "Test", 0, 0, false, null, 3);
+            var restored = CountryState.restore(state.save());
+            restored.observe(SURVIVOR, null, true, false, 50, -1);
+            register(restored, RECRUIT, 4, Set.of(FALLEN));
+            assertEquals(0, restored.citizen(RECRUIT).city());
+            assertEquals(-1, restored.citizen(RECRUIT).lastMigrationCycle());
+            assertEquals(1, restored.citizen(SURVIVOR).city());
+            assertTrue(restored.citizen(SURVIVOR).active());
+            assertFalse(restored.citizen(SURVIVOR).available());
+            assertEquals(-1, restored.citizen(SURVIVOR).physicalCountry());
+            assertEquals(3, restored.citizenCount());
+        }
+    }
+
+    @Test void unresolvedResidentReservesOnlyOnePlaceAndLaterConfirmedLossStillCounts() {
+        var initial = region();
+        for (var id : List.of(FALLEN, SECOND, SURVIVOR)) {
+            place(initial, id, 1);
+            initial.observe(id, null, false, false, 50, -1);
+        }
+        var state = CountryState.restore(initial.save());
+        for (var applicant : List.of(RECRUIT, NEXT)) {
+            IndependentResidence.register(state, applicant, 3,
+                    () -> state.enroll(applicant, false, "Test", 0, 0, false, null, 3),
+                    id -> id.equals(SURVIVOR) ? UNKNOWN : id.equals(RECRUIT) ? LIVING : DEAD);
+            state.enroll(applicant, false, "Test", 0, 0, false, null, 3);
+        }
+        var restored = CountryState.restore(state.save());
+        assertEquals(1, restored.citizen(RECRUIT).city());
+        assertEquals(0, restored.citizen(NEXT).city());
+        var civic = new CivicState();
+        civic.observe(SURVIVOR, false, "Resident", 0, "E", DECEASED, 4);
+        var saved = CivicState.fromJson(civic.toJson());
+        var life = new LifeState();
+        assertFalse(IndependentResidence.recordedLoss(SURVIVOR, 3, life, saved));
+        assertTrue(IndependentResidence.recordedLoss(SURVIVOR, 4, life, saved));
+        var later = new UUID(41, 9);
+        IndependentResidence.register(restored, later, 4,
+                () -> restored.enroll(later, false, "Test", 0, 0, false, null, 4),
+                id -> id.equals(FALLEN) || id.equals(SECOND)
+                        || IndependentResidence.recordedLoss(id, 4, life, saved) ? DEAD : LIVING);
+        assertEquals(1, restored.citizen(later).city());
+        assertEquals(-1, restored.citizen(later).physicalCountry());
+        assertFalse(restored.citizen(SURVIVOR).active());
+    }
+
+    @Test void knownRetirementNeitherCreatesALossNorReservesAnotherHuntersPlace() {
+        var state = region();
+        place(state, SURVIVOR, 1);
+        state.observe(SURVIVOR, null, false, false, 50, -1);
+        IndependentResidence.register(state, RECRUIT, 3, () -> fail("Retirement alone"),
+                id -> IndependentResidence.Resident.RETIRED);
+        place(state, FALLEN, 1);
+        IndependentResidence.register(state, RECRUIT, 4,
+                () -> state.enroll(RECRUIT, false, "Test", 0, 0, false, null, 4),
+                id -> id.equals(FALLEN) ? DEAD : IndependentResidence.Resident.RETIRED);
+        assertEquals(1, state.citizen(RECRUIT).city());
+        assertFalse(state.citizen(SURVIVOR).active());
+    }
+
     @Test void missingRetiredAndPlayerRecordsAreNotEvidenceOfLoss() {
         var state = region();
         place(state, FALLEN, 1);

@@ -687,7 +687,16 @@ public final class RoadTrafficServer {
                 || v.owner().kind() == ActorKind.PUBLIC && !player.getUUID().equals(v.renter())) return fail("You do not have a current key or rental for that vehicle.");
         var garage = InfrastructureServer.facility(player.serverLevel(), v.garage()).orElse(null);
         if (garage == null || !CityLifeService.canUseGarage(player,garage.id()) || !InfrastructureServer.isReady(player.serverLevel(), garage.id()) || player.distanceToSqr(Vec3.atCenterOf(garage.entrance())) > 24 * 24
-                || v.status() != VehicleStatus.STORED || v.trip() != null) return fail("Collect a stored vehicle at its garage.");
+                || !v.canRequestCollection()) return fail("Collect a stored vehicle at its garage.");
+        ServerLevel level = player.serverLevel();
+        if (v.status() == VehicleStatus.PUBLISHING) {
+            // Never roll back from a later lookup miss, even after a restart.
+            if (!(level.getEntity(v.entityId()) instanceof AutomobileEntity published)
+                    || !confirmDelivery(level, state, v, published))
+                return fail("Delivery is pending verification. Your registration is reserved.");
+            return ok("Your existing vehicle delivery is confirmed.", id);
+        }
+        if (!state.hasRevisionRoom(2)) return fail("Vehicle registration is unavailable.");
         Vec3 position = Vec3.atBottomCenterOf(garage.entrance()).add(garage.facing().getStepX() * 5, 0, garage.facing().getStepZ() * 5);
         if (!AutomobilityAdapter.clear(player.serverLevel(), position, 3, 3)) return fail("The garage exit is occupied or unloaded.");
         try {
@@ -697,15 +706,64 @@ public final class RoadTrafficServer {
             auto.getPersistentData().putLong(GENERATION,generation);
             auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, id);
             auto.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
-            state.captureVehicle(id, AutomobilityAdapter.capture(auto).toString(), v.odometer(), v.condition(), VehicleStatus.PARKED);
-            if (!player.serverLevel().addFreshEntity(auto)) { state.captureVehicle(id, v.nativeData(), v.odometer(), v.condition(), VehicleStatus.STORED); auto.hitboxes.forEach(Entity::discard); return fail("Native vehicle publication was refused."); }
-            SocietyServices.changed(player.server); return ok("Your registered vehicle is ready outside the garage.", id);
-        } catch (Exception unavailable) { return fail("The saved vehicle components are unavailable; its original record is preserved."); }
+            if (!id.equals(v.id()) || !v.entityId().equals(auto.getUUID()) || generation < 1
+                    || state.vehicle(id) != v || TransportService.state(player.server) != state
+                    || !NativeEntityRegistration.unpublished(level, auto)) {
+                auto.hitboxes.forEach(Entity::discard);
+                return fail("The vehicle exit or registration is not ready.");
+            }
+            String nativeData = AutomobilityAdapter.capture(auto).toString();
+            if (state.vehicle(id) != v || player.serverLevel() != level
+                    || !CityLifeService.canUseGarage(player,garage.id())
+                    || !InfrastructureServer.isReady(level, garage.id())
+                    || !AutomobilityAdapter.clear(level,position,3,3)) {
+                auto.hitboxes.forEach(Entity::discard);
+                return fail("The garage or registration changed during collection.");
+            }
+            state.captureVehicle(id, nativeData, v.odometer(), v.condition(), VehicleStatus.PUBLISHING);
+            var pending = state.vehicle(id);
+            SocietyServices.changed(player.server);
+            boolean accepted;
+            try {
+                accepted = level.addFreshEntity(auto);
+            } catch (RuntimeException interrupted) {
+                accepted = false;
+            }
+            if (confirmDelivery(level, state, pending, auto))
+                return accepted ? ok("Your registered vehicle is ready outside the garage.", id)
+                        : fail("The provider reported an interruption. Your vehicle is already outside. Do not reorder.");
+            if (!accepted && TransportService.state(player.server) == state && state.vehicle(id) == pending
+                    && v.entityId().equals(auto.getUUID()) && auto.position().equals(position)
+                    && auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                    && id.equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                    && generation == auto.getPersistentData().getLong(GENERATION)
+                    && NativeEntityRegistration.unpublished(level, auto)) {
+                auto.hitboxes.forEach(Entity::discard);
+                if (state.vehicle(id) == pending && TransportService.state(player.server) == state
+                        && NativeEntityRegistration.unpublished(level, auto)) {
+                    state.registerVehicle(v);
+                    SocietyServices.changed(player.server);
+                    return fail("Native vehicle publication was refused. Collect the stored vehicle again.");
+                }
+            }
+            return fail("Delivery is pending verification. Your registration is reserved.");
+        } catch (Exception unavailable) { return fail("Collection was interrupted. Check the existing registration before retrying."); }
+    }
+
+    private static boolean confirmDelivery(ServerLevel level, TransportState state, Vehicle pending, AutomobileEntity auto) {
+        if (pending == null || pending.status() != VehicleStatus.PUBLISHING || auto.isRemoved()
+                || !level.hasChunkAt(auto.blockPosition()) || level.getEntity(pending.entityId()) != auto
+                || !NativeEntityRegistration.contains(level,auto)
+                || !new NativeBody(auto).matches(level,pending.id(),pending)
+                || TransportService.state(level.getServer()) != state || state.vehicle(pending.id()) != pending) return false;
+        state.captureVehicle(pending.id(), pending.nativeData(), pending.odometer(), pending.condition(), VehicleStatus.PARKED);
+        SocietyServices.changed(level.getServer());
+        return true;
     }
 
     public static TransportService.TripResult store(ServerPlayer player, UUID id) {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(id);
-        if (v == null || !com.huntersandgates.transport.service.VehicleOwnershipService.mayManage(player, v) || v.trip() != null) return fail("Only an authorized owner or renter can store an idle vehicle.");
+        if (v == null || !com.huntersandgates.transport.service.VehicleOwnershipService.mayManage(player, v) || v.status() == VehicleStatus.PUBLISHING || v.trip() != null) return fail("Only an authorized owner or renter can store an idle vehicle.");
         Entity raw = player.serverLevel().getEntity(v.entityId()); var garage = InfrastructureServer.facility(player.serverLevel(), v.garage()).orElse(null);
         if (!(raw instanceof AutomobileEntity auto) || garage == null || !CityLifeService.canUseGarage(player,garage.id()) || player.distanceToSqr(auto) > 12 * 12
                 || auto.position().distanceToSqr(Vec3.atCenterOf(garage.entrance())) > 32 * 32 || !auto.getPassengers().isEmpty())
@@ -722,7 +780,7 @@ public final class RoadTrafficServer {
                 || !(auto.level() instanceof ServerLevel level)) return true;
         var state = TransportService.state(level.getServer());
         Vehicle vehicle = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
-        return vehicle != null && vehicle.entityId().equals(auto.getUUID())
+        return vehicle != null && vehicle.status() != VehicleStatus.PUBLISHING && vehicle.entityId().equals(auto.getUUID())
                 && (!vehicle.locked() || vehicle.canUse(passenger.getUUID(),
                         Math.max(0, SocietyServices.nativeData(level.getServer()).getSimulationCycle())));
     }
@@ -731,7 +789,7 @@ public final class RoadTrafficServer {
         AutomobileEntity auto = entity instanceof AutomobileEntity a ? a : entity instanceof HitboxEntity h ? h.automobile() : null;
         if (auto == null || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return true;
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
-        if (v == null || v.status() == VehicleStatus.RECOVERING) return false;
+        if (v == null || v.status() == VehicleStatus.RECOVERING || v.status() == VehicleStatus.PUBLISHING) return false;
         if (v.owner().kind() == ActorKind.PUBLIC && v.renter() == null) {
             return state.passengers(v.id()).stream().anyMatch(t->{
                 if(!t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID())))return false;

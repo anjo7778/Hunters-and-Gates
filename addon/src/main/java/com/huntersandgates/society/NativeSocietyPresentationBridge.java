@@ -86,6 +86,8 @@ public final class NativeSocietyPresentationBridge {
             var registration = services.civic().registration(hunterId);
             if (registration != null && registration.concealed()) return "";
         }
+        // An earned title can outlive its holder. Never advertise that record as a living progression level.
+        if (carrier.hg$getMonarch() != null && !NativeSocietyMonarchAccess.livingIdentity(data, profile)) return "";
         var sovereign = NativeSocietyMonarchAccess.identity(server, profile).orElse(null);
         var monarch = growth.boundedProgress().monarch();
         if (monarch.authenticates(sovereign)) return "Monarch Lv. " + monarch.level();

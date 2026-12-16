@@ -67,7 +67,7 @@ public abstract sealed class ImportedInstitution permits ImportedAssociation, Im
      * This opens no menu and reserves neither an employee nor a consignment. */
     public final Optional<List<Position>> entranceRoute(ServerPlayer player) {
         if (player == null || !(this instanceof ImportedAssociation || this instanceof ImportedWorkshop
-                || this instanceof ImportedDealership)
+                || this instanceof ImportedGuild || this instanceof ImportedDealership)
                 || !present(player) || !ModList.get().isLoaded("hunter_society")
                 || !ModernWorldServer.enabled(level)) return Optional.empty();
         var plan = InfrastructureServer.planFor(level).orElse(null);
@@ -82,6 +82,11 @@ public abstract sealed class ImportedInstitution permits ImportedAssociation, Im
         long cycle = CityLifeService.cycle(player.server);
         if (deed == null || deed.locked() || cycle < 0 || !office.address().equals(deed.address()))
             return Optional.empty();
+        if (this instanceof ImportedGuild guild) {
+            if (!com.huntersandgates.city.ui.CityInstitutionService.publicGuildReception(player,guild,plan,office))
+                return Optional.empty();
+            return guild.publicEntrance();
+        }
         if (this instanceof ImportedAssociation) {
             if (!CountryServer.data(player.server).healthy()
                     || InstitutionVisit.current(city,plan.fingerprint(),facility,office.kind(),office.countryId(),

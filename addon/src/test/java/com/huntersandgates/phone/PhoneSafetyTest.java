@@ -32,6 +32,17 @@ final class PhoneSafetyTest{
         assertFalse(PhoneSafety.mayChangeLock(true,true,true,true,true));
         assertFalse(PhoneSafety.mayChangeLock(true,true,false,false,false));
     }
+    @Test void sameWarningCannotAuthorizeAnotherGateEpisodeOrAnotherViewer(){
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.HUNTER_SOS,"Help","Witnessed escape",PhoneSafety.Action.REQUEST_HUNTER);
+        var witness=new PhoneSafety.Evidence("gate","threat:0",row);
+        var lease=new PhoneSafety.Lease(OWNER,TOKEN,100,List.of(witness));
+        assertTrue(lease.permits(OWNER,TOKEN,101,0,row.action(),witness));
+        assertFalse(lease.permits(OTHER,TOKEN,101,0,row.action(),witness));
+        assertFalse(lease.permits(OWNER,OTHER,101,0,row.action(),witness));
+        assertFalse(lease.permits(OWNER,TOKEN,101,0,row.action(),new PhoneSafety.Evidence("gate","threat:1",row)));
+        assertFalse(lease.permits(OWNER,TOKEN,101,0,row.action(),new PhoneSafety.Evidence("elsewhere","threat:0",row)));
+        assertFalse(lease.permits(OWNER,TOKEN,101,0,PhoneSafety.Action.CANCEL_HUNTER,witness));
+    }
     @Test void actionRequiresUnchangedEvidenceAndLease(){
         var row=new PhoneSafety.Row(PhoneSafety.Kind.VEHICLE,"Car","Stored",PhoneSafety.Action.LOCK);
         var current=new PhoneSafety.Evidence("car","owner-and-lock-version",row);

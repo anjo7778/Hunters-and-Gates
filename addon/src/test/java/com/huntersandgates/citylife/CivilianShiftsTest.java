@@ -191,4 +191,27 @@ final class CivilianShiftsTest {
         assertFalse(shift.settle(loaded, same, 7, false));
         assertEquals(60, loaded.business(EMPLOYER).totalWages);
     }
+
+    @Test void generatedHospitalAttendanceAfterReloadNeedsCurrentSlotAndCivilDay() {
+        var state = city();
+        var doctor = nightWorker(state);
+        assertEquals(Job.DOCTOR, doctor.job);
+        var current = CivilianShifts.basic(CalendarPosition.fromNativeDayTime(24000L));
+        doctor.location = EMPLOYER;
+        doctor.lastRoutineSlot = 0;
+        assertTrue(current.settle(state, doctor, 4, false));
+        var saved = CityLifeCodec.encode(state);
+        var restored = CityLifeCodec.decode(saved);
+        var same = restored.civilian(doctor.id);
+        assertTrue(current.attending(same, 0));
+        assertFalse(current.attending(same, 1));
+        assertFalse(CivilianShifts.SUSPENDED.attending(same, 0));
+        assertFalse(CivilianShifts.basic(CalendarPosition.fromNativeDayTime(48000L)).attending(same, 0));
+        assertEquals(saved, CityLifeCodec.encode(restored));
+        same.lastRoutineSlot = 1;
+        assertFalse(current.settle(restored, same, 4, false));
+        assertTrue(current.attending(same, 1));
+        assertEquals(doctor.gold, same.gold);
+        assertEquals(state.business(EMPLOYER).totalWages, restored.business(EMPLOYER).totalWages);
+    }
 }

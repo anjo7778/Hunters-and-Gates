@@ -173,6 +173,17 @@ public final class StoryObjectives {
         return Optional.of(new RescueTicket(d.subjects().get(1),d.subjects().get(2),d.subjects().get(3)));
     }
 
+    /** Server-only evidence for an authenticated pair and one incident root.
+     * The caller still owns live encounter eligibility and current disclosure. */
+    public static boolean completedRescueFor(WorldChronicle h, UUID player, UUID root, UUID civilian) {
+        if (h == null || player == null || root == null || civilian == null) return false;
+        // status also sees queued records. Only an archived completion has archived parents.
+        if (h.archivedEvent(id(player,root,Kind.STORY_CITY_RESCUE_COMPLETED)).isEmpty()
+                || status(h,player,root,Type.CIVILIAN_RESCUE) != Status.COMPLETED) return false;
+        return h.archivedEvent(id(player,root,Kind.STORY_CITY_RESCUE_DISPATCHED))
+                .map(dispatch -> civilian.equals(dispatch.subjects().get(1))).orElse(false);
+    }
+
     /** Native caller must authenticate exact ARRIVED ticket and actual living safe-destination body. */
     public static Result rescueArrived(WorldChronicle h,UUID player,UUID root,RescueTicket actual,long cycle){
         if(!rescueTicket(h,player,root).filter(actual::equals).isPresent())return Result.CONFLICT;

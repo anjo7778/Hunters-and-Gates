@@ -58,7 +58,7 @@ public final class DestructionService {
     private static final int MAX_JOBS=128,MAX_QUEUED_POSITIONS=32768,MAX_REQUESTS_PER_ACTOR_TICK=16;
     private static final UUID PUBLIC_FUNDER=new UUID(0,0);
     private static final Map<MinecraftServer,DestructionSavedData> DATA=new WeakHashMap<>();
-    private static final Map<MinecraftServer,Session> SESSIONS=new WeakHashMap<>();
+    private static final Map<MinecraftServer,Session> SESSIONS=java.util.Collections.synchronizedMap(new WeakHashMap<>());
     private static final ThreadLocal<Map<DestructionLedger.Key,BlockState>> WRITING=ThreadLocal.withInitial(HashMap::new);
     public record Snapshot(long revision,boolean healthy,boolean canEdit,DestructionPolicy policy,int pending,int conflicts,String notice){}
     private static final class Pending {
@@ -84,6 +84,7 @@ public final class DestructionService {
         long observationCursor;
         com.huntersandgates.transport.service.TransportState projectionTarget;
         boolean repairing,projecting;
+        volatile com.huntersandgates.citylife.InstalledCounters retail;
         void budget(long now){if(tick!=now){tick=now;inspected=mutated=particles=submissions=observations=0;requests.clear();}}
         long revisionFor(DestructionPolicy policy) {
             if(lastPolicy==null)lastPolicy=policy;
@@ -407,6 +408,29 @@ public final class DestructionService {
         long before=saved.ledger().changes();repair(server,saved,session);if(saved.ledger().changes()!=before)saved.setDirty();
         observeJournal(server,saved.ledger(),session);
     }
+    /** One installation per server session. A new survey cannot remove an earlier veto. */
+    public static void bindRetailRepairs(ServerLevel level, com.huntersandgates.citylife.InstalledCounters counters) {
+        var server=level.getServer();
+        if(!server.isSameThread()||level!=server.overworld()||counters==null||!counters.installedIn(level))
+            throw new IllegalArgumentException("Expected the live Overworld");
+        var session=SESSIONS.computeIfAbsent(server,ignored->new Session());
+        if(session.repairing || session.retail!=null && session.retail!=counters)
+            throw new IllegalStateException("Repair session already bound or in progress");
+        session.retail=counters;
+    }
+    /** Existing installation identity only. Never creates a session, commissions a district
+     * or loads a chunk. Off-thread hooks may check presence but must not use world state. */
+    public static com.huntersandgates.citylife.InstalledCounters boundInstallation(MinecraftServer server) {
+        var session = SESSIONS.get(server);
+        return session == null ? null : session.retail;
+    }
+
+    private static boolean retailClear(Session session, ServerLevel level, DestructionSavedData saved,
+                                       DestructionLedger.Entry entry) {
+        if(session.retail==null)return true;
+        try{return session.retail.permitsRepair(level,saved,entry);}
+        catch(RuntimeException unavailable){return false;}
+    }
     private static boolean legacyClear(ServerLevel level,BlockPos pos) {
         return DestructionCityBridge.legacyRepairOwnership(level,pos)==DestructionCityBridge.LegacyOwnership.ABSENT;
     }
@@ -431,6 +455,7 @@ public final class DestructionService {
         BlockPos pos=BlockPos.of(entry.key().position());BlockState damaged=level.getBlockState(pos);
         if(!ownsRepair(saved,entry)||!restorationAllowed(saved,level,pos,payer)
                 ||!DestructionBlockStates.encode(damaged).equals(entry.damaged()))return false;
+        if(!retailClear(session,level,saved,entry))return false;
         var snapshot=BlockSnapshot.create(level.dimension(),level,pos);boolean approved=false;
         try {
             session.mutated++; // The caller has reserved two attempts, including a possible rollback.
@@ -500,7 +525,8 @@ public final class DestructionService {
             if(!level.getEntities((net.minecraft.world.entity.Entity)null,new AABB(pos),entity->entity instanceof LivingEntity||entity.canBeCollidedWith()).isEmpty())continue;
             BlockState original=DestructionBlockStates.decode(entry.original()).orElse(null);
             if(original==null||original.hasBlockEntity()||!original.getFluidState().isEmpty()){ledger.markConflict(entry.id(),now);continue;}
-            if(!original.canSurvive(level,pos)||protectedArea(saved,level,pos)||!legacyClear(level,pos))continue;
+            if(!original.canSurvive(level,pos)||protectedArea(saved,level,pos)||!legacyClear(level,pos)
+                    ||!retailClear(session,level,saved,entry))continue;
             var property=DestructionCityBridge.propertyAt(level,pos);
             var job=ledger.jobs().stream().filter(j->!j.closed()&&j.incident().equals(entry.incident())&&!j.funder().equals(PUBLIC_FUNDER))
                     .filter(j->{var p=server.getPlayerList().getPlayer(j.funder());return p!=null
@@ -513,7 +539,8 @@ public final class DestructionService {
             if(job==null||!restorationAllowed(saved,level,pos,sponsor))continue;
             UUID receiptId=repairReceipt(job.id(),entry.id());
             if(!ledger.canRecordCredit(job.id(),receiptId,1))continue;
-            BooleanSupplier owns=()->ledger.entry(entry.id()).filter(e->e.status()==DestructionLedger.Status.DAMAGED).isPresent()
+            BooleanSupplier owns=()->retailClear(session,level,saved,entry)
+                    &&ledger.entry(entry.id()).filter(e->e.status()==DestructionLedger.Status.DAMAGED).isPresent()
                     &&loaded(level,pos)&&DestructionBlockStates.encode(level.getBlockState(pos)).equals(entry.damaged());
             ServerPlayer payer=sponsor;
             BooleanSupplier write=()->owns.getAsBoolean()&&restoreBlock(saved,session,level,entry,original,payer);

@@ -24,6 +24,7 @@ import static com.huntersandgates.monster.intelligence.model.TacticalContext.Act
 public final class MonsterMind {
     public static final int SCHEMA=1, MAX_SHARED=24, MAX_COUNTER=65_535, MAX_SERIALIZED_BYTES=350_000;
     private static final int MAGIC=0x4847494d;
+    private static final long REPORT_POSITION_TICKS=200;
     private static final long MAX_LEARNING=1_000_000_000L;
     public record Knowledge(UUID opponentId,String cue,int exposures,int directExposures,
             int hits,int dodges,int blocks,int failedCounters,double confidence,
@@ -143,8 +144,13 @@ public final class MonsterMind {
         }
         Opponent opponent=opponents.computeIfAbsent(observation.opponentId(),ignored->new Opponent());
         TargetMemory target=opponent.target;
-        if(target==null||observation.observedTick()>target.observedTick()
-                ||observation.observedTick()==target.observedTick()&&observation.confidence()>target.confidence())
+        // A delayed call can still teach a cue. Its already expired position must not
+        // replace a usable sighting, even if the scout observed the opponent later.
+        boolean keepPosition=observation.sense()==Observation.Sense.ALLY_REPORT
+                &&now-observation.observedTick()>REPORT_POSITION_TICKS
+                &&target(observation.opponentId(),now,settings).isPresent();
+        if(!keepPosition&&(target==null||observation.observedTick()>target.observedTick()
+                ||observation.observedTick()==target.observedTick()&&observation.confidence()>target.confidence()))
             opponent.target=new TargetMemory(observation.opponentId(),observation.position(),observation.observedTick(),
                     observation.sense(),observation.confidence(),observation.sourceId());
         Knowledge previous=opponent.cues.get(observation.cue());
@@ -217,7 +223,7 @@ public final class MonsterMind {
         Opponent known=opponents.get(opponent);if(known==null||known.target==null)return Optional.empty();
         TargetMemory target=known.target;
         long horizon=switch(target.sense()) {
-            case AUDITORY -> 120;case ALLY_REPORT -> 200;case DAMAGE -> 160;case VISUAL -> 200L+traits.memory()*3L;
+            case AUDITORY -> 120;case ALLY_REPORT -> REPORT_POSITION_TICKS;case DAMAGE -> 160;case VISUAL -> 200L+traits.memory()*3L;
         };
         if(now<target.observedTick()||now-target.observedTick()>horizon||settings.retention().expired(target.observedTick(),now))return Optional.empty();
         return Optional.of(target);
@@ -235,6 +241,11 @@ public final class MonsterMind {
 
     public Decision decide(TacticalContext context,IntelligenceSettings settings) {
         Objects.requireNonNull(context);Objects.requireNonNull(settings);
+        // An adapter may still hold the previous target after sight is lost. A familiar cue or
+        // anonymous noise cannot identify it once the last perceived position has expired.
+        if(context.targetId()!=null&&!context.visibleTarget()&&!context.heardTarget()
+                &&target(context.targetId(),context.now(),settings).isEmpty())
+            context=context.withoutTarget();
         int reaction=traits.reactionTicks(learnedExposures);
         if(context.now()<clock)return decision(Action.CONTINUE_NATIVE,context,reaction,0,"clock_rewound");
         if(context.now()<context.committedUntil())return decision(Action.CONTINUE_NATIVE,context,reaction,1,"native_action_committed");
@@ -272,7 +283,7 @@ public final class MonsterMind {
                 ||effectiveMorale<.22&&traits.selfPreservation()>traits.courage()))
             return decision(Action.RETREAT,context,reaction,.75,"condition_or_morale_withdrawal");
         if(!context.visibleTarget()) {
-            boolean knowsPosition=context.heardTarget()||target(context.targetId(),context.now(),settings).isPresent()||lastHeard(context.now()).isPresent();
+            boolean knowsPosition=context.targetId()!=null||lastHeard(context.now()).isPresent();
             if(knowsPosition&&!mobilityBlocked&&context.can(Action.SEARCH))
                 return decision(Action.SEARCH,context,reaction,.35,"search_last_observation");
             return decision(context.can(Action.OBSERVE)?Action.OBSERVE:Action.CONTINUE_NATIVE,context,reaction,0,"no_current_target_knowledge");

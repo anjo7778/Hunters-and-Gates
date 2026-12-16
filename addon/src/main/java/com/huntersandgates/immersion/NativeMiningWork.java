@@ -101,30 +101,45 @@ public final class NativeMiningWork {
     }
     /** Reuse the exact native public-duty/body identity and daily work receipt at the freight boundary. */
     public static boolean eligiblePorter(MinecraftServer server,GuildData guild,HunterEntity body,int country){
-        if(server==null||!server.isSameThread()||body==null||country<0)return false;
+        return availablePorter(server,guild,body,country)!=null;
+    }
+
+    private static UUID availablePorter(MinecraftServer server,GuildData guild,HunterEntity body,int country){
+        if(server==null||!server.isSameThread()||body==null||country<0)return null;
         var data=SocietyServices.nativeData(server);
-        if(!autonomousGuild(server,data,guild))return false;
+        if(!autonomousGuild(server,data,guild))return null;
         var services=ProfessionDutyService.existingServices(data);
-        if(services==null)return false;
+        if(services==null)return null;
         var profile=HunterPresenceManager.profileFor(data,body);
         if(profile==null||profile.canonical||profile.hunterId==null||!guild.id.equals(profile.slrGuildId)
-                ||guild.getHunter(profile.hunterId)==null
+                ||data.getHunterProfile(profile.hunterId)!=profile||guild.getHunter(profile.hunterId)==null
                 ||ProfessionDutyService.publicDuty(services,profile.hunterId)!=ProfessionDutyService.Duty.PORTER
                 ||!services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle())
                 ||ProfessionDutyService.availableBody(server,data,profile,country)!=body
                 ||services.civic().registration(profile.hunterId).country()!=country
                 ||body.getLastDamageSource()!=null||body.isOnFire()||body.isPassenger()
-                ||CommerceService.securityReserved(profile.hunterId))return false;
+                ||CommerceService.securityReserved(profile.hunterId))return null;
         var journey=services.cityLife().hunterJourney(profile.hunterId);
-        return journey==null||journey.terminal();
+        return journey==null||journey.terminal()?profile.hunterId:null;
     }
 
-    /** Called after the single server-thread freight transaction has committed. */
-    public static void recordPorterDispatch(MinecraftServer server,HunterEntity body){
-        var data=SocietyServices.nativeData(server);var services=ProfessionDutyService.existingServices(data);
-        var profile=HunterPresenceManager.profileFor(data,body);
-        if(services!=null&&profile!=null&&services.life().recordProfessionalWork(profile.hunterId,data.getSimulationCycle()))
-            data.setDirty();
+    /** Resolve again immediately before booking. A quote cannot transfer to another worker or claim. */
+    public static MiningWorkPolicy.PorterHandoff porterHandoff(MinecraftServer server,HunterSocietySavedData data,
+            GuildData guild,GateMiningOperation op,HunterEntity body,int country){
+        if(!validStoredOperation(server,data,guild,op)||op.stored<=0)return null;
+        UUID worker=availablePorter(server,guild,body,country);
+        if(worker==null)return null;
+        return new MiningWorkPolicy.PorterHandoff(worker,guild.id,op.gateId,op.claimedAtTick,op.startCycle,
+                data.getSimulationCycle(),op.gateRank,op.stored);
+    }
+
+    /** Only after successful booking. A replacement body cannot inherit the committed day's work. */
+    public static void recordPorterDispatch(MinecraftServer server,HunterSocietySavedData data,
+                                            MiningWorkPolicy.PorterHandoff duty){
+        if(server==null||!server.isSameThread()||duty==null||data==null
+                ||data!=HunterSocietySavedData.get(server.overworld())||data.getSimulationCycle()!=duty.cycle())return;
+        var services=ProfessionDutyService.existingServices(data);
+        if(services!=null&&services.life().recordProfessionalWork(duty.worker(),duty.cycle()))data.setDirty();
     }
 
     /** Physical local worker, current native claim, actual extracted stock. Player-owned guilds stay manual. */
@@ -161,7 +176,10 @@ public final class NativeMiningWork {
     /** The native operation already owns these crystals. Debit exactly the measured native insertion.
      * No call to a player-only management method, no fake player and no extra extraction tick. */
     public static boolean validStoredOperation(MinecraftServer server,HunterSocietySavedData data,GuildData guild,GateMiningOperation op){
-        if(server==null||!server.isSameThread()||data==null||op==null||op.gateId==null
+        // A detached save can still own its old operation after the live stock has been spent.
+        if(server==null||!server.isSameThread()||data==null||op==null||op.gateId==null||guild==null||guild.id==null
+                ||data!=HunterSocietySavedData.get(server.overworld())
+                ||GuildSavedData.get(server.overworld()).getGuild(guild.id)!=guild
                 ||!autonomousGuild(server,data,guild)||!guild.id.equals(op.guildId)
                 ||data.getGateMiningOperation(op.gateId)!=op)return false;
         Entity gate=server.overworld().getEntity(op.gateId);

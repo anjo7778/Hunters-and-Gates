@@ -249,4 +249,43 @@ class CivilianEmploymentTest {
         assertEquals(0, loaded.business(NEXT).totalWages);
         assertEquals(loaded.initialCapital(), loaded.totalGold() + ticket.refundable());
     }
+
+    private Trip arrival(Purpose purpose) {
+        var id = transit.book(ticket, actor, purpose, List.of(transit.route("out")), 2, "").id();
+        worker.trip = id;
+        worker.routine = Routine.EVACUATING;
+        worker.destination = NEXT;
+        transit.advanceOffscreen(id, 10);
+        assertEquals(Status.ARRIVED, transit.trip(id).status());
+        return transit.trip(id);
+    }
+
+    @Test void changedEvacuationRequestCannotRedirectArrivalOrClaimShelter() {
+        Trip trip = arrival(Purpose.EMERGENCY);
+        worker.destination = OLD;
+        CivilianEmployment.reconcile(state, worker, trip, OLD::equals);
+        assertEquals(NEXT, worker.location);
+        assertNull(worker.trip);
+        assertEquals(Routine.EVACUATING, worker.routine);
+        CivilianEmployment.reconcile(state, worker, trip, NEXT::equals);
+        assertEquals(Routine.EVACUATING, worker.routine);
+    }
+
+    @Test void ordinaryTicketCannotSupplyEmergencyArrivalEvenAtAnOpenSite() {
+        Trip trip = arrival(Purpose.COMMUTE);
+        CivilianEmployment.reconcile(state, worker, trip, site -> fail("not an emergency trip"));
+        assertNull(worker.trip);
+        assertEquals(HOME, worker.location);
+        assertEquals(Routine.EVACUATING, worker.routine);
+    }
+
+    @Test void verifiedEmergencyTicketRequiresSafeArrivalAfterReload() {
+        Trip trip = arrival(Purpose.EMERGENCY);
+        state = CityLifeCodec.decode(CityLifeCodec.encode(state));
+        worker = state.civilian(actor.id());
+        CivilianEmployment.reconcile(state, worker, trip, NEXT::equals);
+        assertNull(worker.trip);
+        assertEquals(NEXT, worker.location);
+        assertEquals(Routine.SHELTERED, worker.routine);
+    }
 }

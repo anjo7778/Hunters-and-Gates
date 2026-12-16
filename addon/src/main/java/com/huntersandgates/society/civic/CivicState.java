@@ -126,8 +126,18 @@ public final class CivicState {
                     ||evidence.stream().noneMatch(e->e.source()==Source.VERIFIED)
                     &&evidence.stream().filter(e->e.source()==Source.WITNESS).count()<2))invalid("Unsupported civil warrant");
         }
-        boolean supported() { return evidence.stream().anyMatch(e -> e.source() == Source.VERIFIED)
-                || evidence.stream().filter(e -> e.source() == Source.WITNESS).count() >= 2; }
+        boolean supported() { return supportedAt(Long.MAX_VALUE); }
+        private boolean supportedAt(long cycle) {
+            return evidence.stream().anyMatch(e -> e.cycle() <= cycle && e.source() == Source.VERIFIED)
+                    || evidence.stream().filter(e -> e.cycle() <= cycle && e.source() == Source.WITNESS).count() >= 2;
+        }
+        /** Both individual and guild restrictions start at the committed Association review. */
+        boolean activeWarrant(long cycle) {
+            return status == CaseStatus.WARRANT && reviewedCycle <= cycle && cycle <= warrantUntil
+                    && supportedAt(cycle);
+        }
+        boolean awaitingWork() { return status == CaseStatus.REPORTED && investigator == null; }
+        boolean canResolve(long cycle) { return !terminal() && cycle >= openedCycle && cycle >= reviewedCycle; }
         boolean terminal() { return status == CaseStatus.DISMISSED || status == CaseStatus.RESOLVED || status == CaseStatus.EXPIRED; }
     }
     public record News(UUID id, Topic topic, UUID subject, int country, long cycle, String name, String detail,
@@ -276,7 +286,7 @@ public final class CivicState {
             List<? extends SoloSClearance.Evidence> evidence,
             com.huntersandgates.monster.MonsterDisasters current) {
         var person = people.get(hunter);
-        var proof = soloS.get(hunter);
+        var proof = SoloSClearance.creditedProof(soloS.get(hunter));
         boolean active = person != null && person.status() == LicenseStatus.ACTIVE && !memorials.containsKey(hunter);
         if (active && proof==null && sDefeats.containsKey(hunter)) {
             var facts=new ArrayList<SoloSClearance.Evidence>(evidence);
@@ -301,10 +311,17 @@ public final class CivicState {
 
     /** Call after the native owner has verified a committed result, including distant NPC simulation. */
     public boolean recordSoloS(SoloSClearance.Outcome outcome) {
-        if (!outcome.qualifies() || !people.containsKey(outcome.hunter())) return false;
-        var prior = soloS.get(outcome.hunter());
+        if (outcome == null || !outcome.qualifies() || !people.containsKey(outcome.hunter())) return false;
+        var prior = SoloSClearance.creditedProof(soloS.get(outcome.hunter()));
         if (prior != null && (prior.raids().size() >= SoloSClearance.PERMANENT_AT
                 || prior.raids().contains(outcome.raid()))) return false;
+        // The same canonical raid cannot have two different sole entrants.
+        // Check retained proofs only at settlement. A conflicting callback must
+        // neither credit a second Hunter nor disturb the first committed result.
+        for (var saved : soloS.values()) {
+            if (saved.raids().contains(outcome.raid()) && SoloSClearance.creditedProof(saved) != null)
+                return false;
+        }
         var ids = prior == null ? new ArrayList<UUID>() : new ArrayList<>(prior.raids());
         ids.add(outcome.raid());
         soloS.put(outcome.hunter(), new SoloSClearance.Proof(outcome.hunter(), ids));
@@ -348,6 +365,11 @@ public final class CivicState {
         }
         return found;
     }
+    /** Presentation only. The server authenticates the viewer and administrative role. */
+    boolean identifiableInCase(UUID subject, UUID viewer, boolean administrator) {
+        var person = people.get(subject);
+        return viewer != null && person != null && (!person.concealed() || subject.equals(viewer) || administrator);
+    }
     public Investigation investigation(UUID id) { return cases.get(id); }
     public List<Registration> registrations() { return List.copyOf(people.values()); }
     public List<Investigation> investigations() { return List.copyOf(cases.values()); }
@@ -387,17 +409,38 @@ public final class CivicState {
     }
     public Registration observe(UUID id, boolean player, String name, int country, String registeredRank,
                                 LicenseStatus status, long cycle) {
+        return observe(id, player, name, country, registeredRank, status, cycle, null);
+    }
+
+    /** Only for a server-authorized correction of the exact suspension reviewed in this cycle.
+     * The caller owns review authority. Never reconstruct the expected row from a branch or client. */
+    boolean reinstateReviewed(Registration expected, long cycle) {
+        if (expected == null || expected.status() != LicenseStatus.SUSPENDED || expected.lastObservedCycle() != cycle
+                || people.get(expected.id()) != expected || memorials.containsKey(expected.id())) return false;
+        return observe(expected.id(), expected.player(), expected.name(), expected.country(), expected.rank(),
+                LicenseStatus.ACTIVE, cycle, expected).status() == LicenseStatus.ACTIVE;
+    }
+
+    private Registration observe(UUID id, boolean player, String name, int country, String registeredRank,
+                                 LicenseStatus status, long cycle, Registration reviewed) {
         Objects.requireNonNull(id); if (cycle < 0) invalid("Invalid observation cycle"); validCountry(country);
         Registration existing = people.get(id);
         // A full extension must never crash the native owner's tick or evict an established identity.
         if (existing == null && people.size() >= MAX_PEOPLE) return null;
+        if (existing != null) {
+            if (existing.player() != player) invalid("Registered identity kind cannot change");
+            if (!player && existing.status() == LicenseStatus.DECEASED) return existing;
+            if (cycle < existing.lastObservedCycle()) return existing;
+            // A snapshot has no ordering within a cycle. An unregistered row can also allow Gate entry.
+            if (existing.status() == LicenseStatus.SUSPENDED && cycle == existing.lastObservedCycle()
+                    && (status == LicenseStatus.ACTIVE || status == LicenseStatus.UNREGISTERED)
+                    && reviewed != existing) return existing;
+        }
         ensureCountry(country);
         if (existing == null) {
             Registration added = new Registration(id, player, name, country, registeredRank, status, false, cycle, cycle, 0, 0, 0, cycle);
             people.put(id, added); changes++; return added;
         }
-        if (existing.player() != player) invalid("Registered identity kind cannot change");
-        if (cycle < existing.lastObservedCycle()) return existing;
         Registration next = existing.observed(name, country, registeredRank, status, cycle);
         if (next.equals(existing)) return existing;
         people.put(id, next); changes++;
@@ -453,8 +496,8 @@ public final class CivicState {
         return Permit.allow();
     }
     public boolean wanted(UUID subject, int country, CountryState countries, long cycle) {
-        return cases.values().stream().anyMatch(value -> value.subject().equals(subject) && value.status() == CaseStatus.WARRANT
-                && value.warrantUntil() >= cycle && (value.country() == country || licenseRecognized(value.country(), country, countries)));
+        return cases.values().stream().anyMatch(value -> value.subject().equals(subject) && value.activeWarrant(cycle)
+                && (value.country() == country || licenseRecognized(value.country(), country, countries)));
     }
     public boolean publicUseAllowed(UUID subject, int country, boolean emergency) {
         Law policy = law(country);
@@ -472,7 +515,8 @@ public final class CivicState {
         Investigation current = cases.get(eventId); Evidence evidence = new Evidence(witness, source, cycle);
         if (current != null) {
             if (!current.subject().equals(subject) || current.country() != country || current.offense() != offense
-                    || current.terminal() || current.evidence().size() >= 16) return false;
+                    || current.terminal() || cycle < current.openedCycle() || current.evidence().size() >= 16
+                    || current.awaitingWork() && cycle < current.reviewedCycle()) return false;
             var observations = new ArrayList<>(current.evidence());
             int duplicate = -1;
             for (int i = 0; i < observations.size(); i++) if (observations.get(i).witness().equals(witness)) duplicate = i;
@@ -527,8 +571,12 @@ public final class CivicState {
                         && c.status() != CaseStatus.WARRANT && c.openedCycle() < cycle && c.reviewedCycle() < cycle
                         && !c.subject().equals(investigator)).min(Comparator.comparingInt(c -> c.id().equals(priority) ? 0 : 1)).orElse(null);
                 if (pending == null) break;
-                CaseStatus next = pending.supported() ? CaseStatus.WARRANT
-                        : cycle - pending.openedCycle() >= 7 ? CaseStatus.DISMISSED : CaseStatus.INVESTIGATING;
+                // An offscreen review may resume before testimony already present in the save.
+                // Neither use that testimony early nor dismiss a case with evidence still due.
+                CaseStatus next = CaseStatus.INVESTIGATING;
+                if (pending.supportedAt(cycle)) next = CaseStatus.WARRANT;
+                else if (cycle - pending.openedCycle() >= 7 && pending.evidence().stream().allMatch(e -> e.cycle() <= cycle))
+                    next = CaseStatus.DISMISSED;
                 long until = next == CaseStatus.WARRANT ? addCycle(cycle, 30) : -1;
                 cases.put(pending.id(), new Investigation(pending.id(), pending.subject(), pending.country(), pending.offense(),
                         pending.openedCycle(), cycle, next, investigator, pending.evidence(), until));
@@ -550,19 +598,41 @@ public final class CivicState {
         return used;
     }
     public boolean resolve(UUID caseId, boolean exonerated, long cycle) {
-        Investigation current = cases.get(caseId); if (current == null || current.terminal() || cycle < current.openedCycle()) return false;
+        Investigation current = cases.get(caseId);
+        if (current == null || !current.canResolve(cycle)) return false;
         CaseStatus next = exonerated ? CaseStatus.DISMISSED : CaseStatus.RESOLVED;
         cases.put(caseId, new Investigation(current.id(), current.subject(), current.country(), current.offense(),
                 current.openedCycle(), cycle, next, current.investigator(), current.evidence(), current.warrantUntil()));
         publish(derived(caseId, "resolved", cycle), Topic.CASE_RESOLVED, current.subject(), current.country(), cycle,
                 exonerated ? "Case dismissed after review." : "Case resolved by the Association.", true); changes++; return true;
     }
+    /** Only the ruling made by this payment can be undone. A later adjudication stands. */
+    void reviewCoverUps(long cycle) {
+        if (crimeIntensity == 0) return;
+        for (var payment : contracts.bribes()) {
+            if (payment.exposed() || payment.cycle() > cycle) continue;
+            var official = investigation(derived(payment.id(), "bribed_official", payment.cycle()));
+            if (official == null || !official.activeWarrant(cycle) || official.offense() != Offense.BRIBERY
+                    || !payment.official().equals(official.subject()) || official.openedCycle() != payment.cycle()) continue;
+            var original = investigation(payment.caseId());
+            if (original != null) {
+                if (original.openedCycle() > cycle || original.reviewedCycle() > cycle) continue;
+                if (payment.payer().equals(original.subject()) && original.reviewedCycle() == payment.cycle())
+                    reopen(payment.caseId(), cycle);
+            }
+            removeStaff(payment.official());
+            contracts.expose(payment.id());
+        }
+    }
     /** An exposed, actually paid cover-up can be reopened without deleting the original evidence or event identity. */
     public boolean reopen(UUID caseId, long cycle) {
         Investigation current = cases.get(caseId);
-        if (current == null || !current.terminal() || cycle < current.openedCycle()) return false;
+        if (crimeIntensity == 0 || current == null || current.status() != CaseStatus.DISMISSED
+                || cycle < current.openedCycle() || cycle < current.reviewedCycle()) return false;
+        // Retain the reopening date against delayed work and verdicts. No investigator has
+        // worked this new review yet, so the transition cannot earn a bounty.
         cases.put(caseId,new Investigation(current.id(),current.subject(),current.country(),current.offense(),current.openedCycle(),
-                -1,CaseStatus.REPORTED,null,current.evidence(),-1)); changes++; return true;
+                cycle,CaseStatus.REPORTED,null,current.evidence(),-1)); changes++; return true;
     }
     public boolean achievement(UUID event, UUID subject, int country, Topic topic, long cycle, boolean disclosed) {
         if (!Set.of(Topic.RAID_SUCCESS, Topic.RAID_FAILURE, Topic.RESCUE, Topic.DISCOVERY).contains(topic)) invalid("Not an achievement event");
@@ -660,10 +730,14 @@ public final class CivicState {
                 .sorted(Comparator.comparingLong(Registration::rescues).reversed().thenComparing(Registration::name).thenComparing(Registration::id))
                 .limit(limit).map(p -> new PublicProfile(p.id(), p.name(), p.country(), p.rank(), p.status(), title(p), p.raids(), p.rescues(), p.discoveries())).toList();
     }
-    public String title(Registration person) { return !person.concealed() && nationalAwards.containsKey(person.id()) ? "National-level recognized Hunter"
+    public String title(Registration person) {
+        var current = people.get(person.id());
+        return current != null && !current.concealed() && !person.concealed()
+                && nationalAwards.containsKey(person.id()) ? "National-level recognized Hunter"
             : person.rescues() >= 10 ? "Rescue Vanguard" : competitions.wins(person.id()) >= 3 ? "Raid Circuit Champion"
             : competitions.wins(person.id()) > 0 ? "Raid Circuit Winner" : person.discoveries() >= 3 ? "Verified Explorer"
-            : person.raids() >= 25 ? "Veteran Hunter" : person.status() == LicenseStatus.RETIRED ? "Retired Hunter" : "Registered Hunter"; }
+            : person.raids() >= 25 ? "Veteran Hunter" : person.status() == LicenseStatus.RETIRED ? "Retired Hunter" : "Registered Hunter";
+    }
     public boolean electCouncil(int country, List<UUID> eligibleCandidates, long cycle) {
         validCountry(country); if (cycle < 0) invalid("Invalid council cycle");
         List<UUID> members = eligibleCandidates.stream().distinct().filter(id -> {
@@ -677,29 +751,48 @@ public final class CivicState {
     /** A real national council grants one persistent civic distinction after an earned public service record. */
     public boolean recognizeNationalService(CountryState countries, int country, Set<UUID> nativeEligible,
                                            Set<UUID> availableCouncil, long cycle) {
+        return recognizeNationalService(countries, country, nativeEligible, availableCouncil, cycle, Map.of());
+    }
+
+    /** Server-only player nominations are tied to this observation pass. Revalidate after any
+     * identity change or reload. The player cannot vote and competes for the same single award. */
+    public boolean recognizeNationalService(CountryState countries, int country, Set<UUID> nativeEligible,
+            Set<UUID> availableCouncil, long cycle, Map<UUID, Registration> verifiedPlayers) {
         Objects.requireNonNull(countries); Objects.requireNonNull(nativeEligible); Objects.requireNonNull(availableCouncil);
+        Objects.requireNonNull(verifiedPlayers);
         validCountry(country);
+        if (workCycle >= 0 && (workCycle != cycle || nextPending() != null)) return false;
         if (country >= countries.config().countryCount() || cycle < NationalRecognitionRules.MIN_SERVICE_DAYS
                 || cycle % NationalRecognitionRules.REVIEW_PERIOD != 0 || cycle <= completedCycle
                 || nationalAwards.values().stream().anyMatch(a -> a.country() == country && a.cycle() >= cycle)) return false;
         var council = councils.get(country);
         if (council == null || council.electedCycle() > cycle) return false;
-        var present = council.members().stream().filter(availableCouncil::contains).filter(id -> {
+        // The checkpoint retains the original IDs until finishCycle, even after reload.
+        // A stale caller list cannot add an unobserved voter or nominee to this pass.
+        var present = council.members().stream().filter(availableCouncil::contains)
+                .filter(id -> workCycle < 0 || pending.contains(id)).filter(id -> {
             var person = people.get(id); var citizen = countries.citizen(id);
             return person != null && !person.player() && !person.concealed()
                     && person.status() == LicenseStatus.ACTIVE && person.country() == country
-                    && rankIndex(person.rank()) >= 5 && citizen != null && citizen.active()
+                    && rankIndex(person.rank()) >= 5 && citizen != null && !citizen.player()
+                    && citizen.active() && citizen.available()
                     && citizen.residence() == country && !wanted(id,country,countries,cycle);
         }).toList();
         if (present.size() < 2 || present.size() <= council.members().size()/2) return false;
         var candidates = new ArrayList<NationalRecognitionRules.Candidate>();
-        for (UUID id : nativeEligible) {
-            var person = people.get(id); var citizen = countries.citizen(id);
-            if (person == null || person.player() || person.concealed() || person.country() != country
+        for (UUID id : workCycle >= 0 ? pending : nativeEligible) {
+            var person = people.get(id);
+            if (person == null) continue;
+            if (person.player()) {
+                if (workCycle < 0 || nativeEligible.contains(id) || verifiedPlayers.get(id) != person
+                        || person.lastObservedCycle() != cycle) continue;
+            } else if (!nativeEligible.contains(id) || verifiedPlayers.containsKey(id)) continue;
+            var citizen = countries.citizen(id);
+            if (person.concealed() || person.country() != country
                     || person.status() != LicenseStatus.ACTIVE || nationalAwards.containsKey(id)
                     || rankIndex(person.rank()) < 5 || "GOD".equals(person.rank())
-                    || citizen == null || !citizen.active() || citizen.residence() != country
-                    || wanted(id,country,countries,cycle)) continue;
+                    || citizen == null || citizen.player() != person.player() || !citizen.active()
+                    || citizen.residence() != country || wanted(id,country,countries,cycle)) continue;
             long voterCount = present.stream().filter(voter -> !voter.equals(id)).count();
             if (voterCount < 2 || voterCount <= council.members().size()/2) continue;
             candidates.add(new NationalRecognitionRules.Candidate(id,person.rank(),person.registeredCycle(),
@@ -862,7 +955,18 @@ public final class CivicState {
             for (UUID staff : value.staff()) if (!result.people.containsKey(staff)) invalid("Unknown Association worker");
             unique(result.offices, officeKey(value.country(), value.department()), value);
         }
-        for (Memorial value : saved.memorials()) { if (!result.people.containsKey(value.subject())) invalid("Unknown memorial identity"); unique(result.memorials, value.subject(), value); }
+        for (Memorial value : saved.memorials()) {
+            var person = result.people.get(value.subject());
+            if (person == null) invalid("Unknown memorial identity");
+            unique(result.memorials, value.subject(), value);
+            // Older passes could leave a memorial beside a suspended or reactivated NPC.
+            // Keep the original history and receipts. Do not publish a second death.
+            if (!person.player() && person.status() != LicenseStatus.DECEASED) {
+                result.people.put(person.id(), person.observed(person.name(), person.country(), person.rank(),
+                        LicenseStatus.DECEASED, person.lastObservedCycle()));
+                result.removeStaff(person.id());
+            }
+        }
         for (Council value : saved.councils()) { for (UUID member : value.members()) if (!result.people.containsKey(member)) invalid("Unknown council member"); unique(result.councils, value.country(), value); }
         for (EventReceipt value : saved.events()) { if (value.cycle() <= result.eventFloor) invalid("Receipt predates replay floor"); unique(result.events, value.id(), value); }
         Set<UUID> headlines = new LinkedHashSet<>();
@@ -904,10 +1008,10 @@ public final class CivicState {
         var nationalDates = new java.util.HashSet<String>();
         for (var award : saved.nationalAwards()) {
             var person = result.people.get(award.hunter());
-            if (person == null || person.player() || award.cycle() < person.registeredCycle()
+            if (person == null || award.cycle() < person.registeredCycle()
                     || award.cycle() - person.registeredCycle() < NationalRecognitionRules.MIN_SERVICE_DAYS
                     || award.clears() > person.raids() || award.rescues() > person.rescues()
-                    || award.voters().stream().anyMatch(id -> !result.people.containsKey(id))
+                    || award.voters().stream().anyMatch(id -> !result.people.containsKey(id) || result.people.get(id).player())
                     || !nationalDates.add(award.country()+":"+award.cycle())) invalid("Invalid saved national recognition evidence");
             unique(result.nationalAwards,award.hunter(),award);
         }

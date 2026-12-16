@@ -47,6 +47,55 @@ class RegionalERequestTest {
         assertTrue(result.invitations().isEmpty());
     }
 
+    // The two-city layout is a controlled invitation fixture, not evidence of travel.
+    private Plan retry(CivicState state, List<Hunter> roster, long cycle) {
+        var stats = Map.of(roster.get(0).id(), new RankOneParty.Candidate(roster.get(0).id(), 3, 602),
+                roster.get(1).id(), new RankOneParty.Candidate(roster.get(1).id(), 2, 289),
+                roster.get(2).id(), new RankOneParty.Candidate(roster.get(2).id(), 2, 259));
+        return request.plan(CountryState.restore(region.save()), CivicState.fromJson(state.toJson()), cycle,
+                roster, stats::get, 1100, id -> true, party -> {
+                    long power = party.stream().mapToLong(p -> stats.get(p.id()).power()).sum();
+                    return new Review(true, true, new Combat(Math.max(0, 1100 - power), Set.of()));
+                }).orElseThrow();
+    }
+
+    @Test void missingProfileAndStaleObservationCannotReopenADeadSeekersSlot() {
+        var roster = List.of(register(1, Rank.C, 1), register(2, Rank.D, 1), register(3, Rank.D, 2));
+        var visitor = roster.getLast();
+        assertEquals(Status.PROPOSAL, retry(civic, roster, 2).status());
+        civic.observe(visitor.id(), false, "Hunter", 0, "D", CivicState.LicenseStatus.DECEASED, 3);
+        var memorial = civic.memorial(visitor.id());
+        var copy = CivicState.fromJson(civic.toJson());
+        // The native observation pass suspends a missing profile. It cannot erase confirmed death.
+        copy.observe(visitor.id(), false, "Hunter", 0, "D", CivicState.LicenseStatus.SUSPENDED, 4);
+        copy = CivicState.fromJson(copy.toJson());
+        copy.observe(visitor.id(), false, "Stale", 0, "C", CivicState.LicenseStatus.ACTIVE, 5);
+        copy = CivicState.fromJson(copy.toJson());
+        assertEquals(Status.RECRUIT, retry(copy, roster, 6).status());
+        assertFalse(copy.authorize(visitor.id(), 0, region, false, 6).allowed());
+        assertEquals(civic.registration(visitor.id()), copy.registration(visitor.id()));
+        copy.observe(visitor.id(), false, "Hunter", 0, "D", CivicState.LicenseStatus.DECEASED, 7);
+        assertEquals(memorial, copy.memorial(visitor.id()));
+        assertEquals(civic.news(), copy.news());
+        assertEquals(3, copy.registrations().size());
+    }
+
+    @Test void temporaryLossOfAVolunteerCanRecoverWithoutChangingTheRoster() {
+        var roster = List.of(register(1, Rank.C, 1), register(2, Rank.D, 1), register(3, Rank.D, 2));
+        var visitor = roster.getLast();
+        var proposal = retry(civic, roster, 2);
+        assertEquals(Status.PROPOSAL, proposal.status());
+        region.observe(visitor.id(), null, true, false, 50, 0);
+        assertEquals(Status.RECRUIT, retry(civic, roster, 3).status());
+        region.observe(visitor.id(), null, true, true, 50, 0);
+        civic.observe(visitor.id(), false, "Hunter", 0, "D", CivicState.LicenseStatus.SUSPENDED, 4);
+        assertEquals(Status.RECRUIT, retry(civic, roster, 4).status());
+        civic.observe(visitor.id(), false, "Hunter", 0, "D", CivicState.LicenseStatus.ACTIVE, 5);
+        assertEquals(proposal, retry(civic, roster, 5));
+        assertEquals(2, region.citizen(visitor.id()).city());
+        assertTrue(civic.memorials().isEmpty());
+    }
+
     // Separate positive control using the measured strong trio with a controlled two-city layout.
     // No extra Hunter is introduced into either seven-day recovery case.
     @Test void willingnessAndCurrentRecordsAreRequiredOnEveryAttempt() {

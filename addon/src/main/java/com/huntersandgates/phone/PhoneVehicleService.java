@@ -117,9 +117,14 @@ public final class PhoneVehicleService {
                 detail=price+WorldCurrencyLabels.forCurrency(" Credits · through society day ",WorldCredits.displaysCredits(p))+(day+choice.days())+". Collect and return at "+f.address()+".";
             }
             case COLLECT_VEHICLE -> {
-                if(v==null||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null||v.status()!=VehicleStatus.STORED
+                if(v==null||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||!v.canRequestCollection()
                         ||!personal(p,v)&&!(rental(p,v)&&day<=v.rentalUntil()))return null;
-                title="Collect · "+car.name();detail="Collect the same registered vehicle at "+f.address()+". The actual departure space must be clear.";
+                if(v.status()==VehicleStatus.PUBLISHING){
+                    title="Verify delivery · "+car.name();
+                    detail="Check the original vehicle at "+f.address()+". This cannot charge you or deliver a second vehicle.";
+                }else{
+                    title="Collect · "+car.name();detail="Collect the same registered vehicle at "+f.address()+". The actual departure space must be clear.";
+                }
             }
             case STORE_VEHICLE -> {
                 if(v==null||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null
@@ -165,7 +170,8 @@ public final class PhoneVehicleService {
                 .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->p.distanceToSqr(Vec3.atCenterOf(f.entrance())))
                         .thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
         var owned=c.transit().vehicles().stream().filter(v->personal(p,v)||rental(p,v)).sorted(Comparator.comparing(Vehicle::id)).toList();
-        for(var v:owned.stream().filter(v->local.stream().anyMatch(f->v.garage().equals(f.id()))).limit(4).toList()){
+        for(var v:owned.stream().filter(v->local.stream().anyMatch(f->v.garage().equals(f.id())))
+                .sorted(Comparator.comparing(v->v.status()!=VehicleStatus.PUBLISHING)).limit(4).toList()){
             add(result,p,c,forVehicle(PhoneTravel.Action.COLLECT_VEHICLE,"",v));
             add(result,p,c,forVehicle(PhoneTravel.Action.STORE_VEHICLE,"",v));
             add(result,p,c,forVehicle(PhoneTravel.Action.RETURN_RENTAL,"",v));
@@ -193,14 +199,17 @@ public final class PhoneVehicleService {
     /** Invoked only after the phone's held-owner, single-use lease check.
      * Recompute every quoted property/price/registration and delegate once. */
     public static TransportService.TripResult execute(ServerPlayer p,Offer expected){
+        return execute(p,expected,UUID.randomUUID());
+    }
+    static TransportService.TripResult execute(ServerPlayer p,Offer expected,UUID request){
         var c=context(p);
         if(c==null||expected==null||!p.getUUID().equals(expected.actor())
                 ||p.server.getPlayerList().getPlayer(p.getUUID())!=p||!expected.equals(quoted(p,c,expected.choice())))
             return new TransportService.TripResult(false,"Vehicle, price or facility authorization changed. Reopen your phone.",null);
         var q=expected.choice();long price=expected.row().fare();
         return switch(q.action()){
-            case BUY_VEHICLE -> TransportService.purchaseVehicle(p,q.dealer(),q.garage(),q.model());
-            case BUY_USED_VEHICLE -> VehicleOwnershipService.buyUsed(p,q.dealer(),q.registration(),price);
+            case BUY_VEHICLE -> TransportService.purchaseVehicle(p,q.dealer(),q.garage(),q.model(),request);
+            case BUY_USED_VEHICLE -> VehicleOwnershipService.buyUsed(p,q.dealer(),expected.original(),price);
             case SELL_VEHICLE -> VehicleOwnershipService.sellUsed(p,q.dealer(),q.registration(),price);
             case RENT_VEHICLE -> TransportService.rentVehicle(p,q.garage(),q.model(),q.days());
             case COLLECT_VEHICLE -> RoadTrafficServer.collect(p,q.registration());

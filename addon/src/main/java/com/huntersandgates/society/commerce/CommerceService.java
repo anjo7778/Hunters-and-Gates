@@ -1,6 +1,7 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.life.HunterMortality;
 import com.huntersandgates.equipment.NativeRefiningCommission;
 import com.huntersandgates.equipment.EquipmentMarketValue;
@@ -88,6 +89,15 @@ public final class CommerceService {
     private static final String OWNED_VIEW = "huntersgates:commerce_owned_view";
     private CommerceService() {}
 
+    // Reload can detach both a saved-data object and its entire market. A lot or payable
+    // in that old snapshot must never authorize a change to a live inventory or wallet.
+    private static boolean currentMarket(MinecraftServer server, HunterSocietySavedData data, CommerceState state) {
+        if (data == null || state == null || SocietyServices.nativeData(server) != data) return false;
+        var carrier = (SocietyServicesCarrier)(Object)data;
+        var services = carrier.hg$getServices();
+        return carrier.hg$getQuarantinedServices() == null && services != null && services.commerce() == state;
+    }
+
     public static Result openAuction(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
                                      long reserve, int days) {
         return openListing(player,data,state,reserve,days,false);
@@ -96,7 +106,9 @@ public final class CommerceService {
         return openListing(player,data,state,price,days,true);
     }
     private static Result openListing(ServerPlayer player,HunterSocietySavedData data,CommerceState state,long reserve,int days,boolean fixed){
-        thread(player.server); prune(state);
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The market changed. Refresh before continuing.");
+        prune(state);
         if(!player.isAlive()||player.isRemoved()||player.isSpectator())return fail("Return to active play before listing an item.");
         if (reserve < 1 || reserve > CommerceState.MAX_PRICE || days < 1 || days > 7) return fail(money(player.server, "Choose a price of at least 1 Credits and a duration of 1–7 society days."));
         if (state.lots.size() >= CommerceState.MAX_LOTS) return fail("The marketplace warehouse is full. Claim completed lots first.");
@@ -170,6 +182,7 @@ public final class CommerceService {
      * total price. The native lot and payable are the sole ownership records. */
     public static Result buyFixedPrice(ServerPlayer buyer,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
         thread(buyer.server);
+        if (!currentMarket(buyer.server, data, state)) return fail("The market changed. Refresh before continuing.");
         if(!buyer.isAlive()||buyer.isRemoved()||buyer.isSpectator())return fail("Return to active play before purchasing.");
         return placeFixedPurchase(buyer.server,data,state,state.lot(id),Owner.player(buyer.getUUID()),expected,data.getSimulationCycle(),buyer);
     }
@@ -197,6 +210,37 @@ public final class CommerceService {
     }
     static Result purchaseWorkshopSupplyResult(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                           SocietyHunterProfile worker,WorkshopSupplySelection.Offer offer,ItemStack expected,long cycle){
+        return purchaseWorkshopSupplyResult(server,data,state,worker,offer,expected,cycle,null);
+    }
+
+    /** City-addressed fixed listings only. Never retry a denied dispatch through the country-only path. */
+    static Result purchaseWorkshopShipment(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            SocietyHunterProfile worker,WorkshopSupplySelection.Offer offer,ItemStack expected,long cycle,
+            WorkshopShipment.Authority authority){
+        if(authority==null)return fail("Workshop route unavailable.");
+        return purchaseWorkshopSupplyResult(server,data,state,worker,offer,expected,cycle,authority);
+    }
+
+    /** Called by the server arrival owner with its saved dispatch, never by a country clock. */
+    public static boolean deliverWorkshopShipment(MinecraftServer server,WorkshopShipment expected,
+                                                    WorkshopShipment.Authority authority){
+        thread(server);
+        if(expected==null||authority==null)return false;
+        var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var data=SocietyServices.nativeData(server);
+        var state=services.commerce();
+        var lot=state.lot(expected.lotId());
+        if(lot==null||!expected.equals(lot.workshopShipment)||!marketParticipant(data,expected.buyer()))return false;
+        if(!WorkshopSupplyCatalog.plain(decode(lot.stack,server)))return false;
+        if(!lot.workshopShipment.deliver(state,lot,data.getSimulationCycle(),authority))return false;
+        data.setDirty();
+        return true;
+    }
+
+    private static Result purchaseWorkshopSupplyResult(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            SocietyHunterProfile worker,WorkshopSupplySelection.Offer offer,ItemStack expected,long cycle,
+            WorkshopShipment.Authority authority){
         if(!server.isSameThread()||cycle!=data.getSimulationCycle()||!canWork(server,worker)||!canRepair(server,worker)
                 ||offer==null||!WorkshopSupplyCatalog.plain(expected))return fail("Worker, cycle or original input unavailable.");
         var services=SocietyServices.state(server);var owner=Owner.hunter(worker.hunterId);var lot=state.lot(offer.lot());
@@ -212,17 +256,29 @@ public final class CommerceService {
         var actual=decode(lot.stack,server);
         if(!ItemStack.matches(expected,actual)||!WorkshopSupplyCatalog.plain(actual)
                 ||!offer.item().equals(WorkshopSupplyCatalog.id(actual))||offer.count()!=actual.getCount())return fail("Original input no longer matches the selected offer.");
-        int region=RegionalFreightService.residence(server,owner);
-        var route=RegionalFreightService.checkBid(server,lot,owner);
-        if(region<0||!route.allowed()||!route.regional()||offer.local()!=(lot.stockCountry==region))return fail("Exact regional supply route changed.");
+        WorkshopShipment shipment=null;
+        if(authority!=null){
+            shipment=WorkshopShipment.prepare(lot,owner,cycle,authority);
+            if(shipment==null)return fail("No confirmed workshop transfer for this listing.");
+        }else{
+            int region=RegionalFreightService.residence(server,owner);
+            var route=RegionalFreightService.checkBid(server,lot,owner);
+            if(region<0||!route.allowed()||!route.regional()||offer.local()!=(lot.stockCountry==region))return fail("Exact regional supply route changed.");
+        }
         long price=lot.status==LotStatus.FIXED_PRICE?lot.reserve:CommerceRules.nextBid(lot.reserve,lot.bid);
         long value=regionalMarketValue(server,data,state,owner,actual,cycle);
         if(price!=offer.price()||price<1||value<1||price>CommerceRules.npcBidLimit(worker.marketGold,value,worker.greed))return fail("Native quote or wallet budget changed.");
+        if(shipment!=null)return placeFixedPurchase(server,data,state,lot,owner,price,cycle,null,shipment,authority);
         return lot.status==LotStatus.FIXED_PRICE?placeFixedPurchase(server,data,state,lot,owner,price,cycle,null)
             :placeBid(server,data,state,lot,owner,price,cycle,null);
     }
     private static Result placeFixedPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              Lot lot,Owner buyer,long expected,long cycle,ServerPlayer present){
+        return placeFixedPurchase(server,data,state,lot,buyer,expected,cycle,present,null,null);
+    }
+    private static Result placeFixedPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            Lot lot,Owner buyer,long expected,long cycle,ServerPlayer present,
+            WorkshopShipment shipment,WorkshopShipment.Authority authority){
         if(lot==null||state.lot(lot.id)!=lot||lot.status!=LotStatus.FIXED_PRICE||cycle<lot.openedCycle||cycle>=lot.endsCycle
                 ||(lot.owner.kind()!=Kind.PLAYER&&lot.owner.kind()!=Kind.HUNTER)
                 ||lot.owner.equals(buyer)||lot.uniqueAegis||lot.dutyArmament||lot.dungeonMaterialSource!=null
@@ -234,8 +290,8 @@ public final class CommerceService {
         ItemStack original;
         try{original=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable; no charge.");}
         if(!listingEligible(original,true)||marketValue(original,data)<=0)return fail("The original item is unavailable; no charge.");
-        var freight=RegionalFreightService.checkBid(server,lot,buyer);
-        if(!freight.allowed())return fail("No lawful regional freight route is available for this purchase.");
+        var freight=shipment==null?RegionalFreightService.checkBid(server,lot,buyer):null;
+        if(freight!=null&&!freight.allowed())return fail("No lawful regional freight route is available for this purchase.");
         // Prepare the payable and seller record before the only debit.
         var seller=lot.owner;
         var hunterSeller=seller.kind()==Kind.HUNTER?data.getHunterProfile(seller.id()):null;
@@ -244,17 +300,24 @@ public final class CommerceService {
         var sellerProfile=seller.kind()==Kind.PLAYER?data.getOrCreatePlayerProfile(seller.id()):null;
         var payable=new Payment(UUID.randomUUID(),seller,expected,"Fixed-price sale: "+trim(lot.title,72));
         if(state.payments.containsKey(payable.id))return fail("Payment identity unavailable; no charge.");
+        if(shipment!=null&&(!shipment.dispatchable(lot,buyer,cycle,authority)
+                ||state.lot(lot.id)!=lot||cycle!=data.getSimulationCycle()||lot.reserve!=expected
+                ||SocietyServices.nativeData(server)!=data||SocietyServices.state(server)==null
+                ||SocietyServices.state(server).commerce()!=state))
+            return fail("Workshop shipment authorization changed. No charge.");
         boolean funded=present!=null&&buyer.equals(Owner.player(present.getUUID()))
                 ?WorldCredits.balance(present)<=MAX_WALLET&&WorldCredits.spend(present,expected):spend(server,data,buyer,expected);
         if(!funded)return fail("Insufficient funds in the selected public account for the exact price.");
         state.payments.put(payable.id,payable);
-        lot.owner=buyer;lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
-        RegionalFreightService.receive(server,lot,freight.regional(),cycle);
+        lot.transferTo(buyer);lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
+        if(shipment!=null)shipment.dispatchedTo(lot);
+        else RegionalFreightService.receive(server,lot,freight.regional(),cycle);
         if(hunterSeller!=null)hunterSeller.marketSales++;
         else if(sellerProfile!=null){sellerProfile.marketSales++;sellerProfile.marketEarnings=cappedAdd(sellerProfile.marketEarnings,expected);}
         if(buyer.kind()==Kind.HUNTER){var profile=data.getHunterProfile(buyer.id());if(profile!=null)profile.marketPurchases++;}
         state.changed();data.setDirty();
         recordCompletedTrade(server,data,seller,buyer);
+        if(shipment!=null)return ok("Workshop supply purchased and awaiting confirmed delivery.",lot.id);
         return ok("Purchased for "+expected+money(server, " Credits. Claim the original item from the warehouse; the seller has funded proceeds."),lot.id);
     }
     public static Result cancelFixedPrice(ServerPlayer seller,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
@@ -440,7 +503,9 @@ public final class CommerceService {
 
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
     public static Result bid(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id, long amount) {
-        thread(player.server); Lot lot = state.lots.get(id);
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The market changed. Refresh before continuing.");
+        Lot lot = state.lots.get(id);
         if (lot == null) return fail("Auction not found.");
         return placeBid(player.server, data, state, lot, Owner.player(player.getUUID()), amount, data.getSimulationCycle(),player);
     }
@@ -464,7 +529,9 @@ public final class CommerceService {
     }
 
     public static Result claimLot(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
-        thread(player.server); Lot lot = state.lots.get(id);
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The market changed. Refresh before continuing.");
+        Lot lot = state.lots.get(id);
         if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("That lot does not belong to you.");
         if (lot.status != LotStatus.STORED) return fail("This lot is still auctioned or has already been claimed.");
         if(lot.authorityFragment!=null)return AuthorityFragmentCommerce.claimPlayerLot(player,data,state,lot);
@@ -483,7 +550,9 @@ public final class CommerceService {
     }
 
     public static Result claimOrder(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
-        thread(player.server); Order order = state.orders.get(id);
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
+        Order order = state.orders.get(id);
         if (order == null || !order.player.equals(player.getUUID())) return fail("That commission does not belong to you.");
         if (order.status != OrderStatus.READY && order.status != OrderStatus.CANCELLED) return fail("This commission is not ready to claim.");
         List<CompoundTag> source = order.status == OrderStatus.READY ? order.outputs : order.inputs;
@@ -513,7 +582,9 @@ public final class CommerceService {
     }
 
     public static Result cancelOrder(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID id) {
-        thread(player.server);Order order=state.orders.get(id);
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
+        Order order = state.orders.get(id);
         if(order==null||!order.player.equals(player.getUUID())||order.status!=OrderStatus.WORKING)return fail("That working commission does not belong to you.");
         if(state.payments.size()>=CommerceState.MAX_PAYMENTS-3)return fail("Collect existing payments first.");
         long earned=order.fee*order.completedWork/order.requiredWork;
@@ -579,7 +650,9 @@ public final class CommerceService {
     }
 
     public static Result claimProceeds(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
-        thread(player.server); long amount = 0; int count = 0;
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The market changed. Refresh before continuing.");
+        long amount = 0; int count = 0;
         for (Payment payment : List.copyOf(state.payments.values())) {
             if (payment.owner.equals(Owner.player(player.getUUID())) && deliverPlayer(player,payment)) {
                 amount = Math.addExact(amount, payment.amount); state.payments.remove(payment.id); count++;
@@ -602,6 +675,7 @@ public final class CommerceService {
     private static Result commissionRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
                                            UUID specialistId,ResourceLocation recipeId,boolean assay){
         thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
         if(assay&&(SocietyServices.nativeData(player.server)!=data
                 ||!com.huntersandgates.endgame.PrivateMaterialResearch.canCommission(player,state,recipeId)))
             return fail("This private assay is already recorded, reserved or unavailable. No original material or payment was taken.");
@@ -612,6 +686,7 @@ public final class CommerceService {
         order.profession=profession(player.server,data.getHunterProfile(specialistId));
         order.production=prepared.production;
         if(assay)order.assay=com.huntersandgates.equipment.MaterialAssay.forRecipe(recipeId.toString(),data.getSimulationCycle()).orElseThrow();
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
         if(!WorldCredits.spend(player,fee))return fail("This commission costs "+fee+money(player.server, " Credits in labor, plus its ingredients."));
         for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
         state.orders.put(order.id,order);state.changed();data.setDirty();
@@ -704,7 +779,10 @@ public final class CommerceService {
         thread(player.server);return prepareEnchant(player,data,state,specialist).quote();
     }
     public static Result commissionEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
-        thread(player.server);prune(state);return commissionHands(player,data,state,specialist,prepareEnchant(player,data,state,specialist));
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
+        prune(state);
+        return commissionHands(player,data,state,specialist,prepareEnchant(player,data,state,specialist));
     }
     private static PreparedHands prepareEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId){
         var specialist=data.getHunterProfile(specialistId);
@@ -734,7 +812,10 @@ public final class CommerceService {
         thread(player.server);return prepareBrew(player,data,state,specialist).quote();
     }
     public static Result commissionBrew(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
-        thread(player.server);prune(state);return commissionHands(player,data,state,specialist,prepareBrew(player,data,state,specialist));
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
+        prune(state);
+        return commissionHands(player,data,state,specialist,prepareBrew(player,data,state,specialist));
     }
     private static PreparedHands prepareBrew(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId){
         var specialist=data.getHunterProfile(specialistId);
@@ -761,6 +842,7 @@ public final class CommerceService {
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialist,trim(prepared.title,160),prepared.inputs,prepared.outputs,
                 prepared.quote.fee(),prepared.quote.days(),data.getSimulationCycle());
         order.profession=profession(player.server,data.getHunterProfile(specialist));
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
         if(!WorldCredits.spend(player,prepared.quote.fee()))return fail("Commission labor costs "+prepared.quote.fee()+money(player.server, " Credits."));
         player.getMainHandItem().shrink(1);player.getOffhandItem().shrink(1);
         if(prepared.fuelSlot>=0)player.getInventory().getItem(prepared.fuelSlot).shrink(1);
@@ -835,7 +917,10 @@ public final class CommerceService {
     private static long securityRate(SocietyHunterProfile provider){return Math.max(25,Math.min(5000,Math.max(0,provider.dailySalary)));}
 
     public static Result commissionRepair(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID specialistId) {
-        thread(player.server); prune(state); SocietyHunterProfile specialist = data.getHunterProfile(specialistId);
+        thread(player.server);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
+        prune(state);
+        SocietyHunterProfile specialist = data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !canRepair(player.server, specialist)) return fail("Choose an available blacksmith or equipment engineer.");
         if (state.orders.size() >= CommerceState.MAX_ORDERS || (activeOrders(state, specialistId) >= 3||WorkshopReservations.working(state,specialistId))) return fail("This workshop's commission queue is full.");
         ItemStack item = player.getMainHandItem(), material = player.getOffhandItem();
@@ -849,6 +934,7 @@ public final class CommerceService {
                 List.of(encode(item.copy(), player.server), encode(material.copyWithCount(count), player.server)),
                 List.of(encode(repaired, player.server)), fee, 1, data.getSimulationCycle());
         order.profession=profession(player.server,specialist);
+        if (!currentMarket(player.server, data, state)) return fail("The workshop changed. Refresh before continuing.");
         if (!WorldCredits.spend(player, fee)) return fail("Repair labor costs " + fee + money(player.server, " Credits."));
         item.shrink(1); material.shrink(count); state.orders.put(order.id, order); state.changed(); data.setDirty();
         return ok("Repair commissioned. Original components are preserved; only damage is repaired with the supplied material.", order.id);
@@ -1025,7 +1111,7 @@ public final class CommerceService {
             if(fragmentMove!=null)com.huntersandgates.monarch.AuthorityFragmentCustody.cancelUnmovedTransfer(server,fragmentMove.transaction().id());
             return fail("The buyer cannot fund the private purchase.");
         }
-        payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);
+        payment(state,lot.owner,amount,"Private lot sale");lot.transferTo(Owner.hunter(buyer));
         if(fragmentMove!=null)AuthorityFragmentCommerce.movedLot(server,lot,fragmentMove);
         lot.stockCountry=buyerCountry;
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,data.getSimulationCycle());lot.lastActionCycle=-1;
@@ -1369,7 +1455,7 @@ public final class CommerceService {
         if (lot.bidder != null) {
             Owner sellerOwner=lot.owner;long paid=lot.bid;
             if(lot.uniqueAegis&&!NpcAegisEscrow.rotateLot(server,data,state,lot,lot.bidder))return;
-            lot.owner=lot.bidder;
+            lot.transferTo(lot.bidder);
             if(fragmentMove!=null)AuthorityFragmentCommerce.movedLot(server,lot,fragmentMove);
             if(lot.uniqueAegis)lot.uniqueLastPaid=paid;
             payment(state,sellerOwner,paid,"Auction sale: "+trim(lot.title,72));
@@ -1858,7 +1944,7 @@ public final class CommerceService {
         if(lot.uniqueAegis){
             if(!NpcAegisEscrow.rotateLot(server,data,state,lot,Owner.hunter(heir.hunterId)))return;
         }else if(reviewed==null||reviewed.unique()||!reviewed.finishedEquipment()||marketValue(item,data)<=0)return;
-        lot.owner=Owner.hunter(heir.hunterId);
+        lot.transferTo(Owner.hunter(heir.hunterId));
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
         lot.precedingWeapon="";lot.lastActionCycle=cycle;
         if(lot.stockCountry>=0)RegionalFreightService.receive(server,lot,true,cycle);
@@ -1869,7 +1955,7 @@ public final class CommerceService {
     }
 
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
-        if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if (!state.canWorkOrder(order, cycle) || !currentMarket(server, data, state)) return;
         if(order.publicity!=null){workPublicity(server,data,state,order,cycle);return;}
         if(order.assay!=null){
             var services=SocietyServices.state(server);

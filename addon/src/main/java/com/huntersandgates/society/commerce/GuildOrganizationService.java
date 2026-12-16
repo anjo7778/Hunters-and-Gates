@@ -22,6 +22,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,9 +49,15 @@ public final class GuildOrganizationService {
                 org.branches.values().forEach(branch->withdraw(data,org.guildId,branch,"Guild no longer exists"));return true;
             });commerce.changed();
         }
-        if(state.cursor<state.pending.size()){
-            UUID guildId=state.pending.get(state.cursor++);reconcileGuild(server,data,commerce,guildId,state.pendingCycle);commerce.changed();
-        }
+        UUID guildId=state.nextGuild(cycle);
+        if(guildId==null)return;
+        // Old saves can have completed guilds in the processed prefix. Drain without replaying them.
+        var org=state.organization(guildId);
+        if(state.cursor<state.pending.size() || org!=null && org.lastCycle<state.pendingCycle)
+            reconcileGuild(server,data,commerce,guildId,state.pendingCycle);
+        org=state.organization(guildId);
+        boolean deferred=org!=null && org.lastCycle<state.pendingCycle && guilds.getGuild(guildId)!=null;
+        if(state.finishGuild(deferred))commerce.changed();
     }
 
     /** Trusted server operation; public for native integration and deterministic replay tests. */
@@ -63,7 +70,7 @@ public final class GuildOrganizationService {
         // Release obsolete commitments before reviewing the shared payroll budget for any office.
         for (Branch branch : org.branches.values()) {
             var offer = branch.offer == null ? null : data.getHunterRecruitmentOffer(branch.offer);
-            if (offer == null || !offer.isOpen() || offer.hunterId == null) continue;
+            if (offer == null || offer.status == null || !offer.isOpen() || offer.hunterId == null) continue;
             var candidate = data.getHunterProfile(offer.hunterId);
             var pending = currentOffer(data, offer, candidate);
             if (pending.shouldWithdraw(guild.id, branch,
@@ -74,10 +81,31 @@ public final class GuildOrganizationService {
             }
         }
         // A native signing later on the same day can invalidate an earlier quote.
-        // Only the withdrawal above is replayable. Never run the office or charge it twice.
+        // Detect a same-day transfer without running the office or charging it twice.
+        if (org.raidMandate() != null) {
+            UUID deputy = org.raidMandate().deputy();
+            var profile = data.getHunterProfile(deputy);
+            boolean dead = (profile != null && deputy.equals(profile.hunterId) && profile.status == HunterLifeStatus.DEAD)
+                    || com.huntersandgates.society.life.HunterMortality.recorded(data, deputy);
+            // Temporary unavailability is not a change of office. Require a matching roster and profile.
+            boolean knownOffice = profile != null && deputy.equals(profile.hunterId)
+                    && guild.id.equals(profile.slrGuildId) && guild.getHunter(deputy) != null && profile.guildGrade != null;
+            if (org.reconcileRaidMandate(guild.ownerUUID, dead ? deputy : null)
+                    || (knownOffice && org.reconcileRaidOffice(deputy, profile.guildGrade == GuildMemberGrade.VICE_MASTER,
+                            profile.joinedGuildCycle, profile.lastPromotionCycle, cycle))) {
+                commerce.changed();
+                data.setDirty(); // A same-cycle revocation can return before the daily save marker.
+            }
+        }
         if(cycle==org.lastCycle)return;
         UUID previousLeader=org.leader;
         boolean sameOwner=Objects.equals(org.observedOwner,guild.ownerUUID);
+        // A rostered incumbent can be temporarily unreadable. Leave this cycle open for retry.
+        if (sameOwner && previousLeader != null && !playerOwned(server,guild,data)
+                && guild.getHunter(previousLeader) != null
+                && rosterProfile(previousLeader, data.getHunterProfile(previousLeader)) == null
+                && !com.huntersandgates.society.life.HunterMortality.recorded(data, previousLeader))
+            return;
         if(!sameOwner){
             org.observedOwner=guild.ownerUUID;org.leader=null;org.challenger=null;org.resolveChallenge=-1;
             org.fiscal=GuildFiscalRecovery.initial();
@@ -120,7 +148,7 @@ public final class GuildOrganizationService {
         for(var member:guild.hunters){
             if(member==null||member.id==null||!ids.add(member.id))return Long.MAX_VALUE;
             var profile=data.getHunterProfile(member.id);
-            if(profile==null||!guild.id.equals(profile.slrGuildId))return Long.MAX_VALUE;
+            if(profile==null||!member.id.equals(profile.hunterId)||!guild.id.equals(profile.slrGuildId))return Long.MAX_VALUE;
             if(profile.status==HunterLifeStatus.DEAD||profile.status==HunterLifeStatus.RETIRED)continue;
             long salary=profile.dailySalary;
             if(salary<0||salary>Long.MAX_VALUE-total)return Long.MAX_VALUE;
@@ -138,29 +166,170 @@ public final class GuildOrganizationService {
                                                          GuildData guild,long amount,UUID settling){
         thread(server);
         if(guild==null||amount<0)return false;
-        if(playerOwned(server,guild,data))return true;
-        if(data.getProfile(guild.id)==null)return false;
         var services=SocietyServices.state(server);if(services==null)return false;
         var org=services.commerce().organizations.organization(guild.id);
-        var recovery=org==null?GuildFiscalRecovery.initial():org.fiscal;
-        long balance=GuildTreasuryManager.balance(guild,data), payroll=nativePayroll(guild,data);
-        if(org==null||org.branches.isEmpty())return settling==null&&recovery.permits(balance,payroll,amount);
-        // Each office references at most one native offer. Never scan unrelated guilds or debit escrow.
-        var open=new ArrayList<GuildFiscalRecovery.OpenOffer>(org.branches.size());
-        for(Branch branch:org.branches.values()){
-            if(branch.offer==null)continue;
-            var offer=data.getHunterRecruitmentOffer(branch.offer);
-            if(offer==null||!offer.isOpen())continue;
-            if (offer.hunterId == null) return false;
+        var offers = recruitmentCommitments(data, guild, org);
+        return offers != null && discretionaryBudget(server, data, guild, org, amount, settling, offers);
+    }
+
+    private static boolean discretionaryBudget(MinecraftServer server, HunterSocietySavedData data, GuildData guild,
+                                                Organization org, long amount, UUID settling,
+                                                List<GuildFiscalRecovery.OpenOffer> offers) {
+        // Keep owner discretion when there is no outstanding recruitment obligation.
+        if (playerOwned(server, guild, data)) {
+            if (offers.isEmpty() && settling == null) return true;
+        } else if (data.getProfile(guild.id) == null) return false;
+        return coversBudget(data, guild, org, amount, settling, offers);
+    }
+
+    private static boolean permitsBudget(HunterSocietySavedData data, GuildData guild, Organization org,
+                                         long amount, UUID settling) {
+        var offers = recruitmentCommitments(data, guild, org);
+        return offers != null && coversBudget(data, guild, org, amount, settling, offers);
+    }
+
+    private static boolean coversBudget(HunterSocietySavedData data, GuildData guild, Organization org,
+                                        long amount, UUID settling, List<GuildFiscalRecovery.OpenOffer> offers) {
+        // Only the office signing its own offer may include those exact terms in proposed spend.
+        if (settling != null && (org == null || org.branches.values().stream()
+                .noneMatch(branch -> settling.equals(branch.offer)))) return false;
+        long payroll = nativePayroll(guild, data);
+        if (payroll == Long.MAX_VALUE) return false;
+        var recovery = org == null ? GuildFiscalRecovery.initial() : org.fiscal;
+        return recovery.permitsWithOffers(GuildTreasuryManager.balance(guild, data), payroll, amount,
+                data.getSimulationCycle(), offers, settling);
+    }
+
+    /** Read the native map once, including home offers. Null means incomplete proof, never free money. */
+    private static List<GuildFiscalRecovery.OpenOffer> recruitmentCommitments(HunterSocietySavedData data,
+                                                                             GuildData guild, Organization org) {
+        if (!((Object) data instanceof GuildOffersAccessor access)) return null;
+        var offers = access.huntersgates$recruitmentOffers();
+        if (offers == null || guild.id == null || org != null && !guild.id.equals(org.guildId)) return null;
+        var offices = new HashMap<UUID, Branch>();
+        if (org != null) for (var branch : org.branches.values()) {
+            if (branch.offer == null) continue;
+            var linked = data.getHunterRecruitmentOffer(branch.offer);
+            if (linked == null || linked != offers.get(branch.offer) || !guild.id.equals(linked.guildId)
+                    || offices.put(branch.offer, branch) != null) return null;
+        }
+        long cycle = data.getSimulationCycle();
+        var open = new ArrayList<GuildFiscalRecovery.OpenOffer>();
+        for (var entry : offers.entrySet()) {
+            var offer = entry.getValue();
+            if (offer == null || offer.guildId == null) return null;
+            if (!guild.id.equals(offer.guildId)) continue;
+            var branch = offices.get(entry.getKey());
+            if (offer.status == null) return null;
+            if (branch == null && !offer.isOpen()) continue; // Unlinked native history carries no pending terms.
+            var status = RegionalOffer.funding(regionalOffer(offer), entry.getKey(), guild.id, branch, cycle);
+            if (status == RegionalOffer.Funding.UNVERIFIED) return null;
+            if (status == RegionalOffer.Funding.RELEASED) continue;
+            if (offer.signingBonus < 0 || offer.salaryOffer < 0
+                    || offer.signingBonus > Long.MAX_VALUE - offer.salaryOffer) return null;
+            if (branch == null) {
+                // Native-only offers have no regional withdrawal authority. Reserve the open terms as recorded.
+                open.add(new GuildFiscalRecovery.OpenOffer(offer.id, offer.expiresCycle, offer.signingBonus, offer.salaryOffer));
+                continue;
+            }
             var candidate = data.getHunterProfile(offer.hunterId);
-            var pending = currentOffer(data, offer, candidate);
-            if (!pending.belongsTo(guild.id, branch)) return false;
-            var commitment = pending.commitment(guild.id, branch,
+            var commitment = currentOffer(data, offer, candidate).commitment(guild.id, branch,
                     candidate == null ? null : candidate.hunterId, candidate == null ? null : candidate.slrGuildId,
-                    guild.getHunter(offer.hunterId) != null, data.getSimulationCycle(), offer.signingBonus, offer.salaryOffer);
+                    guild.getHunter(offer.hunterId) != null, cycle, offer.signingBonus, offer.salaryOffer);
             if (commitment != null) open.add(commitment);
         }
-        return recovery.permitsWithOffers(balance,payroll,amount,data.getSimulationCycle(),open,settling);
+        return open;
+    }
+
+    /** Owner-only raid instructions. The server generates a fresh revision even for a reappointment.
+     * Pass the displayed Organization.raidPolicyRevision(), including after revocation. */
+    public static CommerceService.Result setRaidDelegation(ServerPlayer principal, UUID guildId, UUID expected,
+            GuildRaidMandate.Mode mode, UUID deputy, long expires, long perRaidLimit, long extraReserve) {
+        var server = principal.server;
+        thread(server);
+        if (guildId == null) return failure("Choose a current guild.");
+        var guild = GuildSavedData.get(server.overworld()).getGuild(guildId);
+        if (guild == null || !guildId.equals(guild.id) || !principal.getUUID().equals(guild.ownerUUID) || mode == null)
+            return failure("Only the current guild owner may change raid delegation.");
+        var data = SocietyServices.nativeData(server);
+        var services = SocietyServices.state(server);
+        var org = services == null ? null : services.commerce().organizations.organization(guildId);
+        if (org == null || !guild.ownerUUID.equals(org.observedOwner)
+                || !Objects.equals(expected, org.raidPolicyRevision()))
+            return failure("Guild ownership or raid instructions changed. Refresh before continuing.");
+        GuildRaidMandate next = null;
+        if (mode != GuildRaidMandate.Mode.MANUAL) {
+            long now = data.getSimulationCycle();
+            if (now < 0 || expires <= now || perRaidLimit < 0 || extraReserve < 0
+                    || deputy == null || deputy.equals(guild.ownerUUID) || !guild.canOperate(deputy)
+                    || !eligibleDeputy(server, data, guild, services.civic(), deputy, now))
+                return failure("Select an available vice master and valid raid limits.");
+            next = new GuildRaidMandate(UUID.randomUUID(), guildId, guild.ownerUUID,
+                    deputy, mode, now, expires, perRaidLimit, extraReserve);
+        }
+        if (!org.replaceRaidMandate(expected, next))
+            return failure("Raid instructions changed or are already manual. Refresh before continuing.");
+        services.commerce().changed();
+        data.setDirty();
+        return success(mode == GuildRaidMandate.Mode.MANUAL ? "Raid delegation revoked." : "Raid limits saved.",
+                org.raidPolicyRevision());
+    }
+
+    private static boolean eligibleDeputy(MinecraftServer server, HunterSocietySavedData data, GuildData guild,
+                                          CivicState civic, UUID deputy, long issued) {
+        var license = civic.registration(deputy);
+        if (license == null || license.player() || license.status() != CivicState.LicenseStatus.ACTIVE) return false;
+        var member = data.getHunterProfile(deputy);
+        return member != null && deputy.equals(member.hunterId) && member.guildGrade == GuildMemberGrade.VICE_MASTER
+                && joinedBy(member, issued) && member.lastPromotionCycle <= issued
+                && member.injuryDaysRemaining <= 0 && !com.huntersandgates.society.life.HunterMortality.recorded(data, deputy)
+                && mayManageMember(server, guild, member, civic);
+    }
+
+    /**
+     * Check the whole current operations quote immediately before the native dispatcher commits.
+     * The caller owns the unique deployment, team, Gate, risk and permissions. Never use at settlement.
+     */
+    public static boolean permitsDelegatedRaid(MinecraftServer server, UUID guildId, UUID deputy,
+                                                UUID revision, long quotedCost) {
+        return reviewDelegatedRaid(server, guildId, deputy, revision, quotedCost)
+                == GuildRaidMandate.Decision.WITHIN_LIMITS;
+    }
+
+    /** Private owner report for a server quote. Recompute for display and never cache as authority. */
+    public static Optional<GuildRaidMandate.Alert> raidNotice(ServerPlayer viewer, UUID guildId, UUID deputy,
+                                                             UUID revision, long quotedCost) {
+        var server = viewer.server;
+        thread(server);
+        if (guildId == null) return Optional.empty();
+        var guild = GuildSavedData.get(server.overworld()).getGuild(guildId);
+        if (guild == null || !guildId.equals(guild.id) || !viewer.getUUID().equals(guild.ownerUUID))
+            return Optional.empty();
+        return raidAdvice(server, guild, deputy, revision, quotedCost)
+                .map(reason -> new GuildRaidMandate.Alert(reason, deputy == null || !guild.canOperate(deputy)));
+    }
+
+    private static Optional<GuildRaidMandate.Notice> raidAdvice(MinecraftServer server, GuildData guild, UUID deputy,
+                                                                UUID revision, long quotedCost) {
+        var services = SocietyServices.state(server);
+        var org = services == null ? null : services.commerce().organizations.organization(guild.id);
+        if (org == null || !Objects.equals(guild.ownerUUID, org.observedOwner)) return Optional.empty();
+        var data = SocietyServices.nativeData(server);
+        return Optional.of(GuildRaidMandate.notice(org, revision, guild.id, guild.ownerUUID, deputy,
+                data.getSimulationCycle(), quotedCost,
+                issued -> eligibleDeputy(server, data, guild, services.civic(), deputy, issued),
+                amount -> permitsBudget(data, guild, org, amount, null)));
+    }
+
+    /** Only a current, eligible and funded proposal may be referred for a fresh owner decision. */
+    public static GuildRaidMandate.Decision reviewDelegatedRaid(MinecraftServer server, UUID guildId, UUID deputy,
+                                                                UUID revision, long quotedCost) {
+        thread(server);
+        var refused = GuildRaidMandate.Decision.REFUSED;
+        if (guildId == null || deputy == null || revision == null || quotedCost < 0) return refused;
+        var guild = GuildSavedData.get(server.overworld()).getGuild(guildId);
+        if (guild == null || !guildId.equals(guild.id) || !guild.canOperate(deputy)) return refused;
+        return raidAdvice(server, guild, deputy, revision, quotedCost).map(reason -> reason.decision).orElse(refused);
     }
 
     private static void publishLeadership(MinecraftServer server,GuildData guild,Organization org,long cycle){
@@ -380,9 +549,18 @@ public final class GuildOrganizationService {
         thread(player.server);GuildSavedData guilds=GuildSavedData.get(player.server.overworld());var guild=guilds.getGuild(guildId);
         if(guild==null||!Objects.equals(guild.ownerUUID,player.getUUID()))return failure("Only the actual native guild owner may manage officer grades.");
         var member=data.getHunterProfile(hunter);
-        if(!mayManageMember(player.server,guild,member,civic)||!managedGrade(grade)||member.guildGrade==grade
+        if(hunter==null||member==null||!hunter.equals(member.hunterId)
+                ||!mayManageMember(player.server,guild,member,civic)||!managedGrade(grade)||member.guildGrade==grade
                 ||!member.guildGrade.name().equals(expected))return failure("The native member or administrative grade changed, or is not available for management.");
         long cycle=Math.max(0,data.getSimulationCycle());
+        var services=SocietyServices.state(player.server);
+        if (services == null || data != SocietyServices.nativeData(player.server) || services.civic() != civic)
+            return failure("The guild records changed. Refresh before assigning a grade.");
+        var org=services.commerce().organizations.organization(guild.id);
+        if (org != null && org.raidMandate() != null && hunter.equals(org.raidMandate().deputy())) {
+            org.revokeRaidMandate();
+            services.commerce().changed();
+        }
         member.guildGrade=grade;member.lastPromotionCycle=cycle;
         member.addCareerEvent("Native guild owner assigned "+grade.name()+" on day "+cycle);
         data.setDirty();guilds.markDirty();
@@ -393,10 +571,21 @@ public final class GuildOrganizationService {
         String text=value.replaceAll("[\\p{Cntrl}§]"," ").strip();
         return text.substring(0,Math.min(max,text.length()));
     }
+    // Hunter Society decodes an absent joining date as -1. It cannot prove
+    // membership at an earlier ballot or grant. A real day-zero date is valid.
+    static boolean joinedBy(SocietyHunterProfile p, long cycle) {
+        return p != null && p.joinedGuildCycle >= 0 && p.joinedGuildCycle <= cycle;
+    }
+    static boolean eligibleOfficer(SocietyHunterProfile p, long opened) {
+        return joinedBy(p, opened) && !p.canonical && p.guildGrade != null
+                && p.guildGrade.weight() >= GuildMemberGrade.OFFICER.weight()
+                && opened - p.joinedGuildCycle >= 12;
+    }
     private static void politics(GuildData guild,Organization org,List<SocietyHunterProfile> members,SocietyHunterProfile incumbent,long cycle){
         if(org.challenger!=null){
             if(cycle<org.resolveChallenge)return;SocietyHunterProfile challenger=find(members,org.challenger);
-            if(challenger!=null&&!challenger.canonical){
+            // A delayed ballot must still belong to an officer from the original membership.
+            if(eligibleOfficer(challenger, org.lastChallenge >= 0 ? org.lastChallenge : cycle)){
                 int votes=0;for(var voter:members){
                     if(voter.hunterId.equals(challenger.hunterId)||!voter.hunterId.equals(incumbent.hunterId)
                             &&leadership(challenger)+(100-clamp(voter.loyalty))/2+clamp(voter.ambition)/4>leadership(incumbent)+clamp(voter.loyalty)/2)votes++;
@@ -407,9 +596,8 @@ public final class GuildOrganizationService {
             org.challenger=null;org.resolveChallenge=-1;org.lastChallenge=cycle;return;
         }
         if(cycle<org.leaderSince||cycle-org.leaderSince<14||org.lastChallenge>=0&&cycle-org.lastChallenge<14||cycle>Long.MAX_VALUE-2)return;
-        var challenger=members.stream().filter(p->!p.hunterId.equals(incumbent.hunterId)&&!p.canonical&&p.ambition>=75&&p.loyalty<=60
-                        &&p.guildGrade!=null&&p.guildGrade.weight()>=GuildMemberGrade.OFFICER.weight()
-                        &&cycle>=p.joinedGuildCycle&&cycle-p.joinedGuildCycle>=12&&leadership(p)>leadership(incumbent))
+        var challenger=members.stream().filter(p->!p.hunterId.equals(incumbent.hunterId)&&eligibleOfficer(p,cycle)
+                        &&p.ambition>=75&&p.loyalty<=60&&leadership(p)>leadership(incumbent))
                 .max(Comparator.comparingInt(GuildOrganizationService::leadership).thenComparing(p->p.hunterId)).orElse(null);
         if(challenger!=null){org.challenger=challenger.hunterId;org.resolveChallenge=cycle+2;org.lastChallenge=cycle;
             org.outcome="Officer requested a leadership vote";challenger.addCareerEvent("Requested a guild leadership vote on day "+cycle);}
@@ -420,6 +608,7 @@ public final class GuildOrganizationService {
         if(!Objects.equals(before,successor.hunterId)){successor.lastPromotionCycle=cycle;successor.addCareerEvent(reason+" on day "+cycle);}
     }
     private static void projectLeader(GuildData guild,Organization org,List<SocietyHunterProfile> members,SocietyHunterProfile leader){
+        org.reconcileRaidMandate(guild.ownerUUID, null);
         guild.ownerName=leader.name;leader.guildGrade=GuildMemberGrade.GUILD_MASTER;
         for(var member:members)if(!member.hunterId.equals(org.leader)&&member.guildGrade==GuildMemberGrade.GUILD_MASTER)member.guildGrade=GuildMemberGrade.VICE_MASTER;
     }
@@ -427,8 +616,15 @@ public final class GuildOrganizationService {
         return (p.guildGrade==null?0:p.guildGrade.weight()*12)+clamp(p.professionalReputation)/4+clamp(p.reliability)/3
                 +clamp(p.discipline)/4+(int)Math.clamp(p.wins,0,100)*2+Math.clamp(p.publicReputation,-100,100)/5;
     }
+    /** A mismatched lookup is missing evidence for this seat, even for another officer in the same guild. */
+    static SocietyHunterProfile rosterProfile(UUID listed, SocietyHunterProfile resolved) {
+        return listed != null && resolved != null && listed.equals(resolved.hunterId) ? resolved : null;
+    }
+
     private static List<SocietyHunterProfile> members(GuildData guild,HunterSocietySavedData data){
-        return guild.hunters.stream().limit(50).map(h->data.getHunterProfile(h.id)).filter(Objects::nonNull)
+        return guild.hunters.stream().limit(50).filter(Objects::nonNull).map(h -> h.id)
+                .filter(Objects::nonNull).distinct()
+                .map(id -> rosterProfile(id, data.getHunterProfile(id))).filter(Objects::nonNull)
                 .filter(p->guild.id.equals(p.slrGuildId)&&p.status!=HunterLifeStatus.DEAD&&p.status!=HunterLifeStatus.RETIRED&&!p.retirementRequested)
                 .filter(p -> !com.huntersandgates.society.life.HunterMortality.recorded(data, p.hunterId))
                 .sorted(Comparator.comparing(p->p.hunterId)).toList();
@@ -475,7 +671,15 @@ public final class GuildOrganizationService {
         if(home==null||!lawful(countries,home,branch.country)){
             branch.funded=false;branch.outcome="Suspended by regional travel policy";withdraw(data,guild.id,branch,branch.outcome);return;
         }
-        if(!permitsDiscretionarySpending(server,data,guild,BRANCH_DAILY)){
+        // Automatic upkeep must not turn a missing receipt into a debit or a withdrawal elsewhere.
+        var org = commerce.organizations.organization(guild.id);
+        var offers = recruitmentCommitments(data, guild, org);
+        if (offers == null) {
+            branch.funded = false;
+            branch.outcome = "Waiting for recruitment records";
+            return;
+        }
+        if (!discretionaryBudget(server, data, guild, org, BRANCH_DAILY, null, offers)) {
             branch.funded=false;branch.outcome="Suspended: preserving native payroll during recovery";withdraw(data,guild.id,branch,branch.outcome);return;
         }
         if(!GuildTreasuryManager.spend(guild,BRANCH_DAILY,data,GuildTreasuryManager.FlowKind.OPERATIONS)){

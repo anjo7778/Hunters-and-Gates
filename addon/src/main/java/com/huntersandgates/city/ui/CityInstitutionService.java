@@ -28,6 +28,8 @@ import com.huntersandgates.society.network.SocietyView.*;
 import com.huntersandgates.tournament.TournamentService;
 import java.util.*;
 import java.util.function.BiPredicate;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
@@ -47,6 +49,38 @@ public final class CityInstitutionService {
             var own = services.civic().registration(actor);
             return own == null ? new LicenseView(LicenseStatus.UNREGISTERED, true, false)
                     : new LicenseView(own.status(), own.player(), own.concealed());
+        }
+
+        // Read the current viewer's native field assignment only. RankerCareerManager owns
+        // acceptance, membership reconciliation, expiry, clearance credit and payment.
+        Optional<String> assignmentHint(boolean ranker, boolean guildMember, CompoundTag personal, long cycle) {
+            if (!player || status != LicenseStatus.ACTIVE || !ranker) return Optional.empty();
+            if (guildMember) return Optional.of("Check your guild career for raid assignments.");
+            if (personal == null || cycle < 0) return Optional.empty();
+            String prefix = "hs_ranker_field_contract_";
+            if (!personal.contains(prefix + "type")) {
+                if (personal.getAllKeys().stream().anyMatch(key -> key.startsWith(prefix))) return Optional.empty();
+                return Optional.of("Open your Hunter Tablet and choose Accept Raid Contract.");
+            }
+            String type = personal.getString(prefix + "type");
+            if (!("RAID".equals(type) || "EMERGENCY".equals(type))
+                    || !personal.contains(prefix + "target_rank", Tag.TAG_INT)
+                    || !personal.contains(prefix + "accepted_cycle", Tag.TAG_LONG)
+                    || !personal.contains(prefix + "expires_cycle", Tag.TAG_LONG)
+                    || !personal.contains(prefix + "reward", Tag.TAG_LONG)
+                    || !personal.contains(prefix + "fame", Tag.TAG_INT)
+                    || !personal.contains(prefix + "reputation", Tag.TAG_INT)) return Optional.empty();
+            int target = personal.getInt(prefix + "target_rank");
+            long accepted = personal.getLong(prefix + "accepted_cycle");
+            long expires = personal.getLong(prefix + "expires_cycle");
+            if (target < 1 || target > 6 || accepted < 0 || cycle < accepted || expires <= accepted
+                    || personal.getLong(prefix + "reward") < 0 || personal.getInt(prefix + "fame") < 0
+                    || personal.getInt(prefix + "reputation") < 0) return Optional.empty();
+            // The provider expires a contract strictly after its last cycle, never on that cycle.
+            if (cycle > expires) return Optional.of("Assignment expired. Check your Hunter Tablet for a new contract.");
+            String rank = com.huntersandgates.society.raid.GateRaidRoster.Gate.assessed(target).name();
+            return Optional.of(("EMERGENCY".equals(type) ? "Assist another raid at a Gate of rank " : "Clear a Gate as a regular raider at rank ")
+                    + rank + " or higher. Check /huntergates readiness near the Gate.");
         }
 
         boolean permits(String verb, LicenseView shown) {
@@ -247,6 +281,22 @@ public final class CityInstitutionService {
                 || visit(player,plan,office,services,true) == null || !assigned(player,plan,office,desk.guild()))
             return Passage.DENY;
         return step == Passage.MEMBERS && !GuildBrandingService.isMember(player,desk.guild()) ? Passage.DENY : step;
+    }
+
+    /** Query only. The public lobby uses the original guild assignment and visit
+     * rules. This does not record a click, open a portal or authorize a handle. */
+    public static boolean publicGuildReception(ServerPlayer player, ImportedGuild desk,
+                                               InfrastructurePlan plan, InfrastructurePlan.Facility office) {
+        CountryServer.requireThread(player.server);
+        if (!ImportedDeskRouting.current(player.serverLevel(),desk)
+                || !CountryServer.data(player.server).healthy() || !desk.boundaryIntact()
+                || !desk.facility().equals(office.id()) || office.kind()!=FacilityKind.GUILD_HQ) return false;
+        var services = SocietyServices.state(player.server);
+        if (services == null || visit(player,plan,office,services,true) == null) return false;
+        var property = services.cityLife().property(office.id());
+        return property.owner().equals(com.huntersandgates.citylife.CityLifeState.Owner.publicOwner(office.countryId()))
+                && property.renter()==null && assigned(player,plan,office,desk.guild())
+                && ImportedDeskRouting.current(player.serverLevel(),desk);
     }
 
     private static boolean assigned(ServerPlayer player, InfrastructurePlan plan,
@@ -471,6 +521,23 @@ public final class CityInstitutionService {
             return parts.length > 0 && guilds.contains(uuid(parts[0]));
         }
 
+        private List<String> directions(Page page, Row row) {
+            if (!(desk instanceof ImportedAssociation) || page != Page.ASSOCIATION || !"license".equals(row.id())
+                    || SocietyServices.state(player.server) != state) return row.lines();
+            var data = SocietyServices.nativeData(player.server);
+            var profile = data == null ? null : data.getPlayerProfile(player.getUUID());
+            if (profile == null || !player.getUUID().equals(profile.playerId)) return row.lines();
+            var hint = LicenseView.current(state,player.getUUID()).assignmentHint(
+                    profile.careerPath == com.nexshey.huntersociety.data.PlayerCareerPath.RANKER,
+                    com.nexshey.huntersociety.guild.PlayerGuildMembership.currentGuild(player,
+                            net.solocraft.guild.GuildSavedData.get(player.server.overworld())) != null,
+                    player.getPersistentData(),data.getSimulationCycle());
+            if (hint.isEmpty()) return row.lines();
+            var lines = new ArrayList<>(row.lines());
+            lines.add(hint.get());
+            return lines;
+        }
+
         @Override public List<Row> project(Page page, List<Row> rows) {
             if (!pages.contains(page)) return List.of();
             List<Row> result = new ArrayList<>();
@@ -489,7 +556,7 @@ public final class CityInstitutionService {
                     default -> false;
                 };
                 if (!include) continue;
-                result.add(new Row(row.id(), row.title(), row.lines(), row.actions().stream()
+                result.add(new Row(row.id(), row.title(), directions(page,row), row.actions().stream()
                         .filter(a -> permits(page, a.verb(), row.id())).toList(), row.card()));
             }
             return List.copyOf(result);

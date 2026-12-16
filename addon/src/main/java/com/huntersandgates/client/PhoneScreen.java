@@ -49,7 +49,7 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen, hunterContacts;
+    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, roadGps, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen, hunterContacts;
     private int left, top, frameWidth, frameHeight;
     private PhoneCivicLayout layout;
     private final Button[] navigation=new Button[PhoneCivicLayout.TABS];
@@ -108,7 +108,15 @@ public final class PhoneScreen extends Screen {
         mapOpen=control("Open map",ignored->{
             if(!busy()&&!view.map().sites().isEmpty())
                 minecraft.setScreen(new PhoneMapScreen(this,view.map(),page));
-        },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        },layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
+        roadGps=control("Local GPS",ignored->{
+            int route=travel.directionsIndex();
+            if(tab!=Tab.MAP || busy() || route<0 || com.huntersandgates.release.Alpha1Profile.reducedRuntime())return;
+            tab=Tab.TRAVEL;
+            page=route;
+            scroll=0;
+            update();
+        },layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
         buyProperty=control("Buy",ignored->{
             if(count()>0)actEstate(estate.rows().get(page).owned()?PhoneEstate.Action.SELL:PhoneEstate.Action.BUY);
         },layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
@@ -305,6 +313,11 @@ public final class PhoneScreen extends Screen {
         historyOpen.visible = tab == Tab.NEWS;
         historyOpen.active = historyOpen.visible && !busy();
         mapOpen.visible = tab == Tab.MAP;
+        roadGps.visible=mapOpen.visible && !com.huntersandgates.release.Alpha1Profile.reducedRuntime()
+                && travel.directionsIndex()>=0;
+        roadGps.active=roadGps.visible && !busy();
+        mapOpen.setX(left+(roadGps.visible?layout.pairedActionX(0):layout.actionX()));
+        mapOpen.setWidth(roadGps.visible?layout.pairedActionWidth():layout.actionWidth());
         mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending;
         marketAction.visible = tab == Tab.MARKET;
         marketBrowse.visible=marketAction.visible;
@@ -461,13 +474,21 @@ public final class PhoneScreen extends Screen {
                 add(content, site.countryName(), 0xff77d9e9);
                 add(content, "Overworld X " + site.x() + " · Z " + site.z(), 0xffa8bdd5);
                 add(content, "Saved city site; physical development is not confirmed.", 0xffd2deed);
-                add(content, "Open map for straight-line direction; use Travel for native road GPS and tickets.", 0xffafbed0);
+                add(content, "Open map for a straight-line bearing to this city.", 0xffafbed0);
+                if(roadGps.visible)add(content,"Local GPS shows routes from your current terminal. Review the destination in Travel.",0xffafbed0);
+                else if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime())
+                    add(content,"Reopen near a terminal for road routes and available guild receptions.",0xffafbed0);
             }
             case ESTATE -> {
                 var r=estate.rows().get(page);
                 add(content,r.kind()+" · "+r.address(),0xffe5f1ff);
                 add(content,r.region()+" · X "+r.x()+" / Z "+r.z(),0xffa8bdd5);
-                add(content,r.owned()?"Your deed":r.rented()?"Your rental until society day "+r.until():"Ready and available",0xff91dbb8);
+                if(r.rented()){
+                    long left=estate.daysLeft(page);
+                    add(content,"Prepaid until day "+r.until()+" · "+left+(left==1?" day left":" days left"),0xff91dbb8);
+                    if(r.nightly()>0)add(content,"Current rate "+r.nightly()+CurrencyClientLabels.text(" Credits/day"),0xffffca85);
+                    add(content,"As of society day "+estate.cycle()+" · reopen to refresh",0xffafbed0);
+                }else add(content,r.owned()?"Your deed":"Ready and available",0xff91dbb8);
                 if(r.buy())add(content,"Purchase: "+r.purchase()+CurrencyClientLabels.text(" Credits"),0xffffca85);
                 if(r.rent())add(content,"Rent: "+r.nightly()+CurrencyClientLabels.text(" Credits/day · choose 1–30 days"),0xffffca85);
                 if(r.resale()>0)add(content,"Resale: "+r.resale()+CurrencyClientLabels.text(" Credits · remaining contents transfer with the deed"),0xffffca85);

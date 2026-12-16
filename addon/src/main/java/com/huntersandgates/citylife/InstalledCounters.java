@@ -11,6 +11,10 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.function.BiPredicate;
+import com.huntersandgates.destruction.DestructionLedger;
+import com.huntersandgates.destruction.DestructionSavedData;
+import com.huntersandgates.destruction.DestructionService;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,7 +27,18 @@ import net.minecraft.world.phys.HitResult;
  * A match identifies a counter for the existing service owner. It grants no rights.
  */
 public final class InstalledCounters {
-    public record Pin(String indexSha256, String premisesSha256) {}
+    /** Supplied by the installation owner, never inferred from the staged district. */
+    public record Pin(String indexSha256, String premisesSha256, Map<String,String> siteDigests) {
+        public Pin {
+            if (siteDigests == null || siteDigests.isEmpty() || siteDigests.size() > 256)
+                throw new IllegalArgumentException("Missing or oversized site review");
+            siteDigests = Map.copyOf(siteDigests);
+        }
+        void verify(PremisesProof proof) {
+            proof.verify(premisesSha256);
+            proof.verifySites(siteDigests);
+        }
+    }
     public record District(String json, Map<Position, Column> columns, Map<Site, ImportedRoom> rooms,
                            Map<Site, Counter> counters, Predicate<Site> usableNow) {
         public District {
@@ -37,6 +52,8 @@ public final class InstalledCounters {
 
     private final ServerLevel level;
     private final String infrastructure;
+    private final boolean uniqueCityMappings;
+    boolean uniqueCityMappings() { return uniqueCityMappings; }
     private final Map<Position, CounterRef> desks;
     record VerifiedDistrict(ImportedPremises index, LoadedPremisesSurvey survey) {}
     private final java.util.List<VerifiedDistrict> verified;
@@ -164,9 +181,50 @@ public final class InstalledCounters {
                 && player.getBlockY()>=a.y() && player.getBlockY()<=z.y());
     }
 
+    private final RetailRepairReview retail;
+    private final Map<String,LoadedPremisesSurvey> retailSites;
+
+    /** Trusted installation only. Rebuild from independent records at each world start.
+     * The predicate must verify the exact site, damaged coordinate and original block
+     * from the reviewed building or its authorized renovation. Never infer it from debris. */
+    public static InstalledCounters installWithRepairs(ServerLevel level, String infrastructure,
+            Map<String, Pin> pins, Map<String, District> staged,
+            BiPredicate<String,DestructionLedger.Entry> approved) {
+        var installation = new InstalledCounters(level,infrastructure,pins,staged,Objects.requireNonNull(approved));
+        DestructionService.bindRetailRepairs(level,installation);
+        return installation;
+    }
+
+    public boolean installedIn(ServerLevel owner) { return owner == level; }
+
+    /** An installed but stale generation must refuse travel, never remove the guard. */
+    public boolean currentForTravel(ServerLevel owner) {
+        if (owner != level || !uniqueCityMappings || !level.getServer().isSameThread()
+                || level != level.getServer().overworld()) return false;
+        var state = CityLifeService.state(level.getServer());
+        return state != null && infrastructure.equals(state.infrastructureFingerprint());
+    }
+
+    /** Called only as an additional check inside the destruction owner's repair operation. */
+    public boolean permitsRepair(ServerLevel world, DestructionSavedData saved, DestructionLedger.Entry entry) {
+        return retail.allows(entry,(id,damage) -> {
+            if (level != world || level != level.getServer().overworld()) return false;
+            var state = CityLifeService.state(level.getServer());
+            var survey = retailSites.get(id);
+            return state != null && infrastructure.equals(state.infrastructureFingerprint())
+                    && survey != null && saved.ledger().entry(damage.id()).filter(damage::equals).isPresent()
+                    && survey.approvedRetailRepair(id,saved,damage.id());
+        });
+    }
+
     /** Pins and input rows are keyed by the exact stable city/district ID. */
     public InstalledCounters(ServerLevel level, String infrastructure, Map<String, Pin> pins,
                              Map<String, District> staged) {
+        this(level,infrastructure,pins,staged,(id,entry) -> false);
+    }
+
+    private InstalledCounters(ServerLevel level, String infrastructure, Map<String, Pin> pins,
+                              Map<String, District> staged, BiPredicate<String,DestructionLedger.Entry> approved) {
         CountryServer.requireThread(level.getServer());
         this.level = level;
         this.infrastructure = Objects.requireNonNull(infrastructure);
@@ -186,8 +244,14 @@ public final class InstalledCounters {
             var index = ImportedPremises.reopen(district.json(), pin.indexSha256());
             if (!key.equals(index.districtId()) || !infrastructure.equals(index.infrastructure()))
                 throw new IllegalArgumentException("Incorrect district or infrastructure");
+            var ids = new HashMap<Site,String>();
+            index.sites().forEach((id,site) -> ids.put(site,id));
             var survey = new LoadedPremisesSurvey(level, district.json(), pin.indexSha256(), pin.premisesSha256(),
-                    district.columns(), district.rooms(), district.counters(), district.usableNow());
+                    district.columns(), district.rooms(), district.counters(), district.usableNow(),
+                    (site,entry) -> ids.containsKey(site) && approved.test(ids.get(site),entry));
+            // The survey constructs its preview from the pinned index. Check each independent
+            // review before exposing any site to a terminal, residence or commissioning caller.
+            pin.verify(survey.proof());
             for (var earlier : all) survey.proof().requireSeparate(earlier);
             all.add(survey.proof());
             districts.add(new VerifiedDistrict(index,survey));
@@ -216,6 +280,18 @@ public final class InstalledCounters {
         residences=Map.copyOf(units);
         desks = Map.copyOf(found);
         verified = java.util.List.copyOf(districts);
+        var coverage = new HashMap<String,java.util.Set<DestructionLedger.Key>>();
+        var owners = new HashMap<String,LoadedPremisesSurvey>();
+        for (var d : verified) {
+            d.survey().indexRetailRepairs(coverage);
+            d.index().sites().keySet().forEach(id -> {
+                if (coverage.containsKey(id) && owners.putIfAbsent(id,d.survey()) != null)
+                    throw new IllegalArgumentException("Ambiguous retail review");
+            });
+        }
+        retail = new RetailRepairReview(coverage);
+        retailSites = Map.copyOf(owners);
+        uniqueCityMappings = WorkshopFreight.uniqueCities(verified.stream().map(VerifiedDistrict::index).toList());
     }
 
     /** Resolve the original desk block only. Caller must still use current service permissions. */
@@ -241,5 +317,43 @@ public final class InstalledCounters {
                 || hit.getType() != HitResult.Type.BLOCK || !clicked.equals(hit.getBlockPos()))
             return Optional.empty();
         return Optional.of(ref.id());
+    }
+
+    private boolean presentAt(CityLifeState.Civilian clerk, net.minecraft.world.entity.npc.Villager body,
+                              Position counter) {
+        var seen = CityCounterActivity.observeClerk(level, body);
+        return seen != null && seen.at(clerk, counter);
+    }
+
+    boolean retainsShopClerk(CityLifeState state, CityLifeState.Civilian clerk,
+                             net.minecraft.world.entity.npc.Villager body) {
+        if (!currentForTravel(level) || state != CityLifeService.state(level.getServer())) return false;
+        var id = clerk.location();
+        var survey = retailSites.get(id);
+        var counter = survey == null ? null : survey.shopCounter(id);
+        var ref = counter == null ? null : desks.get(counter);
+        return ref != null && ref.survey() == survey && ref.id().equals(id)
+                && CityLifeService.attendingNow(level, clerk)
+                && ref.index().retainsShopClerk(state, id, survey, counter, clerk,
+                        CityCounterActivity.observeClerk(level, body));
+    }
+
+    boolean staffedShop(ServerPlayer player) {
+        if (!currentForTravel(player.serverLevel())
+                || !(player.pick(player.blockInteractionRange(), 1, false) instanceof BlockHitResult hit)
+                || hit.getType() != HitResult.Type.BLOCK) return false;
+        var block = hit.getBlockPos();
+        var state = CityLifeService.state(level.getServer());
+        long cycle = CityLifeService.cycle(level.getServer());
+        var id = resolve(player, block, state, cycle).orElse(null);
+        if (id == null) return false;
+        var counter = new Position(block.getX(), block.getY(), block.getZ());
+        var ref = desks.get(counter);
+        var feet = new Position(player.getBlockX(), player.getBlockY(), player.getBlockZ());
+        return ref.index().staffedShop(state, id, ref.survey(), counter, feet, player.getUUID(), cycle, clerk ->
+                CityLifeService.attendingNow(level, clerk)
+                && level.getEntity(clerk.id()) instanceof net.minecraft.world.entity.npc.Villager body
+                && presentAt(clerk, body, counter)
+                && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(player, body));
     }
 }

@@ -42,7 +42,7 @@ public final class CityReconstruction {
         long cycle=CityLifeService.cycle(level.getServer());
         for(var entry:groups.entrySet()){
             if(state.repairs.size()>=256)break;
-            var job=new RepairJob(UUID.randomUUID(),entry.getKey(),entry.getValue(),cycle);state.repairs.put(job.id,job);state.changed();
+            state.recordRepair(new RepairJob(UUID.randomUUID(),entry.getKey(),entry.getValue(),cycle));
         }
         if(!groups.isEmpty())SocietyServices.changed(level.getServer());
     }

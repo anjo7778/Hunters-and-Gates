@@ -27,6 +27,49 @@ class GuildOperationReportTest {
         return new GuildOperationReport(id, GUILD, GATE, 3, 7, "RAID", "SUCCESS", "Orchard");
     }
 
+    @Test void futureOperationCannotSpendReceiptAndAnExactCycleRetrySurvivesReload() {
+        var civic = new CivicState();
+        var rescue = new GuildOperationReport(OTHER, GUILD, GATE, 3, 7, "EMERGENCY", "SUCCESS", "Orchard");
+        for (var row : List.of(clear(OPERATION), rescue)) {
+            String before = civic.toJson();
+            assertFalse(row.publish(civic, 0, 6, List.of(row)));
+            assertEquals(before, civic.toJson());
+            civic = CivicState.fromJson(civic.toJson());
+            assertTrue(row.publish(civic, 0, 7, List.of(row)));
+            civic = CivicState.fromJson(civic.toJson());
+            assertFalse(row.publish(civic, 0, 9, List.of(row)));
+        }
+        assertEquals(List.of(Topic.RAID_SUCCESS, Topic.RESCUE), civic.news().stream().map(News::topic).toList());
+    }
+
+    @Test void delayedReportUsesCommittedGuildAndCycleAfterEntryGrantExpires() {
+        var key = new GateRightsState.GateKey(GATE, "minecraft:overworld");
+        var master = new UUID(17, 1);
+        var member = new UUID(17, 2);
+        var owner = new GateRightsState.Ownership(GUILD, master, 21);
+        var grant = new GateRightsState.Grant(key, member, GateRightsState.Mode.PARTY,
+                GateRightsState.Authority.GUILD, master, owner, -1, null, 5, 8);
+        var civic = new CivicState();
+        assertTrue(civic.gateRights().grant(grant, 5));
+        assertTrue(civic.gateRights().hasGuildGrant(key, member, GateRightsState.Mode.PARTY, owner, 7));
+        var actual = clear(OPERATION);
+        var stale = new GuildOperationReport(OPERATION, OTHER, GATE, 3, 7, "RAID", "SUCCESS", "River");
+        civic = CivicState.fromJson(civic.toJson());
+        // Entry permission expiring does not establish a break or erase a committed result.
+        assertFalse(civic.gateRights().hasGuildGrant(key, member, GateRightsState.Mode.PARTY, owner, 8));
+        assertTrue(civic.news().isEmpty());
+        assertFalse(stale.publish(civic, 0, 10, List.of(actual)));
+        assertTrue(actual.publish(civic, 0, 10, List.of(actual)));
+        civic = CivicState.fromJson(civic.toJson());
+        assertFalse(actual.publish(civic, 0, 11, List.of(actual)));
+        assertFalse(stale.publish(civic, 0, 11, List.of(actual)));
+        assertEquals(1, civic.news().size());
+        var report = civic.news().getFirst();
+        assertEquals(GUILD, report.subject());
+        assertEquals(OPERATION, report.id());
+        assertEquals(7, report.cycle());
+    }
+
     @Test void leadershipChangeBlocksRenewedPermissionWithoutRedirectingACommittedRaid() {
         var master = new UUID(16, 1);
         var deputy = new UUID(16, 2);
@@ -58,18 +101,18 @@ class GuildOperationReportTest {
         civic = CivicState.fromJson(civic.toJson());
         assertFalse(civic.gateRights().hasGuildGrant(gate, deputy, GateRightsState.Mode.PARTY, after, 6));
         assertFalse(transit.canBook(actor, List.of(route), 5));
-        assertFalse(clear(OPERATION).publish(civic, 0, List.of()));
+        assertFalse(clear(OPERATION).publish(civic, 0, 8, List.of()));
         assertEquals(0, transit.revenue(0));
         // An already committed result is credited by operation ID regardless of the current leader.
         transit.advanceOffscreen(ticket, 12);
         var actual = clear(OPERATION);
-        assertTrue(actual.publish(civic, 0, List.of(actual)));
+        assertTrue(actual.publish(civic, 0, 8, List.of(actual)));
         var personal = CivicRaidObservation.capture(deputy, 7, 0, 0, 0).verifiedEvent(deputy, 7, 1, 1, 0, true);
         assertTrue(civic.achievement(personal, deputy, 0, Topic.RAID_SUCCESS, 7, true));
         civic = CivicState.fromJson(civic.toJson());
         transit = TransportCodec.decode(TransportCodec.encode(transit));
         var saved = civic.toJson();
-        assertFalse(actual.publish(civic, 0, List.of(actual)));
+        assertFalse(actual.publish(civic, 0, 8, List.of(actual)));
         assertFalse(civic.publishOrganization(change, Topic.GUILD_LEADERSHIP, GUILD, "Orchard", 0, 6, "Succession"));
         assertFalse(civic.achievement(personal, deputy, 0, Topic.RAID_SUCCESS, 7, true));
         assertFalse(civic.gateRights().hasGuildGrant(gate, deputy, GateRightsState.Mode.PARTY, after, 7));
@@ -87,13 +130,13 @@ class GuildOperationReportTest {
 
     @Test void copiedCompletionWithFreshIdCannotCreateAnotherReportAfterReload() {
         var civic = new CivicState();
-        assertTrue(clear(OPERATION).publish(civic, 0, List.of(clear(OPERATION))));
+        assertTrue(clear(OPERATION).publish(civic, 0, 8, List.of(clear(OPERATION))));
         civic = CivicState.fromJson(civic.toJson());
         var history = new ArrayList<News>();
         civic.bindHistoryPublisher(history::add);
         String saved = civic.toJson();
-        assertFalse(clear(OPERATION).publish(civic, 0, List.of(clear(OPERATION))));
-        assertFalse(clear(OTHER).publish(civic, 0, List.of(clear(OPERATION))), "No native operation owns the copied ID");
+        assertFalse(clear(OPERATION).publish(civic, 0, 8, List.of(clear(OPERATION))));
+        assertFalse(clear(OTHER).publish(civic, 0, 8, List.of(clear(OPERATION))), "No native operation owns the copied ID");
         assertEquals(saved, civic.toJson());
         assertTrue(history.isEmpty());
         assertEquals(1, civic.news().size());
@@ -115,13 +158,13 @@ class GuildOperationReportTest {
                 new GuildOperationReport(OPERATION, GUILD, GATE, 3, 7, "RAID", "FAILED", "Orchard"),
                 new GuildOperationReport(OPERATION, GUILD, GATE, 3, 7, "EMERGENCY", "SUCCESS", "Orchard"),
                 new GuildOperationReport(OPERATION, GUILD, GATE, 3, 7, "RAID", "SUCCESS", "Other guild"))) {
-            assertFalse(other.publish(civic, 0, List.of(actual)));
-            assertFalse(actual.publish(civic, 0, List.of(other, actual)));
+            assertFalse(other.publish(civic, 0, 8, List.of(actual)));
+            assertFalse(actual.publish(civic, 0, 8, List.of(other, actual)));
         }
-        assertFalse(actual.publish(civic, 0, List.of()));
+        assertFalse(actual.publish(civic, 0, 8, List.of()));
         assertEquals(saved, civic.toJson());
         assertTrue(reported.isEmpty());
-        assertTrue(actual.publish(civic, 0, List.of(actual)));
+        assertTrue(actual.publish(civic, 0, 8, List.of(actual)));
         assertEquals(1, reported.size());
         assertEquals(Topic.RAID_SUCCESS, reported.getFirst().topic());
     }
@@ -133,16 +176,16 @@ class GuildOperationReportTest {
         var stale = new GuildOperationReport(OTHER, GUILD, GATE, 3, 7, "EMERGENCY", "SUCCESS", "Orchard");
         var committed = new GuildOperationReport(OTHER, backup, GATE, 3, 7, "EMERGENCY", "SUCCESS", "River");
         var history = List.of(committed);
-        assertFalse(stale.publish(civic, 1, history));
-        assertFalse(committed.publish(civic, 1, List.of()));
+        assertFalse(stale.publish(civic, 1, 8, history));
+        assertFalse(committed.publish(civic, 1, 8, List.of()));
         assertTrue(civic.news().isEmpty());
         assertTrue(countries.recordResponse(OTHER, 1, 0, 7, true));
-        assertTrue(committed.publish(civic, 1, history));
+        assertTrue(committed.publish(civic, 1, 8, history));
         countries = CountryState.restore(countries.save());
         civic = CivicState.fromJson(civic.toJson());
         String before = civic.toJson();
-        assertFalse(committed.publish(civic, 1, history));
-        assertFalse(stale.publish(civic, 1, history));
+        assertFalse(committed.publish(civic, 1, 8, history));
+        assertFalse(stale.publish(civic, 1, 8, history));
         assertFalse(countries.recordResponse(OTHER, 1, 0, 7, true));
         assertEquals(1, countries.aidSent(1));
         assertEquals(1, countries.aidReceived(0));
@@ -158,12 +201,12 @@ class GuildOperationReportTest {
         var loss = new GuildOperationReport(OPERATION, GUILD, GATE, 3, 7, "RAID", "FAILED", "Orchard");
         var rescue = new GuildOperationReport(OTHER, GUILD, GATE, 3, 7, "EMERGENCY", "SUCCESS", "Orchard");
         var history = List.of(loss, rescue);
-        assertTrue(loss.publish(civic, 0, history));
+        assertTrue(loss.publish(civic, 0, 8, history));
         civic = CivicState.fromJson(civic.toJson());
-        assertTrue(rescue.publish(civic, 0, history));
+        assertTrue(rescue.publish(civic, 0, 8, history));
         civic = CivicState.fromJson(civic.toJson());
-        assertFalse(loss.publish(civic, 0, history));
-        assertFalse(rescue.publish(civic, 0, history));
+        assertFalse(loss.publish(civic, 0, 8, history));
+        assertFalse(rescue.publish(civic, 0, 8, history));
         assertEquals(List.of(Topic.RAID_FAILURE, Topic.RESCUE), civic.news().stream().map(News::topic).toList());
         assertTrue(civic.registrations().isEmpty());
     }
@@ -197,14 +240,14 @@ class GuildOperationReportTest {
             assertTrue(civic.achievement(event, id, 0, Topic.RAID_SUCCESS, 7, true));
         }
         var history = List.of(clear(OPERATION));
-        assertTrue(clear(OPERATION).publish(civic, 0, history));
+        assertTrue(clear(OPERATION).publish(civic, 0, 8, history));
         var saved = CivicState.fromJson(civic.toJson());
         var paid = TransportCodec.decode(TransportCodec.encode(arrivals));
         String checkpoint = saved.toJson();
         assertEquals(27, paid.revenue(0));
         assertEquals(4, saved.news().size());
-        assertFalse(clear(OPERATION).publish(saved, 0, history));
-        assertFalse(clear(OTHER).publish(saved, 0, history));
+        assertFalse(clear(OPERATION).publish(saved, 0, 8, history));
+        assertFalse(clear(OTHER).publish(saved, 0, 8, history));
         for (var entry : progression.entrySet()) {
             UUID id = entry.getKey();
             var growth = NativeGrowthCodec.read(NativeGrowthCodec.write(entry.getValue()));

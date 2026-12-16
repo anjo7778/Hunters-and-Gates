@@ -83,6 +83,73 @@ final class InstitutionVisitTest {
         assertNull(visit(state));
     }
 
+    private CityLifeState.RepairJob closeOffice(String office) {
+        var block = new CityLifeState.RepairBlock(new CityLifeState.Position(2,69,0),"minecraft:stone",Map.of());
+        var job = new CityLifeState.RepairJob(UUID.randomUUID(),office,List.of(block),8);
+        state.repairs.put(job.id(),job);
+        return job;
+    }
+
+    private InstitutionVisit registration(String office, long day) {
+        return InstitutionVisit.current(state,PLAN,office,FacilityKind.ASSOCIATION,0,0,ACTOR,day);
+    }
+
+    @Test void branchReopenedBetweenRequestsRequiresANewAssociationForm() {
+        String office = "office/1";
+        state.registerFacility(office,"ASSOCIATION",0,0,"Office");
+        var original = registration(office,8);
+        long version = state.property(office).version();
+        var job = closeOffice(office);
+        assertNull(registration(office,8));
+        job.restored = job.cursor = 1;
+        var reopened = registration(office,9);
+        assertNotNull(reopened);
+        assertEquals(version,state.property(office).version());
+        assertFalse(reopened.continues(original));
+        assertTrue(registration(office,9).continues(reopened));
+        var second = closeOffice(office);
+        second.cursor = 1;
+        assertFalse(registration(office,9).continues(reopened));
+    }
+
+    @Test void aPrunedAssociationRepairStillEndsOnlyTheOlderSession() {
+        String office = "office/1";
+        state.registerFacility(office,"ASSOCIATION",0,0,"Office");
+        var before = registration(office,8);
+        var deed = state.property(office);
+        long version = deed.version();
+        String original = CityLifeCodec.encode(state);
+        var cell = new CityLifeState.RepairBlock(new CityLifeState.Position(2,69,0),"minecraft:stone",Map.of());
+        var job = new CityLifeState.RepairJob(UUID.randomUUID(),office,List.of(cell),8);
+        state.recordRepair(job);
+        job.cursor = job.restored = 1;
+        var reopened = registration(office,9);
+        state.repairs.remove(job.id());
+        var later = registration(office,39);
+        assertFalse(later.continues(before));
+        assertTrue(later.continues(reopened));
+        assertEquals(version,deed.version());
+        assertEquals(original,CityLifeCodec.encode(state));
+        var loaded = CityLifeCodec.decode(original);
+        assertFalse(InstitutionVisit.current(loaded,PLAN,office,FacilityKind.ASSOCIATION,0,0,ACTOR,39)
+                .continues(later));
+    }
+
+    @Test void anotherOfficeOrRoutineHistoryCleanupDoesNotInvalidateFreshForms() {
+        String office = "office/1", other = "office/2";
+        state.registerFacility(office,"ASSOCIATION",0,0,"Office");
+        state.registerFacility(other,"ASSOCIATION",0,0,"Office");
+        var old = closeOffice(office);
+        old.cursor = 1;
+        var form = registration(office,9);
+        var nearby = closeOffice(other);
+        assertTrue(registration(office,9).continues(form));
+        nearby.cursor = 1;
+        assertTrue(registration(office,9).continues(form));
+        state.repairs.remove(old.id());
+        assertTrue(registration(office,9).continues(form));
+    }
+
     @Test void pendingRepairClosesOnlyItsOwnHouseAcrossReload() {
         var block = new CityLifeState.RepairBlock(new CityLifeState.Position(0,60,0),"minecraft:lectern",Map.of());
         var job = new CityLifeState.RepairJob(new UUID(3,4),HOUSE,List.of(block),5);

@@ -111,6 +111,18 @@ record CivilianShifts(long day, int minute, boolean detailed) {
         return due != attending;
     }
 
+    /** Check a settled shift without beginning a journey, advancing the clock or paying again. */
+    boolean attending(Civilian person, long currentSlot) {
+        if (person == null || day < 0 || currentSlot < 0 || person.lastRoutineSlot != currentSlot
+                || person.routine != Routine.WORKING || person.workplace.isEmpty()
+                || !person.workplace.equals(person.location) || person.trip != null || !person.destination.isEmpty()
+                || person.health <= 0 || person.recoveryUntil >= 0 || person.commuteShiftDay != null) return false;
+        long duty = dutyDay(person);
+        // The dated settlement marker also exists for a zero wage. It cannot establish arrival by itself.
+        return duty >= 0 && !resting(person) && person.lastPaidShiftDay != null && person.lastPaidShiftDay == duty
+                && (!detailed || person.missedShiftDay == null || person.missedShiftDay < duty);
+    }
+
     /** Ordinary work requires arrival. Responders use their incident destination instead. */
     boolean settle(CityLifeState state, Civilian person, long cycle, boolean response) {
         if (day == SUSPENDED.day || person.trip != null || !person.destination.isEmpty()

@@ -19,8 +19,13 @@ public final class HotelStay {
     static boolean vacant(ImportedPremises district, Survey survey, CityLifeState state, String id,
                           BiPredicate<String,CityLifeState> roomClear) {
         var site = id == null ? null : district.sites().get(id);
-        return site != null && site.kind() == FacilityKind.HOTEL && roomClear != null
-                && district.ready(state,id,survey) && survey.room(site) != null && roomClear.test(id,state);
+        if (site == null || site.kind() != FacilityKind.HOTEL || roomClear == null
+                || !district.ready(state,id,survey) || survey.room(site) == null) return false;
+        // Match the registered hotel business, without requiring an employee on duty.
+        // An inconsistent employer must not sell a new night or revoke a paid guest's access.
+        var hotel = state.business(id);
+        return hotel != null && id.equals(hotel.facility()) && hotel.country() == state.property(id).country()
+                && hotel.job() == CityLifeState.Job.CLERK && roomClear.test(id,state);
     }
 
     /** Shared renter check. Callers also verify the installed hotel and live approach. */

@@ -56,7 +56,9 @@ public final class LifeState {
     public record View(UUID id, Career career, Specialty specialty, String ambition, Routine routine,
                        UUID mentor, int lessons, boolean active, List<Memory> publicHistory) {}
     public record RelationshipView(UUID first, UUID second, Bond bond, int trust, int affection,
-                                   int rivalry, int interactions, long lastCycle) {}
+                                   int rivalry, int interactions, long lastCycle) {
+        public boolean declinesCooperation() { return rivalry >= 70 && trust < 0; }
+    }
 
     /** Private biography; fields are not a network payload. */
     public static final class Person {
@@ -297,6 +299,9 @@ public final class LifeState {
             active = false;
             routine = Routine.DECEASED;
         }
+        // Cumulative checkpoints survive stale native snapshots. Still apply death and residency changes.
+        training = Math.max(training, p.observedTraining);
+        raids = Math.max(raids, p.observedRaids);
         boolean changed = p.lastCycle != cycle || p.observedTraining != training || p.observedRaids != raids
                 || p.active != active || p.dead != dead || p.country != country || p.routine != routine;
         if (!changed) return false;
@@ -363,8 +368,15 @@ public final class LifeState {
         return p != null && t != null && p.active && t.active && teacher.equals(p.mentor)
                 && t.career == Career.INSTRUCTOR && p.country >= 0 && p.country == t.country
                 && p.specialty == t.specialty && AcademyQualifications.next(p.credential) != null
-                && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
+                && cycle >= p.lastCycle && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
     }
+    /** Check the current native counters before moving gold or awarding training. */
+    boolean canStartPaidLesson(UUID student, UUID teacher, long cycle, long training, long raids) {
+        Person pupil = people.get(student);
+        return pupil != null && training == pupil.observedTraining && training < Long.MAX_VALUE
+                && raids >= pupil.observedRaids && canCompleteLesson(student, teacher, cycle);
+    }
+
     /** Call only after one native training transaction has actually completed. */
     public boolean completeLesson(UUID student, UUID teacher, long cycle, long nativeTrainingCount) {
         if (!canCompleteLesson(student, teacher, cycle)) return false;

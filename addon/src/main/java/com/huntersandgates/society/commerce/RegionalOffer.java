@@ -30,6 +30,18 @@ record RegionalOffer(UUID id, UUID guild, UUID hunter, long created, long expire
         return new Competition(false, List.copyOf(rivals));
     }
 
+    enum Funding { UNVERIFIED, RELEASED, OPEN }
+
+    /** Check identity before interpreting a closed status. A missing record proves no release. */
+    static Funding funding(RegionalOffer offer, UUID key, UUID issuer, Branch office, long cycle) {
+        if (offer == null || key == null || !key.equals(offer.id) || issuer == null || !issuer.equals(offer.guild)
+                || offer.hunter == null || offer.created < 0 || offer.created > cycle
+                || office != null && !offer.belongsTo(issuer, office)) return Funding.UNVERIFIED;
+        if (!offer.open) return Funding.RELEASED;
+        if (offer.expires < offer.created) return Funding.UNVERIFIED;
+        return cycle > offer.expires ? Funding.RELEASED : Funding.OPEN;
+    }
+
     boolean belongsTo(UUID issuer, Branch office) {
         return id != null && id.equals(office.offerId()) && guild != null && guild.equals(issuer)
                 && created == office.lastOfferCycle && created >= office.openedCycle;

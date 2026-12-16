@@ -61,6 +61,7 @@ final class WorkshopReservations {
     }
     private static boolean unencumbered(Lot lot,Job job,Debit debit,boolean locked){
         return lot!=null&&lot.owner.equals(Owner.hunter(job.hunter()))&&lot.stockCountry==job.country()
+            &&lot.stockedAt(job.country(),job.infrastructure(),job.facility(),job.deedOwner(),job.version())
             &&lot.status==(locked?LotStatus.WORKSHOP_RESERVED:LotStatus.STORED)
             &&Objects.equals(lot.workshopFor,locked?job.id():null)
             &&!lot.uniqueAegis&&!lot.equipped&&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null

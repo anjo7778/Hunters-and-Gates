@@ -473,6 +473,12 @@ public final class TransportService {
     }
 
     public static TripResult purchaseVehicle(ServerPlayer player, String dealership, String garage, String model) {
+        return purchaseVehicle(player, dealership, garage, model, UUID.randomUUID());
+    }
+
+    /** The imported counter consumes a server-issued quote before calling here.
+     * Use that request as the durable registration identity, never a client-selected id. */
+    public static TripResult purchaseVehicle(ServerPlayer player, String dealership, String garage, String model, UUID id) {
         if(Alpha1Profile.reducedRuntime())return fail("Physical vehicle ownership is unavailable in Awakening.");
         var state = state(player.server); if (state == null) return fail("Vehicle ownership records are unavailable.");
         Offer offer = OFFERS.stream().filter(o -> o.model.equals(model)).findFirst().orElse(null);
@@ -484,10 +490,13 @@ public final class TransportService {
                 || player.distanceToSqr(Vec3.atCenterOf(dealer.entrance())) > 24 * 24) return fail("Choose a completed dealership and nearby garage or parking facility.");
         if (state.vehicles.size() >= TransportState.MAX_VEHICLES || !ModList.get().isLoaded("automobility")) return fail("The native vehicle engine or registration capacity is unavailable.");
         if (!CityLifeService.canUseGarage(player,garage)) return fail("Choose public parking or a garage you own, rent, or have permission to use.");
+        if (id == null || state.vehicle(id) != null) return fail("This vehicle request already has a registration.");
+        UUID entityId = UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8));
+        if (state.vehicles().stream().anyMatch(v -> v.entityId().equals(entityId)))
+            return fail("That vehicle identity is already assigned.");
         if (!state.hasRevisionRoom(2) || state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " " + WorldCredits.unitLabel(player) + ".");
-        UUID id = UUID.randomUUID();
         state.registerVehicle(new Vehicle(id, new Actor(ActorKind.PLAYER, player.getUUID()), model, garage,
-                VehicleStatus.STORED, UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8)), null, null, -1,
+                VehicleStatus.STORED, entityId, null, null, -1,
                 offer.price, true, Set.of(), 0, 100, ""));
         state.revenue.merge(dealer.countryId(), offer.price, Math::addExact); state.changed(); SocietyServices.changed(player.server);
         return new TripResult(true, "Vehicle purchased and registered. Collect it at the selected garage.", id);

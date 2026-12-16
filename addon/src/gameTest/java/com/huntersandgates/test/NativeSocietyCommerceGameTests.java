@@ -919,15 +919,25 @@ public final class NativeSocietyCommerceGameTests {
             for (int i = 0; i < 2; i++) CommerceService.advance(f.server, f.data, f.state, f.cycle + 1, 1);
             var registries = helper.getLevel().registryAccess();
             var saved = load(f.data.save(new CompoundTag(), registries), registries);
-            var ledger = ((SocietyServicesCarrier)(Object)saved).hg$getServices().commerce();
-            var closed = ledger.contracts().stream().filter(c -> c.id.equals(contract.id())).findFirst().orElseThrow();
-            helper.assertTrue(closed.status == CommerceState.ContractStatus.EXPIRED && closed.escrow == 0
-                            && ledger.payments().size() == 1 && ledger.payments().getFirst().amount == 30
-                            && CommerceService.claimProceeds(customer.player, saved, ledger).ok()
-                            && !CommerceService.claimProceeds(customer.player, saved, ledger).ok()
-                            && saved.getHunterProfile(manager.hunterId).marketGold == 40
-                            && PlayerGuildFunds.balance(customer.player) == 10_000,
-                    "Only unused funds return once and the deceased manager earns no new fee");
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            String key = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(e -> e.getKey()).findFirst().orElseThrow();
+            try {
+                storage.set(key, saved);
+                var ledger = SocietyServices.state(f.server).commerce();
+                var closed = ledger.contracts().stream().filter(c -> c.id.equals(contract.id())).findFirst().orElseThrow();
+                helper.assertTrue(closed.status == CommerceState.ContractStatus.EXPIRED && closed.escrow == 0
+                                && ledger.payments().size() == 1 && ledger.payments().getFirst().amount == 30
+                                && CommerceService.claimProceeds(customer.player, saved, ledger).ok()
+                                && !CommerceService.claimProceeds(customer.player, saved, ledger).ok()
+                                && saved.getHunterProfile(manager.hunterId).marketGold == 40
+                                && PlayerGuildFunds.balance(customer.player) == 10_000,
+                        "Only unused funds return once and the deceased manager earns no new fee");
+            } finally {
+                storage.set(key, f.data);
+                SocietyServices.nativeData(f.server);
+            }
         }
         helper.succeed();
     }
@@ -1041,6 +1051,80 @@ public final class NativeSocietyCommerceGameTests {
         CompoundTag corrupt=state.toTag();corrupt.putLong("insurance_reserve",-1);
         rejected=false;try{CommerceState.fromTag(corrupt);}catch(IllegalArgumentException expected){rejected=true;}
         helper.assertTrue(rejected,"Negative insurer reserve cannot become a fresh default balance");
+        helper.succeed();
+    }
+
+    /** Trade segment only. Native clear, drop attribution and an actual willing buyer require the playtest. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void paidECrystalCannotBeSoldOrCollectedFromDetachedMarket(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper); var seller = TestHunters.unawakened(helper);
+             var buyer = TestHunters.unawakened(helper)) {
+            seller.state().golds = 0;
+            buyer.state().golds = 1000;
+            var crystal = new ItemStack(com.nexshey.huntersociety.guild.GuildStorageManager.crystalForRank(1));
+            var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(crystal.getItem());
+            helper.assertTrue(key.toString().equals("sololeveling:mana_crystal_e"), "Native E material identity");
+            var owner = CommerceState.Owner.player(seller.player.getUUID());
+            long base = CommerceService.marketValue(crystal, f.data);
+            long ask = CommerceService.regionalMarketValue(f.server, f.data, f.state, owner, crystal, f.cycle);
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_E_MATERIAL base={} regional={} listable={} workshopInput={}", base, ask,
+                    CommerceService.listingEligible(crystal, true),
+                    com.huntersandgates.equipment.WorkshopSupplyCatalog.supply(key.toString()));
+            helper.assertTrue(ask > 0 && ask <= PlayerGuildFunds.balance(buyer.player), "Real quote fits finite buyer funds");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, crystal.copy());
+            var registry = helper.getLevel().registryAccess();
+            var storage = f.server.overworld().getDataStorage();
+            var cache = ((com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)storage).huntersgates$cachedData();
+            String id = cache.entrySet().stream().filter(e -> e.getValue() == f.data)
+                    .map(e -> e.getKey()).findFirst().orElseThrow();
+            try {
+                var first = load(f.data.save(new CompoundTag(), registry), registry);
+                storage.set(id, first);
+                var market = SocietyServices.state(f.server).commerce();
+                helper.assertTrue(!CommerceService.openFixedPrice(seller.player, f.data, f.state, ask, 3).ok()
+                                && ItemStack.matches(crystal, seller.player.getMainHandItem()),
+                        "A detached market cannot take the returned material");
+                var listing = CommerceService.openFixedPrice(seller.player, first, market, ask, 3);
+                helper.assertTrue(listing.ok() && seller.player.getMainHandItem().isEmpty()
+                                && PlayerGuildFunds.balance(seller.player) == 0, "E material listing. " + listing.message());
+                var second = load(first.save(new CompoundTag(), registry), registry);
+                storage.set(id, second);
+                var active = SocietyServices.state(f.server).commerce();
+                helper.assertTrue(!CommerceService.buyFixedPrice(buyer.player, first, market, listing.id(), ask).ok()
+                                && PlayerGuildFunds.balance(buyer.player) == 1000
+                                && CommerceService.buyFixedPrice(buyer.player, second, active, listing.id(), ask).ok()
+                                && active.payments().size() == 1 && active.payments().getFirst().owner.equals(owner)
+                                && active.payments().getFirst().amount == ask && PlayerGuildFunds.balance(seller.player) == 0
+                                && PlayerGuildFunds.balance(buyer.player) == 1000 - ask,
+                        "Only the current market can debit the buyer and create a single funded claim");
+                var third = load(second.save(new CompoundTag(), registry), registry);
+                storage.set(id, third);
+                var restored = SocietyServices.state(f.server).commerce();
+                helper.assertTrue(CommerceService.claimProceeds(seller.player, third, restored).ok()
+                                && CommerceService.claimLot(buyer.player, third, restored, listing.id()).ok()
+                                && !CommerceService.claimProceeds(seller.player, second, active).ok()
+                                && !CommerceService.claimLot(buyer.player, third, active, listing.id()).ok(),
+                        "Detached copies cannot credit the live wallet or deliver a duplicate stack");
+                var last = load(third.save(new CompoundTag(), registry), registry);
+                storage.set(id, last);
+                var settled = SocietyServices.state(f.server).commerce();
+                long earned = PlayerGuildFunds.balance(seller.player);
+                helper.assertTrue(!CommerceService.claimProceeds(seller.player, last, settled).ok()
+                                && !CommerceService.claimLot(buyer.player, last, settled, listing.id()).ok()
+                                && settled.payments().isEmpty() && earned == ask
+                                && PlayerGuildFunds.balance(buyer.player) + earned == 1000
+                                && buyer.player.getInventory().countItem(crystal.getItem()) == 1
+                                && ItemStack.matches(crystal, buyer.player.getMainHandItem()),
+                        "Exactly one payment and one original crystal survive repeated review");
+                com.mojang.logging.LogUtils.getLogger().info("HG_E_MATERIAL_PAID earned={} hotelGap={} careGap={}",
+                        earned, Math.max(0, com.huntersandgates.citylife.CityLifeState.rent("HOTEL") - earned),
+                        Math.max(0, com.huntersandgates.citylife.CityMedicalResponse.FARE - earned));
+            } finally {
+                storage.set(id, f.data);
+                SocietyServices.nativeData(f.server);
+            }
+        }
         helper.succeed();
     }
 

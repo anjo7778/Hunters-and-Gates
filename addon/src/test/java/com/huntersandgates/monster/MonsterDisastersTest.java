@@ -154,6 +154,95 @@ final class MonsterDisastersTest {
         assertEquals(Phase.INFESTATION,ledger.reportedPhase(INCIDENT));
         assertEquals(List.of(HOME),MonsterSocietyState.decode(state.encode()).disasters().knownTerritories(INCIDENT));
     }
+    @Test void aLateResponseRetainsItsWitnessButCannotResolveUsingALaterLoss() {
+        var state = seeded(1, 2);
+        var ledger = state.disasters();
+        assertTrue(ledger.confirmDeath(INCIDENT, creature(0), 7));
+        assertTrue(ledger.canResolve(state, INCIDENT));
+        // The current population is empty, but the day-6 callback predates the confirmed loss.
+        assertTrue(ledger.response(INCIDENT, List.of(new UUID(3, 1)), true, 6));
+        state = MonsterSocietyState.decode(state.encode());
+        ledger = state.disasters();
+        var incident = ledger.incident(INCIDENT).orElseThrow();
+        assertEquals(1, incident.responders().size());
+        assertEquals(6, incident.detectedDay());
+        assertFalse(incident.nativeResolved());
+        ledger.refresh(state, 7);
+        assertEquals(Phase.RECLAMATION, incident.phase());
+        assertTrue(ledger.response(INCIDENT, List.of(), true, 7));
+        ledger.refresh(state, 7);
+        assertEquals(Phase.RECOVERY, incident.phase());
+    }
+
+    @Test void delayedRefreshCannotRestartTheRecoveryWindowOrEmitDuplicateResolution() {
+        var state = seeded(1, 2);
+        var ledger = state.disasters();
+        assertTrue(ledger.confirmDeath(INCIDENT, creature(0), 2));
+        assertTrue(ledger.response(INCIDENT, List.of(new UUID(3, 1)), true, 2));
+        ledger.refresh(state, 2);
+        ledger.refresh(state, 2 + RECOVERY_DAYS);
+        state = MonsterSocietyState.decode(state.encode());
+        ledger = state.disasters();
+        var incident = ledger.incident(INCIDENT).orElseThrow();
+        assertEquals(Phase.RESOLVED, incident.phase());
+        byte[] settled = state.encode();
+        assertFalse(ledger.refresh(state, 2 + RECOVERY_DAYS - 1));
+        assertFalse(ledger.refresh(state, 2 + RECOVERY_DAYS));
+        assertArrayEquals(settled, state.encode());
+        assertEquals(1, incident.events().stream().filter(e -> e.kind() == EventKind.RECOVERED).count());
+        assertTrue(ledger.observeEscape(INCIDENT, creature(1), Species.INSECTOID, 2,
+                "Broken gate", ANCHOR, 3 + RECOVERY_DAYS));
+        assertEquals(1, incident.civilEpisode());
+        assertFalse(ledger.response(INCIDENT, List.of(), true, 2 + RECOVERY_DAYS));
+        assertFalse(incident.nativeResolved());
+    }
+
+    @Test void delayedLossAfterCatchUpDoesNotBackdateRecoveryToTheLossDay() {
+        var state = seeded(1, 2);
+        state.advance(7, 1);
+        state = MonsterSocietyState.decode(state.encode());
+        assertEquals(7, state.completedDay());
+        var ledger = state.disasters();
+        assertTrue(ledger.confirmDeath(INCIDENT, creature(0), 2));
+        assertTrue(ledger.canResolve(state, INCIDENT));
+        assertFalse(ledger.response(INCIDENT, List.of(), true, 2));
+        assertFalse(ledger.refresh(state, 2));
+        assertTrue(ledger.response(INCIDENT, List.of(), true, 7));
+        assertTrue(ledger.refresh(state, 7));
+        var i = ledger.incident(INCIDENT).orElseThrow();
+        assertEquals(Phase.RECOVERY, i.phase());
+        state.advance(7 + RECOVERY_DAYS - 1, 1);
+        assertEquals(Phase.RECOVERY, i.phase());
+        state.advance(7 + RECOVERY_DAYS, 1);
+        assertEquals(Phase.RESOLVED, i.phase());
+    }
+
+    @Test void delayedSnapshotDoesNotDowngradeAnActiveDisasterOrReplayEscalation() {
+        var state = seeded(96, 2);
+        state.disasters().refresh(state, 7);
+        state = MonsterSocietyState.decode(state.encode());
+        assertEquals(Phase.DISASTER, state.disasters().incident(INCIDENT).orElseThrow().phase());
+        byte[] escalated = state.encode();
+        assertFalse(state.disasters().refresh(state, 6));
+        assertFalse(state.disasters().refresh(state, 7));
+        assertArrayEquals(escalated, state.encode());
+    }
+
+    @Test void fullIncidentOwnerDoesNotDuplicateOrEvictAnActiveBreachAcrossRestart() {
+        var state = new MonsterSocietyState(0, 0);
+        for (int n = 0; n < MAX_INCIDENTS; n++)
+            assertTrue(state.disasters().observeEscape(new UUID(5, n), creature(n), Species.INSECTOID,
+                    2, "Breach", ANCHOR, 0));
+        state = MonsterSocietyState.decode(state.encode());
+        byte[] full = state.encode();
+        assertFalse(state.disasters().observeEscape(new UUID(5, 0), creature(0), Species.INSECTOID,
+                2, "Breach", ANCHOR, 0));
+        assertFalse(state.disasters().observeEscape(new UUID(5, MAX_INCIDENTS), creature(MAX_INCIDENTS),
+                Species.INSECTOID, 2, "Breach", ANCHOR, 1));
+        assertEquals(MAX_INCIDENTS, state.disasters().incidents().size());
+        assertArrayEquals(full, state.encode());
+    }
+
     @Test void capsAndStrictCodecFailClosedWithoutInventingOrTruncatingMembers() throws Exception {
         var state=seeded(MAX_MEMBERS_PER_INCIDENT,7);
         assertFalse(state.disasters().observeEscape(INCIDENT,creature(200),Species.INSECTOID,7,"Broken gate",ANCHOR,0));

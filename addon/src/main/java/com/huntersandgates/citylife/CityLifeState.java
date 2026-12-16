@@ -76,6 +76,9 @@ public final class CityLifeState {
         Grade grade;
         final Set<Equipment> equipment = new LinkedHashSet<>();
         long version;
+        // A visit cannot outlive this property instance. Keep only the last observed
+        // branch repair ID across journal cleanup, without rotating property keys.
+        transient UUID lastAssociationRepair;
 
         Property(String id, String kind, String address, int country, int city, long price, long rent) {
             this.id = key(id); this.kind = key(kind); this.address = text(address, 160);
@@ -324,6 +327,7 @@ public final class CityLifeState {
     final Map<UUID, Incident> incidents = new LinkedHashMap<>();
     final Map<UUID, TrainingReport> reports = new LinkedHashMap<>();
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
+    final Map<UUID,TemplateOrders.Entry> commissions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
@@ -368,6 +372,14 @@ public final class CityLifeState {
         if(powerObservations.remove(facility)==null)return false;
         changed();return true;
     }
+    /** A saved stock row can still fit the counter prices after a mismatched restore.
+     * Check the original registration rule without replacing the business or its stock. */
+    boolean retailBusinessMismatch(String facility){
+        Property p=properties.get(facility);
+        if(p==null||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind))return false;
+        Business b=businesses.get(facility);
+        return b==null||!facility.equals(b.facility)||b.country!=p.country||b.job!=job(p.kind);
+    }
     /** Ordinary public retail is held while its existing original-block repair
      * records await inspection or restoration. A threatened block is not proof
      * of actual damage. The repair owner advances the saved cursor; no second
@@ -376,13 +388,37 @@ public final class CityLifeState {
         Property p=properties.get(facility);
         return p!=null&&p.owner.kind()==OwnerKind.PUBLIC&&p.renter==null
                 &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
-                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
+                &&hasPendingRepair(facility);
+    }
+    void recordRepair(RepairJob job){
+        repairs.put(job.id,job);
+        Property property=properties.get(job.facility);
+        if(property!=null&&property.kind.equals("ASSOCIATION"))property.lastAssociationRepair=job.id;
+        changed();
+    }
+    boolean hasPendingRepair(String facility){
+        return repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
     }
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}
     public Collection<HunterJourney> hunterJourneys(){return List.copyOf(hunterJourneys.values());}
     public HunterJourney hunterJourney(UUID id){return hunterJourneys.get(id);}
     public int density() { return density; }
+    /** Keep the oldest still-owned views on a positive downshift. A discard can
+     * remain visible to native section tracking until a later update. Never count
+     * stale IDs against the limit or retire another view in place of a pending one. */
+    boolean excessOrdinaryView(Civilian person, Set<UUID> active, java.util.function.Predicate<UUID> known) {
+        if (density == 0 || active.size() <= density || person.trip != null || person.recoveryUntil >= 0
+                || !person.destination.isEmpty() || person.routine == Routine.RESPONDING
+                || person.routine == Routine.EVACUATING || person.routine == Routine.SHELTERED
+                || person.routine == Routine.RECOVERING) return false;
+        int remaining = density;
+        for (UUID id : active) {
+            if (id.equals(person.id)) return false;
+            if (known.test(id) && --remaining == 0) return true;
+        }
+        return false;
+    }
     public long publicBalance(int country) { return publicFunds.getOrDefault(country, 0L); }
     public long initialCapital() { return initialCapital; }
     public long externalInflow() { return externalInflow; }
@@ -487,10 +523,20 @@ public final class CityLifeState {
     }
     public boolean purchaseNecessities(UUID id, String facility, long cycle) {
         Civilian c = civilians.get(id); Business b = businesses.get(facility); Property p = properties.get(facility);
-        if (c == null || b == null || p == null || c.lastNeedsCycle >= cycle || c.gold < 8
-                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)
-                || ordinaryRetailRepairPending(facility)) return false;
-        c.gold -= 8; b.cash += 8; b.totalSales += 8; c.lastNeedsCycle = cycle; changed(); return true;
+        long cost = 8;
+        if (c == null || b == null || p == null || c.lastNeedsCycle >= cycle || c.gold < cost
+                || b.cash > MAX_MONEY - cost || b.totalSales > Long.MAX_VALUE - cost
+                || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)
+                || retailBusinessMismatch(facility) || ordinaryRetailRepairPending(facility)) return false;
+        // Both baskets use the existing retail prices. Preserve counter bread when the other pair is available.
+        if (Good.APPLE.price() + Good.BAKED_POTATO.price() == cost
+                && b.stock.getOrDefault(Good.APPLE, 0) > 0 && b.stock.getOrDefault(Good.BAKED_POTATO, 0) > 0) {
+            b.stock.put(Good.APPLE, b.stock.get(Good.APPLE) - 1);
+            b.stock.put(Good.BAKED_POTATO, b.stock.get(Good.BAKED_POTATO) - 1);
+        } else if (2 * Good.BREAD.price() == cost && b.stock.getOrDefault(Good.BREAD, 0) >= 2) {
+            b.stock.put(Good.BREAD, b.stock.get(Good.BREAD) - 2);
+        } else return false;
+        c.gold -= cost; b.cash += cost; b.totalSales += cost; c.lastNeedsCycle = cycle; changed(); return true;
     }
     public boolean employ(UUID id, String business) {
         Civilian c = civilians.get(id); Business b = businesses.get(business);
@@ -498,6 +544,22 @@ public final class CityLifeState {
                 || c.job == Job.STUDENT || c.job == Job.RETIRED) return false;
         c.workplace = business; c.job = b.job; b.employees.add(id); changed(); return true;
     }
+    /** Run on the existing bounded business cursor, even when a hotel is unloaded.
+     * Once checkout is observed, a corrected Society sample cannot revive the key.
+     * Leave the version and stored belongings alone. A new booking issues a new version. */
+    void advanceBusiness(String facility,long cycle) {
+        Property p = properties.get(facility);
+        if (p == null) return;
+        if (!"HOTEL".equals(p.kind)) {
+            restock(facility,cycle);
+            return;
+        }
+        if (p.renter == null || cycle < p.rentalUntil) return;
+        p.renter = null;
+        p.rentalUntil = -1;
+        changed();
+    }
+
     /** Bounded supplier deliveries create ordinary retail stock once per native day, using the store's existing funds. */
     public boolean restock(String facility,long cycle){
         Business b=businesses.get(facility);Property p=properties.get(facility);
@@ -542,7 +604,7 @@ public final class CityLifeState {
         Civilian c=civilians.get(actor);Business b=businesses.get(facility);Property p=properties.get(facility);
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
-                ||ordinaryRetailRepairPending(facility)
+                ||retailBusinessMismatch(facility)||ordinaryRetailRepairPending(facility)
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

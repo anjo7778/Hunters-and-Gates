@@ -27,7 +27,6 @@ public final class PrivateSystemObjectives {
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> DATA=ATTACHMENTS.register("private_system_objectives",
         ()->AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
-    private static final String HIDDEN_DUNGEON="huntersgates:buried_annex";
     private PrivateSystemObjectives(){}
     private static long now(ServerPlayer player){return player.getServer().overworld().getGameTime();}
     public static Optional<SystemObjectiveState> own(ServerPlayer player){
@@ -109,8 +108,8 @@ public final class PrivateSystemObjectives {
         var active=state==null?null:state.active(Kind.HIDDEN).orElse(null);
         if(active==null)return;
         var archive=PrivateSystemArchive.ownEntries(player).orElse(List.of());
-        if(archive.stream().anyMatch(e->e.instance().equals(active.key().target())
-                &&HIDDEN_DUNGEON.equals(e.dungeon())&&e.completedBosses()>=2&&e.observedAt()>=active.acceptedAt()))
+        long current=now(player);
+        if(archive.stream().anyMatch(e->active.confirmsHiddenClear(e,current)))
             finish(player,state,active.key(),Status.COMPLETED);
     }
     /** Called by the existing native bridge only after a new tracked-to-dead transition

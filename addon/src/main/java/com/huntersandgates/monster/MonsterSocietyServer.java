@@ -41,7 +41,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class MonsterSocietyServer {
     private static final Map<MinecraftServer, MonsterSocietySavedData> ACTIVE = new WeakHashMap<>();
     private MonsterSocietyServer() {}
-    private static long day(MinecraftServer server) { return LivingTimeServer.ecologyDay(server).orElse(-1); }
+    static long day(MinecraftServer server) { return LivingTimeServer.ecologyDay(server).orElse(-1); }
     /** Bind native elapsed time and the existing ecology authority without converting either. */
     public static void configureIntelligenceClock(MinecraftServer server,MonsterSocietyState state) {
         var clocks=LivingTimeServer.clocks(server);

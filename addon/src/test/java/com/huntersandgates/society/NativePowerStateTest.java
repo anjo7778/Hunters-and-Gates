@@ -1,5 +1,10 @@
 package com.huntersandgates.society;
 
+import com.huntersandgates.classes.HunterRole;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.progression.MasteryEvidence;
+import com.huntersandgates.progression.PowerMasteryCatalog;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -10,6 +15,73 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class NativePowerStateTest {
     private static final UUID ID = UUID.fromString("ae3def6b-5139-47e7-baf8-4cf415351212");
+
+    @Test void ordinaryTechniqueNeedsPersonalClassEvidenceAndCannotResetPaidDeadlines() {
+        var growth = NativeGrowthState.enroll(new UUID(44,147), NpcGrowthProfile.HumanRank.E,
+                100, 1000, 64, 0, 0, 0, 10).adoptBounded(0, 0, 0);
+        for (int i=0; i<2; i++) growth = growth.observeBounded(0,65,65,2,true,true,null);
+        growth = NativeGrowthCodec.read(NativeGrowthCodec.write(
+                growth.observeBounded(20,65,65,2,true,true,null)));
+        assertEquals(NpcGrowthProfile.HumanRank.D, growth.growth().currentRank());
+        assertEquals(NpcGrowthProfile.HumanRank.E, growth.growth().registeredRank());
+        var policy = PowerPolicy.defaults();
+        var mage = HunterRole.fromSocietyClass("Mage").orElseThrow();
+        String technique = "fire_firebreak";
+        assertFalse(mage.permits(technique)); // Evidence does not extend the native kit.
+        var key = new NativePowerState(growth.hunterId(),"fire",0,Map.of()).observeMastery(100);
+        assertFalse(key.hasClassMilestones(growth,mage,21,policy,technique));
+
+        // Controlled personal evidence. Ordinary class acquisition stays with the native owner.
+        var state = NativePowerState.fresh(growth.hunterId(),"fire");
+        var milestones = PowerMasteryCatalog.challenges("fire");
+        var challenge = milestones.stream().filter(c -> c.id().equals("fire_intermediate")).findFirst().orElseThrow();
+        var progress = state.portfolio().families().get("fire");
+        var legacy = progress.preserveLegacy(PowerMastery.ADVANCED, java.util.List.of(technique));
+        assertFalse(state.withPortfolio(state.portfolio().progress("fire",legacy))
+                .hasClassMilestones(growth,mage,21,policy,technique));
+        for (int i=1; i<=challenge.outcomes(); i++) {
+            var hit = new MasteryEvidence(new UUID(1,i),new UUID(2,i),new UUID(3,i),"fire_1",
+                    MasteryEvidence.Kind.HIT, (long)i*200,challenge.minimumMagnitude(),true,false,false);
+            var temporary = new MasteryEvidence(hit.eventId(),hit.encounterId(),hit.targetId(),hit.abilityId(),
+                    hit.kind(),hit.tick(),hit.magnitude(),true,true,false);
+            assertSame(progress,progress.observe(milestones,temporary));
+            progress = progress.observe(milestones,hit);
+            state = NativePowerCodec.read(NativePowerCodec.write(
+                    state.withPortfolio(state.portfolio().progress("fire",progress))));
+            progress = state.portfolio().families().get("fire");
+            assertSame(progress,progress.observe(milestones,hit));
+            assertEquals(i==challenge.outcomes(),state.hasClassMilestones(growth,mage,21,policy,technique));
+        }
+        assertFalse(state.hasClassMilestones(growth,mage,20,policy,technique));
+        assertFalse(state.hasClassMilestones(growth,HunterRole.HEALER,21,policy,technique));
+        assertFalse(state.hasClassMilestones(growth,mage,21,policy,"fire_flame_pillar"));
+        assertFalse(state.hasClassMilestones(growth,mage,21,policy,"fire_authority"));
+        assertFalse(state.hasClassMilestones(growth,mage,21,policy,"unknown"));
+        var other = NativeGrowthState.enroll(ID,NpcGrowthProfile.HumanRank.E,100,1000,64,0,0,0,10)
+                .adoptBounded(0,0,0);
+        assertFalse(state.hasClassMilestones(other,mage,21,policy,technique));
+        var lowAptitude = NativeGrowthState.enroll(growth.hunterId(),NpcGrowthProfile.HumanRank.E,
+                100,1000,20,0,0,0,10);
+        assertFalse(state.hasClassMilestones(lowAptitude,mage,100,policy,technique));
+        assertFalse(state.hasClassMilestones(lowAptitude.adoptBounded(0,0,0),mage,100,policy,technique));
+        var bound = growth.observeBounded(20,65,65,2,true,true,"shadow");
+        assertTrue(bound.boundedProgress().monarch().bound());
+        assertFalse(state.hasClassMilestones(bound,mage,21,policy,technique));
+        var restricted = new PowerPolicy(policy.families(),policy.playerPools(),policy.npcPools(),
+                new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER),
+                policy.playerStart(),policy.monarchs());
+        assertFalse(state.hasClassMilestones(growth,mage,21,restricted,technique));
+
+        var caster = PowerCatalog.get().abilities().get("fire_1");
+        // Existing E profile at native level 21 has a 108-tick global delay.
+        var paid = NativePowerCodec.read(NativePowerCodec.write(state.afterCast(caster.id(),600,caster.cooldown(),108)));
+        assertTrue(paid.hasClassMilestones(growth,mage,21,policy,technique));
+        assertFalse(paid.ready(technique,707));
+        assertTrue(paid.ready(technique,708));
+        assertThrows(IllegalArgumentException.class,()->paid.afterCast(caster.id(),600,caster.cooldown(),108));
+        assertEquals(state.portfolio(),paid.portfolio());
+        assertEquals(NpcGrowthProfile.HumanRank.E,growth.growth().registeredRank());
+    }
 
     @Test void nativeObservationKeepsEarnedMasteryWithoutChangingResourcesOrFamily() {
         var original = new NativePowerState(ID, "sans", 100, Map.of("gaster_blaster", 200L));

@@ -51,7 +51,7 @@ final class PhoneEstateService {
             LEASES.put(viewer,new PhoneEstate.Lease(viewer.getUUID(),token,viewer.server.overworld().getGameTime(),visible));
         }
         return new PhoneEstate.View(true,offers.size(),visible.stream().map(PhoneEstate.Offer::row).toList(),
-                token,PhoneInbox.clean(message,PhoneEstate.MAX_MESSAGE));
+                token,PhoneInbox.clean(message,PhoneEstate.MAX_MESSAGE),cycle);
     }
     private static PhoneEstate.Offer project(ServerPlayer viewer,CityLifeState.Property p,long cycle){
         var level=viewer.server.overworld();
@@ -60,8 +60,9 @@ final class PhoneEstateService {
                 ||facility.countryId()!=p.country()||facility.cityId()!=p.city())return null;
         boolean own=p.mayManage(viewer.getUUID()), rented=viewer.getUUID().equals(p.renter())&&p.rentalUntil()>cycle;
         boolean publicVacant=p.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&(p.renter()==null||p.rentalUntil()<=cycle);
-        boolean buy=publicVacant&&p.listed()&&p.price()>0, rent=publicVacant&&p.nightlyRent()>0
-                &&p.nightlyRent()<=PhoneEstate.MAX_MONEY/PhoneEstate.MAX_RENT_DAYS;
+        long rate=p.nightlyRent();
+        boolean validRate=rate>0&&rate<=PhoneEstate.MAX_MONEY/PhoneEstate.MAX_RENT_DAYS;
+        boolean buy=publicVacant&&p.listed()&&p.price()>0, rent=publicVacant&&validRate;
         long resale=own&&(p.renter()==null||p.rentalUntil()<=cycle)?p.price()*4/5:0;
         if(!own&&!rented&&!buy&&!rent)return null;
         String region="Country #"+p.country()+" / City #"+p.city();
@@ -73,7 +74,7 @@ final class PhoneEstateService {
         var entrance=facility.entrance();
         return new PhoneEstate.Offer(p.id(),p.version(),new PhoneEstate.Row(facility.kind().label(),p.address(),
                 PhoneInbox.clean(region,PhoneEstate.MAX_TEXT),entrance.getX(),entrance.getZ(),
-                buy?p.price():0,rent?p.nightlyRent():0,own,rented,rented?p.rentalUntil():-1,buy,rent,resale));
+                buy?p.price():0,(rented||rent)&&validRate?rate:0,own,rented,rented?p.rentalUntil():-1,buy,rent,resale));
     }
     static PhoneNetwork.EstateReply act(ServerPlayer viewer,PhoneNetwork.EstateRequest request){
         CountryServer.requireThread(viewer.getServer());

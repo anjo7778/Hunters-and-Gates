@@ -6,6 +6,7 @@ import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.policy.PowerHolder;
 import com.huntersandgates.society.civic.CivicState.*;
+import com.huntersandgates.society.life.LifeState;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -187,6 +188,101 @@ final class CivicStateTest {
         assertEquals(CaseStatus.WARRANT,state.investigation(event).status());
         assertEquals(0,state.investigate(3,Set.of(OFFICER),1));
     }
+    @Test void sameCycleSnapshotsCannotLiftSuspensionAfterReload() {
+        var state = new CivicState();
+        state.observe(HUNTER, true, "Independent", 0, "D", LicenseStatus.ACTIVE, 3);
+        state = CivicState.fromJson(state.toJson());
+        assertTrue(state.authorize(HUNTER, 0, null, false, 3).allowed());
+        state.observe(HUNTER, true, "Independent", 0, "B", LicenseStatus.ACTIVE, 4);
+        state.observe(HUNTER, true, "Independent", 0, "B", LicenseStatus.SUSPENDED, 4);
+        state = CivicState.fromJson(state.toJson());
+        var suspended = state.registration(HUNTER);
+        assertEquals("B", suspended.rank());
+        assertEquals(LicenseStatus.SUSPENDED, state.publicProfile(HUNTER).orElseThrow().license());
+        String snapshot = state.toJson();
+        long changes = state.changes();
+        state.observe(HUNTER, true, "Independent", 0, "B", LicenseStatus.ACTIVE, 4);
+        assertFalse(state.authorize(HUNTER, 0, null, false, 4).allowed());
+        assertSame(suspended, state.observe(HUNTER, true, "Stale", 1, "D", LicenseStatus.ACTIVE, 4));
+        assertSame(suspended, state.observe(HUNTER, true, "Older", 0, "D", LicenseStatus.ACTIVE, 3));
+        assertEquals(snapshot, state.toJson());
+        assertEquals(changes, state.changes());
+        state = CivicState.fromJson(state.toJson());
+        state.observe(HUNTER, true, "Independent", 0, "C", LicenseStatus.ACTIVE, 5);
+        state = CivicState.fromJson(state.toJson());
+        assertEquals("C", state.publicProfile(HUNTER).orElseThrow().rank());
+        assertTrue(state.authorize(HUNTER, 0, null, false, 5).allowed());
+        assertEquals(2, state.news().stream().filter(n -> n.topic() == Topic.REASSESSMENT).count());
+    }
+
+    @Test void sameCycleUnregisteredSnapshotCannotEraseSuspension() {
+        var state = new CivicState();
+        state.observe(HUNTER, true, "Hunter", 0, "E", LicenseStatus.UNREGISTERED, 1);
+        state.observe(HUNTER, true, "Hunter", 0, "D", LicenseStatus.ACTIVE, 1);
+        assertEquals(LicenseStatus.ACTIVE, state.registration(HUNTER).status());
+        state.observe(HUNTER, true, "Hunter", 0, "D", LicenseStatus.SUSPENDED, 1);
+        state.observe(HUNTER, true, "Hunter", 0, "E", LicenseStatus.UNREGISTERED, 1);
+        assertFalse(state.authorize(HUNTER, 0, null, false, 1).allowed());
+        assertEquals(LicenseStatus.SUSPENDED, state.registration(HUNTER).status());
+    }
+
+    @Test void returningNpcCanBeObservedNextCycleWithoutReopeningADeadRegistration() {
+        var state = new CivicState();
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.ACTIVE, 4);
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.SUSPENDED, 4);
+        state = CivicState.fromJson(state.toJson());
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.ACTIVE, 4);
+        assertFalse(state.authorize(HUNTER, 0, null, false, 4).allowed());
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.ACTIVE, 5);
+        assertTrue(state.authorize(HUNTER, 0, null, false, 5).allowed());
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.SUSPENDED, 6);
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.DECEASED, 6);
+        state = CivicState.fromJson(state.toJson());
+        state.observe(HUNTER, false, "Ranker", 0, "A", LicenseStatus.ACTIVE, 7);
+        assertEquals(LicenseStatus.DECEASED, state.registration(HUNTER).status());
+        assertFalse(state.authorize(HUNTER, 0, null, false, 7).allowed());
+    }
+
+    @Test void reviewRequiresExactCurrentSuspensionAndPreservesRankAndConcealment() {
+        var state = new CivicState();
+        state.observe(HUNTER, true, "Ranker", 0, "A", LicenseStatus.ACTIVE, 3);
+        assertTrue(state.conceal(HUNTER, true));
+        var raid = new UUID(30, 301);
+        assertTrue(state.achievement(raid, HUNTER, 0, Topic.RAID_SUCCESS, 3, true));
+        var original = state.observe(HUNTER, true, "Ranker", 0, "A", LicenseStatus.SUSPENDED, 4);
+        state = CivicState.fromJson(state.toJson());
+        assertEquals(original, state.registration(HUNTER));
+        assertFalse(state.reinstateReviewed(original, 4), "A review cannot cross a reload");
+        var earlier = state.registration(HUNTER);
+        var reviewed = state.observe(HUNTER, true, "Ranker", 0, "S", LicenseStatus.SUSPENDED, 4);
+        assertEquals("S", reviewed.rank());
+        assertFalse(state.reinstateReviewed(earlier, 4));
+        assertFalse(state.reinstateReviewed(reviewed, 3));
+        assertFalse(state.reinstateReviewed(reviewed, 5));
+        assertSame(reviewed, state.observe(HUNTER, true, "Ranker", 0, "A", LicenseStatus.ACTIVE, 4));
+        assertFalse(state.authorize(HUNTER, 0, null, false, 4).allowed());
+        assertTrue(state.publicProfile(HUNTER).isEmpty());
+        long changes = state.changes();
+        assertTrue(state.reinstateReviewed(reviewed, 4));
+        assertFalse(state.reinstateReviewed(reviewed, 4));
+        assertEquals(changes + 1, state.changes());
+        assertTrue(state.authorize(HUNTER, 0, null, false, 4).allowed());
+        assertTrue(state.publicProfile(HUNTER).isEmpty());
+        var again = state.observe(HUNTER, true, "Ranker", 0, "S", LicenseStatus.SUSPENDED, 4);
+        assertEquals(reviewed, again);
+        assertFalse(state.reinstateReviewed(reviewed, 4), "Even identical later suspensions require new review");
+        assertTrue(state.reinstateReviewed(again, 4));
+        state = CivicState.fromJson(state.toJson());
+        assertTrue(state.authorize(HUNTER, 0, null, false, 4).allowed());
+        assertTrue(state.publicProfile(HUNTER).isEmpty());
+        assertTrue(state.conceal(HUNTER, false));
+        assertEquals("S", state.publicProfile(HUNTER).orElseThrow().rank());
+        assertFalse(state.achievement(raid, HUNTER, 0, Topic.RAID_SUCCESS, 3, true));
+        assertEquals(1, state.publicProfile(HUNTER).orElseThrow().raids());
+        assertEquals(4, state.registration(HUNTER).evaluatedCycle());
+        assertEquals(3, state.registration(HUNTER).registeredCycle());
+    }
+
     @Test void registrationIsVoluntaryAndGuildMembershipIsNotAnEntryRequirement() {
         var countries = new CountryState(30,new CountryConfig(2,4096,1));
         var city = countries.country(0).cities().getFirst(); countries.enroll(HUNTER,true,"",city.x(),city.z(),true,null,0);
@@ -313,6 +409,197 @@ final class CivicStateTest {
         assertFalse(state.underground().attempt(cell,1)); assertFalse(state.underground().canTransfer(transfer,cell,CivicCrimeState.Trade.THEFT,1));
         assertEquals(1,state.underground().cell(cell).thefts()); assertEquals(10,state.underground().transfers().getFirst().amount());
     }
+    private static LifeState groupLives() {
+        var life = new LifeState();
+        for (UUID id : List.of(HUNTER, SECOND, WITNESS))
+            life.enroll(id, LifeState.Career.HUNTER, LifeState.Specialty.GENERAL, "Hunter", false, 25, false, 0, 0, 0);
+        return life;
+    }
+
+    @Test void temporaryRefusalAndExitAreDifferentPrivateDecisionsOnTheSameMembership() {
+        var state = enabled();
+        var life = groupLives();
+        var group = new UUID(46, 91);
+        var prior = new UUID(46, 92);
+        var event = new UUID(46, 93);
+        var contract = new UUID(46, 94);
+        assertTrue(state.underground().form(group, 0, 0, CivicCrimeState.Purpose.ROGUE, List.of(HUNTER, SECOND), 1));
+        assertTrue(state.underground().attempt(group, 1));
+        state.underground().transferred(new CivicCrimeState.Transfer(prior, group, CivicCrimeState.Trade.THEFT,
+                WITNESS, HUNTER, null, null, 10, 1));
+        assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, SECOND, Source.REPORT, 1));
+        var obligation = new CivicContractsState.Bounty(contract, SECOND, event, 75, 1,
+                CivicContractsState.Status.OPEN, null, -1);
+        state.contracts().funded(obligation);
+        assertTrue(life.relationshipEvent(HUNTER, SECOND, LifeState.Activity.RESCUE, 1, "rescue", 1));
+        var relationship = life.relationship(HUNTER, SECOND);
+        var history = state.toJson();
+        var biography = life.toJson();
+
+        // External decision history. Rebind after load. The civic archive does not store choices.
+        CivicCrimeState.Decisions decisions = (cell, actor, cycle) -> cycle < 4
+                ? new CivicCrimeState.Decision(group, 1, SECOND, CivicCrimeState.Choice.DECLINE_ASSIGNMENT, 2, cycle)
+                : new CivicCrimeState.Decision(group, 1, SECOND, CivicCrimeState.Choice.LEAVE, 4, cycle);
+        state.underground().bindDecisions(decisions);
+        assertEquals(CivicCrimeState.Standing.DECLINED, state.underground().standing(group, SECOND, 2));
+        state = CivicState.fromJson(history);
+        state.underground().bindDecisions(decisions);
+        assertEquals(CivicCrimeState.Standing.MEMBER, state.underground().standing(group, SECOND, 3));
+        assertEquals(CivicCrimeState.Standing.LEFT, state.underground().standing(group, SECOND, 4));
+        state = CivicState.fromJson(state.toJson());
+        life = LifeState.fromJson(biography);
+        var book = state.underground();
+        assertEquals(CivicCrimeState.Standing.ORIGINAL_ROSTER, book.standing(group, SECOND, 5));
+        book.bindDecisions(decisions);
+        assertThrows(IllegalStateException.class, () -> book.bindDecisions((c, h, n) -> null));
+        assertEquals(CivicCrimeState.Standing.LEFT, book.standing(group, SECOND, 5));
+        assertTrue(book.member(SECOND), "Historical roster protects against automatic re-enrollment");
+        assertFalse(book.form(contract, 0, 0, CivicCrimeState.Purpose.ROGUE, List.of(SECOND, WITNESS), 5));
+        assertEquals(obligation, state.contracts().bounty(contract));
+        assertEquals(prior, book.transfers().getFirst().id());
+        assertFalse(book.canTransfer(prior, group, CivicCrimeState.Trade.THEFT, 1));
+        assertEquals(relationship, life.relationship(HUNTER, SECOND));
+        assertEquals(biography, life.toJson());
+        assertEquals(history, state.toJson());
+        assertTrue(state.news().isEmpty());
+        // Only the original contract owner can subsequently resolve this outstanding obligation.
+        state.contracts().settled(contract, CivicContractsState.Status.PAID, OFFICER, 6);
+        var restored = CivicState.fromJson(state.toJson());
+        assertEquals(OFFICER, restored.contracts().bounty(contract).recipient());
+        assertThrows(IllegalStateException.class, () -> restored.contracts().settled(contract,
+                CivicContractsState.Status.REFUNDED, null, 7));
+        restored.underground().bindDecisions(decisions);
+        assertEquals(CivicCrimeState.Standing.LEFT, restored.underground().standing(group, SECOND, 7));
+    }
+
+    @Test void staleOrUnrelatedEvidenceCannotConfirmParticipationAfterRestart() {
+        var state = enabled();
+        var group = new UUID(46, 95);
+        assertTrue(state.underground().form(group, 0, 0, CivicCrimeState.Purpose.ROGUE, List.of(HUNTER, SECOND), 2));
+        var book = CivicState.fromJson(state.toJson()).underground();
+        var stay = CivicCrimeState.Choice.STAY;
+        var unavailable = CivicCrimeState.Standing.UNVERIFIED;
+        book.bindDecisions((c, h, now) -> null);
+        assertEquals(unavailable, book.standing(group, SECOND, 4));
+        for (var wrong : List.of(
+                new CivicCrimeState.Decision(group, 2, SECOND, stay, 2, 3),
+                new CivicCrimeState.Decision(group, 2, SECOND, stay, 5, 4),
+                new CivicCrimeState.Decision(group, 2, SECOND, stay, 1, 4),
+                new CivicCrimeState.Decision(group, 1, SECOND, stay, 2, 4),
+                new CivicCrimeState.Decision(group, 2, HUNTER, stay, 2, 4),
+                new CivicCrimeState.Decision(WITNESS, 2, SECOND, stay, 2, 4))) {
+            var restored = CivicState.fromJson(state.toJson()).underground();
+            restored.bindDecisions((c, h, now) -> wrong);
+            assertEquals(unavailable, restored.standing(group, SECOND, 4));
+        }
+        assertEquals(unavailable, book.standing(group, WITNESS, 4));
+    }
+
+    @Test void confirmedCivicDeathOverridesStaleWillingnessWithoutFakingAnExit() {
+        var state = enabled();
+        var life = groupLives();
+        state.observe(SECOND, false, "Hunter", 0, "E", LicenseStatus.DECEASED, 3);
+        state = CivicState.fromJson(state.toJson());
+        assertFalse(CivicCrimeState.willing(state, life, SECOND, 30, 65, 4));
+        assertTrue(CivicCrimeState.willing(state, life, HUNTER, 30, 65, 4));
+    }
+
+    @Test void membersCanDeclineWithoutLosingTheirIdentityOrChangingTheGroup() {
+        var civic = enabled();
+        var life = groupLives();
+        var cell = new UUID(46, 41);
+        var roster = List.of(HUNTER, SECOND);
+        assertTrue(civic.underground().form(cell, 0, 0, CivicCrimeState.Purpose.ROGUE, roster, 1));
+        assertTrue(CivicCrimeState.willing(civic, life, HUNTER, 30, 65, 1));
+        assertFalse(CivicCrimeState.willing(civic, life, SECOND, 31, 65, 1));
+        assertFalse(CivicCrimeState.willing(civic, life, SECOND, 30, 64, 1));
+        assertTrue(life.changeCareer(SECOND, LifeState.Career.ASSOCIATION, 2));
+        civic = CivicState.fromJson(civic.toJson());
+        life = LifeState.fromJson(life.toJson());
+        assertFalse(CivicCrimeState.willing(civic, life, SECOND, 30, 65, 3));
+        assertTrue(life.changeCareer(SECOND, LifeState.Career.HUNTER, 4));
+        assertTrue(CivicCrimeState.willing(civic, life, SECOND, 30, 65, 4));
+        assertTrue(civic.configure(civic.revision(), 0, civic.law(0)));
+        assertFalse(CivicCrimeState.willing(CivicState.fromJson(civic.toJson()), life, SECOND, 30, 65, 5));
+        assertEquals(roster, civic.underground().cell(cell).members());
+        assertEquals(-1, civic.underground().cell(cell).lastAttemptCycle());
+        assertNull(life.relationship(HUNTER, SECOND));
+        assertTrue(civic.news().isEmpty());
+    }
+
+    @Test void onlyRecordedSevereDistrustPreventsCooperationAndLaterHelpCanRestoreIt() {
+        var life = groupLives();
+        var pair = List.of(HUNTER, SECOND);
+        assertEquals(pair, CivicCrimeState.compatible(pair, life, 0));
+        for (int i = 1; i <= 3; i++) {
+            assertTrue(life.relationshipEvent(HUNTER, SECOND, LifeState.Activity.BETRAYAL, i, "witnessed_betrayal", i));
+            if (i == 1) {
+                assertEquals(LifeState.Bond.RIVAL, life.relationship(HUNTER, SECOND).bond());
+                assertEquals(pair, CivicCrimeState.compatible(pair, life, i));
+            }
+        }
+        life = LifeState.fromJson(life.toJson());
+        var before = life.toJson();
+        assertTrue(CivicCrimeState.compatible(pair, life, 3).isEmpty());
+        assertEquals(List.of(HUNTER, WITNESS), CivicCrimeState.compatible(List.of(HUNTER, SECOND, WITNESS), life, 3));
+        assertEquals(before, life.toJson());
+        assertNull(life.relationship(WITNESS, SECOND));
+        for (int i = 4; i <= 6; i++)
+            assertTrue(life.relationshipEvent(SECOND, HUNTER, LifeState.Activity.RESCUE, i, "rescue", i));
+        life = LifeState.fromJson(life.toJson());
+        assertTrue(CivicCrimeState.compatible(pair, life, 3).isEmpty());
+        assertEquals(pair, CivicCrimeState.compatible(pair, life, 6));
+        assertEquals(6, life.relationship(HUNTER, SECOND).interactions());
+        assertEquals(LifeState.Bond.RIVAL, life.relationship(HUNTER, SECOND).bond());
+    }
+
+    @Test void playerAndDeadMembersAreNeverVolunteersEvenWithQualifyingPriorities() {
+        var civic = new CivicState();
+        civic.configure(0, 1, civic.law(0));
+        civic.observe(HUNTER, true, "Player", 0, "E", LicenseStatus.ACTIVE, 0);
+        civic.observe(SECOND, false, "Hunter", 0, "E", LicenseStatus.ACTIVE, 0);
+        var life = groupLives();
+        assertTrue(life.observe(SECOND, 1, 0, 0, false, true, 0, LifeState.Routine.DECEASED));
+        life = LifeState.fromJson(life.toJson());
+        assertFalse(CivicCrimeState.willing(civic, life, HUNTER, 30, 65, 2));
+        assertFalse(CivicCrimeState.willing(civic, life, SECOND, 30, 65, 2));
+        assertFalse(CivicCrimeState.willing(civic, life, WITNESS, 30, 65, 2));
+    }
+
+    @Test void aDeclinedStudyOrTradeCannotBecomeAnOffensiveFallback() {
+        var life = groupLives();
+        var pair = List.of(HUNTER, SECOND);
+        for (var purpose : List.of(CivicCrimeState.Purpose.SECRET_RESEARCH, CivicCrimeState.Purpose.BLACK_MARKET)) {
+            var cell = new CivicCrimeState.Cell(new UUID(46, 50), 0, 0, purpose,
+                    List.of(HUNTER, SECOND, WITNESS), 1, 2, 0, 0, 0);
+            var declined = CivicCrimeState.proposal(pair, 3, life, 2);
+            assertEquals(pair, declined.members());
+            assertFalse(declined.allowsTheft(cell));
+            // A missing profile alone does not prove refusal.
+            assertTrue(CivicCrimeState.proposal(pair, 2, life, 2).allowsTheft(cell));
+            assertFalse(CivicCrimeState.proposal(List.of(HUNTER), 1, life, 2).allowsTheft(cell));
+        }
+    }
+
+    @Test void aResolvedGroupOpportunityCannotBeRecastAsAnotherActionAfterRestart() {
+        var civic = enabled();
+        var book = civic.underground();
+        UUID cell = new UUID(46, 31), receipt = new UUID(46, 32), other = new UUID(46, 33);
+        assertTrue(book.form(cell, 0, 0, CivicCrimeState.Purpose.SECRET_RESEARCH, List.of(HUNTER, SECOND), 1));
+        assertTrue(book.attempt(cell, 2));
+        book.transferred(new CivicCrimeState.Transfer(receipt, cell, CivicCrimeState.Trade.RESEARCH,
+                HUNTER, WITNESS, null, null, 25, 2));
+        book = CivicState.fromJson(civic.toJson()).underground();
+        assertFalse(book.attempt(cell, 2));
+        assertFalse(book.canTransfer(other, cell, CivicCrimeState.Trade.THEFT, 2));
+        assertFalse(book.canTransfer(other, cell, CivicCrimeState.Trade.RESEARCH, 2));
+        assertEquals(1, book.transfers().size());
+        assertEquals(1, book.cell(cell).studies());
+        assertEquals(0, book.cell(cell).thefts());
+        assertTrue(book.attempt(cell, 3));
+        assertTrue(book.canTransfer(other, cell, CivicCrimeState.Trade.RESEARCH, 3));
+    }
+
     @Test void informationContractsAreIdempotentAndHaveNoPersonalBalanceField() {
         var state = population(); UUID id = new UUID(34,1);
         var dossier = new CivicCrimeState.Dossier(id,SECOND,OFFICER,HUNTER,1,25,"Verified public E rank.");
@@ -423,6 +710,114 @@ final class CivicStateTest {
         assertThrows(IllegalStateException.class,() -> restored.contracts().settled(contract,CivicContractsState.Status.REFUNDED,null,3));
         assertTrue(restored.news().isEmpty());
     }
+    @Test void reopenedDismissalRejectsStaleRulingsAndEvidenceAfterRestart() {
+        var state = enabled();
+        UUID event = new UUID(37, 2);
+        assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, WITNESS, Source.WITNESS, 1));
+        assertTrue(state.resolve(event, true, 3));
+        assertTrue(state.reopen(event, 8));
+        state = CivicState.fromJson(state.toJson());
+        var saved = state.toJson();
+        assertFalse(state.resolve(event, true, 3));
+        assertFalse(state.report(event, HUNTER, 0, Offense.THEFT, SECOND, Source.WITNESS, 4));
+        assertEquals(0, state.investigate(5, Set.of(OFFICER), 1));
+        assertEquals(saved, state.toJson());
+        assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, SECOND, Source.WITNESS, 8));
+        assertEquals(1, state.investigate(9, Set.of(OFFICER), 1));
+        assertTrue(state.wanted(HUNTER, 0, null, 9));
+    }
+
+    @Test void aClosedTheftDisputeCannotReinstateSanctionsOrEarnAnotherReward() {
+        var state = enabled();
+        UUID event = new UUID(37, 3), contract = new UUID(37, 4);
+        assertTrue(state.achievement(new UUID(37, 5), HUNTER, 0, Topic.RESCUE, 1, true));
+        var publicRecord = state.publicProfile(HUNTER).orElseThrow();
+        assertTrue(state.conceal(HUNTER, true));
+        assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, WITNESS, Source.WITNESS, 2));
+        state.contracts().funded(new CivicContractsState.Bounty(contract, WITNESS, event, 75, 2,
+                CivicContractsState.Status.OPEN, null, -1));
+        assertEquals(1, state.investigate(3, Set.of(OFFICER), 1));
+        assertFalse(state.wanted(HUNTER, 0, null, 3));
+        assertEquals(OFFICER, state.investigation(event).investigator());
+        state.contracts().settled(contract, CivicContractsState.Status.PAID, OFFICER, 3);
+        assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, SECOND, Source.WITNESS, 4));
+        assertEquals(1, state.investigate(5, Set.of(OFFICER), 1));
+        state = CivicState.fromJson(state.toJson());
+        assertFalse(state.authorize(HUNTER, 0, null, false, 5).allowed());
+        assertTrue(state.resolve(event, true, 6));
+        var restored = CivicState.fromJson(state.toJson());
+        var saved = restored.toJson();
+        assertTrue(restored.authorize(HUNTER, 0, null, false, 7).allowed());
+        assertFalse(restored.resolve(event, false, 7));
+        assertFalse(restored.report(event, HUNTER, 0, Offense.THEFT, SECOND, Source.VERIFIED, 4));
+        assertEquals(0, restored.investigate(7, Set.of(OFFICER), 1));
+        assertThrows(IllegalStateException.class, () -> restored.contracts().settled(contract,
+                CivicContractsState.Status.PAID, SECOND, 7));
+        assertEquals(OFFICER, restored.contracts().bounty(contract).recipient());
+        for (var topic : List.of(Topic.WARRANT, Topic.CASE_RESOLVED)) {
+            var notices = restored.news().stream().filter(n -> n.topic() == topic).toList();
+            assertEquals(1, notices.size());
+            assertTrue(notices.getFirst().anonymous());
+            assertEquals("Anonymous Hunter", notices.getFirst().name());
+        }
+        assertEquals(saved, restored.toJson());
+        assertTrue(restored.conceal(HUNTER, false));
+        assertEquals(publicRecord, restored.publicProfile(HUNTER).orElseThrow());
+    }
+
+    @Test void exposureCanOnlyReopenTheDismissalForItsOwnPayment() {
+        UUID event = new UUID(37, 6), payment = new UUID(37, 7);
+        for (boolean superseded : new boolean[]{false, true}) {
+            var state = enabled();
+            assertTrue(state.assignStaff(0, Department.INVESTIGATIONS, SECOND));
+            assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, WITNESS, Source.WITNESS, 1));
+            assertTrue(state.resolve(event, true, 2));
+            state.contracts().bribed(new CivicContractsState.Bribe(payment, HUNTER, OFFICER, event,
+                    200, 2, List.of(WITNESS), false));
+            var officialCase = CivicState.derived(payment, "bribed_official", 2);
+            assertTrue(state.report(officialCase, OFFICER, 0, Offense.BRIBERY, WITNESS, Source.VERIFIED, 2));
+            assertEquals(1, state.investigate(3, Set.of(SECOND), 1));
+            if (superseded) {
+                assertTrue(state.reopen(event, 4));
+                assertTrue(state.resolve(event, true, 5));
+            }
+            state = CivicState.fromJson(state.toJson());
+            state.configure(state.revision(), 0, state.law(0));
+            var paused = state.toJson();
+            state.reviewCoverUps(6);
+            assertEquals(paused, state.toJson());
+            state.configure(state.revision(), 1, state.law(0));
+            state.reviewCoverUps(7);
+            var result = state.investigation(event);
+            assertEquals(superseded ? CaseStatus.DISMISSED : CaseStatus.REPORTED, result.status());
+            assertEquals(superseded ? 5 : 7, result.reviewedCycle());
+            assertEquals(!superseded, result.awaitingWork());
+            assertTrue(state.contracts().bribes().getFirst().exposed());
+            assertTrue(state.offices().stream().noneMatch(o -> o.staff().contains(OFFICER)));
+            state = CivicState.fromJson(state.toJson());
+            var saved = state.toJson();
+            state.reviewCoverUps(8);
+            assertEquals(saved, state.toJson());
+        }
+    }
+
+    @Test void concealmentProtectsCaseIdentitiesWithoutCancellingEnforcement() {
+        var state = enabled();
+        UUID event = new UUID(37, 8);
+        assertTrue(state.report(event, HUNTER, 0, Offense.THEFT, WITNESS, Source.VERIFIED, 1));
+        assertEquals(1, state.investigate(2, Set.of(OFFICER), 1));
+        assertTrue(state.identifiableInCase(HUNTER, WITNESS, false));
+        assertTrue(state.conceal(HUNTER, true));
+        state = CivicState.fromJson(state.toJson());
+        assertFalse(state.identifiableInCase(HUNTER, WITNESS, false));
+        assertTrue(state.identifiableInCase(HUNTER, HUNTER, false));
+        assertTrue(state.identifiableInCase(HUNTER, SECOND, true));
+        assertTrue(state.wanted(HUNTER, 0, null, 2));
+        assertTrue(state.resolve(event, true, 3));
+        assertFalse(state.wanted(HUNTER, 0, null, 3));
+        assertFalse(state.identifiableInCase(HUNTER, WITNESS, false));
+    }
+
     @Test void exposedCoverUpReopensExistingEvidenceWithoutCreatingAnotherOriginalCrime() {
         var state=enabled();UUID event=new UUID(37,1);
         state.report(event,HUNTER,0,Offense.THEFT,WITNESS,Source.VERIFIED,1);state.resolve(event,true,2);

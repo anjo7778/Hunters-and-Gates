@@ -2,6 +2,7 @@ package com.huntersandgates.society.raid;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.IntToLongFunction;
 import static com.huntersandgates.society.raid.TacticalRaidAssessment.*;
 
@@ -15,7 +16,10 @@ public final class TacticalRaidReadiness {
         if (squads.isEmpty() || squads.size() > 50) throw new IllegalArgumentException("Invalid native squad snapshot");
         Risk best = Risk.UNAVAILABLE;
         for (var squad : squads) {
-            var risk = assess(squad, threatPower, Context.UNKNOWN).risk();
+            var report = assess(squad, threatPower, Context.UNKNOWN);
+            // Match approveSelected: the remaining members are not a second deployable squad.
+            if (report.ready() != report.rosterSize()) continue;
+            var risk = report.risk();
             if (risk.ordinal() < best.ordinal()) best = risk;
         }
         return best;
@@ -39,6 +43,26 @@ public final class TacticalRaidReadiness {
         for (int threat = nativeThreat; threat >= 1; threat--)
             if (bestRisk(squads, threatPower.applyAsLong(threat)).ordinal() <= Risk.GUARDED.ordinal()) return threat;
         return 1;
+    }
+
+    public enum Response { MAINTAIN, SEEK_AID, WITHDRAW, UNAVAILABLE, RECHECK }
+
+    /**
+     * Advice for an existing engagement, never a dispatch, clear or loss. Supply the exact
+     * active roster from its owner and the current requirement for the same observed threat.
+     * Never use the private rank of an unscouted Gate or reduce the threat to fit the team.
+     */
+    public static Response reassess(List<UUID> deployed, List<Member> current, long observedPower) {
+        if (current == null || current.size() > 50 || current.stream().anyMatch(Objects::isNull)
+                || !RaidRecruitment.sameMembers(deployed, current.stream().map(Member::id).toList()))
+            return Response.RECHECK;
+        var report = assess(current, observedPower, Context.UNKNOWN);
+        return switch (report.risk()) {
+            case UNAVAILABLE -> Response.UNAVAILABLE;
+            case CRITICAL -> Response.WITHDRAW;
+            case HIGH -> Response.SEEK_AID;
+            case LOW, GUARDED -> report.ready() == report.rosterSize() ? Response.MAINTAIN : Response.SEEK_AID;
+        };
     }
 
     /** Never edit the native selected party or its counters; decline the entire uncommitted unsafe party. */

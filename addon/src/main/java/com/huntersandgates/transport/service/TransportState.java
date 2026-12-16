@@ -21,7 +21,7 @@ public final class TransportState {
     public enum Purpose { COMMUTE, SHOP, GATE, EMERGENCY, FREIGHT, PERSONAL }
     public enum Status { WAITING, BOARDING, TRAVELLING, TRANSFER, ARRIVED, CANCELLED, DISRUPTED }
     public enum ServiceStatus { PLANNED, PROVISIONED, INCOMPLETE, READY, CLOSED, FAILED }
-    public enum VehicleStatus { STORED, PARKED, TRAVELLING, RENTED, RECOVERING, IMPOUNDED, WRECKED }
+    public enum VehicleStatus { STORED, PARKED, TRAVELLING, RENTED, RECOVERING, IMPOUNDED, WRECKED, PUBLISHING }
     public record Actor(ActorKind kind, UUID id) {
         public Actor { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
     }
@@ -104,6 +104,10 @@ public final class TransportState {
                     || odometer < 0 || condition < 0 || condition > 100 || nativeData == null || nativeData.length() > 131_072
                     || renter == null && rentalUntil != -1 || renter != null && rentalUntil < 0)
                 throw new IllegalArgumentException("Invalid vehicle registration");
+        }
+        /** A pending title authorizes only a check of the existing body. */
+        public boolean canRequestCollection() {
+            return trip == null && (status == VehicleStatus.STORED || status == VehicleStatus.PUBLISHING);
         }
         public boolean canUse(UUID user, long cycle) {
             return !locked || owner.kind == ActorKind.PLAYER && owner.id.equals(user) || keys.contains(user)
@@ -620,7 +624,7 @@ public final class TransportState {
     }
 
     public boolean setKeys(UUID id, Actor owner, boolean locked, Set<UUID> keys) {
-        Vehicle v = vehicles.get(id); if (changes == Long.MAX_VALUE || v == null || !v.owner.equals(owner) || keys.size() > 16) return false;
+        Vehicle v = vehicles.get(id); if (changes == Long.MAX_VALUE || v == null || v.status == VehicleStatus.PUBLISHING || !v.owner.equals(owner) || keys.size() > 16) return false;
         vehicles.put(id, new Vehicle(v.id, v.owner, v.model, v.garage, v.status, v.entityId, v.trip,
                 v.renter, v.rentalUntil, v.purchasePrice, locked, keys, v.odometer, v.condition, v.nativeData)); changed(); return true;
     }

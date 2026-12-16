@@ -140,4 +140,25 @@ class HotelStayTest {
         closed = false;
         assertEquals(EXIT_ONLY,step(ACTOR,12,door,hall));
     }
+
+    @Test void restaurantEmployerAfterReloadCannotOfferRoomsOrStrandPaidGuests() {
+        loadStay();
+        var original = state.business(ID);
+        state.businesses.put(ID, new CityLifeState.Business(ID, original.country(), CityLifeState.Job.COOK, original.cash()));
+        state = CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(CityLifeState.Job.COOK, state.business(ID).job());
+        String before = CityLifeCodec.encode(state);
+        int[] calls = {0};
+        java.util.function.BiPredicate<String,CityLifeState> roomFree = (id,s) -> { calls[0]++; return true; };
+        assertFalse(HotelStay.vacant(district,survey,state,ID,roomFree), "wrong employer offered a room");
+        assertEquals(0, calls[0]);
+        assertEquals(ALLOW,step(ACTOR,11,hall,door));
+        assertEquals(DENY,step(SECOND,11,hall,door));
+        assertEquals(EXIT_ONLY,step(ACTOR,12,door,hall));
+        assertEquals(before, CityLifeCodec.encode(state));
+        state.businesses.put(ID,original);
+        state = CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(HotelStay.vacant(district,survey,state,ID,roomFree));
+        assertEquals(1, calls[0]);
+    }
 }

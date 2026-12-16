@@ -4,7 +4,11 @@ import com.huntersandgates.citylife.CityLifeState.Position;
 import com.huntersandgates.citylife.ImportedPremises.Site;
 import com.huntersandgates.citylife.ImportedPremises.Step;
 import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.destruction.DestructionBlockStates;
 import com.huntersandgates.destruction.DestructionSavedData;
 import com.huntersandgates.destruction.DestructionCityBridge;
@@ -83,7 +87,7 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
 
     /** The installation owner compares the entry's original state and key with
      * the approved building or authorized renovation at the time of damage.
-     * Without that independent record, tracked apartment damage stays closed. */
+     * Without that independent record, tracked apartment and retail damage stays closed. */
     public LoadedPremisesSurvey(ServerLevel level, String json, String indexDigest, String physicalDigest,
                                 Map<Position,Column> approved, Map<Site,ImportedRoom> rooms,
                                 Map<Site,Counter> counters, Predicate<Site> usableNow,
@@ -103,7 +107,7 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
         proof.verify(physicalDigest);
         var footprints = new HashMap<Site,PremisesRecovery>();
         this.counters.forEach((site,counter) -> {
-            if (site.kind() == FacilityKind.HOSPITAL) footprints.put(site,hospitalFootprint(site,counter));
+            if (trackedCounter(site)) footprints.put(site,counterFootprint(site,counter));
         });
         String dimension = level.dimension().location().toString();
         this.rooms.forEach((site,room) -> {
@@ -134,7 +138,15 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
         return cells;
     }
 
-    private PremisesRecovery hospitalFootprint(Site site, Counter counter) {
+    private static boolean retail(Site site) {
+        return site.kind() == FacilityKind.RESTAURANT || site.kind() == FacilityKind.SHOP;
+    }
+
+    private static boolean trackedCounter(Site site) {
+        return site.kind() == FacilityKind.HOSPITAL || retail(site);
+    }
+
+    private PremisesRecovery counterFootprint(Site site, Counter counter) {
         var cells = routeFootprint(site);
         var desk = counter.position();
         for (int dy=-1; dy<=1; dy++)
@@ -148,8 +160,27 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
     public boolean approvedApartmentRepair(String id, DestructionSavedData saved, long entryId) {
         CountryServer.requireThread(level.getServer());
         var site = id == null ? null : index.sites().get(id);
-        if (site == null || site.kind() != FacilityKind.APARTMENT || saved == null
-                || !saved.healthy(level.getSeed())) return false;
+        return site != null && site.kind() == FacilityKind.APARTMENT && canRepair(site,saved,entryId);
+    }
+
+    void indexRetailRepairs(Map<String,java.util.Set<DestructionLedger.Key>> cells) {
+        index.sites().forEach((id,site) -> {
+            if (!retail(site)) return;
+            var footprint = recovery.get(site);
+            if (footprint == null || cells.putIfAbsent(id,footprint.cells()) != null)
+                throw new IllegalArgumentException("Missing or duplicate retail repair footprint");
+        });
+    }
+
+    /** Same pre-write veto for the approved retail approach and counter, never an inventory. */
+    public boolean approvedRetailRepair(String id, DestructionSavedData saved, long entryId) {
+        CountryServer.requireThread(level.getServer());
+        var site = id == null ? null : index.sites().get(id);
+        return site != null && retail(site) && canRepair(site,saved,entryId);
+    }
+
+    private boolean canRepair(Site site, DestructionSavedData saved, long entryId) {
+        if (saved == null || !saved.healthy(level.getSeed())) return false;
         var footprint = recovery.get(site);
         // The target is actively damaged, so it cannot serve as the journal
         // health probe. Require one loaded, unclaimed approach cell instead.
@@ -198,6 +229,109 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
         return saved.healthy(level.getSeed()) && footprint.cleared(saved.ledger(),
                 incident -> clearIncident(saved,incident),entry -> site.kind() == FacilityKind.HOSPITAL
                         || approvedRepair.test(site,entry) && observedDamage(entry,true));
+    }
+
+    /** Inspect one district on the server thread. The caller retains these records privately for review. */
+    public static DistrictSurveyCapture.Observations captureForReview(ServerLevel world,DistrictSurveyCapture.Request request) {
+        return new Capture(world).observe(request);
+    }
+
+    /** One server-thread visit at a time. Discard on world close or any change of generation. */
+    public static final class ReviewVisits {
+        private final Capture capture;
+        private final DistrictSurveyCapture.Request request;
+        private final DistrictSurveyCapture survey;
+
+        public ReviewVisits(ServerLevel world,DistrictSurveyCapture.Request request) {
+            this.request=request;
+            capture=new Capture(world);
+            survey=new DistrictSurveyCapture(request,capture.plan.fingerprint(),capture.saved,capture);
+        }
+        DistrictSurveyCapture inWorld(ServerLevel owner) {
+            if (capture.world!=owner)
+                throw new IllegalArgumentException("Revisit "+request.district()+" in the reserved Overworld");
+            return survey;
+        }
+        public void visit(String site) { survey.visit(site); }
+        public DistrictSurveyCapture.Observations finish() { return survey.finish(); }
+
+        /** Use a fresh set of visits on reopening. Staging does not commission or open a site. */
+        public InstalledCounters.District stageReviewed(InstalledCounters.Pin trusted,Predicate<Site> usableNow) {
+            finish();
+            if (!request.indexSha256().equals(trusted.indexSha256()))
+                throw new IllegalArgumentException("The review covers another index for "+request.district());
+            var index=ImportedPremises.reopen(request.indexJson(),trusted.indexSha256());
+            var rooms=new HashMap<Site,ImportedRoom>();
+            var counters=new HashMap<Site,Counter>();
+            index.sites().forEach((id,site)->{
+                var room=request.targets().get(id).room();
+                if (room!=null) rooms.put(site,room);
+                else counters.put(site,capture.counters.get(id));
+            });
+            trusted.verify(preview(index,capture.columns,rooms,counters));
+            return new InstalledCounters.District(request.indexJson(),capture.columns,rooms,counters,usableNow);
+        }
+    }
+
+    static final class UnloadedSite extends IllegalStateException {
+        UnloadedSite(String message) { super(message); }
+    }
+
+    private static final class Capture implements DistrictSurveyCapture.Source {
+        final ServerLevel world;
+        final InfrastructurePlan plan;
+        final SocietyServices.CitySurveyGeneration generation;
+        final String saved;
+        final Map<Position,Column> columns=new HashMap<>();
+        final Map<String,Counter> counters=new HashMap<>();
+
+        Capture(ServerLevel world) {
+            CountryServer.requireThread(world.getServer());
+            this.world=world;
+            if (world!=world.getServer().overworld() || !ModernWorldServer.enabled(world))
+                throw new IllegalStateException("Open the active modern Overworld before surveying");
+            plan=InfrastructureServer.planFor(world).orElseThrow(()->new IllegalStateException("Wait for the active infrastructure plan"));
+            generation=SocietyServices.publishedCitySurvey(world.getServer()).orElseThrow(
+                    ()->new IllegalStateException("Wait for the saved city ledger to be published"));
+            saved=generation.fingerprint();
+        }
+        DistrictSurveyCapture.Observations observe(DistrictSurveyCapture.Request request) {
+            return DistrictSurveyCapture.capture(request,plan.fingerprint(),saved,this);
+        }
+        public boolean current() {
+            CountryServer.requireThread(world.getServer());
+            return world.getServer().overworld()==world && ModernWorldServer.enabled(world)
+                    && InfrastructureServer.planFor(world).orElse(null)==plan && generation.current(world.getServer());
+        }
+        public DistrictSurveyCapture.Office office(String site,String original) {
+            var f=plan.facility(original).orElse(null);
+            if (f==null) return null;
+            var a=f.entrance();
+            var t=f.terminal();
+            if (plan.at(t.getX(),t.getY(),t.getZ()).orElse(null)!=f) return null;
+            return new DistrictSurveyCapture.Office(site,f.id(),f.kind(),f.countryId(),f.cityId(),
+                    new Position(a.getX(),a.getY(),a.getZ()),new Position(t.getX(),t.getY(),t.getZ()));
+        }
+        private BlockState block(String site,BlockPos pos) {
+            if (world.isOutsideBuildHeight(pos) || !world.getWorldBorder().isWithinBounds(pos))
+                throw new IllegalArgumentException("Outside the world for "+site+" at "+pos);
+            var chunk=world.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+            if (chunk==null || chunk.getPersistedStatus().isBefore(ChunkStatus.FULL))
+                throw new UnloadedSite("Load the route for "+site+" at "+pos+" before retrying");
+            return chunk.getBlockState(pos);
+        }
+        public PremisesProof.Column column(String id,Position p,DistrictSurveyCapture.Mark mark) {
+            var pos=new BlockPos(p.x(),p.y(),p.z());
+            var column=new Column(block(id,pos.below()),block(id,pos),mark.sidewalk(),mark.reviewedUpperFloor());
+            columns.put(p,column);
+            return new PremisesProof.Column(key(column.support()),key(column.feet()),column.sidewalk(),column.reviewedUpperFloor());
+        }
+        public PremisesProof.Counter counter(String id,Position p) {
+            var pos=new BlockPos(p.x(),p.y(),p.z());
+            var c=new Counter(p,block(id,pos.below()),block(id,pos),block(id,pos.above()));
+            counters.put(id,c);
+            return witness(c);
+        }
     }
 
     /** Preparation only. Check requireSeparate against neighboring previews before
@@ -399,7 +533,7 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
         return proof.matchesCounter(site,witness(observed)) && dry(support) && support.isCollisionShapeFullBlock(chunk,at.below())
                 && counter.desk().getFluidState().isEmpty() && counter.top().getFluidState().isEmpty()
                 && !counter.desk().getCollisionShape(chunk,at).isEmpty()
-                && (site.kind() != FacilityKind.HOSPITAL || repairClear(site,at));
+                && (!trackedCounter(site) || repairClear(site,at));
     }
 
     @Override public ImportedRoom room(Site site) { return rooms.get(site); }
@@ -434,5 +568,10 @@ public final class LoadedPremisesSurvey implements ImportedPremises.Survey {
                         && block.getBlock() == footChunk.getBlockState(new BlockPos(foot.x(),foot.y(),foot.z())).getBlock();
             }
         };
+    }
+
+    Position shopCounter(String id) {
+        var site = index.sites().get(id);
+        return site != null && site.kind() == FacilityKind.SHOP ? counter(site) : null;
     }
 }

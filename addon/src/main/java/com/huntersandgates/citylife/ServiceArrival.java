@@ -22,7 +22,13 @@ public enum ServiceArrival {
             if (site.kind() != FacilityKind.HOSPITAL) return Optional.empty();
             var counter = survey.counter(site);
             var deed = state.property(id);
-            if (counter == null || !ImportedRoom.adjacent(feet,counter) || deed == null || deed.locked())
+            // An unlocked door alone cannot establish a public medical service after reload.
+            var business = state.business(id);
+            if (deed == null || deed.locked() || deed.renter() != null
+                    || !deed.owner().equals(CityLifeState.Owner.publicOwner(deed.country()))
+                    || business == null || !id.equals(business.facility()) || business.country() != deed.country()
+                    || (business.job() != CityLifeState.Job.DOCTOR && business.job() != CityLifeState.Job.NURSE)
+                    || !id.equals(district.uniqueCounter(survey,counter)))
                 return Optional.empty();
         } else {
             if (!CityLifeState.RESIDENTIAL.contains(site.kind().name())) return Optional.empty();

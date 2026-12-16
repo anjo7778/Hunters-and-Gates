@@ -226,8 +226,8 @@ public final class LifeService {
         if (teacher == null || !rawIdle(pupil) || !rawIdle(teacher) || pupil.combatFatigue > 75
                 || teacher.combatFatigue > 85 || teacher.level < pupil.level + 5
                 || country < 0 || residence(server, teacher.hunterId) != country
-                || pupil.trainingSessions == Long.MAX_VALUE
-                || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle)) return false;
+                || !state.canStartPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
+                        pupil.trainingSessions, pupil.raids)) return false;
         long fee = 5L + Math.clamp(teacher.level, 1, 100);
         if (pupil.marketGold < fee || teacher.marketGold < 0 || teacher.marketGold > Long.MAX_VALUE - fee) return false;
         pupil.marketGold -= fee; teacher.marketGold += fee;
@@ -338,7 +338,7 @@ public final class LifeService {
             if (!permitsCombat(team.get(i))) return false;
             for (int j = i + 1; j < Math.min(team.size(), 32); j++) {
                 var bond = services.life().relationship(team.get(i).hunterId, team.get(j).hunterId);
-                if (bond != null && bond.rivalry() >= 70 && bond.trust() < 0) return false;
+                if (bond != null && bond.declinesCooperation()) return false;
             }
         }
         return true;
@@ -451,20 +451,30 @@ public final class LifeService {
         return requestMentor(server,pupil.hunterId,instructor);
     }
 
+    public record Meeting(boolean accepted, String message) {}
+
     public static String interact(ServerPlayer player, UUID hunterId) {
+        return meet(player,hunterId).message();
+    }
+
+    public static Meeting meet(ServerPlayer player, UUID hunterId) {
+        if (hunterId == null) return new Meeting(false, "This Hunter is unavailable.");
         MinecraftServer server = player.getServer(); requireThread(server);
-        var services = SocietyServices.state(server); if (services == null) return "Society records are unavailable.";
+        var services = SocietyServices.state(server); if (services == null) return new Meeting(false, "Society records are unavailable.");
         var data = HunterSocietySavedData.get(server.overworld()); var p = data.getHunterProfile(hunterId);
-        if (p == null || !alive(p)) return "This Hunter is unavailable.";
+        // Disclosure can change without a portal revision. Check the requested identity before any meeting effects.
+        var registration = services.civic().registration(hunterId);
+        if (p == null || !hunterId.equals(p.hunterId) || !alive(p) || (registration != null && registration.concealed()))
+            return new Meeting(false, "This Hunter is unavailable.");
         HunterEntity entity = loadedIdentity(server, data, p);
         if (entity == null || entity.level() != player.level() || player.distanceToSqr(entity) > 64
-                || !player.hasLineOfSight(entity) || entity.getTarget() != null) return "Meet this Hunter nearby, outside combat, to talk.";
+                || !player.hasLineOfSight(entity) || entity.getTarget() != null) return new Meeting(false, "Meet this Hunter nearby, outside combat, to talk.");
         enroll(services.life(), p, Math.max(0, data.getSimulationCycle()));
         if (!services.life().playerConversation(hunterId, player.getUUID(), Math.max(0, data.getSimulationCycle())))
-            return "You have already spent time together today.";
+            return new Meeting(false, "You have already spent time together today.");
         p.adjustPlayerOpinion(player.getUUID(), 1); data.setDirty();
         com.huntersandgates.phone.PhoneChatService.recordConversation(player,hunterId,Math.max(0,data.getSimulationCycle()));
-        return boundedName(p.name) + " remembers your conversation.";
+        return new Meeting(true, boundedName(p.name) + " remembers your conversation.");
     }
 
     /** Local meeting admission uses only the real loaded native body. No pathfinding, reservation of duties or tracking. */

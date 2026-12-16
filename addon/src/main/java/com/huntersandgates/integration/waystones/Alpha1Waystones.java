@@ -2,6 +2,7 @@ package com.huntersandgates.integration.waystones;
 
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.destruction.DestructionService;
 import com.huntersandgates.integration.NativeActionCastGate;
 import com.huntersandgates.integration.NativeGatePreparation;
 import com.huntersandgates.integration.NativeHunterAccess;
@@ -67,9 +68,19 @@ public final class Alpha1Waystones {
         }
     }
 
+    // Scope the refusal hooks to this server's installed generation. No new release
+    // profile, automatic hub placement, activation, cost override or client opt-in.
+    private static boolean guarded(WaystoneTeleportContext context) {
+        if (Alpha1Profile.reducedRuntime()) return true;
+        var actor = context.getEntity();
+        var server = actor == null ? null : actor.getServer();
+        return server != null && (DestructionService.boundInstallation(server) != null
+                || com.huntersandgates.city.ui.ImportedDeskRouting.hasReservations(server.overworld()));
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void beforeStart(WaystoneTeleportEvent.Pre event) {
-        if (!Alpha1Profile.reducedRuntime()) return;
+        if (!guarded(event.getContext())) return;
         String refusal = reason(event.getContext(), false);
         if (refusal != null) {
             event.setCanceled(true);
@@ -80,7 +91,7 @@ public final class Alpha1Waystones {
     /** Waystones' Prepare cancellation flag is not consumed. Its supported task result is. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void beforePreparation(WaystoneTeleportEvent.Prepare event) {
-        if (!Alpha1Profile.reducedRuntime()) return;
+        if (!guarded(event.getContext())) return;
         var context = event.getContext();
         String initialRefusal = reason(context, false);
         if (initialRefusal != null) {
@@ -92,12 +103,21 @@ public final class Alpha1Waystones {
         }
         ServerPlayer originalActor = (ServerPlayer) context.getEntity();
         ServerLevel originalLevel = originalActor.serverLevel();
-        UUID sourceId = context.getFromWaystone().orElseThrow().getWaystoneUid();
+        Waystone from = context.getFromWaystone().orElseThrow();
+        UUID sourceId = from.getWaystoneUid();
+        // A provider row can point to either half. Freeze the physical lower block.
+        var sourceBase = physicalBase(originalLevel, from);
+        if (sourceBase.isEmpty()) {
+            event.getChunkPositions().clear();
+            event.addPreparationTask(previous -> CompletableFuture.completedFuture(
+                    previous.right().isPresent() ? previous : refusal(context, "The source Waystone changed.")));
+            return;
+        }
         UUID targetId = context.getTargetWaystone().getWaystoneUid();
         BlockPos targetPos = context.getTargetWaystone().getPos().immutable();
         event.addPreparationTask(previous -> {
             if (previous.right().isPresent()) return CompletableFuture.completedFuture(previous);
-            return afterNativeBlockEntities(context, originalActor, originalLevel, sourceId, targetId, targetPos, previous);
+            return afterNativeBlockEntities(context, originalActor, originalLevel, sourceId, sourceBase.get(), targetId, targetPos, previous);
         });
     }
 
@@ -106,7 +126,7 @@ public final class Alpha1Waystones {
      * perform every identity, authority and landing check before it can consume requirements. */
     private static CompletableFuture<Either<Void, WaystoneTeleportError>> afterNativeBlockEntities(
             WaystoneTeleportContext context, ServerPlayer actor, ServerLevel level, UUID sourceId,
-            UUID targetId, BlockPos targetPos, Either<Void, WaystoneTeleportError> previous) {
+            BlockPos sourceBase, UUID targetId, BlockPos targetPos, Either<Void, WaystoneTeleportError> previous) {
         var server = level.getServer();
         if (!server.isSameThread()) return CompletableFuture.completedFuture(
                 refusal(context, "Only the server can prepare this Waystone request."));
@@ -117,7 +137,7 @@ public final class Alpha1Waystones {
         synchronized (PENDING) {
             if (PENDING.containsKey(actor) || PENDING.size() >= MAX_PENDING_PREPARATIONS)
                 return CompletableFuture.completedFuture(refusal(context, "Waystone travel is busy. Try again shortly."));
-            PENDING.put(actor, new PendingPreparation(context, actor, level, sourceId, targetId, targetPos,
+            PENDING.put(actor, new PendingPreparation(context, actor, level, sourceId, sourceBase, targetId, targetPos,
                     previous, result, server.getTickCount()));
         }
         return result;
@@ -140,7 +160,7 @@ public final class Alpha1Waystones {
         for (var pending : ready) {
             try {
                 // A clock rollback is a refusal, never permission to run in the enqueue tick.
-                String issue = tick <= pending.queuedTick() || !server.isRunning() || server.isStopped() || !Alpha1Profile.reducedRuntime()
+                String issue = tick <= pending.queuedTick() || !server.isRunning() || server.isStopped() || !guarded(pending.context())
                         ? "Your Waystone request is no longer current. Try again."
                         : preparedReason(pending);
                 pending.result().complete(issue == null ? pending.previous() : refusal(pending.context(), issue));
@@ -155,7 +175,8 @@ public final class Alpha1Waystones {
         var context = pending.context(); var actor = pending.actor(); var level = pending.level();
         if (context.getEntity() != actor || actor.level() != level || !level.getServer().isSameThread()
                 || level.getServer().getPlayerList().getPlayer(actor.getUUID()) != actor
-                || context.getFromWaystone().filter(w -> pending.sourceId().equals(w.getWaystoneUid())).isEmpty()
+                || context.getFromWaystone().filter(w -> pending.sourceId().equals(w.getWaystoneUid()))
+                        .flatMap(w -> physicalBase(level, w)).filter(pending.sourceBase()::equals).isEmpty()
                 || !pending.targetId().equals(context.getTargetWaystone().getWaystoneUid())
                 || !sameRecordedSite(level, context.getTargetWaystone(), pending.targetPos()))
             return "Your travel request changed while its destination was loading. Try again.";
@@ -189,20 +210,20 @@ public final class Alpha1Waystones {
     }
 
     private record PendingPreparation(WaystoneTeleportContext context, ServerPlayer actor, ServerLevel level,
-            UUID sourceId, UUID targetId, BlockPos targetPos, Either<Void, WaystoneTeleportError> previous,
+            UUID sourceId, BlockPos sourceBase, UUID targetId, BlockPos targetPos, Either<Void, WaystoneTeleportError> previous,
             CompletableFuture<Either<Void, WaystoneTeleportError>> result, int queuedTick) {}
 
     /** Recheck the actual entity and final position, including forceTeleport API calls. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void beforeEntity(WaystoneTeleportEntityEvent.Pre event) {
-        if (!Alpha1Profile.reducedRuntime()) return;
+        if (!guarded(event.getContext())) return;
         var context = event.getContext();
         String issue = reason(context, true);
         if (issue == null && (event.getEntity() != context.getEntity()
                 || !(event.getEntity() instanceof ServerPlayer player)
                 || event.getTargetLevel() != player.serverLevel()
                 || !Level.OVERWORLD.equals(event.getTargetLevel().dimension())))
-            issue = "Alpha 1 Waystones carry only their activating player between Overworld stones.";
+            issue = "Waystones carry only their activating player between Overworld stones.";
         if (issue == null && event.getEntity() instanceof ServerPlayer player) {
             var destination = event.getTargetPosition();
             if (destination == null || destination.distanceToSqr(Vec3.atCenterOf(context.getTargetWaystone().getPos())) > 4
@@ -237,7 +258,13 @@ public final class Alpha1Waystones {
             return "Only a living, connected player can use this Waystone.";
         if (!Level.OVERWORLD.equals(player.level().dimension())
                 || !Level.OVERWORLD.equals(context.getTargetWaystone().getDimension()))
-            return "Use the native Gate or trial exit. Alpha 1 Waystones connect Overworld settlements.";
+            return "Use the native Gate or trial exit. Waystones connect Overworld settlements.";
+        if (!Alpha1Profile.reducedRuntime()) {
+            var installation = DestructionService.boundInstallation(player.getServer());
+            if (installation == null || !ModList.get().isLoaded("hunter_society")
+                    || !installation.currentForTravel(player.serverLevel()))
+                return "The city installation is unavailable. Try again after it has been verified.";
+        }
         var saved = player.getPersistentData();
         if (NativeHunterAccess.isInDungeon(player) || NativeGatePreparation.retainsPreparedState(player)
                 || saved.contains("hs_active_gate") || saved.getBoolean("hs_gate_entry_pending")
@@ -258,7 +285,7 @@ public final class Alpha1Waystones {
             return "Wait until combat and your current action have ended before using a Waystone.";
         if (!context.getWarpItem().isEmpty() || context.getFromWaystone().isEmpty()
                 || !context.getLeashedEntities().isEmpty() || !context.getAdditionalEntities().isEmpty())
-            return "Use a discovered physical Waystone. Portable travel and mob transport are unavailable in Alpha 1.";
+            return "Use a discovered physical Waystone. Portable travel and mob transport are unavailable.";
         Waystone from = context.getFromWaystone().orElseThrow();
         Waystone target = context.getTargetWaystone();
         if (!ordinaryRegisteredStone(player.serverLevel(), from)

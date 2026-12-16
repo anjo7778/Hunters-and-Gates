@@ -77,6 +77,7 @@ public final class CityCounterActivity {
         if(person==null)return Optional.empty();
         var facility=InfrastructureServer.facility(level,person.location()).orElse(null);
         if(facility==null||role(level,state,facility,person)!=Role.STAFF
+                ||!CityLifeService.attendingGeneratedNow(level,person)
                 ||!facility.usableBounds().contains(worker.position()))return Optional.empty();
         BlockPos counter=counter(level,facility);
         if(counter==null||!CityTerminalAccess.permittedInterior(player,facility.id(),counter))return Optional.empty();
@@ -85,5 +86,14 @@ public final class CityCounterActivity {
             if(worker.distanceToSqr(Vec3.atBottomCenterOf(counter.offset(offset[0],0,offset[1])))<=1.25*1.25){present=true;break;}
         }
         return present?Optional.of(facility.id()):Optional.empty();
+    }
+
+    static ImportedPremises.ClerkView observeClerk(ServerLevel level, Villager body) {
+        if (body.level() != level || !body.isAlive() || body.isRemoved() || body.isPassenger()
+                || body.isVehicle() || level.getEntity(body.getUUID()) != body
+                || !body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                || !level.hasChunkAt(body.blockPosition())) return null;
+        return new ImportedPremises.ClerkView(body.getUUID(), (int)Math.ceil(body.getHealth()),
+                body.getX(), body.getY(), body.getZ());
     }
 }

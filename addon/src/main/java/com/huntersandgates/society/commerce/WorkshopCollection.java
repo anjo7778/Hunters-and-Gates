@@ -110,6 +110,7 @@ final class WorkshopCollection {
         var product=new Lot(job.id(),Owner.hunter(job.hunter()),capture.output(),
             title.substring(0,Math.min(160,title.length())),cycle);
         product.stockCountry=job.country();product.lastActionCycle=cycle;
+        product.bindWorkshopOutput(job);
         var held=new LinkedHashMap<UUID,CompoundTag>();
         remaining.forEach((id,stack)->{if(!stack.isEmpty())held.put(id,stack);});
         held.put(product.id,product.stack);

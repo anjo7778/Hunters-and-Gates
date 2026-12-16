@@ -74,8 +74,39 @@ public final class CommerceState {
         public long lastActionCycle = -1;
         /** Frozen stock location from the Phase 3.16 regional custody owner. */
         public int stockCountry = -1;
+        private WorkshopStock workshopStock;
+
+        /** A completed physical job is the source. A seller's current address is not evidence. */
+        void bindWorkshopOutput(WorkshopReservations.Job job) {
+            if (workshopStock != null || !id.equals(job.id()) || !owner.equals(Owner.hunter(job.hunter()))
+                    || stockCountry != job.country()) throw new IllegalStateException("Wrong workshop output");
+            workshopStock = new WorkshopStock(id, job.hunter(), stockCountry, job.infrastructure(),
+                    job.facility(), job.deedOwner(), job.version());
+        }
+
+        /** Additional locality check only. The caller must authenticate the live plan, deed and desk. */
+        public boolean stockedAt(int country, String infrastructure, String facility, UUID deedOwner, long version) {
+            return matchesWorkshopSource(country, infrastructure, facility, version)
+                    && (workshopStock == null || workshopStock.deedOwner().equals(deedOwner));
+        }
+
+        boolean matchesWorkshopSource(int country, String infrastructure, String facility, long version) {
+            if (country < 0 || country > 31 || stockCountry != -1 && stockCountry != country) return false;
+            return workshopStock == null || workshopStock.matches(this)
+                    && workshopStock.infrastructure().equals(infrastructure)
+                    && workshopStock.facility().equals(facility) && workshopStock.version() == version;
+        }
+
+        // Only committed transfers end the original seller's workshop custody. Expiry does not.
+        void transferTo(Owner recipient) {
+            Objects.requireNonNull(recipient);
+            if (!owner.equals(recipient)) workshopStock = null;
+            owner = recipient;
+        }
         public boolean regionalBid;
         public RegionalFreightRouting.Transit freight;
+        WorkshopShipment workshopShipment;
+        public WorkshopShipment workshopShipment() { return workshopShipment; }
         public RefiningJob refining;
         public UUID refiningFor;
         UUID workshopFor;
@@ -103,6 +134,36 @@ public final class CommerceState {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
             this.createdCycle = nonnegative(cycle); this.ownedSinceCycle=this.createdCycle;
+        }
+    }
+
+    /** Optional on the original output only. Country-only lots keep their existing behavior. */
+    private record WorkshopStock(UUID lot, UUID hunter, int country, String infrastructure,
+                                 String facility, UUID deedOwner, long version) {
+        boolean matches(Lot current) {
+            return lot.equals(current.id) && Owner.hunter(hunter).equals(current.owner)
+                    && current.stockCountry == country;
+        }
+
+        CompoundTag save() {
+            var tag = new CompoundTag();
+            tag.putUUID("lot", lot);
+            tag.putUUID("hunter", hunter);
+            tag.putInt("country", country);
+            tag.putString("infrastructure", infrastructure);
+            tag.putString("facility", facility);
+            tag.putUUID("deed_owner", deedOwner);
+            tag.putLong("version", version);
+            return tag;
+        }
+
+        static WorkshopStock load(CompoundTag tag, Lot lot) {
+            var stock = new WorkshopStock(uuid(tag, "lot"), uuid(tag, "hunter"), integer(tag, "country", 0, 31),
+                    string(tag, "infrastructure", 256), string(tag, "facility", 256), uuid(tag, "deed_owner"),
+                    number(tag, "version", 0, Long.MAX_VALUE));
+            if (stock.infrastructure.isBlank() || stock.facility.isBlank() || !stock.matches(lot)
+                    || !stock.save().equals(tag)) throw new IllegalArgumentException("Invalid workshop stock");
+            return stock;
         }
     }
 
@@ -376,6 +437,11 @@ public final class CommerceState {
 
     public Lot lot(UUID id) { return lots.get(id); }
     public Order order(UUID id) { return orders.get(id); }
+    // The same UUID in a detached snapshot cannot advance the installed order.
+    boolean canWorkOrder(Order order, long cycle) {
+        return order != null && orders.get(order.id) == order && order.status == OrderStatus.WORKING
+                && cycle > order.lastWorkCycle && payments.size() < MAX_PAYMENTS - 2;
+    }
     public long insuranceReserve() { return insuranceReserve; }
     public int pendingActors() { return pendingHunters.size() - hunterCursor; }
     void changed() { changes = changes == Long.MAX_VALUE ? 1 : changes + 1; }
@@ -435,6 +501,14 @@ public final class CommerceState {
             tag.putLong("accessory_selected_at",lot.accessorySelectedAt);
             tag.putLong("last_action", lot.lastActionCycle);
             tag.putInt("stock_country", lot.stockCountry); tag.putBoolean("regional_bid", lot.regionalBid);
+            if (lot.workshopStock != null) {
+                if (!lot.workshopStock.matches(lot)) throw new IllegalStateException("Lost workshop stock custody");
+                tag.put("workshop_stock", lot.workshopStock.save());
+            }
+            if (lot.workshopShipment != null) {
+                if (!lot.workshopShipment.matches(lot)) throw new IllegalStateException("Lost shipment custody");
+                tag.put("workshop_shipment", lot.workshopShipment.save());
+            }
             if (lot.freight != null) {
                 var transit = lot.freight; CompoundTag freight = new CompoundTag();
                 freight.putInt("from", transit.leg().from()); freight.putInt("to", transit.leg().to());
@@ -610,6 +684,8 @@ public final class CommerceState {
                 throw new IllegalArgumentException("Invalid press shelf lot");
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (tag.contains("stock_country")) lot.stockCountry = integer(tag, "stock_country", -1, 31);
+            if (tag.contains("workshop_stock"))
+                lot.workshopStock = WorkshopStock.load(compound(tag, "workshop_stock"), lot);
             if (tag.contains("regional_bid")) lot.regionalBid = flag(tag, "regional_bid");
             if (tag.contains("freight")) {
                 var freight = compound(tag, "freight");
@@ -691,6 +767,8 @@ public final class CommerceState {
             if (lot.status != LotStatus.AUCTION && lot.bidder != null) throw new IllegalArgumentException("Closed auction retains escrow");
             if (lot.status == LotStatus.CLAIMED && (!lot.stack.isEmpty() || lot.equipped)) throw new IllegalArgumentException("Claimed lot retains item");
             if (lot.status != LotStatus.CLAIMED && lot.stack.isEmpty()) throw new IllegalArgumentException("Live lot lost its item");
+            if (tag.contains("workshop_shipment"))
+                lot.workshopShipment = WorkshopShipment.load(compound(tag, "workshop_shipment"), lot);
             uniquePut(state.lots, lot.id, lot);
         }
         var refiningOwners=new java.util.HashSet<Owner>();

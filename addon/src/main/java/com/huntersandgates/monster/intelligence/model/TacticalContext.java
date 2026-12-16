@@ -34,6 +34,12 @@ public record TacticalContext(long now, UUID targetId, boolean visibleTarget, bo
     }
     private static boolean fraction(double value){return Double.isFinite(value)&&value>=0&&value<=1;}
     public boolean can(Action action){return action==Action.CONTINUE_NATIVE||legalActions.contains(action);}
+    /** Preserve the perceived warning and legal responses when the opponent cannot be identified. */
+    TacticalContext withoutTarget() {
+        return new TacticalContext(now,null,false,false,legalActions,healthFraction,resourceFraction,0,
+                attackReach,allies,observedEnemies,objectiveThreatened,allyInDanger,communicationAvailable,
+                leaderLost,committedUntil,threat);
+    }
     public static Builder builder(long now){return new Builder(now);}
     public static final class Builder {
         private final long now;

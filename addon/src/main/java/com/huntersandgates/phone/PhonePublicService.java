@@ -2,6 +2,7 @@ package com.huntersandgates.phone;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.monster.MonsterSocietyServer;
+import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicService;
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 final class PhonePublicService {
     private PhonePublicService() {}
     static PhonePublic.Snapshot snapshot(ServerPlayer viewer, SocietyServicesState services) {
+        if (!SocietyServices.currentPhoneViewer(viewer, services)) return PhonePublic.unavailable();
         var server = viewer.getServer();
         var countries = CountryServer.data(server);
         var ranks = new ArrayList<PhonePublic.Rank>();
@@ -36,6 +38,7 @@ final class PhonePublicService {
             crises.add(new PhonePublic.CrisisSource(report.id(), report.name(), report.phase().name(), region,
                     report.reportedDay(), report.advisory()));
         }
+        if (!SocietyServices.currentPhoneViewer(viewer, services)) return PhonePublic.unavailable();
         return new PhonePublic.Snapshot(countries.healthy(), MonsterSocietyServer.existingData(server) != null,
                 ranks, PhonePublic.crises(crises));
     }

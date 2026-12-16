@@ -37,4 +37,18 @@ final class PhoneBankTest {
         assertEquals(1024L * PhoneBank.MAX_PAYMENT,v.pending());
         assertNull(PhoneBank.view(PhoneBank.quote(OWNER,0,List.of()), TOKEN, "").token());
     }
+
+    @Test void onlyTheOriginalConnectionCanConsumeTheCurrentQuoteOnce() {
+        var quote = PhoneBank.quote(OWNER, 50, List.of(payment(OWNER, 2, 20)));
+        var lease = new PhoneBank.Lease(OWNER, TOKEN, 100, quote);
+        var sessions = new java.util.WeakHashMap<Object,PhoneBank.Lease>();
+        var connection = new Object();
+        sessions.put(connection,lease);
+        assertNull(PhoneBankSessions.consume(sessions,new Object(),TOKEN));
+        assertNull(PhoneBankSessions.consume(sessions,connection,OTHER));
+        assertNull(PhoneBankSessions.consume(new java.util.WeakHashMap<>(),connection,TOKEN));
+        assertSame(lease,PhoneBankSessions.consume(sessions,connection,TOKEN));
+        assertNull(PhoneBankSessions.consume(sessions,connection,TOKEN));
+        assertFalse(lease.permits(OWNER,TOKEN,101,PhoneBank.quote(OWNER,50,List.of())));
+    }
 }

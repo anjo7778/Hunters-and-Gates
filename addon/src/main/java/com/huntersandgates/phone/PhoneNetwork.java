@@ -151,7 +151,7 @@ public final class PhoneNetwork {
                     PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
         Open withPreferences(PhonePreferences.View preferences){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v17"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v18"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -361,7 +361,7 @@ public final class PhoneNetwork {
         for(int i=0;i<n;i++)rows.add(new PhoneEstate.Row(b.readUtf(80),b.readUtf(PhoneEstate.MAX_TEXT),b.readUtf(PhoneEstate.MAX_TEXT),
                 b.readInt(),b.readInt(),b.readVarLong(),b.readVarLong(),b.readBoolean(),b.readBoolean(),b.readLong(),b.readBoolean(),b.readBoolean(),b.readVarLong()));
         UUID token=b.readBoolean()?b.readUUID():null;
-        return new PhoneEstate.View(available,total,rows,token,b.readUtf(PhoneEstate.MAX_MESSAGE));
+        return new PhoneEstate.View(available,total,rows,token,b.readUtf(PhoneEstate.MAX_MESSAGE),cycle(b));
     }
     private static void writeEstate(RegistryFriendlyByteBuf b,PhoneEstate.View view){
         b.writeBoolean(view.available());b.writeVarInt(view.total());b.writeVarInt(view.rows().size());
@@ -370,7 +370,7 @@ public final class PhoneNetwork {
             b.writeInt(r.x());b.writeInt(r.z());b.writeVarLong(r.purchase());b.writeVarLong(r.nightly());
             b.writeBoolean(r.owned());b.writeBoolean(r.rented());b.writeLong(r.until());b.writeBoolean(r.buy());b.writeBoolean(r.rent());b.writeVarLong(r.resale());
         }
-        b.writeBoolean(view.token()!=null);if(view.token()!=null)b.writeUUID(view.token());b.writeUtf(view.message(),PhoneEstate.MAX_MESSAGE);
+        b.writeBoolean(view.token()!=null);if(view.token()!=null)b.writeUUID(view.token());b.writeUtf(view.message(),PhoneEstate.MAX_MESSAGE);b.writeVarLong(view.cycle());
     }
     public record EstateRequest(UUID token,int index,PhoneEstate.Action action,int days) implements CustomPacketPayload{
         public EstateRequest(UUID token,int index,PhoneEstate.Action action){this(token,index,action,action==PhoneEstate.Action.RENT_WEEK?PhoneEstate.RENT_DAYS:0);}
@@ -386,7 +386,7 @@ public final class PhoneNetwork {
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record EstateReply(UUID token,PhoneEstate.View estate,PhoneBank.View bank) implements CustomPacketPayload{
-        public static final Type<EstateReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_estate_reply_v2"));
+        public static final Type<EstateReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_estate_reply_v3"));
         public static final StreamCodec<RegistryFriendlyByteBuf,EstateReply> CODEC=new StreamCodec<>(){
             public EstateReply decode(RegistryFriendlyByteBuf b){return new EstateReply(b.readUUID(),readEstate(b),readBank(b));}
             public void encode(RegistryFriendlyByteBuf b,EstateReply p){b.writeUUID(p.token());writeEstate(b,p.estate());writeBank(b,p.bank());}

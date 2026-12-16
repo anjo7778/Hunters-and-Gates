@@ -1,9 +1,20 @@
 package com.huntersandgates.immersion;
 
+import java.util.UUID;
+
 /** Pure conservation checks over actual native mining and storage counters. */
 public final class MiningWorkPolicy {
     public static final int MAX_BATCH=64;
     private MiningWorkPolicy(){}
+
+    /** Server observations for one quote only. This is neither an inventory nor a work receipt. */
+    public record PorterHandoff(UUID worker, UUID guild, UUID gate, long claim, long started,
+                                long cycle, int rank, int stock) {
+        public boolean permits(PorterHandoff current, int offered) {
+            return worker != null && guild != null && gate != null && cycle >= 0 && equals(current)
+                    && offered > 0 && offered <= Math.min(MAX_BATCH, stock);
+        }
+    }
     /** Provisional conservative daily shipment fare: retain 100 gold, spend at most 10%, capped at 500. */
     public static long freightBudget(long treasury){
         if(treasury<=100)return 0;

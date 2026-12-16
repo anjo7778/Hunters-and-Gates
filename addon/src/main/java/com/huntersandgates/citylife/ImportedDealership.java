@@ -24,7 +24,6 @@ import net.neoforged.fml.ModList;
 /** One staffed approach to an existing dealership. Personal new vehicle sales
  * only. The transport owner handles price, funds, registration and collection. */
 public final class ImportedDealership extends ImportedInstitution {
-    private static final long QUOTE_TICKS = 1200;
     public record Quote(UUID token, TransportService.Offer offer, String garage, String collectionAddress) {}
 
     // Property identity also changes on codec reload. Never store a player or level in the value.
@@ -69,11 +68,11 @@ public final class ImportedDealership extends ImportedInstitution {
         PENDING.remove(player);
         var quote = pending.quote();
         long now = player.serverLevel().getGameTime();
-        if (pending.issued() < 0 || now < pending.issued() || now-pending.issued() > QUOTE_TICKS
+        if (!WorkshopCounterPolicy.currentQuote(pending.issued(),now)
                 || !pending.visit().equals(current(player,clicked,quote.garage()))
                 || !TransportService.OFFERS.contains(quote.offer()))
             return denied("The counter, clerk, vehicle or collection site changed. Request a new offer.");
-        return TransportService.purchaseVehicle(player,facility(),quote.garage(),quote.offer().model());
+        return TransportService.purchaseVehicle(player,facility(),quote.garage(),quote.offer().model(),quote.token());
     }
 
     /** Owner-only directions for a stored personal purchase, independent of showroom hours.
@@ -93,7 +92,7 @@ public final class ImportedDealership extends ImportedInstitution {
         var vehicle = transport == null ? null : transport.vehicle(registration);
         if (vehicle == null || !registration.equals(vehicle.id()) || !quotedGarage.equals(vehicle.garage())
                 || vehicle.owner().kind() != TransportState.ActorKind.PLAYER || !player.getUUID().equals(vehicle.owner().id())
-                || vehicle.status() != TransportState.VehicleStatus.STORED || vehicle.trip() != null
+                || !vehicle.canRequestCollection()
                 || TransportService.OFFERS.stream().noneMatch(o -> o.model().equals(vehicle.model())))
             return Optional.empty();
 
@@ -111,8 +110,7 @@ public final class ImportedDealership extends ImportedInstitution {
 
     private static boolean availableStorage(ServerPlayer player, CityLifeState city, InfrastructurePlan.Facility storage) {
         return storage != null && (storage.kind() == FacilityKind.GARAGE || storage.kind() == FacilityKind.PARKING)
-                && matches(city.property(storage.id()),storage) && CityLifeService.canUseGarage(player,storage.id())
-                && city.repairs().stream().noneMatch(job -> !job.complete() && storage.id().equals(job.facility()));
+                && matches(city.property(storage.id()),storage) && CityLifeService.canUseGarage(player,storage.id());
     }
 
     boolean showroomOpen(ServerPlayer player, InfrastructurePlan plan, InfrastructurePlan.Facility dealer,
@@ -157,7 +155,7 @@ public final class ImportedDealership extends ImportedInstitution {
                 || office.locked() || office.renter() != null || !office.mayEnter(player.getUUID(),day)
                 || business == null || business.job() != CityLifeState.Job.CLERK
                 || business.country() != office.country() || !business.facility().equals(facility())
-                || city.repairs().stream().anyMatch(job -> !job.complete() && facility().equals(job.facility()))) return null;
+                || city.hasPendingRepair(facility())) return null;
 
         for (var employee : business.employees().stream().sorted().toList()) {
             if (!WorkshopCounterPolicy.onDuty(city,facility(),employee)

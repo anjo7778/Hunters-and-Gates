@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -174,7 +175,9 @@ public final class WorldChronicle {
     private final Map<UUID, Event> byId = new HashMap<>();
     private final List<Event> insertionOrder = new ArrayList<>();
     private final LinkedHashMap<UUID, Event> pending = new LinkedHashMap<>();
-    private final Map<UUID, EnumSet<Kind>> publicMilestones = new HashMap<>();
+    // Derived on insertion and restore. Catch-up reviews need the earliest public date,
+    // including when older observations arrive after newer ones.
+    private final Map<UUID, EnumMap<Kind, Long>> publicMilestones = new HashMap<>();
     private CaptureGap captureGap = CaptureGap.none();
     private long countryRevisionFloor = -1;
 
@@ -192,7 +195,7 @@ public final class WorldChronicle {
         if (ordered.size() != regions.size()) throw new IllegalArgumentException("Duplicate region");
         this.regions = List.copyOf(ordered);
         this.regionSet = Set.copyOf(ordered);
-        for (UUID region : ordered) publicMilestones.put(region, EnumSet.noneOf(Kind.class));
+        for (UUID region : ordered) publicMilestones.put(region, new EnumMap<>(Kind.class));
     }
 
     /** Call only after the shared owner-authorized new-world contract is frozen. */
@@ -248,10 +251,27 @@ public final class WorldChronicle {
     public static WorldChronicle restore(Snapshot saved) {
         var result = new WorldChronicle(saved.generationVersion(), saved.seed(), saved.startCycle(),
                 saved.initialEra(), saved.migrated(), saved.regions());
+        // Version 1 creates one ordered chain per region before any live events. The
+        // society seed can differ from the geography seed, so retain the saved IDs.
+        // A migrated world deliberately has no invented pre-world history.
+        int topics = saved.migrated() ? 0 : saved.initialEra().ordinal();
+        int remaining = topics * result.regions.size();
+        var previous = new HashMap<UUID, Event>();
         for (Event event : saved.events()) {
+            if (event.origin() == Origin.BACKSTORY) {
+                var prior = previous.put(event.region(), event);
+                int next = prior == null ? 0 : prior.kind().ordinal() + 1;
+                if (next >= topics || event.kind().ordinal() != next
+                        || !event.causes().equals(prior == null ? List.of() : List.of(prior.id())))
+                    throw new IllegalArgumentException("Invalid regional founding history");
+                remaining--;
+            } else if (remaining != 0) {
+                throw new IllegalArgumentException("Live history precedes completed founding");
+            }
             if (result.insert(event) != Result.ADDED)
                 throw new IllegalArgumentException("Invalid saved chronology");
         }
+        if (remaining != 0) throw new IllegalArgumentException("Incomplete regional founding history");
         for (Event event : saved.pending()) {
             if (result.enqueue(event) != Offer.QUEUED)
                 throw new IllegalArgumentException("Invalid pending chronology");
@@ -408,7 +428,7 @@ public final class WorldChronicle {
         insertionOrder.add(event);
         byId.put(event.id(), event);
         if (isPublicMilestone(event))
-            publicMilestones.get(event.region()).add(event.kind());
+            publicMilestones.get(event.region()).merge(event.kind(), event.cycle(), Math::min);
         return Result.ADDED;
     }
 
@@ -437,8 +457,18 @@ public final class WorldChronicle {
 
     /** Regional recognition only; thresholds provisional, no date-based promotion. */
     public Era recognizedEra(UUID region) {
-        EnumSet<Kind> milestones = publicMilestones.get(region);
-        if (milestones == null) throw new IllegalArgumentException("Unknown region");
+        return recognizedEra(region, Long.MAX_VALUE);
+    }
+
+    /** Regional maturity as of an existing Society cycle, excluding queued and future evidence. */
+    public Era recognizedEra(UUID region, long cycle) {
+        if (cycle < startCycle) throw new IllegalArgumentException("Cycle predates this chronology");
+        var dates = publicMilestones.get(region);
+        if (dates == null) throw new IllegalArgumentException("Unknown region");
+        var milestones = EnumSet.noneOf(Kind.class);
+        dates.forEach((kind, first) -> {
+            if (first <= cycle) milestones.add(kind);
+        });
         Era era = initialEra;
         if (era == Era.FIRST_AWAKENING && milestones.contains(Kind.AWAKENING) &&
                 either(milestones, Kind.GUILD_FORMED, Kind.GUILD_FUNCTIONAL_OBSERVED) &&

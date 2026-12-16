@@ -10,6 +10,7 @@ import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.PrivateAirService;
 import com.huntersandgates.transport.service.PrivateAircraftService;
 import com.huntersandgates.transport.service.VehicleOwnershipService;
+import com.huntersandgates.transport.service.UsedVehicleSelection;
 import com.huntersandgates.transport.service.VehicleRecoveryService;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
@@ -20,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 /** One authenticated boundary for the physical terminals; commands and menus call the same services. */
 public final class CityTerminalPortal {
     private static final Map<ServerPlayer,TravelChoice> TRAVEL_CHOICES=new WeakHashMap<>();
+    private static final Map<ServerPlayer,UsedVehicleSelection> USED_ROWS=new WeakHashMap<>();
     private static final Map<ServerPlayer,UUID> VEHICLE_OWNERS=new WeakHashMap<>();
     private static final Map<ServerPlayer,CityServiceDirectory.Category> DIRECTORY_CHOICES=new WeakHashMap<>();
     private enum TravelChoice {
@@ -147,9 +149,11 @@ public final class CityTerminalPortal {
     }
     private static List<Row> property(ServerPlayer player,InfrastructurePlan.Facility f,Property p){
         List<Row> rows=new ArrayList<>();List<Action> actions=new ArrayList<>();
-        if(p.listed())actions.add(new Action("Buy · "+p.price()+money(player, " Credits"),"buy_property","",""));
+        long day=CityLifeService.cycle(player.server);
+        boolean vacant=p.owner().kind()==OwnerKind.PUBLIC&&(p.renter()==null||p.rentalUntil()<=day);
+        if(vacant&&p.listed()&&p.price()>0)actions.add(new Action("Buy · "+p.price()+money(player, " Credits"),"buy_property","",""));
         if(p.mayManage(player.getUUID()))actions.add(new Action("Sell property","sell_property","",""));
-        if(p.owner().kind()==OwnerKind.PUBLIC&&p.nightlyRent()>0&&p.renter()==null)actions.add(new Action("Rent one day · "+p.nightlyRent(),"rent_property","","1"));
+        if(vacant&&p.nightlyRent()>0&&day<Long.MAX_VALUE)actions.add(new Action("Rent one day · "+p.nightlyRent(),"rent_property","","1"));
         rows.add(new Row(f.kind().label(),List.of(p.address(),"Price "+p.price()+money(player, " Credits · daily rent ")+p.nightlyRent(),"Owner "+p.owner().kind().name().toLowerCase(Locale.ROOT)+" · "+(p.locked()?"controlled access":"public entrance")),actions));
         if(p.mayManage(player.getUUID()))for(var other:player.server.getPlayerList().getPlayers())if(!other.getUUID().equals(player.getUUID())){
             boolean allowed=p.guests().contains(other.getUUID());rows.add(new Row(other.getGameProfile().getName(),List.of(allowed?"Guest access enabled":"Guest access disabled"),List.of(new Action(allowed?"Revoke access":"Grant access","grant_guest",other.getUUID().toString(),Boolean.toString(!allowed)))));
@@ -218,20 +222,26 @@ public final class CityTerminalPortal {
         return rows.isEmpty()?List.of(row("Departures",List.of("No passenger destinations are registered yet."))):rows;
     }
     private static UUID vehicleOwner(ServerPlayer player){
-        UUID guild=VEHICLE_OWNERS.get(player);if(guild!=null&&!VehicleOwnershipService.managedGuilds(player).contains(guild)){VEHICLE_OWNERS.remove(player);guild=null;}return guild;
+        UUID guild=VEHICLE_OWNERS.get(player);if(guild!=null&&!VehicleOwnershipService.managedGuilds(player).contains(guild)){USED_ROWS.remove(player);VEHICLE_OWNERS.remove(player);guild=null;}return guild;
     }
     private static String selectVehicleOwner(ServerPlayer player,String target){
-        if(target.isEmpty()){VEHICLE_OWNERS.remove(player);return money(player, "Vehicle purchases now use your own Credits account.");}
+        if(target.isEmpty()){USED_ROWS.remove(player);VEHICLE_OWNERS.remove(player);return money(player, "Vehicle purchases now use your own Credits account.");}
         UUID guild=UUID.fromString(target);if(!VehicleOwnershipService.managedGuilds(player).contains(guild))return "Only a native guild owner may select its treasury.";
-        VEHICLE_OWNERS.put(player,guild);return "Vehicle purchases now use the selected native guild treasury and register to that guild.";
+        USED_ROWS.remove(player);VEHICLE_OWNERS.put(player,guild);return "Vehicle purchases now use the selected native guild treasury and register to that guild.";
     }
     private static String buyVehicle(ServerPlayer player,InfrastructurePlan.Facility f,Request r){
         UUID guild=vehicleOwner(player);return guild==null?TransportService.purchaseVehicle(player,f.id(),r.value(),r.target()).message()
                 :VehicleOwnershipService.buyGuild(player,f.id(),r.value(),r.target(),guild).message();
     }
     private static String buyUsedVehicle(ServerPlayer player,InfrastructurePlan.Facility f,Request r){
-        UUID guild=vehicleOwner(player);return guild==null?VehicleOwnershipService.buyUsed(player,f.id(),UUID.fromString(r.target()),Long.parseLong(r.value())).message()
-                :VehicleOwnershipService.buyUsedGuild(player,f.id(),UUID.fromString(r.target()),Long.parseLong(r.value()),guild).message();
+        UUID guild=vehicleOwner(player);
+        var choices=USED_ROWS.get(player);
+        Vehicle selected=choices==null?null:choices.take(player.getUUID(),guild,f.id(),r.target(),r.value(),
+                garage->InfrastructureServer.facility(player.serverLevel(),garage).map(site->site.address()).orElse(null));
+        if(selected==null)return "This selection expired. Review the current used vehicles before buying.";
+        long price=Long.parseLong(r.value());
+        return guild==null?VehicleOwnershipService.buyUsed(player,f.id(),selected,price).message()
+                :VehicleOwnershipService.buyUsedGuild(player,f.id(),selected,price,guild).message();
     }
     private static String buyAircraft(ServerPlayer player,InfrastructurePlan.Facility f,Request r){
         if(!net.neoforged.fml.ModList.get().isLoaded("simpleplanes"))return "The native private aircraft service is unavailable.";
@@ -274,7 +284,9 @@ public final class CityTerminalPortal {
             for(var offer:TransportService.OFFERS)rows.add(new Row(offer.name(),List.of(offer.price()+money(player, " Credits · ")+offer.seats()+" seat(s)",storage.map(v->"Collection: "+v.address()).orElse("The local garage is still under construction")),storage.map(v->List.of(new Action("Buy vehicle","vehicle_buy",offer.model(),v.id()))).orElse(List.of())));
             for(var used:VehicleOwnershipService.used(player,f.id())){
                 var parking=plan.facility(used.garage()).orElseThrow();
-                rows.add(new Row("Used · "+used.model(),List.of(used.price()+money(player, " Credits · condition ")+used.condition()+"% · "+used.odometer()+" m","Collection: "+parking.address(),"Includes this vehicle's existing installed parts"),List.of(new Action("Buy used · "+used.price(),"vehicle_used_buy",used.registration().toString(),Long.toString(used.price())))));
+                String choice=USED_ROWS.computeIfAbsent(player,ignored->new UsedVehicleSelection())
+                        .show(player.getUUID(),selected,f.id(),parking.address(),used.original(),used.price());
+                rows.add(new Row("Used · "+used.model(),List.of(used.price()+money(player, " Credits · condition ")+used.condition()+"% · "+used.odometer()+" m","Collection: "+parking.address(),"Includes this vehicle's existing installed parts"),List.of(new Action("Buy used · "+used.price(),"vehicle_used_buy",choice,Long.toString(used.price())))));
             }
             if(state!=null)for(var vehicle:state.vehicles()){
                 long price=VehicleOwnershipService.buybackQuote(player,f.id(),vehicle.id());if(price<1)continue;

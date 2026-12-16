@@ -288,7 +288,9 @@ public final class NativeTacticalReadiness {
     }
 
     private static Member member(HunterSocietySavedData data,SocietyHunterProfile profile) {
-        return currentMember(profile,profile.isAvailable() && !NativeRaidDebriefs.resting(data,profile));
+        // A stale ACTIVE profile cannot outlast a recorded death when the debrief rest window ends.
+        return currentMember(profile,profile.isAvailable() && !HunterMortality.recorded(data,profile.hunterId)
+                && !NativeRaidDebriefs.resting(data,profile));
     }
 
     static Member currentMember(SocietyHunterProfile profile,boolean available) {

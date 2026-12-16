@@ -47,7 +47,7 @@ final class PhoneSafetyService {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!ModernWorldServer.enabled(level)||plan==null)return null;
         var services=SocietyServices.state(player.server);
-        return services!=null&&plan.fingerprint().equals(services.cityLife().infrastructureFingerprint())?services:null;
+        return SocietyServices.currentPhoneViewer(player,services)&&plan.fingerprint().equals(services.cityLife().infrastructureFingerprint())?services:null;
     }
     static PhoneSafety.View open(ServerPlayer player){
         CountryServer.requireThread(player.server);invalidate(player);
@@ -249,8 +249,10 @@ final class PhoneSafetyService {
                         +". Arrival is not guaranteed. Reopen to refresh.":"Witnessed danger reported. Awaiting the native response manager; no guaranteed arrival.",
                 PhoneSafety.Action.CANCEL_HUNTER);
         if(!allowNew)return null;
-        var q=HunterRescueRequests.quote(player);
-        return q==null?null:evidence(q.incident().toString(),q.threat().toString(),PhoneSafety.Kind.HUNTER_SOS,
+        return hunterOffer(HunterRescueRequests.quote(player));
+    }
+    private static PhoneSafety.Evidence hunterOffer(HunterRescueRequests.Quote q){
+        return q==null?null:evidence(q.incident().toString(),q.threat()+":"+q.episode(),PhoneSafety.Kind.HUNTER_SOS,
                 "Request Hunter assistance","Report the actual escaped monster targeting you to the native response. Available lawful teams only; no guaranteed rescue.",
                 PhoneSafety.Action.REQUEST_HUNTER);
     }
@@ -386,7 +388,7 @@ final class PhoneSafetyService {
             message="Safety observation or authorization changed. Reopen the phone.";
         else if(request.action()==PhoneSafety.Action.REQUEST_HUNTER){
             var quote=HunterRescueRequests.quote(player);
-            message=quote!=null&&expected.equals(hunterEvidence(player,true))&&HunterRescueRequests.request(player,quote)
+            message=quote!=null&&expected.equals(hunterOffer(quote))&&HunterRescueRequests.request(player,quote)
                     ?"Witnessed danger reported to the native response. Reopen for actual assignment status."
                     :"The reported threat is no longer eligible; no dispatch was fabricated.";
         }else if(request.action()==PhoneSafety.Action.CANCEL_HUNTER){

@@ -85,8 +85,8 @@ public final class NativeRaidDebriefs {
             if(member==null||member.id==null||!seen.add(member.id))continue;
             var profile=data.getHunterProfile(member.id);var record=services.raidDebriefs().last(member.id);
             var registration=services.civic().registration(member.id);
-            if(profile==null||record==null||!guild.id.equals(profile.slrGuildId)||!guild.id.equals(record.guild())
-                    ||registration!=null&&registration.concealed())continue;
+            if(profile==null||record==null||!record.reportableTo(guild.id,profile.hunterId,profile.slrGuildId,
+                    data.getSimulationCycle(),profile.raids)||registration!=null&&registration.concealed())continue;
             result.add(new View(member.id,profile.name,record.cycle(),record.threat(),record.outcome(),record.condition(),
                     record.restUntil(),resting(data,profile)));
         }

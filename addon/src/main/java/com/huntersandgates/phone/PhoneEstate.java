@@ -30,13 +30,19 @@ public final class PhoneEstate {
             return switch(action){case BUY->purchase;case RENT_WEEK,RENT_CUSTOM->nightly*days;case SELL->resale;};
         }
     }
-    public record View(boolean available,int total,List<Row> rows,UUID token,String message) {
+    public record View(boolean available,int total,List<Row> rows,UUID token,String message,long cycle) {
         public View {
             rows=List.copyOf(rows);text(message,MAX_MESSAGE);
-            if(total<0||total>MAX_TOTAL||rows.size()>MAX_ROWS||rows.size()>total
+            if(cycle<0||(!available&&cycle!=0)||rows.stream().anyMatch(r->r.rented()&&r.until()<=cycle)
+                    ||total<0||total>MAX_TOTAL||rows.size()>MAX_ROWS||rows.size()>total
                     ||!available&&(total!=0||token!=null)
                     ||token!=null&&rows.stream().noneMatch(r->r.buy()||r.rent()||r.resale()>0))
                 throw new IllegalArgumentException("Invalid property view");
+        }
+        /** Days at the server snapshot, never a client-side lease or a clock source. */
+        public long daysLeft(int index){
+            Row row=rows.get(index);
+            return row.rented()?row.until()-cycle:0;
         }
     }
     record Offer(String id,long version,Row row) {
@@ -51,6 +57,6 @@ public final class PhoneEstate {
     }
     static boolean validDuration(Action action,int days){return switch(action){case BUY,SELL->days==0;case RENT_WEEK->days==RENT_DAYS;case RENT_CUSTOM->days>=1&&days<=MAX_RENT_DAYS;};}
     private PhoneEstate(){}
-    public static View unavailable(String message){return new View(false,0,List.of(),null,PhoneInbox.clean(message,MAX_MESSAGE));}
+    public static View unavailable(String message){return new View(false,0,List.of(),null,PhoneInbox.clean(message,MAX_MESSAGE),0);}
     private static void text(String s,int max){if(s==null||s.isBlank()||s.length()>max)throw new IllegalArgumentException("Invalid property text");}
 }

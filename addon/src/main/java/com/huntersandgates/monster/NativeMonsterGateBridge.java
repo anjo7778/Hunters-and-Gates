@@ -1,5 +1,6 @@
 package com.huntersandgates.monster;
 
+import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.history.NativeStoryRuntime;
 import com.huntersandgates.power.PowerCombat;
@@ -44,7 +45,7 @@ public final class NativeMonsterGateBridge {
     public static final int COALITION_LIMIT = 24;
     private static final int WATCH_LIMIT = 4096;
     private static final int WORK_PER_TICK = 8;
-    private record Context(MinecraftServer server, NativeMonsterIncident incident) {}
+    private record Context(MinecraftServer server, NativeMonsterIncident incident, java.util.Set<UUID> rescueRequests) {}
     private static final ThreadLocal<Deque<Context>> CONTEXT = ThreadLocal.withInitial(ArrayDeque::new);
     private static final Map<MinecraftServer, LinkedHashMap<UUID, Mob>> WATCHED = new WeakHashMap<>();
     private record PendingDeath(LivingDeathEvent event, NativeStoryRuntime.PendingDeath story,
@@ -305,6 +306,7 @@ public final class NativeMonsterGateBridge {
                 if(examined++>=256)break;
                 var profile=member==null?null:data.getHunterProfile(member.id);
                 if(profile!=null&&guild.id.equals(profile.slrGuildId)&&profile.isAvailable()
+                        && SocietyServicesCarrier.travelAllowsNewResponse((SocietyServicesCarrier)(Object)data, profile.hunterId)
                         &&profile.status!=HunterLifeStatus.DEAD&&profile.status!=HunterLifeStatus.RETIRED
                         &&!response.roster().contains(profile.hunterId)&&!candidates.contains(profile))candidates.add(profile);
             }
@@ -346,7 +348,7 @@ public final class NativeMonsterGateBridge {
     public static void beginResponse(MinecraftServer server, NativeMonsterIncident incident) {
         NativeWithdrawalService.restoreHistory(server,HunterSocietySavedData.get(server.overworld()),incident);
         observeDispatch(server,incident);
-        CONTEXT.get().push(new Context(server, incident));
+        CONTEXT.get().push(new Context(server, incident, HunterRescueRequests.observing(server,incident.hg$monsterId())));
     }
     public static void endResponse() {
         var contexts = CONTEXT.get(); if (!contexts.isEmpty()) contexts.pop();
@@ -399,7 +401,9 @@ public final class NativeMonsterGateBridge {
         observeDispatch(server,incident);
         MonsterSocietyServer.nativeResponse(server, incident.hg$monsterId(),
                 List.copyOf(incident.hg$monsterHistoricalResponders()), resolved && incident.hg$monsterResolved());
-        HunterRescueRequests.nativeObserved(server,incident);
+        var context=CONTEXT.get().peek();
+        if(!resolved && context!=null && context.server()==server && context.incident()==incident)
+            HunterRescueRequests.nativeObserved(server,incident,context.rescueRequests());
         if (resolved && incident.hg$monsterResolved()) {
             var retry = REINFORCEMENT.get(server); if (retry != null) retry.remove(incident.hg$monsterId());
         }
@@ -461,6 +465,7 @@ public final class NativeMonsterGateBridge {
                 var profile = member == null ? null : data.getHunterProfile(member.id);
                 if (profile != null && profile.slrGuildId != null && profile.slrGuildId.equals(guild.id)
                         && profile.isAvailable() && !incident.hg$monsterResponders().contains(profile.hunterId)
+                        && SocietyServicesCarrier.travelAllowsNewResponse((SocietyServicesCarrier)(Object)data, profile.hunterId)
                         && (selected==null||selected.equals(profile.hunterId))
                         && !candidates.contains(profile)) candidates.add(profile);
             }

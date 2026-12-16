@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.citylife.ReviewedDistrictStartup;
 import com.huntersandgates.integration.IntegrationPerformance;
 import com.huntersandgates.integration.IntegrationTickMetrics.Domain;
 import net.neoforged.bus.api.EventPriority;
@@ -18,7 +19,10 @@ public final class SocietyBridgeEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void started(ServerStartedEvent event) {
-        if (ModList.get().isLoaded("hunter_society")) NativeSocietyGrowthBridge.start(event.getServer());
+        if (ModList.get().isLoaded("hunter_society")) {
+            NativeSocietyGrowthBridge.start(event.getServer());
+            ReviewedDistrictStartup.start(event.getServer());
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -27,11 +31,13 @@ public final class SocietyBridgeEvents {
             IntegrationPerformance.measure(event.getServer(), Domain.SOCIETY_GROWTH,
                     () -> NativeSocietyGrowthBridge.tick(event.getServer()));
             SocietyServices.tick(event.getServer());
+            ReviewedDistrictStartup.tick(event.getServer());
         }
     }
 
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
+        ReviewedDistrictStartup.stop(event.getServer());
         if (ModList.get().isLoaded("hunter_society")) {
             NativeSocietyGrowthBridge.reset();
             SocietyServices.stopPublication(event.getServer());

@@ -174,6 +174,107 @@ class PremisesProofTest {
         copy.verify(original.digest());
     }
 
+    private static final String CAFE_ID = "hg:fixture/central/cup/u-a";
+    private static final Site HOTEL = site(FacilityKind.HOTEL);
+    private static final ImportedRoom ROOM = unit("1",70,0).room();
+    private static final Position CAFE_DOOR = new Position(-1,70,-1);
+    private static final Site CAFE = new Site("cup","a",FacilityKind.RESTAURANT,"Cup",CAFE_DOOR,
+            List.of(WALK,CAFE_DOOR,new Position(-1,70,-2)));
+    private static final Counter DESK = new Counter(new Position(-1,70,-3),"stone","desk","air");
+
+    private static PremisesProof joint(ImportedPremises index) {
+        return new PremisesProof(index,columns(HOTEL,CAFE),Map.of(HOTEL,ROOM),Map.of(CAFE,DESK));
+    }
+
+    @Test void installationRequiresFrozenSiteReviewsAndSeparateDistrictApproval() throws Exception {
+        var hotel = new PremisesProof(district(HOTEL),columns(HOTEL),Map.of(HOTEL,ROOM),Map.of());
+        var cafe = new PremisesProof(district(CAFE),columns(CAFE),Map.of(),Map.of(CAFE,DESK));
+        var reviews = new java.util.HashMap<>(Map.of(ID,hotel.digest(),CAFE_ID,cafe.digest()));
+        var index = district(CAFE,HOTEL);
+        var receipt = HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                .digest(index.encode().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        var proof = joint(index);
+        var pin = new InstalledCounters.Pin(receipt,proof.digest(),reviews);
+        reviews.clear();
+        pin.verify(proof);
+        assertThrows(UnsupportedOperationException.class, () -> pin.siteDigests().clear());
+        assertThrows(IllegalArgumentException.class, () -> new InstalledCounters.Pin(receipt,proof.digest(),reviews));
+        assertThrows(IllegalArgumentException.class, () ->
+                new InstalledCounters.Pin(receipt,hotel.digest(),pin.siteDigests()).verify(proof));
+        assertThrows(IllegalArgumentException.class, () ->
+                new InstalledCounters.Pin(receipt,proof.digest(),Map.of(ID,hotel.digest())).verify(proof));
+        assertThrows(IllegalArgumentException.class, () ->
+                new InstalledCounters.Pin(receipt,proof.digest(),Map.of(ID,cafe.digest(),CAFE_ID,hotel.digest())).verify(proof));
+        assertThrows(IllegalArgumentException.class, () ->
+                new InstalledCounters.Pin(receipt,proof.digest(),Map.of(ID,hotel.digest(),CAFE_ID,cafe.digest(),
+                        "unreviewed",hotel.digest())).verify(proof));
+        pin.verify(proof);
+    }
+
+    @Test void independentlyReviewedHotelAndCafeShareOneDistrictAndSaveAfterReload() throws Exception {
+        var hotel = new PremisesProof(district(HOTEL),columns(HOTEL),Map.of(HOTEL,ROOM),Map.of());
+        var cafe = new PremisesProof(district(CAFE),columns(CAFE),Map.of(),Map.of(CAFE,DESK));
+        assertThrows(IllegalArgumentException.class,() -> hotel.requireSeparate(cafe));
+        var reviews = Map.of(ID,hotel.digest(),CAFE_ID,cafe.digest());
+        var index = district(CAFE,HOTEL);
+        var proof = joint(index);
+        proof.verifySites(reviews);
+        var json = index.encode();
+        var receipt = HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                .digest(json.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        var survey = new Survey() {
+            public boolean accepts(ImportedPremises candidate) { return index.sameIndex(candidate); }
+            public Step step(Position p) { return CAFE_DOOR.equals(p) ? Step.DOOR : OPEN.step(p); }
+            public ImportedRoom room(Site site) { return HOTEL.equals(site) ? ROOM : null; }
+            public boolean usable(Site site) { return room(site) != null || proof.matchesCounter(site,DESK); }
+        };
+        var city = state();
+        assertTrue(index.commission(city,CAFE_ID,survey));
+        assertTrue(index.commission(city,ID,survey));
+        city.property(ID).renter = ACTOR;
+        city.property(ID).rentalUntil = 12;
+        var save = CityLifeCodec.encode(city);
+        var restored = ImportedPremises.reopen(json,receipt);
+        var rechecked = joint(restored);
+        rechecked.verifySites(reviews);
+        rechecked.verify(proof.digest());
+        assertTrue(rechecked.identifies(restored,CAFE,DESK.position()));
+        var loaded = CityLifeCodec.decode(save);
+        for (var id : List.of(ID,CAFE_ID)) assertTrue(restored.commission(loaded,id,survey));
+        assertTrue(restored.atService(loaded,CAFE_ID,survey,CAFE.destination(),ACTOR,11));
+        assertTrue(restored.atService(loaded,ID,survey,END,ACTOR,11));
+        assertFalse(restored.atService(loaded,ID,survey,END,ACTOR,12));
+        assertEquals(save,CityLifeCodec.encode(loaded));
+        var foreign = new CityLifeState();
+        assertTrue(foreign.bind("b".repeat(64)));
+        var before = CityLifeCodec.encode(foreign);
+        for (var id : List.of(ID,CAFE_ID)) assertFalse(restored.commission(foreign,id,survey));
+        assertEquals(before,CityLifeCodec.encode(foreign));
+    }
+
+    @Test void sameStableIdsCannotHideIncompleteOrIncompatibleSiteReviews() {
+        var hotel = new PremisesProof(district(HOTEL),columns(HOTEL),Map.of(HOTEL,ROOM),Map.of()).digest();
+        var desks = Map.of(CAFE,DESK);
+        var cafe = new PremisesProof(district(CAFE),columns(CAFE),Map.of(),desks).digest();
+        var candidate = joint(district(CAFE,HOTEL));
+        assertThrows(IllegalArgumentException.class,() -> candidate.verifySites(Map.of(ID,hotel)));
+        assertThrows(IllegalArgumentException.class,() -> candidate.verifySites(Map.of(ID,hotel,CAFE_ID,cafe,"extra",cafe)));
+        assertThrows(IllegalArgumentException.class,() -> candidate.verifySites(Map.of(ID,cafe,CAFE_ID,hotel)));
+        var changed = columns(CAFE);
+        changed.put(WALK,new Column("dirt","air",true,false));
+        var foreign = new ImportedPremises("b".repeat(64),"hg:fixture","central",0,0,List.of(CAFE));
+        var moved = new ImportedPremises(WORLD,"hg:fixture","central",0,1,List.of(CAFE));
+        for (var other : List.of(new PremisesProof(foreign,columns(CAFE),Map.of(),desks),
+                new PremisesProof(moved,columns(CAFE),Map.of(),desks),
+                new PremisesProof(district(CAFE),changed,Map.of(),desks),
+                new PremisesProof(district(CAFE),columns(CAFE),Map.of(),
+                        Map.of(CAFE,new Counter(new Position(0,70,-2),"stone","desk","air"))),
+                new PremisesProof(district(CAFE),columns(CAFE),Map.of(),
+                        Map.of(CAFE,new Counter(DESK.position(),"stone","lectern","air"))))) {
+            assertThrows(IllegalArgumentException.class,() -> candidate.verifySites(Map.of(ID,hotel,CAFE_ID,other.digest())));
+        }
+    }
+
     @Test void publicPathsCanCoincideButConflictingSurfacesCannot() {
         var home=unit("1",70,0);
         var entrance=new Position(-1,70,-1);

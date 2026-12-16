@@ -33,6 +33,11 @@ public final class PhoneTravel {
         }
     }
     public record View(boolean available,List<Row> rows,UUID token,String message){
+        /** A local shortcut to an existing server offer. Selecting it sends no request. */
+        public int directionsIndex(){
+            if(token!=null)for(int i=0;i<rows.size();i++)if(rows.get(i).action()==Action.NAVIGATE)return i;
+            return -1;
+        }
         public View{
             rows=List.copyOf(rows);text(message,MAX_DETAIL);
             if(rows.size()>MAX_ROWS||!available&&(!rows.isEmpty()||token!=null)

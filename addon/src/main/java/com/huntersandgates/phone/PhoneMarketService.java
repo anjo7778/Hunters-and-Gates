@@ -43,10 +43,16 @@ public final class PhoneMarketService {
                 .sorted(Comparator.<CommerceState.Lot>comparingInt(l -> l.owner.equals(owner) ? 0 : owner.equals(l.bidder) ? 1 : 2)
                         .thenComparingLong(l -> l.endsCycle).thenComparing(l -> l.id)).toList();
         var offers = new ArrayList<Offer>();
-        var sale=projectSale(viewer,PhoneMarket.Action.OPEN_AUCTION);
-        var fixed=projectSale(viewer,PhoneMarket.Action.OPEN_FIXED_PRICE);
-        if(sale!=null)offers.add(sale);
-        if(fixed!=null)offers.add(fixed);
+        boolean desk = authorize && (SmartphoneItem.ownedBy(viewer.getMainHandItem(), viewer)
+                || SmartphoneItem.ownedBy(viewer.getOffhandItem(), viewer))
+                && com.huntersandgates.citylife.ReviewedDistrictStartup.atStaffedShop(viewer);
+        for (var action : PhoneMarket.listingOrder(desk)) {
+            var listing = projectSale(viewer, action);
+            if (listing != null) offers.add(listing);
+        }
+        int listings = offers.size();
+        if (desk) message = PhoneMarket.counterHelp(offers.stream()
+                .anyMatch(o -> o.row().action() == PhoneMarket.Action.OPEN_FIXED_PRICE));
         var shops=PhoneShopService.offers(viewer);
         for(var quote:shops)offers.add(projectShop(quote));
         for (var lot : lots) {
@@ -59,7 +65,7 @@ public final class PhoneMarketService {
             token = UUID.randomUUID();
             LEASES.put(viewer, new Lease(token, viewer.getUUID(), viewer.server.overworld().getGameTime(), List.copyOf(offers)));
         }
-        return new PhoneMarket.View(true, lots.size()+(sale==null?0:1)+(fixed==null?0:1)+shops.size(), offers.stream().map(Offer::row).toList(), token,
+        return new PhoneMarket.View(true, lots.size()+listings+shops.size(), offers.stream().map(Offer::row).toList(), token,
                 PhoneInbox.clean(message, PhoneMarket.MAX_MESSAGE));
     }
 

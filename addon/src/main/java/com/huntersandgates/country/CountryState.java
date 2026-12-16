@@ -255,7 +255,8 @@ public final class CountryState {
     }
     /** Advance only to Hunter Society's committed day; each character is handled once per day. */
     public int advance(long observedCycle, int budget, long deadlineNanos) {
-        if (observedCycle < 0 || budget < 1) return 0;
+        // Do not complete a pending regional day against an older authoritative clock.
+        if (observedCycle < 0 || observedCycle < workCycle || budget < 1) return 0;
         if (completedCycle < 0 && workCycle < 0) { completedCycle = observedCycle; changes++; return 0; }
         if (workCycle < 0) {
             if (observedCycle <= completedCycle || completedCycle == Long.MAX_VALUE) return 0;

@@ -41,6 +41,30 @@ public final class ImportedGuild extends ImportedInstitution {
                 && survey.step(target) == Step.DOOR;
     }
 
+    /** Full approach and assignment must already have passed. Require somewhere
+     * to stand beyond the public door before the first restricted step. Publish
+     * only the sidewalk through the exterior door, even for a member. */
+    java.util.Optional<java.util.List<Position>> publicEntrance() {
+        return publicEntrance(site,threshold,survey);
+    }
+
+    static java.util.Optional<java.util.List<Position>> publicEntrance(
+            ImportedPremises.Site site, int threshold, Survey survey) {
+        var route = site.route();
+        int door = route.indexOf(site.entrance());
+        if (site.kind() != FacilityKind.GUILD_HQ || threshold <= door+1 || threshold > route.size()
+                || survey.step(site.entrance()) != Step.DOOR
+                || threshold < route.size() && survey.step(route.get(threshold)) != Step.DOOR)
+            return java.util.Optional.empty();
+        for (int i=door+1; i<threshold; i++) {
+            var step = survey.step(route.get(i));
+            if (step == Step.FLOOR || step == Step.LOWER_FLOOR)
+                return java.util.Optional.of(site.entranceRoute());
+            if (step == null || step == Step.DOOR || step == Step.BLOCKED) break;
+        }
+        return java.util.Optional.empty();
+    }
+
     public enum Passage { DENY, EXIT_ONLY, RECEPTION, MEMBERS }
 
     /** Geometry only. Use CityInstitutionService.guildPassage for permission. Check

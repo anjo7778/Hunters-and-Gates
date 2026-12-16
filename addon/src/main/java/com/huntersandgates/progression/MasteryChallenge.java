@@ -21,15 +21,13 @@ public record MasteryChallenge(String id,PowerMastery unlocks,Set<MasteryEvidenc
         abilities.forEach(MasteryEvidence::requireId);kinds=Set.copyOf(kinds);abilities=Set.copyOf(abilities);tactics=Set.copyOf(tactics);
     }
     boolean accepts(MasteryEvidence event){
-        // A simulated opponent can itself be hostile. Natural Judgment
-        // milestones reject that evidence even at the lower portfolio boundary.
-        if(event.training() && !allowsTraining && switch(id){
-            case "judgment_contact","judgment_practice","judgment_rotation","judgment_pressure","judgment_synergy" -> true;
-            default -> false;
-        })return false;
         return !event.temporary()&&event.tactics().containsAll(tactics)&&kinds.contains(event.kind())&&(abilities.isEmpty()||abilities.contains(event.abilityId()))
-                &&event.magnitude()>=minimumMagnitude&&(event.hostile()||event.training()&&allowsTraining()
-                    ||Set.of(MasteryEvidence.Kind.HEAL,MasteryEvidence.Kind.CLEANSE,MasteryEvidence.Kind.REPAIR,
-                        MasteryEvidence.Kind.ALLY_PROTECTION,MasteryEvidence.Kind.GUARD,MasteryEvidence.Kind.INTERCEPT).contains(event.kind()));
+                &&event.magnitude()>=minimumMagnitude&&eligibleSource(event);
+    }
+    private boolean eligibleSource(MasteryEvidence event){
+        // Facility evidence always requires opt-in, including support drills.
+        if(event.training())return allowsTraining();
+        return event.hostile()||Set.of(MasteryEvidence.Kind.HEAL,MasteryEvidence.Kind.CLEANSE,MasteryEvidence.Kind.REPAIR,
+                MasteryEvidence.Kind.ALLY_PROTECTION,MasteryEvidence.Kind.GUARD,MasteryEvidence.Kind.INTERCEPT).contains(event.kind());
     }
 }

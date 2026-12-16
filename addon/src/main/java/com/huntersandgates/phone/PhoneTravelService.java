@@ -5,6 +5,8 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.city.ui.CityNavigationService;
+import com.huntersandgates.city.ui.ImportedDeskRouting;
+import com.huntersandgates.city.ui.ImportedDeskRouting.RoadOffice;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
@@ -28,19 +30,23 @@ import net.neoforged.fml.ModList;
 /** Native tickets remain authoritative, including real proximity, funding, capacity and boarding rules. */
 final class PhoneTravelService {
     private record Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,
-                         PhoneVehicleService.Offer vehicle,List<TransportState.Route> itinerary,PrivateAirService.Offer charter,PhoneAirService.Offer air){
+                         PhoneVehicleService.Offer vehicle,List<TransportState.Route> itinerary,PrivateAirService.Offer charter,PhoneAirService.Offer air,
+                         RoadOffice departure,RoadOffice arrival){
+        Offer(PhoneTravel.Row row,RoadOffice departure,RoadOffice arrival){
+            this(row,departure.id(),arrival.id(),null,null,null,List.of(),null,null,departure,arrival);
+        }
         Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip){
-            this(row,origin,destination,route,trip,null,List.of(),null,null);
+            this(row,origin,destination,route,trip,null,List.of(),null,null,null,null);
         }
         Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,PhoneVehicleService.Offer vehicle){
-            this(row,origin,destination,route,trip,vehicle,List.of(),null,null);
+            this(row,origin,destination,route,trip,vehicle,List.of(),null,null,null,null);
         }
         Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,
               PhoneVehicleService.Offer vehicle,List<TransportState.Route> itinerary,PrivateAirService.Offer charter){
-            this(row,origin,destination,route,trip,vehicle,itinerary,charter,null);
+            this(row,origin,destination,route,trip,vehicle,itinerary,charter,null,null,null);
         }
         Offer(PhoneAirService.Offer air){
-            this(air.row(),"","",null,null,null,List.of(),null,air);
+            this(air.row(),"","",null,null,null,List.of(),null,air,null,null);
         }
     }
     private record Lease(UUID actor,UUID token,long tick,List<Offer> offers){}
@@ -65,6 +71,11 @@ final class PhoneTravelService {
         if(f==null||!InfrastructureServer.isReady(viewer.server.overworld(),f.id()))return false;
         var p=services.cityLife().property(f.id());
         return p!=null&&p.owner().kind()==CityLifeState.OwnerKind.PUBLIC;
+    }
+    private record Stop(InfrastructurePlan.Facility facility, RoadOffice binding) {}
+    private static Stop stop(ServerPlayer viewer,InfrastructurePlan plan,InfrastructurePlan.Facility f) {
+        var access=ImportedDeskRouting.roadOffice(viewer,plan,f);
+        return access==null ? null : new Stop(f,access);
     }
     private static boolean near(ServerPlayer viewer,InfrastructurePlan.Facility f){
         return viewer.level().dimension().equals(Level.OVERWORLD)
@@ -216,15 +227,24 @@ final class PhoneTravelService {
                     .map(r->journey(viewer,plan,List.of(r))).filter(java.util.Objects::nonNull)
                     .limit(10).forEach(offers::add);
             var origin=plan.facilities().stream().filter(f->f.kind()!=FacilityKind.ISLAND_ESTATE&&near(viewer,f)&&readyPublic(viewer,services,f))
-                    .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->viewer.distanceToSqr(Vec3.atCenterOf(f.terminal())))
-                            .thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
+                    .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->viewer.distanceToSqr(Vec3.atCenterOf(f.terminal())))
+                            .thenComparing(InfrastructurePlan.Facility::id))
+                    .map(f->stop(viewer,plan,f)).filter(java.util.Objects::nonNull).findFirst().orElse(null);
             if(origin!=null){
-                plan.facilities().stream().filter(f->!f.id().equals(origin.id())&&f.kind()!=FacilityKind.ISLAND_ESTATE
+                var from=origin.facility();
+                plan.facilities().stream().filter(f->!f.id().equals(from.id())&&f.kind()!=FacilityKind.ISLAND_ESTATE
                                 &&readyPublic(viewer,services,f))
                         .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->viewer.distanceToSqr(Vec3.atCenterOf(f.entrance())))
-                                .thenComparing(InfrastructurePlan.Facility::id)).limit(8).forEach(f->
-                            offers.add(new Offer(row("Road GPS · "+f.address(),"From "+origin.address()+" · actual native road routing, subject to closures.",
-                                    0,-1,-1,PhoneTravel.Action.NAVIGATE),origin.id(),f.id(),null,null)));
+                                .thenComparing(InfrastructurePlan.Facility::id))
+                        .map(f->stop(viewer,plan,f)).filter(java.util.Objects::nonNull).limit(8)
+                        // Show a verified public reception first among nearby road choices.
+                        // Keep the distance order within each group and all existing ticket priorities.
+                        .sorted(Comparator.comparing((Stop s)->!s.binding().reception())).forEach(to->{
+                            boolean guild=to.binding().reception();
+                            offers.add(new Offer(row((guild?"Guild reception · ":"Road GPS · ")+to.facility().address(),
+                                    "From "+from.address()+(guild?" · Follow road GPS, then step out for the public entrance.":" · actual native road routing, subject to closures."),
+                                    0,-1,-1,PhoneTravel.Action.NAVIGATE),origin.binding(),to.binding()));
+                        });
             }
         }
         var visible=List.copyOf(offers.subList(0,Math.min(offers.size(),PhoneTravel.MAX_ROWS)));
@@ -282,7 +302,7 @@ final class PhoneTravelService {
             case NAVIGATE -> {
                 var from=plan.facility(offer.origin()).orElse(null);var to=plan.facility(offer.destination()).orElse(null);
                 message=readyPublic(viewer,services,from)&&readyPublic(viewer,services,to)&&near(viewer,from)
-                        ?CityNavigationService.start(viewer,from.id(),to.id()):"Departure facility changed or is too far away.";
+                        ?CityNavigationService.startQuoted(viewer,offer.departure(),offer.arrival()):"Departure facility changed or is too far away.";
             }
             case STOP_NAVIGATION -> message=CityNavigationService.stop(viewer);
             case BUY_AIRCRAFT,COLLECT_AIRCRAFT,STORE_AIRCRAFT,REPAIR_AIRCRAFT,INVITE_CHARTER_GUEST,REVOKE_CHARTER_GUEST -> {
@@ -290,7 +310,7 @@ final class PhoneTravelService {
                 PhoneSafetyService.invalidate(viewer);PhoneCredentialService.invalidate(viewer);
             }
             case BUY_VEHICLE,BUY_USED_VEHICLE,SELL_VEHICLE,RENT_VEHICLE,COLLECT_VEHICLE,STORE_VEHICLE,RETURN_RENTAL,REPAIR_VEHICLE -> {
-                message=PhoneVehicleService.execute(viewer,offer.vehicle()).message();
+                message=PhoneVehicleService.execute(viewer,offer.vehicle(),lease.token()).message();
                 PhoneSafetyService.invalidate(viewer);PhoneCredentialService.invalidate(viewer);
             }
             default -> message="Invalid travel action.";

@@ -92,6 +92,12 @@ public final class ImportedDeskRouting {
             throw new IllegalStateException("Invalid or duplicate imported office installation");
     }
 
+    /** Includes closed and still-unverified counters. A reserved import may
+     * never bypass its checks just because commissioning has not finished. */
+    public static boolean hasReservations(ServerLevel world) {
+        return world != null && LEVELS.containsKey(world);
+    }
+
     public static void activate(ServerLevel world, ImportedInstitution desk) {
         CountryServer.requireThread(world.getServer());
         var state=LEVELS.get(world);
@@ -99,6 +105,13 @@ public final class ImportedDeskRouting {
                 || !ModernWorldServer.enabled(world) || !InfrastructureServer.isReady(world,desk.facility()))
             throw new IllegalStateException("Approved office and completed native infrastructure required");
         state.activate(desk.facility(),desk);
+    }
+
+    /** Read-only identity check for installed server services. No click or session is consumed. */
+    public static boolean current(ServerLevel world, ImportedInstitution desk) {
+        CountryServer.requireThread(world.getServer());
+        var state=LEVELS.get(world);
+        return desk != null && state != null && state.active(desk.facility(),desk);
     }
 
     public static void close(ServerLevel world, ImportedInstitution office) {
@@ -112,6 +125,50 @@ public final class ImportedDeskRouting {
     private static ImportedDeskVisits<ServerPlayer,ImportedInstitution,Position> visits(ServerPlayer player) {
         CountryServer.requireThread(player.server);
         return LEVELS.get(player.server.overworld());
+    }
+
+    /** Bind each road quote to the current installation and property without
+     * putting a guild ID, private rooms, terminal or permissions in a packet. */
+    public record RoadOffice(String id, String infrastructure, java.util.UUID installation,
+                             com.huntersandgates.citylife.InstitutionVisit visit) {
+        public boolean reception() { return installation != null; }
+        public boolean matches(RoadOffice current) {
+            return current != null && id.equals(current.id) && infrastructure.equals(current.infrastructure)
+                    && java.util.Objects.equals(installation,current.installation)
+                    && (reception() ? current.visit != null && current.visit.continues(visit)
+                                    : visit == null && current.visit == null);
+        }
+    }
+
+    public static RoadOffice roadOffice(ServerPlayer player,
+            com.huntersandgates.city.infrastructure.InfrastructurePlan plan,
+            com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility office) {
+        if (office == null || plan == null) return null;
+        var state = visits(player);
+        if (office.kind()!=com.huntersandgates.city.infrastructure.FacilityKind.GUILD_HQ || state == null)
+            return new RoadOffice(office.id(),plan.fingerprint(),null,null);
+        if (!state.reserved(office.id())) return null;
+        return state.directions(office.id(), desk -> {
+            if (!(desk instanceof ImportedGuild) || desk.entranceRoute(player).isEmpty())
+                return java.util.Optional.<RoadOffice>empty();
+            var city = com.huntersandgates.citylife.CityLifeService.state(player.server);
+            if (city == null || state != visits(player)) return java.util.Optional.<RoadOffice>empty();
+            var visit = com.huntersandgates.citylife.InstitutionVisit.current(city,plan.fingerprint(),office.id(),
+                    office.kind(),office.countryId(),office.cityId(),player.getUUID(),
+                    com.huntersandgates.citylife.CityLifeService.cycle(player.server));
+            return visit == null ? java.util.Optional.<RoadOffice>empty()
+                    : java.util.Optional.of(new RoadOffice(office.id(),plan.fingerprint(),desk.installation(),visit));
+        }).orElse(null);
+    }
+
+    static OfficeRoadArrival<ImportedInstitution> departure(ServerPlayer player,String office,String infrastructure) {
+        return new OfficeRoadArrival<>(office,infrastructure,visits(player));
+    }
+
+    static OfficeRoadArrival.Hint arrival(ServerPlayer player,OfficeRoadArrival<ImportedInstitution> leg,String address) {
+        var current=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
+        return leg.atRoad(address,current==null ? null : current.fingerprint(),visits(player),player.isPassenger(),
+                desk->desk.entranceRoute(player));
     }
 
     /** Re-resolve before departure and arrival. Does not consume any physical interaction. */

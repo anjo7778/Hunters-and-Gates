@@ -57,9 +57,10 @@ public final class CityFreightService {
      * existing direct native collection path; a blocked or outstanding shipment never bypasses it. */
     public static int tryDispatchNearby(MinecraftServer server,GuildData guild,GateMiningOperation op,
                                         HunterEntity porter,int country){
-        if(server==null||!server.isSameThread()||!NativeMiningWork.eligiblePorter(server,guild,porter,country))return 0;
+        if(server==null||!server.isSameThread())return 0;
         var data=SocietyServices.nativeData(server);
-        if(!NativeMiningWork.validStoredOperation(server,data,guild,op)||op.stored<=0)return 0;
+        var duty=NativeMiningWork.porterHandoff(server,data,guild,op,porter,country);
+        if(duty==null)return 0;
         if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())return -1;
         var state=CityLifeService.state(server);
         if(state==null)return 0;
@@ -86,6 +87,8 @@ public final class CityFreightService {
         if(budget==0)return 0;
         for(var origin:origins)for(var depot:depots){
             if(origin.id().equals(depot.id()))continue;
+            // Another terminal may be tried for the same duty only.
+            if(!duty.equals(NativeMiningWork.porterHandoff(server,data,guild,op,porter,country)))return 0;
             int sent=dispatchGuildCrystals(server,guild,op,porter,origin.id(),depot.id(),budget);
             if(sent>0)return sent;
         }
@@ -103,8 +106,8 @@ public final class CityFreightService {
         var countries=CountryServer.data(server);
         if(!countries.healthy()||!(porter instanceof HunterEntity hunter))return 0;
         int country=countries.state().countryAt(porter.getX(),porter.getZ());
-        if(!NativeMiningWork.eligiblePorter(server,guild,hunter,country)
-                ||!NativeMiningWork.validStoredOperation(server,data,guild,op))return 0;
+        var duty=NativeMiningWork.porterHandoff(server,data,guild,op,hunter,country);
+        if(duty==null)return 0;
         maximumFare=Math.min(maximumFare,MiningWorkPolicy.freightBudget(GuildTreasuryManager.balance(guild,data)));
         if(maximumFare<=0)return 0;
         var state=CityLifeService.state(server);
@@ -134,16 +137,20 @@ public final class CityFreightService {
         if(!quote.available()||quote.legs().stream().anyMatch(route->route.status()!=TransportState.ServiceStatus.READY))return 0;
         UUID id=UUID.randomUUID();var parcel=new Parcel(id,guild.id,guild.id,origin,destination,exact,CityLifeService.cycle(server));
         parcel.guildCrystalRank=op.gateRank;
+        if(!SocietyServices.currentFreightCity(server,state)
+                ||!duty.permits(NativeMiningWork.porterHandoff(server,data,guild,op,hunter,country),offered))return 0;
         var booked=TransportService.requestGuildFreight(server,guild.id,origin,destination,id,maximumFare);
         if(!booked.ok())return 0;
         parcel.trip=booked.tripId();state.parcels.put(id,parcel);
         op.stored-=offered;
-        NativeMiningWork.recordPorterDispatch(server,hunter);
+        NativeMiningWork.recordPorterDispatch(server,data,duty);
         state.changed();data.setDirty();return offered;
     }
 
     public static void advance(MinecraftServer server,CityLifeState state,long cycle,int budget){
         if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())return;
+        // A detached checkpoint may still point at a terminal trip while live escrow is partly unloaded.
+        if(!SocietyServices.currentFreightCity(server,state))return;
         List<Parcel> parcels=new ArrayList<>(state.parcels.values());
         for(int work=0;work<Math.min(Math.clamp(budget,0,16),parcels.size());work++){
             if(state.parcelCursor>=parcels.size())state.parcelCursor=0;
@@ -205,6 +212,7 @@ public final class CityFreightService {
     /** Native inventory capacity decides how much of the original parcel is released.
      * A cancelled carrier returns through the existing recovery terminal, not an invented Gate balance. */
     private static void unloadGuildCrystals(MinecraftServer server,CityLifeState state,Parcel parcel,long cycle){
+        if(!SocietyServices.currentFreightCity(server,state)||state.parcel(parcel.id)!=parcel)return;
         if(parcel.status==ParcelStatus.CLAIMED){
             TransportService.retireFreight(server,parcel.trip,parcel.id.toString());return;
         }
@@ -226,6 +234,9 @@ public final class CityFreightService {
         if(offered<=0||offered>MiningWorkPolicy.MAX_BATCH||offered>stack.getMaxStackSize())return;
         int before=GuildStorageManager.countCrystals(server,guild,rank);
         if(before<0||before>Integer.MAX_VALUE-offered)return;
+        // A storage lookup must not hand a previous city's balance to a replacement owner.
+        if(!SocietyServices.currentFreightCity(server,state)||state.parcel(parcel.id)!=parcel
+                ||GuildSavedData.get(server.overworld()).getGuild(parcel.sender)!=guild)return;
         GuildStorageManager.insert(server,guild,stack.copy());
         int after=GuildStorageManager.countCrystals(server,guild,rank);
         int delivered=MiningWorkPolicy.delivered(offered,before,after);

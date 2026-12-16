@@ -29,6 +29,44 @@ class LifeStateTest {
         assertEquals(0, person.observedTraining()); assertEquals(Specialty.FRONTLINE, person.specialty());
     }
 
+    @Test void staleProfileCannotChargeTheSameTrainingSessionAfterRestart() {
+        LifeState state = people(2);
+        assertTrue(state.changeCareer(id(1), Career.INSTRUCTOR, 1));
+        assertTrue(state.assignMentor(id(2), id(1), 2));
+        state.observe(id(2), 3, 0, 8, true, false, 0, Routine.AVAILABLE);
+        assertTrue(state.canStartPaidLesson(id(2), id(1), 3, 0, 8));
+        assertTrue(state.completeLesson(id(2), id(1), 3, 1));
+        state = LifeState.fromJson(state.toJson());
+        assertFalse(state.canStartPaidLesson(id(2), id(1), 4, 0, 8));
+        state.observe(id(2), 4, 0, 7, true, false, 0, Routine.AVAILABLE);
+        state = LifeState.fromJson(state.toJson());
+        assertEquals(1, state.person(id(2)).observedTraining());
+        assertEquals(8, state.person(id(2)).observedRaids());
+        assertFalse(state.canStartPaidLesson(id(2), id(1), 4, 0, 8));
+        assertFalse(state.canStartPaidLesson(id(2), id(1), 4, 1, 7));
+        assertFalse(state.canStartPaidLesson(id(2), id(1), 4, 2, 8));
+        assertFalse(state.completeLesson(id(2), id(1), 4, 1));
+        assertEquals(1, state.person(id(2)).lessons());
+        state.observe(id(2), 5, 1, 8, true, false, 0, Routine.AVAILABLE);
+        assertFalse(state.canStartPaidLesson(id(2), id(1), 4, 1, 8));
+        assertTrue(state.canStartPaidLesson(id(2), id(1), 5, 1, 8));
+        assertTrue(state.completeLesson(id(2), id(1), 5, 2));
+        assertEquals(2, state.person(id(2)).lessons());
+    }
+
+    @Test void terminalObservationSurvivesCounterRegressionWithoutReopeningTraining() {
+        LifeState state = people(2);
+        assertTrue(state.changeCareer(id(1), Career.INSTRUCTOR, 1));
+        assertTrue(state.assignMentor(id(2), id(1), 2));
+        state.observe(id(2), 3, 9, 8, true, false, 0, Routine.AVAILABLE);
+        assertTrue(state.observe(id(2), 4, 0, 0, false, true, 0, Routine.DECEASED));
+        var saved = LifeState.fromJson(state.toJson());
+        assertTrue(saved.person(id(2)).dead());
+        assertEquals(9, saved.person(id(2)).observedTraining());
+        assertEquals(8, saved.person(id(2)).observedRaids());
+        assertFalse(saved.canStartPaidLesson(id(2), id(1), 5, 9, 8));
+    }
+
     @Test void interruptedWorkResumesAndClosedWorldProducesNoCatchUp() {
         LifeState state = people(3);
         assertTrue(state.beginCycle(10, List.of(id(3), id(1), id(2))));

@@ -27,6 +27,8 @@ public final class OrganizationsState {
         long resolveChallenge=-1;
         String outcome="Native leadership";
         GuildFiscalRecovery fiscal=GuildFiscalRecovery.initial();
+        private GuildRaidMandate raidMandate;
+        private UUID manualRaidRevision;
         final LinkedHashMap<Integer,Branch> branches=new LinkedHashMap<>();
         Organization(UUID guildId){this.guildId=Objects.requireNonNull(guildId);}
         public UUID leaderId(){return leader;}
@@ -34,6 +36,51 @@ public final class OrganizationsState {
         public long lastCycle(){return lastCycle;}
         public String outcome(){return outcome;}
         public GuildFiscalRecovery fiscal(){return fiscal;}
+        public GuildRaidMandate raidMandate(){return raidMandate;}
+
+        /** Null only for an untouched or legacy manual policy. A revocation invalidates old grant requests. */
+        public UUID raidPolicyRevision() {
+            return raidMandate == null ? manualRaidRevision : raidMandate.id();
+        }
+
+        boolean replaceRaidMandate(UUID expected, GuildRaidMandate next) {
+            if (!Objects.equals(expected, raidPolicyRevision())) return false;
+            if (next == null) {
+                if (raidMandate == null) return false;
+                revokeRaidMandate();
+            } else {
+                if (!guildId.equals(next.guild()) || !next.owner().equals(observedOwner)
+                        || next.id().equals(expected)) return false;
+                raidMandate = next;
+                manualRaidRevision = null;
+            }
+            return true;
+        }
+
+        /** A mandate belongs to one owner's vice master, never to a successor's new office.
+         * Only a confirmed death identifies a deceased deputy. Missing profiles are inconclusive. */
+        boolean reconcileRaidMandate(UUID currentOwner, UUID deceased) {
+            if (raidMandate == null) return false;
+            if (raidMandate.owner().equals(currentOwner) && !raidMandate.deputy().equals(leader)
+                    && !raidMandate.deputy().equals(deceased)) return false;
+            revokeRaidMandate();
+            return true;
+        }
+
+        /** A confirmed demotion or new term ends the old grant, including on a same-day retry. */
+        boolean reconcileRaidOffice(UUID member, boolean viceMaster, long joined, long promoted, long cycle) {
+            if (raidMandate == null || !raidMandate.deputy().equals(member)) return false;
+            long issued = raidMandate.issued();
+            if (cycle < issued || joined > cycle || promoted > cycle) return false;
+            if (viceMaster && joined <= issued && promoted <= issued) return false;
+            revokeRaidMandate();
+            return true;
+        }
+
+        void revokeRaidMandate() {
+            raidMandate = null;
+            manualRaidRevision = UUID.randomUUID();
+        }
         public List<Branch> branches(){return List.copyOf(branches.values());}
     }
     public static final class Branch {
@@ -60,6 +107,27 @@ public final class OrganizationsState {
     final ArrayList<UUID> ownedOffers=new ArrayList<>();
     long pendingCycle=-1;
     int cursor;
+    // The prefix holds deferred guilds, the suffix is the remainder of the daily pass.
+    // Finish that pass before retrying. A later cycle rebuilds the queue without back-billing.
+    UUID nextGuild(long cycle) {
+        if (cursor < pending.size()) return pending.get(cursor);
+        return cycle == pendingCycle && !pending.isEmpty() ? pending.getFirst() : null;
+    }
+
+    boolean finishGuild(boolean deferred) {
+        if (cursor < pending.size()) {
+            if (deferred) cursor++;
+            else pending.remove(cursor);
+        } else if (!deferred) {
+            pending.removeFirst();
+            cursor--;
+        } else {
+            if (pending.size() == 1) return false;
+            pending.add(pending.removeFirst());
+        }
+        return true;
+    }
+
     public Organization organization(UUID guildId){return organizations.get(guildId);}
     public List<Organization> organizations(){return List.copyOf(organizations.values());}
 
@@ -94,6 +162,8 @@ public final class OrganizationsState {
             fiscal.putLong("observed",organization.fiscal.observedCycle());
             fiscal.putInt("shortfall",organization.fiscal.shortfallDays());fiscal.putInt("recovery",organization.fiscal.recoveryDays());
             row.put("fiscal_recovery",fiscal);
+            if (organization.raidMandate != null) row.put("raid_mandate", organization.raidMandate.save());
+            else optional(row, "manual_raid_revision", organization.manualRaidRevision);
             ListTag branches=new ListTag();for(Branch branch:organization.branches.values()){
                 CompoundTag tag=new CompoundTag();tag.putInt("country",branch.country);tag.putLong("opened",branch.openedCycle);
                 tag.putLong("last_work",branch.lastWorkCycle);tag.putLong("last_offer",branch.lastOfferCycle);tag.putInt("candidate_cursor",branch.candidateCursor);
@@ -111,6 +181,11 @@ public final class OrganizationsState {
             org.leader=optional(row,"leader");org.challenger=optional(row,"challenger");org.lastCycle=number(row,"last_cycle",-1);
             org.leaderSince=number(row,"leader_since",-1);org.lastChallenge=number(row,"last_challenge",-1);org.resolveChallenge=number(row,"resolve",-1);
             org.outcome=string(row,"outcome");
+            org.manualRaidRevision = optional(row, "manual_raid_revision");
+            if (org.manualRaidRevision != null && row.contains("raid_mandate"))
+                throw new IllegalArgumentException("Conflicting raid instructions");
+            if (row.contains("raid_mandate"))
+                org.raidMandate = GuildRaidMandate.load(row.getCompound("raid_mandate"), org.guildId, org.observedOwner);
             if(row.contains("fiscal_recovery")){
                 if(!(row.get("fiscal_recovery") instanceof CompoundTag fiscal)
                         ||!fiscal.getAllKeys().equals(java.util.Set.of("stage","observed","shortfall","recovery")))

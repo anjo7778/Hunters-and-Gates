@@ -1,6 +1,7 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.citylife.CityLifeState.Position;
 import java.util.Objects;
 import java.util.UUID;
@@ -65,13 +66,20 @@ public record TemplatePlot(String deed, String address, int country, int city, S
         Cell cell(UUID project, int x, int y, int z);
     }
 
-    boolean controlled(CityLifeState state, UUID actor, long version) {
+    boolean controlled(CityLifeState state, UUID actor, long version, boolean municipal) {
+        // A retired layout must remain readable for settlement, but can no longer be built.
+        if (!InfrastructurePlan.TEMPLATE_POLICY.equals(template)) return false;
         var p = state.property(deed);
-        return infrastructure.equals(state.infrastructureFingerprint()) && p != null
-                && p.mayManage(actor) && p.version() == version && !p.listed() && p.renter() == null
-                && p.kind().equals(kind.name()) && p.country() == country && p.city() == city
-                && p.address().equals(address) && state.repairs().stream()
-                .noneMatch(job -> deed.equals(job.facility()) && !job.complete());
+        if (p == null || !infrastructure.equals(state.infrastructureFingerprint())
+                || p.version() != version || p.listed() || p.renter() != null
+                || !p.kind().equals(kind.name()) || p.country() != country || p.city() != city
+                || !p.address().equals(address) || state.hasPendingRepair(deed)) return false;
+        boolean authorized = municipal
+                ? p.owner().equals(CityLifeState.Owner.publicOwner(country))
+                    && p.owner().id().equals(actor) && p.guests().isEmpty()
+                : p.mayManage(actor);
+        // Guest keys and deed ownership can change independently of a household's saved home.
+        return authorized && state.households.values().stream().noneMatch(h -> deed.equals(h.home()));
     }
 
     Safety inspect(Survey survey, UUID project, boolean staged) {

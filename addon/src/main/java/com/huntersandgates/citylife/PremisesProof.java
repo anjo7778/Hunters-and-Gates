@@ -134,6 +134,25 @@ public final class PremisesProof {
         if (!digest.equals(installedDigest)) throw new IllegalArgumentException("Premises proof mismatch");
     }
 
+    /**
+     * Staging only. Check the complete district against independently retained single-site
+     * proof digests keyed by stable facility ID. Each proof includes its original index.
+     * The combined index and proof still need their own approval before installation.
+     */
+    public void verifySites(Map<String,String> reviewedDigests) {
+        if (!index.sites().keySet().equals(reviewedDigests.keySet()))
+            throw new IllegalArgumentException("District review coverage mismatch");
+        index.sites().forEach((id,site) -> {
+            var path = new HashMap<Position,Column>();
+            for (var cell : site.route()) path.put(cell,columns.get(cell));
+            var single = new PremisesProof(index.singleSite(id),path,
+                    site.kind().residential() ? Map.of(site,rooms.get(site)) : Map.of(),
+                    site.kind().residential() ? Map.of() : Map.of(site,counters.get(site)));
+            if (!single.digest().equals(reviewedDigests.get(id)))
+                throw new IllegalArgumentException("Site proof mismatch for " + id);
+        });
+    }
+
     /** Shared walls, ceilings and public sidewalks are allowed. Private volumes,
      * thresholds, dispatch cells and physical desks are exclusive in all three axes. */
     public void requireSeparate(PremisesProof other) {

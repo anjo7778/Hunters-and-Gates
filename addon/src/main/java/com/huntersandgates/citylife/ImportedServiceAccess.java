@@ -100,7 +100,7 @@ public final class ImportedServiceAccess {
                     || !housing(player,id,state)) return Optional.empty();
         } else {
             if (deed.locked() || !district.ready(state,id,survey)
-                    || !id.equals(uniqueCounter(survey.counter(site)))) return Optional.empty();
+                    || !id.equals(district.uniqueCounter(survey,survey.counter(site)))) return Optional.empty();
             if (site.kind() == FacilityKind.RESTAURANT && CityLifeService.shopOffers(player.server,id)
                     .stream().noneMatch(o -> o.id().equals("bread") && o.available() > 0))
                 return Optional.empty();
@@ -239,37 +239,42 @@ public final class ImportedServiceAccess {
 
     public Outcome buyGoods(ServerPlayer player, String id, String offer, int count) {
         if (offer == null) return CityLifeService.fail("Choose an advertised shop item.");
+        var site = id == null ? null : district.sites().get(id);
+        if (site == null || !present(player)) return CityLifeService.fail("Visit an available shop.");
+        if (site.kind() == FacilityKind.RESTAURANT) {
+            // Direct food purchases share the counter's on-foot and opening checks.
+            // Permission to enter a locked building does not open it for sales.
+            if (!id.equals(counterAt(player,survey.counter(site))) || CityLifeService.state(player.server).property(id).locked())
+                return CityLifeService.fail("Visit an open restaurant counter on foot.");
+        }
         return CityLifeService.buyGoods(player, id, offer, count, this);
     }
 
     /** Resolve only a unique server-observed desk and require the original service floor. */
     String counterAt(ServerPlayer player, Position clicked) {
         if (clicked == null || !present(player) || player.isPassenger()) return null;
-        String found = uniqueCounter(clicked);
+        String found = district.uniqueCounter(survey,clicked);
         return found != null && atService(player,found) ? found : null;
     }
 
-    private String uniqueCounter(Position clicked) {
-        if (clicked == null) return null;
-        String found = null;
-        for (var entry : district.sites().entrySet()) {
-            var site = entry.getValue();
-            if (!clicked.equals(survey.counter(site))) continue;
-            if (found != null || !ImportedRoom.adjacent(site.destination(),clicked)) return null;
-            found = entry.getKey();
-        }
-        return found;
-    }
-
     public Outcome medicalCareAt(ServerPlayer player, Position clicked) {
-        String found = counterAt(player,clicked);
-        return found == null || district.sites().get(found).kind() != FacilityKind.HOSPITAL
-                ? CityLifeService.fail("Visit an available hospital counter.") : medicalCare(player,found);
+        return treatAtCounter(player,clicked,null);
     }
 
     public Outcome medicalCare(ServerPlayer player, String id) {
         if (!present(player) || player.isPassenger())
             return CityLifeService.fail("Visit the hospital counter on foot.");
-        return CityLifeService.medicalCare(player, id, this);
+        var site = id == null ? null : district.sites().get(id);
+        if (site == null || site.kind() != FacilityKind.HOSPITAL)
+            return CityLifeService.fail("Visit an available hospital counter.");
+        return treatAtCounter(player,survey.counter(site),id);
+    }
+
+    private Outcome treatAtCounter(ServerPlayer player, Position clicked, String expected) {
+        String found = counterAt(player,clicked);
+        if (found == null || expected != null && !expected.equals(found)
+                || district.sites().get(found).kind() != FacilityKind.HOSPITAL)
+            return CityLifeService.fail("Visit an available hospital counter.");
+        return CityLifeService.medicalCare(player,found,this);
     }
 }

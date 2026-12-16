@@ -62,6 +62,30 @@ class ServiceArrivalTest {
         assertEquals(before,CityLifeCodec.encode(city));
     }
 
+    @Test void reopenedHospitalNeedsItsPublicDeedAndMedicalBusinessBeforeCheckingSafety() {
+        var index = district(site(FacilityKind.HOSPITAL));
+        assertTrue(index.commission(city,ID,survey));
+        assertEquals(END,HOSPITAL.candidate(index,survey,city,ID,ACTOR,10,END::equals).orElseThrow());
+        String saved = CityLifeCodec.encode(city);
+        for (String conflict : List.of("private","leased","unrelated business")) {
+            city = CityLifeCodec.decode(saved);
+            var deed = city.property(ID);
+            switch (conflict) {
+                case "private" -> deed.owner = Owner.player(ACTOR);
+                case "leased" -> {
+                    deed.renter = ACTOR;
+                    deed.rentalUntil = 11;
+                }
+                default -> city.businesses.put(ID,new CityLifeState.Business(ID,deed.country(),
+                        CityLifeState.Job.CLERK,city.business(ID).cash()));
+            }
+            String changed = CityLifeCodec.encode(city);
+            city = CityLifeCodec.decode(changed);
+            assertTrue(HOSPITAL.candidate(index,survey,city,ID,ACTOR,10,p -> fail(conflict)).isEmpty());
+            assertEquals(changed,CityLifeCodec.encode(city));
+        }
+    }
+
     @Test void homeRightsAreRecheckedOnReloadAndAtTheExactExpiryCycle() {
         var index = dwelling(FacilityKind.APARTMENT);
         city.property(ID).renter = ACTOR;
@@ -127,5 +151,34 @@ class ServiceArrivalTest {
         assertTrue(index.atService(city,ID,survey,feet,ACTOR,10));
         for (var purpose : ServiceArrival.values())
             assertTrue(purpose.candidate(index,survey,city,ID,ACTOR,10,p -> true).isEmpty());
+    }
+
+    @Test void hospitalAndAssociationSharingOneCounterBlockRecoveryBeforeSafetyCheck() {
+        var hospital = site(FacilityKind.HOSPITAL);
+        var office = new Site("east","2",FacilityKind.ASSOCIATION,"East",pos(4),
+                List.of(pos(5),pos(4),pos(3)));
+        var index = district(hospital,office);
+        class TwoSites implements Survey {
+            Position officeDesk = new Position(3,70,1);
+            public Step step(Position p) {
+                if (pos(5).equals(p)) return Step.SIDEWALK;
+                return pos(4).equals(p) ? Step.DOOR : OPEN.step(p);
+            }
+            public boolean usable(Site site) { return true; }
+            public Position counter(Site site) { return site.equals(hospital) ? pos(2) : officeDesk; }
+        }
+        var live = new TwoSites();
+        assertTrue(index.commission(city,ID,live));
+        assertEquals(END,HOSPITAL.candidate(index,live,city,ID,ACTOR,10,END::equals).orElseThrow());
+        city = CityLifeCodec.decode(CityLifeCodec.encode(city));
+        var before = CityLifeCodec.encode(city);
+        live.officeDesk = pos(2);
+        for (var sites : List.of(index,district(office,hospital))) {
+            assertTrue(HOSPITAL.candidate(sites,live,city,ID,ACTOR,10,
+                    p -> fail("two different services claim this desk")).isEmpty());
+        }
+        live.officeDesk = new Position(3,70,1);
+        assertEquals(END,HOSPITAL.candidate(index,live,city,ID,ACTOR,10,END::equals).orElseThrow());
+        assertEquals(before,CityLifeCodec.encode(city));
     }
 }

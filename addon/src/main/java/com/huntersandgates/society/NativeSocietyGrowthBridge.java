@@ -201,6 +201,10 @@ public final class NativeSocietyGrowthBridge {
                 if (!next.bounded()) return boundPending;
                 // Acquisition modes may suspend future NPC Monarch awards without revoking
                 // an already earned identity or the power projection that it authenticates.
+                // A saved title still authenticates history. A terminal record vetoes further awards
+                // even when the native life status has not caught up with Society.
+                if (carrier.hg$getMonarch() != null && !NativeSocietyMonarchAccess.eligibleIdentity(owner, profile))
+                    active = false;
                 String sovereign = MonarchWorldSettings.mode(server).allowsNpcs()
                         ? NativeSocietyMonarchAccess.identity(server, profile).orElse(null) : null;
                 next = next.observeBounded(profile.trainingSessions, profile.raids, profile.wins,

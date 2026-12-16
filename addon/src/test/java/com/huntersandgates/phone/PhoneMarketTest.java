@@ -108,4 +108,18 @@ final class PhoneMarketTest {
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,
                 "STORED",100,0,0,0,9,false,false,PhoneMarket.Action.CLAIM));
     }
+
+    @Test void deskPromotesExistingListingOnlyAndExplainsPayment() {
+        var ordinary = PhoneMarket.listingOrder(false);
+        assertEquals(List.of(PhoneMarket.Action.OPEN_AUCTION, PhoneMarket.Action.OPEN_FIXED_PRICE), ordinary);
+        assertEquals(ordinary.reversed(),PhoneMarket.listingOrder(true));
+        assertTrue(PhoneMarket.counterHelp(true).contains("List fixed price"));
+        assertTrue(PhoneMarket.counterHelp(false).contains("offhand"));
+        for (boolean eligible : new boolean[]{true,false}) {
+            var help = PhoneMarket.counterHelp(eligible);
+            assertTrue(help.contains("buyer must pay first"));
+            assertTrue(help.contains("Bank > Collect proceeds"));
+            assertTrue(help.length() <= PhoneMarket.MAX_MESSAGE);
+        }
+    }
 }

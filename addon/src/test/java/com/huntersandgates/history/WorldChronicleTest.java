@@ -38,6 +38,36 @@ class WorldChronicleTest {
         }
     }
 
+    @Test void partialFoundingHistoryCannotEstablishARegionOnRestart() {
+        var saved = world(Era.ESTABLISHED).snapshot();
+        var partial = saved.events().subList(0, saved.events().size() - 1);
+        assertThrows(IllegalArgumentException.class, () -> WorldChronicle.restore(new Snapshot(
+                saved.generationVersion(), saved.seed(), saved.startCycle(), saved.initialEra(),
+                false, saved.regions(), partial)));
+    }
+
+    @Test void aDifferentEventIdCannotFoundTheSameInstitutionTwice() {
+        var saved = world(Era.ESTABLISHED).snapshot();
+        var events = new java.util.ArrayList<>(saved.events());
+        var last = events.getLast();
+        events.add(new Event(id(500), last.cycle(), last.region(), last.kind(), last.origin(),
+                last.visibility(), last.subjects(), last.causes()));
+        assertThrows(IllegalArgumentException.class, () -> WorldChronicle.restore(new Snapshot(
+                saved.generationVersion(), saved.seed(), saved.startCycle(), saved.initialEra(),
+                false, saved.regions(), events)));
+    }
+
+    @Test void anotherRegionsBackstoryCannotSupplyTheMissingFoundingLink() {
+        var saved = world(Era.ESTABLISHED).snapshot();
+        var events = new java.util.ArrayList<>(saved.events());
+        var last = events.removeLast();
+        events.add(new Event(last.id(), last.cycle(), last.region(), last.kind(), last.origin(),
+                last.visibility(), last.subjects(), List.of(events.getFirst().id())));
+        assertThrows(IllegalArgumentException.class, () -> WorldChronicle.restore(new Snapshot(
+                saved.generationVersion(), saved.seed(), saved.startCycle(), saved.initialEra(),
+                false, saved.regions(), events)));
+    }
+
     @Test void erasAdvanceOnlyFromDisclosedCommittedRegionalMilestones() {
         var h = world(Era.FIRST_AWAKENING);
         assertEquals(Result.ADDED, h.observe(event(1, 10000, NORTH, Kind.AWAKENING)));

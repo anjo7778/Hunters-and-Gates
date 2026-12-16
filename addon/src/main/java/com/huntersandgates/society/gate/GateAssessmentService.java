@@ -36,6 +36,7 @@ public final class GateAssessmentService {
         if (assessment == null && !gate.getPersistentData().contains(KEY)
                 && ModernWorldServer.enabled(level)) {
             int actual = DungeonExpansionCompatibility.gateRank(gate);
+            if (!supported(actual)) return;
             int reported = initialAssessment(gate.getUUID(), level.getSeed(), actual);
             assessment = new CompoundTag();
             assessment.putInt("schema", 1); assessment.putInt("initial", reported); assessment.putInt("reported", reported);
@@ -57,12 +58,12 @@ public final class GateAssessmentService {
     /** Called after the native entry confirmation, including its original occupancy and fare commit. */
     public static void confirmedEntry(ServerPlayer player, Entity gate) {
         if (player == null || gate == null || !(gate.level() instanceof ServerLevel level)) return;
-        CompoundTag session = player.getPersistentData();
-        if (!session.getBoolean("hs_active_gate_entered") || !session.hasUUID("hs_active_gate")
-                || !session.getUUID("hs_active_gate").equals(gate.getUUID())) return;
         CompoundTag assessment = read(gate);
         if (assessment == null || assessment.getBoolean("verified")) return;
+        if (!OccupiedRaid.confirmsPlayer(gate.getUUID(), player.getUUID(),
+                player.getPersistentData(), gate.getPersistentData())) return;
         int actual = DungeonExpansionCompatibility.gateRank(gate), before = assessment.getInt("reported");
+        if (!supported(actual)) return;
         assessment.putInt("reported", actual); assessment.putBoolean("verified", true);
         assessment.putLong("observed_at", Math.max(0, level.getGameTime()));
         assessment.putString("observer", player.getUUID().toString());
@@ -73,14 +74,16 @@ public final class GateAssessmentService {
         }
     }
 
+    private static boolean supported(int rank) { return rank >= 1 && rank <= 9; }
+
     public static CompoundTag read(Entity gate) {
         if (gate == null || !gate.getPersistentData().contains(KEY, Tag.TAG_COMPOUND)) return null;
         CompoundTag tag = gate.getPersistentData().getCompound(KEY);
         if (!tag.getAllKeys().equals(FIELDS) || !tag.contains("schema", Tag.TAG_INT) || tag.getInt("schema") != 1
                 || !tag.contains("initial", Tag.TAG_INT) || !tag.contains("reported", Tag.TAG_INT)
                 || !tag.contains("verified", Tag.TAG_BYTE) || !tag.contains("observed_at", Tag.TAG_LONG)
-                || !tag.contains("observer", Tag.TAG_STRING) || tag.getInt("initial") < 1 || tag.getInt("initial") > 9
-                || tag.getInt("reported") < 1 || tag.getInt("reported") > 9) return null;
+                || !tag.contains("observer", Tag.TAG_STRING) || !supported(tag.getInt("initial"))
+                || !supported(tag.getInt("reported"))) return null;
         if (!tag.getBoolean("verified")) {
             if (tag.getLong("observed_at") != -1 || !tag.getString("observer").isEmpty()
                     || tag.getInt("reported") != tag.getInt("initial")) return null;

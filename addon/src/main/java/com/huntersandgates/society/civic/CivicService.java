@@ -116,7 +116,11 @@ public final class CivicService {
                                 && !person.nationalLevel && !person.retirementRequested && person.publicReputation >= 50)
                             eligible.add(id);
                     }
-                    state.recognizeNationalService(countries,country.id(),eligible,present,workCycle);
+                    if (nativeData == SocietyServices.nativeData(server)) {
+                        com.huntersandgates.history.WorldProgressionDirector.reviewCouncil(
+                                com.huntersandgates.history.NativeChronicleRuntime.snapshot(server),
+                                countries, state, country.id(), eligible, present, nativeData.getSimulationCycle());
+                    }
                 }
             }
             if (services != null && services.civic() == state && services.autonomousSummits()
@@ -248,10 +252,11 @@ public final class CivicService {
         long cycle=Math.max(0,data.getSimulationCycle());
         var grouped=new java.util.LinkedHashMap<UUID,List<Investigation>>();
         for(Investigation allegation:state.investigations()) {
-            if(allegation.status()!=CaseStatus.WARRANT || allegation.warrantUntil()<cycle || !allegation.supported())continue;
-            var profile=data.getHunterProfile(allegation.subject());if(profile==null || profile.slrGuildId==null)continue;
+            if (!allegation.activeWarrant(cycle)) continue;
+            var profile = data.getHunterProfile(allegation.subject());
+            if (profile == null || !allegation.subject().equals(profile.hunterId) || profile.slrGuildId == null) continue;
             var guild=GuildSavedData.get(server.overworld()).getGuild(profile.slrGuildId);
-            if(guild==null || guild.hunters.stream().noneMatch(h -> h.id.equals(profile.hunterId)))continue;
+            if(guild==null || guild.hunters.stream().noneMatch(h -> h != null && profile.hunterId.equals(h.id)))continue;
             grouped.computeIfAbsent(profile.slrGuildId,ignored -> new ArrayList<>()).add(allegation);
         }
         var result=new ArrayList<GuildSanction>();
@@ -294,7 +299,9 @@ public final class CivicService {
         var recent = data.recentOperations(operation.guildId, 20).stream()
                 .filter(row -> operation.id.equals(row.id))
                 .map(CivicService::publicOperation).toList();
-        if (publicOperation(operation).publish(services.civic(), country, recent)) SocietyServices.changed(server);
+        if (publicOperation(operation).publish(services.civic(), country, data.getSimulationCycle(), recent)) {
+            SocietyServices.changed(server);
+        }
     }
     private static GuildOperationReport publicOperation(GuildOperationRecord operation) {
         return new GuildOperationReport(operation.id, operation.guildId, operation.gateId, operation.gateRank,
@@ -422,16 +429,19 @@ public final class CivicService {
         var data=SocietyServices.nativeData(server);var regions=countries(server);if(data==null || regions==null)return List.of();
         var entries=new ArrayList<LeaderboardEntry>();
         for(Registration person:state.registrations()) {
-            if(person.concealed() || person.status()==LicenseStatus.UNREGISTERED || country>=0 && person.country()!=country)continue;
+            if(person.concealed() || person.status()==LicenseStatus.UNREGISTERED || person.country()>=regions.countries().size()
+                    || country>=0 && person.country()!=country)continue;
             String title=state.title(person);
             if(person.player()) {
-                var player=data.getPlayerProfile(person.id());if(player==null)continue;
+                var player=data.getPlayerProfile(person.id());if(player==null || !person.id().equals(player.playerId))continue;
                 long raids=Math.max(0,player.soloGateClears)+Math.max(0,player.partyGateClears);
                 if(raids>0)entries.add(new LeaderboardEntry("RAID_CLEARS",person.id(),person.name(),person.country(),raids,title,"Native recorded solo and party Gate clears"));
                 if(player.soloGateClears>0)entries.add(new LeaderboardEntry("SOLO_CLEARS",person.id(),person.name(),person.country(),player.soloGateClears,title,"Native recorded solo Gate clears"));
                 if(player.rankerEmergencyResponses>0)entries.add(new LeaderboardEntry("EMERGENCY_RESPONSES",person.id(),person.name(),person.country(),player.rankerEmergencyResponses,title,"Native completed Ranker emergency responses"));
             } else {
-                var hunter=data.getHunterProfile(person.id());if(hunter!=null && hunter.wins>0)
+                var hunter=data.getHunterProfile(person.id());
+                if(hunter==null || !person.id().equals(hunter.hunterId))continue;
+                if(hunter.wins>0)
                     entries.add(new LeaderboardEntry("RAID_CLEARS",person.id(),person.name(),person.country(),hunter.wins,title,"Native recorded successful raids"));
             }
             if(person.rescues()>0)entries.add(new LeaderboardEntry("RESCUES",person.id(),person.name(),person.country(),person.rescues(),title,"Disclosed successful rescue reports"));
@@ -440,17 +450,16 @@ public final class CivicService {
                     state.competitions().wins(person.id()),title,"Won a voluntary challenge through actual subsequent native raids"));
         }
         for(var guild:data.allProfiles()) {
+            if(guild==null || guild.slrGuildId==null)continue;
             Integer home=regions.guildCountry(guild.slrGuildId);var actual=GuildSavedData.get(server.overworld()).getGuild(guild.slrGuildId);
-            if(home==null || actual==null || country>=0 && home!=country)continue;
+            if(home==null || home<0 || home>=regions.countries().size() || actual==null
+                    || !guild.slrGuildId.equals(actual.id) || country>=0 && home!=country)continue;
             long clears=Math.max(guild.successfulRaids,actual.totalClears);
             if(clears>0)entries.add(new LeaderboardEntry("GUILD_CLEARS",guild.slrGuildId,safeName(actual.name),home,clears,"Hunter Guild","Existing native guild successful raids/clears"));
             if(guild.emergencySuccesses>0)entries.add(new LeaderboardEntry("GUILD_RESCUES",guild.slrGuildId,safeName(actual.name),home,guild.emergencySuccesses,
                     "Emergency Response Guild","Native recorded successful emergency operations"));
         }
-        return entries.stream().sorted(Comparator.comparing(LeaderboardEntry::category)
-                .thenComparing(Comparator.comparingLong(LeaderboardEntry::score).reversed()).thenComparing(LeaderboardEntry::name).thenComparing(LeaderboardEntry::id))
-                .collect(java.util.stream.Collectors.groupingBy(LeaderboardEntry::category,java.util.LinkedHashMap::new,java.util.stream.Collectors.toList()))
-                .values().stream().flatMap(values -> values.stream().limit(limit)).toList();
+        return CivicStandings.select(state,entries,country,limit);
     }
     public static void nativeRaidRecorded(MinecraftServer server,HunterSocietySavedData data,java.util.Map<UUID,?> before,boolean success) {
         requireThread(server);if(data!=SocietyServices.nativeData(server))return;
@@ -479,15 +488,18 @@ public final class CivicService {
         requireThread(viewer.getServer());
         long cycle = Math.max(0, SocietyServices.nativeData(viewer.getServer()).getSimulationCycle());
         // Anonymous reports intentionally omit the subject UUID as well as their name.
-        var news = state.news().stream().map(n -> new PublicNews(n.id(), n.topic(), n.anonymous() ? null : n.subject(),
+        var news = state.news().stream().filter(n -> n.cycle() <= cycle)
+                .map(n -> new PublicNews(n.id(), n.topic(), n.anonymous() ? null : n.subject(),
                 n.country(), n.cycle(), n.name(), n.detail(), n.anonymous(), n.verified())).toList();
-        var warrants = state.investigations().stream().filter(c -> c.status() == CaseStatus.WARRANT && c.warrantUntil() >= cycle)
+        boolean administrator = CountryServer.canEdit(viewer);
+        var warrants = state.investigations().stream().filter(c -> c.activeWarrant(cycle))
+                .filter(c -> state.identifiableInCase(c.subject(), viewer.getUUID(), administrator))
                 .map(c -> new PublicWarrant(c.id(), c.subject(), safeName(state.registration(c.subject()).name()), c.country(), c.offense(), c.warrantUntil())).toList();
         var offices = state.offices().stream().map(o -> new DepartmentView(o.country(), o.department(), o.staff().stream()
                 .map(state::registration).filter(Objects::nonNull).filter(p -> !p.concealed()).map(Registration::name).toList(), o.completedCases())).toList();
         var councils = state.councils().stream().map(c -> new CouncilView(c.country(), c.members().stream().map(state::registration)
                 .filter(Objects::nonNull).filter(p -> !p.concealed()).map(Registration::name).toList(), c.electedCycle())).toList();
-        return new Snapshot(state.revision(), state.crimeIntensity(), CountryServer.canEdit(viewer), state.registration(viewer.getUUID()),
+        return new Snapshot(state.revision(), state.crimeIntensity(), administrator, state.registration(viewer.getUUID()),
                 state.laws(), state.recognitions(), state.publicProfiles(-1, 128), news, warrants, offices, councils,
                 state.memorials().stream().filter(m -> {
                     Registration person=state.registration(m.subject());return person!=null&&!person.concealed();

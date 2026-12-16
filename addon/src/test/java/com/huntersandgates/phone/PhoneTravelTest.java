@@ -4,6 +4,19 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 final class PhoneTravelTest{
+    @Test void mapShortcutOnlySelectsAnExistingRoadOfferAndCannotSubmitATicket(){
+        var stop=new PhoneTravel.Row("Stop","Active GPS",0,-1,-1,PhoneTravel.Action.STOP_NAVIGATION);
+        var fare=new PhoneTravel.Row("Guild reception","Ticket",10,10,20,PhoneTravel.Action.BOOK);
+        var road=new PhoneTravel.Row("Guild reception","Door",0,-1,-1,PhoneTravel.Action.NAVIGATE);
+        var id=UUID.randomUUID();
+        assertEquals(-1,new PhoneTravel.View(false,List.of(),null,"Offline").directionsIndex());
+        assertEquals(-1,new PhoneTravel.View(true,List.of(stop,fare),id,"Active").directionsIndex());
+        assertEquals(-1,new PhoneTravel.View(true,List.of(road),null,"Expired").directionsIndex());
+        var current=new PhoneTravel.View(true,List.of(stop,fare,road,road),id,"Active");
+        assertEquals(2,current.directionsIndex());
+        assertEquals(id,current.token());
+        assertEquals(List.of(stop,fare,road,road),current.rows());
+    }
     @Test void publicRoutesExcludePrivateAndRescueFares(){
         assertTrue(PhoneTravel.publicRoute("road/123"));
         assertFalse(PhoneTravel.publicRoute("rescue/road/123"));

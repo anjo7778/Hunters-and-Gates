@@ -81,16 +81,18 @@ public final class GuildPolitics {
     public static synchronized Update observe(WorldChronicle history, Pair pair, long cycle, Signal signal, boolean mayAlly) {
         if (cycle < history.startCycle() || !history.containsRegion(pair.region())) return new Update(false, false, true);
         var old = index(history).decisions.get(pair);
-        if (old != null && cycle < old.cycle()) return new Update(false, false, true);
         var e = new Event(id(pair, signal.name(), cycle), cycle, pair.region(), kind(signal), Origin.COMMITTED,
                 Visibility.PUBLIC, pair.subjects(), List.of());
+        // A delayed replay can predate the latest decision. Only an exact archived match is harmless.
+        if (old != null && cycle < old.cycle())
+            return new Update(false, false, history.archivedEvent(e.id()).filter(e::equals).isEmpty());
         Result added = history.observe(e);
         if (added == Result.FULL) return new Update(false, true, false);
         if (added != Result.ADDED && added != Result.DUPLICATE) return new Update(false, false, true);
         boolean changed = added == Result.ADDED;
-        // Re-evaluate after a committed observation, not simply after time passes.
-        // One transition per cycle preserves causal order even if several sources run that day.
-        if (old != null && old.cycle() == cycle) return new Update(changed, false, false);
+        // Current border policy can differ from the day of a replayed signal.
+        // Only a fresh observation can change the pact, at most once per cycle.
+        if (!changed || old != null && old.cycle() == cycle) return new Update(changed, false, false);
         var positive = evidence(history, pair, Signal.COOPERATION, cycle);
         var negative = evidence(history, pair, Signal.CONTEST, cycle);
         var prior = old == null ? Relation.NEUTRAL : old.relation();

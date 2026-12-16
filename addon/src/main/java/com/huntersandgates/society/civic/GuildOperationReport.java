@@ -7,8 +7,9 @@ import java.util.UUID;
 /** Public fields of a native operation. Never transfer money, assign members or disclose private notes. */
 record GuildOperationReport(UUID id, UUID guild, UUID gate, int threat, long cycle,
                             String type, String outcome, String publicName) {
-    boolean publish(CivicState civic, int country, List<GuildOperationReport> history) {
-        if (id == null || guild == null || cycle < 0) return false;
+    boolean publish(CivicState civic, int country, long observedCycle, List<GuildOperationReport> history) {
+        // Keep the committed cycle for late notifications. A future row cannot consume a receipt yet.
+        if (id == null || guild == null || cycle < 0 || cycle > observedCycle) return false;
         // The callback is a notification. Only the matching native operation can supply its result.
         // A rescue and a failed raid may share the same gate and cycle, so use the operation ID.
         boolean recorded = false;

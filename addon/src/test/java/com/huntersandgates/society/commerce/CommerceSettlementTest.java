@@ -22,6 +22,41 @@ class CommerceSettlementTest {
         return loaded;
     }
 
+    @Test void onlyInstalledCommissionCanFinishAfterRestart() throws IOException {
+        var state = new CommerceState();
+        var metal = new CompoundTag();
+        metal.putString("id", "huntersgates:voidsteel_ingot");
+        metal.putInt("count", 1);
+        var core = metal.copy();
+        core.putString("id", "huntersgates:mana_crystal_ex");
+        var boots = metal.copy();
+        boots.putString("id", "huntersgates:voidsteel_aegis_boots");
+        int days = CommerceRules.workDays(45, 3);
+        var order = new Order(new UUID(6, 2), PLAYER.id(), SELLER.id(), "Voidsteel Aegis boots",
+                List.of(metal, metal, metal, core, metal), List.of(boots), CommerceRules.workFee(1000, days), days, 12);
+        order.profession = "BLACKSMITH";
+        order.production = new IndustrialKnowledge.Key(94L, 0, boots.getString("id"), boots.getString("id"));
+        order.completedWork = days - 1;
+        state.orders.put(order.id, order);
+
+        var restored = reload(state);
+        var current = restored.order(order.id);
+        assertFalse(restored.canWorkOrder(order, 13));
+        assertFalse(restored.canWorkOrder(current, 12));
+        assertTrue(restored.canWorkOrder(current, 13));
+        assertEquals(PLAYER.id(), current.player);
+        assertEquals(SELLER.id(), current.specialist);
+        assertEquals(List.of(metal, metal, metal, core, metal), current.inputs);
+        assertEquals(List.of(boots), current.outputs);
+        current.outputs.clear();
+        current.status = OrderStatus.CANCELLED;
+        var cancelled = reload(restored);
+        assertFalse(cancelled.canWorkOrder(order, 14));
+        assertFalse(cancelled.canWorkOrder(cancelled.order(order.id), 14));
+        assertEquals(order.inputs, cancelled.order(order.id).inputs);
+        assertTrue(cancelled.order(order.id).outputs.isEmpty());
+    }
+
     private static Payment payable(CommerceState state, Owner owner, long amount) {
         var entry = new Payment(UUID.randomUUID(), owner, amount, "Trade proceeds");
         state.payments.put(entry.id, entry);

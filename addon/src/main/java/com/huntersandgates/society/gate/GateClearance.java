@@ -105,6 +105,18 @@ final class GateClearance {
         }
     }
 
+    // The native reservation remains provider owned. The stamp only ties a future
+    // application to this exact roster. It cannot authorize payment or entry.
+    record PartyPreview(String stamp, String feedback) {}
+    static PartyPreview preview(Plan plan, int capacity, String access, String risk) {
+        if (plan == null || plan.route() != Route.INDEPENDENT_HELP)
+            return new PartyPreview(null,"Recheck the Gate assessment and team at the Association.");
+        var review = inspect(plan,capacity,access,risk,null,null);
+        if (!review.cleared()) return new PartyPreview(null,review.explanation());
+        return new PartyPreview(plan.identity(),
+                "Party roster checked. Entry still requires current permissions and combat readiness.");
+    }
+
     /** The caller rebuilds every member, access decision and combat check at each boundary.
      * Prior is null only on a new application. An absent stored digest on resume must be passed as "". */
     static Review inspect(Plan plan, int capacity, String accessDenial, String risk,
@@ -113,7 +125,8 @@ final class GateClearance {
         var report = GateRaidRoster.inspect(plan.assessed, members.stream().map(Member::hunter).toList());
         var why = new ArrayList<String>();
         if (prior != null && !plan.identity().equals(prior))
-            why.add("The Gate or team changed. Request fresh clearance.");
+            why.add(prior.isBlank() ? "No current roster review. Request fresh clearance."
+                    : "The Gate or team changed. Request fresh clearance.");
         if (accessDenial == null || !accessDenial.isBlank())
             why.add(accessDenial == null ? "Gate rights are unavailable." : accessDenial);
         if (members.stream().noneMatch(m -> m.hunter.id().equals(plan.leader)))
@@ -132,8 +145,12 @@ final class GateClearance {
             if (members.size()!=1 || !approved || consent.kind()!=Approval.SOLO)
                 why.add("Solo entry requires a specific Association exception.");
         } else {
-            if (report.missingHunters()>0) why.add("Need " + report.missingHunters() + " more eligible Hunters.");
-            if (report.missingRank()>0) why.add("Rank requirement within the team — " + report.missingRank()
+            int missing = report.missingHunters();
+            if (missing>0) why.add("Need " + missing + " more eligible Hunter" + (missing==1 ? "" : "s")
+                    + (plan.assessed==Gate.E ? " (E+)." : "."));
+            // Every eligible Hunter already meets the E quota. Do not count the same gap twice.
+            if (report.missingRank()>0 && (plan.assessed!=Gate.E || missing!=report.missingRank()))
+                why.add("Rank requirement within the team — " + report.missingRank()
                     + " more " + plan.assessed.quotaRank + (plan.assessed.ordinal() <= Gate.C.ordinal()?"+":"")
                     + (report.oneSInstead() ? " or one S." : "."));
         }

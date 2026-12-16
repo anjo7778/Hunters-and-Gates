@@ -24,6 +24,7 @@ import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.init.SololevelingModGameRules;
 import net.solocraft.util.VesselClaimSavedData;
@@ -62,11 +63,19 @@ public final class NativeSocietyMonarchAccess {
 
     static SocietyHunterProfile profile(HunterEntity hunter) {
         if (hunter == null || hunter.getServer() == null || !hunter.getServer().isSameThread()
-                || !HunterPresenceManager.isSocietyCombatant(hunter)) return null;
+                || !hunter.isAlive() || hunter.isRemoved() || !HunterPresenceManager.isSocietyCombatant(hunter)
+                || !(hunter.level() instanceof ServerLevel level) || level.getEntity(hunter.getUUID()) != hunter) return null;
         var saved = cachedOwner(hunter.getServer());
         if (saved == null) return null;
         var profile = HunterPresenceManager.profileFor(saved, hunter);
-        return owner(hunter.getServer(), profile) == saved ? profile : null;
+        if (owner(hunter.getServer(), profile) != saved || !hunter.getUUID().equals(profile.presenceEntityId))
+            return null;
+        return livingIdentity(saved, profile) ? profile : null;
+    }
+
+    // A saved sovereign can authenticate history even when no living body can exercise the title.
+    static boolean livingIdentity(HunterSocietySavedData saved, SocietyHunterProfile profile) {
+        return profile != null && profile.status != HunterLifeStatus.DEAD && eligibleIdentity(saved, profile);
     }
 
     public static Optional<String> identity(MinecraftServer server, SocietyHunterProfile profile) {
@@ -77,6 +86,7 @@ public final class NativeSocietyMonarchAccess {
         var state = carrier.hg$getMonarch();
         if (carrier.hg$getQuarantinedMonarch() != null || state == null || !state.hunterId().equals(profile.hunterId)
                 || state.stage() != NativeMonarchState.Stage.SOVEREIGN
+                || NpcMonarchEligibility.conflictsWithGrowth(profile.hunterId, carrier.hg$getGrowth(), state)
                 || state.monarchId().equals("shadow") && state.retainers().isEmpty()
                 || !MonarchNativeAccess.npcKitBlocker(state.monarchId()).isEmpty()) return Optional.empty();
         return MonarchRoster.byId(state.monarchId()).flatMap(MonarchNativeAccess::claimKey)
@@ -97,6 +107,11 @@ public final class NativeSocietyMonarchAccess {
         var previous = carrier.hg$getMonarch();
         boolean permitted = progressionPermitted(server, saved, profile);
         try {
+            if (previous != null && !previous.hunterId().equals(profile.hunterId))
+                throw new IllegalArgumentException("Monarch owner mismatch");
+            // A mixed checkpoint is not a vacancy. Keep both records intact for reconciliation.
+            if (NpcMonarchEligibility.conflictsWithGrowth(profile.hunterId, carrier.hg$getGrowth(), previous))
+                return false;
             if (previous == null) {
                 if (!permitted || !MonarchWorldSettings.mode(server).autonomousNpcs()
                         || !NativeMonarchState.selected(server.overworld().getSeed(), profile.hunterId,
@@ -111,7 +126,6 @@ public final class NativeSocietyMonarchAccess {
                         profile.trainingSessions, profile.raids, profile.wins));
                 saved.setDirty(); return true;
             }
-            if (!previous.hunterId().equals(profile.hunterId)) throw new IllegalArgumentException("Monarch owner mismatch");
             boolean familyPermitted = permitted && MonarchRoster.byId(previous.monarchId())
                     .filter(d -> familyPermitted(server, profile, d)).isPresent();
             var next = familyPermitted ? previous.observe(profile.trainingSessions, profile.raids, profile.wins)
@@ -125,7 +139,9 @@ public final class NativeSocietyMonarchAccess {
                 var definition = MonarchRoster.byId(next.monarchId()).orElseThrow();
                 var key = MonarchNativeAccess.claimKey(definition).orElseThrow();
                 var claims = VesselClaimSavedData.get(server.overworld());
-                if (claims.tryClaim(key, profile.hunterId, claimLimit(server))) next = sovereign;
+                // A prior native commit may have reached disk before this Hunter's earned transition.
+                if (MonarchNativeAccess.holdsClaim(server, profile.hunterId, key)
+                        || claims.tryClaim(key, profile.hunterId, claimLimit(server))) next = sovereign;
             }
             // Native and Society saved data are separate files. A previously earned sovereign may repair a
             // missing same-identity claim after an interrupted save, under the same current admission limits.
@@ -146,6 +162,7 @@ public final class NativeSocietyMonarchAccess {
     }
 
     private static boolean familyPermitted(MinecraftServer server, SocietyHunterProfile profile, MonarchRoster.Definition definition) {
+        if (!NpcMonarchEligibility.permitsTitle(definition.id())) return false;
         // Candidacy follows the native class; world availability still governs this later job.
         String family = definition.npcFamilyId();
         var existing = carrier(profile).hg$getMonarch();
@@ -162,9 +179,17 @@ public final class NativeSocietyMonarchAccess {
         return settings == null || settings.plan().mode() != SocietyGenerationPlan.Mode.ORIGINAL || settings.dynamicProgression();
     }
 
+    static boolean eligibleIdentity(HunterSocietySavedData saved, SocietyHunterProfile profile) {
+        if (saved == null || saved.getPlayerProfile(profile.hunterId) != null) return false;
+        var carrier = (SocietyServicesCarrier) (Object) saved;
+        if (carrier.hg$getQuarantinedServices() != null) return false;
+        var services = carrier.hg$getServices();
+        return services != null && NpcMonarchEligibility.permitsCareer(profile.hunterId, services.life(), services.civic());
+    }
+
     private static boolean progressionPermitted(MinecraftServer server, HunterSocietySavedData saved, SocietyHunterProfile profile) {
         var carrier = carrier(profile);
-        return saved != null && PowerPolicyServer.healthy(server) && MonarchWorldSettings.active(server)
+        return eligibleIdentity(saved, profile) && PowerPolicyServer.healthy(server) && MonarchWorldSettings.active(server)
                 && dynamicProgression(saved) && MonarchWorldSettings.mode(server).allowsNpcs()
                 && profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested && !profile.canonical
                 && profile.injuryDaysRemaining <= 0 && profile.operationalState != HunterOperationalState.RECOVERING
@@ -190,6 +215,7 @@ public final class NativeSocietyMonarchAccess {
         var state = carrier(profile).hg$getMonarch();
         var definition = MonarchRoster.byId("shadow").orElseThrow();
         return state != null && state.hunterId().equals(profile.hunterId) && state.monarchId().equals("shadow")
+                && !NpcMonarchEligibility.conflictsWithGrowth(profile.hunterId, carrier(profile).hg$getGrowth(), state)
                 && state.revision() < Long.MAX_VALUE && state.retainers().size() < NativeMonarchState.MAX_RETAINERS
                 && MonarchNativeAccess.npcKitBlocker("shadow").isEmpty()
                 && primaryMasterBlocker(hunter.getServer(), profile, definition).isEmpty();
@@ -236,11 +262,13 @@ public final class NativeSocietyMonarchAccess {
 
     /** Read-only qualification report. Career counters alone cannot bypass earned family mastery or native slots. */
     public static String ascensionBlocker(MinecraftServer server, SocietyHunterProfile profile, NativeMonarchState state) {
-        if (owner(server, profile) == null || state == null || !state.hunterId().equals(profile.hunterId))
+        var saved = owner(server, profile);
+        if (!eligibleIdentity(saved, profile) || state == null || !state.hunterId().equals(profile.hunterId))
             return "An authenticated saved Hunter is required.";
+        if (!NpcMonarchEligibility.permitsTitle(state.monarchId())) return "This advancement is reserved for players.";
         if (!PowerPolicyServer.healthy(server) || !MonarchWorldSettings.active(server)
                 || !MonarchWorldSettings.mode(server).allowsNpcs()) return "NPC Monarch ascension is paused by world settings.";
-        if (!dynamicProgression(owner(server, profile))) return "Future Society progression is paused by world settings.";
+        if (!dynamicProgression(saved)) return "Future Society progression is paused by world settings.";
         var carrier = carrier(profile);
         if (profile.status != HunterLifeStatus.ACTIVE || profile.retirementRequested || profile.canonical
                 || profile.injuryDaysRemaining > 0 || profile.operationalState == HunterOperationalState.RECOVERING
@@ -249,6 +277,8 @@ public final class NativeSocietyMonarchAccess {
                 || carrier.hg$getGrowth() == null || !carrier.hg$getGrowth().hunterId().equals(profile.hunterId)
                 || carrier.hg$getPowers() == null)
             return "This Hunter is not eligible for ascension.";
+        if (NpcMonarchEligibility.conflictsWithGrowth(profile.hunterId, carrier.hg$getGrowth(), state))
+            return "The saved career records need reconciliation.";
         var definition = MonarchRoster.byId(state.monarchId()).orElse(null);
         if (definition == null) return "The saved Monarch identity is not registered in this roster.";
         if (state.stage() != NativeMonarchState.Stage.SOVEREIGN
@@ -313,13 +343,9 @@ public final class NativeSocietyMonarchAccess {
     }
 
     public static String status(HunterEntity hunter) {
-        if (hunter == null || hunter.getServer() == null || !hunter.getServer().isSameThread()
-                || !HunterPresenceManager.isSocietyCombatant(hunter)) return "No authenticated Society Hunter is selected.";
+        var profile = profile(hunter);
+        if (profile == null) return "No authenticated Society Hunter is selected.";
         var server = hunter.getServer();
-        var saved = cachedOwner(server);
-        if (saved == null) return "No authenticated Society Hunter is selected.";
-        var profile = HunterPresenceManager.profileFor(saved, hunter);
-        if (owner(server, profile) == null) return "No authenticated Society Hunter is selected.";
         if (carrier(profile).hg$getQuarantinedMonarch() != null) return "Saved Monarch candidacy is unreadable and preserved; progression is paused.";
         return status(server, profile);
     }

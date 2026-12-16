@@ -1,5 +1,6 @@
 package com.huntersandgates.society.civic;
 
+import com.huntersandgates.society.life.LifeState;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -57,7 +58,99 @@ public final class CivicCrimeState {
     public List<Transfer> transfers() { return List.copyOf(transfers.values()); }
     public Cell cell(UUID id) { return cells.get(id); }
     public Dossier dossier(UUID id) { return dossiers.get(id); }
+    /** Original affiliation also protects former participants from automatic regrouping or targeting.
+     * It does not authorize a new assignment. */
     public boolean member(UUID id) { return cells.values().stream().anyMatch(c -> c.members().contains(id)); }
+
+    public enum Choice { STAY, DECLINE_ASSIGNMENT, LEAVE }
+    public enum Standing { ORIGINAL_ROSTER, MEMBER, DECLINED, LEFT, UNVERIFIED }
+
+    /** Private projection of this NPC's own decision. No packet, officer or rumor can supply it. */
+    public record Decision(UUID cell, long formedCycle, UUID hunter, Choice choice, long decidedCycle,
+                           long confirmedThrough) {}
+
+    @FunctionalInterface
+    public interface Decisions {
+        // Read the existing decision owner through this cycle. Missing or disputed evidence returns null.
+        // LEAVE closes this membership permanently. Never synthesize STAY from the historical roster.
+        Decision current(UUID cell, UUID hunter, long cycle);
+    }
+
+    // Reader only, never a second copy of membership or history. Bind once to each loaded
+    // civic owner before processing opportunities in a world with decision records.
+    private Decisions decisions;
+
+    public void bindDecisions(Decisions source) {
+        Objects.requireNonNull(source);
+        if (decisions != null && decisions != source)
+            throw new IllegalStateException("Private membership decisions already bound");
+        decisions = source;
+    }
+
+    /** One group opportunity per cycle. Declining it does not withdraw from the group. */
+    public Standing standing(UUID cell, UUID hunter, long cycle) {
+        var current = cells.get(cell);
+        if (current == null || hunter == null || cycle < current.formedCycle()
+                || cycle < current.lastAttemptCycle() || !current.members().contains(hunter))
+            return Standing.UNVERIFIED;
+        if (decisions == null) return Standing.ORIGINAL_ROSTER;
+        var evidence = decisions.current(cell, hunter, cycle);
+        if (evidence == null || !cell.equals(evidence.cell()) || !hunter.equals(evidence.hunter())
+                || current.formedCycle() != evidence.formedCycle() || evidence.choice() == null
+                || evidence.decidedCycle() < current.formedCycle() || evidence.decidedCycle() > cycle
+                || evidence.confirmedThrough() != cycle) return Standing.UNVERIFIED;
+        return switch (evidence.choice()) {
+            case LEAVE -> Standing.LEFT;
+            case DECLINE_ASSIGNMENT -> evidence.decidedCycle() == cycle ? Standing.DECLINED : Standing.MEMBER;
+            case STAY -> Standing.MEMBER;
+        };
+    }
+
+    /** The original admission criteria also apply to each new voluntary proposal. */
+    static boolean willing(CivicState state, LifeState life, UUID id, int morality, int greed, long cycle) {
+        if (state.crimeIntensity() == 0 || morality > 30 || greed < 65) return false;
+        var registration = state.registration(id);
+        var person = life.person(id);
+        return registration != null && !registration.player() && registration.registeredCycle() <= cycle
+                && registration.status() != CivicState.LicenseStatus.DECEASED && state.memorial(id) == null
+                && person != null && person.active() && !person.dead() && !person.canonical()
+                && person.enrolledCycle() <= cycle && person.lastCycle() <= cycle
+                && person.career() == LifeState.Career.HUNTER;
+    }
+
+    /** An ephemeral choice, never saved as authority for a future encounter. */
+    record Proposal(List<UUID> members, boolean declined) {
+        boolean allowsTheft(Cell cell) {
+            // Never turn a declined research or market proposal into a different dispute.
+            return members.size() >= 2 && (cell.purpose() == Purpose.ROGUE || !declined)
+                    && (cell.purpose() != Purpose.SECRET_RESEARCH || cell.studies() == 0);
+        }
+    }
+
+    static Proposal proposal(List<UUID> willing, int available, LifeState life, long cycle) {
+        var members = compatible(willing, life, cycle);
+        return new Proposal(members, members.size() < available);
+    }
+
+    /** At most four current volunteers, in roster order. Refusal changes no membership or memory. */
+    static List<UUID> compatible(List<UUID> volunteers, LifeState life, long cycle) {
+        if (volunteers.size() < 2 || volunteers.size() > 4 || cycle < 0) return List.of();
+        for (int first = 0; first < volunteers.size() - 1; first++) {
+            var group = new ArrayList<UUID>();
+            next: for (int i = first; i < volunteers.size(); i++) {
+                var id = volunteers.get(i);
+                for (UUID other : group) {
+                    if (other.equals(id)) continue next;
+                    var bond = life.relationship(other, id);
+                    if (bond != null && (bond.lastCycle() > cycle || bond.declinesCooperation())) continue next;
+                }
+                group.add(id);
+            }
+            if (group.size() >= 2) return List.copyOf(group);
+        }
+        return List.of();
+    }
+
     public boolean form(UUID id, int country, int city, Purpose purpose, List<UUID> members, long cycle) {
         Cell value = new Cell(id,country,city,purpose,members,cycle,-1,0,0,0);
         if (cells.size() >= MAX_CELLS || cells.containsKey(id) || members.stream().anyMatch(this::member)) return false;
@@ -70,6 +163,8 @@ public final class CivicCrimeState {
     public boolean canTransfer(UUID id, UUID cell, Trade kind, long cycle) {
         Cell value = cells.get(cell);
         if (value == null || transfers.containsKey(id) || cycle <= transferFloor || cycle != value.lastAttemptCycle()) return false;
+        // One resolved group opportunity cannot be retried under a different action or receipt.
+        if (transfers.values().stream().anyMatch(t -> t.cell().equals(cell) && t.cycle() == cycle)) return false;
         if (transfers.size() >= MAX_TRANSFERS && transfers.values().stream().noneMatch(t -> t.cycle() < cycle)) return false;
         return switch (kind) { case THEFT -> value.thefts() < Long.MAX_VALUE; case PRIVATE_ITEM -> value.trades() < Long.MAX_VALUE; case RESEARCH -> value.studies() < Long.MAX_VALUE; };
     }

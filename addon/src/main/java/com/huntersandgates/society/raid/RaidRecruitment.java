@@ -113,7 +113,7 @@ public final class RaidRecruitment {
         return pool;
     }
 
-    private static Review unverified() {
+    static Review unverified() {
         return new Review(false, false, new Combat(0, Set.of(Need.UNVERIFIED)));
     }
 

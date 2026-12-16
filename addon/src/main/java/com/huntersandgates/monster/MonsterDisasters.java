@@ -208,7 +208,8 @@ public final class MonsterDisasters {
         boolean changed = false;
         for (UUID responder : responders.stream().filter(Objects::nonNull).sorted().toList()) if (i.responders.size() < MAX_RESPONDERS) changed |= i.responders.add(responder);
         if (changed) { witness(incident,day); emit(i,day,EventKind.RESPONSE); }
-        if (resolved && !i.nativeResolved) { i.nativeResolved = true; changed = true; }
+        // Late witnesses remain useful, but a present-day population check cannot prove an earlier clear.
+        if (resolved && !i.nativeResolved && currentSnapshot(i, day)) { i.nativeResolved = true; changed = true; }
         if (changed) i.latestExternalDay = Math.max(i.latestExternalDay,day);
         return changed;
     }
@@ -235,6 +236,10 @@ public final class MonsterDisasters {
         if (day <= evaluatedDay) return false;
         evaluatedDay = day; return refresh(state,day);
     }
+    private boolean currentSnapshot(Incident i, long day) {
+        return day >= evaluatedDay && day >= i.latestExternalDay && day >= i.lastExpansionDay
+                && day >= i.changedDay && day >= i.clearedDay;
+    }
     /** Metrics are evaluated from a single committed domain snapshot, never by summing an independent roster. */
     public boolean refresh(MonsterSocietyState state, long day) {
         Map<UUID,int[]> totals = new HashMap<>();
@@ -245,7 +250,7 @@ public final class MonsterDisasters {
         }
         boolean changed = false;
         for (Incident i : incidents.values()) {
-            if (day < i.latestExternalDay) continue;
+            if (!currentSnapshot(i, day)) continue;
             int[] total = totals.get(i.id);
             int oldPop = i.population, oldTerritories = i.territories, oldSeverity = i.severity;
             i.population = total[0]; i.territories = total[1]; i.peakPopulation = Math.max(i.peakPopulation,i.population);

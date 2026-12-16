@@ -8,6 +8,8 @@ import com.huntersandgates.citylife.ImportedPremises.Survey;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import com.huntersandgates.transport.service.TransportState;
+import com.huntersandgates.transport.service.TransportCodec;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -159,5 +161,248 @@ class ImportedPremisesTest {
         assertTrue(state.households().isEmpty());
         assertTrue(district(two, one).ready(CityLifeCodec.decode(CityLifeCodec.encode(state)), ID, OPEN));
         assertFalse(district(site(FacilityKind.HOUSE)).commission(state, ID, OPEN));
+    }
+
+    private static final Position COUNTER = new Position(2,70,0);
+    private static final Survey SHOP_OPEN = new Survey() {
+        public Step step(Position p) { return OPEN.step(p); }
+        public Position counter(Site site) { return COUNTER; }
+        public boolean usable(Site site) { return true; }
+    };
+    private static UUID staff(CityLifeState state) {
+        assertTrue(state.registerFacility("housing/elm/1","APARTMENT",0,0,"Elm apartments"));
+        var clerk = state.civilians().stream().filter(c -> c.job() == CityLifeState.Job.CLERK).findFirst().orElseThrow();
+        assertTrue(state.employ(clerk.id(),ID));
+        clerk.location = ID;
+        clerk.routine = CityLifeState.Routine.WORKING;
+        return clerk.id();
+    }
+    @Test void marketAdviceNeedsAWorkingClerkAndLiveBodyAgainAfterReload() {
+        var district = district(site(FacilityKind.SHOP));
+        var state = state();
+        assertTrue(district.commission(state,ID,SHOP_OPEN));
+        assertFalse(district.staffedShop(state,ID,SHOP_OPEN,COUNTER,END,ACTOR,1,c -> true));
+        var clerk = staff(state);
+        String before = CityLifeCodec.encode(state);
+        assertTrue(district.staffedShop(state,ID,SHOP_OPEN,COUNTER,END,ACTOR,1,c -> clerk.equals(c.id())));
+        assertEquals(before,CityLifeCodec.encode(state));
+        var reopened = CityLifeCodec.decode(before);
+        assertFalse(district.staffedShop(reopened,ID,SHOP_OPEN,COUNTER,END,ACTOR,2,c -> false));
+        assertTrue(district.staffedShop(reopened,ID,SHOP_OPEN,COUNTER,END,ACTOR,2,c -> clerk.equals(c.id())));
+        assertEquals(before,CityLifeCodec.encode(reopened));
+        reopened.civilian(clerk).routine = CityLifeState.Routine.COMMUTING;
+        assertFalse(district.staffedShop(reopened,ID,SHOP_OPEN,COUNTER,END,ACTOR,2,c -> true));
+    }
+    @Test void wrongVisitorUnreachableCounterAndClosureHaveNoMarketAdvice() {
+        var district = district(site(FacilityKind.SHOP));
+        var state = state();
+        assertTrue(district.commission(state,ID,SHOP_OPEN));
+        var clerk = staff(state);
+        var unavailable = new Survey() {
+            public Step step(Position p) { return OPEN.step(p); }
+            public Position counter(Site site) { return COUNTER; }
+            public boolean usable(Site site) { return false; }
+        };
+        String before = CityLifeCodec.encode(state);
+        assertFalse(district.staffedShop(state,ID,SHOP_OPEN,COUNTER,END,clerk,1,c -> true));
+        assertFalse(district.staffedShop(state,ID,SHOP_OPEN,COUNTER,DOOR,ACTOR,1,c -> true));
+        assertFalse(district.staffedShop(state,ID,SHOP_OPEN,END,END,ACTOR,1,c -> true));
+        assertFalse(district.staffedShop(state,ID,OPEN,COUNTER,END,ACTOR,1,c -> true));
+        assertFalse(district.staffedShop(state,ID,unavailable,COUNTER,END,ACTOR,1,c -> true));
+        assertEquals(before,CityLifeCodec.encode(state));
+        state.property(ID).locked = true;
+        assertFalse(district.staffedShop(state,ID,SHOP_OPEN,COUNTER,END,ACTOR,1,c -> true));
+        state.property(ID).guests.add(ACTOR);
+        assertTrue(state.property(ID).mayEnter(ACTOR,1));
+        assertFalse(district.staffedShop(state,ID,SHOP_OPEN,COUNTER,END,ACTOR,1,c -> true));
+    }
+
+    @Test void importedShiftRetainsOnlyAnObservedAssignedClerkOnTheDeskFloor() {
+        var shop = district(site(FacilityKind.SHOP));
+        var state = state();
+        assertTrue(shop.commission(state,ID,SHOP_OPEN));
+        UUID id = staff(state);
+        var clerk = state.civilian(id);
+        var here = new ImportedPremises.ClerkView(id,clerk.health(),3.5,70,0.5);
+        var before = CityLifeCodec.encode(state);
+        assertTrue(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+        assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,null));
+        for (var wrong : List.of(
+                new ImportedPremises.ClerkView(ACTOR,clerk.health(),3.5,70,0.5),
+                new ImportedPremises.ClerkView(id,clerk.health()-1,3.5,70,0.5),
+                new ImportedPremises.ClerkView(id,clerk.health(),3.5,71,0.5),
+                new ImportedPremises.ClerkView(id,clerk.health(),5.01,70,0.5),
+                new ImportedPremises.ClerkView(id,clerk.health(),Double.NaN,70,0.5)))
+            assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,wrong));
+        assertEquals(before,CityLifeCodec.encode(state));
+        clerk.destination = clerk.home();
+        assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+        clerk.destination = "";
+        clerk.trip = new UUID(9,1);
+        assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+        clerk.trip = null;
+        clerk.location = clerk.home();
+        assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+        clerk.location = ID;
+        assertTrue(state.business(ID).employees.remove(id));
+        assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+    }
+
+    @Test void reopenNeedsCurrentEmployeeAndMatchingOpenCounter() {
+        var shop = district(site(FacilityKind.SHOP));
+        var state = state();
+        assertTrue(shop.commission(state,ID,SHOP_OPEN));
+        UUID id = staff(state);
+        var original = state.civilian(id);
+        original.position = new Position(3,70,0);
+        var save = CityLifeCodec.encode(state);
+        var reopened = CityLifeCodec.decode(save);
+        var clerk = reopened.civilian(id);
+        assertNotSame(original,clerk);
+        assertFalse(shop.retainsShopClerk(reopened,ID,SHOP_OPEN,COUNTER,clerk,null));
+        var now = new ImportedPremises.ClerkView(id,clerk.health(),3.5,70,0.5);
+        assertFalse(shop.retainsShopClerk(reopened,ID,SHOP_OPEN,COUNTER,original,now));
+        assertFalse(shop.retainsShopClerk(reopened,ID,OPEN,COUNTER,clerk,now));
+        assertFalse(shop.retainsShopClerk(reopened,ID,SHOP_OPEN,END,clerk,now));
+        assertTrue(shop.retainsShopClerk(reopened,ID,SHOP_OPEN,COUNTER,clerk,now));
+        assertEquals(save, CityLifeCodec.encode(reopened));
+        reopened.property(ID).locked = true;
+        assertFalse(shop.retainsShopClerk(reopened,ID,SHOP_OPEN,COUNTER,clerk,now));
+        reopened.property(ID).locked = false;
+        reopened.recordRepair(new CityLifeState.RepairJob(new UUID(9,2),ID,
+                List.of(new CityLifeState.RepairBlock(COUNTER,"minecraft:stone",java.util.Map.of())),1));
+        assertFalse(shop.retainsShopClerk(reopened,ID,SHOP_OPEN,COUNTER,clerk,now));
+        assertFalse(shop.staffedShop(reopened,ID,SHOP_OPEN,COUNTER,END,ACTOR,1,c -> true));
+    }
+
+    @Test void publicShopCannotShareACounterOrUseAnotherDistrictReview() {
+        var state = state();
+        var site = site(FacilityKind.SHOP);
+        var shop = district(site);
+        assertTrue(shop.commission(state,ID,SHOP_OPEN));
+        var clerk = state.civilian(staff(state));
+        var here = new ImportedPremises.ClerkView(clerk.id(),clerk.health(),3.5,70,0.5);
+        var other = new Site("oak","2",FacilityKind.SHOP,"Oak 2",new Position(10,70,0),
+                List.of(new Position(9,70,0),new Position(10,70,0),new Position(11,70,0)));
+        var both = district(site,other);
+        assertFalse(both.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+        var stale = new Survey() {
+            public boolean accepts(ImportedPremises candidate) { return candidate == both; }
+            public Step step(Position p) { return OPEN.step(p); }
+            public Position counter(Site s) { return COUNTER; }
+            public boolean usable(Site s) { return true; }
+        };
+        assertFalse(shop.retainsShopClerk(state,ID,stale,COUNTER,clerk,here));
+        assertTrue(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,here));
+    }
+
+    private static CivilianShifts basicShift(long solar) {
+        return CivilianShifts.basic(com.huntersandgates.evolution.time.CalendarPosition.fromNativeDayTime(solar));
+    }
+
+    @Test void onlyAnArrivedAndSettledAssignmentCanServeTheReviewedCounterAcrossReload() throws Exception {
+        var shop = district(site(FacilityKind.SHOP));
+        var state = state();
+        assertTrue(shop.commission(state,ID,SHOP_OPEN));
+        assertTrue(state.registerFacility("home/1","APARTMENT",0,0,"Home"));
+        var clerk = state.civilians().stream().filter(c -> c.job() == CityLifeState.Job.CLERK).findFirst().orElseThrow();
+        assertTrue(state.employ(clerk.id(),ID));
+        var day = basicShift(6*24_000L);
+        long slot = com.huntersandgates.integration.WorldClockDomains.routines(12000,6*24_000L).pollSlot();
+        assertTrue(day.working(clerk,0));
+        assertFalse(day.attending(clerk,slot));
+        assertNull(shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+
+        // A controlled ticket exercises existing arrival reconciliation. No production service is registered.
+        var trips = new TransportState();
+        var actor = new TransportState.Actor(TransportState.ActorKind.CIVILIAN,clerk.id());
+        var leg = new TransportState.Route("fixture",clerk.home(),ID,TransportState.Mode.BUS,
+                0,125,6,3,1,TransportState.ServiceStatus.READY,"fixture",List.of("edge/0"));
+        trips.register(leg);
+        clerk.lastRoutineSlot = slot;
+        day.beginCommute(clerk);
+        clerk.destination = ID;
+        var ticket = trips.book(new UUID(91,17),actor,TransportState.Purpose.COMMUTE,List.of(leg),2,"");
+        assertTrue(state.spendCivilian(clerk.id(),ticket.paid()));
+        clerk.trip = ticket.id();
+        trips.advanceOffscreen(ticket.id(),3);
+        CivilianEmployment.reconcile(state,clerk,trips.trip(ticket.id()));
+        assertEquals(clerk.home(),clerk.location());
+        assertFalse(day.settle(state,clerk,3,false));
+        assertFalse(day.attending(clerk,slot));
+        assertNull(shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+        var bytes = new java.io.ByteArrayOutputStream();
+        net.minecraft.nbt.NbtIo.write(TransportCodec.encode(trips),new java.io.DataOutputStream(bytes));
+        trips = TransportCodec.decode(net.minecraft.nbt.NbtIo.read(
+                new java.io.DataInputStream(new java.io.ByteArrayInputStream(bytes.toByteArray()))));
+        state = CityLifeCodec.decode(CityLifeCodec.encode(state));
+        clerk = state.civilian(actor.id());
+        trips.advanceOffscreen(ticket.id(),5);
+        assertEquals(TransportState.Status.ARRIVED,trips.trip(ticket.id()).status());
+        assertFalse(day.attending(clerk,slot));
+        CivilianEmployment.reconcile(state,clerk,trips.trip(ticket.id()));
+        assertEquals(ID,clerk.location());
+        assertNull(clerk.position());
+        assertFalse(day.attending(clerk,slot));
+        assertTrue(day.settle(state,clerk,5,false));
+        assertTrue(day.attending(clerk,slot));
+        assertEquals(COUNTER,shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+        assertFalse(shop.retainsShopClerk(state,ID,SHOP_OPEN,COUNTER,clerk,null));
+        var saved = CityLifeCodec.encode(state);
+        var previous = clerk;
+        state = CityLifeCodec.decode(saved);
+        clerk = state.civilian(actor.id());
+        CivilianEmployment.reconcile(state,clerk,trips.trip(ticket.id()));
+        assertFalse(day.settle(state,clerk,6,false));
+        assertTrue(day.attending(clerk,slot));
+        assertFalse(day.attending(clerk,slot+1));
+        assertFalse(basicShift(6*24_000L+12000).attending(clerk,slot));
+        assertFalse(basicShift(7*24_000L).attending(clerk,slot));
+        assertFalse(CivilianShifts.SUSPENDED.attending(clerk,slot));
+        assertFalse(CivilianShifts.LEGACY.attending(clerk,slot));
+        assertNull(shop.shopWorkplace(state,ID,SHOP_OPEN,previous));
+        assertNull(shop.shopWorkplace(state,ID,OPEN,clerk));
+        assertEquals(COUNTER,shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+        assertEquals(saved,CityLifeCodec.encode(state));
+        assertEquals(state.initialCapital(),state.totalGold()+trips.revenue(0));
+        state.property(ID).locked = true;
+        assertNull(shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+        state.property(ID).locked = false;
+        assertEquals(COUNTER,shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+        assertTrue(state.registerFacility("other/shop","SHOP",0,0,"Other"));
+        assertTrue(state.business(ID).employees.remove(clerk.id()));
+        clerk.workplace = "";
+        assertTrue(state.employ(clerk.id(),"other/shop"));
+        assertFalse(day.attending(clerk,slot));
+        assertNull(shop.shopWorkplace(state,ID,SHOP_OPEN,clerk));
+        var moved = CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertNull(shop.shopWorkplace(moved,ID,SHOP_OPEN,moved.civilian(actor.id())));
+    }
+
+    @Test void shiftEvidenceRequiresAnOpenWatchAndNoOutstandingRecoveryOrJourney() {
+        var shop = district(site(FacilityKind.SHOP));
+        var state = state();
+        assertTrue(shop.commission(state,ID,SHOP_OPEN));
+        var clerk = state.civilian(staff(state));
+        var day = basicShift(6*24_000L);
+        clerk.lastRoutineSlot = 7;
+        assertFalse(day.attending(clerk,7));
+        var business = state.business(ID);
+        state.publicFunds.merge(0,business.cash,Long::sum);
+        business.cash = 0;
+        assertFalse(day.settle(state,clerk,5,false));
+        assertEquals(0,business.totalWages);
+        assertTrue(day.attending(clerk,7));
+        clerk.recoveryUntil = 9;
+        assertFalse(day.attending(clerk,7));
+        clerk.recoveryUntil = -1;
+        clerk.destination = clerk.home();
+        assertFalse(day.attending(clerk,7));
+        clerk.destination = "";
+        clerk.trip = new UUID(3,4);
+        assertFalse(day.attending(clerk,7));
+        clerk.trip = null;
+        clerk.commuteShiftDay = 6L;
+        assertFalse(day.attending(clerk,7));
     }
 }

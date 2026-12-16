@@ -43,19 +43,21 @@ public final class VehicleOwnershipService {
         return net.solocraft.guild.GuildSavedData.get(player.serverLevel()).allGuilds().stream()
                 .filter(g->player.getUUID().equals(g.ownerUUID)).map(g->g.id).sorted().toList();
     }
-    public record UsedOffer(UUID registration,String model,int condition,long odometer,long price,String garage){}
+    public record UsedOffer(UUID registration,String model,int condition,long odometer,long price,String garage,Vehicle original){}
     private static final String USED="huntersgates_used_listing";
 
     /** Used stock is an actual acquired registration, including its installed native parts. */
     public static List<UsedOffer> used(ServerPlayer player,String dealership){
         var dealer=dealer(player,dealership);var state=TransportService.state(player.server);
         if(dealer==null||state==null)return List.of();
-        return state.vehicles().stream().filter(v->listedAt(player.server,v,dealer)).sorted(Comparator.comparing(Vehicle::id)).limit(64)
-                .map(v->new UsedOffer(v.id(),v.model(),v.condition(),v.odometer(),usedPrice(v,85),v.garage())).toList();
+        return state.vehicles().stream().filter(v->listedAt(player.server,v,dealer))
+                .filter(v->CityLifeService.canUseGarage(player,v.garage())).sorted(Comparator.comparing(Vehicle::id)).limit(64)
+                .map(v->new UsedOffer(v.id(),v.model(),v.condition(),v.odometer(),usedPrice(v,85),v.garage(),v)).toList();
     }
     public static long buybackQuote(ServerPlayer player,String dealership,UUID id){
         var dealer=dealer(player,dealership);var state=TransportService.state(player.server);var v=state==null?null:state.vehicle(id);
-        if(dealer==null||v==null||!controlsOwner(player,v.owner())||!saleReady(player.server,v,dealer)||v.nativeData().isEmpty())return -1;
+        if(dealer==null||v==null||!controlsOwner(player,v.owner())||!saleReady(player.server,v,dealer)
+                ||!CityLifeService.canUseGarage(player,v.garage()))return -1;
         return usedPrice(v,60);
     }
     public static TransportService.TripResult sellUsed(ServerPlayer player,String dealership,UUID id,long expectedPrice){
@@ -74,21 +76,28 @@ public final class VehicleOwnershipService {
         state.captureVehicle(id,saved.toString(),v.odometer(),v.condition(),VehicleStatus.STORED);SocietyServices.changed(player.server);
         return ok("Sold for "+price+" "+WorldCredits.unitLabel(player)+". The same vehicle, wear and installed parts are now in this dealership's used stock.",id);
     }
-    public static TransportService.TripResult buyUsed(ServerPlayer player,String dealership,UUID id,long expectedPrice){
-        return buyUsedFor(player,dealership,id,expectedPrice,new Actor(ActorKind.PLAYER,player.getUUID()));
+    public static TransportService.TripResult buyUsed(ServerPlayer player,String dealership,Vehicle selected,long expectedPrice){
+        return buyUsedFor(player,dealership,selected,expectedPrice,new Actor(ActorKind.PLAYER,player.getUUID()));
     }
-    public static TransportService.TripResult buyUsedGuild(ServerPlayer player,String dealership,UUID id,long expectedPrice,UUID guild){
-        return buyUsedFor(player,dealership,id,expectedPrice,new Actor(ActorKind.GUILD,guild));
+    public static TransportService.TripResult buyUsedGuild(ServerPlayer player,String dealership,Vehicle selected,long expectedPrice,UUID guild){
+        return buyUsedFor(player,dealership,selected,expectedPrice,new Actor(ActorKind.GUILD,guild));
     }
-    private static TransportService.TripResult buyUsedFor(ServerPlayer player,String dealership,UUID id,long expectedPrice,Actor buyer){
+    private static TransportService.TripResult buyUsedFor(ServerPlayer player,String dealership,Vehicle selected,long expectedPrice,Actor buyer){
+        if(selected==null)return fail("Select the current used vehicle before purchasing.");
+        UUID id=selected.id();
         var dealer=dealer(player,dealership);var state=TransportService.state(player.server);var v=state==null?null:state.vehicle(id);
-        if(dealer==null||v==null||!controlsOwner(player,buyer)||!listedAt(player.server,v,dealer)||!CityLifeService.canUseGarage(player,v.garage()))
+        if(v!=selected || player.server.getPlayerList().getPlayer(player.getUUID())!=player)
+            return fail("This used listing changed. Review the current vehicle before buying.");
+        if(dealer==null||!controlsOwner(player,buyer)||!listedAt(player.server,v,dealer)||!CityLifeService.canUseGarage(player,v.garage()))
             return fail("Choose an available used vehicle at this dealership using your own account or a guild you own.");
         long price=usedPrice(v,85);if(price!=expectedPrice)return fail("The used-vehicle quote changed; review its current price.");
         CompoundTag saved;
         try{saved=TagParser.parseTag(v.nativeData());saved.getCompound("NeoForgeData").remove(USED);}
         catch(Exception invalid){return fail("The stored vehicle is quarantined; its original components are preserved.");}
         if(!state.hasRevisionRoom(2))return fail("Native transport records cannot commit this purchase; no funds moved.");
+        // Phone leases and terminal rows both carry the exact displayed registration instance.
+        if(TransportService.state(player.server)!=state || state.vehicle(id)!=selected)
+            return fail("This used listing changed. Review the current vehicle before buying.");
         if(!transferMoney(player.server,buyer,v.owner(),price))return fail("This used vehicle costs "+price+" "+WorldCredits.unitLabel(player)+" from the selected owner account.");
         if(!state.transferVehicle(id,v.owner(),buyer,v.garage()))throw new IllegalStateException("Preflighted used-vehicle buyer changed on server thread");
         state.captureVehicle(id,saved.toString(),v.odometer(),v.condition(),VehicleStatus.STORED);SocietyServices.changed(player.server);

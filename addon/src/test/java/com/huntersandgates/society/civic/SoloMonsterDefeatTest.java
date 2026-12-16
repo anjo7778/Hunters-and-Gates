@@ -23,11 +23,16 @@ class SoloMonsterDefeatTest {
     private static final GateKey GATE = new GateKey(new UUID(904, 1), "minecraft:overworld");
 
     private static class Records implements MonsterRecords {
-        MonsterSocietyState ecology = new MonsterSocietyState(0, 0);
+        MonsterSocietyState ecology;
         MonsterCredit credit;
         int reads;
 
         Records(UUID actor, int incidentRank) {
+            this(actor, incidentRank, 0L);
+        }
+
+        Records(UUID actor, int incidentRank, long seed) {
+            ecology = new MonsterSocietyState(seed, 0);
             assertTrue(disasters().observeEscape(INCIDENT, CREATURE, MonsterSocietyState.Species.DRAGON,
                     incidentRank, "Observed escape", new MonsterDisasters.BlockAnchor(8, 64, 8), 0));
             credit = new MonsterCredit(INCIDENT, CREATURE, actor, 6);
@@ -155,16 +160,19 @@ class SoloMonsterDefeatTest {
     }
 
     @Test void persistedDefenseRetainsTheActualPlayerAndVictimButDoesNotSupplyMonsterRank() {
-        var source = new Records(PLAYER, 6);
+        var countries = new CountryState(42, new CountryConfig(1, 4096, 0));
+        var source = new Records(PLAYER, 6, countries.seed());
         source.credit = null;
         var civic = registered();
-        var countries = new CountryState(42, new CountryConfig(1, 4096, 0));
         var region = CivicChronicleSource.countryRegion(countries.seed(), 0);
         var history = WorldChronicle.existingWorld(countries.seed(), 100, WorldChronicle.Era.ESTABLISHED, List.of(region));
         assertTrue(source.disasters().witness(INCIDENT, 0));
         var incident = source.disasters().incident(INCIDENT).orElseThrow();
         var root = MonsterChronicleSource.rootId(incident);
-        MonsterChronicleSource.advance(history, countries, source.ecology, 100, 0, 4);
+        assertEquals(countries.seed(), source.ecology.seed());
+        var imported = MonsterChronicleSource.advance(history, countries, source.ecology, 100, 0, 4);
+        assertTrue(imported.changed());
+        assertEquals(0, imported.blocked());
         history.drain(WorldChronicle.MAX_DRAIN_BUDGET);
         assertEquals(StoryDefense.Action.RECORDED, StoryDefense.accept(history, PLAYER, root, 100));
         var claim = StoryDefense.prepare(history, PLAYER, root, CREATURE).orElseThrow();

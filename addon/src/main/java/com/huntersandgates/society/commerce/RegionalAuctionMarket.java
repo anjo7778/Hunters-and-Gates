@@ -28,6 +28,12 @@ public final class RegionalAuctionMarket {
         this.countries = countries; this.books = Map.copyOf(books);
     }
 
+    // A restored auction may belong to a later cycle than this observation.
+    static boolean contributes(CommerceState.Lot lot, long cycle) {
+        return lot.status == CommerceState.LotStatus.AUCTION && lot.openedCycle <= cycle
+                && cycle < lot.endsCycle && !lot.stack.isEmpty();
+    }
+
     public static RegionalAuctionMarket capture(MinecraftServer server, CommerceState state, long cycle) {
         if (server == null || !server.isSameThread()) throw new IllegalStateException("Regional market requires server thread");
         if (state.lots.isEmpty()) return new RegionalAuctionMarket(null, Map.of());
@@ -36,7 +42,7 @@ public final class RegionalAuctionMarket {
         var countries = saved.state();
         var books = new HashMap<Key, Counts>();
         for (var lot : state.lots.values()) {
-            if (lot.status != CommerceState.LotStatus.AUCTION || lot.endsCycle <= cycle || lot.stack.isEmpty()) continue;
+            if (!contributes(lot, cycle)) continue;
             int country = lot.stockCountry >= 0 ? lot.stockCountry : residence(countries, lot.owner);
             if (country >= countries.config().countryCount()) continue;
             if (country < 0) continue;

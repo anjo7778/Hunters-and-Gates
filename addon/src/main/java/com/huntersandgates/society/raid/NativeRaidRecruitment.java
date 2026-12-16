@@ -182,6 +182,24 @@ public final class NativeRaidRecruitment {
         return true;
     }
 
+    /** The original Gate may have been unloaded during abort. No chunk loads, inferred timeouts or new bookings. */
+    public static boolean cancelledIndependent(HunterSocietySavedData data, UUID group, List<UUID> roster) {
+        if (data==null || group==null || roster==null || roster.size()!=3 || new HashSet<>(roster).size()!=3
+                || data!=currentData()) return false;
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var services=carrier.hg$getServices();
+        if (services==null || carrier.hg$getQuarantinedServices()!=null) return false;
+        var busy=NativeEmergencyTactics.travelling(data);
+        for (UUID id:roster) {
+            var p=data.getHunterProfile(id);
+            if (p==null || !id.equals(p.hunterId) || p.independentActivityGroupId!=null
+                    || p.independentActivityGateId!=null || busy.contains(id) || NativeWithdrawalService.held(p)
+                    || !com.huntersandgates.citylife.IndependentArrival.cancelled(id,group,
+                            services.cityLife().hunterJourney(id),services.transport())) return false;
+        }
+        return true;
+    }
+
     private static HunterSocietySavedData currentData() {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread() || server.overworld() == null)

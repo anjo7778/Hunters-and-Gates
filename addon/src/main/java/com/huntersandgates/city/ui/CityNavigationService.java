@@ -26,15 +26,29 @@ public final class CityNavigationService {
     private static final Map<ServerPlayer,Journey> ACTIVE=new WeakHashMap<>();
     private static final class Journey {
         final String planFingerprint,address;final ResourceKey<Level> dimension;final Point destination;final RoadVehicleRoute router;
+        final ImportedDeskRouting.RoadOffice endpoint;
+        final OfficeRoadArrival<com.huntersandgates.citylife.ImportedInstitution> arrival;
         RoadVehicleRoute.Path path;Set<String> closures;double progress;
         Journey(RoadConstructionPlan plan,RoadVehicleRoute router,RoadVehicleRoute.Path path,Point destination,String address,
-                ResourceKey<Level> dimension,Set<String> closures){
+                ResourceKey<Level> dimension,Set<String> closures,
+                OfficeRoadArrival<com.huntersandgates.citylife.ImportedInstitution> arrival, ImportedDeskRouting.RoadOffice endpoint){
+            this.arrival=arrival;
+            this.endpoint=endpoint;
             planFingerprint=plan.fingerprint();this.router=router;this.path=path;this.destination=destination;this.address=address;
             this.dimension=dimension;this.closures=closures;
         }
     }
     private CityNavigationService(){}
     public static String start(ServerPlayer player,String origin,String destination){
+        return start(player,origin,destination,null,null);
+    }
+    public static String startQuoted(ServerPlayer player,ImportedDeskRouting.RoadOffice from,
+                                     ImportedDeskRouting.RoadOffice to){
+        if(from==null || to==null)return "Reopen the phone for current directions.";
+        return start(player,from.id(),to.id(),from,to);
+    }
+    private static String start(ServerPlayer player,String origin,String destination,
+                                ImportedDeskRouting.RoadOffice expectedFrom,ImportedDeskRouting.RoadOffice expectedTo){
         var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
         var roads=RoadConstructionServer.planFor(player.serverLevel()).orElse(null);
         var transport=TransportService.state(player.server);
@@ -42,11 +56,17 @@ public final class CityNavigationService {
         var from=plan.facility(origin).orElse(null);var to=plan.facility(destination).orElse(null);
         if(from==null||to==null||from.id().equals(to.id())||player.distanceToSqr(Vec3.atCenterOf(from.terminal()))>24*24)
             return "Choose another destination at a nearby city terminal.";
+        var departure=ImportedDeskRouting.roadOffice(player,plan,from);
+        var endpoint=ImportedDeskRouting.roadOffice(player,plan,to);
+        if(departure==null || endpoint==null || expectedFrom!=null && !expectedFrom.matches(departure)
+                || expectedTo!=null && !expectedTo.matches(endpoint))
+            return "Office directions changed. Reopen the phone.";
         var router=new RoadVehicleRoute(roads);var target=new Point(to.entrance().getX(),to.entrance().getZ());var closures=transport.closedRoadEdges();
         ACTIVE.remove(player);
         var path=router.route(new Point(from.entrance().getX(),from.entrance().getZ()),target,closures).orElse(null);
         if(path==null)return "No open road route reaches this destination. Check its rail, ferry or flight services.";
-        ACTIVE.put(player,new Journey(roads,router,path,target,to.address(),player.level().dimension(),closures));
+        ACTIVE.put(player,new Journey(roads,router,path,target,to.address(),player.level().dimension(),closures,
+                ImportedDeskRouting.departure(player,to.id(),plan.fingerprint()),endpoint));
         return "Directions started: "+path.distance()+" blocks to "+to.address()+". Follow the road guidance above your hotbar.";
     }
     public static String stop(ServerPlayer player){ACTIVE.remove(player);return "Road directions ended.";}
@@ -62,8 +82,20 @@ public final class CityNavigationService {
         }
         var destination=journey.path.sample(journey.path.distance(),0);
         if(Math.hypot(destination.x()-player.getX(),destination.z()-player.getZ())<=7&&Math.abs(destination.y()-player.getY())<=3){
-            ACTIVE.remove(player);player.displayClientMessage(Component.literal("Arrived · "+journey.address),true);return;
+            if(journey.endpoint.reception() && !player.isPassenger()){
+                var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
+                var facility=plan==null ? null : plan.facility(journey.endpoint.id()).orElse(null);
+                if(!journey.endpoint.matches(ImportedDeskRouting.roadOffice(player,plan,facility))){
+                    ACTIVE.remove(player,journey);
+                    player.displayClientMessage(Component.literal("Road reached · Office directions unavailable"),true);
+                    return;
+                }
+            }
+            var hint=ImportedDeskRouting.arrival(player,journey.arrival,journey.address);
+            if(!hint.waitForExit())ACTIVE.remove(player,journey);
+            player.displayClientMessage(Component.literal(hint.message()),true);return;
         }
+        if(journey.arrival.waiting()){ACTIVE.remove(player,journey);return;}
         double next=journey.path.project(player.getX(),player.getZ(),journey.progress);
         var closures=transport.closedRoadEdges();
         if(!closures.equals(journey.closures)){

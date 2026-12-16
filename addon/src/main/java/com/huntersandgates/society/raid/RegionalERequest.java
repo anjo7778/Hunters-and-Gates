@@ -17,6 +17,20 @@ public record RegionalERequest(UUID gate, int country, int city, int neighbor) {
         Objects.requireNonNull(gate);
     }
 
+    static CountryState.Citizen eligibleResident(CountryState region, CivicState civic, long cycle,
+                                                 int country, Hunter hunter) {
+        var id = hunter.id();
+        var resident = region.citizen(id);
+        if (resident == null || resident.player() || !resident.active() || !resident.available()
+                || resident.guild() != null || resident.residence() != country
+                || (resident.physicalCountry() >= 0 && resident.physicalCountry() != country)) return null;
+        var license = civic.registration(id);
+        if (license == null || license.player() || license.status() != CivicState.LicenseStatus.ACTIVE
+                || !civic.licenseRecognized(license.country(), country, region)
+                || !civic.authorize(id, country, region, false, cycle).allowed()) return null;
+        return resident;
+    }
+
     /** Empty means this narrow one-vacancy fallback does not apply. Keep native seeker order. */
     Optional<RaidRecruitment.Plan> plan(CountryState region, CivicState civic, long cycle,
                                        List<Hunter> seekers, Function<UUID, RankOneParty.Candidate> stats,
@@ -32,15 +46,8 @@ public record RegionalERequest(UUID gate, int country, int city, int neighbor) {
         var remote = new ArrayList<Hunter>();
         for (var hunter : RaidRecruitment.invitees(List.of(), seekers)) {
             var id = hunter.id();
-            var resident = region.citizen(id);
-            if (resident == null || resident.player() || !resident.active() || !resident.available()
-                    || resident.guild() != null || resident.residence() != country
-                    || (resident.physicalCountry() >= 0 && resident.physicalCountry() != country)
-                    || (resident.city() != city && resident.city() != neighbor)) continue;
-            var license = civic.registration(id);
-            if (license == null || license.player() || license.status() != CivicState.LicenseStatus.ACTIVE
-                    || !civic.licenseRecognized(license.country(), country, region)
-                    || !civic.authorize(id, country, region, false, cycle).allowed()) continue;
+            var resident = eligibleResident(region, civic, cycle, country, hunter);
+            if (resident == null || (resident.city() != city && resident.city() != neighbor)) continue;
             var candidate = stats.apply(id);
             if (candidate == null || !id.equals(candidate.id()) || !RankOneParty.fits(List.of(candidate))) continue;
             (resident.city() == city ? local : remote).add(hunter);

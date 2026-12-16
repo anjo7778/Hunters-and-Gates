@@ -18,9 +18,11 @@ final class PhoneBankSessions {
         return token;
     }
     static PhoneBank.Lease consume(ServerPlayer player, UUID token) {
-        var lease = LEASES.get(player);
-        if (lease == null || !lease.token().equals(token)) return null;
-        LEASES.remove(player);
-        return lease;
+        return consume(LEASES, player, token);
+    }
+
+    static <C> PhoneBank.Lease consume(Map<C, PhoneBank.Lease> sessions, C connection, UUID token) {
+        var lease = sessions.get(connection);
+        return lease != null && lease.token().equals(token) && sessions.remove(connection, lease) ? lease : null;
     }
 }

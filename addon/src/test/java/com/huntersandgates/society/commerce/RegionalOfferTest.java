@@ -35,6 +35,49 @@ class RegionalOfferTest {
         return restored.organization(OFFICE);
     }
 
+    @Test void missingOrMismatchedLinksCannotProveAReleaseAfterRestart() throws IOException {
+        var office = savedOffice().branches().getFirst();
+        var unknown = RegionalOffer.Funding.UNVERIFIED;
+        assertEquals(unknown, RegionalOffer.funding(null, ID, OFFICE, office, 9));
+        for (boolean open : List.of(true, false)) {
+            var wrongGuild = new RegionalOffer(ID, RIVAL, RECRUIT, 7, 16, open);
+            var oldIssue = new RegionalOffer(ID, OFFICE, RECRUIT, 6, 16, open);
+            var substituted = new RegionalOffer(OTHER, OFFICE, RECRUIT, 7, 16, open);
+            assertEquals(unknown, RegionalOffer.funding(wrongGuild, ID, OFFICE, office, 9));
+            assertEquals(unknown, RegionalOffer.funding(oldIssue, ID, OFFICE, office, 9));
+            assertEquals(unknown, RegionalOffer.funding(substituted, ID, OFFICE, office, 9));
+        }
+        assertEquals(unknown, RegionalOffer.funding(OPEN, ID, OFFICE, office, 6));
+        assertEquals(RegionalOffer.Funding.OPEN, RegionalOffer.funding(OPEN, ID, OFFICE, office, 9));
+        var closed = new RegionalOffer(ID, OFFICE, RECRUIT, 7, 16, false);
+        assertEquals(RegionalOffer.Funding.RELEASED, RegionalOffer.funding(closed, ID, OFFICE, office, 9));
+        assertEquals(ID, office.offerId());
+    }
+
+    @Test void verifiedHomeAndOfficeTermsShareOneBudget() throws IOException {
+        var org = savedOffice();
+        var office = org.branches().getFirst();
+        var home = new RegionalOffer(OTHER, OFFICE, new UUID(31, 6), 8, 12, true);
+        assertEquals(RegionalOffer.Funding.OPEN, RegionalOffer.funding(home, OTHER, OFFICE, null, 12));
+        assertEquals(RegionalOffer.Funding.RELEASED, RegionalOffer.funding(home, OTHER, OFFICE, null, 13));
+        assertEquals(RegionalOffer.Funding.UNVERIFIED, RegionalOffer.funding(home, ID, OFFICE, null, 9));
+        assertEquals(RegionalOffer.Funding.UNVERIFIED, RegionalOffer.funding(home, OTHER, RIVAL, null, 9));
+        var invalid = new RegionalOffer(OTHER, OFFICE, RECRUIT, 8, 7, true);
+        assertEquals(RegionalOffer.Funding.UNVERIFIED, RegionalOffer.funding(invalid, OTHER, OFFICE, null, 9));
+
+        var policy = org.fiscal();
+        var regional = OPEN.commitment(OFFICE, office, RECRUIT, null, false, 9, 30, 20);
+        var linked = List.of(regional);
+        assertTrue(policy.permitsWithOffers(228, 110, 67, 9, linked, null));
+        assertFalse(policy.permitsWithOffers(228, 110, 84, 9, linked, null));
+        assertTrue(policy.permitsWithOffers(178, 110, 18, 9, linked, null));
+        assertFalse(policy.permitsWithOffers(178, 110, 19, 9, linked, null));
+        var both = List.of(regional, new GuildFiscalRecovery.OpenOffer(OTHER, 12, 30, 20));
+        assertFalse(policy.permitsWithOffers(210, 110, 1, 9, both, null));
+        assertTrue(policy.permitsWithOffers(210, 110, 50, 9, both, ID));
+        assertFalse(policy.permitsWithOffers(209, 110, 50, 9, both, ID));
+    }
+
     @Test void changedAllegianceBlocksTheOriginalOfficeAfterReload() throws IOException {
         var office = savedOffice().branches().getFirst();
         assertTrue(OPEN.canConsider(OFFICE, office, RECRUIT, null, false, 9, 9));

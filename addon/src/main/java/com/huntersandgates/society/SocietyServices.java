@@ -160,11 +160,54 @@ public final class SocietyServices {
         } catch (IllegalArgumentException malformed) { return null; }
     }
 
+    /** Verify the original server-owned phone session without creating or loading a service state. */
+    public static boolean currentPhoneViewer(net.minecraft.server.level.ServerPlayer viewer, SocietyServicesState expected) {
+        var server=viewer.getServer();
+        if (server==null || expected==null) return false;
+        CountryServer.requireThread(server);
+        return !viewer.isRemoved() && server.getPlayerList().getPlayer(viewer.getUUID())==viewer
+                && publishedServices(server)==expected;
+    }
+
+    /** Freight must not rebind history or initialize a service state when given an obsolete city. */
+    public static boolean currentFreightCity(MinecraftServer server, com.huntersandgates.citylife.CityLifeState expected) {
+        if (server == null || !server.isSameThread() || expected == null) return false;
+        var services = publishedServices(server);
+        return services != null && services.cityLife() == expected
+                && PUBLISHED.get(server) == HunterSocietySavedData.get(server.overworld());
+    }
+
     private static SocietyServicesState publishedServices(MinecraftServer server) {
         var data = PUBLISHED.get(server);
         if (data == null) return null;
         var carrier = (SocietyServicesCarrier) (Object) data;
         return carrier.hg$getQuarantinedServices() == null ? carrier.hg$getServices() : null;
+    }
+
+    /** A short-lived observation on the server thread. Never initializes or publishes saved data. */
+    public static final class CitySurveyGeneration {
+        private final SocietyServicesState owner;
+        private final String fingerprint;
+
+        private CitySurveyGeneration(SocietyServicesState owner) {
+            this.owner=owner;
+            this.fingerprint=owner.cityLife().infrastructureFingerprint();
+        }
+
+        public String fingerprint() { return fingerprint; }
+
+        public boolean current(MinecraftServer server) {
+            CountryServer.requireThread(server);
+            return publishedServices(server)==owner && fingerprint.equals(owner.cityLife().infrastructureFingerprint());
+        }
+    }
+
+    public static Optional<CitySurveyGeneration> publishedCitySurvey(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        var services=publishedServices(server);
+        if (services==null || services.cityLife().infrastructureFingerprint()==null
+                || services.cityLife().infrastructureFingerprint().isBlank()) return Optional.empty();
+        return Optional.of(new CitySurveyGeneration(services));
     }
 
     public static void stopPublication(MinecraftServer server) { PUBLISHED.remove(server); }

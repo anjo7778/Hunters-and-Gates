@@ -45,6 +45,12 @@ public final class NativeGrowthCodec {
         if (state.bounded()) {
             var bounded = new CompoundTag();
             bounded.putString("raw_growth_target", state.boundedProgress().rawGrowthTarget().name());
+            if (state.boundedProgress().closedTrainingThrough() != 0)
+                bounded.putLong("closed_training_through", state.boundedProgress().closedTrainingThrough());
+            if (state.boundedProgress().deferredRaid() != 0) {
+                bounded.putLong("deferred_raid", state.boundedProgress().deferredRaid());
+                bounded.putInt("deferred_gate_rank", state.boundedProgress().deferredGateRank());
+            }
             var monarch = state.boundedProgress().monarch();
             bounded.putString("monarch_identity", monarch.identity());
             bounded.putLong("monarch_level", monarch.level());
@@ -85,6 +91,18 @@ public final class NativeGrowthCodec {
             bounded = new BoundedNpcProgress(rank(encoded, "raw_growth_target"),
                     new NpcMonarchProgress(string(encoded, "monarch_identity"),
                             number(encoded, "monarch_level"), number(encoded, "monarch_progress")));
+            if (encoded.contains("closed_training_through")) {
+                long through = number(encoded, "closed_training_through");
+                if (through <= 0) throw new IllegalArgumentException("Invalid closed training range");
+                bounded = bounded.withClosedTrainingThrough(through);
+            }
+            // Older schema-2 profiles have neither field. Partial evidence must not default to permission.
+            if (encoded.contains("deferred_raid") || encoded.contains("deferred_gate_rank")) {
+                long raid = number(encoded, "deferred_raid");
+                require(encoded, "deferred_gate_rank", Tag.TAG_INT);
+                if (raid <= 0) throw new IllegalArgumentException("Invalid deferred raid");
+                bounded = bounded.withDeferredRaid(raid, encoded.getInt("deferred_gate_rank"));
+            }
         }
         return new NativeGrowthState(id, growth, curve, number(tag, "base_awakening_power"),
                 number(tag, "base_power_ceiling"), tag.getInt("native_mastery_potential"),

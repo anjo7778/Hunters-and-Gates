@@ -22,10 +22,11 @@ final class CivicContractsService {
         var server = player.getServer(); CountryServer.requireThread(server); var services = SocietyServices.state(server);
         if (services == null) return fail("Association records are unavailable.");
         var state = services.civic(); var pending = state.investigation(caseId);
-        if (state.crimeIntensity() == 0 || pending == null || pending.status() != CaseStatus.REPORTED || pending.reviewedCycle() >= 0)
+        if (state.crimeIntensity() == 0 || pending == null || !pending.awaitingWork())
             return fail("Choose an actual reported case that has not yet been worked.");
         if (!mayRead(player,pending)) return fail("This private case is not available to you.");
         long cycle = Math.max(0,SocietyServices.nativeData(server).getSimulationCycle());
+        if (!pending.canResolve(cycle)) return fail("This case is unavailable for review at this time.");
         UUID id = CivicState.derived(player.getUUID(),"investigation_bounty:" + caseId,cycle);
         if (amount < 1 || amount > 1_000_000 || !state.contracts().canFund(id,cycle)) return fail(money(player.server, "Choose 1–1,000,000 Credits for one available investigation contract."));
         Bounty bounty = new Bounty(id,player.getUUID(),caseId,amount,cycle,Status.OPEN,null,-1);
@@ -54,30 +55,29 @@ final class CivicContractsService {
     }
     static void advance(MinecraftServer server,HunterSocietySavedData data,CivicState state,long cycle) {
         for (Bounty bounty : state.contracts().bounties()) {
-            if (bounty.status() != Status.OPEN) continue;
+            if (bounty.status() != Status.OPEN || bounty.createdCycle() > cycle) continue;
             Investigation work = state.investigation(bounty.caseId());
+            if (work != null && work.reviewedCycle() > cycle) continue;
             if (work != null && work.reviewedCycle() >= bounty.createdCycle() && work.investigator() != null) {
                 var investigator = data.getHunterProfile(work.investigator());
-                if (investigator != null && investigator.marketGold >= 0 && investigator.marketGold <= Long.MAX_VALUE - bounty.amount()) {
+                if (investigator != null && work.investigator().equals(investigator.hunterId)
+                        && investigator.marketGold >= 0 && investigator.marketGold <= Long.MAX_VALUE - bounty.amount()) {
                     investigator.marketGold += bounty.amount(); state.contracts().settled(bounty.id(),Status.PAID,investigator.hunterId,cycle); data.setDirty();
                     com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,bounty.id());
                 }
             } else if (state.crimeIntensity() == 0 || work == null || work.terminal() || cycle - bounty.createdCycle() >= 7)
                 state.contracts().settled(bounty.id(),Status.REFUNDABLE,null,cycle);
         }
-        for (Bribe payment : state.contracts().bribes()) {
-            if (payment.exposed()) continue;
-            UUID officialCase = CivicState.derived(payment.id(),"bribed_official",payment.cycle());
-            Investigation conviction = state.investigation(officialCase);
-            if (conviction != null && conviction.status() == CaseStatus.WARRANT && conviction.supported()) {
-                state.reopen(payment.caseId(),cycle); state.removeStaff(payment.official()); state.contracts().expose(payment.id());
-            }
-        }
+        state.reviewCoverUps(cycle);
     }
     static List<CivicService.CaseView> cases(ServerPlayer viewer,CivicState state) {
+        boolean administrator = CountryServer.canEdit(viewer);
         return state.investigations().stream().filter(c -> !c.terminal() && mayRead(viewer,c)).limit(128)
-                .map(c -> new CivicService.CaseView(c.id(),state.registration(c.subject()).name(),c.country(),c.offense(),c.status(),
-                        state.crimeIntensity() > 0 && c.status() == CaseStatus.REPORTED && c.reviewedCycle() < 0,
+                .map(c -> new CivicService.CaseView(c.id(),
+                        state.identifiableInCase(c.subject(), viewer.getUUID(), administrator)
+                                ? state.registration(c.subject()).name() : "Anonymous Hunter",
+                        c.country(),c.offense(),c.status(),
+                        state.crimeIntensity() > 0 && c.awaitingWork(),
                         state.crimeIntensity() > 0 && c.subject().equals(viewer.getUUID()))).toList();
     }
     static List<CivicService.BountyView> bounties(ServerPlayer viewer,CivicState state) {
@@ -85,7 +85,8 @@ final class CivicContractsService {
         return state.contracts().bounties().stream().filter(b -> owner || b.sponsor().equals(viewer.getUUID()))
                 .map(b -> new CivicService.BountyView(b.id(),b.caseId(),b.amount(),b.status().name(),
                         b.sponsor().equals(viewer.getUUID()) && (b.status() == Status.OPEN || b.status() == Status.REFUNDABLE),
-                        b.recipient() == null || state.registration(b.recipient()) == null ? "" : state.registration(b.recipient()).name())).toList();
+                        state.identifiableInCase(b.recipient(), viewer.getUUID(), owner)
+                                ? state.registration(b.recipient()).name() : "")).toList();
     }
     static List<CivicService.OfficialView> officials(ServerPlayer player,UUID caseId) {
         var services = SocietyServices.state(player.getServer()); if (services == null || services.civic().crimeIntensity() == 0) return List.of();
@@ -102,6 +103,8 @@ final class CivicContractsService {
             return fail("No receptive assigned official is present within six blocks of you.");
         var state = services.civic(); var data = SocietyServices.nativeData(server); var official = data.getHunterProfile(officialId);
         long cycle = Math.max(0,data.getSimulationCycle()); UUID id = CivicState.derived(player.getUUID(),"bribe:" + caseId + ":" + officialId,cycle);
+        Investigation pending = state.investigation(caseId);
+        if (pending == null || !pending.canResolve(cycle)) return fail("This case is unavailable for review at this time.");
         if (!state.contracts().canBribe(id,cycle) || official.marketGold < 0 || official.marketGold > Long.MAX_VALUE - 200)
             return fail("This official cannot accept that payment.");
         var body = (HunterEntity) player.serverLevel().getEntity(official.presenceEntityId);

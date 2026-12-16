@@ -37,6 +37,12 @@ public final class NativeGateClearance {
         int rank=tag!=null ? tag.getInt("reported") : DungeonExpansionCompatibility.gateRank(gate);
         return rank>=1 && rank<=6 ? Gate.assessed(rank) : null;
     }
+    // Display only the public assessment. A missing report must never reveal the underlying rank.
+    static Gate publicAssessment(Entity gate) {
+        var tag = GateAssessmentService.read(gate);
+        int rank = tag == null ? 0 : tag.getInt("reported");
+        return rank >= 1 && rank <= 6 ? Gate.assessed(rank) : null;
+    }
     private static final class Application {
         final ServerPlayer player;
         final Entity gate;
@@ -91,11 +97,14 @@ public final class NativeGateClearance {
             return new Plan(gate.getUUID(),gate.level().dimension().location().toString(),rank,
                     player.getUUID(),route,null,authority,crew);
         }
+        String combatRisk() {
+            if(!helpers.isEmpty() && !LifeService.partyCompatible(helpers)) risks.add("Helper conflict.");
+            return String.join(" ",risks);
+        }
         CivicState.Permit finish(int capacity,String stamp,Consent consent) {
             var plan=plan();
             if(plan==null)return CivicState.Permit.deny("The Association needs a valid Gate assessment and current records.");
-            if(!helpers.isEmpty() && !LifeService.partyCompatible(helpers)) risks.add("Helper conflict.");
-            var result=inspect(plan,capacity,String.join(" ",issues),String.join(" ",risks),consent,stamp);
+            var result=inspect(plan,capacity,String.join(" ",issues),combatRisk(),consent,stamp);
             return result.cleared() ? CivicState.Permit.allow() : CivicState.Permit.deny(result.explanation());
         }
     }
@@ -107,13 +116,17 @@ public final class NativeGateClearance {
         else for(var helper:helpers) a.npc(helper,null);
         return a;
     }
-    public static void remember(ServerPlayer p,Entity gate,List<SocietyHunterProfile> helpers) {
+    public static void remember(ServerPlayer p,Entity gate,List<SocietyHunterProfile> helpers,int capacity) {
         if(!enabled())return;
         forget(p);
         var a=independent(p,gate,helpers);
         var plan=a.plan();
-        if(plan!=null && a.issues.isEmpty() && a.crew.stream().allMatch(m->m.hunter().issues().isEmpty()))
-            p.getPersistentData().putString(RESERVATION,plan.identity());
+        var result=preview(plan,capacity,String.join(" ",a.issues),a.combatRisk());
+        if(result.stamp()!=null) p.getPersistentData().putString(RESERVATION,result.stamp());
+        // Never send the membership stamp, member records or an unreported Gate rank.
+        String feedback=plan!=null && publicAssessment(gate)==plan.assessed()
+                ? result.feedback() : "Check the Gate in person for a current Association assessment.";
+        p.sendSystemMessage(Component.literal(feedback));
     }
     public static void forget(ServerPlayer p) {
         if(enabled())p.getPersistentData().remove(RESERVATION);

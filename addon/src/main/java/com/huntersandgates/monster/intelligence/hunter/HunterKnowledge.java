@@ -50,10 +50,14 @@ public final class HunterKnowledge {
     /** Only an authenticated completed native raid callback may confirm this exact pending operation. */
     public boolean nativeOutcome(UUID operation,long before,long after,long now,boolean survived){
         if(operation==null||!operation.equals(pendingOperation)||before<pendingBaseline||after<=before
-                ||now<clock||settledAt>=0)return false;
-        clock=now;
-        if(!survived){pendingOperation=null;pendingBaseline=-1;return true;}
-        settledAt=now;return true;
+                ||now<clock)return false;
+        // A terminal native status can cancel a pending return even after settlement.
+        if(!survived){
+            pendingOperation=null;pendingBaseline=-1;settledAt=-1;clock=now;return true;
+        }
+        // The same group can persist across raids. Only its exact next commit proves this trip.
+        if(settledAt>=0||before!=pendingBaseline||after-before!=1)return false;
+        clock=now;settledAt=now;return true;
     }
     /** Native idle/recovery with released operation ownership proves return; settlement alone does not. */
     public boolean returned(UUID operation,long now){

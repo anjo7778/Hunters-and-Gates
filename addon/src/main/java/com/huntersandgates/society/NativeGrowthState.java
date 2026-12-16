@@ -40,6 +40,10 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         new NpcGrowthLedger.Entry(hunterId, growth, curve, sequence);
         if (curve.id().equals(BOUNDED_RULES)) {
             Objects.requireNonNull(boundedProgress, "boundedProgress");
+            if (boundedProgress.deferredRaid() != 0 && boundedProgress.deferredRaid() <= raids)
+                throw new IllegalArgumentException("Deferred raid already consumed");
+            if (boundedProgress.closedTrainingThrough() != 0 && boundedProgress.closedTrainingThrough() <= trainingSessions)
+                throw new IllegalArgumentException("Closed training range already consumed");
             int current = growth.currentRank().ordinal();
             int target = boundedProgress.rawGrowthTarget().ordinal();
             if (target < current || target > current + 1 || target > growth.unlockedCeiling().ordinal())
@@ -126,7 +130,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
      * consumes one raid. The supplied gate rank describes only the latest native
      * raid: earlier aggregate raids can earn training but cannot reawaken using
      * that later raid's difficulty. The last raid remains identifiable when a
-     * backlog spans several calls.
+     * backlog spans several calls. At a locked ceiling, checkpoint an ineligible
+     * raid tail immediately so a retry cannot supply a better Gate rank. If
+     * reawakening is disabled, the training tail is also ineligible there.
      *
      * Disabled growth discards the complete backlog in constant time, so death
      * or retirement cannot bank rewards for a later revival. Sequence exhaustion
@@ -194,7 +200,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
             boolean locked = nextGrowth.currentRank() == nextGrowth.unlockedCeiling()
                     && nextGrowth.unlockedCeiling() != nextGrowth.potentialCeiling();
             boolean eligible = !raid || (consumedRaids == observedRaids
-                    && gateRank >= Math.min(nextGrowth.currentRank().ordinal() + 1, 6));
+                    && challengingGate(nextGrowth, gateRank));
             if (mayReawaken && locked && eligible && awakens(nextSequence, raid)) {
                 // A reawakening event unlocks capacity only. Its training award
                 // is discarded; later native outcomes must earn the next rank.
@@ -203,8 +209,20 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 nextGrowth = nextGrowth.train(units, curve::threshold);
             }
         }
-        return with(nextGrowth, consumedTraining, consumedRaids, consumedWins,
+        var batch = with(nextGrowth, consumedTraining, consumedRaids, consumedWins,
                 lastEvaluationCycle, nextSequence);
+        if (nextGrowth.currentRank() != nextGrowth.unlockedCeiling()) return batch;
+        // No ordinary progress can be banked at the ceiling. Advance only the
+        // counters that cannot earn a breakthrough, without rolling more events.
+        if (!mayReawaken && (consumedTraining < sessions || consumedRaids < observedRaids))
+            return batch.discard(sessions, observedRaids, observedWins);
+        if (consumedRaids < observedRaids && !challengingGate(nextGrowth, gateRank))
+            return batch.discard(consumedTraining, observedRaids, observedWins);
+        return batch;
+    }
+
+    private static boolean challengingGate(NpcGrowthProfile profile, int gateRank) {
+        return gateRank >= Math.min(profile.currentRank().ordinal() + 1, 6);
     }
 
     /**
@@ -223,6 +241,14 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         long newRaids = observedRaids - raids;
         long newWins = observedWins - wins;
         if (newWins > newRaids) throw new IllegalArgumentException("Native wins exceed new raid outcomes");
+        // A replay may restrict evidence but cannot improve the same raid's difficulty
+        // or permission. A newer raid supersedes it because only the latest can qualify.
+        long deferred = boundedProgress.deferredRaid();
+        long closedTraining = boundedProgress.closedTrainingThrough();
+        if (observedRaids < deferred || sessions < closedTraining) return this;
+        int evidenceRank = mayReawaken && newWins == newRaids ? gateRank : 0;
+        if (deferred != 0 && deferred == observedRaids)
+            evidenceRank = Math.min(evidenceRank, boundedProgress.deferredGateRank());
         var monarch = boundedProgress.monarch();
         if (mayGrow && verifiedMonarch != null && !verifiedMonarch.isEmpty() && !monarch.bound()) {
             // Ascension establishes a new earned track, never a back-payment for
@@ -240,7 +266,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         long consumedWins = wins;
         long nextSequence = sequence;
         NpcGrowthProfile nextGrowth = growth;
-        BoundedNpcProgress nextProgress = boundedProgress;
+        BoundedNpcProgress nextProgress = boundedProgress.withDeferredRaid(0, 0).withClosedTrainingThrough(0);
         for (int remaining = OUTCOME_BUDGET; remaining > 0; remaining--) {
             if (nextSequence == Long.MAX_VALUE)
                 return withBounded(nextGrowth, nextProgress, consumedTraining, consumedRaids,
@@ -257,6 +283,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
             nextSequence++;
             if (units > curve.maxTrainingAward())
                 throw new IllegalArgumentException("Native growth award exceeds the frozen curve limit");
+            // A newer win is processed ahead of training. Earlier sessions at the
+            // closed target still consume their sequence, but cannot pay for that win.
+            if (consumedTraining > trainingSessions && consumedTraining <= closedTraining) continue;
             if (monarch.bound()) {
                 nextProgress = nextProgress.withMonarch(nextProgress.monarch().earn(units));
                 continue;
@@ -268,15 +297,23 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 nextGrowth = nextGrowth.train(Math.min(units, needed), curve::threshold);
                 continue;
             }
-            boolean evidenced = winningRaid && newWins == newRaids && consumedRaids == observedRaids
-                    && gateRank >= Math.min(nextGrowth.currentRank().ordinal() + 1, 6);
-            if (mayReawaken && evidenced && nextGrowth.currentRank() != nextGrowth.potentialCeiling()
+            boolean evidenced = winningRaid && consumedRaids == observedRaids
+                    && challengingGate(nextGrowth, evidenceRank);
+            if (evidenced && nextGrowth.currentRank() != nextGrowth.potentialCeiling()
                     && awakens(nextSequence, true)) {
                 HumanRank target = HumanRank.values()[nextGrowth.currentRank().ordinal() + 1];
                 if (target.ordinal() > nextGrowth.unlockedCeiling().ordinal()) nextGrowth = nextGrowth.unlockCapacity();
                 nextProgress = nextProgress.withTarget(target);
             }
         }
+        if (!monarch.bound() && consumedRaids < observedRaids)
+            nextProgress = nextProgress.withDeferredRaid(observedRaids, evidenceRank);
+        // Once all observed raids are processed, remaining training at this target
+        // predates any future breakthrough. Keep the old boundary across short passes.
+        if (!monarch.bound() && consumedRaids == observedRaids && nextGrowth.currentRank() == nextProgress.rawGrowthTarget())
+            closedTraining = sessions;
+        if (closedTraining > consumedTraining)
+            nextProgress = nextProgress.withClosedTrainingThrough(closedTraining);
         return withBounded(nextGrowth, nextProgress, consumedTraining, consumedRaids, consumedWins, nextSequence);
     }
 
@@ -327,6 +364,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     private NativeGrowthState discard(long sessions, long observedRaids, long observedWins) {
         if (sessions == trainingSessions && observedRaids == raids && observedWins == wins) return this;
         long discarded = saturatedAdd(sessions - trainingSessions, observedRaids - raids);
+        if (bounded() && (boundedProgress.deferredRaid() != 0 || boundedProgress.closedTrainingThrough() != 0))
+            return withBounded(growth, boundedProgress.withDeferredRaid(0, 0).withClosedTrainingThrough(0), sessions, observedRaids,
+                    observedWins, saturatedAdd(sequence, discarded));
         return with(growth, sessions, observedRaids, observedWins, lastEvaluationCycle,
                 saturatedAdd(sequence, discarded));
     }

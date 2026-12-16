@@ -40,6 +40,13 @@ public final class RaidDebriefLedger {
             if (cycle < 0 || raidCounter <= 0 || threat < 1 || threat > 9
                     || fatigue < 0 || fatigue > 100 || injuryDays < 0) throw invalid();
         }
+        /** A guild's private history must be backed by the current member and the restored timeline.
+         * Later raids need not erase this receipt. Personal recovery remains independent of affiliation. */
+        boolean reportableTo(UUID viewingGuild, UUID profileHunter, UUID profileGuild, long now, long raids) {
+            return guild != null && guild.equals(viewingGuild) && guild.equals(profileGuild)
+                    && hunter.equals(profileHunter) && cycle <= now && raidCounter <= raids;
+        }
+
         /** Recovery is an additional pre-commit raid preference, never a substitute for native injury checks. */
         public long restUntil() {
             int days = condition == Condition.INJURED || injuryDays > 0 || fatigue >= 85 ? 3
@@ -63,7 +70,9 @@ public final class RaidDebriefLedger {
         if (!before.committed(after,outcome)) return false;
         var next = new Debrief(hunter,guild,cycle,after.raids(),threat,outcome,condition,fatigue,injuryDays);
         var previous = latest.get(hunter);
-        if (previous != null && (next.raidCounter() <= previous.raidCounter() || next.cycle() < previous.cycle())) return false;
+        // A real final raid can end in death. A later profile snapshot cannot undo that outcome.
+        if (previous != null && (previous.condition() == Condition.DECEASED
+                || next.raidCounter() <= previous.raidCounter() || next.cycle() < previous.cycle())) return false;
         if (previous == null && latest.size() == MAX_HUNTERS) return false;
         latest.put(hunter,next);
         return true;

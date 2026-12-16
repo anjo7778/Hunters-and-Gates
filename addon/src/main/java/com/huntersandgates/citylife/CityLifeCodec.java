@@ -34,6 +34,7 @@ public final class CityLifeCodec {
         root.add("households", JSON.toJsonTree(s.households.values())); root.add("businesses", JSON.toJsonTree(s.businesses.values()));
         root.add("incidents", JSON.toJsonTree(s.incidents.values())); root.add("reports", JSON.toJsonTree(s.reports.values()));
         root.add("trainingSessions", JSON.toJsonTree(s.trainingSessions.values()));
+        if (!s.commissions.isEmpty()) root.add("commissions",JSON.toJsonTree(s.commissions.values()));
         root.add("repairs",JSON.toJsonTree(s.repairs.values()));
         // Optional bounded extension: old schema-1 records without the pilot remain byte-compatible.
         if(!s.powerObservations.isEmpty()){
@@ -58,7 +59,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","commissions"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -210,7 +211,37 @@ public final class CityLifeCodec {
             if(!CityLifeState.validPowerObservation(s.property(id),mask))throw invalid();
             put(s.powerObservations,id,mask);
         }
+        if (root.has("commissions")) {
+            for (var value : array(root,"commissions",TemplateOrders.LIMIT)) {
+                var entry = object(value);
+                fields(entry,"order","released");
+                var row = object(entry.get("order"));
+                optionalFields(row,Set.of("municipal"),"id","buyer","plot","version","terms","epoch","quoted","phase","revision");
+                var terms = object(row.get("terms"));
+                fields(terms,"gold","delay","duration");
+                var price = new TemplateCommission.Terms(number(terms,"gold",1,CityLifeState.MAX_MONEY),
+                        number(terms,"delay",0,Long.MAX_VALUE), number(terms,"duration",1,Long.MAX_VALUE));
+                var plot = object(row.get("plot"));
+                fields(plot,"deed","address","country","city","infrastructure","approval","kind","template",
+                        "plot","building","entrance","approach");
+                var site = new TemplatePlot(text(plot,"deed",128,false),text(plot,"address",160,false),
+                        integer(plot,"country",0,31),integer(plot,"city",0,8),text(plot,"infrastructure",64,false),
+                        text(plot,"approval",64,false),enumeration(plot,"kind",com.huntersandgates.city.infrastructure.FacilityKind.class),
+                        text(plot,"template",128,false),bounds(object(plot.get("plot"))),bounds(object(plot.get("building"))),
+                        position(object(plot.get("entrance"))),position(object(plot.get("approach"))));
+                var order = new TemplateCommission.Order(uuid(row,"id"),uuid(row,"buyer"),site,
+                        number(row,"version",0,Long.MAX_VALUE),price,uuid(row,"epoch"),number(row,"quoted",0,Long.MAX_VALUE),
+                        enumeration(row,"phase",TemplateCommission.Phase.class),number(row,"revision",0,Long.MAX_VALUE),
+                        row.has("municipal") && flag(row,"municipal"));
+                if (!TemplateOrders.insert(s,new TemplateOrders.Entry(order,flag(entry,"released")))) throw invalid();
+            }
+        }
         validate(s); return s;
+    }
+
+    private static TemplatePlot.Bounds bounds(JsonObject row) {
+        fields(row,"low","high");
+        return new TemplatePlot.Bounds(position(object(row.get("low"))),position(object(row.get("high"))));
     }
     static void validate(CityLifeState s) {
         if (s.initialCapital != s.publicFunds.size() * 1_000_000L || s.totalGold() != s.initialCapital + s.externalInflow - s.externalOutflow

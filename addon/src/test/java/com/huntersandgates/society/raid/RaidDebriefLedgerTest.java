@@ -23,6 +23,30 @@ class RaidDebriefLedgerTest {
                 assertEquals(row,restored.last(hunter));assertArrayEquals(encoded,restored.encode());
             }
     }
+    @Test void onlyTheCurrentMemberAndOriginalGuildCanReadAnObservedFailure() {
+        UUID hunter=new UUID(316,1), guild=new UUID(316,2), other=new UUID(316,3);
+        var ledger=new RaidDebriefLedger();
+        var before=new Counters(4,2,2);
+        var after=new Counters(5,2,3);
+        assertTrue(ledger.record(hunter,guild,7,1,Outcome.FAILURE,before,after,Condition.INJURED,30,2));
+        var restored=RaidDebriefLedger.decode(ledger.encode());
+        var row=restored.last(hunter);
+        assertFalse(row.reportableTo(guild,other,guild,7,5));
+        assertFalse(row.reportableTo(other,hunter,guild,7,5));
+        assertFalse(row.reportableTo(guild,hunter,other,7,5));
+        assertFalse(row.reportableTo(other,hunter,other,7,5));
+        assertFalse(row.reportableTo(guild,hunter,guild,6,5));
+        assertFalse(row.reportableTo(guild,hunter,guild,7,4));
+        assertTrue(row.reportableTo(guild,hunter,guild,7,5));
+        assertTrue(row.reportableTo(guild,hunter,guild,10,6));
+        assertTrue(row.needsRest(9));
+        assertFalse(row.needsRest(10));
+        assertFalse(restored.record(hunter,other,9,1,Outcome.FAILURE,before,after,Condition.ACTIVE,0,0));
+        assertArrayEquals(ledger.encode(),restored.encode());
+        var independent=new Debrief(hunter,null,7,5,1,Outcome.FAILURE,Condition.ACTIVE,0,0);
+        assertFalse(independent.reportableTo(guild,hunter,guild,7,5));
+    }
+
     @Test void capacityAndInvalidEvidenceAreBounded(){
         var ledger=new RaidDebriefLedger();
         for(int n=0;n<MAX_HUNTERS;n++)assertTrue(ledger.record(new UUID(316,n),null,0,1,Outcome.SUCCESS,
